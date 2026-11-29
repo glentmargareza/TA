@@ -175,7 +175,7 @@
                                         <span class="text-2xl font-extrabold text-merapiText-primary font-display tabular-nums">
                                             {{ $pkg->formatted_price }}
                                         </span>
-                                        <span class="text-xs text-merapiText-secondary font-medium">/ paket</span>
+                                        <span class="text-xs text-merapiText-secondary font-medium">/ jeep</span>
                                     </div>
                                 </div>
                                 <span class="inline-flex items-center gap-1 text-[11px] font-medium text-wukirsari-primary bg-wukirsari-sage/70 px-2.5 py-1 rounded-full border border-wukirsari-border">

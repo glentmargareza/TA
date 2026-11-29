@@ -4,137 +4,111 @@
 
 @section('content')
 <div class="bg-wukirsari-cream min-h-screen py-8 sm:py-12">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         <!-- Tombol Kembali -->
         <div>
             <a href="{{ route('home') }}#paket" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-wukirsari-border text-merapiText-primary hover:text-wukirsari-primary hover:border-wukirsari-primary text-xs sm:text-sm font-semibold shadow-xs hover:shadow-md transition-all group">
-                <svg class="w-4 h-4 text-wukirsari-primary group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
-                </svg>
+                <x-icon name="arrow-left" class="w-4 h-4 text-wukirsari-primary group-hover:-translate-x-1 transition-transform shrink-0" />
                 <span>Kembali ke Beranda</span>
             </a>
         </div>
 
         @if(auth()->check() && auth()->user()->role === 'admin')
         <!-- Admin Bar Pemberitahuan & Tombol Aksi Cepat -->
-        <div class="p-4 px-5 rounded-3xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border border-emerald-200/90 shadow-2xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5">
-            <div class="text-xs sm:text-sm text-emerald-950 font-medium">
-                <span class="font-bold text-emerald-900">Akses Admin:</span> Anda dapat mengubah <strong>Foto Utama (Hero)</strong> dan <strong>4 Foto Galeri Destinasi</strong> untuk paket ini.
+        <div class="p-4 px-5 rounded-3xl bg-wukirsari-sage/70 border border-wukirsari-border shadow-2xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5">
+            <div class="text-xs sm:text-sm text-merapiText-primary font-medium">
+                <span class="font-bold text-wukirsari-primary">Akses Admin:</span> Anda dapat mengubah <strong>Foto Utama (Hero)</strong> dan <strong>4 Foto Galeri Destinasi</strong> untuk paket ini.
             </div>
-            <button type="button" onclick="openPackagePhotosModal()" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs hover:shadow-md transition-all cursor-pointer">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
+            <button type="button" onclick="openPackagePhotosModal()" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-wukirsari-primary hover:bg-wukirsari-hover text-white font-bold text-xs shadow-xs hover:shadow-md transition-all cursor-pointer">
+                <x-icon name="photo" class="w-4 h-4 shrink-0" />
                 <span>Kelola Foto Paket</span>
             </button>
         </div>
         @endif
 
-        <!-- Main Card Detail Paket -->
-        <div class="bg-white rounded-3xl border border-wukirsari-border overflow-hidden shadow-sm">
-            
-            <!-- Hero Image & Thumbnail Gallery (Persis Gambar Referensi Kanan) -->
-            <div class="p-4 sm:p-6 pb-0">
-                <!-- Foto Utama -->
-                <div class="relative aspect-[16/9] sm:aspect-[21/10] rounded-lg overflow-hidden bg-slate-900 shadow-md">
-                    <img id="main-hero-image" src="{{ $package->cover_image }}" alt="{{ $package->name }}" class="w-full h-full object-cover transition-opacity duration-300">
-                    
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        <!-- Layout 2 Kolom Desktop (>=1024px): Konten Kiri + Kartu Ringkasan Sticky Kanan -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-                    @if($package->category_badge)
-                    <span class="absolute top-4 left-4 px-4 py-1.5 rounded-full bg-wukirsari-primary text-white text-xs font-bold shadow-lg">
-                        {{ $package->category_badge }}
-                    </span>
-                    @endif
+            <!-- KOLOM KIRI: Galeri, Judul, Fasilitas, Itinerary -->
+            <div class="lg:col-span-8 space-y-8 min-w-0">
 
-                    @if(auth()->check() && auth()->user()->role === 'admin')
-                    <!-- Tombol Kelola Foto Admin Floating di Cover -->
-                    <div class="absolute top-4 right-4 z-20">
-                        <button type="button" onclick="openPackagePhotosModal('cover')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 hover:bg-white text-emerald-950 font-bold text-xs shadow-lg backdrop-blur-md border border-white/80 hover:border-emerald-300 transition-all hover:scale-105 cursor-pointer">
-                            <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
-                            <span>Ubah Foto Paket</span>
-                            <span class="px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase">Admin</span>
-                        </button>
-                    </div>
-                    @endif
-                </div>
+                <!-- Hero Image & Thumbnail Gallery -->
+                <div>
+                    <div class="relative aspect-[16/9] sm:aspect-[21/10] rounded-2xl overflow-hidden bg-wukirsari-dark shadow-md">
+                        <img id="main-hero-image" src="{{ $package->cover_image }}" alt="{{ $package->name }}" class="w-full h-full object-cover transition-opacity duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
 
-                <!-- 4 Galeri Thumbnail -->
-                @php
-                    $gallery = $package->effective_gallery;
-                @endphp
-                <div class="grid grid-cols-4 gap-2 sm:gap-4 mt-3 sm:mt-4">
-                    @foreach($gallery as $index => $imgUrl)
-                    <div class="relative group">
-                        <button type="button" data-src="{{ $imgUrl }}" onclick="selectGalleryImage(this)" class="gallery-thumb w-full relative aspect-[16/10] rounded-xl overflow-hidden border-2 transition-all block cursor-pointer {{ $index === 0 ? 'border-wukirsari-primary ring-2 ring-wukirsari-primary/30' : 'border-transparent opacity-75 hover:opacity-100 hover:border-wukirsari-border' }}">
-                            <img src="{{ $imgUrl }}" alt="Galeri {{ $package->name }} {{ $index + 1 }}" class="w-full h-full object-cover">
-                        </button>
+                        @if($package->category_badge)
+                        <span class="absolute top-4 left-4 px-4 py-1.5 rounded-full bg-wukirsari-primary text-white text-xs font-bold shadow-lg">
+                            {{ $package->category_badge }}
+                        </span>
+                        @endif
+
                         @if(auth()->check() && auth()->user()->role === 'admin')
-                        <!-- Shortcut Ubah Foto Galeri Spesifik -->
-                        <button type="button" onclick="openPackagePhotosModal('gallery_{{ $index }}')" title="Ganti Foto Galeri {{ $index + 1 }}" class="absolute top-1.5 right-1.5 z-10 w-6 h-6 rounded-md bg-white/95 hover:bg-white text-emerald-900 shadow-md inline-flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity border border-emerald-300 cursor-pointer">
-                            <svg class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
-                        </button>
+                        <div class="absolute top-4 right-4 z-20">
+                            <button type="button" onclick="openPackagePhotosModal('cover')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 hover:bg-white text-merapiText-primary font-bold text-xs shadow-lg backdrop-blur-md border border-wukirsari-border transition-all hover:scale-105 cursor-pointer">
+                                <x-icon name="photo" class="w-4 h-4 text-wukirsari-primary shrink-0" />
+                                <span>Ubah Foto Paket</span>
+                                <span class="px-1.5 py-0.5 rounded-md bg-wukirsari-sage text-wukirsari-primary text-[10px] font-extrabold uppercase">Admin</span>
+                            </button>
+                        </div>
                         @endif
                     </div>
-                    @endforeach
-                </div>
-            </div>
 
-            <!-- Detail Isi & Metadata -->
-            <div class="p-6 sm:p-10 space-y-8">
-                
-                <!-- Baris Nama Paket, Lokasi, dan Harga & Tombol Booking -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-wukirsari-border">
-                    <div class="space-y-2">
-                        <h1 class="text-3xl sm:text-4xl font-extrabold text-merapiText-primary font-display">
-                            {{ $package->name }}
-                        </h1>
-
-                        <!-- Metadata Badges -->
-                        <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-merapiText-secondary tabular-nums">
-                            <div class="flex items-center gap-1.5">
-                                <svg class="w-4 h-4 text-wukirsari-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                                <span class="font-semibold text-merapiText-primary">{{ $package->effective_duration_text }}</span>
-                            </div>
-                            <span class="text-wukirsari-border">•</span>
-                            <div class="flex items-center gap-1.5">
-                                <svg class="w-4 h-4 text-wukirsari-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
-                                </svg>
-                                <span class="font-semibold text-merapiText-primary">Max 4 orang</span>
-                            </div>
-                            <span class="text-wukirsari-border">•</span>
+                    <!-- 4 Galeri Thumbnail -->
+                    @php
+                        $gallery = $package->effective_gallery;
+                    @endphp
+                    <div class="grid grid-cols-4 gap-2 sm:gap-4 mt-3 sm:mt-4">
+                        @foreach($gallery as $index => $imgUrl)
+                        <div class="relative group">
+                            <button type="button" data-src="{{ $imgUrl }}" onclick="selectGalleryImage(this)" class="gallery-thumb w-full relative aspect-[16/10] rounded-xl overflow-hidden border-2 transition-all block cursor-pointer {{ $index === 0 ? 'border-wukirsari-primary ring-2 ring-wukirsari-primary/30' : 'border-transparent opacity-75 hover:opacity-100 hover:border-wukirsari-border' }}">
+                                <img src="{{ $imgUrl }}" alt="Galeri {{ $package->name }} {{ $index + 1 }}" class="w-full h-full object-cover">
+                            </button>
+                            @if(auth()->check() && auth()->user()->role === 'admin')
+                            <button type="button" onclick="openPackagePhotosModal('gallery_{{ $index }}')" title="Ganti Foto Galeri {{ $index + 1 }}" class="absolute top-1.5 right-1.5 z-10 w-6 h-6 rounded-md bg-white/95 hover:bg-white text-wukirsari-primary shadow-md inline-flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity border border-wukirsari-border cursor-pointer">
+                                <x-icon name="pencil" class="w-3.5 h-3.5 shrink-0" />
+                            </button>
+                            @endif
                         </div>
-
-                        <!-- Tagline Harga -->
-                        <div class="pt-2 flex items-baseline gap-1.5 tabular-nums">
-                            <span class="text-3xl sm:text-4xl font-extrabold text-merapiText-primary font-display tabular-nums">
-                                {{ $package->formatted_price }}
-                            </span>
-                            <span class="text-sm font-medium text-merapiText-secondary">/ paket</span>
-                        </div>
-                    </div>
-
-                    <!-- Tombol Booking Utama -->
-                    <div class="shrink-0">
-                        <a href="{{ route('booking.create', ['package' => $package->slug]) }}" class="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-sm sm:text-base font-bold shadow-lg shadow-wukirsari-primary/25 hover:scale-[1.02] active:scale-95 transition-all w-full sm:w-auto">
-                            <span>Booking Sekarang</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                            </svg>
-                        </a>
+                        @endforeach
                     </div>
                 </div>
 
-                <!-- CARD: FASILITAS YANG DIDAPAT (PERSIS GAMBAR REFERENSI KANAN) -->
-                <div class="p-6 sm:p-8 rounded-3xl bg-wukirsari-cream/70 border border-wukirsari-border space-y-4">
+                <!-- Judul Paket, Metadata & Deskripsi (langsung di atas latar cream) -->
+                <div class="space-y-3 pb-6 border-b border-wukirsari-border">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-merapiText-primary font-display">
+                        {{ $package->name }}
+                    </h1>
+
+                    @php
+                        $metaItems = [
+                            ['icon' => 'clock', 'label' => $package->effective_duration_text],
+                            ['icon' => 'users', 'label' => 'Max 4 orang'],
+                        ];
+                    @endphp
+                    <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-merapiText-secondary tabular-nums">
+                        @foreach($metaItems as $mItem)
+                            <div class="flex items-center gap-1.5">
+                                <x-icon :name="$mItem['icon']" class="w-4 h-4 text-wukirsari-primary shrink-0" />
+                                <span class="font-semibold text-merapiText-primary">{{ $mItem['label'] }}</span>
+                            </div>
+                            @if(!$loop->last)
+                            <span class="text-wukirsari-border" aria-hidden="true">•</span>
+                            @endif
+                        @endforeach
+                    </div>
+
+                    @if($package->description)
+                    <p class="text-sm sm:text-base text-merapiText-secondary leading-relaxed pt-1">
+                        {{ $package->description }}
+                    </p>
+                    @endif
+                </div>
+
+                <!-- CARD: FASILITAS YANG DIDAPAT -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-white border border-wukirsari-border shadow-xs space-y-4">
                     <div class="flex items-center gap-2 text-wukirsari-primary">
                         <svg class="w-5 h-5 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.286L13 21l-2.286-6.857L5 12l5.714-2.286L13 3z"></path>
@@ -221,76 +195,65 @@
                         
                         <!-- TAB: ITINERARY / SELURUH RUTE DESTINASI -->
                         <div id="tab-content-itinerary" class="tab-pane space-y-6">
-                            <div class="space-y-4">
-                                <h4 class="text-sm font-bold uppercase tracking-wider text-wukirsari-primary font-display tabular-nums">
-                                    Urutan Rute Kunjungan (Tepat {{ count($package->routes_array) }} Destinasi):
-                                </h4>
-
-                                <div class="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-wukirsari-border">
-                                    @foreach($package->routes_array as $idx => $routeItem)
-                                    <div class="relative flex items-start gap-4">
-                                        <div class="absolute -left-6 mt-0.5 w-5 h-5 rounded-full bg-wukirsari-primary text-white text-[11px] font-bold flex items-center justify-center ring-4 ring-white shadow-xs tabular-nums">
-                                            {{ $idx + 1 }}
-                                        </div>
-                                        <div class="bg-wukirsari-cream/60 p-3.5 sm:p-4 rounded-2xl border border-wukirsari-border/80 flex-1 hover:bg-white transition-colors">
-                                            <div class="flex items-center justify-between">
-                                                <h5 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">
-                                                    {{ $routeItem }}
-                                                </h5>
-                                                <span class="text-[11px] text-wukirsari-primary font-medium px-2 py-0.5 rounded-sm bg-wukirsari-sage tabular-nums">
-                                                    Titik #{{ $idx + 1 }}
-                                                </span>
-                                            </div>
-                                            <p class="text-xs text-merapiText-secondary mt-1">
-                                                @if(str_contains(strtolower($routeItem), 'manuver air'))
-                                                Atraksi basah-basahan memacu adrenalin dengan manuver melintasi aliran air yang seru.
-                                                @elseif(str_contains(strtolower($routeItem), 'kampung hilang'))
-                                                Saksi bisu pemukiman warga lereng Merapi yang tertimbun material erupsi vulkanik.
-                                                @elseif(str_contains(strtolower($routeItem), 'kali gendol'))
-                                                Menyusuri bantaran aliran sungai lahar dingin dengan bebatuan besar dan pasir Merapi.
-                                                @elseif(str_contains(strtolower($routeItem), 'lorong oksigen'))
-                                                Kawasan kanopi pohon hijau nan asri dengan udara pegunungan yang sangat segar dan sejuk.
-                                                @elseif(str_contains(strtolower($routeItem), 'sokario'))
-                                                Landmark gerbang batuan vulkanik legendaris lereng Merapi yang sangat estetik untuk berfoto.
-                                                @elseif(str_contains(strtolower($routeItem), 'bunker'))
-                                                Spot bunker perlindungan bersejarah Kaliadem dengan panorama megah puncak Gunung Merapi.
-                                                @elseif(str_contains(strtolower($routeItem), 'volcano'))
-                                                Taman edukasi dan panorama terbuka batuan vulkanik lahar dingin lereng Merapi.
-                                                @elseif(str_contains(strtolower($routeItem), 'selo maruto'))
-                                                Spot batu bertumpuk eksotis dengan pemandangan lembah hijau yang memanjakan mata.
-                                                @else
-                                                Eksplorasi keindahan panorama alam lereng Gunung Merapi dengan spot foto menawan.
-                                                @endif
-                                            </p>
-                                        </div>
+                            <div class="relative pl-8 space-y-6 before:absolute before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-wukirsari-border">
+                                @foreach($package->routes_array as $idx => $routeItem)
+                                <div class="relative">
+                                    <div class="absolute -left-8 top-0.5 w-6 h-6 rounded-full bg-wukirsari-primary text-white text-xs font-bold flex items-center justify-center ring-4 ring-wukirsari-cream shadow-xs tabular-nums">
+                                        {{ $idx + 1 }}
                                     </div>
-                                    @endforeach
+                                    <div class="space-y-1">
+                                        <h5 class="text-base font-semibold text-merapiText-primary font-display">
+                                            {{ $routeItem }}
+                                        </h5>
+                                        <p class="text-sm text-merapiText-secondary leading-relaxed">
+                                            @if(str_contains(strtolower($routeItem), 'manuver air'))
+                                            Atraksi basah-basahan memacu adrenalin dengan manuver melintasi aliran air yang seru.
+                                            @elseif(str_contains(strtolower($routeItem), 'kampung hilang'))
+                                            Saksi bisu pemukiman warga lereng Merapi yang tertimbun material erupsi vulkanik.
+                                            @elseif(str_contains(strtolower($routeItem), 'kali gendol'))
+                                            Menyusuri bantaran aliran sungai lahar dingin dengan bebatuan besar dan pasir Merapi.
+                                            @elseif(str_contains(strtolower($routeItem), 'lorong oksigen'))
+                                            Kawasan kanopi pohon hijau nan asri dengan udara pegunungan yang sangat segar dan sejuk.
+                                            @elseif(str_contains(strtolower($routeItem), 'sokario'))
+                                            Landmark gerbang batuan vulkanik legendaris lereng Merapi yang sangat estetik untuk berfoto.
+                                            @elseif(str_contains(strtolower($routeItem), 'bunker'))
+                                            Spot bunker perlindungan bersejarah Kaliadem dengan panorama megah puncak Gunung Merapi.
+                                            @elseif(str_contains(strtolower($routeItem), 'volcano'))
+                                            Taman edukasi dan panorama terbuka batuan vulkanik lahar dingin lereng Merapi.
+                                            @elseif(str_contains(strtolower($routeItem), 'selo maruto'))
+                                            Spot batu bertumpuk eksotis dengan pemandangan lembah hijau yang memanjakan mata.
+                                            @else
+                                            Eksplorasi keindahan panorama alam lereng Gunung Merapi dengan spot foto menawan.
+                                            @endif
+                                        </p>
+                                    </div>
                                 </div>
+                                @endforeach
                             </div>
                         </div>
 
                         <!-- TAB 3: KETENTUAN -->
                         <div id="tab-content-ketentuan" class="tab-pane hidden space-y-4">
-                            <ul class="space-y-3 text-xs sm:text-sm text-merapiText-secondary">
+                            <ul class="space-y-3.5 text-sm leading-relaxed text-merapiText-secondary">
                                 <li class="flex items-start gap-3">
-                                    <span class="text-wukirsari-primary mt-1 font-bold">•</span>
-                                    <span><strong>Kapasitas Penumpang</strong>: 1 armada Jeep maksimal diisi oleh 4 orang penumpang demi kenyamanan dan keselamatan perjalanan.</span>
+                                    <span class="text-wukirsari-primary mt-0.5 font-bold" aria-hidden="true">•</span>
+                                    <span><strong class="font-semibold text-merapiText-primary">Kapasitas Penumpang</strong>: 1 armada Jeep maksimal diisi oleh 4 orang penumpang demi kenyamanan dan keselamatan perjalanan.</span>
                                 </li>
                                 <li class="flex items-start gap-3">
-                                    <span class="text-wukirsari-primary mt-1 font-bold">•</span>
-                                    <span><strong>Waktu Kedatangan</strong>: Harap tiba di Basecamp Jeep Wukirsari minimal 15–30 menit sebelum jadwal sesi trip dimulai untuk verifikasi e-tiket.</span>
+                                    <span class="text-wukirsari-primary mt-0.5 font-bold" aria-hidden="true">•</span>
+                                    <span><strong class="font-semibold text-merapiText-primary">Waktu Kedatangan</strong>: Harap tiba di Basecamp Jeep Wukirsari minimal 15–30 menit sebelum jadwal sesi trip dimulai untuk verifikasi e-tiket.</span>
                                 </li>
                                 <li class="flex items-start gap-3">
-                                    <span class="text-wukirsari-primary mt-1 font-bold">•</span>
-                                    <span><strong>Pakaian & Perlengkapan</strong>: Disarankan mengenakan pakaian nyaman, alas kaki outdoor, kacamata, dan membawa baju ganti jika mengikuti sesi Manuver Air.</span>
+                                    <span class="text-wukirsari-primary mt-0.5 font-bold" aria-hidden="true">•</span>
+                                    <span><strong class="font-semibold text-merapiText-primary">Pakaian & Perlengkapan</strong>: Disarankan mengenakan pakaian nyaman, alas kaki outdoor, kacamata, dan membawa baju ganti jika mengikuti sesi Manuver Air.</span>
                                 </li>
                                 <li class="flex items-start gap-3">
-                                    <span class="text-wukirsari-primary mt-1 font-bold">•</span>
-                                    <span><strong>Pembayaran & Reschedule</strong>: Pembayaran dapat dilakukan secara Uang Muka (DP 30%) atau Lunas 100%. Reschedule dapat dikoordinasikan minimal H-1 sebelum keberangkatan.</span>
+                                    <span class="text-wukirsari-primary mt-0.5 font-bold" aria-hidden="true">•</span>
+                                    <span><strong class="font-semibold text-merapiText-primary">Pembayaran & Reschedule</strong>: Pembayaran dapat dilakukan secara Uang Muka (DP 30%) atau Lunas 100%. Reschedule dapat dikoordinasikan minimal H-1 sebelum keberangkatan.</span>
                                 </li>
                                 <li class="flex items-start gap-3">
-                                    <span class="text-wukirsari-primary mt-1 font-bold">•</span>
-                                    <span><strong>Kondisi Cuaca</strong>: Perjalanan tetap aman dipandu driver berpengalaman; rute dapat disesuaikan demi keselamatan jika terjadi cuaca ekstrem.</span>
+                                    <span class="text-wukirsari-primary mt-0.5 font-bold" aria-hidden="true">•</span>
+                                    <span><strong class="font-semibold text-merapiText-primary">Kondisi Cuaca</strong>: Perjalanan tetap aman dipandu driver berpengalaman; rute dapat disesuaikan demi keselamatan jika terjadi cuaca ekstrem.</span>
                                 </li>
                             </ul>
                         </div>
@@ -298,26 +261,66 @@
                     </div>
                 </div>
 
-                <!-- Callout Banner Alam (Persis Gambar Referensi Kanan) -->
+                <!-- Callout Banner Alam (tanpa CTA duplikat) -->
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-wukirsari-primary to-wukirsari-dark text-white p-6 sm:p-8 shadow-md">
-                    <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-                        <div class="space-y-1">
-                            <span class="text-xs font-accent italic text-wukirsari-sage">Kenangan Tak Terlupakan</span>
-                            <h4 class="text-xl sm:text-2xl font-extrabold font-accent italic text-white">
-                                "Jelajahi keindahan alam bersama kami, Jeep Wukirsari!"
-                            </h4>
-                            <p class="text-xs text-white/80">
-                                Dapatkan garansi pelayanan ramah, driver andal, dan armada 4x4 terbaik di lereng Merapi.
-                            </p>
-                        </div>
-
-                        <a href="{{ route('booking.create', ['package' => $package->slug]) }}" class="shrink-0 px-6 py-3 rounded-full bg-white text-wukirsari-primary hover:bg-wukirsari-sage font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95">
-                            Booking Sekarang →
-                        </a>
+                    <div class="relative z-10 space-y-1 text-center sm:text-left">
+                        <span class="text-xs font-accent italic text-wukirsari-sage">Kenangan Tak Terlupakan</span>
+                        <h4 class="text-xl sm:text-2xl font-extrabold font-accent italic text-white">
+                            "Jelajahi keindahan alam bersama kami, Jeep Wukirsari!"
+                        </h4>
+                        <p class="text-xs sm:text-sm text-white/85">
+                            Dapatkan garansi pelayanan ramah, driver andal, dan armada 4x4 terbaik di lereng Merapi.
+                        </p>
                     </div>
                 </div>
 
             </div>
+
+            <!-- KOLOM KANAN: Kartu Ringkasan Sticky (Desktop >=1024px) -->
+            <aside class="hidden lg:block lg:col-span-4 lg:sticky lg:top-24">
+                <div class="bg-white rounded-3xl border border-wukirsari-border p-6 shadow-sm space-y-5">
+                    @if($package->category_badge)
+                    <span class="inline-block px-3 py-1 rounded-full bg-wukirsari-sage text-wukirsari-primary text-xs font-bold">
+                        {{ $package->category_badge }}
+                    </span>
+                    @endif
+
+                    <div class="space-y-1">
+                        <h2 class="text-xl font-extrabold text-merapiText-primary font-display">
+                            {{ $package->name }}
+                        </h2>
+                        <div class="flex items-baseline gap-1.5 pt-1 tabular-nums">
+                            <span class="text-3xl font-extrabold text-merapiText-primary font-display">
+                                {{ $package->formatted_price }}
+                            </span>
+                            <span class="text-sm font-medium text-merapiText-secondary">/ jeep</span>
+                        </div>
+                    </div>
+
+                    <div class="py-4 border-y border-wukirsari-border space-y-2.5 text-sm text-merapiText-secondary tabular-nums">
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center gap-2">
+                                <x-icon name="clock" class="w-4 h-4 text-wukirsari-primary shrink-0" />
+                                <span>Durasi Trip</span>
+                            </span>
+                            <span class="font-semibold text-merapiText-primary">{{ $package->effective_duration_text }}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center gap-2">
+                                <x-icon name="users" class="w-4 h-4 text-wukirsari-primary shrink-0" />
+                                <span>Kapasitas</span>
+                            </span>
+                            <span class="font-semibold text-merapiText-primary">Max 4 orang</span>
+                        </div>
+                    </div>
+
+                    <a href="{{ route('booking.create', ['package' => $package->slug]) }}" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-sm font-bold shadow-md shadow-wukirsari-primary/20 transition-all active:scale-95">
+                        <span>Booking Sekarang</span>
+                        <x-icon name="arrow-right" class="w-4 h-4 shrink-0" />
+                    </a>
+                </div>
+            </aside>
+
         </div>
 
         <!-- SECTION ULASAN WISATAWAN UNTUK PAKET INI -->
@@ -334,7 +337,8 @@
 
                 <div class="flex flex-wrap items-center gap-3">
                     <a href="{{ route('reviews.index', ['package' => $package->slug]) }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-wukirsari-border hover:border-wukirsari-primary text-merapiText-primary hover:text-wukirsari-primary text-xs font-semibold shadow-xs transition-all">
-                        <span>Lihat Semua Ulasan →</span>
+                        <span>Lihat Semua Ulasan</span>
+                        <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                     </a>
                     @guest
                     <a href="{{ route('login', ['redirect' => url()->current() . '#tulis-ulasan']) }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-wukirsari-sage text-wukirsari-primary hover:bg-wukirsari-primary hover:text-white text-xs font-bold transition-all">
@@ -415,7 +419,8 @@
                     </p>
                     <div class="pt-2">
                         <a href="{{ route('reviews.index') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-wukirsari-primary text-white text-xs font-bold hover:bg-wukirsari-hover transition-all">
-                            <span>Lihat Semua Review Wisatawan Lainnya →</span>
+                            <span>Lihat Semua Review Wisatawan Lainnya</span>
+                            <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                         </a>
                     </div>
                 </div>
@@ -503,8 +508,9 @@
                         @enderror
                     </div>
 
-                    <button type="submit" id="btnPkgReviewSubmit" class="px-6 py-2.5 rounded-full bg-wukirsari-primary text-white text-xs font-bold hover:bg-wukirsari-hover transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
-                        <span>{{ $myExistingReview ? 'Perbarui Ulasan Paket Ini →' : 'Kirim Ulasan Paket Ini →' }}</span>
+                    <button type="submit" id="btnPkgReviewSubmit" class="px-6 py-2.5 rounded-full bg-wukirsari-primary text-white text-xs font-bold hover:bg-wukirsari-hover transition-all shadow-sm inline-flex items-center gap-1.5 cursor-pointer">
+                        <span>{{ $myExistingReview ? 'Perbarui Ulasan Paket Ini' : 'Kirim Ulasan Paket Ini' }}</span>
+                        <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                     </button>
                 </form>
 
@@ -574,12 +580,13 @@
         <!-- REKOMENDASI PAKET LAINNYA -->
         @if(isset($otherPackages) && $otherPackages->count() > 0)
         <div class="pt-8 space-y-6">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                     <h3 class="text-xl sm:text-2xl font-extrabold text-merapiText-primary font-display">Paket Wisata Lainnya</h3>
                 </div>
-                <a href="{{ route('home') }}#paket" class="text-xs sm:text-sm font-semibold text-wukirsari-primary hover:text-wukirsari-hover transition-colors">
-                    Lihat Paket Lainnya di Beranda →
+                <a href="{{ route('home') }}#paket" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-wukirsari-primary hover:text-wukirsari-hover transition-colors">
+                    <span>Lihat Paket Lainnya di Beranda</span>
+                    <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                 </a>
             </div>
 
@@ -587,7 +594,7 @@
                 @foreach($otherPackages as $other)
                 <div class="bg-white rounded-3xl overflow-hidden border border-wukirsari-border shadow-xs hover:shadow-lg transition-all p-5 flex flex-col justify-between space-y-4">
                     <div class="space-y-2">
-                        <div class="relative aspect-[16/10] rounded-lg overflow-hidden bg-slate-100">
+                        <div class="relative aspect-[16/10] rounded-lg overflow-hidden bg-wukirsari-sage">
                             <img src="{{ $other->cover_image }}" alt="{{ $other->name }}" class="w-full h-full object-cover">
                             <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-wukirsari-primary text-white text-[10px] font-bold tabular-nums">
                                 {{ $other->destinations_count }} Destinasi
@@ -598,15 +605,15 @@
                         </h4>
                         <div class="flex items-center gap-3 text-xs text-merapiText-secondary tabular-nums">
                             <span>{{ $other->effective_duration_text }}</span>
-                            <span>•</span>
+                            <span aria-hidden="true">•</span>
                             <span>Max 4 orang</span>
                         </div>
                     </div>
 
                     <div class="pt-3 border-t border-wukirsari-border flex items-center justify-between">
-                        <div>
-                            
-                            <span class="text-base font-bold text-merapiText-primary font-display tabular-nums">{{ $other->formatted_price }}</span>
+                        <div class="flex items-baseline gap-1 tabular-nums">
+                            <span class="text-base font-bold text-merapiText-primary font-display">{{ $other->formatted_price }}</span>
+                            <span class="text-xs font-medium text-merapiText-secondary">/ jeep</span>
                         </div>
                         <a href="{{ route('packages.show', $other->slug) }}" class="px-4 py-2 rounded-full border border-wukirsari-border hover:border-wukirsari-primary text-merapiText-primary hover:text-wukirsari-primary text-xs font-semibold transition-all">
                             Detail
@@ -618,6 +625,23 @@
         </div>
         @endif
 
+    </div>
+</div>
+
+<!-- STICKY BOTTOM BAR MOBILE (<1024px) -->
+<div class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-wukirsari-border px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+        <div class="min-w-0 tabular-nums">
+            <span class="block text-[11px] font-medium text-merapiText-secondary truncate">{{ $package->name }}</span>
+            <div class="flex items-baseline gap-1">
+                <span class="text-lg font-extrabold text-merapiText-primary font-display">{{ $package->formatted_price }}</span>
+                <span class="text-xs font-medium text-merapiText-secondary">/ jeep</span>
+            </div>
+        </div>
+        <a href="{{ route('booking.create', ['package' => $package->slug]) }}" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs sm:text-sm font-bold shadow-md transition-all active:scale-95">
+            <span>Booking Sekarang</span>
+            <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
+        </a>
     </div>
 </div>
 

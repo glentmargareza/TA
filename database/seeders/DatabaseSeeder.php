@@ -279,7 +279,7 @@ class DatabaseSeeder extends Seeder
         $wisatawan = \App\Models\User::updateOrCreate(
             ['email' => 'user@gmail.com'],
             [
-                'name' => 'Budi Santoso (Wisatawan)',
+                'name' => 'Budi Santoso',
                 'password' => \Illuminate\Support\Facades\Hash::make('user123'),
                 'role' => 'user',
                 'phone' => '089876543210',

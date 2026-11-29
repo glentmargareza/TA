@@ -31,7 +31,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-wukirsari-sage selection:text-wukirsari-primary pb-20 md:pb-0 overflow-x-clip w-full max-w-full relative">
+<body class="min-h-screen flex flex-col selection:bg-wukirsari-sage selection:text-wukirsari-primary overflow-x-clip w-full max-w-full relative">
 
     <!-- NAVBAR HEADER -->
     @hasSection('header')
@@ -351,7 +351,7 @@
     @hasSection('footer')
         @yield('footer')
     @else
-    <footer id="kontak" class="bg-wukirsari-dark text-white/80 pt-14 sm:pt-16 pb-24 md:pb-12 border-t border-wukirsari-primary/40 relative overflow-hidden select-none mt-auto w-full max-w-full">
+    <footer id="kontak" class="bg-wukirsari-dark text-white/80 pt-14 sm:pt-16 pb-24 lg:pb-12 border-t border-wukirsari-primary/40 relative overflow-hidden select-none mt-auto w-full max-w-full">
         
         <!-- Ambient Background Lights & Decorative SVGs wrapped in overflow-hidden container -->
         <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
@@ -516,13 +516,13 @@
             </div>
 
             <!-- 3. BOTTOM COPYRIGHT & LEGAL BAR -->
-            <div class="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs text-white/60 gap-3">
-                <p class="tabular-nums">© 2025 <span class="text-white font-medium">Jeep Wukirsari Adventure Tour</span>. Seluruh hak cipta dilindungi.</p>
-                <div class="flex items-center gap-4 text-white/60">
+            <div class="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs text-white/60 gap-3 text-center md:text-left">
+                <p class="tabular-nums">© {{ date('Y') }} <span class="text-white font-medium">Jeep Wukirsari Adventure Tour</span>. Seluruh hak cipta dilindungi.</p>
+                <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-white/60">
                     <a href="{{ route('terms') }}" class="hover:text-emerald-300 transition-colors">Syarat & Ketentuan</a>
-                    <span class="text-white/20">•</span>
+                    <span class="hidden sm:inline text-white/20" aria-hidden="true">•</span>
                     <a href="{{ route('privacy') }}" class="hover:text-emerald-300 transition-colors">Kebijakan Privasi</a>
-                    <span class="text-white/20">•</span>
+                    <span class="hidden sm:inline text-white/20" aria-hidden="true">•</span>
                     <a href="https://wa.me/+6281228677843" target="_blank" class="hover:text-emerald-300 transition-colors">Pusat Bantuan</a>
                 </div>
             </div>

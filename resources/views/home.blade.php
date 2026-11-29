@@ -36,7 +36,7 @@
         </div>
 
         <!-- MAIN HERO CONTENT CONTAINER (Perfect Vertical Centering & No Cutoff) -->
-        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-12 lg:pt-14 pb-5 sm:pb-8 w-full max-w-full flex flex-col justify-between min-h-[560px] sm:min-h-[640px] lg:min-h-[700px] lg:max-h-[800px] overflow-hidden">
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-12 lg:pt-14 pb-5 sm:pb-8 w-full flex flex-col justify-between min-h-[560px] sm:min-h-[640px] lg:min-h-[700px] lg:max-h-[800px] overflow-hidden">
             
             <!-- Headline & CTA Area -->
             <div class="max-w-2xl mt-1 sm:mt-6 space-y-3 sm:space-y-5">
@@ -84,12 +84,12 @@
 
                 <!-- 2 Modern Action Buttons Responsive Row on Mobile -->
                 <div class="pt-1.5 sm:pt-4 flex flex-row items-center gap-2.5 sm:gap-4 w-full sm:w-auto">
-                    <a href="{{ route('booking.create') }}" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-8 py-3 sm:py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold border border-emerald-400/40 shadow-xl shadow-black/30 hover:scale-[1.02] active:scale-95 transition-all text-center">
+                    <a href="{{ route('booking.create') }}" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-8 py-3 sm:py-3.5 rounded-full bg-sunrise-gold hover:bg-sunrise-amber text-wukirsari-dark text-xs sm:text-sm font-bold border border-sunrise-amber/40 shadow-xl shadow-black/30 hover:scale-[1.02] active:scale-95 transition-all text-center">
                         <span>Booking Sekarang</span>
-                        <svg class="w-3.5 h-3.5 text-emerald-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        <x-icon name="arrow-right" class="w-3.5 h-3.5 text-wukirsari-dark shrink-0" />
                     </a>
 
-                    <a href="#paket" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#091D10]/65 hover:bg-[#142B16] backdrop-blur-md border border-emerald-400/35 hover:border-emerald-300 text-white text-xs sm:text-sm font-semibold shadow-lg transition-all active:scale-95 text-center">
+                    <a href="#paket" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-7 py-3 sm:py-3.5 rounded-full bg-wukirsari-dark/70 hover:bg-wukirsari-dark backdrop-blur-md border border-white/30 hover:border-white/50 text-white text-xs sm:text-sm font-semibold shadow-lg transition-all active:scale-95 text-center">
                         <span>Jelajahi Paket</span>
                     </a>
                 </div>
@@ -338,23 +338,23 @@
     </section>
 
     <!-- 3. PAKET WISATA POPULER (DARI DATABASE MYSQL) -->
-    <section id="paket" class="py-12 sm:py-16 lg:py-20 bg-[#F8F9F5]">
+    <section id="paket" class="py-12 sm:py-16 lg:py-20 bg-wukirsari-cream">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4">
                 <div>
-                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#142B16] font-display leading-tight">Paket Wisata Populer</h2>
-                    <p class="text-[#5E7264] text-xs sm:text-base mt-1.5 max-w-xl">Pilihan terbaik untuk pengalaman tak terlupakan di setiap perjalanan.</p>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-merapiText-primary font-display leading-tight">Paket Wisata Populer</h2>
+                    <p class="text-merapiText-secondary text-xs sm:text-base mt-1.5 max-w-xl">Pilihan terbaik untuk pengalaman tak terlupakan di setiap perjalanan.</p>
                 </div>
             </div>
 
-            <!-- Loop Paket dari Model Package Database -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            <!-- Loop Paket dari Model Package Database (Carousel di mobile <=640px, Grid 3+2 terpusat di desktop) -->
+            <div class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:flex-wrap sm:justify-center sm:gap-6 lg:gap-8 items-stretch">
                 @foreach($packages as $pkg)
-                <div class="bg-white rounded-3xl overflow-hidden border border-wukirsari-border shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col group">
-                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                <div class="w-[85vw] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4rem)/3)] shrink-0 sm:shrink snap-center bg-white rounded-3xl overflow-hidden border border-wukirsari-border shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col group">
+                    <div class="relative aspect-[16/10] overflow-hidden bg-wukirsari-sage">
                         <img src="{{ $pkg->cover_image }}" alt="{{ $pkg->name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         @if($loop->first || $pkg->category_badge)
-                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#1E3F20] text-white text-[11px] font-semibold shadow-md">
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-wukirsari-primary text-white text-[11px] font-semibold shadow-md">
                             {{ $pkg->category_badge ?? 'Paling Populer' }}
                         </span>
                         @endif
@@ -386,14 +386,14 @@
                                 <span class="text-xl sm:text-2xl font-extrabold text-merapiText-primary font-display tabular-nums">
                                     Rp {{ number_format($pkg->price_per_jeep, 0, ',', '.') }}
                                 </span>
-                                <span class="text-xs text-merapiText-secondary font-medium">/ Jeep</span>
+                                <span class="text-xs text-merapiText-secondary font-medium">/ jeep</span>
                             </div>
 
                             <div class="grid grid-cols-2 gap-2.5">
                                 <a href="{{ route('packages.show', $pkg->slug) }}" class="py-2.5 px-3 rounded-full border border-wukirsari-border text-merapiText-primary hover:border-wukirsari-primary hover:text-wukirsari-primary text-xs font-semibold text-center transition-all">
                                     Lihat Detail
                                 </a>
-                                <a href="{{ route('booking.create', ['package' => $pkg->slug]) }}" class="py-2.5 px-3 rounded-full bg-[#1E3F20] hover:bg-[#285736] text-white text-xs font-semibold text-center transition-all shadow-sm">
+                                <a href="{{ route('booking.create', ['package' => $pkg->slug]) }}" class="py-2.5 px-3 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-semibold text-center transition-all shadow-sm">
                                     Booking Sekarang
                                 </a>
                             </div>
@@ -694,7 +694,7 @@
                                 </h2>
                             </div>
 
-                            <p class="text-white/85 text-xs sm:text-sm leading-relaxed max-w-sm font-normal">
+                            <p class="text-white/95 text-[13px] sm:text-sm leading-relaxed max-w-sm font-normal">
                                 Kami berkomitmen memberikan pengalaman terbaik untuk setiap perjalanan Anda. Dengan pelayanan profesional, fasilitas lengkap dan rute yang aman, liburan Anda akan menjadi lebih berkesan.
                             </p>
                         </div>
@@ -704,28 +704,28 @@
                             <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-3.5 xl:gap-4 items-stretch">
                                 
                                 <!-- Card 1: Harga Transparan -->
-                                <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md rounded-2xl p-3 sm:p-5 border border-white/20 shadow-lg shadow-black/20 transition-all duration-300 flex flex-col items-center text-center justify-center min-h-[140px] sm:min-h-[195px] group">
-                                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center text-[#142B16] shadow-md group-hover:scale-105 transition-transform shrink-0 mb-2 sm:mb-3.5">
-                                        <svg class="w-5 h-5 text-[#142B16]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/20 shadow-lg shadow-black/20 transition-all duration-300 flex flex-col items-center text-center justify-start pt-5 sm:pt-7 min-h-[165px] sm:min-h-[205px] group">
+                                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center text-wukirsari-dark shadow-md group-hover:scale-105 transition-transform shrink-0 mb-3 sm:mb-4">
+                                        <svg class="w-5 h-5 text-wukirsari-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                                         </svg>
                                     </div>
                                     <div class="w-full">
-                                        <div class="min-h-[2rem] sm:h-9 flex items-center justify-center mb-0.5 sm:mb-1">
-                                            <h4 class="text-xs sm:text-sm font-extrabold text-white font-display leading-tight">
+                                        <div class="min-h-[2.5rem] sm:min-h-[3rem] flex items-center justify-center mb-1">
+                                            <h4 class="text-sm sm:text-base font-extrabold text-white font-display leading-tight">
                                                 Harga Transparan
                                             </h4>
                                         </div>
-                                        <p class="text-[10px] sm:text-xs text-white/75 font-normal leading-tight">
+                                        <p class="text-[13px] sm:text-sm text-white/95 font-normal leading-snug">
                                             Tanpa biaya tersembunyi
                                         </p>
                                     </div>
                                 </div>
 
                                 <!-- Card 2: Pelayanan Ramah -->
-                                <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md rounded-2xl p-3 sm:p-5 border border-white/20 shadow-lg shadow-black/20 transition-all duration-300 flex flex-col items-center text-center justify-center min-h-[140px] sm:min-h-[195px] group">
-                                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center text-[#142B16] shadow-md group-hover:scale-105 transition-transform shrink-0 mb-2 sm:mb-3.5">
-                                        <svg class="w-5 h-5 text-[#142B16]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/20 shadow-lg shadow-black/20 transition-all duration-300 flex flex-col items-center text-center justify-start pt-5 sm:pt-7 min-h-[165px] sm:min-h-[205px] group">
+                                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center text-wukirsari-dark shadow-md group-hover:scale-105 transition-transform shrink-0 mb-3 sm:mb-4">
+                                        <svg class="w-5 h-5 text-wukirsari-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 14a4 4 0 00-8 0v2h8v-2z" />
                                             <circle cx="12" cy="8" r="3" stroke-width="2" />
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 00-14 0" />
@@ -733,50 +733,50 @@
                                         </svg>
                                     </div>
                                     <div class="w-full">
-                                        <div class="min-h-[2rem] sm:h-9 flex items-center justify-center mb-0.5 sm:mb-1">
-                                            <h4 class="text-xs sm:text-sm font-extrabold text-white font-display leading-tight">
+                                        <div class="min-h-[2.5rem] sm:min-h-[3rem] flex items-center justify-center mb-1">
+                                            <h4 class="text-sm sm:text-base font-extrabold text-white font-display leading-tight">
                                                 Pelayanan Ramah
                                             </h4>
                                         </div>
-                                        <p class="text-[10px] sm:text-xs text-white/75 font-normal leading-tight tabular-nums">
+                                        <p class="text-[13px] sm:text-sm text-white/95 font-normal leading-snug tabular-nums">
                                             Siap membantu 24 jam
                                         </p>
                                     </div>
                                 </div>
 
                                 <!-- Card 3: Jalur Aman -->
-                                <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md rounded-2xl p-3 sm:p-5 border border-white/20 shadow-lg shadow-black/20 transition-all duration-300 flex flex-col items-center text-center justify-center min-h-[140px] sm:min-h-[195px] group">
-                                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center text-[#142B16] shadow-md group-hover:scale-105 transition-transform shrink-0 mb-2 sm:mb-3.5">
-                                        <svg class="w-5 h-5 text-[#142B16]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/20 shadow-lg shadow-black/20 transition-all duration-300 flex flex-col items-center text-center justify-start pt-5 sm:pt-7 min-h-[165px] sm:min-h-[205px] group">
+                                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center text-wukirsari-dark shadow-md group-hover:scale-105 transition-transform shrink-0 mb-3 sm:mb-4">
+                                        <svg class="w-5 h-5 text-wukirsari-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
                                         </svg>
                                     </div>
                                     <div class="w-full">
-                                        <div class="min-h-[2rem] sm:h-9 flex items-center justify-center mb-0.5 sm:mb-1">
-                                            <h4 class="text-xs sm:text-sm font-extrabold text-white font-display leading-tight">
+                                        <div class="min-h-[2.5rem] sm:min-h-[3rem] flex items-center justify-center mb-1">
+                                            <h4 class="text-sm sm:text-base font-extrabold text-white font-display leading-tight">
                                                 Jalur Aman
                                             </h4>
                                         </div>
-                                        <p class="text-[10px] sm:text-xs text-white/75 font-normal leading-tight">
+                                        <p class="text-[13px] sm:text-sm text-white/95 font-normal leading-snug">
                                             Dipilih sesuai kondisi
                                         </p>
                                     </div>
                                 </div>
 
                                 <!-- Card 4: Pengalaman Terbaik -->
-                                <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md rounded-2xl p-3 sm:p-5 border border-white/20 shadow-lg shadow-black/20 transition-all duration-300 flex flex-col items-center text-center justify-center min-h-[140px] sm:min-h-[195px] group">
-                                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center text-[#142B16] shadow-md group-hover:scale-105 transition-transform shrink-0 mb-2 sm:mb-3.5">
-                                        <svg class="w-5 h-5 text-[#142B16]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/20 shadow-lg shadow-black/20 transition-all duration-300 flex flex-col items-center text-center justify-start pt-5 sm:pt-7 min-h-[165px] sm:min-h-[205px] group">
+                                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center text-wukirsari-dark shadow-md group-hover:scale-105 transition-transform shrink-0 mb-3 sm:mb-4">
+                                        <svg class="w-5 h-5 text-wukirsari-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
                                         </svg>
                                     </div>
                                     <div class="w-full">
-                                        <div class="min-h-[2rem] sm:h-9 flex items-center justify-center mb-0.5 sm:mb-1">
-                                            <h4 class="text-xs sm:text-sm font-extrabold text-white font-display leading-tight">
+                                        <div class="min-h-[2.5rem] sm:min-h-[3rem] flex items-center justify-center mb-1">
+                                            <h4 class="text-sm sm:text-base font-extrabold text-white font-display leading-tight">
                                                 Pengalaman Terbaik
                                             </h4>
                                         </div>
-                                        <p class="text-[10px] sm:text-xs text-white/75 font-normal leading-tight">
+                                        <p class="text-[13px] sm:text-sm text-white/95 font-normal leading-snug">
                                             Banyak review positif
                                         </p>
                                     </div>
@@ -846,8 +846,14 @@
             @endphp
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
                 @foreach($galleryPhotos as $gPhoto)
-                <div class="rounded-2xl overflow-hidden shadow-xs border border-wukirsari-border group relative aspect-[16/11] bg-slate-100 {{ $loop->last ? 'col-span-2 sm:col-span-1 aspect-[21/9] sm:aspect-[16/11]' : '' }}">
-                    <img src="{{ $gPhoto['src'] }}" alt="{{ $gPhoto['caption'] }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="rounded-2xl overflow-hidden shadow-xs border border-wukirsari-border group relative aspect-[16/11] bg-wukirsari-sage {{ $loop->last ? 'col-span-2 sm:col-span-1 aspect-[21/9] sm:aspect-[16/11]' : '' }}">
+                    <img src="{{ $gPhoto['src'] }}"
+                         alt="{{ $gPhoto['caption'] }}"
+                         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="hidden absolute inset-0 bg-wukirsari-sage flex flex-col items-center justify-center gap-1.5 text-wukirsari-primary/60 p-3 text-center">
+                        <x-icon name="photo" class="w-8 h-8 shrink-0" />
+                    </div>
                     @if(!empty($gPhoto['caption']))
                     <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
                         <p class="text-white text-[11px] font-semibold truncate">{{ $gPhoto['caption'] }}</p>
@@ -980,14 +986,14 @@
             </div>
 
             <!-- Link to Full Reviews / Form -->
-            <div class="text-center pt-2 flex items-center justify-center gap-3 sm:gap-4 flex-wrap">
-                <a href="{{ route('reviews.index') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-emerald-800 transition-colors">
+            <div class="text-center pt-2 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+                <a href="{{ route('reviews.index') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-merapiText-secondary hover:text-wukirsari-primary transition-colors">
                     <span>Lihat Semua Ulasan Wisatawan</span>
-                    <x-icon name="arrow-right" class="w-3.5 h-3.5" />
+                    <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                 </a>
-                <span class="text-slate-300">•</span>
+                <span class="hidden sm:inline text-wukirsari-border" aria-hidden="true">•</span>
                 <a href="{{ route('reviews.index', ['action' => 'write']) }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-wukirsari-primary hover:text-wukirsari-hover transition-colors">
-                    <x-icon name="pencil" class="w-3.5 h-3.5 text-wukirsari-primary" />
+                    <x-icon name="pencil" class="w-3.5 h-3.5 text-wukirsari-primary shrink-0" />
                     <span>Tulis Testimoni Anda</span>
                 </a>
             </div>
