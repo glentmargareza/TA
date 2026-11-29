@@ -433,7 +433,7 @@
                                 <div class="flex items-center justify-between">
                                     <span class="font-bold text-amber-950">Layanan Antar-Jemput (Pickup Hotel / Alamat)</span>
                                     <a id="detail_pickup_maps_btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden font-semibold text-emerald-700 hover:text-emerald-900 text-xs hover:underline">
-                                        Buka Google Maps &rarr;
+                                        <span class="inline-flex items-center gap-1">Buka Google Maps <x-icon name="arrow-right" class="w-3 h-3 shrink-0" /></span>
                                     </a>
                                 </div>
                                 <p class="text-slate-700">
@@ -446,7 +446,7 @@
                                 <div class="flex items-center justify-between">
                                     <span class="font-bold text-slate-900">Datang Sendiri ke Basecamp Paguyuban</span>
                                     <a href="https://maps.google.com/?q=Basecamp+Jeep+Wukirsari+Adventure+Cangkringan+Sleman" target="_blank" rel="noopener noreferrer" class="font-semibold text-emerald-700 hover:text-emerald-900 text-xs hover:underline">
-                                        Buka Rute Basecamp &rarr;
+                                        <span class="inline-flex items-center gap-1">Buka Rute Basecamp <x-icon name="arrow-right" class="w-3 h-3 shrink-0" /></span>
                                     </a>
                                 </div>
                                 <p class="text-slate-500">

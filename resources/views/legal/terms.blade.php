@@ -3,19 +3,20 @@
 @section('title', 'Syarat dan Ketentuan | Jeep Wukirsari Adventure Tour')
 
 @section('content')
-<div class="bg-slate-50 py-12 sm:py-16">
+<div class="bg-wukirsari-cream py-12 sm:py-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Breadcrumb & Header -->
         <div class="mb-8 text-center sm:text-left">
-            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-900 mb-3">
-                <span>&larr;</span> Kembali ke Beranda
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-wukirsari-primary hover:text-wukirsari-hover mb-3">
+                <x-icon name="arrow-left" class="w-3.5 h-3.5 shrink-0" />
+                <span>Kembali ke Beranda</span>
             </a>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Syarat & Ketentuan Layanan</h1>
-            <p class="text-slate-500 text-xs sm:text-sm mt-1">Terakhir diperbarui: 11 November 2026 | Paguyuban Jeep Wisata Wukirsari</p>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-merapiText-primary tracking-tight">Syarat & Ketentuan Layanan</h1>
+            <p class="text-merapiText-secondary text-xs sm:text-sm mt-1">Terakhir diperbarui: 11 November 2026 | Paguyuban Jeep Wisata Wukirsari</p>
         </div>
 
-        <div class="bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-xs space-y-8 text-slate-700 text-sm leading-relaxed">
+        <div class="bg-white p-6 sm:p-10 rounded-3xl border border-wukirsari-border shadow-xs space-y-8 text-merapiText-secondary text-sm leading-relaxed">
             
             <!-- 1. Ketentuan Umum -->
             <section class="space-y-3">

@@ -57,7 +57,7 @@
                 </svg>
                 <span>Unduh CSV</span>
             </a>
-            <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-700 via-[#183c21] to-[#102b17] hover:from-emerald-600 hover:to-[#183c21] text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer active:scale-95">
+            <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer active:scale-95">
                 <x-icon name="printer" class="w-4 h-4" />
                 <span>Cetak Laporan</span>
             </button>
@@ -1199,7 +1199,7 @@
                                 boxHeight: 12,
                                 usePointStyle: true,
                                 font: {
-                                    family: 'Inter',
+                                    family: 'Plus Jakarta Sans',
                                     size: 11,
                                     weight: '600'
                                 }
@@ -1208,12 +1208,12 @@
                         tooltip: {
                             backgroundColor: 'rgba(15, 23, 42, 0.95)',
                             titleFont: {
-                                family: 'Inter',
+                                family: 'Plus Jakarta Sans',
                                 size: 12,
                                 weight: 'bold'
                             },
                             bodyFont: {
-                                family: 'Inter',
+                                family: 'Plus Jakarta Sans',
                                 size: 12
                             },
                             padding: 10,
@@ -1233,7 +1233,7 @@
                             },
                             ticks: {
                                 font: {
-                                    family: 'Inter',
+                                    family: 'Plus Jakarta Sans',
                                     size: 10,
                                     weight: '500'
                                 },
@@ -1250,7 +1250,7 @@
                             },
                             ticks: {
                                 font: {
-                                    family: 'Inter',
+                                    family: 'Plus Jakarta Sans',
                                     size: 10
                                 },
                                 color: '#64748B',

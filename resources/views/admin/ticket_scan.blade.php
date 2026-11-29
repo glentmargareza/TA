@@ -22,7 +22,7 @@
                 <h2 class="text-xl font-black text-slate-900 mb-2">Tiket Tidak Ditemukan</h2>
                 <p class="text-sm text-slate-500 mb-2">Kode booking <strong class="font-bold text-slate-700">{{ strtoupper($code) }}</strong> tidak ditemukan dalam sistem.</p>
                 <p class="text-xs text-slate-400 mb-8">QR Code mungkin tidak valid atau booking telah dihapus dari sistem.</p>
-                <a href="{{ route('admin.bookings') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#143B1E] hover:bg-[#0D2714] text-white text-sm font-bold transition-all shadow-sm">
+                <a href="{{ route('admin.bookings') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-dark text-white text-sm font-bold transition-all shadow-sm">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                     Kembali ke Manajemen Booking
                 </a>
@@ -64,7 +64,7 @@
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                     <div class="px-5 py-4 border-b border-slate-100 bg-slate-50">
                         <h2 class="text-sm font-black text-slate-800 flex items-center gap-2">
-                            <svg class="w-4 h-4 text-[#143B1E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                            <svg class="w-4 h-4 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                             Informasi Pemesan
                         </h2>
                     </div>
@@ -79,7 +79,7 @@
                         </div>
                         <div>
                             <span class="text-xs text-slate-400 block mb-0.5">Kode Booking</span>
-                            <span class="font-mono font-bold text-[#143B1E]">{{ $booking->booking_code }}</span>
+                            <span class="font-mono font-bold text-wukirsari-primary">{{ $booking->booking_code }}</span>
                         </div>
                         <div>
                             <span class="text-xs text-slate-400 block mb-0.5">Tanggal Booking</span>
@@ -92,7 +92,7 @@
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                     <div class="px-5 py-4 border-b border-slate-100 bg-slate-50">
                         <h2 class="text-sm font-black text-slate-800 flex items-center gap-2">
-                            <svg class="w-4 h-4 text-[#143B1E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <svg class="w-4 h-4 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                             Detail Trip
                         </h2>
                     </div>
@@ -133,7 +133,7 @@
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                     <div class="px-5 py-4 border-b border-slate-100 bg-slate-50">
                         <h2 class="text-sm font-black text-slate-800 flex items-center gap-2">
-                            <svg class="w-4 h-4 text-[#143B1E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                            <svg class="w-4 h-4 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                             Ringkasan Pembayaran
                         </h2>
                     </div>
@@ -227,7 +227,7 @@
                         data-confirm-text="Ya, Pelunasan Diterima"
                     >
                         @csrf
-                        <button type="submit" class="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#143B1E] hover:bg-[#0D2714] text-white font-black text-sm transition-all shadow-sm hover:shadow-md cursor-pointer">
+                        <button type="submit" class="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-dark text-white font-black text-sm transition-all shadow-sm hover:shadow-md cursor-pointer">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             Pelunasan Diterima — Rp{{ number_format($booking->remaining_amount, 0, ',', '.') }}
                         </button>

@@ -5,7 +5,7 @@
     </x-slot:head>
         
         <!-- TOP SCENIC HEADER BANNER (Matching Mockup with Bright Scenic Landscape) -->
-        <div class="relative bg-[#E8EFEA] border-b border-slate-200/80 shadow-xs z-30">
+        <div class="relative bg-wukirsari-sage border-b border-wukirsari-border shadow-xs z-30">
             <!-- Background Image with Soft Fade -->
             <div class="absolute inset-0 pointer-events-none overflow-hidden">
                 <img src="{{ $heroBg ?? asset('img/beranda.jpeg') }}" alt="Merapi" class="w-full h-full object-cover object-right opacity-45 mix-blend-multiply">
@@ -97,7 +97,7 @@
                             <div class="p-2.5 bg-slate-50 border-t border-slate-100 text-center">
                                 <a href="{{ route('admin.notifications') }}" onclick="toggleNotificationDropdown()" class="text-xs font-bold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1">
                                     <span>Lihat Semua Riwayat Aktivitas</span>
-                                    <span>&rarr;</span>
+                                    <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                                 </a>
                             </div>
                         </div>
@@ -314,7 +314,7 @@
                             </div>
                             <a href="{{ route('admin.armada') }}" class="text-xs font-semibold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1">
                                 <span>Lihat Detail</span>
-                                <span>&rarr;</span>
+                                <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                             </a>
                         </div>
 
@@ -377,7 +377,7 @@
                             </div>
                             <a href="{{ route('admin.bookings') }}" class="text-xs font-semibold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1">
                                 <span>Lihat Semua</span>
-                                <span>&rarr;</span>
+                                <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                             </a>
                         </div>
 
@@ -513,7 +513,7 @@
                             </div>
                             <a href="{{ route('admin.notifications') }}" class="text-xs font-semibold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1">
                                 <span>Lihat Semua</span>
-                                <span>&rarr;</span>
+                                <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                             </a>
                         </div>
 
@@ -647,7 +647,7 @@
                                 <div class="flex items-center justify-between">
                                     <span class="font-bold text-amber-950">Layanan Antar-Jemput (Pickup Hotel / Alamat)</span>
                                     <a id="detail_pickup_maps_btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden font-semibold text-emerald-700 hover:text-emerald-900 text-xs hover:underline">
-                                        Buka Google Maps &rarr;
+                                        <span class="inline-flex items-center gap-1">Buka Google Maps <x-icon name="arrow-right" class="w-3 h-3 shrink-0" /></span>
                                     </a>
                                 </div>
                                 <p class="text-slate-700">
@@ -660,7 +660,7 @@
                                 <div class="flex items-center justify-between">
                                     <span class="font-bold text-slate-900">Datang Sendiri ke Basecamp Paguyuban</span>
                                     <a href="https://maps.google.com/?q=Basecamp+Jeep+Wukirsari+Adventure+Cangkringan+Sleman" target="_blank" rel="noopener noreferrer" class="font-semibold text-emerald-700 hover:text-emerald-900 text-xs hover:underline">
-                                        Buka Rute Basecamp &rarr;
+                                        <span class="inline-flex items-center gap-1">Buka Rute Basecamp <x-icon name="arrow-right" class="w-3 h-3 shrink-0" /></span>
                                     </a>
                                 </div>
                                 <p class="text-slate-500">

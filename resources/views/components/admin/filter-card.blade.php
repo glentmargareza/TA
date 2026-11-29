@@ -43,7 +43,7 @@
 
                 @if(!isset($actions))
                 <div class="{{ $actionCols }}">
-                    <button type="submit" class="flex-1 py-2 sm:py-2.5 px-3.5 rounded-lg bg-gradient-to-r from-emerald-700 via-[#183c21] to-[#102b17] hover:from-emerald-600 hover:to-[#183c21] text-white text-xs font-bold transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <button type="submit" class="flex-1 py-2 sm:py-2.5 px-3.5 rounded-lg bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                         <x-icon :name="$submitIcon ?? 'search'" class="w-3.5 h-3.5 shrink-0" />
                         <span>{{ $submitLabel }}</span>
                     </button>
@@ -66,7 +66,7 @@
 
                 @if(!isset($actions))
                 <div class="flex items-center gap-2">
-                    <button type="submit" class="py-2 sm:py-2.5 px-4 rounded-lg bg-gradient-to-r from-emerald-700 via-[#183c21] to-[#102b17] hover:from-emerald-600 hover:to-[#183c21] text-white text-xs font-bold transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <button type="submit" class="py-2 sm:py-2.5 px-4 rounded-lg bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                         <x-icon :name="$submitIcon ?? 'search'" class="w-3.5 h-3.5 shrink-0" />
                         <span>{{ $submitLabel }}</span>
                     </button>

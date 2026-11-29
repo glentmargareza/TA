@@ -1,0 +1,65 @@
+<!-- Google Fonts: Plus Jakarta Sans (Body/UI), Outfit (Display/Heading), Playfair Display & Caveat (Aksen) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS CDN dengan Konfigurasi Token Resmi (DESIGN/STYLEGUIDE.md) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    wukirsari: {
+                        primary: '#1E3F20',    // Deep Forest Green (Tombol Utama & Brand)
+                        dark: '#142B16',       // Footer & Dark Container
+                        hover: '#265029',      // Hover State
+                        sage: '#E8EFE9',       // Background Fitur & Pill
+                        cream: '#F7F7F2',      // Warm Background Utama
+                        border: '#E2EAE3',     // Soft Border
+                    },
+                    merapiText: {
+                        primary: '#19231A',    // Judul & Teks Kontras Tinggi
+                        secondary: '#526054',  // Deskripsi & Caption
+                        muted: '#7E8E81',      // Sub-label & Placeholder
+                    },
+                    sunrise: {
+                        gold: '#F59E0B',       // Aksen Bintang & Golden Hour
+                        amber: '#D97706',
+                    },
+                },
+                fontFamily: {
+                    sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    display: ['"Outfit"', '"Plus Jakarta Sans"', 'sans-serif'],
+                    heading: ['"Outfit"', '"Plus Jakarta Sans"', 'sans-serif'],
+                    accent: ['"Playfair Display"', 'serif'],
+                    script: ['"Caveat"', 'cursive'],
+                },
+                borderRadius: {
+                    '2xl': '1rem',
+                    '3xl': '1.5rem',
+                    pill: '9999px',
+                },
+            },
+        },
+    };
+</script>
+
+<!-- Global Custom CSS (Scrollbar, Utilities) -->
+<link rel="stylesheet" href="{{ asset('css/custom.css') }}">
+
+<style>
+    body {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-display, h1, h2, h3, h4, h5, h6 {
+        font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+        letter-spacing: -0.015em;
+    }
+    .font-accent {
+        font-family: 'Playfair Display', serif;
+    }
+    .font-script {
+        font-family: 'Caveat', cursive;
+    }
+</style>

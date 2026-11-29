@@ -40,7 +40,7 @@
                 <x-icon name="calendar" class="w-4 h-4 text-emerald-700" />
                 <span>Daftar Booking</span>
             </a>
-            <a href="{{ route('admin.armada') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-700 via-[#183c21] to-[#102b17] hover:from-emerald-600 hover:to-[#183c21] text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer">
+            <a href="{{ route('admin.armada') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer">
                 <x-icon name="car" class="w-4 h-4" />
                 <span>Monitoring Armada</span>
             </a>
@@ -218,7 +218,7 @@
                     </div>
 
                     <!-- SOP Loket & Petunjuk Kasir -->
-                    <div class="bg-gradient-to-br from-emerald-950 via-[#143B1E] to-[#0D2714] text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-emerald-900/60">
+                    <div class="bg-gradient-to-br from-wukirsari-primary via-wukirsari-dark to-wukirsari-dark text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-wukirsari-hover/60">
                         <div class="flex items-center gap-2 mb-3">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                             <h4 class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider">SOP Loket Pelunasan</h4>
@@ -347,7 +347,7 @@
             <div class="relative transform overflow-hidden rounded-3xl bg-white text-left shadow-2xl transition-all sm:my-8 w-full max-w-lg border border-slate-100">
                 
                 <!-- Modal Header -->
-                <div class="px-6 py-5 bg-gradient-to-r from-slate-900 via-emerald-950 to-[#143B1E] text-white flex items-center justify-between">
+                <div class="px-6 py-5 bg-gradient-to-r from-wukirsari-dark to-wukirsari-primary text-white flex items-center justify-between">
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="text-xs font-bold text-emerald-300 font-mono tracking-wider uppercase">Verifikasi E-Tiket</span>

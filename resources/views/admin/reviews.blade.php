@@ -26,7 +26,7 @@
                 
                 <label class="cursor-pointer shrink-0">
                     <input type="radio" name="rating" value="" class="sr-only peer" {{ empty($rating) ? 'checked' : '' }}>
-                    <span class="px-3 py-1.5 rounded-xl text-xs font-semibold inline-block transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 peer-checked:bg-gradient-to-r peer-checked:from-emerald-700 peer-checked:to-[#102b17] peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold">
+                    <span class="px-3 py-1.5 rounded-xl text-xs font-semibold inline-block transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 peer-checked:bg-wukirsari-primary peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold">
                         Semua
                     </span>
                 </label>

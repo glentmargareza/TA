@@ -1,5 +1,5 @@
 <!-- Topbar Mobile (hanya tampil di HP) -->
-<header class="md:hidden sticky top-0 z-40 flex items-center justify-between h-14 px-4 bg-[#0E2C15] text-white border-b border-white/10 shadow-lg">
+<header class="md:hidden sticky top-0 z-40 flex items-center justify-between h-14 px-4 bg-wukirsari-dark text-white border-b border-white/10 shadow-lg">
     <div class="flex items-center gap-3">
         <button id="adminMenuOpen" type="button" aria-label="Buka menu navigasi" aria-controls="adminSidebar" aria-expanded="false"
                 class="p-2 -ml-2 rounded-lg hover:bg-white/10 active:bg-white/15 transition cursor-pointer">
@@ -34,7 +34,7 @@
 <aside id="adminSidebar"
        class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] h-[100dvh] -translate-x-full transition-transform duration-300 ease-out overflow-y-auto overflow-x-hidden
               md:sticky md:top-0 md:h-screen md:w-64 md:max-w-none md:translate-x-0 md:shrink-0 md:overflow-y-auto
-              bg-gradient-to-b from-[#143B1E] via-[#0E2C15] to-[#07180B] text-white p-5 flex flex-col justify-between shadow-2xl border-r border-[#1e4e2a]/80 select-none">
+              bg-gradient-to-b from-wukirsari-primary via-wukirsari-dark to-wukirsari-dark text-white p-5 flex flex-col justify-between shadow-2xl border-r border-wukirsari-hover/80 select-none">
 
     <!-- Tombol tutup (hanya di HP) -->
     <button id="adminMenuClose" type="button" aria-label="Tutup menu"
@@ -222,5 +222,3 @@
     window.matchMedia('(min-width: 768px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
 })();
 </script>
-
-@include('admin.partials.confirm-modal')

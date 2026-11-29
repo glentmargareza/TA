@@ -620,7 +620,7 @@ function renderInteractiveCalendar() {
     if (isPast) {
       btnClass += 'border-transparent bg-slate-100/60 text-slate-300 cursor-not-allowed';
     } else if (isSelected) {
-      btnClass += 'border-[#0c2314] bg-[#0c2314] text-white shadow-sm ring-2 ring-emerald-500 cursor-pointer';
+      btnClass += 'border-wukirsari-dark bg-wukirsari-dark text-white shadow-sm ring-2 ring-emerald-500 cursor-pointer';
     } else {
       btnClass += 'border-slate-200/90 bg-white hover:border-emerald-500 hover:bg-emerald-50/40 text-slate-800 cursor-pointer';
     }

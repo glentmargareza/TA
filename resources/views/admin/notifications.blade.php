@@ -9,7 +9,7 @@
             @if($unreadNotificationsCount > 0)
             <form id="markAllReadForm" action="{{ route('admin.notifications.markAllRead') }}" method="POST">
                 @csrf
-                <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-accent text-white text-xs font-semibold shadow-2xs transition-all cursor-pointer active:scale-95">
+                <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-semibold shadow-2xs transition-all cursor-pointer active:scale-95">
                     <x-icon name="check" class="w-4 h-4 shrink-0" />
                     <span>Tandai Semua Dibaca (<span id="markAllReadCount" class="tabular-nums">{{ $unreadNotificationsCount }}</span>)</span>
                 </button>
@@ -159,7 +159,7 @@
                                 // 1. Hanya kode booking (#WKR-xxxx) yang dijadikan chip link ke detail booking
                                 $formattedMessage = preg_replace_callback('/#(WKR-[A-Z0-9\-]+)/i', function ($m) {
                                     $url = e(route('admin.bookings', ['search' => $m[1]]));
-                                    return '<a href="' . $url . '" onclick="event.stopPropagation()" class="relative z-10 inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-wukirsari-light text-slate-800 hover:text-wukirsari-primary font-semibold text-xs tabular-nums border border-slate-200/90 transition-colors">#' . e($m[1]) . '</a>';
+                                    return '<a href="' . $url . '" onclick="event.stopPropagation()" class="relative z-10 inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-wukirsari-sage text-slate-800 hover:text-wukirsari-primary font-semibold text-xs tabular-nums border border-slate-200/90 transition-colors">#' . e($m[1]) . '</a>';
                                 }, $escapedMessage);
 
                                 // 2. Nomor unit (#24, #17, dll.) cukup bold biasa tanpa chip
@@ -169,7 +169,7 @@
                                 $formattedMessage = preg_replace('/Rp\s?[\d.,]+/', '<strong class="font-bold text-slate-900 tabular-nums">$0</strong>', $formattedMessage);
                             @endphp
 
-                            <div class="notification-row group relative px-4 py-3.5 sm:px-6 sm:py-4 flex items-start gap-3 sm:gap-4 transition-colors cursor-pointer {{ !$act->is_read ? 'bg-wukirsari-light/55 hover:bg-wukirsari-light/85' : 'bg-white hover:bg-slate-50/80' }}"
+                            <div class="notification-row group relative px-4 py-3.5 sm:px-6 sm:py-4 flex items-start gap-3 sm:gap-4 transition-colors cursor-pointer {{ !$act->is_read ? 'bg-wukirsari-sage/55 hover:bg-wukirsari-sage/85' : 'bg-white hover:bg-slate-50/80' }}"
                                  data-id="{{ $act->id }}"
                                  data-read="{{ $act->is_read ? '1' : '0' }}"
                                  data-mark-url="{{ route('admin.notifications.markRead', $act->id) }}"
@@ -192,7 +192,7 @@
                                     <div class="flex items-start justify-between gap-2 sm:gap-3">
                                         <div class="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 pt-0.5">
                                             @if(!$act->is_read)
-                                                <span class="unread-dot w-2 h-2 rounded-full bg-wukirsari-accent shrink-0" aria-label="Belum dibaca"></span>
+                                                <span class="unread-dot w-2 h-2 rounded-full wukirsari-primary" aria-label="Belum dibaca"></span>
                                             @endif
 
                                             <h3 class="notification-title text-sm leading-snug {{ !$act->is_read ? 'font-bold text-slate-900' : 'font-semibold text-slate-800' }}">
@@ -252,7 +252,7 @@
                         <x-slot:action>
                             <a href="{{ route('admin.notifications', ['type' => 'ALL']) }}"
                                data-ajax-filter="true"
-                               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-accent text-white text-xs font-semibold shadow-2xs transition-colors">
+                               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-semibold shadow-2xs transition-colors">
                                 <span>Lihat Semua Aktivitas</span>
                             </a>
                         </x-slot:action>
@@ -397,7 +397,7 @@
         function updateRowAsRead(row, unreadCount) {
             if (!row || row.dataset.read === '1') return;
             row.dataset.read = '1';
-            row.classList.remove('bg-wukirsari-light/55', 'hover:bg-wukirsari-light/85');
+            row.classList.remove('bg-wukirsari-sage/55', 'hover:bg-wukirsari-sage/85');
             row.classList.add('bg-white', 'hover:bg-slate-50/80');
 
             const dot = row.querySelector('.unread-dot');

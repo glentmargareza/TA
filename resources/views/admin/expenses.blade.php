@@ -10,7 +10,7 @@
                 <x-icon name="chart-bar" class="w-4 h-4 text-emerald-700" />
                 <span>Laporan Laba Rugi</span>
             </a>
-            <button type="button" onclick="openCreateExpenseModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-700 via-[#183c21] to-[#102b17] hover:from-emerald-600 hover:to-[#183c21] text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer active:scale-95">
+            <button type="button" onclick="openCreateExpenseModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer active:scale-95">
                 <x-icon name="plus" class="w-4 h-4" />
                 <span>Tambah Pengeluaran</span>
             </button>
@@ -132,7 +132,7 @@
                                 Reset Filter
                             </a>
                             @endif
-                            <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-700 via-[#183c21] to-[#102b17] hover:from-emerald-600 hover:to-[#183c21] text-white text-xs font-bold transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center gap-1.5">
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center gap-1.5">
                                 <x-icon name="search" class="w-3.5 h-3.5" />
                                 <span>Terapkan Filter</span>
                             </button>

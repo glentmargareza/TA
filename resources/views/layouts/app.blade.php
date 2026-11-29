@@ -6,54 +6,7 @@
     <title>@yield('title', 'Jeep Wukirsari Adventure Tour | Wisata Offroad Lereng Merapi')</title>
     <meta name="description" content="Jelajahi keindahan dan petualangan lereng Gunung Merapi bersama Jeep Wukirsari Adventure Tour. Reservasi online cepat, aman, dan bergaransi pengalaman terbaik.">
     
-    <!-- Google Fonts: Inter (Teks Utama Sangat Jelas & Nyaman Dibaca) & Poppins (Judul Modern) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400;1,600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS CDN dengan Konfigurasi Resmi Wukirsari -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        wukirsari: {
-                            primary: '#1E3F20',
-                            dark: '#142B16',
-                            hover: '#265029',
-                            sage: '#E8EFE9',
-                            cream: '#F7F7F2',
-                            border: '#E2EAE3',
-                        },
-                        merapiText: {
-                            primary: '#19231A',
-                            secondary: '#374151',
-                            muted: '#6B7280',
-                        },
-                        accent: {
-                            emerald: '#10B981',
-                            light: '#34D399',
-                            dark: '#059669',
-                        },
-                        sunrise: {
-                            gold: '#E8EFE9',
-                            amber: '#1E3F20',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Inter"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        display: ['"Poppins"', '"Inter"', 'sans-serif'],
-                        heading: ['"Poppins"', '"Inter"', 'sans-serif'],
-                        accent: ['"Playfair Display"', 'serif'],
-                        script: ['"Caveat"', 'cursive'],
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Global Custom CSS (Scrollbar, Utilities) -->
-    <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
+    @include('partials.design-tokens')
 
     <style>
         html {
@@ -63,9 +16,8 @@
             width: 100%;
         }
         body {
-            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: #F7F7F2;
-            color: #374151;
+            color: #526054;
             -webkit-tap-highlight-color: transparent;
             overflow-x: clip;
             max-width: 100vw;
@@ -77,10 +29,6 @@
             top: 0;
             z-index: 50;
         }
-        h1, h2, h3, h4, h5, h6 { 
-            font-family: 'Poppins', 'Inter', sans-serif; 
-            letter-spacing: -0.015em;
-        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-wukirsari-sage selection:text-wukirsari-primary pb-20 md:pb-0 overflow-x-clip w-full max-w-full relative">
@@ -89,7 +37,7 @@
     @hasSection('header')
         @yield('header')
     @else
-    <header id="mainNavbar" class="{{ request()->routeIs('home') ? 'sticky top-0 z-50 bg-[#0c2314]/95 backdrop-blur-md border-b border-emerald-900/60 text-white shadow-md transition-all' : 'sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-wukirsari-border text-merapiText-secondary shadow-xs transition-all' }}">
+    <header id="mainNavbar" class="{{ request()->routeIs('home') ? 'sticky top-0 z-50 bg-wukirsari-dark/95 backdrop-blur-md border-b border-wukirsari-primary/60 text-white shadow-md transition-all' : 'sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-wukirsari-border text-merapiText-secondary shadow-xs transition-all' }}">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20 gap-3 xl:gap-6">
                 
@@ -144,23 +92,23 @@
                         @if(Auth::user()->isAdmin())
                         <!-- Menu Khusus Admin (Image 2) -->
                         <div class="relative shrink-0">
-                            <button type="button" id="btnAuthAdmin" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EAF3EB] border border-[#C5DEC8] text-[#1E3F20] text-xs font-bold hover:bg-[#DDEEDE] transition-all cursor-pointer whitespace-nowrap shrink-0 shadow-xs">
-                                <span class="w-5 h-5 rounded-full bg-[#1E3F20] text-white flex items-center justify-center text-[10px] font-extrabold shrink-0">A</span>
+                            <button type="button" id="btnAuthAdmin" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-wukirsari-sage border border-wukirsari-border text-wukirsari-primary text-xs font-bold hover:bg-wukirsari-border/70 transition-all cursor-pointer whitespace-nowrap shrink-0 shadow-xs">
+                                <span class="w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center text-[10px] font-extrabold shrink-0">A</span>
                                 <span class="max-w-[80px] xl:max-w-[110px] truncate">{{ Auth::user()->name }}</span>
-                                <span class="text-[9px] px-1.5 py-0.5 rounded bg-[#1E3F20] text-white font-extrabold uppercase tracking-wider shrink-0">ADMIN</span>
-                                <svg class="w-3 h-3 text-[#1E3F20] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                <span class="text-[9px] px-1.5 py-0.5 rounded bg-wukirsari-primary text-white font-extrabold uppercase tracking-wider shrink-0">ADMIN</span>
+                                <svg class="w-3 h-3 text-wukirsari-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </button>
 
-                            <div id="menuAuthAdmin" class="app-dropdown-menu hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-gray-100 py-0 overflow-hidden transition-all z-50">
-                                <div class="px-4 py-2.5 border-b border-gray-100">
-                                    <p class="text-[10px] font-extrabold text-[#1E3F20] uppercase tracking-wider">PERAN: ADMINISTRATOR</p>
-                                    <p class="text-xs font-bold text-gray-900 truncate mt-0.5">{{ Auth::user()->name }}</p>
-                                    <p class="text-[11px] text-gray-500 truncate">{{ Auth::user()->email }}</p>
+                            <div id="menuAuthAdmin" class="app-dropdown-menu hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-wukirsari-border py-0 overflow-hidden transition-all z-50">
+                                <div class="px-4 py-2.5 border-b border-wukirsari-border">
+                                    <p class="text-[10px] font-extrabold text-wukirsari-primary uppercase tracking-wider">PERAN: ADMINISTRATOR</p>
+                                    <p class="text-xs font-bold text-merapiText-primary truncate mt-0.5">{{ Auth::user()->name }}</p>
+                                    <p class="text-[11px] text-merapiText-muted truncate">{{ Auth::user()->email }}</p>
                                 </div>
-                                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-gray-800 hover:bg-[#EAF3EB]/60 hover:text-[#1E3F20] transition-colors">
+                                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-merapiText-primary hover:bg-wukirsari-sage/60 hover:text-wukirsari-primary transition-colors">
                                     Dashboard
                                 </a>
-                                <a href="{{ route('home') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-gray-800 hover:bg-[#EAF3EB]/60 hover:text-[#1E3F20] transition-colors">
+                                <a href="{{ route('home') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-merapiText-primary hover:bg-wukirsari-sage/60 hover:text-wukirsari-primary transition-colors">
                                     Beranda
                                 </a>
                                 <div class="border-t border-gray-100">
@@ -181,22 +129,22 @@
                         @else
                         <!-- Menu Khusus Wisatawan / User -->
                         <div class="relative shrink-0">
-                            <button type="button" id="btnAuthUser" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EAF3EB] border border-[#C5DEC8] text-[#1E3F20] text-xs font-bold hover:bg-[#DDEEDE] transition-all cursor-pointer whitespace-nowrap shrink-0 shadow-xs">
-                                <span class="w-5 h-5 rounded-full bg-[#1E3F20] text-white flex items-center justify-center text-[10px] font-extrabold shrink-0">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</span>
+                            <button type="button" id="btnAuthUser" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-wukirsari-sage border border-wukirsari-border text-wukirsari-primary text-xs font-bold hover:bg-wukirsari-border/70 transition-all cursor-pointer whitespace-nowrap shrink-0 shadow-xs">
+                                <span class="w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center text-[10px] font-extrabold shrink-0">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</span>
                                 <span class="max-w-[80px] xl:max-w-[110px] truncate">{{ Auth::user()->name }}</span>
-                                <svg class="w-3 h-3 text-[#1E3F20] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                <svg class="w-3 h-3 text-wukirsari-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </button>
 
-                            <div id="menuAuthUser" class="app-dropdown-menu hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-gray-100 py-0 overflow-hidden transition-all z-50">
-                                <div class="px-4 py-2.5 border-b border-gray-100">
-                                    <p class="text-[10px] font-extrabold text-[#1E3F20] uppercase tracking-wider">Akun Wisatawan</p>
-                                    <p class="text-xs font-bold text-gray-900 truncate mt-0.5">{{ Auth::user()->name }}</p>
-                                    <p class="text-[11px] text-gray-500 truncate">{{ Auth::user()->email }}</p>
+                            <div id="menuAuthUser" class="app-dropdown-menu hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-wukirsari-border py-0 overflow-hidden transition-all z-50">
+                                <div class="px-4 py-2.5 border-b border-wukirsari-border">
+                                    <p class="text-[10px] font-extrabold text-wukirsari-primary uppercase tracking-wider">Akun Wisatawan</p>
+                                    <p class="text-xs font-bold text-merapiText-primary truncate mt-0.5">{{ Auth::user()->name }}</p>
+                                    <p class="text-[11px] text-merapiText-muted truncate">{{ Auth::user()->email }}</p>
                                 </div>
-                                <a href="{{ route('profile') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-gray-800 hover:bg-[#EAF3EB]/60 hover:text-[#1E3F20] transition-colors">
+                                <a href="{{ route('profile') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-merapiText-primary hover:bg-wukirsari-sage/60 hover:text-wukirsari-primary transition-colors">
                                     Profil & Tiket Saya
                                 </a>
-                                <a href="{{ route('booking.create') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-gray-800 hover:bg-[#EAF3EB]/60 hover:text-[#1E3F20] transition-colors">
+                                <a href="{{ route('booking.create') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-merapiText-primary hover:bg-wukirsari-sage/60 hover:text-wukirsari-primary transition-colors">
                                     Booking Jeep Baru
                                 </a>
                                 <div class="border-t border-gray-100">
@@ -225,18 +173,18 @@
                     </a>
                     @endauth
 
-                    <a href="{{ route('booking.create') }}" class="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-5 xl:px-6 py-2.5 rounded-full bg-[#245329] hover:bg-[#2d6633] text-white text-xs font-bold border border-white/20 transition-all shadow-md hover:scale-[1.02]">
+                    <a href="{{ route('booking.create') }}" class="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-5 xl:px-6 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold border border-white/20 transition-all shadow-md hover:scale-[1.02]">
                         <span>Booking Sekarang</span>
                     </a>
                 </div>
 
                 <!-- Mobile Header Actions & Hamburger Toggle (lg:hidden) -->
                 <div class="flex items-center gap-2 lg:hidden shrink-0">
-                    <a href="https://wa.me/6281234567890" target="_blank" class="hidden sm:inline-flex p-2 rounded-full border {{ request()->routeIs('home') ? 'border-white/25 text-emerald-300 hover:bg-white/10' : 'border-wukirsari-border text-emerald-600 hover:bg-wukirsari-sage/40' }} transition-colors" title="Chat WhatsApp CS">
+                    <a href="https://wa.me/6281234567890" target="_blank" class="hidden sm:inline-flex p-2 rounded-full border {{ request()->routeIs('home') ? 'border-white/25 text-emerald-300 hover:bg-white/10' : 'border-wukirsari-border text-wukirsari-primary hover:bg-wukirsari-sage/40' }} transition-colors" title="Chat WhatsApp CS">
                         <svg class="w-4 h-4 fill-none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                     </a>
 
-                    <a href="{{ route('booking.create') }}" class="px-3.5 sm:px-4 py-1.5 rounded-full {{ request()->routeIs('home') ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm' : 'bg-[#245329] hover:bg-[#2d6633] text-white' }} border border-white/20 text-xs font-bold transition-all shrink-0 active:scale-95">
+                    <a href="{{ route('booking.create') }}" class="px-3.5 sm:px-4 py-1.5 rounded-full {{ request()->routeIs('home') ? 'bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-sm' : 'bg-wukirsari-primary hover:bg-wukirsari-hover text-white' }} border border-white/20 text-xs font-bold transition-all shrink-0 active:scale-95">
                         Booking
                     </a>
 
@@ -403,7 +351,7 @@
     @hasSection('footer')
         @yield('footer')
     @else
-    <footer id="kontak" class="bg-gradient-to-b from-[#091F12] via-[#0D2918] to-[#06140B] text-white/80 pt-14 sm:pt-16 pb-24 md:pb-12 border-t border-emerald-900/40 relative overflow-hidden select-none mt-auto w-full max-w-full">
+    <footer id="kontak" class="bg-wukirsari-dark text-white/80 pt-14 sm:pt-16 pb-24 md:pb-12 border-t border-wukirsari-primary/40 relative overflow-hidden select-none mt-auto w-full max-w-full">
         
         <!-- Ambient Background Lights & Decorative SVGs wrapped in overflow-hidden container -->
         <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
