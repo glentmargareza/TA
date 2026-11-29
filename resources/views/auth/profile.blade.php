@@ -57,7 +57,7 @@
         <!-- Header Profile Card -->
         <div class="bg-white rounded-3xl border border-wukirsari-border p-5 sm:p-7 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
             <div class="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-5 text-center sm:text-left">
-                <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-wukirsari-sage/80 border border-wukirsari-border/60 text-wukirsari-primary flex items-center justify-center text-2xl sm:text-3xl font-extrabold shadow-2xs font-display shrink-0">
+                <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-lg bg-wukirsari-sage/80 border border-wukirsari-border/60 text-wukirsari-primary flex items-center justify-center text-2xl sm:text-3xl font-extrabold shadow-2xs font-display shrink-0">
                     {{ strtoupper(substr($user->name, 0, 1)) }}
                 </div>
                 <div class="space-y-1">
@@ -73,10 +73,10 @@
                         <span>{{ $user->email }}</span>
                         @if($user->phone)
                         <span class="text-merapiText-muted/60">•</span>
-                        <span>{{ $user->phone }}</span>
+                        <span class="tabular-nums">{{ $user->phone }}</span>
                         @endif
                     </div>
-                    <p class="text-[11px] text-merapiText-muted">
+                    <p class="text-[11px] text-merapiText-muted tabular-nums">
                         Bergabung sejak: {{ $user->created_at->translatedFormat('d M Y') }}
                     </p>
                 </div>
@@ -106,7 +106,7 @@
                     <h2 class="text-base sm:text-lg font-bold text-merapiText-primary font-display whitespace-nowrap">
                         Riwayat Tiket & Pesanan Saya
                     </h2>
-                    <span class="text-xs font-bold px-2 py-0.5 bg-wukirsari-sage text-wukirsari-primary rounded-full border border-wukirsari-border/60">
+                    <span class="text-xs font-bold px-2 py-0.5 bg-wukirsari-sage text-wukirsari-primary rounded-full border border-wukirsari-border/60 tabular-nums">
                         {{ $myBookings->count() }}
                     </span>
                 </div>
@@ -141,22 +141,22 @@
             <div class="bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border p-2 sm:p-3 shadow-xs">
                 <div class="max-h-[380px] sm:max-h-[420px] overflow-y-auto space-y-2 pr-1 sm:pr-1.5 booking-scroll-container">
                     @foreach($myBookings as $booking)
-                    <div class="rounded-xl border border-wukirsari-border bg-[#F7F7F2]/50 hover:bg-[#F7F7F2] py-2 px-2.5 sm:py-2.5 sm:px-3.5 transition-all space-y-1 sm:space-y-2 hover:border-wukirsari-primary/30">
+                    <div class="rounded-lg sm:rounded-xl border border-wukirsari-border bg-[#F7F7F2]/50 hover:bg-[#F7F7F2] py-2 px-2.5 sm:py-2.5 sm:px-3.5 transition-all space-y-1 sm:space-y-2 hover:border-wukirsari-primary/30 tabular-nums">
                         {{-- Header Kartu --}}
                         <div class="flex items-center justify-between border-b border-wukirsari-border/70 pb-1 sm:pb-1.5 gap-2">
                             <div class="flex items-center gap-1.5 min-w-0">
                                 <span class="text-[9px] uppercase font-bold tracking-wider text-merapiText-muted shrink-0">Kode:</span>
-                                <h3 class="text-xs sm:text-sm font-bold font-mono text-wukirsari-primary truncate leading-tight">
+                                <h3 class="text-xs sm:text-sm font-bold font-mono text-wukirsari-primary truncate leading-tight tabular-nums">
                                     {{ $booking->booking_code }}
                                 </h3>
                             </div>
                             <div class="shrink-0">
                                 @if($booking->booking_status === 'FULL_PAID')
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/90 shadow-2xs tracking-wide">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/90 shadow-2xs tracking-wide tabular-nums">
                                     Lunas (100%)
                                 </span>
                                 @elseif($booking->booking_status === 'DP_PAID')
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-200/90 shadow-2xs tracking-wide">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-200/90 shadow-2xs tracking-wide tabular-nums">
                                     DP (Sisa Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }})
                                 </span>
                                 @elseif($booking->booking_status === 'PENDING')
@@ -239,7 +239,7 @@
                     <h2 class="text-lg font-bold text-merapiText-primary font-display">
                         Ulasan & Testimoni Saya
                     </h2>
-                    <span class="text-xs font-bold px-2.5 py-0.5 bg-wukirsari-sage text-wukirsari-primary rounded-full border border-wukirsari-border/60">
+                    <span class="text-xs font-bold px-2.5 py-0.5 bg-wukirsari-sage text-wukirsari-primary rounded-full border border-wukirsari-border/60 tabular-nums">
                         {{ $myReviews->count() }}
                     </span>
                 </div>
@@ -269,7 +269,7 @@
                                 <span class="text-xs font-bold text-merapiText-primary font-display block">
                                     {{ $rev->package->name ?? 'Tour Jeep Wukirsari' }}
                                 </span>
-                                <div class="text-xs mt-0.5 text-merapiText-secondary">
+                                <div class="text-xs mt-0.5 text-merapiText-secondary tabular-nums">
                                     <span>Nilai: <strong class="text-merapiText-primary font-bold">{{ $rev->rating }}.0 / 5.0</strong></span>
                                 </div>
                             </div>
@@ -329,7 +329,7 @@
             <div>
                 <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Kode Booking *</label>
                 <input type="text" name="booking_code" required placeholder="Contoh: WKR-XXXXXXXX" maxlength="20"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs font-mono uppercase focus:outline-none focus:border-wukirsari-primary tracking-widest"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs font-mono uppercase focus:outline-none focus:border-wukirsari-primary tracking-widest tabular-nums"
                     oninput="this.value = this.value.toUpperCase()">
                 <p class="text-[11px] text-merapiText-muted mt-1.5 leading-relaxed">
                     Kode booking tercantum di halaman konfirmasi atau pesan WhatsApp yang Anda terima saat memesan.
@@ -366,17 +366,17 @@
 
             <div>
                 <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Nama Lengkap *</label>
-                <input type="text" name="name" value="{{ old('name', $user->name) }}" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
+                <input type="text" name="name" value="{{ old('name', $user->name) }}" required class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Alamat Email *</label>
-                    <input type="email" name="email" value="{{ old('email', $user->email) }}" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
+                    <input type="email" name="email" value="{{ old('email', $user->email) }}" required class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Nomor WhatsApp / HP *</label>
-                    <input type="text" name="phone" value="{{ old('phone', $user->phone) }}" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
+                    <input type="text" name="phone" value="{{ old('phone', $user->phone) }}" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs tabular-nums focus:outline-none focus:border-wukirsari-primary">
                 </div>
             </div>
 
@@ -387,11 +387,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-medium text-merapiText-secondary mb-1">Kata Sandi Baru</label>
-                        <input type="password" name="password" id="profileNewPassword" placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
+                        <input type="password" name="password" id="profileNewPassword" placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-merapiText-secondary mb-1">Konfirmasi Sandi Baru</label>
-                        <input type="password" name="password_confirmation" id="profileConfirmPassword" placeholder="Ketik ulang sandi" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
+                        <input type="password" name="password_confirmation" id="profileConfirmPassword" placeholder="Ketik ulang sandi" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
                     </div>
                 </div>
             </div>

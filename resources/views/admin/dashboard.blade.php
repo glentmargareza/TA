@@ -29,16 +29,16 @@
                     </a>
 
                     <!-- Live Clock Pill (Jam, Menit, Detik) -->
-                    <div class="flex items-center gap-2 bg-white/95 backdrop-blur-md border border-slate-200 text-slate-700 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-xs tracking-wide">
-                        <svg class="w-4 h-4 text-emerald-600 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <span id="adminLiveClock">{{ now()->timezone('Asia/Jakarta')->format('H:i:s') }} WIB</span>
+                    <div class="flex items-center gap-2 bg-white/95 backdrop-blur-md border border-slate-200 text-slate-700 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-xs tracking-wide tabular-nums">
+                        <svg class="w-4 h-4 text-emerald-600 animate-pulse shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span id="adminLiveClock" class="tabular-nums">{{ now()->timezone('Asia/Jakarta')->format('H:i:s') }} WIB</span>
                     </div>
 
                     <!-- Notification Bell with Dropdown -->
                     <div class="relative">
-                        <button type="button" onclick="toggleNotificationDropdown()" class="relative p-2 rounded-full bg-white/95 hover:bg-white backdrop-blur-md border border-slate-200 text-slate-700 transition-all cursor-pointer shadow-xs active:scale-95" title="Notifikasi Sistem">
-                            <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                            <span class="absolute -top-1 -right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-500 text-white text-[10px] font-extrabold shadow-xs">
+                        <button type="button" onclick="toggleNotificationDropdown()" class="relative p-2 rounded-full bg-white/95 hover:bg-white backdrop-blur-md border border-slate-200 text-slate-700 inline-flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95" title="Notifikasi Sistem">
+                            <svg class="w-4 h-4 text-slate-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                            <span class="absolute -top-1 -right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-500 text-white text-[10px] font-extrabold shadow-xs tabular-nums">
                                 {{ $unreadNotificationsCount > 0 ? ($unreadNotificationsCount > 9 ? '9+' : $unreadNotificationsCount) : '3' }}
                             </span>
                         </button>
@@ -118,22 +118,22 @@
                         <div class="flex items-center justify-between mb-3">
                             
                             @if($todayPercentChange >= 0)
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#DCFCE7] text-[#16A34A] border border-emerald-200/60">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#DCFCE7] text-[#16A34A] border border-emerald-200/60 tabular-nums">
                                 &uarr; +{{ $todayPercentChange }}%
                             </span>
                             @else
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FEE2E2] text-[#DC2626] border border-rose-200/60">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FEE2E2] text-[#DC2626] border border-rose-200/60 tabular-nums">
                                 &darr; {{ $todayPercentChange }}%
                             </span>
                             @endif
                         </div>
                         <span class="text-xs font-semibold text-slate-500 block">Total Booking Hari Ini</span>
-                        <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 block mt-1 tracking-tight">
+                        <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 block mt-1 tracking-tight tabular-nums">
                             {{ $todayBookingsCount }}
                         </span>
                     </div>
                     <div class="mt-4 pt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-[11px] text-slate-400">Dibanding kemarin: {{ $yesterdayBookingsCount }}</span>
+                        <span class="text-[11px] text-slate-400 tabular-nums">Dibanding kemarin: {{ $yesterdayBookingsCount }}</span>
                         <!-- Subtle wave decoration -->
                         <svg class="w-16 h-5 {{ $todayPercentChange >= 0 ? 'text-emerald-500/50' : 'text-rose-400/60' }}" viewBox="0 0 80 20" fill="none">
                             <path d="{{ $todayPercentChange >= 0 ? 'M0 15 C 20 18, 40 5, 80 8' : 'M0 6 C 30 10, 50 16, 80 18' }}" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
@@ -146,17 +146,17 @@
                     <div>
                         <div class="flex items-center justify-between mb-3">
                            
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#DCFCE7] text-[#16A34A] border border-emerald-200/60">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#DCFCE7] text-[#16A34A] border border-emerald-200/60 tabular-nums">
                                 &uarr; +{{ $upcomingPercentage }}%
                             </span>
                         </div>
                         <span class="text-xs font-semibold text-slate-500 block">Booking Mendatang</span>
-                        <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 block mt-1 tracking-tight">
+                        <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 block mt-1 tracking-tight tabular-nums">
                             {{ $upcomingBookingsCount }}
                         </span>
                     </div>
                     <div class="mt-4 pt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-[11px] text-slate-400">Untuk 7 hari ke depan</span>
+                        <span class="text-[11px] text-slate-400 tabular-nums">Untuk 7 hari ke depan</span>
                         <svg class="w-16 h-5 text-emerald-500/50" viewBox="0 0 80 20" fill="none">
                             <path d="M0 16 C 30 18, 50 8, 80 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
                         </svg>
@@ -168,12 +168,12 @@
                     <div>
                         <div class="flex items-center justify-between mb-3">
                            
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#DCFCE7] text-[#16A34A] border border-emerald-200/60">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#DCFCE7] text-[#16A34A] border border-emerald-200/60 tabular-nums">
                                 &uarr; +{{ $completedPercentage }}%
                             </span>
                         </div>
                         <span class="text-xs font-semibold text-slate-500 block">Booking Selesai</span>
-                        <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 block mt-1 tracking-tight">
+                        <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 block mt-1 tracking-tight tabular-nums">
                             {{ $completedBookingsCount }}
                         </span>
                     </div>
@@ -190,12 +190,12 @@
                     <div>
                         <div class="flex items-center justify-between mb-3">
                            
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FEE2E2] text-[#DC2626] border border-rose-200/60">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FEE2E2] text-[#DC2626] border border-rose-200/60 tabular-nums">
                                 &darr; -{{ $cancelPercentage }}%
                             </span>
                         </div>
                         <span class="text-xs font-semibold text-slate-500 block">Booking Dibatalkan</span>
-                        <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 block mt-1 tracking-tight">
+                        <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 block mt-1 tracking-tight tabular-nums">
                             {{ $cancelledBookingsCount }}
                         </span>
                     </div>
@@ -229,21 +229,21 @@
                             <div class="flex items-center gap-2 flex-wrap">
                                 <!-- Metric Tab Switcher -->
                                 <div class="inline-flex p-0.5 rounded-xl bg-slate-100 border border-slate-200/70 text-xs">
-                                    <button type="button" onclick="setChartMetric('revenue')" id="btnMetricRevenue" class="px-2.5 py-1 rounded-lg bg-white text-emerald-800 shadow-2xs font-bold transition-all cursor-pointer">
+                                    <button type="button" onclick="setChartMetric('revenue')" id="btnMetricRevenue" class="px-2.5 py-1 rounded-[10px] bg-white text-emerald-800 shadow-2xs font-bold transition-all cursor-pointer">
                                         Omzet (Rp)
                                     </button>
-                                    <button type="button" onclick="setChartMetric('bookings')" id="btnMetricBookings" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 font-semibold transition-all cursor-pointer">
+                                    <button type="button" onclick="setChartMetric('bookings')" id="btnMetricBookings" class="px-2.5 py-1 rounded-[10px] text-slate-600 hover:text-slate-900 font-semibold transition-all cursor-pointer">
                                         Booking
                                     </button>
                                 </div>
 
                                 <!-- Chart Type Toggle (Area vs Bar) -->
                                 <div class="inline-flex p-0.5 rounded-xl bg-slate-100 border border-slate-200/70 text-xs">
-                                    <button type="button" onclick="setChartType('line')" id="btnTypeLine" class="p-1.5 rounded-lg bg-white text-emerald-800 shadow-2xs font-bold transition-all cursor-pointer" title="Tampilan Garis Area">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M4 17h16"/></svg>
+                                    <button type="button" onclick="setChartType('line')" id="btnTypeLine" class="p-1.5 rounded-[10px] bg-white text-emerald-800 shadow-2xs font-bold transition-all cursor-pointer" title="Tampilan Garis Area">
+                                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M4 17h16"/></svg>
                                     </button>
-                                    <button type="button" onclick="setChartType('bar')" id="btnTypeBar" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition-all cursor-pointer" title="Tampilan Grafik Batang">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                                    <button type="button" onclick="setChartType('bar')" id="btnTypeBar" class="p-1.5 rounded-[10px] text-slate-500 hover:text-slate-800 font-semibold transition-all cursor-pointer" title="Tampilan Grafik Batang">
+                                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                                     </button>
                                 </div>
 
@@ -571,7 +571,9 @@
                             </div>
                             <p id="detail_created_at" class="text-[11px] text-slate-400 mt-0.5"></p>
                         </div>
-                        <button type="button" onclick="closeBookingDetailModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl transition cursor-pointer">&times;</button>
+                        <button type="button" onclick="closeBookingDetailModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 inline-flex items-center justify-center transition cursor-pointer shrink-0" aria-label="Tutup Modal">
+                            <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
+                        </button>
                     </div>
 
                     <!-- Modal Body (Bersih, Berjarak Nyaman, Mudah Dipindai) -->

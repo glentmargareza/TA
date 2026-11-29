@@ -23,7 +23,7 @@
     $displayText = $label ?? $cfg['text'];
 @endphp
 
-<span {{ $attributes->merge(['class' => 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold border ' . $cfg['bg']]) }}>
+<span {{ $attributes->merge(['class' => 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold border tabular-nums ' . $cfg['bg']]) }}>
     @if($dot)
         <span class="w-1.5 h-1.5 rounded-full {{ $cfg['dotColor'] }}"></span>
     @endif

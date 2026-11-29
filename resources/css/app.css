@@ -73,3 +73,10 @@ aside::-webkit-scrollbar-thumb:hover, #adminSidebar::-webkit-scrollbar-thumb:hov
     width: 4px;
     height: 4px;
 }
+
+table,
+input[type="number"],
+input[type="date"],
+input[type="time"] {
+    font-variant-numeric: tabular-nums;
+}

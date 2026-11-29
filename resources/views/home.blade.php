@@ -99,21 +99,21 @@
             <div class="pt-3.5 sm:pt-6 pb-1 flex items-center justify-start text-white/90 gap-2 border-t border-white/15 w-full max-w-full min-w-0">
                 <div class="flex items-center gap-1.5 sm:gap-3 text-xs tracking-wider select-none z-10 shrink-0" id="heroSlideButtons">
                     <!-- Slide Numbers Pill Dock -->
-                    <div class="relative flex items-center gap-1 sm:gap-3 px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-[#091D10]/65 backdrop-blur-md border border-emerald-500/25 shadow-md">
-                        <button type="button" onclick="goToHeroSlide(0)" class="hero-indicator font-bold text-white border-b-2 border-emerald-400 pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1">01</button>
-                        <button type="button" onclick="goToHeroSlide(1)" class="hero-indicator text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1">02</button>
-                        <button type="button" onclick="goToHeroSlide(2)" class="hero-indicator text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1">03</button>
-                        <button type="button" onclick="goToHeroSlide(3)" class="hero-indicator text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1">04</button>
-                        <button type="button" onclick="goToHeroSlide(4)" class="hero-indicator text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1">05</button>
+                    <div class="relative flex items-center gap-1 sm:gap-3 px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-[#091D10]/65 backdrop-blur-md border border-emerald-500/25 shadow-md tabular-nums">
+                        <button type="button" onclick="goToHeroSlide(0)" class="hero-indicator font-bold text-white border-b-2 border-emerald-400 pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">01</button>
+                        <button type="button" onclick="goToHeroSlide(1)" class="hero-indicator text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">02</button>
+                        <button type="button" onclick="goToHeroSlide(2)" class="hero-indicator text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">03</button>
+                        <button type="button" onclick="goToHeroSlide(3)" class="hero-indicator text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">04</button>
+                        <button type="button" onclick="goToHeroSlide(4)" class="hero-indicator text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">05</button>
                     </div>
                     
                     <!-- Chevron Arrows Navigation -->
                     <div class="flex items-center gap-1 text-sm text-white/80">
                         <button type="button" onclick="prevHeroSlide()" aria-label="Slide Sebelumnya" class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#091D10]/65 hover:bg-emerald-600 hover:text-white border border-emerald-500/25 flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-90">
-                            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
                         </button>
                         <button type="button" onclick="nextHeroSlide()" aria-label="Slide Selanjutnya" class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#091D10]/65 hover:bg-emerald-600 hover:text-white border border-emerald-500/25 flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-90">
-                            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                         </button>
                     </div>
                 </div>
@@ -270,7 +270,7 @@
                 
                 <!-- Fitur 1: Jeep 4x4 -->
                 <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 first:lg:pl-0 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-[#E3EBE4]/70 shadow-2xs sm:shadow-none">
-                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-xl sm:rounded-[22px] bg-[#E1EDE4] flex items-center justify-center shrink-0 shadow-2xs">
+                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-md sm:rounded-[22px] bg-[#E1EDE4] flex items-center justify-center shrink-0 shadow-2xs">
                         <svg class="w-5 h-5 sm:w-8 sm:h-8 text-[#1E3F20]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M5 10 L6.8 4.5 C7 4 7.5 3.5 8.2 3.5 L15.8 3.5 C16.5 3.5 17 4 17.2 4.5 L19 10" />
                             <path d="M12 4 L12 10" />
@@ -293,7 +293,7 @@
 
                 <!-- Fitur 2: Driver Berpengalaman -->
                 <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-[#E3EBE4]/70 shadow-2xs sm:shadow-none">
-                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-xl sm:rounded-[22px] bg-[#E1EDE4] flex items-center justify-center shrink-0 shadow-2xs">
+                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-md sm:rounded-[22px] bg-[#E1EDE4] flex items-center justify-center shrink-0 shadow-2xs">
                         <svg class="w-5 h-5 sm:w-8 sm:h-8 text-[#1E3F20]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                             <circle cx="12" cy="11" r="2.2" fill="currentColor" />
@@ -307,7 +307,7 @@
 
                 <!-- Fitur 3: Fasilitas Lengkap -->
                 <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-[#E3EBE4]/70 shadow-2xs sm:shadow-none">
-                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-xl sm:rounded-[22px] bg-[#E1EDE4] flex items-center justify-center shrink-0 shadow-2xs">
+                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-md sm:rounded-[22px] bg-[#E1EDE4] flex items-center justify-center shrink-0 shadow-2xs">
                         <svg class="w-5 h-5 sm:w-8 sm:h-8 text-[#1E3F20]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                             <path d="M12 8.5v5M9.5 11h5" stroke-width="2.5" />
@@ -321,7 +321,7 @@
 
                 <!-- Fitur 4: Lokasi Strategis -->
                 <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 last:lg:pr-0 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-[#E3EBE4]/70 shadow-2xs sm:shadow-none">
-                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-xl sm:rounded-[22px] bg-[#E1EDE4] flex items-center justify-center shrink-0 shadow-2xs">
+                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-md sm:rounded-[22px] bg-[#E1EDE4] flex items-center justify-center shrink-0 shadow-2xs">
                         <svg class="w-5 h-5 sm:w-8 sm:h-8 text-[#1E3F20]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
                             <circle cx="12" cy="10" r="3" fill="currentColor" />
@@ -370,20 +370,20 @@
                             </p>
                         </div>
 
-                        <div class="pt-3 flex items-center gap-4 text-xs text-merapiText-secondary border-t border-wukirsari-border/70">
+                        <div class="pt-3 flex items-center gap-4 text-xs text-merapiText-secondary border-t border-wukirsari-border/70 tabular-nums">
                             <div class="flex items-center gap-1.5">
-                                <svg class="w-4 h-4 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <svg class="w-4 h-4 text-wukirsari-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                 <span>{{ $pkg->effective_duration_text }}</span>
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <svg class="w-4 h-4 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                                <svg class="w-4 h-4 text-wukirsari-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                                 <span>Max 4 orang</span>
                             </div>
                         </div>
 
                         <div class="pt-3 border-t border-wukirsari-border space-y-3.5">
-                            <div class="flex items-baseline gap-1">
-                                <span class="text-xl sm:text-2xl font-extrabold text-merapiText-primary font-display">
+                            <div class="flex items-baseline gap-1 tabular-nums">
+                                <span class="text-xl sm:text-2xl font-extrabold text-merapiText-primary font-display tabular-nums">
                                     Rp {{ number_format($pkg->price_per_jeep, 0, ',', '.') }}
                                 </span>
                                 <span class="text-xs text-merapiText-secondary font-medium">/ Jeep</span>
@@ -738,7 +738,7 @@
                                                 Pelayanan Ramah
                                             </h4>
                                         </div>
-                                        <p class="text-[10px] sm:text-xs text-white/75 font-normal leading-tight">
+                                        <p class="text-[10px] sm:text-xs text-white/75 font-normal leading-tight tabular-nums">
                                             Siap membantu 24 jam
                                         </p>
                                     </div>

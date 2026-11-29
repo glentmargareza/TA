@@ -75,3 +75,11 @@ aside::-webkit-scrollbar-thumb:hover,
     width: 4px;
     height: 4px;
 }
+
+/* 5. Tabular Digits Default untuk Tabel & Elemen Numerik */
+table,
+input[type="number"],
+input[type="date"],
+input[type="time"] {
+    font-variant-numeric: tabular-nums;
+}

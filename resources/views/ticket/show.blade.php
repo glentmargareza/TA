@@ -21,7 +21,7 @@
         @if(!$booking)
         {{-- ===== TIKET TIDAK DITEMUKAN ===== --}}
         <div class="bg-white rounded-3xl border border-[#E2EAE3] shadow-sm p-8 text-center space-y-4">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center">
+            <div class="w-14 h-14 mx-auto rounded-lg bg-rose-50 border border-rose-200 flex items-center justify-center">
                 <svg class="w-7 h-7 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                 </svg>
@@ -93,21 +93,21 @@
                 </div>
                 <div class="flex items-start justify-between text-sm">
                     <span class="text-[#7E8E81] text-xs">Tanggal Trip</span>
-                    <span class="font-semibold text-[#19231A]">
+                    <span class="font-semibold text-[#19231A] tabular-nums">
                         {{ $booking->trip_date?->translatedFormat('d F Y') ?? '-' }}
                     </span>
                 </div>
                 <div class="flex items-start justify-between text-sm">
                     <span class="text-[#7E8E81] text-xs">Sesi Waktu</span>
-                    <span class="font-semibold text-[#19231A]">{{ $booking->slot?->slot_label ?? '-' }}</span>
+                    <span class="font-semibold text-[#19231A] tabular-nums">{{ $booking->slot?->slot_label ?? '-' }}</span>
                 </div>
                 <div class="flex items-start justify-between text-sm">
                     <span class="text-[#7E8E81] text-xs">Jumlah Jeep</span>
-                    <span class="font-semibold text-[#19231A]">{{ $booking->jeep_quantity }} Unit</span>
+                    <span class="font-semibold text-[#19231A] tabular-nums">{{ $booking->jeep_quantity }} Unit</span>
                 </div>
 
                 {{-- Ringkasan Pembayaran --}}
-                <div class="border-t border-[#E2EAE3] pt-3 mt-1 space-y-2">
+                <div class="border-t border-[#E2EAE3] pt-3 mt-1 space-y-2 tabular-nums">
                     <div class="flex items-center justify-between text-xs">
                         <span class="text-[#7E8E81]">Total Tagihan</span>
                         <span class="font-semibold text-[#19231A]">Rp{{ number_format($booking->total_amount, 0, ',', '.') }}</span>
@@ -140,7 +140,7 @@
                 <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
-                <p class="text-xs text-amber-800 font-medium">
+                <p class="text-xs text-amber-800 font-medium tabular-nums">
                     Harap lunasi sisa tagihan sebesar <strong>Rp{{ number_format($booking->remaining_amount, 0, ',', '.') }}</strong> di loket kasir basecamp sebelum berangkat.
                 </p>
             </div>

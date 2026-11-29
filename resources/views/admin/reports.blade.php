@@ -267,7 +267,7 @@
             <!-- ========================================== -->
 
             <!-- 4 KARTU METRIK LABA RUGI (SESUAI REQUEST USER) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5 tabular-nums">
                 <!-- 1. Card Total Pendapatan -->
                 <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs relative overflow-hidden flex flex-col justify-between">
                     <div>

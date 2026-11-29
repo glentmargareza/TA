@@ -213,7 +213,9 @@
                         <p class="text-xs text-slate-500">Lengkapi informasi tarif, durasi, dan rute destinasi Jeep</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeCreatePackageModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center font-bold text-lg cursor-pointer transition-colors">&times;</button>
+                <button type="button" onclick="closeCreatePackageModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
+                    <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
+                </button>
             </div>
 
             <form action="{{ route('admin.packages.store') }}" method="POST" enctype="multipart/form-data" class="p-6 space-y-4">
@@ -232,15 +234,15 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">Tarif per Jeep (Rp) <span class="text-rose-500">*</span></label>
-                        <input type="number" name="price_per_jeep" required min="10000" step="5000" placeholder="Contoh: 450000" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-bold text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="number" name="price_per_jeep" required min="10000" step="5000" placeholder="Contoh: 450000" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-bold text-emerald-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">Durasi (Menit) <span class="text-rose-500">*</span></label>
-                        <input type="number" name="duration_minutes" required min="15" step="15" placeholder="Contoh: 120" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="number" name="duration_minutes" required min="15" step="15" placeholder="Contoh: 120" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">Label Durasi Teks</label>
-                        <input type="text" name="duration_text" placeholder="Contoh: 1.5 - 2 Jam" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="text" name="duration_text" placeholder="Contoh: 1.5 - 2 Jam" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                 </div>
 
@@ -248,7 +250,7 @@
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">Foto Sampul Paket Wisata</label>
                     <div class="p-3 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-3">
                         <div class="flex items-center gap-3.5">
-                            <div class="relative w-24 h-20 rounded-xl overflow-hidden bg-slate-200 border border-slate-300/80 shrink-0 shadow-inner flex items-center justify-center">
+                            <div class="relative w-24 h-20 rounded overflow-hidden bg-slate-200 border border-slate-300/80 shrink-0 shadow-inner flex items-center justify-center">
                                 <img id="create_cover_preview" src="" alt="Preview Sampul" class="w-full h-full object-cover hidden">
                                 <div id="create_cover_empty" class="flex flex-col items-center justify-center text-slate-400 p-2 text-center">
                                     <svg class="w-6 h-6 mb-1 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -313,7 +315,9 @@
                         <p class="text-xs text-slate-500">Perbarui rincian tarif, durasi, atau daftar destinasi paket</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeEditPackageModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center font-bold text-lg cursor-pointer transition-colors">&times;</button>
+                <button type="button" onclick="closeEditPackageModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
+                    <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
+                </button>
             </div>
 
             <form id="editPackageForm" action="" method="POST" enctype="multipart/form-data" class="p-6 space-y-4">
@@ -333,15 +337,15 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">Tarif per Jeep (Rp) <span class="text-rose-500">*</span></label>
-                        <input type="number" id="edit_price_per_jeep" name="price_per_jeep" required min="10000" step="5000" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-bold text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="number" id="edit_price_per_jeep" name="price_per_jeep" required min="10000" step="5000" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-bold text-emerald-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">Durasi (Menit) <span class="text-rose-500">*</span></label>
-                        <input type="number" id="edit_duration_minutes" name="duration_minutes" required min="15" step="15" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="number" id="edit_duration_minutes" name="duration_minutes" required min="15" step="15" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">Label Durasi Teks</label>
-                        <input type="text" id="edit_duration_text" name="duration_text" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="text" id="edit_duration_text" name="duration_text" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                 </div>
 
@@ -349,7 +353,7 @@
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">Foto Sampul Paket Wisata</label>
                     <div class="p-3 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-3">
                         <div class="flex items-center gap-3.5">
-                            <div class="relative w-24 h-20 rounded-xl overflow-hidden bg-slate-200 border border-slate-300/80 shrink-0 shadow-inner flex items-center justify-center">
+                            <div class="relative w-24 h-20 rounded overflow-hidden bg-slate-200 border border-slate-300/80 shrink-0 shadow-inner flex items-center justify-center">
                                 <img id="edit_cover_preview" src="" alt="Preview Sampul" class="w-full h-full object-cover">
                                 <div id="edit_cover_empty" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-100 text-slate-400 p-2 text-center hidden">
                                     <svg class="w-6 h-6 mb-1 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>

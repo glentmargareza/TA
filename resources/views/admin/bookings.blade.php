@@ -349,15 +349,17 @@
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="text-xs text-slate-400 font-medium">Reservasi</span>
-                                <span id="detail_booking_code" class="font-mono font-bold text-slate-900 text-base"></span>
-                                <button type="button" onclick="copyDetailText('detail_booking_code', this)" class="text-slate-400 hover:text-emerald-600 transition p-1" title="Salin Kode">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                <span id="detail_booking_code" class="font-mono font-bold text-slate-900 text-base tabular-nums"></span>
+                                <button type="button" onclick="copyDetailText('detail_booking_code', this)" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-emerald-600 hover:bg-slate-100 transition cursor-pointer" title="Salin Kode">
+                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                 </button>
                                 <span id="detail_status_badge"></span>
                             </div>
-                            <p id="detail_created_at" class="text-[11px] text-slate-400 mt-0.5"></p>
+                            <p id="detail_created_at" class="text-[11px] text-slate-400 mt-0.5 tabular-nums"></p>
                         </div>
-                        <button type="button" onclick="closeBookingDetailModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl transition cursor-pointer">&times;</button>
+                        <button type="button" onclick="closeBookingDetailModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 inline-flex items-center justify-center transition cursor-pointer shrink-0" aria-label="Tutup Modal">
+                            <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
+                        </button>
                     </div>
 
                     <!-- Modal Body (Bersih, Berjarak Nyaman, Mudah Dipindai) -->
@@ -373,9 +375,9 @@
                                         <span id="detail_customer_email" class="text-xs text-slate-500 block"></span>
                                     </div>
                                     <div class="flex items-center gap-2">
-                                        <span id="detail_customer_phone" class="font-mono text-xs font-semibold text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200"></span>
-                                        <button type="button" onclick="copyDetailText('detail_customer_phone', this)" class="text-slate-400 hover:text-emerald-600 text-xs p-1" title="Salin HP">
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                        <span id="detail_customer_phone" class="font-mono text-xs font-semibold text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200 tabular-nums"></span>
+                                        <button type="button" onclick="copyDetailText('detail_customer_phone', this)" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-emerald-600 hover:bg-slate-100 text-xs transition cursor-pointer" title="Salin HP">
+                                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                         </button>
                                         <a id="btnQuickWa" href="#" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs transition">
                                             <span>WhatsApp</span>
@@ -528,7 +530,9 @@
                                     <p class="text-xs text-slate-500">Sistem otomatis menugaskan driver secara bergiliran. Pilih manual jika ada permintaan khusus wisatawan.</p>
                                 </div>
                             </div>
-                            <button type="button" onclick="closeAssignModal()" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-400 hover:text-slate-700 flex items-center justify-center font-bold text-lg cursor-pointer">&times;</button>
+                            <button type="button" onclick="closeAssignModal()" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-400 hover:text-slate-700 inline-flex items-center justify-center cursor-pointer shrink-0 transition-colors" aria-label="Tutup Modal">
+                                <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
+                            </button>
                         </div>
 
                         <!-- Modal Body -->
@@ -595,7 +599,9 @@
                                     <p class="text-xs text-slate-500">Pindahkan sesi tanggal & jam tanpa ribet</p>
                                 </div>
                             </div>
-                            <button type="button" onclick="closeRescheduleModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center font-bold text-lg cursor-pointer transition-colors">&times;</button>
+                            <button type="button" onclick="closeRescheduleModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
+                                <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
+                            </button>
                         </div>
 
                         <!-- Modal Body -->
@@ -665,7 +671,7 @@
                             <!-- Warning Box jika Slot Bentrok / Penuh -->
                             <div id="reschedule_clash_box" class="p-3.5 bg-rose-50 border border-rose-200 rounded-2xl space-y-2 hidden">
                                 <div class="flex items-start gap-2.5">
-                                    <div class="w-6 h-6 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                                    <div class="w-6 h-6 rounded-sm bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5 font-bold">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                                     </div>
                                     <div class="text-[11px] text-rose-900 leading-relaxed">

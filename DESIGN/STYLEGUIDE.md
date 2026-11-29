@@ -194,3 +194,44 @@ Untuk menjaga estetika profesional, ketajaman tampilan pada layar Retina/HiDPI, 
    - Ikon Tombol & Navigasi: `w-4 h-4` atau `w-5 h-5` (panah CTA, search, kontak).
    - Ikon Fitur & Stat Card: `w-6 h-6` (di dalam squircle wadah `w-11 h-11` atau `w-12 h-12`).
 
+---
+
+## 9. Standar Presisi Antarmuka (Concentric Radius, Optical Centre, & Tabular Digits)
+
+Untuk menjaga kualitas visual kelas produksi dan konsistensi di seluruh pengembangan berikutnya, seluruh komponen **WAJIB** mematuhi tiga standar presisi berikut:
+
+### 9.1 Concentric Radius (Kelengkungan Konsentris)
+Sudut membulat elemen di dalam wadah ber-padding harus mengikuti rumus konsentris:
+
+$$R_{\text{inner}} = \max(0,\; R_{\text{outer}} - \text{padding})$$
+
+* **Panduan Cepat Tailwind**:
+  - `rounded-3xl` (24px) + `p-2` (8px) → elemen dalam `rounded-2xl` (16px).
+  - `rounded-3xl` (24px) + `p-3` (12px) → elemen dalam `rounded-xl` (12px).
+  - `rounded-3xl` (24px) + `p-4` (16px) → elemen dalam `rounded-lg` (8px).
+  - `rounded-3xl` (24px) + `p-5` (20px) → elemen dalam `rounded` (4px).
+  - `rounded-3xl` (24px) + `p-6` / `p-8` (24px / 32px) → elemen dalam `rounded-xl` (12px) atau `rounded-lg` (8px) **hanya** jika kartu luar dinaikkan ke `rounded-[32px]` / `rounded-[36px]`, atau gunakan `rounded-lg` (8px) / `rounded-md` (6px) / `rounded` (4px) bila jaraknya jauh dari sudut kartu. Untuk elemen yang menempel langsung di tepi padding (`p-2`, `p-3`, `p-4`), **dilarang** memberi radius dalam sama besar atau lebih besar dari `R_outer - padding`.
+  - `rounded-2xl` (16px) + `p-1` (4px) → elemen dalam `rounded-xl` (12px).
+  - `rounded-2xl` (16px) + `p-2` (8px) → elemen dalam `rounded-lg` (8px).
+  - `rounded-2xl` (16px) + `p-3` (12px) → elemen dalam `rounded` (4px).
+  - `rounded-2xl` (16px) + `p-4`+ (≥16px) → elemen dalam `rounded-lg` (8px) hanya untuk badge/input yang terpisah dari sudut, atau naikkan wadah luar menjadi `rounded-3xl` (24px) bila membungkus kartu `rounded-xl` / `rounded-2xl`.
+  - **Pengecualian**: Elemen penuh lingkaran/pil (`rounded-full`) di dalam `rounded-full` tetap konsentris, dan gambar *flush* tanpa padding (`p-0` + `rounded-t-2xl` di dalam `rounded-2xl`) tetap konsentris.
+
+### 9.2 Optical Centre (Keseimbangan Pusat Optis)
+Pusat matematis sering kali terlihat meleset secara visual pada ikon asimetris atau karakter teks:
+* **Tombol Ikon Arah (Chevron / Arrow / Play)**:
+  - Tombol bulat/kotak (`flex items-center justify-center`) dengan chevron kiri wajib diberi `-translate-x-px` (atau `-translate-x-0.5`), dan chevron kanan diberi `translate-x-px` (atau `translate-x-0.5`).
+  - Ikon *play* segitiga wajib diberi `translate-x-0.5`.
+* **Wajib SVG, Hindari Karakter Teks Sebagai Ikon**:
+  - **Dilarang** memakai `&times;`, `‹`, `›`, `✓`, `+`, `−`, `&rarr;` sebagai ikon tombol tutup, stepper, atau navigasi. Gunakan `<svg>` di dalam tombol dengan `inline-flex items-center justify-center`.
+* **Ketahanan Flex**:
+  - Semua `<svg>` di dalam tombol/navigasi wajib memakai `shrink-0` agar tidak terkompresi saat teks panjang.
+
+### 9.3 Tabular Digits (`tabular-nums`)
+Seluruh angka dinamis, nominal, metrik, dan waktu **WAJIB** menggunakan class Tailwind `tabular-nums` (`font-variant-numeric: tabular-nums`) agar lebar setiap digit seragam dan tidak menyebabkan pergeseran tata letak (*layout jitter*):
+* **Wajib `tabular-nums`**:
+  - Harga & nominal mata uang (`Rp ...`), persentase (`30%`, `100%`, `1,5%`), total tagihan, sisa bayar.
+  - Jam *real-time* (`#adminLiveClock`), tanggal/durasi (`06.00 – 18.00 WIB`), nomor telepon, dan kode booking.
+  - Angka KPI (`<x-stat-card />`), indikator slider (`01`–`05`), badge jumlah, rating (`4.9 / 5.0`), stepper jumlah pax/jeep, sel tanggal kalender, dan seluruh `<table>` data (`<x-admin.table />`).
+
+

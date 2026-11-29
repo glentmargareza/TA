@@ -18,11 +18,11 @@
 
         @if(auth()->check() && auth()->user()->role === 'admin')
         <!-- Admin Bar Pemberitahuan & Tombol Aksi Cepat -->
-        <div class="p-4 px-5 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border border-emerald-200/90 shadow-2xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5">
+        <div class="p-4 px-5 rounded-3xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border border-emerald-200/90 shadow-2xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5">
             <div class="text-xs sm:text-sm text-emerald-950 font-medium">
                 <span class="font-bold text-emerald-900">Akses Admin:</span> Anda dapat mengubah <strong>Foto Utama (Hero)</strong> dan <strong>4 Foto Galeri Destinasi</strong> untuk paket ini.
             </div>
-            <button type="button" onclick="openPackagePhotosModal()" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs hover:shadow-md transition-all cursor-pointer">
+            <button type="button" onclick="openPackagePhotosModal()" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs hover:shadow-md transition-all cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -38,7 +38,7 @@
             <!-- Hero Image & Thumbnail Gallery (Persis Gambar Referensi Kanan) -->
             <div class="p-4 sm:p-6 pb-0">
                 <!-- Foto Utama -->
-                <div class="relative aspect-[16/9] sm:aspect-[21/10] rounded-2xl overflow-hidden bg-slate-900 shadow-md">
+                <div class="relative aspect-[16/9] sm:aspect-[21/10] rounded-lg overflow-hidden bg-slate-900 shadow-md">
                     <img id="main-hero-image" src="{{ $package->cover_image }}" alt="{{ $package->name }}" class="w-full h-full object-cover transition-opacity duration-300">
                     
                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
@@ -76,7 +76,7 @@
                         </button>
                         @if(auth()->check() && auth()->user()->role === 'admin')
                         <!-- Shortcut Ubah Foto Galeri Spesifik -->
-                        <button type="button" onclick="openPackagePhotosModal('gallery_{{ $index }}')" title="Ganti Foto Galeri {{ $index + 1 }}" class="absolute top-1.5 right-1.5 z-10 w-6 h-6 rounded-lg bg-white/95 hover:bg-white text-emerald-900 shadow-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity border border-emerald-300 cursor-pointer">
+                        <button type="button" onclick="openPackagePhotosModal('gallery_{{ $index }}')" title="Ganti Foto Galeri {{ $index + 1 }}" class="absolute top-1.5 right-1.5 z-10 w-6 h-6 rounded-md bg-white/95 hover:bg-white text-emerald-900 shadow-md inline-flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity border border-emerald-300 cursor-pointer">
                             <svg class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
                         </button>
                         @endif
@@ -96,16 +96,16 @@
                         </h1>
 
                         <!-- Metadata Badges -->
-                        <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-merapiText-secondary">
+                        <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-merapiText-secondary tabular-nums">
                             <div class="flex items-center gap-1.5">
-                                <svg class="w-4 h-4 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-4 h-4 text-wukirsari-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                 </svg>
                                 <span class="font-semibold text-merapiText-primary">{{ $package->effective_duration_text }}</span>
                             </div>
                             <span class="text-wukirsari-border">•</span>
                             <div class="flex items-center gap-1.5">
-                                <svg class="w-4 h-4 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-4 h-4 text-wukirsari-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
                                 </svg>
                                 <span class="font-semibold text-merapiText-primary">Max 4 orang</span>
@@ -114,8 +114,8 @@
                         </div>
 
                         <!-- Tagline Harga -->
-                        <div class="pt-2 flex items-baseline gap-1.5">
-                            <span class="text-3xl sm:text-4xl font-extrabold text-merapiText-primary font-display">
+                        <div class="pt-2 flex items-baseline gap-1.5 tabular-nums">
+                            <span class="text-3xl sm:text-4xl font-extrabold text-merapiText-primary font-display tabular-nums">
                                 {{ $package->formatted_price }}
                             </span>
                             <span class="text-sm font-medium text-merapiText-secondary">/ paket</span>
@@ -208,7 +208,7 @@
                     
                     <!-- Tab Headers -->
                     <div class="flex items-center gap-2 border-b border-wukirsari-border pb-3 overflow-x-auto whitespace-nowrap" id="tab-nav">
-                        <button type="button" onclick="switchTab('itinerary', this)" class="tab-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-wukirsari-primary text-white transition-all shadow-xs">
+                        <button type="button" onclick="switchTab('itinerary', this)" class="tab-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-wukirsari-primary text-white transition-all shadow-xs tabular-nums">
                             Itinerary ({{ count($package->routes_array) }} Destinasi)
                         </button>
                         <button type="button" onclick="switchTab('ketentuan', this)" class="tab-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-merapiText-secondary hover:text-wukirsari-primary hover:bg-wukirsari-sage/50 transition-all">
@@ -222,14 +222,14 @@
                         <!-- TAB: ITINERARY / SELURUH RUTE DESTINASI -->
                         <div id="tab-content-itinerary" class="tab-pane space-y-6">
                             <div class="space-y-4">
-                                <h4 class="text-sm font-bold uppercase tracking-wider text-wukirsari-primary font-display">
+                                <h4 class="text-sm font-bold uppercase tracking-wider text-wukirsari-primary font-display tabular-nums">
                                     Urutan Rute Kunjungan (Tepat {{ count($package->routes_array) }} Destinasi):
                                 </h4>
 
                                 <div class="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-wukirsari-border">
                                     @foreach($package->routes_array as $idx => $routeItem)
                                     <div class="relative flex items-start gap-4">
-                                        <div class="absolute -left-6 mt-0.5 w-5 h-5 rounded-full bg-wukirsari-primary text-white text-[11px] font-bold flex items-center justify-center ring-4 ring-white shadow-xs">
+                                        <div class="absolute -left-6 mt-0.5 w-5 h-5 rounded-full bg-wukirsari-primary text-white text-[11px] font-bold flex items-center justify-center ring-4 ring-white shadow-xs tabular-nums">
                                             {{ $idx + 1 }}
                                         </div>
                                         <div class="bg-wukirsari-cream/60 p-3.5 sm:p-4 rounded-2xl border border-wukirsari-border/80 flex-1 hover:bg-white transition-colors">
@@ -237,7 +237,7 @@
                                                 <h5 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">
                                                     {{ $routeItem }}
                                                 </h5>
-                                                <span class="text-[11px] text-wukirsari-primary font-medium px-2 py-0.5 rounded-md bg-wukirsari-sage">
+                                                <span class="text-[11px] text-wukirsari-primary font-medium px-2 py-0.5 rounded-sm bg-wukirsari-sage tabular-nums">
                                                     Titik #{{ $idx + 1 }}
                                                 </span>
                                             </div>
@@ -351,7 +351,7 @@
                     <div class="space-y-3">
                         <div class="flex items-start justify-between gap-2 border-b border-wukirsari-border/70 pb-3">
                             <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
-                                <div class="w-10 h-10 rounded-2xl bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold text-sm shrink-0 font-display">
+                                <div class="w-10 h-10 rounded-lg bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold text-sm shrink-0 font-display">
                                     {{ strtoupper(substr($rev->user->name ?? 'W', 0, 1)) }}
                                 </div>
                                 <div class="min-w-0 flex-1">
@@ -392,7 +392,7 @@
                                 <svg class="w-4 h-4 fill-slate-200" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                                 @endif
                             @endfor
-                            <span class="text-xs font-bold text-merapiText-secondary ml-1">{{ $rev->rating }}.0</span>
+                            <span class="text-xs font-bold text-merapiText-secondary ml-1 tabular-nums">{{ $rev->rating }}.0</span>
                         </div>
 
                         <p class="text-xs sm:text-sm text-merapiText-secondary italic leading-relaxed">
@@ -406,7 +406,7 @@
                 </div>
                 @empty
                 <div class="col-span-full bg-white p-8 rounded-3xl border border-wukirsari-border text-center space-y-3">
-                    <div class="w-12 h-12 rounded-2xl bg-wukirsari-cream text-wukirsari-primary flex items-center justify-center mx-auto">
+                    <div class="w-12 h-12 rounded-lg bg-wukirsari-cream text-wukirsari-primary flex items-center justify-center mx-auto">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
                     </div>
                     <h4 class="text-base font-bold text-merapiText-primary font-display">Belum ada review khusus paket ini</h4>
@@ -437,9 +437,9 @@
                 </div>
 
                 @if($myExistingReview)
-                <div class="bg-emerald-50/80 border border-emerald-200/90 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div class="bg-emerald-50/80 border border-emerald-200/90 rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                     <div class="space-y-1">
-                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-900">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-900 tabular-nums">
                             <x-icon name="star" class="w-4 h-4 text-amber-500 shrink-0" />
                             <span>Anda telah memberi nilai: {{ $myExistingReview->rating }}.0 / 5.0</span>
                         </span>
@@ -587,16 +587,16 @@
                 @foreach($otherPackages as $other)
                 <div class="bg-white rounded-3xl overflow-hidden border border-wukirsari-border shadow-xs hover:shadow-lg transition-all p-5 flex flex-col justify-between space-y-4">
                     <div class="space-y-2">
-                        <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100">
+                        <div class="relative aspect-[16/10] rounded-lg overflow-hidden bg-slate-100">
                             <img src="{{ $other->cover_image }}" alt="{{ $other->name }}" class="w-full h-full object-cover">
-                            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-wukirsari-primary text-white text-[10px] font-bold">
+                            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-wukirsari-primary text-white text-[10px] font-bold tabular-nums">
                                 {{ $other->destinations_count }} Destinasi
                             </span>
                         </div>
                         <h4 class="text-base font-bold text-merapiText-primary font-display mt-2">
                             {{ $other->name }}
                         </h4>
-                        <div class="flex items-center gap-3 text-xs text-merapiText-secondary">
+                        <div class="flex items-center gap-3 text-xs text-merapiText-secondary tabular-nums">
                             <span>{{ $other->effective_duration_text }}</span>
                             <span>•</span>
                             <span>Max 4 orang</span>
@@ -606,7 +606,7 @@
                     <div class="pt-3 border-t border-wukirsari-border flex items-center justify-between">
                         <div>
                             
-                            <span class="text-base font-bold text-merapiText-primary font-display">{{ $other->formatted_price }}</span>
+                            <span class="text-base font-bold text-merapiText-primary font-display tabular-nums">{{ $other->formatted_price }}</span>
                         </div>
                         <a href="{{ route('packages.show', $other->slug) }}" class="px-4 py-2 rounded-full border border-wukirsari-border hover:border-wukirsari-primary text-merapiText-primary hover:text-wukirsari-primary text-xs font-semibold transition-all">
                             Detail

@@ -475,7 +475,7 @@
                     <!-- Status Operasional Pill -->
                     <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs">
                         
-                        <span class="font-medium">Buka Setiap Hari: 06.00 – 18.00 WIB</span>
+                        <span class="font-medium tabular-nums">Buka Setiap Hari: 06.00 – 18.00 WIB</span>
                     </div>
                 </div>
 
@@ -487,34 +487,33 @@
                     <ul class="space-y-2.5 text-xs sm:text-sm text-white/75">
                         <li>
                             <a href="{{ route('home') }}" class="hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
-                                <span class="text-emerald-400 text-xs">›</span>
+                                <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Beranda</span>
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('home') }}#paket" class="hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
-                                <span class="text-emerald-400 text-xs">›</span>
+                                <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Paket Wisata</span>
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('home') }}#tentang" class="hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
-                                <span class="text-emerald-400 text-xs">›</span>
+                                <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Tentang Kami</span>
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('home') }}#galeri" class="hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
-                                <span class="text-emerald-400 text-xs">›</span>
+                                <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Galeri Foto</span>
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('reviews.index') }}" class="hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
-                                <span class="text-emerald-400 text-xs">›</span>
+                                <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Ulasan Wisatawan</span>
                             </a>
-                        </li>
                         </li>
                     </ul>
                 </div>
@@ -532,7 +531,7 @@
                                     <path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/>
                                 </svg>
                             </div>
-                            <a href="https://wa.me/+6281228677843" target="_blank" class="hover:text-emerald-300 transition-colors font-medium">+62 812-2867‑7843</a>
+                            <a href="https://wa.me/+6281228677843" target="_blank" class="hover:text-emerald-300 transition-colors font-medium tabular-nums">+62 812-2867‑7843</a>
                         </li>
 
                         <li class="flex items-start gap-2.5">
@@ -570,7 +569,7 @@
 
             <!-- 3. BOTTOM COPYRIGHT & LEGAL BAR -->
             <div class="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs text-white/60 gap-3">
-                <p>© 2025 <span class="text-white font-medium">Jeep Wukirsari Adventure Tour</span>. Seluruh hak cipta dilindungi.</p>
+                <p class="tabular-nums">© 2025 <span class="text-white font-medium">Jeep Wukirsari Adventure Tour</span>. Seluruh hak cipta dilindungi.</p>
                 <div class="flex items-center gap-4 text-white/60">
                     <a href="{{ route('terms') }}" class="hover:text-emerald-300 transition-colors">Syarat & Ketentuan</a>
                     <span class="text-white/20">•</span>
@@ -588,48 +587,48 @@
     <!-- FLASH TOAST NOTIFICATIONS (Success / Error / Info) -->
     <div id="globalToastContainer" class="fixed top-20 right-4 sm:right-6 z-[60] flex flex-col gap-2.5 max-w-sm sm:max-w-md w-full pointer-events-none transition-all">
         @if(session('success'))
-        <div class="pointer-events-auto bg-white border border-emerald-200 shadow-xl rounded-2xl p-4 flex items-start gap-3 transform transition-all duration-300 translate-y-0 opacity-100" role="alert">
-            <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+        <div class="pointer-events-auto bg-white border border-emerald-200 shadow-xl rounded-3xl p-4 flex items-start gap-3 transform transition-all duration-300 translate-y-0 opacity-100" role="alert">
+            <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
             </div>
             <div class="flex-1 min-w-0 pt-0.5">
                 <p class="text-xs font-bold text-merapiText-primary font-display">Berhasil!</p>
                 <p class="text-xs text-merapiText-secondary mt-0.5 leading-relaxed">{{ session('success') }}</p>
             </div>
-            <button type="button" onclick="this.closest('[role=alert]').remove()" class="text-slate-400 hover:text-slate-600 p-1 shrink-0 cursor-pointer" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4" /></button>
+            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
         </div>
         @endif
 
         @if(session('error'))
-        <div class="pointer-events-auto bg-white border border-rose-200 shadow-xl rounded-2xl p-4 flex items-start gap-3 transform transition-all duration-300 translate-y-0 opacity-100" role="alert">
-            <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4 fill-none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <div class="pointer-events-auto bg-white border border-rose-200 shadow-xl rounded-3xl p-4 flex items-start gap-3 transform transition-all duration-300 translate-y-0 opacity-100" role="alert">
+            <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 fill-none shrink-0" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </div>
             <div class="flex-1 min-w-0 pt-0.5">
                 <p class="text-xs font-bold text-merapiText-primary font-display">Perhatian</p>
                 <p class="text-xs text-merapiText-secondary mt-0.5 leading-relaxed">{{ session('error') }}</p>
             </div>
-            <button type="button" onclick="this.closest('[role=alert]').remove()" class="text-slate-400 hover:text-slate-600 p-1 shrink-0 cursor-pointer" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4" /></button>
+            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
         </div>
         @endif
 
         @if(session('info'))
-        <div class="pointer-events-auto bg-white border border-sky-200 shadow-xl rounded-2xl p-4 flex items-start gap-3 transform transition-all duration-300 translate-y-0 opacity-100" role="alert">
-            <div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4 fill-none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <div class="pointer-events-auto bg-white border border-sky-200 shadow-xl rounded-3xl p-4 flex items-start gap-3 transform transition-all duration-300 translate-y-0 opacity-100" role="alert">
+            <div class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 fill-none shrink-0" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </div>
             <div class="flex-1 min-w-0 pt-0.5">
                 <p class="text-xs font-bold text-merapiText-primary font-display">Informasi</p>
                 <p class="text-xs text-merapiText-secondary mt-0.5 leading-relaxed">{{ session('info') }}</p>
             </div>
-            <button type="button" onclick="this.closest('[role=alert]').remove()" class="text-slate-400 hover:text-slate-600 p-1 shrink-0 cursor-pointer" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4" /></button>
+            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
         </div>
         @endif
 
         @if($errors->any())
-        <div class="pointer-events-auto bg-white border border-rose-300 shadow-xl rounded-2xl p-4 flex items-start gap-3 transform transition-all duration-300 translate-y-0 opacity-100" role="alert">
-            <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4 fill-none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        <div class="pointer-events-auto bg-white border border-rose-300 shadow-xl rounded-3xl p-4 flex items-start gap-3 transform transition-all duration-300 translate-y-0 opacity-100" role="alert">
+            <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 fill-none shrink-0" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
             </div>
             <div class="flex-1 min-w-0 pt-0.5">
                 <p class="text-xs font-bold text-merapiText-primary font-display">Terjadi Kesalahan Pengisian</p>
@@ -639,7 +638,7 @@
                     @endforeach
                 </ul>
             </div>
-            <button type="button" onclick="this.closest('[role=alert]').remove()" class="text-slate-400 hover:text-slate-600 p-1 shrink-0 cursor-pointer" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4" /></button>
+            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
         </div>
         @endif
     </div>
@@ -649,16 +648,16 @@
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-wukirsari-border relative transition-all" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between pb-4 border-b border-wukirsari-border">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-2xl bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                    <div class="w-10 h-10 rounded-lg bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold shrink-0">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
                     </div>
                     <div>
                         <h3 class="text-base font-bold text-merapiText-primary font-display">Edit Ulasan Wisatawan</h3>
                         <p class="text-xs text-merapiText-muted">Perbarui rating bintang dan cerita pengalaman Anda</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeEditReviewModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-merapiText-secondary flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup Modal">
-                    <x-icon name="x-mark" class="w-4 h-4" />
+                <button type="button" onclick="closeEditReviewModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-merapiText-secondary inline-flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup Modal">
+                    <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                 </button>
             </div>
 
@@ -679,23 +678,23 @@
                             </button>
                             @endfor
                         </div>
-                        <span id="editRatingLabel" class="text-xs font-bold text-wukirsari-primary ml-1">5 Bintang (Sangat Puas)</span>
+                        <span id="editRatingLabel" class="text-xs font-bold text-wukirsari-primary ml-1 tabular-nums">5 Bintang (Sangat Puas)</span>
                     </div>
                 </div>
 
                 <!-- Kota Asal -->
                 <div>
                     <label class="block text-xs font-semibold text-merapiText-primary mb-1">Kota / Daerah Asal (Opsional)</label>
-                    <input type="text" name="city" id="editCityInput" maxlength="100" placeholder="Contoh: Jakarta / Sleman" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
+                    <input type="text" name="city" id="editCityInput" maxlength="100" placeholder="Contoh: Jakarta / Sleman" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
                 </div>
 
                 <!-- Komentar -->
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <label class="block text-xs font-semibold text-merapiText-primary">Komentar / Pengalaman *</label>
-                        <span id="editCharCounter" class="text-[11px] text-merapiText-muted font-mono">0 / 1000</span>
+                        <span id="editCharCounter" class="text-[11px] text-merapiText-muted font-mono tabular-nums">0 / 1000</span>
                     </div>
-                    <textarea name="comment" id="editCommentTextarea" rows="4" required minlength="3" maxlength="1000" oninput="updateEditCharCount(this)" placeholder="Ceritakan pengalaman seru Anda..." class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary"></textarea>
+                    <textarea name="comment" id="editCommentTextarea" rows="4" required minlength="3" maxlength="1000" oninput="updateEditCharCount(this)" placeholder="Ceritakan pengalaman seru Anda..." class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary"></textarea>
                 </div>
 
                 <div class="flex items-center justify-end gap-2 pt-2">

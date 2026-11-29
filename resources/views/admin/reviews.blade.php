@@ -34,8 +34,8 @@
                 @for($s = 5; $s >= 1; $s--)
                 <label class="cursor-pointer shrink-0">
                     <input type="radio" name="rating" value="{{ $s }}" class="sr-only peer" {{ (string)$rating === (string)$s ? 'checked' : '' }}>
-                    <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 peer-checked:bg-emerald-700 peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold">
-                        <x-icon name="star" class="w-3.5 h-3.5 text-amber-500 peer-checked:text-amber-300" />
+                    <span class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold leading-none transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 peer-checked:bg-emerald-700 peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold tabular-nums">
+                        <x-icon name="star" class="w-3.5 h-3.5 text-amber-500 peer-checked:text-amber-300 shrink-0 -translate-y-[0.5px]" />
                         <span>{{ $s }}</span>
                     </span>
                 </label>
@@ -113,8 +113,8 @@
                                 {{ $rev->package->name ?? 'Tour Jeep Merapi' }}
                             </td>
                             <td class="py-3.5 px-4">
-                                <span class="inline-flex items-center gap-1 text-amber-700 font-bold bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200 text-xs">
-                                    <x-icon name="star" class="w-3.5 h-3.5 text-amber-500" />
+                                <span class="inline-flex items-center justify-center gap-1 text-amber-700 font-bold leading-none bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200 text-xs tabular-nums">
+                                    <x-icon name="star" class="w-3.5 h-3.5 text-amber-500 shrink-0 -translate-y-[0.5px]" />
                                     <span>{{ $rev->rating }}.0</span>
                                 </span>
                             </td>

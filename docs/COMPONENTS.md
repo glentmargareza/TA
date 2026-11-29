@@ -752,3 +752,21 @@ Komponen-komponen universal di atas dirancang 100% kompatibel dan siap dipakai l
 <x-input name="email" label="Alamat Email" type="email" placeholder="nama@email.com" required />
 <x-input name="password" label="Kata Sandi" type="password" placeholder="Masukkan kata sandi..." required />
 ```
+
+---
+
+## 6. Standar Presisi UI Komponen (Concentric Radius, Optical Centre, & Tabular Digits)
+
+Setiap komponen baru maupun pembaruan komponen yang ada wajib memenuhi 3 aturan teknis berikut (lihat juga [DESIGN/STYLEGUIDE.md](../DESIGN/STYLEGUIDE.md) Bab 9):
+
+1. **Concentric Radius (`R_inner = max(0, R_outer - padding)`)**:
+   - Jangan gunakan `rounded-2xl` (16px) di dalam kartu `rounded-2xl` yang memiliki padding (mis. `<x-stat-card>` dengan `rounded-2xl p-4 sm:p-5` harus memakai `rounded-lg` atau wadah luar `rounded-3xl` untuk membungkus ikon `rounded-xl` / `rounded-lg`).
+   - Pada tab bar / segmented control (`p-1` + `rounded-2xl`), tombol di dalamnya maksimal `rounded-xl` (`16 - 4 = 12px`); jika `p-1.5` (6px), gunakan `rounded-[10px]` atau `rounded-lg`.
+2. **Optical Centre**:
+   - Tombol ikon tutup (`x-mark`), copy, paste, dan stepper wajib menggunakan `<svg>` di dalam `inline-flex items-center justify-center` — hindari karakter teks seperti `&times;`, `‹`, `›`, `✓`.
+   - Tombol chevron kiri/kanan di dalam wadah bulat/kotak wajib diberi kompensasi optis (`-translate-x-px` untuk kiri, `translate-x-px` untuk kanan).
+   - Semua `<svg>` di tombol/sidebar wajib memiliki `shrink-0`.
+3. **Tabular Digits (`tabular-nums`)**:
+   - Komponen `<x-stat-card>`, `<x-badge>`, dan `<x-admin.table>` sudah/wajib menyertakan `tabular-nums`.
+   - Seluruh tampilan harga (`Rp`), persentase, jumlah unit/pax, tanggal/jam, rating, dan kode reservasi wajib menyertakan class `tabular-nums`.
+

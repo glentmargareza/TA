@@ -366,7 +366,7 @@
                     <div class="info-row-item">
                         <div class="min-w-0">
                             <span class="block text-[10px] font-semibold text-[#7E8E81] uppercase tracking-wider">Tanggal Wisata</span>
-                            <span class="font-bold text-[#19231A] text-sm mt-0.5 block">{{ $booking->trip_date->translatedFormat('d F Y') }}</span>
+                            <span class="font-bold text-[#19231A] text-sm mt-0.5 block tabular-nums">{{ $booking->trip_date->translatedFormat('d F Y') }}</span>
                         </div>
                     </div>
 
@@ -374,7 +374,7 @@
                     <div class="info-row-item">
                         <div class="min-w-0">
                             <span class="block text-[10px] font-semibold text-[#7E8E81] uppercase tracking-wider">Jumlah Peserta</span>
-                            <span class="font-bold text-[#19231A] text-sm mt-0.5 block">{{ $booking->passenger_count }} Orang</span>
+                            <span class="font-bold text-[#19231A] text-sm mt-0.5 block tabular-nums">{{ $booking->passenger_count }} Orang</span>
                         </div>
                     </div>
 
@@ -382,7 +382,7 @@
                     <div class="info-row-item">
                         <div class="min-w-0">
                             <span class="block text-[10px] font-semibold text-[#7E8E81] uppercase tracking-wider">Jumlah Jeep</span>
-                            <span class="font-bold text-[#19231A] text-sm mt-0.5 block">{{ $booking->jeep_quantity }} Jeep</span>
+                            <span class="font-bold text-[#19231A] text-sm mt-0.5 block tabular-nums">{{ $booking->jeep_quantity }} Jeep</span>
                         </div>
                     </div>
 
@@ -412,8 +412,8 @@
                         <span class="font-bold text-[#19231A] text-sm">Ringkasan Pembayaran</span>
                     </div>
                     @if($booking->booking_status === 'FULL_PAID')
-                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1E3F20] text-white text-[10px] font-bold">
-                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1E3F20] text-white text-[10px] font-bold tabular-nums">
+                        <svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                         LUNAS (100%)
                     </span>
                     @else
@@ -429,7 +429,7 @@
                     $lunaPayment = $settledPayments->count() > 1 ? $settledPayments->last() : null;
                 @endphp
 
-                <div class="space-y-2 text-sm">
+                <div class="space-y-2 text-sm tabular-nums">
                     {{-- Total Tagihan --}}
                     <div class="flex items-center justify-between py-1.5 border-b border-[#E2EAE3]">
                         <span class="text-[#526054]">Total Tagihan</span>
@@ -485,7 +485,7 @@
                         <img src="{{ $qrUrl }}"
                              crossorigin="anonymous"
                              alt="QR Code Tiket {{ $booking->booking_code }}"
-                             class="w-full h-full object-contain rounded-xl"
+                             class="w-full h-full object-contain rounded-md"
                              onerror="this.style.display='none'; document.getElementById('qrFallback').style.display='flex'">
                         <div id="qrFallback" class="hidden w-full h-full items-center justify-center">
                             <svg class="w-10 h-10 text-[#1E3F20]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">

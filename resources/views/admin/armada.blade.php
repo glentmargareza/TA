@@ -27,13 +27,17 @@
                     <p class="text-xs text-slate-500 mt-0.5" id="quotaSub">Data langsung dari sistem booking. Berkurang otomatis saat ada pesanan.</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="button" id="quotaPrev" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center cursor-pointer">‹</button>
-                    <input type="date" id="quotaDate" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
-                    <button type="button" id="quotaNext" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center cursor-pointer">›</button>
+                    <button type="button" id="quotaPrev" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 inline-flex items-center justify-center cursor-pointer text-slate-700" aria-label="Tanggal Sebelumnya">
+                        <svg class="w-4 h-4 -translate-x-px shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <input type="date" id="quotaDate" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+                    <button type="button" id="quotaNext" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 inline-flex items-center justify-center cursor-pointer text-slate-700" aria-label="Tanggal Berikutnya">
+                        <svg class="w-4 h-4 translate-x-px shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
                     <button type="button" id="quotaToday" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-bold text-slate-700 cursor-pointer">Hari Ini</button>
                 </div>
             </div>
-            <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" id="quotaGrid">
+            <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 tabular-nums" id="quotaGrid">
                 <div class="col-span-full text-xs text-slate-400">Memuat data kuota...</div>
             </div>
         </div>
@@ -42,26 +46,26 @@
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
             <div class="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
                 <div>
-                    <h3 class="text-base font-bold text-slate-800 font-display">Status & Kesiapan Driver ({{ $totalDriversCount }} Driver)</h3>
+                    <h3 class="text-base font-bold text-slate-800 font-display tabular-nums">Status & Kesiapan Driver ({{ $totalDriversCount }} Driver)</h3>
                     <p class="text-xs text-slate-500 mt-0.5">Daftar driver yang siap ditugaskan melayani wisatawan dan driver yang sedang libur/tidak aktif.</p>
                 </div>
             </div>
 
             <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <!-- KOLOM 1: DAFTAR DRIVER YANG AKTIF (SEBELAH KIRI) -->
-                <div class="bg-[#F8FAF9] rounded-2xl border border-emerald-200/80 p-5 flex flex-col justify-between">
+                <div class="bg-[#F8FAF9] rounded-3xl border border-emerald-200/80 p-5 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between pb-3 mb-4 border-b border-emerald-200/70">
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
                                 <h4 class="text-sm font-extrabold text-slate-800 tracking-tight font-display">Daftar Driver yang Aktif</h4>
-                                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold font-mono">{{ $activeDriversCount }}</span>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold font-mono tabular-nums">{{ $activeDriversCount }}</span>
                             </div>
                         </div>
 
-                        <div class="space-y-2">
+                        <div class="space-y-2 tabular-nums">
                             @forelse($activeDrivers as $index => $d)
-                            <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200/90 hover:border-emerald-300 hover:shadow-xs transition-all">
+                            <div class="flex items-center justify-between p-3 rounded bg-white border border-slate-200/90 hover:border-emerald-300 hover:shadow-xs transition-all">
                                 <div class="flex items-center gap-3 min-w-0">
                                     <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs flex items-center justify-center shrink-0">
                                         {{ $index + 1 }}
@@ -108,19 +112,19 @@
                 </div>
 
                 <!-- KOLOM 2: DAFTAR DRIVER YANG TIDAK AKTIF (SEBELAH KANAN) -->
-                <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between">
+                <div class="bg-slate-50 rounded-3xl border border-slate-200 p-5 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
                                 <h4 class="text-sm font-extrabold text-slate-800 tracking-tight font-display">Daftar Driver yang Tidak Aktif</h4>
-                                <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold font-mono">{{ $inactiveDriversCount }}</span>
+                                <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold font-mono tabular-nums">{{ $inactiveDriversCount }}</span>
                             </div>
                         </div>
 
-                        <div class="space-y-2">
+                        <div class="space-y-2 tabular-nums">
                             @forelse($inactiveDrivers as $index => $d)
-                            <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200/90 hover:border-slate-300 transition-all">
+                            <div class="flex items-center justify-between p-3 rounded bg-white border border-slate-200/90 hover:border-slate-300 transition-all">
                                 <div class="flex items-center gap-3 min-w-0">
                                     <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 font-extrabold text-xs flex items-center justify-center shrink-0">
                                         {{ $index + 1 }}
@@ -189,7 +193,9 @@
                             <p class="text-xs text-slate-500">Nomor plat / unit diurutkan otomatis dari 1</p>
                         </div>
                     </div>
-                    <button type="button" onclick="closeAddJeepModal()" class="w-8 h-8 rounded-full hover:bg-slate-200 text-slate-400 hover:text-slate-700 flex items-center justify-center font-bold text-lg cursor-pointer transition-colors">&times;</button>
+                    <button type="button" onclick="closeAddJeepModal()" class="w-8 h-8 rounded-full hover:bg-slate-200 text-slate-400 hover:text-slate-700 inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
+                        <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
+                    </button>
                 </div>
 
                 <!-- Modal Body Form -->

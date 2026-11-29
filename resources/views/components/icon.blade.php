@@ -36,11 +36,12 @@
     ];
 
     $isCurrentColor = in_array($name, ['whatsapp', 'star']);
+    $viewBox = $name === 'star' ? '0 0 20 20' : '0 0 24 24';
 @endphp
 
 <svg {{ $attributes->merge(['class' => $class]) }} 
      @if($isCurrentColor) fill="currentColor" @else fill="none" stroke="currentColor" @endif 
-     viewBox="0 0 24 24" 
+     viewBox="{{ $viewBox }}" 
      aria-hidden="true">
     {!! $icons[$name] ?? '<circle cx="12" cy="12" r="10" stroke-width="2"/>' !!}
 </svg>

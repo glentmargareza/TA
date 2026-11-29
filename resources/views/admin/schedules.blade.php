@@ -153,7 +153,9 @@
                         <p class="text-xs text-slate-500">Tentukan jam dan batas armada per sesi</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeCreateScheduleModal()" class="w-8 h-8 rounded-full hover:bg-slate-200 text-slate-400 hover:text-slate-700 flex items-center justify-center font-bold text-lg cursor-pointer transition-colors">&times;</button>
+                <button type="button" onclick="closeCreateScheduleModal()" class="w-8 h-8 rounded-full hover:bg-slate-200 text-slate-400 hover:text-slate-700 inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
+                    <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
+                </button>
             </div>
 
             <form action="{{ route('admin.schedules.store') }}" method="POST" class="p-6 space-y-4">
@@ -206,7 +208,9 @@
                         <p class="text-xs text-slate-500">Perbarui jam keberangkatan atau batas kuota</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeEditScheduleModal()" class="w-8 h-8 rounded-full hover:bg-slate-200 text-slate-400 hover:text-slate-700 flex items-center justify-center font-bold text-lg cursor-pointer transition-colors">&times;</button>
+                <button type="button" onclick="closeEditScheduleModal()" class="w-8 h-8 rounded-full hover:bg-slate-200 text-slate-400 hover:text-slate-700 inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
+                    <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
+                </button>
             </div>
 
             <form id="editScheduleForm" action="" method="POST" class="p-6 space-y-4">

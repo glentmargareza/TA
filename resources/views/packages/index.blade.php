@@ -14,7 +14,7 @@
                 <p class="text-merapiText-secondary text-xs sm:text-sm mt-1">Tarif resmi dihitung per armada jeep (maksimal 4 penumpang per jeep).</p>
             </div>
 
-            <div class="text-xs sm:text-sm text-merapiText-muted font-medium" id="package-counter">
+            <div class="text-xs sm:text-sm text-merapiText-muted font-medium tabular-nums" id="package-counter">
                 Menampilkan <span class="font-bold text-merapiText-primary" id="visible-count">{{ $packages->count() }}</span> dari {{ $packages->count() }} paket
             </div>
         </div>
@@ -23,7 +23,7 @@
         <div class="bg-white rounded-3xl p-3 sm:p-4 shadow-sm border border-wukirsari-border flex flex-col lg:flex-row items-center justify-between gap-4 mb-8">
             <!-- Category Filter Pills -->
             <div class="flex items-center gap-2 overflow-x-auto w-full lg:w-auto pb-2 lg:pb-0 scrollbar-none" id="filter-container">
-                <button type="button" data-filter="all" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-wukirsari-primary text-white shadow-md shadow-wukirsari-primary/20">
+                <button type="button" data-filter="all" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-wukirsari-primary text-white shadow-md shadow-wukirsari-primary/20 tabular-nums">
                     Semua ({{ $packages->count() }})
                 </button>
                 <button type="button" data-filter="short" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 bg-wukirsari-sage/70 hover:bg-wukirsari-sage text-merapiText-secondary hover:text-wukirsari-primary border border-wukirsari-border">
@@ -53,7 +53,7 @@
 
         <!-- Empty State jika pencarian tidak ditemukan -->
         <div id="empty-state" class="hidden py-16 text-center bg-white rounded-3xl border border-wukirsari-border p-8 mb-8">
-            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-wukirsari-sage flex items-center justify-center text-wukirsari-primary">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-lg bg-wukirsari-sage flex items-center justify-center text-wukirsari-primary">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
@@ -95,7 +95,7 @@
 
                         <!-- Badge Destinasi & Kategori -->
                         <div class="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5 items-center">
-                            <span class="px-3 py-1 rounded-full bg-wukirsari-primary/90 backdrop-blur-md text-white text-[11px] font-bold shadow-md">
+                            <span class="px-3 py-1 rounded-full bg-wukirsari-primary/90 backdrop-blur-md text-white text-[11px] font-bold shadow-md tabular-nums">
                                 {{ $pkg->destinations_count ?? count($routes) }} Destinasi
                             </span>
                             @if($pkg->category_badge)
@@ -130,15 +130,15 @@
                             </div>
 
                             <!-- Metadata Durasi & Kapasitas -->
-                            <div class="mt-3 flex items-center gap-4 text-xs text-merapiText-secondary">
+                            <div class="mt-3 flex items-center gap-4 text-xs text-merapiText-secondary tabular-nums">
                                 <div class="flex items-center gap-1.5">
-                                    <svg class="w-4 h-4 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="w-4 h-4 text-wukirsari-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                     </svg>
                                     <span class="font-medium">{{ $pkg->effective_duration_text }}</span>
                                 </div>
                                 <div class="flex items-center gap-1.5">
-                                    <svg class="w-4 h-4 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="w-4 h-4 text-wukirsari-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
                                     </svg>
                                     <span class="font-medium">Max 4 orang</span>
@@ -152,7 +152,7 @@
 
                             <!-- Daftar Rute Destinasi -->
                             <div class="mt-4 pt-3 border-t border-wukirsari-border/70">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-wukirsari-primary block mb-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-wukirsari-primary block mb-2 tabular-nums">
                                     Rute Perjalanan ({{ count($routes) }} Titik):
                                 </span>
                                 <div class="flex flex-wrap gap-1.5">
@@ -171,15 +171,16 @@
                             <div class="flex items-baseline justify-between">
                                 <div>
                                     <span class="text-[11px] text-merapiText-muted block">Harga Resmi</span>
-                                    <div class="flex items-baseline gap-1">
-                                        <span class="text-2xl font-extrabold text-merapiText-primary font-display">
+                                    <div class="flex items-baseline gap-1 tabular-nums">
+                                        <span class="text-2xl font-extrabold text-merapiText-primary font-display tabular-nums">
                                             {{ $pkg->formatted_price }}
                                         </span>
                                         <span class="text-xs text-merapiText-secondary font-medium">/ paket</span>
                                     </div>
                                 </div>
-                                <span class="text-[11px] font-medium text-wukirsari-primary bg-wukirsari-sage/70 px-2.5 py-1 rounded-full border border-wukirsari-border">
-                                    ✓ Termasuk Asuransi
+                                <span class="inline-flex items-center gap-1 text-[11px] font-medium text-wukirsari-primary bg-wukirsari-sage/70 px-2.5 py-1 rounded-full border border-wukirsari-border">
+                                    <x-icon name="check" class="w-3 h-3 shrink-0" />
+                                    <span>Termasuk Asuransi</span>
                                 </span>
                             </div>
 
@@ -210,8 +211,8 @@
                 
                 <!-- Card 1: Fasilitas Lengkap Basecamp -->
                 <div class="p-6 rounded-3xl bg-wukirsari-cream border border-wukirsari-border flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-2xl bg-wukirsari-primary text-white flex items-center justify-center shrink-0 shadow-md">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="w-12 h-12 rounded-lg bg-wukirsari-primary text-white flex items-center justify-center shrink-0 shadow-md">
+                        <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
                         </svg>
                     </div>
@@ -225,8 +226,8 @@
 
                 <!-- Card 2: Driver & Armada Terawat -->
                 <div class="p-6 rounded-3xl bg-wukirsari-cream border border-wukirsari-border flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-2xl bg-wukirsari-primary text-white flex items-center justify-center shrink-0 shadow-md">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="w-12 h-12 rounded-lg bg-wukirsari-primary text-white flex items-center justify-center shrink-0 shadow-md">
+                        <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
                         </svg>
                     </div>
@@ -240,15 +241,15 @@
 
                 <!-- Card 3: Konsultasi & Layanan Cepat -->
                 <div class="p-6 rounded-3xl bg-wukirsari-cream border border-wukirsari-border flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-2xl bg-wukirsari-primary text-white flex items-center justify-center shrink-0 shadow-md">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="w-12 h-12 rounded-lg bg-wukirsari-primary text-white flex items-center justify-center shrink-0 shadow-md">
+                        <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
                         </svg>
                     </div>
                     <div>
-                        <h4 class="text-base font-bold text-merapiText-primary font-display">Bantuan WhatsApp 24 Jam</h4>
+                        <h4 class="text-base font-bold text-merapiText-primary font-display tabular-nums">Bantuan WhatsApp 24 Jam</h4>
                         <p class="text-xs text-merapiText-secondary mt-1 leading-relaxed">
-                            Pertanyaan khusus rombongan keluarga atau kantor? Hubungi tim admin loket kami via WhatsApp: <a href="https://wa.me/6281234567890" target="_blank" class="font-bold text-wukirsari-primary hover:underline">+62 812-3456-7890</a>.
+                            Pertanyaan khusus rombongan keluarga atau kantor? Hubungi tim admin loket kami via WhatsApp: <a href="https://wa.me/6281234567890" target="_blank" class="font-bold text-wukirsari-primary hover:underline tabular-nums">+62 812-3456-7890</a>.
                         </p>
                     </div>
                 </div>

@@ -24,8 +24,8 @@
                 </div>
 
                 <div class="lg:col-span-4 flex flex-col items-start lg:items-end justify-center">
-                    <div class="bg-white/10 backdrop-blur-md border border-white/20 p-5 rounded-3xl text-center min-w-[220px]">
-                        <div class="text-3xl sm:text-4xl font-extrabold font-display text-emerald-300">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 p-5 rounded-xl text-center min-w-[220px]">
+                        <div class="text-3xl sm:text-4xl font-extrabold font-display text-emerald-300 tabular-nums">
                             {{ number_format($avgRating, 1) }} <span class="text-lg text-white/70">/ 5.0</span>
                         </div>
                         <div class="flex items-center justify-center gap-1 text-yellow-400 my-1.5">
@@ -33,7 +33,7 @@
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                             @endfor
                         </div>
-                        <p class="text-xs text-white/80 font-medium">
+                        <p class="text-xs text-white/80 font-medium tabular-nums">
                             Berdasarkan {{ $totalReviews }} ulasan terverifikasi
                         </p>
                     </div>
@@ -65,8 +65,8 @@
                 @for($star = 5; $star >= 1; $star--)
                 <label class="cursor-pointer shrink-0">
                     <input type="radio" name="rating" value="{{ $star }}" class="sr-only peer" {{ (string)$ratingFilter === (string)$star ? 'checked' : '' }}>
-                    <span class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-slate-100 text-merapiText-secondary hover:bg-slate-200 peer-checked:bg-wukirsari-primary peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold">
-                        <x-icon name="star" class="w-3.5 h-3.5 text-amber-500 peer-checked:text-amber-300" />
+                    <span class="inline-flex items-center justify-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold leading-none transition-all bg-slate-100 text-merapiText-secondary hover:bg-slate-200 peer-checked:bg-wukirsari-primary peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold tabular-nums">
+                        <x-icon name="star" class="w-3.5 h-3.5 text-amber-500 peer-checked:text-amber-300 shrink-0 -translate-y-[0.5px]" />
                         <span>{{ $star }}</span>
                     </span>
                 </label>
@@ -131,7 +131,7 @@
                     <!-- User Header -->
                     <div class="flex items-center justify-between border-b border-wukirsari-border/70 pb-3 gap-2">
                         <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
-                            <div class="w-10 h-10 rounded-2xl bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold text-sm shrink-0 border border-wukirsari-border font-display">
+                            <div class="w-10 h-10 rounded-lg bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold text-sm shrink-0 border border-wukirsari-border font-display">
                                 {{ strtoupper(substr($review->user->name ?? 'W', 0, 1)) }}
                             </div>
                             <div class="min-w-0 flex-1">
@@ -146,8 +146,8 @@
 
                         <div class="flex items-center gap-1.5 shrink-0">
                             <!-- Rating Badge -->
-                            <div class="flex items-center gap-1 text-amber-500 text-xs font-bold bg-amber-50/80 px-2.5 py-1 rounded-full border border-amber-200 shadow-2xs">
-                                <x-icon name="star" class="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                            <div class="inline-flex items-center justify-center gap-1 text-amber-500 text-xs font-bold leading-none bg-amber-50/80 px-2.5 py-1.5 rounded-full border border-amber-200 shadow-2xs tabular-nums">
+                                <x-icon name="star" class="w-3.5 h-3.5 text-amber-500 shrink-0 -translate-y-[0.5px]" />
                                 <span class="text-slate-800">{{ $review->rating }}.0</span>
                             </div>
 
@@ -206,7 +206,7 @@
             </div>
             @empty
             <div class="col-span-full bg-white p-12 rounded-3xl border border-wukirsari-border text-center space-y-3">
-                <div class="w-12 h-12 mx-auto rounded-2xl bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center">
+                <div class="w-12 h-12 mx-auto rounded-lg bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </div>
                 <h3 class="text-base font-bold text-merapiText-primary font-display">Tidak Ada Ulasan yang Sesuai</h3>
@@ -252,16 +252,16 @@
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-wukirsari-border relative transition-all" onclick="event.stopPropagation()">
         <div class="flex items-center justify-between pb-4 border-b border-wukirsari-border">
             <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-2xl bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                <div class="w-10 h-10 rounded-lg bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold shrink-0">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                 </div>
                 <div>
                     <h3 class="text-base font-bold text-merapiText-primary font-display">Tulis Ulasan & Pengalaman</h3>
                     <p class="text-xs text-merapiText-muted">Bagikan cerita keseruan trip offroad Anda di Merapi</p>
                 </div>
             </div>
-            <button type="button" onclick="closeCreateReviewModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-merapiText-secondary flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup Modal">
-                <x-icon name="x-mark" class="w-4 h-4" />
+            <button type="button" onclick="closeCreateReviewModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-merapiText-secondary inline-flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup Modal">
+                <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
             </button>
         </div>
 
@@ -271,7 +271,7 @@
             <!-- Pilihan Paket Wisata -->
             <div>
                 <label class="block text-xs font-semibold text-merapiText-primary mb-1">Paket Wisata yang Diikuti</label>
-                <select name="package_id" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary bg-white cursor-pointer">
+                <select name="package_id" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary bg-white cursor-pointer">
                     <option value="">Ulasan Umum Paguyuban Jeep Wukirsari</option>
                     @foreach($packages as $pkg)
                     <option value="{{ $pkg->id }}" {{ ($selectedPackage && $selectedPackage->id === $pkg->id) ? 'selected' : '' }}>
@@ -294,23 +294,23 @@
                         </button>
                         @endfor
                     </div>
-                    <span id="createRatingLabel" class="text-xs font-bold text-wukirsari-primary ml-1">5 Bintang (Sangat Puas)</span>
+                    <span id="createRatingLabel" class="text-xs font-bold text-wukirsari-primary ml-1 tabular-nums">5 Bintang (Sangat Puas)</span>
                 </div>
             </div>
 
             <!-- Kota Asal -->
             <div>
                 <label class="block text-xs font-semibold text-merapiText-primary mb-1">Kota / Daerah Asal (Opsional)</label>
-                <input type="text" name="city" value="{{ old('city') }}" maxlength="100" placeholder="Contoh: Jakarta / Solo / Bandung" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
+                <input type="text" name="city" value="{{ old('city') }}" maxlength="100" placeholder="Contoh: Jakarta / Solo / Bandung" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
             </div>
 
             <!-- Komentar -->
             <div>
                 <div class="flex items-center justify-between mb-1">
                     <label class="block text-xs font-semibold text-merapiText-primary">Cerita Pengalaman Anda *</label>
-                    <span id="createCharCounter" class="text-[11px] text-merapiText-muted font-mono">0 / 1000</span>
+                    <span id="createCharCounter" class="text-[11px] text-merapiText-muted font-mono tabular-nums">0 / 1000</span>
                 </div>
-                <textarea name="comment" id="createCommentTextarea" rows="4" required minlength="3" maxlength="1000" oninput="updateCreateCharCount(this)" placeholder="Ceritakan keseruan rute, driver, dan petualangan Anda bersama Jeep Wukirsari..." class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">{{ old('comment') }}</textarea>
+                <textarea name="comment" id="createCommentTextarea" rows="4" required minlength="3" maxlength="1000" oninput="updateCreateCharCount(this)" placeholder="Ceritakan keseruan rute, driver, dan petualangan Anda bersama Jeep Wukirsari..." class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">{{ old('comment') }}</textarea>
             </div>
 
             <div class="flex items-center justify-end gap-2 pt-2">

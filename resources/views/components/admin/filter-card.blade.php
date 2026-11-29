@@ -19,7 +19,7 @@
     $isLiveSearch = filter_var($attributes->get('live-search', $liveSearch), FILTER_VALIDATE_BOOLEAN);
 @endphp
 
-<div {{ $attributes->except(['live-search', 'table-target', 'pagination-target'])->merge(['class' => 'bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 sm:p-5 mb-5 sm:mb-6 filter-card-web']) }} data-filter-card="true">
+<div {{ $attributes->except(['live-search', 'table-target', 'pagination-target'])->merge(['class' => 'bg-white rounded-3xl border border-slate-200/80 shadow-xs p-4 sm:p-5 mb-5 sm:mb-6 filter-card-web']) }} data-filter-card="true">
     <form method="{{ strtoupper($method) === 'POST' ? 'POST' : 'GET' }}"
           action="{{ $action }}"
           @if($isLiveSearch)
@@ -43,14 +43,14 @@
 
                 @if(!isset($actions))
                 <div class="{{ $actionCols }}">
-                    <button type="submit" class="flex-1 py-2 sm:py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-emerald-700 via-[#183c21] to-[#102b17] hover:from-emerald-600 hover:to-[#183c21] text-white text-xs font-bold transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <button type="submit" class="flex-1 py-2 sm:py-2.5 px-3.5 rounded-lg bg-gradient-to-r from-emerald-700 via-[#183c21] to-[#102b17] hover:from-emerald-600 hover:to-[#183c21] text-white text-xs font-bold transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                         <x-icon :name="$submitIcon ?? 'search'" class="w-3.5 h-3.5 shrink-0" />
                         <span>{{ $submitLabel }}</span>
                     </button>
                     @if($resetUrl)
                         <a href="{{ $resetUrl }}"
                            data-role="clear-filter"
-                           class="py-2 sm:py-2.5 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-rose-600 text-xs font-bold transition-colors inline-flex items-center justify-center gap-1 whitespace-nowrap shadow-2xs {{ $isFiltered ? '' : 'hidden' }}"
+                           class="py-2 sm:py-2.5 px-3.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-rose-600 text-xs font-bold transition-colors inline-flex items-center justify-center gap-1 whitespace-nowrap shadow-2xs {{ $isFiltered ? '' : 'hidden' }}"
                            title="Reset seluruh filter">
                             <span>Reset</span>
                         </a>
@@ -66,14 +66,14 @@
 
                 @if(!isset($actions))
                 <div class="flex items-center gap-2">
-                    <button type="submit" class="py-2 sm:py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-700 via-[#183c21] to-[#102b17] hover:from-emerald-600 hover:to-[#183c21] text-white text-xs font-bold transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <button type="submit" class="py-2 sm:py-2.5 px-4 rounded-lg bg-gradient-to-r from-emerald-700 via-[#183c21] to-[#102b17] hover:from-emerald-600 hover:to-[#183c21] text-white text-xs font-bold transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                         <x-icon :name="$submitIcon ?? 'search'" class="w-3.5 h-3.5 shrink-0" />
                         <span>{{ $submitLabel }}</span>
                     </button>
                     @if($resetUrl)
                         <a href="{{ $resetUrl }}"
                            data-role="clear-filter"
-                           class="py-2 sm:py-2.5 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-rose-600 text-xs font-bold transition-colors inline-flex items-center justify-center gap-1 whitespace-nowrap shadow-2xs {{ $isFiltered ? '' : 'hidden' }}"
+                           class="py-2 sm:py-2.5 px-3.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-rose-600 text-xs font-bold transition-colors inline-flex items-center justify-center gap-1 whitespace-nowrap shadow-2xs {{ $isFiltered ? '' : 'hidden' }}"
                            title="Reset pencarian">
                             <span>Reset</span>
                         </a>

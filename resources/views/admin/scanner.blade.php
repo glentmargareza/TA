@@ -90,7 +90,7 @@
                     </div>
 
                     <!-- Camera Viewport Box -->
-                    <div class="mt-4 relative bg-slate-950 rounded-2xl overflow-hidden min-h-[300px] sm:min-h-[360px] flex items-center justify-center border-2 border-slate-800 shadow-inner">
+                    <div class="mt-4 relative bg-slate-950 rounded-lg overflow-hidden min-h-[300px] sm:min-h-[360px] flex items-center justify-center border-2 border-slate-800 shadow-inner">
                         
                         <!-- Video Reader Container -->
                         <div id="reader" class="w-full h-full"></div>
@@ -101,10 +101,10 @@
                             <div class="relative w-64 h-64 sm:w-72 sm:h-72 border-2 border-emerald-400/80 rounded-2xl shadow-[0_0_20px_rgba(16,185,129,0.35)] flex items-center justify-center overflow-hidden">
                                 
                                 <!-- Corner Accents -->
-                                <div class="absolute top-0 left-0 w-6 h-6 border-t-4 border-l-4 border-emerald-400 rounded-tl-lg"></div>
-                                <div class="absolute top-0 right-0 w-6 h-6 border-t-4 border-r-4 border-emerald-400 rounded-tr-lg"></div>
-                                <div class="absolute bottom-0 left-0 w-6 h-6 border-b-4 border-l-4 border-emerald-400 rounded-bl-lg"></div>
-                                <div class="absolute bottom-0 right-0 w-6 h-6 border-b-4 border-r-4 border-emerald-400 rounded-br-lg"></div>
+                                <div class="absolute top-0 left-0 w-6 h-6 border-t-4 border-l-4 border-emerald-400 rounded-tl-2xl"></div>
+                                <div class="absolute top-0 right-0 w-6 h-6 border-t-4 border-r-4 border-emerald-400 rounded-tr-2xl"></div>
+                                <div class="absolute bottom-0 left-0 w-6 h-6 border-b-4 border-l-4 border-emerald-400 rounded-bl-2xl"></div>
+                                <div class="absolute bottom-0 right-0 w-6 h-6 border-b-4 border-r-4 border-emerald-400 rounded-br-2xl"></div>
                                 
                                 <!-- Moving Laser Line -->
                                 <div class="laser-line absolute left-2 right-2 h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_12px_#10B981]"></div>
@@ -199,9 +199,9 @@
                                         type="button" 
                                         onclick="pasteFromClipboard()" 
                                         title="Paste dari Clipboard" 
-                                        class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-emerald-700 cursor-pointer"
+                                        class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 inline-flex items-center justify-center text-slate-400 hover:text-emerald-700 cursor-pointer"
                                     >
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                                     </button>
                                 </div>
                             </div>
@@ -223,7 +223,7 @@
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                             <h4 class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider">SOP Loket Pelunasan</h4>
                         </div>
-                        <ul class="text-xs text-white/80 space-y-2.5 leading-relaxed font-normal">
+                        <ul class="text-xs text-white/80 space-y-2.5 leading-relaxed font-normal tabular-nums">
                             <li class="flex items-start gap-2">
                                 <span class="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">1</span>
                                 <span>Arahkan kamera ke QR Code e-tiket di HP pelanggan saat tiba di basecamp.</span>

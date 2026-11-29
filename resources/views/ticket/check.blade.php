@@ -48,7 +48,7 @@
                 </div>
                 <div class="shrink-0 self-start sm:self-center">
                     @if($booking->booking_status === 'FULL_PAID')
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/90 shadow-2xs whitespace-nowrap">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/90 shadow-2xs whitespace-nowrap tabular-nums">
                         Lunas (100%)
                     </span>
                     @elseif($booking->booking_status === 'DP_PAID')
@@ -87,7 +87,7 @@
                 </div>
                 <div class="space-y-0.5">
                     <span class="text-[10px] sm:text-[11px] font-semibold text-merapiText-muted uppercase tracking-wider block">Jadwal Tour</span>
-                    <div class="font-bold text-merapiText-primary text-xs sm:text-sm">
+                    <div class="font-bold text-merapiText-primary text-xs sm:text-sm tabular-nums">
                         <span>{{ \Carbon\Carbon::parse($booking->trip_date)->translatedFormat('d M Y') }}</span>
                         @if($booking->slot)
                         <span class="text-merapiText-secondary font-medium block sm:inline sm:ml-1">({{ $booking->slot->slot_label }})</span>
@@ -96,33 +96,33 @@
                 </div>
                 <div class="space-y-0.5">
                     <span class="text-[10px] sm:text-[11px] font-semibold text-merapiText-muted uppercase tracking-wider block">Peserta &amp; Armada</span>
-                    <span class="font-bold text-merapiText-primary block text-xs sm:text-sm">
+                    <span class="font-bold text-merapiText-primary block text-xs sm:text-sm tabular-nums">
                         {{ $booking->passenger_count }} Orang <span class="text-merapiText-secondary font-medium">({{ $booking->jeep_quantity }} Jeep)</span>
                     </span>
                 </div>
             </div>
 
             {{-- Ringkasan Pembayaran --}}
-            <div class="p-4 sm:p-5 rounded-2xl bg-[#F7F7F2] border border-wukirsari-border space-y-2 text-xs sm:text-sm">
+            <div class="p-4 sm:p-5 rounded-lg bg-[#F7F7F2] border border-wukirsari-border space-y-2 text-xs sm:text-sm tabular-nums">
                 <div class="flex items-center justify-between py-1 border-b border-wukirsari-border/70">
                     <span class="text-merapiText-secondary">Total Tagihan</span>
-                    <span class="font-bold text-merapiText-primary">Rp {{ number_format($booking->total_amount, 0, ',', '.') }}</span>
+                    <span class="font-bold text-merapiText-primary tabular-nums">Rp {{ number_format($booking->total_amount, 0, ',', '.') }}</span>
                 </div>
                 <div class="flex items-center justify-between py-1 border-b border-wukirsari-border/70">
                     <span class="text-merapiText-secondary">Jumlah Terbayar</span>
-                    <span class="font-bold text-wukirsari-primary">Rp {{ number_format($booking->paid_amount, 0, ',', '.') }}</span>
+                    <span class="font-bold text-wukirsari-primary tabular-nums">Rp {{ number_format($booking->paid_amount, 0, ',', '.') }}</span>
                 </div>
                 @if($booking->remaining_amount > 0)
                 <div class="flex items-center justify-between pt-1">
                     <span class="text-amber-800 font-semibold">Sisa Bayar di Loket</span>
-                    <span class="font-extrabold text-amber-900 text-sm sm:text-base">Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }}</span>
+                    <span class="font-extrabold text-amber-900 text-sm sm:text-base tabular-nums">Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }}</span>
                 </div>
                 @endif
             </div>
 
             {{-- QR Code E-Tiket & Tombol Aksi Utama --}}
             @if(in_array($booking->booking_status, ['FULL_PAID', 'DP_PAID']))
-            <div class="p-4 sm:p-5 rounded-2xl bg-wukirsari-sage/30 border border-wukirsari-border flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="p-4 sm:p-5 rounded-lg bg-wukirsari-sage/30 border border-wukirsari-border flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="flex items-center gap-3.5 w-full sm:w-auto">
                     @php
                         $qrData = route('ticket.show', $booking->booking_code);
@@ -130,7 +130,7 @@
                     @endphp
                     <img src="{{ $qrUrl }}"
                          alt="QR Code Tiket {{ $booking->booking_code }}"
-                         class="w-16 h-16 sm:w-18 sm:h-18 rounded-xl border border-wukirsari-border bg-white p-1 shrink-0 shadow-2xs object-contain">
+                         class="w-16 h-16 sm:w-18 sm:h-18 rounded-md border border-wukirsari-border bg-white p-1 shrink-0 shadow-2xs object-contain">
                     <div class="min-w-0 space-y-0.5">
                         <span class="font-bold text-merapiText-primary text-xs sm:text-sm block">QR E-Tiket Resmi</span>
                         <p class="text-merapiText-secondary text-[11px] sm:text-xs leading-relaxed">
