@@ -9,7 +9,7 @@
             @if($unreadNotificationsCount > 0)
             <form id="markAllReadForm" action="{{ route('admin.notifications.markAllRead') }}" method="POST">
                 @csrf
-                <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-semibold shadow-2xs transition-all cursor-pointer active:scale-95">
+                <button type="submit" class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-semibold shadow-2xs transition-all cursor-pointer active:scale-95">
                     <x-icon name="check" class="w-4 h-4 shrink-0" />
                     <span>Tandai Semua Dibaca (<span id="markAllReadCount" class="tabular-nums">{{ $unreadNotificationsCount }}</span>)</span>
                 </button>
@@ -75,7 +75,7 @@
                         <a href="{{ route('admin.notifications', ['type' => $tab['key']]) }}"
                            @if($isActive) data-active-tab="true" aria-current="page" @endif
                            @if($isEmptyTab) aria-disabled="true" @endif
-                           class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs transition-all shrink-0 whitespace-nowrap {{ $isActive ? 'bg-white text-merapiText-primary shadow-2xs font-bold' : ($isEmptyTab ? 'opacity-65 text-merapiText-primary font-medium hover:opacity-90 hover:bg-white/40' : 'text-merapiText-primary font-semibold hover:text-merapiText-primary hover:bg-white/60') }}">
+                           class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs transition-all shrink-0 whitespace-nowrap {{ $isActive ? 'bg-white text-merapiText-primary shadow-2xs font-bold' : ($isEmptyTab ? 'opacity-65 text-merapiText-primary font-medium hover:opacity-90 hover:bg-white/40' : 'text-merapiText-primary font-semibold hover:text-merapiText-primary hover:bg-white/60') }}">
                             <span>{{ $tab['label'] }}</span>
                             <span class="px-1.5 py-0.5 rounded-full text-xs font-bold tabular-nums leading-none {{ $isActive ? 'bg-wukirsari-primary text-white' : ($isEmptyTab ? 'bg-slate-300/70 text-merapiText-primary' : 'bg-slate-300/80 text-merapiText-primary') }}">
                                 {{ $tab['count'] }}
@@ -89,7 +89,7 @@
                     <button type="button"
                             id="tabScrollLeftBtn"
                             aria-label="Geser tab ke kiri"
-                            class="pointer-events-auto w-6 h-6 rounded-lg bg-white/95 hover:bg-white text-merapiText-primary border border-wukirsari-border/80 shadow-2xs inline-flex items-center justify-center transition cursor-pointer">
+                            class="pointer-events-auto w-10 h-10 sm:w-6 sm:h-6 rounded-lg bg-white/95 hover:bg-white text-merapiText-primary border border-wukirsari-border/80 shadow-2xs inline-flex items-center justify-center transition cursor-pointer">
                         <svg class="w-3.5 h-3.5 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
                         </svg>
@@ -101,7 +101,7 @@
                     <button type="button"
                             id="tabScrollRightBtn"
                             aria-label="Geser tab ke kanan"
-                            class="pointer-events-auto w-6 h-6 rounded-lg bg-white/95 hover:bg-white text-merapiText-primary border border-wukirsari-border/80 shadow-2xs inline-flex items-center justify-center transition cursor-pointer">
+                            class="pointer-events-auto w-10 h-10 sm:w-6 sm:h-6 rounded-lg bg-white/95 hover:bg-white text-merapiText-primary border border-wukirsari-border/80 shadow-2xs inline-flex items-center justify-center transition cursor-pointer">
                         <svg class="w-3.5 h-3.5 translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
                         </svg>
@@ -195,9 +195,9 @@
                                                 <span class="unread-dot w-2 h-2 rounded-full wukirsari-primary" aria-label="Belum dibaca"></span>
                                             @endif
 
-                                            <h3 class="notification-title text-sm leading-snug {{ !$act->is_read ? 'font-bold text-merapiText-primary' : 'font-semibold text-merapiText-primary' }}">
+                                            <h2 class="notification-title text-sm leading-snug {{ !$act->is_read ? 'font-bold text-merapiText-primary' : 'font-semibold text-merapiText-primary' }}">
                                                 {{ $cleanTitle }}
-                                            </h3>
+                                            </h2>
 
                                             <span class="text-xs text-merapiText-secondary tabular-nums whitespace-nowrap">
                                                 {{ $act->created_at->format('H:i') }} WIB &middot; {{ $act->created_at->diffForHumans() }}

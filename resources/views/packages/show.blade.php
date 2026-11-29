@@ -336,12 +336,12 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3">
-                    <a href="{{ route('reviews.index', ['package' => $package->slug]) }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-wukirsari-border hover:border-wukirsari-primary text-merapiText-primary hover:text-wukirsari-primary text-xs font-semibold shadow-xs transition-all">
+                    <a href="{{ route('reviews.index', ['package' => $package->slug]) }}" class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-wukirsari-border hover:border-wukirsari-primary text-merapiText-primary hover:text-wukirsari-primary text-xs font-semibold shadow-xs transition-all">
                         <span>Lihat Semua Ulasan</span>
                         <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                     </a>
                     @guest
-                    <a href="{{ route('login', ['redirect' => url()->current() . '#tulis-ulasan']) }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-wukirsari-sage text-wukirsari-primary hover:bg-wukirsari-primary hover:text-white text-xs font-bold transition-all">
+                    <a href="{{ route('login', ['redirect' => url()->current() . '#tulis-ulasan']) }}" class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-wukirsari-sage text-wukirsari-primary hover:bg-wukirsari-primary hover:text-white text-xs font-bold transition-all">
                         <span>Masuk untuk Review</span>
                     </a>
                     @endguest
@@ -584,7 +584,7 @@
                 <div>
                     <h2 class="text-xl sm:text-2xl font-extrabold text-merapiText-primary font-display">Paket Wisata Lainnya</h2>
                 </div>
-                <a href="{{ route('home') }}#paket" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-wukirsari-primary hover:text-wukirsari-hover transition-colors">
+                <a href="{{ route('home') }}#paket" class="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-wukirsari-primary hover:text-wukirsari-hover transition-colors">
                     <span>Lihat Paket Lainnya di Beranda</span>
                     <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                 </a>
@@ -615,7 +615,7 @@
                             <span class="text-base font-bold text-merapiText-primary font-display">{{ $other->formatted_price }}</span>
                             <span class="text-xs font-medium text-merapiText-secondary">/ jeep</span>
                         </div>
-                        <a href="{{ route('packages.show', $other->slug) }}" class="px-4 py-2 rounded-full border border-wukirsari-border hover:border-wukirsari-primary text-merapiText-primary hover:text-wukirsari-primary text-xs font-semibold transition-all">
+                        <a href="{{ route('packages.show', $other->slug) }}" class="min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center px-4 py-2 rounded-full border border-wukirsari-border hover:border-wukirsari-primary text-merapiText-primary hover:text-wukirsari-primary text-xs font-semibold transition-all">
                             Detail
                         </a>
                     </div>
@@ -638,7 +638,7 @@
                 <span class="text-xs font-medium text-merapiText-secondary">/ jeep</span>
             </div>
         </div>
-        <a href="{{ route('booking.create', ['package' => $package->slug]) }}" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs sm:text-sm font-bold shadow-md transition-all active:scale-95">
+        <a href="{{ route('booking.create', ['package' => $package->slug]) }}" class="min-h-10 sm:min-h-0 shrink-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs sm:text-sm font-bold shadow-md transition-all active:scale-95">
             <span>Booking Sekarang</span>
             <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
         </a>

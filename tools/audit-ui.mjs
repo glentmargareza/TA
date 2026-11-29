@@ -478,23 +478,24 @@ function generateReportMarkdown(results, baselineResults, isNewBaseline) {
         lines.push(`- \`${g.color}\` [${classifyColor(g.color)}]: **${g.total}x** di ${g.pages.size} halaman — ${Array.from(g.selectors).map((s) => `\`${s}\``).join(', ')}`);
     }
 
-    // c. Axe per ID aturan khusus halaman Pengaturan admin
-    const settingsRuleMap = new Map();
-    for (const r of results.filter((x) => x.prefix.includes('admin-settings'))) {
+    // c. Axe per ID aturan untuk SEMUA halaman
+    const allRuleMap = new Map();
+    for (const r of results) {
         for (const [ruleId, cnt] of Object.entries(r.axe.otherByRule || {})) {
-            const cur = settingsRuleMap.get(ruleId) || { count: 0, samples: new Set() };
+            const cur = allRuleMap.get(ruleId) || { count: 0, samples: new Set() };
             cur.count += cnt;
             for (const s of (r.axe.otherByRuleSamples?.[ruleId] || [])) {
                 if (cur.samples.size < 3) cur.samples.add(s);
             }
-            settingsRuleMap.set(ruleId, cur);
+            allRuleMap.set(ruleId, cur);
         }
     }
-    lines.push('### c. Axe Halaman Pengaturan Admin (per Rule ID)');
-    if (settingsRuleMap.size === 0) {
-        lines.push('- 0 pelanggaran axe di Pengaturan admin.');
+    lines.push('### c. Axe Semua Halaman (per Rule ID)');
+    if (allRuleMap.size === 0) {
+        lines.push('- 0 pelanggaran axe di seluruh halaman.');
     } else {
-        for (const [ruleId, info] of settingsRuleMap.entries()) {
+        const sortedRules = Array.from(allRuleMap.entries()).sort((a, b) => b[1].count - a[1].count);
+        for (const [ruleId, info] of sortedRules) {
             lines.push(`- \`${ruleId}\`: **${info.count}x** — ${Array.from(info.samples).map((s) => `\`${s}\``).join(', ')}`);
         }
     }

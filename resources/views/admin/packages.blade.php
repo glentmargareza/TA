@@ -3,7 +3,7 @@
     <!-- Header Banner -->
     <x-admin.header title="Kelola Paket Wisata Jeep" subtitle="Atur paket tour Merapi, tarif per armada jeep, rute destinasi, dan ketersediaan paket pemesanan.">
         <x-slot:actions>
-            <button type="button" onclick="openCreatePackageModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer active:scale-95">
+            <button type="button" onclick="openCreatePackageModal()" class="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer active:scale-95">
                 <x-icon name="plus" class="w-4 h-4" />
                 <span>Tambah Paket Baru</span>
             </button>
@@ -177,7 +177,7 @@
                                               data-confirm-text="{{ $pkg->is_active ? 'Ya, Nonaktifkan' : 'Ya, Aktifkan' }}"
                                               data-confirm-cancel="Batal">
                                             @csrf
-                                            <button type="submit" title="Klik untuk mengubah status aktif / draft" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shadow-2xs {{ $pkg->is_active ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100' : 'bg-wukirsari-sage text-merapiText-secondary border border-wukirsari-border hover:bg-slate-200' }}">
+                                            <button type="submit" title="Klik untuk mengubah status aktif / draft" class="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shadow-2xs {{ $pkg->is_active ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100' : 'bg-wukirsari-sage text-merapiText-secondary border border-wukirsari-border hover:bg-slate-200' }}">
                                                 <span>{{ $pkg->is_active ? 'Aktif' : 'Draft' }}</span>
                                             </button>
                                         </form>

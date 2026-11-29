@@ -41,7 +41,7 @@
                     <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Kata Sandi</label>
                     <div class="relative">
                         <input type="password" name="password" id="password" required value="" placeholder="Masukkan kata sandi..." autocomplete="current-password" class="w-full pl-3.5 pr-10 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
-                        <button type="button" onclick="togglePasswordVisibility('password', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" title="Lihat / Sembunyikan Kata Sandi" aria-label="Lihat atau sembunyikan kata sandi" tabindex="-1">
+                        <button type="button" onclick="togglePasswordVisibility('password', this)" class="min-w-11 min-h-11 sm:min-w-0 sm:min-h-0 justify-center absolute inset-y-0 right-0 px-3 sm:pr-3 sm:pl-0 flex items-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" title="Lihat / Sembunyikan Kata Sandi" aria-label="Lihat atau sembunyikan kata sandi" tabindex="-1">
                             <span class="icon-eye flex items-center">
                                 <x-icon name="eye" class="w-4 h-4" />
                             </span>
@@ -53,8 +53,11 @@
                 </div>
 
                 <div class="flex items-center justify-between text-xs">
-                    <label class="flex items-center gap-2 cursor-pointer text-merapiText-secondary">
-                        <input type="checkbox" name="remember" class="rounded text-wukirsari-primary focus:ring-0">
+                    <label class="min-h-10 sm:min-h-0 inline-flex items-center gap-2.5 cursor-pointer text-merapiText-secondary select-none">
+                        <input type="checkbox" name="remember" class="sr-only peer">
+                        <span class="w-4 h-4 rounded border border-wukirsari-border bg-white peer-checked:bg-wukirsari-primary peer-checked:border-wukirsari-primary peer-focus-visible:ring-2 peer-focus-visible:ring-wukirsari-primary/30 flex items-center justify-center transition-colors">
+                            <svg class="w-3 h-3 text-white opacity-0 peer-checked:opacity-100" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </span>
                         <span>Ingat saya</span>
                     </label>
                     <span class="text-xs text-merapiText-muted">Sistem Wukirsari Merapi</span>

@@ -22,19 +22,19 @@
                 <!-- 1. Pencarian Kode Booking / Nama / Kontak -->
                 <div>
                     <label class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Cari Booking / Nama</label>
-                    <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Contoh: JKR-1025 / Budi" class="w-full px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary placeholder-merapiText-muted focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
+                    <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Contoh: JKR-1025 / Budi" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary placeholder-merapiText-muted focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
                 </div>
 
                 <!-- 2. Filter Tanggal Booking -->
                 <div>
                     <label class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Tanggal Trip</label>
-                    <input type="date" name="trip_date" value="{{ $tripDate ?? '' }}" class="w-full px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
+                    <input type="date" name="trip_date" aria-label="Filter Tanggal Trip" value="{{ $tripDate ?? '' }}" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
                 </div>
 
                 <!-- 3. Filter Paket Wisata -->
                 <div>
                     <label class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Paket Wisata</label>
-                    <select name="package_id" class="w-full px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
+                    <select name="package_id" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
                         <option value="">Semua Paket</option>
                         @foreach($packages as $p)
                         <option value="{{ $p->id }}" {{ (isset($packageId) && (string)$packageId === (string)$p->id) ? 'selected' : '' }}>{{ $p->name }}</option>
@@ -45,7 +45,7 @@
                 <!-- 4. Filter Status Pembayaran -->
                 <div>
                     <label class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Status Pembayaran</label>
-                    <select name="status" class="w-full px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
+                    <select name="status" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
                         <option value="">Semua Status</option>
                         <option value="WAITING_CONFIRMATION" {{ (isset($status) && $status === 'WAITING_CONFIRMATION') ? 'selected' : '' }}>Menunggu Verifikasi Bukti</option>
                         <option value="PENDING" {{ (isset($status) && $status === 'PENDING') ? 'selected' : '' }}>Menunggu Bayar</option>
@@ -63,13 +63,13 @@
                     <table class="w-full text-left text-xs min-w-[820px]">
                         <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
                             <tr>
-                                <th class="py-3 px-4 text-center whitespace-nowrap">Aksi Loket</th>
                                 <th class="py-3 px-4">Kode Booking</th>
                                 <th class="py-3 px-4">Pemesan</th>
                                 <th class="py-3 px-4">Paket & Trip</th>
                                 <th class="py-3 px-4">Armada/Pax</th>
                                 <th class="py-3 px-4">Status & Sisa</th>
                                 <th class="py-3 px-4">Penugasan Driver</th>
+                                <th class="py-3 px-4 text-right whitespace-nowrap w-[184px]">Aksi Loket</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-wukirsari-border">
@@ -139,79 +139,9 @@
                                 ];
                             @endphp
                             <tr class="hover:bg-wukirsari-cream/70 transition-colors">
-                                <td class="py-3 px-4 text-center whitespace-nowrap">
-                                    <div class="flex items-center justify-center gap-1.5">
-                                        @php
-                                            $pendingCash = $b->payments->where('payment_type', 'CASH')->where('payment_status', 'PENDING')->first();
-                                        @endphp
-
-                                        @if($b->booking_status === 'PENDING' && $pendingCash)
-                                        <form action="{{ route('admin.confirm_cash', $b->id) }}" method="POST" class="inline"
-                                              data-confirm-title="Konfirmasi Pembayaran Kasir"
-                                              data-confirm-message="Konfirmasi penerimaan pembayaran kasir <strong class='text-emerald-700 font-bold'>Rp {{ number_format($pendingCash->gross_amount, 0, ',', '.') }}</strong> untuk booking <strong class='font-bold text-emerald-800'>#{{ $b->booking_code }}</strong> atas nama <strong class='text-merapiText-primary'>{{ $b->customer_name }}</strong>?"
-                                              data-confirm-type="success"
-                                              data-confirm-text="Ya, Terima Kasir"
-                                              data-confirm-cancel="Batal">
-                                            @csrf
-                                            <x-action-button type="cash" as="submit" title="Terima Pembayaran Kasir (Rp {{ number_format($pendingCash->gross_amount, 0, ',', '.') }})" />
-                                        </form>
-                                        @endif
-
-                                        <!-- 1. Ikon Driver: Atur / Ganti Driver -->
-                                        @if($b->booking_status !== 'CANCELLED')
-                                        <x-action-button 
-                                            type="assign" 
-                                            :data-assign="json_encode($assignData)" 
-                                            onclick="openAssignModal(this)" 
-                                            title="{{ $assign ? 'Ganti Driver Paguyuban' : 'Atur / Pilih Driver Paguyuban' }}" />
-                                        @endif
-
-                                        <!-- 2. Ikon Jadwal: Ganti Jadwal / Reschedule -->
-                                        @if($b->booking_status !== 'CANCELLED')
-                                        <x-action-button 
-                                            type="calendar" 
-                                            :data-reschedule="json_encode($rescheduleData)" 
-                                            onclick="openRescheduleModal(this)" 
-                                            title="Ganti Jadwal / Reschedule" />
-                                        @endif
-
-                                        <!-- 3. Ikon Mata: Detail Informasi Pemesan -->
-                                        <x-action-button 
-                                            type="view" 
-                                            :data-booking="json_encode($detailData)" 
-                                            onclick="openBookingDetailModal(this)" 
-                                            title="Lihat detail lengkap pemesan" />
-
-                                        @if($b->booking_status === 'DP_PAID')
-                                        <form action="{{ route('admin.settle', $b->id) }}" method="POST" class="inline"
-                                              data-confirm-title="Konfirmasi Pelunasan Loket"
-                                              data-confirm-message="Terima pelunasan sisa tagihan untuk booking <strong class='font-bold text-emerald-800'>#{{ $b->booking_code }}</strong> atas nama <strong class='text-merapiText-primary'>{{ $b->customer_name }}</strong> sebesar <strong class='text-emerald-700 font-bold'>Rp {{ number_format($b->remaining_amount ?? 0, 0, ',', '.') }}</strong>?"
-                                              data-confirm-type="success"
-                                              data-confirm-text="Ya, Terima Pelunasan"
-                                              data-confirm-cancel="Batal">
-                                            @csrf
-                                            <x-action-button type="settle" as="submit" title="Terima Pelunasan Kasir Loket" />
-                                        </form>
-                                        @endif
-
-                                        <!-- 4. Ikon Silang: Batalkan Booking -->
-                                        @if($b->booking_status !== 'CANCELLED' && $b->booking_status !== 'COMPLETED')
-                                        <form action="{{ route('admin.cancel', $b->id) }}" method="POST" class="inline"
-                                              data-confirm-title="Batalkan Booking"
-                                              data-confirm-message="Apakah Anda yakin ingin membatalkan booking <strong class='font-bold text-rose-700'>#{{ $b->booking_code }}</strong> atas nama <strong class='text-merapiText-primary'>{{ $b->customer_name }}</strong>? Tindakan ini tidak dapat dibatalkan."
-                                              data-confirm-type="danger"
-                                              data-confirm-text="Ya, Batalkan Booking"
-                                              data-confirm-cancel="Kembali">
-                                            @csrf
-                                            <x-action-button type="cancel" as="submit" title="Batalkan booking" />
-                                        </form>
-                                        @endif
-                                    </div>
-                                </td>
-                                <td class="py-3 px-4">
-                                    <button type="button" data-booking="{{ json_encode($detailData) }}" onclick="openBookingDetailModal(this)" class="font-display tabular-nums tracking-wide font-bold text-merapiText-primary hover:text-emerald-700 hover:underline flex items-center gap-1.5 cursor-pointer text-left" title="Klik untuk lihat detail">
+                                <td class="py-3 px-4 whitespace-nowrap">
+                                    <button type="button" data-booking="{{ json_encode($detailData) }}" onclick="openBookingDetailModal(this)" class="min-h-10 sm:min-h-0 font-display tabular-nums tracking-wide font-bold text-merapiText-primary hover:text-emerald-700 hover:underline inline-flex items-center cursor-pointer text-left" title="Lihat detail booking {{ $b->booking_code }}" aria-label="Lihat detail booking {{ $b->booking_code }}">
                                         <span>{{ $b->booking_code }}</span>
-                                        <svg class="w-3.5 h-3.5 text-merapiText-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                     </button>
                                 </td>
                                 <td class="py-3 px-4">
@@ -257,8 +187,9 @@
                                         DIBATALKAN
                                     </span>
                                     @elseif($b->booking_status === 'COMPLETED')
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800">
-                                        SELESAI
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-wukirsari-sage text-merapiText-secondary border border-wukirsari-border">
+                                        <x-icon name="check" class="w-3 h-3 shrink-0" />
+                                        <span>SELESAI</span>
                                     </span>
                                     @else
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-wukirsari-sage text-merapiText-primary">
@@ -267,19 +198,8 @@
                                     @endif
                                 </td>
                                 <td class="py-3 px-4">
-                                    @php 
-                                        $assign = $b->assignments->first();
-                                        $assignData = [
-                                            'id' => $b->id,
-                                            'booking_code' => $b->booking_code,
-                                            'customer_name' => $b->customer_name,
-                                            'customer_notes' => $b->customer_notes ?? '',
-                                            'jeep_id' => $assign ? $assign->jeep_id : null,
-                                            'driver_id' => $assign ? $assign->driver_id : null,
-                                        ];
-                                    @endphp
                                     @if($assign)
-                                    <div class="space-y-1">
+                                    <div class="space-y-0.5">
                                         <span class="font-bold text-merapiText-primary text-xs flex items-center gap-1.5 truncate">
                                             <svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                                             {{ $assign->driver?->full_name ?? 'Auto Paguyuban' }}
@@ -290,14 +210,14 @@
                                         </div>
                                         @endif
                                         @if($b->customer_notes)
-                                        <div class="p-1 px-1.5 rounded-lg bg-amber-50 border border-amber-200/90 text-xs text-amber-900 flex items-start gap-1 mt-1">
-                                            <span class="shrink-0 font-bold">Catatan:</span>
-                                            <span class="truncate font-semibold" title="{{ $b->customer_notes }}">{{ Str::limit($b->customer_notes, 28) }}</span>
+                                        <div class="text-xs text-merapiText-secondary flex items-center gap-1 max-w-[190px]" title="{{ $b->customer_notes }}">
+                                            <x-icon name="info" class="w-3.5 h-3.5 text-merapiText-muted shrink-0" />
+                                            <span class="truncate">{{ $b->customer_notes }}</span>
                                         </div>
                                         @endif
                                     </div>
                                     @else
-                                    <div class="space-y-1">
+                                    <div class="space-y-0.5">
                                         @if($b->booking_status === 'CANCELLED')
                                         <span class="text-merapiText-muted text-xs italic">-</span>
                                         @elseif($b->booking_status === 'PENDING')
@@ -310,13 +230,86 @@
                                         </div>
                                         @endif
                                         @if($b->customer_notes)
-                                        <div class="p-1 px-1.5 rounded-lg bg-amber-50 border border-amber-200/90 text-xs text-amber-900 flex items-start gap-1 mt-1">
-                                            <span class="shrink-0 font-bold">Catatan:</span>
-                                            <span class="truncate font-semibold" title="{{ $b->customer_notes }}">{{ Str::limit($b->customer_notes, 28) }}</span>
+                                        <div class="text-xs text-merapiText-secondary flex items-center gap-1 max-w-[190px]" title="{{ $b->customer_notes }}">
+                                            <x-icon name="info" class="w-3.5 h-3.5 text-merapiText-muted shrink-0" />
+                                            <span class="truncate">{{ $b->customer_notes }}</span>
                                         </div>
                                         @endif
                                     </div>
                                     @endif
+                                </td>
+                                <td class="py-3 px-4 text-right whitespace-nowrap w-[184px]">
+                                    <div class="inline-flex items-center justify-end gap-1.5">
+                                        @php
+                                            $pendingCash = $b->payments->where('payment_type', 'CASH')->where('payment_status', 'PENDING')->first();
+                                        @endphp
+
+                                        @if($b->booking_status === 'PENDING' && $pendingCash)
+                                        <form action="{{ route('admin.confirm_cash', $b->id) }}" method="POST" class="inline"
+                                              data-confirm-title="Konfirmasi Pembayaran Kasir"
+                                              data-confirm-message="Konfirmasi penerimaan pembayaran kasir <strong class='text-emerald-700 font-bold'>Rp {{ number_format($pendingCash->gross_amount, 0, ',', '.') }}</strong> untuk booking <strong class='font-bold text-emerald-800'>#{{ $b->booking_code }}</strong> atas nama <strong class='text-merapiText-primary'>{{ $b->customer_name }}</strong>?"
+                                              data-confirm-type="success"
+                                              data-confirm-text="Ya, Terima Kasir"
+                                              data-confirm-cancel="Batal">
+                                            @csrf
+                                            <x-action-button type="cash" as="submit" title="Terima Pembayaran Kasir (Rp {{ number_format($pendingCash->gross_amount, 0, ',', '.') }})" />
+                                        </form>
+                                        @elseif($b->booking_status === 'DP_PAID')
+                                        <form action="{{ route('admin.settle', $b->id) }}" method="POST" class="inline"
+                                              data-confirm-title="Konfirmasi Pelunasan Loket"
+                                              data-confirm-message="Terima pelunasan sisa tagihan untuk booking <strong class='font-bold text-emerald-800'>#{{ $b->booking_code }}</strong> atas nama <strong class='text-merapiText-primary'>{{ $b->customer_name }}</strong> sebesar <strong class='text-emerald-700 font-bold'>Rp {{ number_format($b->remaining_amount ?? 0, 0, ',', '.') }}</strong>?"
+                                              data-confirm-type="success"
+                                              data-confirm-text="Ya, Terima Pelunasan"
+                                              data-confirm-cancel="Batal">
+                                            @csrf
+                                            <x-action-button type="settle" as="submit" title="Terima Pelunasan Kasir Loket" />
+                                        </form>
+                                        @endif
+
+                                        <!-- Slot 1: Tetapkan / Ganti Driver -->
+                                        @if($b->booking_status !== 'CANCELLED')
+                                        <x-action-button 
+                                            type="assign" 
+                                            :data-assign="json_encode($assignData)" 
+                                            onclick="openAssignModal(this)" 
+                                            title="{{ $assign ? 'Ganti Driver Paguyuban' : 'Atur / Pilih Driver Paguyuban' }}" />
+                                        @else
+                                        <span class="w-10 h-10 sm:w-8 sm:h-8 shrink-0 inline-block" aria-hidden="true"></span>
+                                        @endif
+
+                                        <!-- Slot 2: Reschedule -->
+                                        @if($b->booking_status !== 'CANCELLED')
+                                        <x-action-button 
+                                            type="calendar" 
+                                            :data-reschedule="json_encode($rescheduleData)" 
+                                            onclick="openRescheduleModal(this)" 
+                                            title="Ganti Jadwal / Reschedule" />
+                                        @else
+                                        <span class="w-10 h-10 sm:w-8 sm:h-8 shrink-0 inline-block" aria-hidden="true"></span>
+                                        @endif
+
+                                        <!-- Slot 3: Detail Informasi Pemesan -->
+                                        <x-action-button 
+                                            type="view" 
+                                            :data-booking="json_encode($detailData)" 
+                                            onclick="openBookingDetailModal(this)" 
+                                            title="Lihat detail lengkap pemesan" />
+
+                                        <!-- Slot 4: Batalkan Booking -->
+                                        @if($b->booking_status !== 'CANCELLED' && $b->booking_status !== 'COMPLETED')
+                                        <form action="{{ route('admin.cancel', $b->id) }}" method="POST" class="inline"
+                                              data-confirm-title="Batalkan Booking"
+                                              data-confirm-message="Apakah Anda yakin ingin membatalkan booking <strong class='font-bold text-rose-700'>#{{ $b->booking_code }}</strong> atas nama <strong class='text-merapiText-primary'>{{ $b->customer_name }}</strong>? Tindakan ini tidak dapat dibatalkan."
+                                              data-confirm-type="danger"
+                                              data-confirm-text="Ya, Batalkan Booking"
+                                              data-confirm-cancel="Kembali">
+                                            @csrf
+                                            <x-action-button type="cancel" as="submit" title="Batalkan booking" />
+                                        </form>
+                                        @else
+                                        <span class="w-10 h-10 sm:w-8 sm:h-8 shrink-0 inline-block" aria-hidden="true"></span>
+                                        @endif
+                                    </div>
                                 </td>
                             </tr>
                             @empty
@@ -350,14 +343,14 @@
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="text-xs text-merapiText-muted font-medium">Reservasi</span>
                                 <span id="detail_booking_code" class="font-display tabular-nums tracking-wide font-bold text-merapiText-primary text-base tabular-nums"></span>
-                                <button type="button" onclick="copyDetailText('detail_booking_code', this)" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 hover:bg-wukirsari-sage transition cursor-pointer" title="Salin Kode">
+                                <button type="button" onclick="copyDetailText('detail_booking_code', this)" class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 hover:bg-wukirsari-sage transition cursor-pointer" title="Salin Kode">
                                     <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                 </button>
                                 <span id="detail_status_badge"></span>
                             </div>
                             <p id="detail_created_at" class="text-xs text-merapiText-muted mt-0.5 tabular-nums"></p>
                         </div>
-                        <button type="button" onclick="closeBookingDetailModal()" class="w-8 h-8 rounded-lg hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-secondary inline-flex items-center justify-center transition cursor-pointer shrink-0" aria-label="Tutup Modal">
+                        <button type="button" onclick="closeBookingDetailModal()" class="w-10 h-10 sm:w-8 sm:h-8 rounded-lg hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-secondary inline-flex items-center justify-center transition cursor-pointer shrink-0" aria-label="Tutup Modal">
                             <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                         </button>
                     </div>
@@ -376,7 +369,7 @@
                                     </div>
                                     <div class="flex items-center gap-2">
                                         <span id="detail_customer_phone" class="font-display tabular-nums tracking-wide text-xs font-semibold text-merapiText-primary bg-white px-2.5 py-1 rounded-lg border border-wukirsari-border tabular-nums"></span>
-                                        <button type="button" onclick="copyDetailText('detail_customer_phone', this)" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 hover:bg-wukirsari-sage text-xs transition cursor-pointer" title="Salin HP">
+                                        <button type="button" onclick="copyDetailText('detail_customer_phone', this)" class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 hover:bg-wukirsari-sage text-xs transition cursor-pointer" title="Salin HP">
                                             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                         </button>
                                         <a id="btnQuickWa" href="#" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-700 text-white font-medium text-xs transition">
@@ -502,12 +495,12 @@
                                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
                                 <span>Hubungi WhatsApp</span>
                             </a>
-                            <button type="button" id="btnDetailReschedule" onclick="openRescheduleFromDetail()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-medium text-xs transition cursor-pointer">
+                            <button type="button" id="btnDetailReschedule" onclick="openRescheduleFromDetail()" class="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-medium text-xs transition cursor-pointer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                 <span>Ubah Jadwal</span>
                             </button>
                         </div>
-                        <button type="button" onclick="closeBookingDetailModal()" class="px-4 py-2 rounded-lg border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary font-medium text-xs transition cursor-pointer">
+                        <button type="button" onclick="closeBookingDetailModal()" class="min-h-10 sm:min-h-0 px-4 py-2 rounded-lg border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary font-medium text-xs transition cursor-pointer">
                             Tutup
                         </button>
                     </div>

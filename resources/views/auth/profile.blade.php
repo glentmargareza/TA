@@ -84,15 +84,15 @@
 
             <!-- Action Logout & Booking & Edit Profil -->
             <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full md:w-auto justify-center md:justify-end pt-3 md:pt-0 border-t border-wukirsari-border/50 md:border-t-0">
-                <button type="button" onclick="openEditProfileModal()" class="px-4 py-2 sm:py-2.5 rounded-full border border-wukirsari-border bg-white text-merapiText-primary hover:border-wukirsari-primary hover:text-wukirsari-primary text-xs font-semibold shadow-2xs transition-all cursor-pointer active:scale-95">
+                <button type="button" onclick="openEditProfileModal()" class="min-h-10 sm:min-h-0 px-4 py-2 sm:py-2.5 rounded-full border border-wukirsari-border bg-white text-merapiText-primary hover:border-wukirsari-primary hover:text-wukirsari-primary text-xs font-semibold shadow-2xs transition-all cursor-pointer active:scale-95">
                     Ubah Profil
                 </button>
-                <a href="{{ route('booking.create') }}" class="px-5 py-2 sm:py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-semibold shadow-xs transition-all active:scale-95">
+                <a href="{{ route('booking.create') }}" class="min-h-10 sm:min-h-0 inline-flex items-center px-5 py-2 sm:py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-semibold shadow-xs transition-all active:scale-95">
                     Booking Baru
                 </a>
                 <form action="{{ route('logout') }}" method="POST" class="inline">
                     @csrf
-                    <button type="submit" class="px-4 py-2 sm:py-2.5 rounded-full border border-rose-200/80 bg-white text-rose-700 hover:bg-rose-50 text-xs font-semibold transition-all cursor-pointer active:scale-95">
+                    <button type="submit" class="min-h-10 sm:min-h-0 px-4 py-2 sm:py-2.5 rounded-full border border-rose-200/80 bg-white text-rose-700 hover:bg-rose-50 text-xs font-semibold transition-all cursor-pointer active:scale-95">
                         Keluar
                     </button>
                 </form>
@@ -111,10 +111,10 @@
                     </span>
                 </div>
                 <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 text-xs shrink-0">
-                    <a href="{{ route('ticket.check') }}" class="px-3 py-1.5 rounded-full border border-wukirsari-border bg-white text-merapiText-secondary hover:text-wukirsari-primary hover:border-wukirsari-primary text-xs font-medium transition-colors shadow-2xs whitespace-nowrap">
+                    <a href="{{ route('ticket.check') }}" class="min-h-10 sm:min-h-0 inline-flex items-center px-3 py-1.5 rounded-full border border-wukirsari-border bg-white text-merapiText-secondary hover:text-wukirsari-primary hover:border-wukirsari-primary text-xs font-medium transition-colors shadow-2xs whitespace-nowrap">
                         Lacak Tiket dengan Kode
                     </a>
-                    <button type="button" onclick="openClaimModal()" class="px-3 py-1.5 rounded-full border border-wukirsari-primary/20 bg-wukirsari-sage/60 hover:bg-wukirsari-primary hover:text-white text-wukirsari-primary text-xs font-semibold transition-all shadow-2xs cursor-pointer whitespace-nowrap">
+                    <button type="button" onclick="openClaimModal()" class="min-h-10 sm:min-h-0 inline-flex items-center px-3 py-1.5 rounded-full border border-wukirsari-primary/20 bg-wukirsari-sage/60 hover:bg-wukirsari-primary hover:text-white text-wukirsari-primary text-xs font-semibold transition-all shadow-2xs cursor-pointer whitespace-nowrap">
                         Klaim Booking dengan Kode
                     </button>
                 </div>
@@ -221,7 +221,7 @@
                                 {{ $booking->created_at->diffForHumans() }}
                             </span>
                             <a href="{{ route('booking.success', $booking->booking_code) }}"
-                               class="inline-flex items-center justify-center px-3 py-1 rounded-full border border-wukirsari-primary/20 bg-wukirsari-sage/70 hover:bg-wukirsari-primary hover:text-white text-wukirsari-primary text-xs sm:text-xs font-bold transition-all shadow-2xs active:scale-95">
+                               class="min-h-10 sm:min-h-0 inline-flex items-center justify-center px-3 py-1 rounded-full border border-wukirsari-primary/20 bg-wukirsari-sage/70 hover:bg-wukirsari-primary hover:text-white text-wukirsari-primary text-xs sm:text-xs font-bold transition-all shadow-2xs active:scale-95">
                                 Buka E-Tiket
                             </a>
                         </div>
@@ -243,7 +243,7 @@
                         {{ $myReviews->count() }}
                     </span>
                 </div>
-                <a href="{{ route('reviews.index', ['action' => 'write']) }}" class="px-3.5 py-1.5 rounded-full border border-wukirsari-border bg-white text-wukirsari-primary hover:bg-wukirsari-sage/50 text-xs font-semibold transition-colors shadow-2xs">
+                <a href="{{ route('reviews.index', ['action' => 'write']) }}" class="min-h-10 sm:min-h-0 inline-flex items-center px-3.5 py-1.5 rounded-full border border-wukirsari-border bg-white text-wukirsari-primary hover:bg-wukirsari-sage/50 text-xs font-semibold transition-colors shadow-2xs">
                     Tulis Ulasan Baru
                 </a>
             </div>

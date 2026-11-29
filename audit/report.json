@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T10:38:01.211Z",
+  "generatedAt": "2026-11-29T11:37:20.196Z",
   "results": [
     {
       "prefix": "01-home",
@@ -37,12 +37,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 675,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          },
           {
             "prop": "color",
             "color": "#3D6B49",
@@ -114,14 +108,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 352,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -180,14 +167,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 347,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -245,23 +225,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 330,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h2 -> h4 (#detDateTitle)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -272,21 +243,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            "#detDateTitle"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": "#detDateTitle"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -323,23 +283,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 333,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h2 -> h4 (#detDateTitle)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -350,21 +301,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            "#detDateTitle"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": "#detDateTitle"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -403,12 +343,6 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 245,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          },
-          {
             "prop": "backgroundColor",
             "color": "#00529C",
             "count": 2,
@@ -433,9 +367,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.text-base.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -446,21 +378,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            "#panelBri > .pb-3.border-b.justify-between > h3"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": "#panelBri > .pb-3.border-b.justify-between > h3"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -499,12 +420,6 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 213,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          },
-          {
             "prop": "color",
             "color": "#022C22",
             "count": 3,
@@ -517,9 +432,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h2 -> h4 (h4.text-white.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -530,21 +443,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".lg\\:col-span-3 > h4"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".lg\\:col-span-3 > h4"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -581,23 +483,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 168,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h4 (h4.text-white.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -608,21 +501,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".lg\\:col-span-3 > h4"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".lg\\:col-span-3 > h4"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -659,23 +541,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 320,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.text-sm.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -686,21 +559,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            "h3[title=\"Hendra Wijaya\"]"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": "h3[title=\"Hendra Wijaya\"]"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -738,12 +600,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 185,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          },
           {
             "prop": "color",
             "color": "#022C22",
@@ -810,12 +666,6 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 168,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          },
-          {
             "prop": "color",
             "color": "#022C22",
             "count": 2,
@@ -879,23 +729,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 142,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h4 (h4.text-white.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -906,21 +747,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".lg\\:col-span-3 > h4"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".lg\\:col-span-3 > h4"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -960,12 +790,6 @@
         "nonTokenColors": [
           {
             "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 168,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          },
-          {
-            "prop": "borderTopColor",
             "color": "#FDA4AF",
             "count": 1,
             "sampleSelector": "div.pointer-events-auto.bg-white"
@@ -977,9 +801,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h4 (h4.text-white.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -990,21 +812,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".lg\\:col-span-3 > h4"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".lg\\:col-span-3 > h4"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -1041,23 +852,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 151,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h4 (h4.text-white.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -1068,21 +870,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".lg\\:col-span-3 > h4"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".lg\\:col-span-3 > h4"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -1119,23 +910,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 218,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h2 -> h4 (h4.text-white.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -1146,21 +928,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".lg\\:col-span-3 > h4"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".lg\\:col-span-3 > h4"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -1197,23 +968,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 160,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h4 (h4.text-white.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -1224,21 +986,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".lg\\:col-span-3 > h4"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".lg\\:col-span-3 > h4"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -1277,12 +1028,6 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 314,
-            "sampleSelector": "div.absolute.inset-0"
-          },
-          {
             "prop": "color",
             "color": "#FB7185",
             "count": 2,
@@ -1319,9 +1064,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.text-sm.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -1332,21 +1075,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".gap-2\\.5.items-center.flex > div > h3"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".gap-2\\.5.items-center.flex > div > h3"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -1385,12 +1117,6 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 620,
-            "sampleSelector": "div.absolute.inset-0"
-          },
-          {
             "prop": "color",
             "color": "#4338CA",
             "count": 39,
@@ -1410,45 +1136,9 @@
           },
           {
             "prop": "color",
-            "color": "#374151",
-            "count": 6,
-            "sampleSelector": "p.text-sm.text-gray-700"
-          },
-          {
-            "prop": "color",
-            "color": "#6B7280",
-            "count": 6,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
-            "color": "#115E59",
-            "count": 5,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#CCFBF1",
-            "count": 5,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#D1D5DB",
-            "count": 4,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#E5E7EB",
-            "count": 1,
-            "sampleSelector": "span.inline-flex.items-center"
           }
         ],
         "forbiddenChars": {
@@ -1468,21 +1158,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "label": 1
-        },
-        "otherByRuleSamples": {
-          "label": [
-            ".focus\\:ring-emerald-500\\/20[type=\"date\"][name=\"trip_date\"]"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "label",
-            "selector": ".focus\\:ring-emerald-500\\/20[type=\"date\"][name=\"trip_date\"]"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -1521,12 +1200,6 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 695,
-            "sampleSelector": "div.absolute.inset-0"
-          },
-          {
             "prop": "color",
             "color": "#4338CA",
             "count": 39,
@@ -1546,51 +1219,15 @@
           },
           {
             "prop": "color",
-            "color": "#374151",
-            "count": 6,
-            "sampleSelector": "p.text-sm.text-gray-700"
-          },
-          {
-            "prop": "color",
-            "color": "#6B7280",
-            "count": 6,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
-            "color": "#115E59",
-            "count": 5,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#CCFBF1",
-            "count": 5,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#D1D5DB",
-            "count": 4,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
           },
           {
             "prop": "color",
-            "color": "#4C0519",
+            "color": "#022C22",
             "count": 2,
             "sampleSelector": "#detail_remaining_box"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#E5E7EB",
-            "count": 1,
-            "sampleSelector": "span.inline-flex.items-center"
           }
         ],
         "forbiddenChars": {
@@ -1612,27 +1249,19 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 2,
+        "otherCount": 1,
         "otherByRule": {
-          "heading-order": 1,
-          "label": 1
+          "heading-order": 1
         },
         "otherByRuleSamples": {
           "heading-order": [
             ".space-y-5.overflow-y-auto.p-6 > div:nth-child(1) > h4"
-          ],
-          "label": [
-            ".focus\\:ring-emerald-500\\/20[type=\"date\"][name=\"trip_date\"]"
           ]
         },
         "otherTop": [
           {
             "id": "heading-order",
             "selector": ".space-y-5.overflow-y-auto.p-6 > div:nth-child(1) > h4"
-          },
-          {
-            "id": "label",
-            "selector": ".focus\\:ring-emerald-500\\/20[type=\"date\"][name=\"trip_date\"]"
           }
         ]
       }
@@ -1673,12 +1302,6 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 647,
-            "sampleSelector": "div.absolute.inset-0"
-          },
-          {
             "prop": "color",
             "color": "#4338CA",
             "count": 39,
@@ -1698,45 +1321,9 @@
           },
           {
             "prop": "color",
-            "color": "#374151",
-            "count": 6,
-            "sampleSelector": "p.text-sm.text-gray-700"
-          },
-          {
-            "prop": "color",
-            "color": "#6B7280",
-            "count": 6,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
-            "color": "#115E59",
-            "count": 5,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#CCFBF1",
-            "count": 5,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#D1D5DB",
-            "count": 4,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#E5E7EB",
-            "count": 1,
-            "sampleSelector": "span.inline-flex.items-center"
           }
         ],
         "forbiddenChars": {
@@ -1758,27 +1345,19 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 2,
+        "otherCount": 1,
         "otherByRule": {
-          "heading-order": 1,
-          "label": 1
+          "heading-order": 1
         },
         "otherByRuleSamples": {
           "heading-order": [
             ".bg-wukirsari-cream\\/80 > .gap-3.flex > div:nth-child(2) > h3"
-          ],
-          "label": [
-            ".focus\\:ring-emerald-500\\/20[type=\"date\"][name=\"trip_date\"]"
           ]
         },
         "otherTop": [
           {
             "id": "heading-order",
             "selector": ".bg-wukirsari-cream\\/80 > .gap-3.flex > div:nth-child(2) > h3"
-          },
-          {
-            "id": "label",
-            "selector": ".focus\\:ring-emerald-500\\/20[type=\"date\"][name=\"trip_date\"]"
           }
         ]
       }
@@ -1819,12 +1398,6 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 633,
-            "sampleSelector": "div.absolute.inset-0"
-          },
-          {
             "prop": "color",
             "color": "#4338CA",
             "count": 39,
@@ -1844,45 +1417,9 @@
           },
           {
             "prop": "color",
-            "color": "#374151",
-            "count": 6,
-            "sampleSelector": "p.text-sm.text-gray-700"
-          },
-          {
-            "prop": "color",
-            "color": "#6B7280",
-            "count": 6,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
-            "color": "#115E59",
-            "count": 5,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#CCFBF1",
-            "count": 5,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#D1D5DB",
-            "count": 4,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#E5E7EB",
-            "count": 1,
-            "sampleSelector": "span.inline-flex.items-center"
           }
         ],
         "forbiddenChars": {
@@ -1891,9 +1428,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (#confirmModalTitle)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -1904,29 +1439,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 2,
-        "otherByRule": {
-          "heading-order": 1,
-          "label": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            "#confirmModalTitle"
-          ],
-          "label": [
-            ".focus\\:ring-emerald-500\\/20[type=\"date\"][name=\"trip_date\"]"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": "#confirmModalTitle"
-          },
-          {
-            "id": "label",
-            "selector": ".focus\\:ring-emerald-500\\/20[type=\"date\"][name=\"trip_date\"]"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -1964,12 +1480,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 196,
-            "sampleSelector": "div.absolute.inset-0"
-          },
           {
             "prop": "color",
             "color": "#FB7185",
@@ -2042,12 +1552,6 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 163,
-            "sampleSelector": "div.absolute.inset-0"
-          },
-          {
             "prop": "color",
             "color": "#FB7185",
             "count": 2,
@@ -2113,12 +1617,6 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 463,
-            "sampleSelector": "div.absolute.inset-0"
-          },
-          {
             "prop": "color",
             "color": "#FB7185",
             "count": 2,
@@ -2156,27 +1654,19 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 2,
+        "otherCount": 1,
         "otherByRule": {
-          "heading-order": 1,
-          "label": 1
+          "heading-order": 1
         },
         "otherByRuleSamples": {
           "heading-order": [
-            ".border-wukirsari-border\\/80.rounded-2xl.shadow-xs:nth-child(2) > .from-slate-50.to-white.sm\\:flex-row > div:nth-child(1) > .text-base"
-          ],
-          "label": [
-            "#quotaDate"
+            ".border-wukirsari-border\\/80.rounded-2xl.shadow-xs:nth-child(2) > .from-slate-50.to-white.sm\\:flex-row > div:nth-child(1) > h3"
           ]
         },
         "otherTop": [
           {
             "id": "heading-order",
-            "selector": ".border-wukirsari-border\\/80.rounded-2xl.shadow-xs:nth-child(2) > .from-slate-50.to-white.sm\\:flex-row > div:nth-child(1) > .text-base"
-          },
-          {
-            "id": "label",
-            "selector": "#quotaDate"
+            "selector": ".border-wukirsari-border\\/80.rounded-2xl.shadow-xs:nth-child(2) > .from-slate-50.to-white.sm\\:flex-row > div:nth-child(1) > h3"
           }
         ]
       }
@@ -2216,12 +1706,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 314,
-            "sampleSelector": "div.absolute.inset-0"
-          },
           {
             "prop": "color",
             "color": "#FB7185",
@@ -2301,12 +1785,6 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 221,
-            "sampleSelector": "div.absolute.inset-0"
-          },
-          {
             "prop": "color",
             "color": "#FB7185",
             "count": 2,
@@ -2338,13 +1816,13 @@
         },
         "otherByRuleSamples": {
           "heading-order": [
-            ".sm\\:p-6 > div > .text-base"
+            ".sm\\:p-6 > div > h3"
           ]
         },
         "otherTop": [
           {
             "id": "heading-order",
-            "selector": ".sm\\:p-6 > div > .text-base"
+            "selector": ".sm\\:p-6 > div > h3"
           }
         ]
       }
@@ -2384,12 +1862,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 372,
-            "sampleSelector": "div.absolute.inset-0"
-          },
           {
             "prop": "color",
             "color": "#3730A3",
@@ -2522,40 +1994,10 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 508,
-            "sampleSelector": "div.absolute.inset-0"
-          },
-          {
-            "prop": "color",
-            "color": "#374151",
-            "count": 6,
-            "sampleSelector": "p.text-sm.text-gray-700"
-          },
-          {
-            "prop": "color",
-            "color": "#6B7280",
-            "count": 6,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#D1D5DB",
-            "count": 4,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
             "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#E5E7EB",
-            "count": 1,
-            "sampleSelector": "span.inline-flex.items-center"
           }
         ],
         "forbiddenChars": {
@@ -2577,32 +2019,19 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 3,
+        "otherCount": 1,
         "otherByRule": {
-          "heading-order": 1,
-          "label": 2
+          "heading-order": 1
         },
         "otherByRuleSamples": {
           "heading-order": [
-            ".sm\\:p-6 > div > h3"
-          ],
-          "label": [
-            "input[name=\"start_date\"]",
-            "input[name=\"end_date\"]"
+            "h3"
           ]
         },
         "otherTop": [
           {
             "id": "heading-order",
-            "selector": ".sm\\:p-6 > div > h3"
-          },
-          {
-            "id": "label",
-            "selector": "input[name=\"start_date\"]"
-          },
-          {
-            "id": "label",
-            "selector": "input[name=\"end_date\"]"
+            "selector": "h3"
           }
         ]
       }
@@ -2642,12 +2071,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 503,
-            "sampleSelector": "div.absolute.inset-0"
-          },
           {
             "prop": "color",
             "color": "#FB7185",
@@ -2704,13 +2127,13 @@
         },
         "otherByRuleSamples": {
           "heading-order": [
-            ".pb-3.sm\\:flex-row.sm\\:items-center > div:nth-child(1) > .text-base"
+            ".pb-3.sm\\:flex-row.sm\\:items-center > div:nth-child(1) > h3"
           ]
         },
         "otherTop": [
           {
             "id": "heading-order",
-            "selector": ".pb-3.sm\\:flex-row.sm\\:items-center > div:nth-child(1) > .text-base"
+            "selector": ".pb-3.sm\\:flex-row.sm\\:items-center > div:nth-child(1) > h3"
           }
         ]
       }
@@ -2750,12 +2173,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 316,
-            "sampleSelector": "div.absolute.inset-0"
-          },
           {
             "prop": "color",
             "color": "#FDE047",
@@ -2841,12 +2258,6 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 331,
-            "sampleSelector": "div.absolute.inset-0"
-          },
-          {
             "prop": "color",
             "color": "#4338CA",
             "count": 6,
@@ -2877,9 +2288,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.notification-title.text-sm)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -2890,21 +2299,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            "div[data-id=\"85\"] > .flex-1.min-w-0 > .sm\\:gap-3.items-start.gap-2 > .gap-x-2.gap-y-1.pt-0\\.5 > .notification-title.leading-snug"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": "div[data-id=\"85\"] > .flex-1.min-w-0 > .sm\\:gap-3.items-start.gap-2 > .gap-x-2.gap-y-1.pt-0\\.5 > .notification-title.leading-snug"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -2942,12 +2340,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 168,
-            "sampleSelector": "div.absolute.inset-0"
-          },
           {
             "prop": "color",
             "color": "#FB7185",
@@ -3020,12 +2412,6 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 140,
-            "sampleSelector": "div.absolute.inset-0"
-          },
-          {
             "prop": "color",
             "color": "#FB7185",
             "count": 2,
@@ -3090,12 +2476,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 252,
-            "sampleSelector": "div.absolute.inset-0"
-          },
           {
             "prop": "color",
             "color": "#FB7185",
@@ -3162,12 +2542,6 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 137,
-            "sampleSelector": "div.absolute.inset-0"
-          },
-          {
             "prop": "color",
             "color": "#FB7185",
             "count": 2,
@@ -3232,12 +2606,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 179,
-            "sampleSelector": "div.absolute.inset-0"
-          },
           {
             "prop": "color",
             "color": "#115E59",
@@ -3324,12 +2692,6 @@
         "nonTokenColors": [
           {
             "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 389,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          },
-          {
-            "prop": "borderTopColor",
             "color": "#DCE6DE",
             "count": 3,
             "sampleSelector": "div.flex.items-center"
@@ -3381,95 +2743,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 7,
-          "all": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 167,
-              "height": 34,
-              "size": "167x34",
-              "text": "Lihat Semua Ulasan"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 150,
-              "height": 32,
-              "size": "150x32",
-              "text": "Masuk untuk Review"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 358,
-              "height": 16,
-              "size": "358x16",
-              "text": "Lihat Paket Lainnya di Beranda"
-            },
-            {
-              "selector": "a.px-4.py-2",
-              "width": 68,
-              "height": 34,
-              "size": "68x34",
-              "text": "Detail"
-            },
-            {
-              "selector": "a.px-4.py-2",
-              "width": 68,
-              "height": 34,
-              "size": "68x34",
-              "text": "Detail"
-            },
-            {
-              "selector": "a.px-4.py-2",
-              "width": 68,
-              "height": 34,
-              "size": "68x34",
-              "text": "Detail"
-            },
-            {
-              "selector": "a.shrink-0.inline-flex",
-              "width": 166,
-              "height": 36,
-              "size": "166x36",
-              "text": "Booking Sekarang"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 167,
-              "height": 34,
-              "size": "167x34",
-              "text": "Lihat Semua Ulasan"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 150,
-              "height": 32,
-              "size": "150x32",
-              "text": "Masuk untuk Review"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 358,
-              "height": 16,
-              "size": "358x16",
-              "text": "Lihat Paket Lainnya di Beranda"
-            },
-            {
-              "selector": "a.px-4.py-2",
-              "width": 68,
-              "height": 34,
-              "size": "68x34",
-              "text": "Detail"
-            },
-            {
-              "selector": "a.px-4.py-2",
-              "width": 68,
-              "height": 34,
-              "size": "68x34",
-              "text": "Detail"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -3479,14 +2755,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 316,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3533,95 +2802,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 7,
-          "all": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 167,
-              "height": 34,
-              "size": "167x34",
-              "text": "Lihat Semua Ulasan"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 150,
-              "height": 32,
-              "size": "150x32",
-              "text": "Masuk untuk Review"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 358,
-              "height": 16,
-              "size": "358x16",
-              "text": "Lihat Paket Lainnya di Beranda"
-            },
-            {
-              "selector": "a.px-4.py-2",
-              "width": 68,
-              "height": 34,
-              "size": "68x34",
-              "text": "Detail"
-            },
-            {
-              "selector": "a.px-4.py-2",
-              "width": 68,
-              "height": 34,
-              "size": "68x34",
-              "text": "Detail"
-            },
-            {
-              "selector": "a.px-4.py-2",
-              "width": 68,
-              "height": 34,
-              "size": "68x34",
-              "text": "Detail"
-            },
-            {
-              "selector": "a.shrink-0.inline-flex",
-              "width": 166,
-              "height": 36,
-              "size": "166x36",
-              "text": "Booking Sekarang"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 167,
-              "height": 34,
-              "size": "167x34",
-              "text": "Lihat Semua Ulasan"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 150,
-              "height": 32,
-              "size": "150x32",
-              "text": "Masuk untuk Review"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 358,
-              "height": 16,
-              "size": "358x16",
-              "text": "Lihat Paket Lainnya di Beranda"
-            },
-            {
-              "selector": "a.px-4.py-2",
-              "width": 68,
-              "height": 34,
-              "size": "68x34",
-              "text": "Detail"
-            },
-            {
-              "selector": "a.px-4.py-2",
-              "width": 68,
-              "height": 34,
-              "size": "68x34",
-              "text": "Detail"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -3631,14 +2814,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 311,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3685,81 +2861,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 5,
-          "all": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 196,
-              "height": 34,
-              "size": "196x34",
-              "text": "Kembali ke Pilihan Paket"
-            },
-            {
-              "selector": "#toggleCalBtn",
-              "width": 171,
-              "height": 30,
-              "size": "171x30",
-              "text": "Tutup Kalender Visual"
-            },
-            {
-              "selector": "#calPrevBtn",
-              "width": 32,
-              "height": 32,
-              "size": "32x32",
-              "text": "Bulan Sebelumnya"
-            },
-            {
-              "selector": "#calTodayBtn",
-              "width": 61,
-              "height": 30,
-              "size": "61x30",
-              "text": "Hari Ini"
-            },
-            {
-              "selector": "#calNextBtn",
-              "width": 32,
-              "height": 32,
-              "size": "32x32",
-              "text": "Bulan Berikutnya"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 196,
-              "height": 34,
-              "size": "196x34",
-              "text": "Kembali ke Pilihan Paket"
-            },
-            {
-              "selector": "#toggleCalBtn",
-              "width": 171,
-              "height": 30,
-              "size": "171x30",
-              "text": "Tutup Kalender Visual"
-            },
-            {
-              "selector": "#calPrevBtn",
-              "width": 32,
-              "height": 32,
-              "size": "32x32",
-              "text": "Bulan Sebelumnya"
-            },
-            {
-              "selector": "#calTodayBtn",
-              "width": 61,
-              "height": 30,
-              "size": "61x30",
-              "text": "Hari Ini"
-            },
-            {
-              "selector": "#calNextBtn",
-              "width": 32,
-              "height": 32,
-              "size": "32x32",
-              "text": "Bulan Berikutnya"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -3768,23 +2872,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 311,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h2 -> h4 (#detDateTitle)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -3795,21 +2890,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            "#detDateTitle"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": "#detDateTitle"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -3835,81 +2919,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 5,
-          "all": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 196,
-              "height": 34,
-              "size": "196x34",
-              "text": "Kembali ke Pilihan Paket"
-            },
-            {
-              "selector": "#toggleCalBtn",
-              "width": 171,
-              "height": 30,
-              "size": "171x30",
-              "text": "Tutup Kalender Visual"
-            },
-            {
-              "selector": "#calPrevBtn",
-              "width": 32,
-              "height": 32,
-              "size": "32x32",
-              "text": "Bulan Sebelumnya"
-            },
-            {
-              "selector": "#calTodayBtn",
-              "width": 61,
-              "height": 30,
-              "size": "61x30",
-              "text": "Hari Ini"
-            },
-            {
-              "selector": "#calNextBtn",
-              "width": 32,
-              "height": 32,
-              "size": "32x32",
-              "text": "Bulan Berikutnya"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 196,
-              "height": 34,
-              "size": "196x34",
-              "text": "Kembali ke Pilihan Paket"
-            },
-            {
-              "selector": "#toggleCalBtn",
-              "width": 171,
-              "height": 30,
-              "size": "171x30",
-              "text": "Tutup Kalender Visual"
-            },
-            {
-              "selector": "#calPrevBtn",
-              "width": 32,
-              "height": 32,
-              "size": "32x32",
-              "text": "Bulan Sebelumnya"
-            },
-            {
-              "selector": "#calTodayBtn",
-              "width": 61,
-              "height": 30,
-              "size": "61x30",
-              "text": "Hari Ini"
-            },
-            {
-              "selector": "#calNextBtn",
-              "width": 32,
-              "height": 32,
-              "size": "32x32",
-              "text": "Bulan Berikutnya"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -3918,23 +2930,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 314,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h2 -> h4 (#detDateTitle)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -3945,21 +2948,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            "#detDateTitle"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": "#detDateTitle"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -3998,12 +2990,6 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 220,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          },
-          {
             "prop": "backgroundColor",
             "color": "#00529C",
             "count": 2,
@@ -4028,9 +3014,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.text-base.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -4041,21 +3025,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            "#panelBri > .pb-3.border-b.justify-between > h3"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": "#panelBri > .pb-3.border-b.justify-between > h3"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -4081,25 +3054,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.flex-shrink-0.ml-2",
-              "width": 83,
-              "height": 16,
-              "size": "83x16",
-              "text": "Lihat Lokasi"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex-shrink-0.ml-2",
-              "width": 83,
-              "height": 16,
-              "size": "83x16",
-              "text": "Lihat Lokasi"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4109,12 +3066,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 190,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          },
           {
             "prop": "color",
             "color": "#022C22",
@@ -4128,9 +3079,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h2 -> h4 (h4.text-white.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -4141,21 +3090,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".lg\\:col-span-3 > h4"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".lg\\:col-span-3 > h4"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -4181,53 +3119,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 3,
-          "all": [
-            {
-              "selector": "a.flex-shrink-0.ml-2",
-              "width": 83,
-              "height": 16,
-              "size": "83x16",
-              "text": "Lihat Lokasi"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 189,
-              "height": 36,
-              "size": "189x36",
-              "text": "Buka E-Tiket Lengkap"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 220,
-              "height": 30,
-              "size": "220x30",
-              "text": "Verifikasi & Proses Pelunasan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex-shrink-0.ml-2",
-              "width": 83,
-              "height": 16,
-              "size": "83x16",
-              "text": "Lihat Lokasi"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 189,
-              "height": 36,
-              "size": "189x36",
-              "text": "Buka E-Tiket Lengkap"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 220,
-              "height": 30,
-              "size": "220x30",
-              "text": "Verifikasi & Proses Pelunasan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4236,23 +3130,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 145,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h4 (h4.text-white.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -4263,21 +3148,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".lg\\:col-span-3 > h4"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".lg\\:col-span-3 > h4"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -4303,67 +3177,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 4,
-          "all": [
-            {
-              "selector": "select.px-3.5.py-1.5",
-              "width": 168,
-              "height": 31,
-              "size": "168x31",
-              "text": "Semua Paket Wisata\nShort Trip\n"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 324,
-              "height": 30,
-              "size": "324x30",
-              "text": ""
-            },
-            {
-              "selector": "button.py-1.5.px-3.5",
-              "width": 72,
-              "height": 28,
-              "size": "72x28",
-              "text": "Cari"
-            },
-            {
-              "selector": "a.w-full.inline-flex",
-              "width": 244,
-              "height": 34,
-              "size": "244x34",
-              "text": "Masuk untuk Tulis Ulasan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "select.px-3.5.py-1.5",
-              "width": 168,
-              "height": 31,
-              "size": "168x31",
-              "text": "Semua Paket Wisata\nShort Trip\n"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 324,
-              "height": 30,
-              "size": "324x30",
-              "text": ""
-            },
-            {
-              "selector": "button.py-1.5.px-3.5",
-              "width": 72,
-              "height": 28,
-              "size": "72x28",
-              "text": "Cari"
-            },
-            {
-              "selector": "a.w-full.inline-flex",
-              "width": 244,
-              "height": 34,
-              "size": "244x34",
-              "text": "Masuk untuk Tulis Ulasan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4372,23 +3188,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 296,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.text-sm.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -4399,21 +3206,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            "h3[title=\"Hendra Wijaya\"]"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": "h3[title=\"Hendra Wijaya\"]"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -4439,25 +3235,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 134,
-              "height": 16,
-              "size": "134x16",
-              "text": "Kembali ke Beranda"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 134,
-              "height": 16,
-              "size": "134x16",
-              "text": "Kembali ke Beranda"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4467,12 +3247,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 162,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          },
           {
             "prop": "color",
             "color": "#022C22",
@@ -4526,25 +3300,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 134,
-              "height": 16,
-              "size": "134x16",
-              "text": "Kembali ke Beranda"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 134,
-              "height": 16,
-              "size": "134x16",
-              "text": "Kembali ke Beranda"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4554,12 +3312,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 145,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          },
           {
             "prop": "color",
             "color": "#022C22",
@@ -4613,67 +3365,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 4,
-          "all": [
-            {
-              "selector": "#email",
-              "width": 308,
-              "height": 38,
-              "size": "308x38",
-              "text": ""
-            },
-            {
-              "selector": "#password",
-              "width": 308,
-              "height": 38,
-              "size": "308x38",
-              "text": ""
-            },
-            {
-              "selector": "button.absolute.inset-y-0",
-              "width": 28,
-              "height": 38,
-              "size": "28x38",
-              "text": "Lihat atau sembunyikan kata sa"
-            },
-            {
-              "selector": "input.rounded.text-wukirsari-primary",
-              "width": 13,
-              "height": 13,
-              "size": "13x13",
-              "text": ""
-            }
-          ],
-          "samples": [
-            {
-              "selector": "#email",
-              "width": 308,
-              "height": 38,
-              "size": "308x38",
-              "text": ""
-            },
-            {
-              "selector": "#password",
-              "width": 308,
-              "height": 38,
-              "size": "308x38",
-              "text": ""
-            },
-            {
-              "selector": "button.absolute.inset-y-0",
-              "width": 28,
-              "height": 38,
-              "size": "28x38",
-              "text": "Lihat atau sembunyikan kata sa"
-            },
-            {
-              "selector": "input.rounded.text-wukirsari-primary",
-              "width": 13,
-              "height": 13,
-              "size": "13x13",
-              "text": ""
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4682,23 +3376,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 119,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h4 (h4.text-white.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -4709,21 +3394,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".lg\\:col-span-3 > h4"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".lg\\:col-span-3 > h4"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -4749,88 +3423,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 6,
-          "all": [
-            {
-              "selector": "button.w-7.h-7",
-              "width": 28,
-              "height": 28,
-              "size": "28x28",
-              "text": "Tutup notifikasi"
-            },
-            {
-              "selector": "#email",
-              "width": 308,
-              "height": 38,
-              "size": "308x38",
-              "text": ""
-            },
-            {
-              "selector": "#password",
-              "width": 308,
-              "height": 38,
-              "size": "308x38",
-              "text": ""
-            },
-            {
-              "selector": "button.absolute.inset-y-0",
-              "width": 28,
-              "height": 38,
-              "size": "28x38",
-              "text": "Lihat atau sembunyikan kata sa"
-            },
-            {
-              "selector": "input.rounded.text-wukirsari-primary",
-              "width": 13,
-              "height": 13,
-              "size": "13x13",
-              "text": ""
-            },
-            {
-              "selector": "button.w-7.h-7",
-              "width": 28,
-              "height": 28,
-              "size": "28x28",
-              "text": "Tutup notifikasi"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "button.w-7.h-7",
-              "width": 28,
-              "height": 28,
-              "size": "28x28",
-              "text": "Tutup notifikasi"
-            },
-            {
-              "selector": "#email",
-              "width": 308,
-              "height": 38,
-              "size": "308x38",
-              "text": ""
-            },
-            {
-              "selector": "#password",
-              "width": 308,
-              "height": 38,
-              "size": "308x38",
-              "text": ""
-            },
-            {
-              "selector": "button.absolute.inset-y-0",
-              "width": 28,
-              "height": 38,
-              "size": "28x38",
-              "text": "Lihat atau sembunyikan kata sa"
-            },
-            {
-              "selector": "input.rounded.text-wukirsari-primary",
-              "width": 13,
-              "height": 13,
-              "size": "13x13",
-              "text": ""
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4840,12 +3435,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 145,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          },
           {
             "prop": "borderTopColor",
             "color": "#FDA4AF",
@@ -4859,9 +3448,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h4 (h4.text-white.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -4872,21 +3459,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".lg\\:col-span-3 > h4"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".lg\\:col-span-3 > h4"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -4912,95 +3488,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 7,
-          "all": [
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 308,
-              "height": 38,
-              "size": "308x38",
-              "text": ""
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 308,
-              "height": 38,
-              "size": "308x38",
-              "text": ""
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 308,
-              "height": 38,
-              "size": "308x38",
-              "text": ""
-            },
-            {
-              "selector": "#registerPassword",
-              "width": 308,
-              "height": 38,
-              "size": "308x38",
-              "text": ""
-            },
-            {
-              "selector": "button.absolute.inset-y-0",
-              "width": 28,
-              "height": 38,
-              "size": "28x38",
-              "text": "Lihat atau sembunyikan kata sa"
-            },
-            {
-              "selector": "#registerPasswordConfirmation",
-              "width": 308,
-              "height": 38,
-              "size": "308x38",
-              "text": ""
-            },
-            {
-              "selector": "button.absolute.inset-y-0",
-              "width": 28,
-              "height": 38,
-              "size": "28x38",
-              "text": "Lihat atau sembunyikan kata sa"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 308,
-              "height": 38,
-              "size": "308x38",
-              "text": ""
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 308,
-              "height": 38,
-              "size": "308x38",
-              "text": ""
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 308,
-              "height": 38,
-              "size": "308x38",
-              "text": ""
-            },
-            {
-              "selector": "#registerPassword",
-              "width": 308,
-              "height": 38,
-              "size": "308x38",
-              "text": ""
-            },
-            {
-              "selector": "button.absolute.inset-y-0",
-              "width": 28,
-              "height": 38,
-              "size": "28x38",
-              "text": "Lihat atau sembunyikan kata sa"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -5009,23 +3499,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 128,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h4 (h4.text-white.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -5036,21 +3517,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".lg\\:col-span-3 > h4"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".lg\\:col-span-3 > h4"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -5076,109 +3546,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 9,
-          "all": [
-            {
-              "selector": "button.px-4.py-2",
-              "width": 97,
-              "height": 34,
-              "size": "97x34",
-              "text": "Ubah Profil"
-            },
-            {
-              "selector": "a.px-5.py-2",
-              "width": 117,
-              "height": 32,
-              "size": "117x32",
-              "text": "Booking Baru"
-            },
-            {
-              "selector": "button.px-4.py-2",
-              "width": 70,
-              "height": 34,
-              "size": "70x34",
-              "text": "Keluar"
-            },
-            {
-              "selector": "a.px-3.py-1.5",
-              "width": 169,
-              "height": 30,
-              "size": "169x30",
-              "text": "Lacak Tiket dengan Kode"
-            },
-            {
-              "selector": "button.px-3.py-1.5",
-              "width": 188,
-              "height": 30,
-              "size": "188x30",
-              "text": "Klaim Booking dengan Kode"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 100,
-              "height": 26,
-              "size": "100x26",
-              "text": "Buka E-Tiket"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 100,
-              "height": 26,
-              "size": "100x26",
-              "text": "Buka E-Tiket"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 100,
-              "height": 26,
-              "size": "100x26",
-              "text": "Buka E-Tiket"
-            },
-            {
-              "selector": "a.px-3.5.py-1.5",
-              "width": 124,
-              "height": 30,
-              "size": "124x30",
-              "text": "Tulis Ulasan Baru"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "button.px-4.py-2",
-              "width": 97,
-              "height": 34,
-              "size": "97x34",
-              "text": "Ubah Profil"
-            },
-            {
-              "selector": "a.px-5.py-2",
-              "width": 117,
-              "height": 32,
-              "size": "117x32",
-              "text": "Booking Baru"
-            },
-            {
-              "selector": "button.px-4.py-2",
-              "width": 70,
-              "height": 34,
-              "size": "70x34",
-              "text": "Keluar"
-            },
-            {
-              "selector": "a.px-3.py-1.5",
-              "width": 169,
-              "height": 30,
-              "size": "169x30",
-              "text": "Lacak Tiket dengan Kode"
-            },
-            {
-              "selector": "button.px-3.py-1.5",
-              "width": 188,
-              "height": 30,
-              "size": "188x30",
-              "text": "Klaim Booking dengan Kode"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -5187,23 +3557,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 193,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h2 -> h4 (h4.text-white.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -5214,21 +3575,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".lg\\:col-span-3 > h4"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".lg\\:col-span-3 > h4"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -5254,53 +3604,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 3,
-          "all": [
-            {
-              "selector": "input.w-full.px-4",
-              "width": 358,
-              "height": 38,
-              "size": "358x38",
-              "text": ""
-            },
-            {
-              "selector": "button.w-full.px-6",
-              "width": 358,
-              "height": 36,
-              "size": "358x36",
-              "text": "Cari Tiket"
-            },
-            {
-              "selector": "a.w-full.shrink-0",
-              "width": 282,
-              "height": 36,
-              "size": "282x36",
-              "text": "Buka E-Tiket Lengkap"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "input.w-full.px-4",
-              "width": 358,
-              "height": 38,
-              "size": "358x38",
-              "text": ""
-            },
-            {
-              "selector": "button.w-full.px-6",
-              "width": 358,
-              "height": 36,
-              "size": "358x36",
-              "text": "Cari Tiket"
-            },
-            {
-              "selector": "a.w-full.shrink-0",
-              "width": 282,
-              "height": 36,
-              "size": "282x36",
-              "text": "Buka E-Tiket Lengkap"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -5309,23 +3615,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 135,
-            "sampleSelector": "div.max-w-7xl.mx-auto"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h4 (h4.text-white.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -5336,21 +3633,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".lg\\:col-span-3 > h4"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".lg\\:col-span-3 > h4"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -5376,22 +3662,8 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 15,
+          "count": 4,
           "all": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 130,
-              "height": 28,
-              "size": "130x28",
-              "text": "Lihat Beranda"
-            },
-            {
-              "selector": "button.relative.p-2",
-              "width": 34,
-              "height": 34,
-              "size": "34x34",
-              "text": "9+"
-            },
             {
               "selector": "#btnMetricRevenue",
               "width": 87,
@@ -5419,86 +3691,9 @@
               "height": 26,
               "size": "26x26",
               "text": "Tampilan Grafik Batang"
-            },
-            {
-              "selector": "#chartPeriodSelect",
-              "width": 84,
-              "height": 27,
-              "size": "84x27",
-              "text": "7 Hari\n14 Hari\n30 Hari"
-            },
-            {
-              "selector": "a.text-xs.font-semibold",
-              "width": 82,
-              "height": 16,
-              "size": "82x16",
-              "text": "Lihat Detail"
-            },
-            {
-              "selector": "a.text-xs.font-semibold",
-              "width": 88,
-              "height": 16,
-              "size": "88x16",
-              "text": "Lihat Semua"
-            },
-            {
-              "selector": "button.p-1.5.rounded-lg",
-              "width": 30,
-              "height": 30,
-              "size": "30x30",
-              "text": "Lihat Detail Pesanan"
-            },
-            {
-              "selector": "button.p-1.5.rounded-lg",
-              "width": 30,
-              "height": 30,
-              "size": "30x30",
-              "text": "Lihat Detail Pesanan"
-            },
-            {
-              "selector": "button.p-1.5.rounded-lg",
-              "width": 30,
-              "height": 30,
-              "size": "30x30",
-              "text": "Lihat Detail Pesanan"
-            },
-            {
-              "selector": "button.p-1.5.rounded-lg",
-              "width": 30,
-              "height": 30,
-              "size": "30x30",
-              "text": "Lihat Detail Pesanan"
-            },
-            {
-              "selector": "button.p-1.5.rounded-lg",
-              "width": 30,
-              "height": 30,
-              "size": "30x30",
-              "text": "Lihat Detail Pesanan"
-            },
-            {
-              "selector": "a.text-xs.font-semibold",
-              "width": 88,
-              "height": 16,
-              "size": "88x16",
-              "text": "Lihat Semua"
             }
           ],
           "samples": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 130,
-              "height": 28,
-              "size": "130x28",
-              "text": "Lihat Beranda"
-            },
-            {
-              "selector": "button.relative.p-2",
-              "width": 34,
-              "height": 34,
-              "size": "34x34",
-              "text": "9+"
-            },
             {
               "selector": "#btnMetricRevenue",
               "width": 87,
@@ -5519,6 +3714,13 @@
               "height": 26,
               "size": "26x26",
               "text": "Tampilan Garis Area"
+            },
+            {
+              "selector": "#btnTypeBar",
+              "width": 26,
+              "height": 26,
+              "size": "26x26",
+              "text": "Tampilan Grafik Batang"
             }
           ]
         },
@@ -5530,12 +3732,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 332,
-            "sampleSelector": "div.flex.items-center"
-          },
           {
             "prop": "color",
             "color": "#FB7185",
@@ -5573,9 +3769,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.text-sm.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -5586,21 +3780,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".gap-2\\.5.items-center.flex > div > h3"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".gap-2\\.5.items-center.flex > div > h3"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -5626,186 +3809,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 20,
-          "all": [
-            {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 34,
-              "size": "324x34",
-              "text": ""
-            },
-            {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 36,
-              "size": "324x36",
-              "text": ""
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Paket\nShort Trip\nMedium "
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Status\nMenunggu Verifika"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM124"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM123"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM122"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM121"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM120"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM119"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM118"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM117"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM116"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM115"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM114"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM113"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM112"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM111"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM110"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 140,
-              "height": 38,
-              "size": "140x38",
-              "text": "pagination.next"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 34,
-              "size": "324x34",
-              "text": ""
-            },
-            {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 36,
-              "size": "324x36",
-              "text": ""
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Paket\nShort Trip\nMedium "
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Status\nMenunggu Verifika"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM124"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -5815,12 +3821,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 625,
-            "sampleSelector": "div.flex.items-center"
-          },
           {
             "prop": "color",
             "color": "#4338CA",
@@ -5841,39 +3841,9 @@
           },
           {
             "prop": "color",
-            "color": "#115E59",
-            "count": 5,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#CCFBF1",
-            "count": 5,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#D1D5DB",
-            "count": 2,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
-            "color": "#4B5563",
-            "count": 1,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
-            "color": "#1F2937",
-            "count": 1,
-            "sampleSelector": "a.inline-flex.items-center"
           }
         ],
         "forbiddenChars": {
@@ -5893,21 +3863,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "label": 1
-        },
-        "otherByRuleSamples": {
-          "label": [
-            ".focus\\:ring-emerald-500\\/20[type=\"date\"][name=\"trip_date\"]"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "label",
-            "selector": ".focus\\:ring-emerald-500\\/20[type=\"date\"][name=\"trip_date\"]"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -5933,169 +3892,8 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 27,
+          "count": 2,
           "all": [
-            {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 34,
-              "size": "324x34",
-              "text": ""
-            },
-            {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 36,
-              "size": "324x36",
-              "text": ""
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Paket\nShort Trip\nMedium "
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Status\nMenunggu Verifika"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM124"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM123"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM122"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM121"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM120"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM119"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM118"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM117"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM116"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM115"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM114"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM113"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM112"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM111"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM110"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 140,
-              "height": 38,
-              "size": "140x38",
-              "text": "pagination.next"
-            },
-            {
-              "selector": "button.w-7.h-7",
-              "width": 28,
-              "height": 28,
-              "size": "28x28",
-              "text": "Salin Kode"
-            },
-            {
-              "selector": "button.w-8.h-8",
-              "width": 32,
-              "height": 32,
-              "size": "32x32",
-              "text": "Tutup Modal"
-            },
-            {
-              "selector": "button.w-7.h-7",
-              "width": 28,
-              "height": 28,
-              "size": "28x28",
-              "text": "Salin HP"
-            },
             {
               "selector": "#btnQuickWa",
               "width": 85,
@@ -6109,57 +3907,22 @@
               "height": 32,
               "size": "103x32",
               "text": "Buka Rute Basecamp"
-            },
-            {
-              "selector": "#btnWhatsappCustomer",
-              "width": 163,
-              "height": 32,
-              "size": "163x32",
-              "text": "Hubungi WhatsApp"
-            },
-            {
-              "selector": "button.px-4.py-2",
-              "width": 66,
-              "height": 34,
-              "size": "66x34",
-              "text": "Tutup"
             }
           ],
           "samples": [
             {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 34,
-              "size": "324x34",
-              "text": ""
+              "selector": "#btnQuickWa",
+              "width": 85,
+              "height": 24,
+              "size": "85x24",
+              "text": "WhatsApp"
             },
             {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 36,
-              "size": "324x36",
-              "text": ""
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Paket\nShort Trip\nMedium "
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Status\nMenunggu Verifika"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
+              "selector": "a.font-semibold.text-emerald-700",
+              "width": 103,
               "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM124"
+              "size": "103x32",
+              "text": "Buka Rute Basecamp"
             }
           ]
         },
@@ -6171,12 +3934,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 700,
-            "sampleSelector": "div.flex.items-center"
-          },
           {
             "prop": "color",
             "color": "#4338CA",
@@ -6197,45 +3954,15 @@
           },
           {
             "prop": "color",
-            "color": "#115E59",
-            "count": 5,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#CCFBF1",
-            "count": 5,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
           },
           {
-            "prop": "borderTopColor",
-            "color": "#D1D5DB",
-            "count": 2,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
             "prop": "color",
-            "color": "#4C0519",
+            "color": "#022C22",
             "count": 2,
             "sampleSelector": "#detail_remaining_box"
-          },
-          {
-            "prop": "color",
-            "color": "#4B5563",
-            "count": 1,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
-            "color": "#1F2937",
-            "count": 1,
-            "sampleSelector": "a.inline-flex.items-center"
           }
         ],
         "forbiddenChars": {
@@ -6257,27 +3984,19 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 2,
+        "otherCount": 1,
         "otherByRule": {
-          "heading-order": 1,
-          "label": 1
+          "heading-order": 1
         },
         "otherByRuleSamples": {
           "heading-order": [
             ".space-y-5.overflow-y-auto.p-6 > div:nth-child(1) > h4"
-          ],
-          "label": [
-            ".focus\\:ring-emerald-500\\/20[type=\"date\"][name=\"trip_date\"]"
           ]
         },
         "otherTop": [
           {
             "id": "heading-order",
             "selector": ".space-y-5.overflow-y-auto.p-6 > div:nth-child(1) > h4"
-          },
-          {
-            "id": "label",
-            "selector": ".focus\\:ring-emerald-500\\/20[type=\"date\"][name=\"trip_date\"]"
           }
         ]
       }
@@ -6305,161 +4024,14 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 24,
+          "count": 3,
           "all": [
-            {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 34,
-              "size": "324x34",
-              "text": ""
-            },
-            {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 36,
-              "size": "324x36",
-              "text": ""
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Paket\nShort Trip\nMedium "
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Status\nMenunggu Verifika"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM124"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM123"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM122"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM121"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM120"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM119"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM118"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM117"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM116"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM115"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM114"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM113"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM112"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM111"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM110"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 140,
-              "height": 38,
-              "size": "140x38",
-              "text": "pagination.next"
-            },
             {
               "selector": "button.w-8.h-8",
               "width": 32,
               "height": 32,
               "size": "32x32",
               "text": "Tutup Modal"
-            },
-            {
-              "selector": "#assign_driver_select",
-              "width": 308,
-              "height": 39,
-              "size": "308x39",
-              "text": "Auto-Alokasi Paguyuban (Acak /"
             },
             {
               "selector": "button.px-4.py-2",
@@ -6478,39 +4050,25 @@
           ],
           "samples": [
             {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 34,
-              "size": "324x34",
-              "text": ""
-            },
-            {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 36,
-              "size": "324x36",
-              "text": ""
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Paket\nShort Trip\nMedium "
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Status\nMenunggu Verifika"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
+              "selector": "button.w-8.h-8",
+              "width": 32,
               "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM124"
+              "size": "32x32",
+              "text": "Tutup Modal"
+            },
+            {
+              "selector": "button.px-4.py-2",
+              "width": 64,
+              "height": 34,
+              "size": "64x34",
+              "text": "Batal"
+            },
+            {
+              "selector": "button.px-5.py-2",
+              "width": 189,
+              "height": 32,
+              "size": "189x32",
+              "text": "Simpan & Tetapkan Driver"
             }
           ]
         },
@@ -6522,12 +4080,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 652,
-            "sampleSelector": "div.flex.items-center"
-          },
           {
             "prop": "color",
             "color": "#4338CA",
@@ -6548,39 +4100,9 @@
           },
           {
             "prop": "color",
-            "color": "#115E59",
-            "count": 5,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#CCFBF1",
-            "count": 5,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#D1D5DB",
-            "count": 2,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
-            "color": "#4B5563",
-            "count": 1,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
-            "color": "#1F2937",
-            "count": 1,
-            "sampleSelector": "a.inline-flex.items-center"
           }
         ],
         "forbiddenChars": {
@@ -6602,27 +4124,19 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 2,
+        "otherCount": 1,
         "otherByRule": {
-          "heading-order": 1,
-          "label": 1
+          "heading-order": 1
         },
         "otherByRuleSamples": {
           "heading-order": [
             ".bg-wukirsari-cream\\/80 > .gap-3.flex > div:nth-child(2) > h3"
-          ],
-          "label": [
-            ".focus\\:ring-emerald-500\\/20[type=\"date\"][name=\"trip_date\"]"
           ]
         },
         "otherTop": [
           {
             "id": "heading-order",
             "selector": ".bg-wukirsari-cream\\/80 > .gap-3.flex > div:nth-child(2) > h3"
-          },
-          {
-            "id": "label",
-            "selector": ".focus\\:ring-emerald-500\\/20[type=\"date\"][name=\"trip_date\"]"
           }
         ]
       }
@@ -6650,148 +4164,8 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 22,
+          "count": 2,
           "all": [
-            {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 34,
-              "size": "324x34",
-              "text": ""
-            },
-            {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 36,
-              "size": "324x36",
-              "text": ""
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Paket\nShort Trip\nMedium "
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Status\nMenunggu Verifika"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM124"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM123"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM122"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM121"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM120"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM119"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM118"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM117"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM116"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM115"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM114"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM113"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM112"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM111"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
-              "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM110"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 140,
-              "height": 38,
-              "size": "140x38",
-              "text": "pagination.next"
-            },
             {
               "selector": "button.absolute.top-4",
               "width": 32,
@@ -6809,39 +4183,18 @@
           ],
           "samples": [
             {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 34,
-              "size": "324x34",
-              "text": ""
-            },
-            {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 36,
-              "size": "324x36",
-              "text": ""
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Paket\nShort Trip\nMedium "
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Status\nMenunggu Verifika"
-            },
-            {
-              "selector": "button.font-display.tabular-nums",
-              "width": 64,
+              "selector": "button.absolute.top-4",
+              "width": 32,
               "height": 32,
-              "size": "64x32",
-              "text": "WKR-DM124"
+              "size": "32x32",
+              "text": "Tutup"
+            },
+            {
+              "selector": "#btnConfirmCancel",
+              "width": 149,
+              "height": 38,
+              "size": "149x38",
+              "text": "Kembali"
             }
           ]
         },
@@ -6853,12 +4206,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 638,
-            "sampleSelector": "div.flex.items-center"
-          },
           {
             "prop": "color",
             "color": "#4338CA",
@@ -6879,39 +4226,9 @@
           },
           {
             "prop": "color",
-            "color": "#115E59",
-            "count": 5,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#CCFBF1",
-            "count": 5,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#D1D5DB",
-            "count": 2,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
-            "color": "#4B5563",
-            "count": 1,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
-            "color": "#1F2937",
-            "count": 1,
-            "sampleSelector": "a.inline-flex.items-center"
           }
         ],
         "forbiddenChars": {
@@ -6920,9 +4237,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (#confirmModalTitle)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -6933,29 +4248,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 2,
-        "otherByRule": {
-          "heading-order": 1,
-          "label": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            "#confirmModalTitle"
-          ],
-          "label": [
-            ".focus\\:ring-emerald-500\\/20[type=\"date\"][name=\"trip_date\"]"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": "#confirmModalTitle"
-          },
-          {
-            "id": "label",
-            "selector": ".focus\\:ring-emerald-500\\/20[type=\"date\"][name=\"trip_date\"]"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -6981,102 +4277,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 8,
-          "all": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 140,
-              "height": 34,
-              "size": "140x34",
-              "text": "Daftar Booking"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 162,
-              "height": 32,
-              "size": "162x32",
-              "text": "Monitoring Armada"
-            },
-            {
-              "selector": "#cameraSelect",
-              "width": 259,
-              "height": 35,
-              "size": "259x35",
-              "text": "Pilih Kamera Perangkat..."
-            },
-            {
-              "selector": "#btnStartScan",
-              "width": 316,
-              "height": 32,
-              "size": "316x32",
-              "text": "Mulai Scan"
-            },
-            {
-              "selector": "#manualInputCode",
-              "width": 316,
-              "height": 38,
-              "size": "316x38",
-              "text": ""
-            },
-            {
-              "selector": "button.absolute.right-2.5",
-              "width": 24,
-              "height": 24,
-              "size": "24x24",
-              "text": "Paste dari Clipboard"
-            },
-            {
-              "selector": "#btnManualSubmit",
-              "width": 316,
-              "height": 36,
-              "size": "316x36",
-              "text": "Periksa Data E-Tiket"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 81,
-              "height": 24,
-              "size": "81x24",
-              "text": "E-Tiket"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 140,
-              "height": 34,
-              "size": "140x34",
-              "text": "Daftar Booking"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 162,
-              "height": 32,
-              "size": "162x32",
-              "text": "Monitoring Armada"
-            },
-            {
-              "selector": "#cameraSelect",
-              "width": 259,
-              "height": 35,
-              "size": "259x35",
-              "text": "Pilih Kamera Perangkat..."
-            },
-            {
-              "selector": "#btnStartScan",
-              "width": 316,
-              "height": 32,
-              "size": "316x32",
-              "text": "Mulai Scan"
-            },
-            {
-              "selector": "#manualInputCode",
-              "width": 316,
-              "height": 38,
-              "size": "316x38",
-              "text": ""
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -7086,12 +4289,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 214,
-            "sampleSelector": "div.flex.items-center"
-          },
           {
             "prop": "color",
             "color": "#FB7185",
@@ -7151,39 +4348,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 2,
-          "all": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 147,
-              "height": 34,
-              "size": "147x34",
-              "text": "Semua Booking"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 247,
-              "height": 38,
-              "size": "247x38",
-              "text": "Kembali ke Manajemen Booking"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 147,
-              "height": 34,
-              "size": "147x34",
-              "text": "Semua Booking"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 247,
-              "height": 38,
-              "size": "247x38",
-              "text": "Kembali ke Manajemen Booking"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -7193,12 +4360,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 181,
-            "sampleSelector": "div.flex.items-center"
-          },
           {
             "prop": "color",
             "color": "#FB7185",
@@ -7252,7 +4413,7 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 5,
+          "count": 3,
           "all": [
             {
               "selector": "button.inline-flex.items-center",
@@ -7263,31 +4424,17 @@
             },
             {
               "selector": "#quotaPrev",
-              "width": 32,
+              "width": 28,
               "height": 32,
-              "size": "32x32",
+              "size": "28x32",
               "text": "Tanggal Sebelumnya"
             },
             {
-              "selector": "#quotaDate",
-              "width": 142,
-              "height": 32,
-              "size": "142x32",
-              "text": ""
-            },
-            {
               "selector": "#quotaNext",
-              "width": 32,
+              "width": 28,
               "height": 32,
-              "size": "32x32",
+              "size": "28x32",
               "text": "Tanggal Berikutnya"
-            },
-            {
-              "selector": "#quotaToday",
-              "width": 65,
-              "height": 30,
-              "size": "65x30",
-              "text": "Hari Ini"
             }
           ],
           "samples": [
@@ -7300,31 +4447,17 @@
             },
             {
               "selector": "#quotaPrev",
-              "width": 32,
+              "width": 28,
               "height": 32,
-              "size": "32x32",
+              "size": "28x32",
               "text": "Tanggal Sebelumnya"
             },
             {
-              "selector": "#quotaDate",
-              "width": 142,
-              "height": 32,
-              "size": "142x32",
-              "text": ""
-            },
-            {
               "selector": "#quotaNext",
-              "width": 32,
+              "width": 28,
               "height": 32,
-              "size": "32x32",
+              "size": "28x32",
               "text": "Tanggal Berikutnya"
-            },
-            {
-              "selector": "#quotaToday",
-              "width": 65,
-              "height": 30,
-              "size": "65x30",
-              "text": "Hari Ini"
             }
           ]
         },
@@ -7336,12 +4469,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 481,
-            "sampleSelector": "div.flex.items-center"
-          },
           {
             "prop": "color",
             "color": "#FB7185",
@@ -7380,27 +4507,19 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 2,
+        "otherCount": 1,
         "otherByRule": {
-          "heading-order": 1,
-          "label": 1
+          "heading-order": 1
         },
         "otherByRuleSamples": {
           "heading-order": [
-            ".border-wukirsari-border\\/80.rounded-2xl.shadow-xs:nth-child(2) > .from-slate-50.to-white.sm\\:flex-row > div:nth-child(1) > .text-base"
-          ],
-          "label": [
-            "#quotaDate"
+            ".border-wukirsari-border\\/80.rounded-2xl.shadow-xs:nth-child(2) > .from-slate-50.to-white.sm\\:flex-row > div:nth-child(1) > h3"
           ]
         },
         "otherTop": [
           {
             "id": "heading-order",
-            "selector": ".border-wukirsari-border\\/80.rounded-2xl.shadow-xs:nth-child(2) > .from-slate-50.to-white.sm\\:flex-row > div:nth-child(1) > .text-base"
-          },
-          {
-            "id": "label",
-            "selector": "#quotaDate"
+            "selector": ".border-wukirsari-border\\/80.rounded-2xl.shadow-xs:nth-child(2) > .from-slate-50.to-white.sm\\:flex-row > div:nth-child(1) > h3"
           }
         ]
       }
@@ -7428,88 +4547,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 6,
-          "all": [
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 165,
-              "height": 32,
-              "size": "165x32",
-              "text": "Tambah Paket Baru"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 54,
-              "height": 26,
-              "size": "54x26",
-              "text": "Aktif"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 54,
-              "height": 26,
-              "size": "54x26",
-              "text": "Aktif"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 54,
-              "height": 26,
-              "size": "54x26",
-              "text": "Aktif"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 54,
-              "height": 26,
-              "size": "54x26",
-              "text": "Aktif"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 54,
-              "height": 26,
-              "size": "54x26",
-              "text": "Aktif"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 165,
-              "height": 32,
-              "size": "165x32",
-              "text": "Tambah Paket Baru"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 54,
-              "height": 26,
-              "size": "54x26",
-              "text": "Aktif"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 54,
-              "height": 26,
-              "size": "54x26",
-              "text": "Aktif"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 54,
-              "height": 26,
-              "size": "54x26",
-              "text": "Aktif"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 54,
-              "height": 26,
-              "size": "54x26",
-              "text": "Aktif"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -7519,12 +4559,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 332,
-            "sampleSelector": "div.flex.items-center"
-          },
           {
             "prop": "color",
             "color": "#FB7185",
@@ -7676,12 +4710,6 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 239,
-            "sampleSelector": "div.flex.items-center"
-          },
-          {
             "prop": "color",
             "color": "#FB7185",
             "count": 2,
@@ -7713,13 +4741,13 @@
         },
         "otherByRuleSamples": {
           "heading-order": [
-            ".sm\\:p-6 > div > .text-base"
+            ".sm\\:p-6 > div > h3"
           ]
         },
         "otherTop": [
           {
             "id": "heading-order",
-            "selector": ".sm\\:p-6 > div > .text-base"
+            "selector": ".sm\\:p-6 > div > h3"
           }
         ]
       }
@@ -7747,7 +4775,7 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 6,
+          "count": 3,
           "all": [
             {
               "selector": "a.inline-flex.items-center",
@@ -7762,27 +4790,6 @@
               "height": 32,
               "size": "175x32",
               "text": "Tambah Pengeluaran"
-            },
-            {
-              "selector": "input.w-full.pl-9",
-              "width": 324,
-              "height": 34,
-              "size": "324x34",
-              "text": ""
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Kategori (8)\nBBM\nPerawat"
-            },
-            {
-              "selector": "#periodSelect",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Waktu\nHari Ini\nBulan Ini"
             },
             {
               "selector": "button.px-4.py-2",
@@ -7808,25 +4815,11 @@
               "text": "Tambah Pengeluaran"
             },
             {
-              "selector": "input.w-full.pl-9",
-              "width": 324,
-              "height": 34,
-              "size": "324x34",
-              "text": ""
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Kategori (8)\nBBM\nPerawat"
-            },
-            {
-              "selector": "#periodSelect",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Waktu\nHari Ini\nBulan Ini"
+              "selector": "button.px-4.py-2",
+              "width": 137,
+              "height": 32,
+              "size": "137x32",
+              "text": "Terapkan Filter"
             }
           ]
         },
@@ -7838,12 +4831,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 390,
-            "sampleSelector": "div.flex.items-center"
-          },
           {
             "prop": "color",
             "color": "#3730A3",
@@ -7963,7 +4950,7 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 7,
+          "count": 2,
           "all": [
             {
               "selector": "a.inline-flex.items-center",
@@ -7978,41 +4965,6 @@
               "height": 32,
               "size": "139x32",
               "text": "Cetak Laporan"
-            },
-            {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 36,
-              "size": "324x36",
-              "text": ""
-            },
-            {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 36,
-              "size": "324x36",
-              "text": ""
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Status\nLUNAS (100%)\nDP T"
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Paket Wisata\nShort Trip\n"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 140,
-              "height": 38,
-              "size": "140x38",
-              "text": "pagination.next"
             }
           ],
           "samples": [
@@ -8029,27 +4981,6 @@
               "height": 32,
               "size": "139x32",
               "text": "Cetak Laporan"
-            },
-            {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 36,
-              "size": "324x36",
-              "text": ""
-            },
-            {
-              "selector": "input.w-full.px-3",
-              "width": 324,
-              "height": 36,
-              "size": "324x36",
-              "text": ""
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Status\nLUNAS (100%)\nDP T"
             }
           ]
         },
@@ -8062,34 +4993,10 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 456,
-            "sampleSelector": "div.flex.items-center"
-          },
-          {
             "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#D1D5DB",
-            "count": 2,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
-            "color": "#4B5563",
-            "count": 1,
-            "sampleSelector": "span.inline-flex.items-center"
-          },
-          {
-            "prop": "color",
-            "color": "#1F2937",
-            "count": 1,
-            "sampleSelector": "a.inline-flex.items-center"
           }
         ],
         "forbiddenChars": {
@@ -8111,32 +5018,19 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 3,
+        "otherCount": 1,
         "otherByRule": {
-          "heading-order": 1,
-          "label": 2
+          "heading-order": 1
         },
         "otherByRuleSamples": {
           "heading-order": [
-            ".sm\\:p-6 > div > h3"
-          ],
-          "label": [
-            "input[name=\"start_date\"]",
-            "input[name=\"end_date\"]"
+            "h3"
           ]
         },
         "otherTop": [
           {
             "id": "heading-order",
-            "selector": ".sm\\:p-6 > div > h3"
-          },
-          {
-            "id": "label",
-            "selector": "input[name=\"start_date\"]"
-          },
-          {
-            "id": "label",
-            "selector": "input[name=\"end_date\"]"
+            "selector": "h3"
           }
         ]
       }
@@ -8164,7 +5058,7 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 7,
+          "count": 4,
           "all": [
             {
               "selector": "a.inline-flex.items-center",
@@ -8179,27 +5073,6 @@
               "height": 32,
               "size": "139x32",
               "text": "Cetak Laporan"
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 158,
-              "height": 35,
-              "size": "158x35",
-              "text": "Januari\nFebruari\nMaret\nApril\nM"
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 158,
-              "height": 35,
-              "size": "158x35",
-              "text": "2024\n2025\n2026\n2027\n2028\n2029\n"
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Paket Wisata\nShort Trip\n"
             },
             {
               "selector": "#btnChartBar",
@@ -8232,25 +5105,18 @@
               "text": "Cetak Laporan"
             },
             {
-              "selector": "select.w-full.px-3",
-              "width": 158,
-              "height": 35,
-              "size": "158x35",
-              "text": "Januari\nFebruari\nMaret\nApril\nM"
+              "selector": "#btnChartBar",
+              "width": 40,
+              "height": 24,
+              "size": "40x24",
+              "text": "Bar"
             },
             {
-              "selector": "select.w-full.px-3",
-              "width": 158,
-              "height": 35,
-              "size": "158x35",
-              "text": "2024\n2025\n2026\n2027\n2028\n2029\n"
-            },
-            {
-              "selector": "select.w-full.px-3",
-              "width": 324,
-              "height": 35,
-              "size": "324x35",
-              "text": "Semua Paket Wisata\nShort Trip\n"
+              "selector": "#btnChartLine",
+              "width": 44,
+              "height": 24,
+              "size": "44x24",
+              "text": "Line"
             }
           ]
         },
@@ -8262,12 +5128,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 509,
-            "sampleSelector": "div.flex.items-center"
-          },
           {
             "prop": "color",
             "color": "#FB7185",
@@ -8324,13 +5184,13 @@
         },
         "otherByRuleSamples": {
           "heading-order": [
-            ".pb-3.sm\\:flex-row.sm\\:items-center > div:nth-child(1) > .text-base"
+            ".pb-3.sm\\:flex-row.sm\\:items-center > div:nth-child(1) > h3"
           ]
         },
         "otherTop": [
           {
             "id": "heading-order",
-            "selector": ".pb-3.sm\\:flex-row.sm\\:items-center > div:nth-child(1) > .text-base"
+            "selector": ".pb-3.sm\\:flex-row.sm\\:items-center > div:nth-child(1) > h3"
           }
         ]
       }
@@ -8358,15 +5218,8 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 2,
+          "count": 1,
           "all": [
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 236,
-              "height": 34,
-              "size": "236x34",
-              "text": ""
-            },
             {
               "selector": "button.py-2.px-4",
               "width": 76,
@@ -8376,13 +5229,6 @@
             }
           ],
           "samples": [
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 236,
-              "height": 34,
-              "size": "236x34",
-              "text": ""
-            },
             {
               "selector": "button.py-2.px-4",
               "width": 76,
@@ -8400,12 +5246,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 334,
-            "sampleSelector": "div.flex.items-center"
-          },
           {
             "prop": "color",
             "color": "#FDE047",
@@ -8478,116 +5318,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 10,
-          "all": [
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 204,
-              "height": 32,
-              "size": "204x32",
-              "text": "Tandai Semua Dibaca (10)"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 99,
-              "height": 28,
-              "size": "99x28",
-              "text": "Semua\n15"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 124,
-              "height": 28,
-              "size": "124x28",
-              "text": "Pembayaran\n4"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 163,
-              "height": 28,
-              "size": "163x28",
-              "text": "Penugasan Armada\n4"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 142,
-              "height": 28,
-              "size": "142x28",
-              "text": "WhatsApp Tiket\n0"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 141,
-              "height": 28,
-              "size": "141x28",
-              "text": "Aktivitas Admin\n4"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 129,
-              "height": 28,
-              "size": "129x28",
-              "text": "Pesanan Baru\n2"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 121,
-              "height": 28,
-              "size": "121x28",
-              "text": "Pembatalan\n1"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 128,
-              "height": 28,
-              "size": "128x28",
-              "text": "Jadwal Penuh\n0"
-            },
-            {
-              "selector": "#tabScrollRightBtn",
-              "width": 24,
-              "height": 24,
-              "size": "24x24",
-              "text": "Geser tab ke kanan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 204,
-              "height": 32,
-              "size": "204x32",
-              "text": "Tandai Semua Dibaca (10)"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 99,
-              "height": 28,
-              "size": "99x28",
-              "text": "Semua\n15"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 124,
-              "height": 28,
-              "size": "124x28",
-              "text": "Pembayaran\n4"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 163,
-              "height": 28,
-              "size": "163x28",
-              "text": "Penugasan Armada\n4"
-            },
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 142,
-              "height": 28,
-              "size": "142x28",
-              "text": "WhatsApp Tiket\n0"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -8597,12 +5330,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 334,
-            "sampleSelector": "div.flex.items-center"
-          },
           {
             "prop": "color",
             "color": "#4338CA",
@@ -8634,9 +5361,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.notification-title.text-sm)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -8647,21 +5372,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            "div[data-id=\"85\"] > .flex-1.min-w-0 > .sm\\:gap-3.items-start.gap-2 > .gap-x-2.gap-y-1.pt-0\\.5 > .notification-title.leading-snug"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": "div[data-id=\"85\"] > .flex-1.min-w-0 > .sm\\:gap-3.items-start.gap-2 > .gap-x-2.gap-y-1.pt-0\\.5 > .notification-title.leading-snug"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -8687,158 +5401,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 16,
-          "all": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 126,
-              "height": 30,
-              "size": "126x30",
-              "text": "Lihat Beranda"
-            },
-            {
-              "selector": "#tab-btn-akun",
-              "width": 152,
-              "height": 32,
-              "size": "152x32",
-              "text": "Profil & Keamanan"
-            },
-            {
-              "selector": "#tab-btn-usaha",
-              "width": 135,
-              "height": 32,
-              "size": "135x32",
-              "text": "Identitas Usaha"
-            },
-            {
-              "selector": "#tab-btn-beranda",
-              "width": 149,
-              "height": 32,
-              "size": "149x32",
-              "text": "Tampilan Beranda"
-            },
-            {
-              "selector": "#tab-btn-operasional",
-              "width": 140,
-              "height": 32,
-              "size": "140x32",
-              "text": "Operasional Trip"
-            },
-            {
-              "selector": "#tab-btn-pembayaran",
-              "width": 187,
-              "height": 32,
-              "size": "187x32",
-              "text": "Pembayaran & Notifikasi"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 328,
-              "height": 38,
-              "size": "328x38",
-              "text": "name"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 328,
-              "height": 38,
-              "size": "328x38",
-              "text": "Input 1"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 328,
-              "height": 38,
-              "size": "328x38",
-              "text": "email"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 328,
-              "height": 38,
-              "size": "328x38",
-              "text": "phone"
-            },
-            {
-              "selector": "button.w-full.inline-flex",
-              "width": 328,
-              "height": 36,
-              "size": "328x36",
-              "text": "Simpan Profil Admin"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 328,
-              "height": 38,
-              "size": "328x38",
-              "text": "current password"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 328,
-              "height": 38,
-              "size": "328x38",
-              "text": "new password"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 328,
-              "height": 38,
-              "size": "328x38",
-              "text": "new password confirmation"
-            },
-            {
-              "selector": "button.w-full.inline-flex",
-              "width": 328,
-              "height": 36,
-              "size": "328x36",
-              "text": "Perbarui Kata Sandi"
-            },
-            {
-              "selector": "button.w-full.inline-flex",
-              "width": 328,
-              "height": 36,
-              "size": "328x36",
-              "text": "Keluar / Logout"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 126,
-              "height": 30,
-              "size": "126x30",
-              "text": "Lihat Beranda"
-            },
-            {
-              "selector": "#tab-btn-akun",
-              "width": 152,
-              "height": 32,
-              "size": "152x32",
-              "text": "Profil & Keamanan"
-            },
-            {
-              "selector": "#tab-btn-usaha",
-              "width": 135,
-              "height": 32,
-              "size": "135x32",
-              "text": "Identitas Usaha"
-            },
-            {
-              "selector": "#tab-btn-beranda",
-              "width": 149,
-              "height": 32,
-              "size": "149x32",
-              "text": "Tampilan Beranda"
-            },
-            {
-              "selector": "#tab-btn-operasional",
-              "width": 140,
-              "height": 32,
-              "size": "140x32",
-              "text": "Operasional Trip"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -8848,12 +5413,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 186,
-            "sampleSelector": "div.flex.items-center"
-          },
           {
             "prop": "color",
             "color": "#FB7185",
@@ -8913,137 +5472,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 13,
-          "all": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 126,
-              "height": 30,
-              "size": "126x30",
-              "text": "Lihat Beranda"
-            },
-            {
-              "selector": "#tab-btn-akun",
-              "width": 151,
-              "height": 32,
-              "size": "151x32",
-              "text": "Profil & Keamanan"
-            },
-            {
-              "selector": "#tab-btn-usaha",
-              "width": 136,
-              "height": 32,
-              "size": "136x32",
-              "text": "Identitas Usaha"
-            },
-            {
-              "selector": "#tab-btn-beranda",
-              "width": 149,
-              "height": 32,
-              "size": "149x32",
-              "text": "Tampilan Beranda"
-            },
-            {
-              "selector": "#tab-btn-operasional",
-              "width": 140,
-              "height": 32,
-              "size": "140x32",
-              "text": "Operasional Trip"
-            },
-            {
-              "selector": "#tab-btn-pembayaran",
-              "width": 187,
-              "height": 32,
-              "size": "187x32",
-              "text": "Pembayaran & Notifikasi"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 328,
-              "height": 38,
-              "size": "328x38",
-              "text": "name"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 328,
-              "height": 38,
-              "size": "328x38",
-              "text": "cs phone"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 328,
-              "height": 38,
-              "size": "328x38",
-              "text": "operational hours"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 328,
-              "height": 38,
-              "size": "328x38",
-              "text": "google maps url"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 328,
-              "height": 38,
-              "size": "328x38",
-              "text": "hero headline"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 328,
-              "height": 38,
-              "size": "328x38",
-              "text": "hero badge"
-            },
-            {
-              "selector": "button.w-full.inline-flex",
-              "width": 328,
-              "height": 36,
-              "size": "328x36",
-              "text": "Simpan Identitas Usaha"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 126,
-              "height": 30,
-              "size": "126x30",
-              "text": "Lihat Beranda"
-            },
-            {
-              "selector": "#tab-btn-akun",
-              "width": 151,
-              "height": 32,
-              "size": "151x32",
-              "text": "Profil & Keamanan"
-            },
-            {
-              "selector": "#tab-btn-usaha",
-              "width": 136,
-              "height": 32,
-              "size": "136x32",
-              "text": "Identitas Usaha"
-            },
-            {
-              "selector": "#tab-btn-beranda",
-              "width": 149,
-              "height": 32,
-              "size": "149x32",
-              "text": "Tampilan Beranda"
-            },
-            {
-              "selector": "#tab-btn-operasional",
-              "width": 140,
-              "height": 32,
-              "size": "140x32",
-              "text": "Operasional Trip"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -9053,12 +5484,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 158,
-            "sampleSelector": "div.flex.items-center"
-          },
           {
             "prop": "color",
             "color": "#FB7185",
@@ -9112,191 +5537,23 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 21,
+          "count": 1,
           "all": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 126,
-              "height": 30,
-              "size": "126x30",
-              "text": "Lihat Beranda"
-            },
-            {
-              "selector": "#tab-btn-akun",
-              "width": 151,
-              "height": 32,
-              "size": "151x32",
-              "text": "Profil & Keamanan"
-            },
-            {
-              "selector": "#tab-btn-usaha",
-              "width": 135,
-              "height": 32,
-              "size": "135x32",
-              "text": "Identitas Usaha"
-            },
-            {
-              "selector": "#tab-btn-beranda",
-              "width": 149,
-              "height": 32,
-              "size": "149x32",
-              "text": "Tampilan Beranda"
-            },
-            {
-              "selector": "#tab-btn-operasional",
-              "width": 140,
-              "height": 32,
-              "size": "140x32",
-              "text": "Operasional Trip"
-            },
-            {
-              "selector": "#tab-btn-pembayaran",
-              "width": 187,
-              "height": 32,
-              "size": "187x32",
-              "text": "Pembayaran & Notifikasi"
-            },
-            {
-              "selector": "#input_hero_bg_url",
-              "width": 328,
-              "height": 34,
-              "size": "328x34",
-              "text": "hero background"
-            },
-            {
-              "selector": "#input_slide_1_url",
-              "width": 298,
-              "height": 30,
-              "size": "298x30",
-              "text": "hero slide 1"
-            },
-            {
-              "selector": "#input_slide_2_url",
-              "width": 298,
-              "height": 30,
-              "size": "298x30",
-              "text": "hero slide 2"
-            },
-            {
-              "selector": "#input_slide_3_url",
-              "width": 298,
-              "height": 30,
-              "size": "298x30",
-              "text": "hero slide 3"
-            },
-            {
-              "selector": "#input_slide_4_url",
-              "width": 298,
-              "height": 30,
-              "size": "298x30",
-              "text": "hero slide 4"
-            },
-            {
-              "selector": "button.w-full.inline-flex",
-              "width": 328,
-              "height": 36,
-              "size": "328x36",
-              "text": "Simpan Perubahan Banner Berand"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 328,
-              "height": 38,
-              "size": "328x38",
-              "text": "gallery title"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 328,
-              "height": 38,
-              "size": "328x38",
-              "text": "gallery subtitle"
-            },
-            {
-              "selector": "input.w-full.px-2.5",
-              "width": 302,
-              "height": 30,
-              "size": "302x30",
-              "text": "gallery caption 1"
-            },
             {
               "selector": "input.rounded.text-rose-700",
               "width": 13,
               "height": 13,
               "size": "13x13",
               "text": "reset gallery 1"
-            },
-            {
-              "selector": "input.w-full.px-2.5",
-              "width": 302,
-              "height": 30,
-              "size": "302x30",
-              "text": "gallery caption 2"
-            },
-            {
-              "selector": "input.w-full.px-2.5",
-              "width": 302,
-              "height": 30,
-              "size": "302x30",
-              "text": "gallery caption 3"
-            },
-            {
-              "selector": "input.w-full.px-2.5",
-              "width": 302,
-              "height": 30,
-              "size": "302x30",
-              "text": "gallery caption 4"
-            },
-            {
-              "selector": "input.w-full.px-2.5",
-              "width": 302,
-              "height": 30,
-              "size": "302x30",
-              "text": "gallery caption 5"
-            },
-            {
-              "selector": "button.w-full.inline-flex",
-              "width": 328,
-              "height": 36,
-              "size": "328x36",
-              "text": "Simpan Perubahan Galeri"
             }
           ],
           "samples": [
             {
-              "selector": "a.inline-flex.items-center",
-              "width": 126,
-              "height": 30,
-              "size": "126x30",
-              "text": "Lihat Beranda"
-            },
-            {
-              "selector": "#tab-btn-akun",
-              "width": 151,
-              "height": 32,
-              "size": "151x32",
-              "text": "Profil & Keamanan"
-            },
-            {
-              "selector": "#tab-btn-usaha",
-              "width": 135,
-              "height": 32,
-              "size": "135x32",
-              "text": "Identitas Usaha"
-            },
-            {
-              "selector": "#tab-btn-beranda",
-              "width": 149,
-              "height": 32,
-              "size": "149x32",
-              "text": "Tampilan Beranda"
-            },
-            {
-              "selector": "#tab-btn-operasional",
-              "width": 140,
-              "height": 32,
-              "size": "140x32",
-              "text": "Operasional Trip"
+              "selector": "input.rounded.text-rose-700",
+              "width": 13,
+              "height": 13,
+              "size": "13x13",
+              "text": "reset gallery 1"
             }
           ]
         },
@@ -9308,12 +5565,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 270,
-            "sampleSelector": "div.flex.items-center"
-          },
           {
             "prop": "color",
             "color": "#FB7185",
@@ -9367,109 +5618,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 9,
-          "all": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 126,
-              "height": 30,
-              "size": "126x30",
-              "text": "Lihat Beranda"
-            },
-            {
-              "selector": "#tab-btn-akun",
-              "width": 151,
-              "height": 32,
-              "size": "151x32",
-              "text": "Profil & Keamanan"
-            },
-            {
-              "selector": "#tab-btn-usaha",
-              "width": 135,
-              "height": 32,
-              "size": "135x32",
-              "text": "Identitas Usaha"
-            },
-            {
-              "selector": "#tab-btn-beranda",
-              "width": 149,
-              "height": 32,
-              "size": "149x32",
-              "text": "Tampilan Beranda"
-            },
-            {
-              "selector": "#tab-btn-operasional",
-              "width": 141,
-              "height": 32,
-              "size": "141x32",
-              "text": "Operasional Trip"
-            },
-            {
-              "selector": "#tab-btn-pembayaran",
-              "width": 187,
-              "height": 32,
-              "size": "187x32",
-              "text": "Pembayaran & Notifikasi"
-            },
-            {
-              "selector": "select.w-full.px-3.5",
-              "width": 328,
-              "height": 39,
-              "size": "328x39",
-              "text": "30% dari Total Tagihan (Standa"
-            },
-            {
-              "selector": "input.w-24.px-3.5",
-              "width": 96,
-              "height": 38,
-              "size": "96x38",
-              "text": "checkin lead minutes"
-            },
-            {
-              "selector": "button.w-full.inline-flex",
-              "width": 328,
-              "height": 36,
-              "size": "328x36",
-              "text": "Simpan Pengaturan Operasional"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 126,
-              "height": 30,
-              "size": "126x30",
-              "text": "Lihat Beranda"
-            },
-            {
-              "selector": "#tab-btn-akun",
-              "width": 151,
-              "height": 32,
-              "size": "151x32",
-              "text": "Profil & Keamanan"
-            },
-            {
-              "selector": "#tab-btn-usaha",
-              "width": 135,
-              "height": 32,
-              "size": "135x32",
-              "text": "Identitas Usaha"
-            },
-            {
-              "selector": "#tab-btn-beranda",
-              "width": 149,
-              "height": 32,
-              "size": "149x32",
-              "text": "Tampilan Beranda"
-            },
-            {
-              "selector": "#tab-btn-operasional",
-              "width": 141,
-              "height": 32,
-              "size": "141x32",
-              "text": "Operasional Trip"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -9479,12 +5630,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 155,
-            "sampleSelector": "div.flex.items-center"
-          },
           {
             "prop": "color",
             "color": "#FB7185",
@@ -9538,78 +5683,8 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 15,
+          "count": 4,
           "all": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 126,
-              "height": 30,
-              "size": "126x30",
-              "text": "Lihat Beranda"
-            },
-            {
-              "selector": "#tab-btn-akun",
-              "width": 151,
-              "height": 32,
-              "size": "151x32",
-              "text": "Profil & Keamanan"
-            },
-            {
-              "selector": "#tab-btn-usaha",
-              "width": 135,
-              "height": 32,
-              "size": "135x32",
-              "text": "Identitas Usaha"
-            },
-            {
-              "selector": "#tab-btn-beranda",
-              "width": 149,
-              "height": 32,
-              "size": "149x32",
-              "text": "Tampilan Beranda"
-            },
-            {
-              "selector": "#tab-btn-operasional",
-              "width": 140,
-              "height": 32,
-              "size": "140x32",
-              "text": "Operasional Trip"
-            },
-            {
-              "selector": "#tab-btn-pembayaran",
-              "width": 188,
-              "height": 32,
-              "size": "188x32",
-              "text": "Pembayaran & Notifikasi"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 328,
-              "height": 38,
-              "size": "328x38",
-              "text": "payment channel"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 328,
-              "height": 38,
-              "size": "328x38",
-              "text": "qris info"
-            },
-            {
-              "selector": "input.w-full.px-3.5",
-              "width": 328,
-              "height": 38,
-              "size": "328x38",
-              "text": "bank account info"
-            },
-            {
-              "selector": "button.w-full.inline-flex",
-              "width": 328,
-              "height": 36,
-              "size": "328x36",
-              "text": "Simpan Konfigurasi Pembayaran"
-            },
             {
               "selector": "input.w-5.h-5",
               "width": 20,
@@ -9637,50 +5712,36 @@
               "height": 20,
               "size": "20x20",
               "text": "notify wa"
-            },
-            {
-              "selector": "button.w-full.inline-flex",
-              "width": 328,
-              "height": 36,
-              "size": "328x36",
-              "text": "Simpan Pengaturan Notifikasi"
             }
           ],
           "samples": [
             {
-              "selector": "a.inline-flex.items-center",
-              "width": 126,
-              "height": 30,
-              "size": "126x30",
-              "text": "Lihat Beranda"
+              "selector": "input.w-5.h-5",
+              "width": 20,
+              "height": 20,
+              "size": "20x20",
+              "text": "notify booking new"
             },
             {
-              "selector": "#tab-btn-akun",
-              "width": 151,
-              "height": 32,
-              "size": "151x32",
-              "text": "Profil & Keamanan"
+              "selector": "input.w-5.h-5",
+              "width": 20,
+              "height": 20,
+              "size": "20x20",
+              "text": "notify payment success"
             },
             {
-              "selector": "#tab-btn-usaha",
-              "width": 135,
-              "height": 32,
-              "size": "135x32",
-              "text": "Identitas Usaha"
+              "selector": "input.w-5.h-5",
+              "width": 20,
+              "height": 20,
+              "size": "20x20",
+              "text": "notify cancellation"
             },
             {
-              "selector": "#tab-btn-beranda",
-              "width": 149,
-              "height": 32,
-              "size": "149x32",
-              "text": "Tampilan Beranda"
-            },
-            {
-              "selector": "#tab-btn-operasional",
-              "width": 140,
-              "height": 32,
-              "size": "140x32",
-              "text": "Operasional Trip"
+              "selector": "input.w-5.h-5",
+              "width": 20,
+              "height": 20,
+              "size": "20x20",
+              "text": "notify wa"
             }
           ]
         },
@@ -9692,12 +5753,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#E5E7EB",
-            "count": 197,
-            "sampleSelector": "div.flex.items-center"
-          },
           {
             "prop": "color",
             "color": "#115E59",

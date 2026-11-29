@@ -191,11 +191,11 @@
                 <div id="period-sec-custom" class="{{ $period === 'custom' ? '' : 'hidden' }} grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Dari Tanggal</label>
-                        <input type="date" name="start_date" value="{{ $startDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
+                        <input type="date" name="start_date" aria-label="Tanggal Mulai" value="{{ $startDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Sampai Tanggal</label>
-                        <input type="date" name="end_date" value="{{ $endDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
+                        <input type="date" name="end_date" aria-label="Tanggal Akhir" value="{{ $endDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
                     </div>
                 </div>
 
@@ -229,12 +229,12 @@
 
                 <div>
                     <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Dari Tanggal Trip</label>
-                    <input type="date" name="start_date" value="{{ $startDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
+                    <input type="date" name="start_date" aria-label="Dari Tanggal Trip" value="{{ $startDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Sampai Tanggal</label>
-                    <input type="date" name="end_date" value="{{ $endDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
+                    <input type="date" name="end_date" aria-label="Sampai Tanggal Trip" value="{{ $endDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
                 </div>
 
                 <div>

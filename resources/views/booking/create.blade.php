@@ -9,7 +9,7 @@
         
         <!-- Breadcrumb / Tombol Kembali -->
         <div class="flex items-center justify-between flex-wrap gap-4">
-            <a href="{{ route('home') }}#paket" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-wukirsari-border text-merapiText-secondary hover:text-wukirsari-primary hover:border-wukirsari-primary text-xs sm:text-sm font-semibold shadow-xs transition-all group">
+            <a href="{{ route('home') }}#paket" class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-wukirsari-border text-merapiText-secondary hover:text-wukirsari-primary hover:border-wukirsari-primary text-xs sm:text-sm font-semibold shadow-xs transition-all group">
                 <svg class="w-4 h-4 text-wukirsari-primary group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                 </svg>
@@ -95,7 +95,7 @@
                                 <p class="text-xs text-merapiText-secondary">Deteksi otomatis ketersediaan jadwal & status bookingan armada jeep.</p>
                             </div>
                         </div>
-                        <button type="button" id="toggleCalBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-wukirsari-border hover:border-wukirsari-primary/50 bg-wukirsari-cream hover:bg-wukirsari-sage text-xs font-bold text-merapiText-primary transition-all cursor-pointer">
+                        <button type="button" id="toggleCalBtn" class="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-wukirsari-border hover:border-wukirsari-primary/50 bg-wukirsari-cream hover:bg-wukirsari-sage text-xs font-bold text-merapiText-primary transition-all cursor-pointer">
                             <svg class="w-3.5 h-3.5 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                             <span id="toggleCalText">Tutup Kalender Visual</span>
                         </button>
@@ -108,13 +108,13 @@
                                 <span class="font-bold text-sm sm:text-base text-merapiText-primary font-display" id="calMonthTitle">November 2026</span>
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <button type="button" id="calPrevBtn" class="w-8 h-8 rounded-md bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Sebelumnya">
+                                <button type="button" id="calPrevBtn" class="w-10 h-10 sm:w-8 sm:h-8 rounded-md bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Sebelumnya">
                                     <svg class="w-4 h-4 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
                                 </button>
-                                <button type="button" id="calTodayBtn" class="px-2.5 py-1.5 rounded-md bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-xs font-bold text-merapiText-primary transition-all cursor-pointer">
+                                <button type="button" id="calTodayBtn" class="min-h-10 sm:min-h-0 px-2.5 py-1.5 rounded-md bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-xs font-bold text-merapiText-primary transition-all cursor-pointer">
                                     Hari Ini
                                 </button>
-                                <button type="button" id="calNextBtn" class="w-8 h-8 rounded-md bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Berikutnya">
+                                <button type="button" id="calNextBtn" class="w-10 h-10 sm:w-8 sm:h-8 rounded-md bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Berikutnya">
                                     <svg class="w-4 h-4 translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                                 </button>
                             </div>
@@ -142,7 +142,7 @@
                     <!-- Panel Jadwal Tanggal Terpilih -->
                     <div id="dateDetectionBox" class="p-4 sm:p-5 rounded-lg bg-wukirsari-cream/70 border border-wukirsari-border space-y-3.5 transition-all tabular-nums">
                         <div class="pb-2.5 border-b border-wukirsari-border/70">
-                            <h4 class="text-xs sm:text-sm font-bold text-merapiText-primary font-display" id="detDateTitle">Jadwal Tanggal: ...</h4>
+                            <h3 class="text-xs sm:text-sm font-bold text-merapiText-primary font-display" id="detDateTitle">Jadwal Tanggal: ...</h3>
                             <p class="text-xs text-merapiText-secondary" id="detDateSub">Memeriksa ketersediaan armada...</p>
                         </div>
 

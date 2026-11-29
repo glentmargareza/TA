@@ -40,6 +40,12 @@
                     '3xl': '1.5rem',
                     pill: '9999px',
                 },
+                borderColor: {
+                    DEFAULT: '#E2EAE3',
+                },
+                divideColor: {
+                    DEFAULT: '#E2EAE3',
+                },
             },
         },
     };
@@ -61,5 +67,13 @@
     }
     .font-script {
         font-family: 'Caveat', cursive;
+    }
+    @media (max-width: 639px) {
+        input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not(.sr-only),
+        select,
+        textarea {
+            min-height: 44px;
+            font-size: 16px !important;
+        }
     }
 </style>

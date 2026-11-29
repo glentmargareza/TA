@@ -429,9 +429,9 @@
 
                 <!-- Kolom 2: Navigasi Cepat (lg:col-span-3) -->
                 <div class="lg:col-span-3">
-                    <h4 class="text-white font-bold text-xs sm:text-sm tracking-wider mb-4 font-display flex items-center gap-2">   
+                    <h2 class="text-white font-bold text-xs sm:text-sm tracking-wider mb-4 font-display flex items-center gap-2">   
                         <span>Navigasi</span>
-                    </h4>
+                    </h2>
                     <ul class="space-y-1 sm:space-y-2.5 text-xs sm:text-sm text-white/75">
                         <li>
                             <a href="{{ route('home') }}" class="min-h-[40px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
@@ -468,9 +468,9 @@
 
                 <!-- Kolom 3: Basecamp & Media Sosial (lg:col-span-4) -->
                 <div class="lg:col-span-4 space-y-4">
-                    <h4 class="text-white font-bold text-xs sm:text-sm tracking-wider mb-4 font-display flex items-center gap-2">
+                    <h2 class="text-white font-bold text-xs sm:text-sm tracking-wider mb-4 font-display flex items-center gap-2">
                         <span>Basecamp & Kontak</span>
-                    </h4>
+                    </h2>
                     
                     <ul class="space-y-1 sm:space-y-2.5 text-xs sm:text-sm text-white/75">
                         <li class="flex items-center gap-2.5">
@@ -543,7 +543,7 @@
                 <p class="text-xs font-bold text-merapiText-primary font-display">Berhasil!</p>
                 <p class="text-xs text-merapiText-secondary mt-0.5 leading-relaxed">{{ session('success') }}</p>
             </div>
-            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
+            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
         </div>
         @endif
 
@@ -556,7 +556,7 @@
                 <p class="text-xs font-bold text-merapiText-primary font-display">Perhatian</p>
                 <p class="text-xs text-merapiText-secondary mt-0.5 leading-relaxed">{{ session('error') }}</p>
             </div>
-            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
+            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
         </div>
         @endif
 
@@ -569,7 +569,7 @@
                 <p class="text-xs font-bold text-merapiText-primary font-display">Informasi</p>
                 <p class="text-xs text-merapiText-secondary mt-0.5 leading-relaxed">{{ session('info') }}</p>
             </div>
-            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
+            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
         </div>
         @endif
 
@@ -586,7 +586,7 @@
                     @endforeach
                 </ul>
             </div>
-            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
+            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
         </div>
         @endif
     </div>

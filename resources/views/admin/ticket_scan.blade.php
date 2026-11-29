@@ -3,7 +3,7 @@
     <!-- Header Banner -->
     <x-admin.header title="Verifikasi Tiket" subtitle="Scan QR Code untuk verifikasi dan pelunasan tiket di loket basecamp.">
         <x-slot:actions>
-            <a href="{{ route('admin.bookings') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-wukirsari-sage hover:bg-slate-200 text-merapiText-primary text-xs font-semibold transition-all border border-wukirsari-border">
+            <a href="{{ route('admin.bookings') }}" class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-wukirsari-sage hover:bg-slate-200 text-merapiText-primary text-xs font-semibold transition-all border border-wukirsari-border">
                 <x-icon name="arrow-left" class="w-3.5 h-3.5" />
                 <span>Semua Booking</span>
             </a>
@@ -266,7 +266,7 @@
 
                 {{-- Tombol kembali --}}
                 <div class="flex justify-center pt-2">
-                    <a href="{{ route('admin.bookings') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-secondary text-xs font-semibold transition-all">
+                    <a href="{{ route('admin.bookings') }}" class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-secondary text-xs font-semibold transition-all">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                         Kembali ke Manajemen Booking
                     </a>

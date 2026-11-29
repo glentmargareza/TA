@@ -37,9 +37,9 @@
         </div>
 
         <!-- Title -->
-        <h3 id="confirmModalTitle" class="text-lg sm:text-xl font-black text-merapiText-primary tracking-tight mb-2">
+        <h2 id="confirmModalTitle" class="text-lg sm:text-xl font-black text-merapiText-primary tracking-tight mb-2">
             Konfirmasi Tindakan
-        </h3>
+        </h2>
 
         <!-- Description Message -->
         <div id="confirmModalMessage" class="text-xs sm:text-sm text-merapiText-secondary leading-relaxed font-normal mb-6 px-1">

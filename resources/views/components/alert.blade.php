@@ -38,7 +38,7 @@
     @if($dismissible)
     <button type="button" 
             onclick="this.closest('[class*=\'rounded-2xl\']').remove()" 
-            class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-current opacity-70 hover:opacity-100 hover:bg-black/5 cursor-pointer transition-all shrink-0" 
+            class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-current opacity-70 hover:opacity-100 hover:bg-black/5 cursor-pointer transition-all shrink-0" 
             aria-label="Tutup pesan">
         <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
     </button>

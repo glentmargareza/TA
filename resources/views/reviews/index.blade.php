@@ -93,7 +93,7 @@
             <!-- Slot Aksi & CTA Tulis Ulasan -->
             <x-slot:actions>
                 <div class="flex items-center gap-2 ml-auto w-full sm:w-auto justify-between sm:justify-end">
-                    <button type="submit" class="py-1.5 px-3.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <button type="submit" class="min-h-10 sm:min-h-0 py-1.5 px-3.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                         <x-icon name="search" class="w-3.5 h-3.5 shrink-0" />
                         <span>Cari</span>
                     </button>
@@ -103,19 +103,19 @@
                     @endphp
                     <a href="{{ route('reviews.index') }}"
                        data-role="clear-filter"
-                       class="py-1.5 px-3 rounded-full border border-wukirsari-border bg-white hover:bg-rose-50 text-merapiText-secondary hover:text-rose-700 text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-2xs {{ $isFiltered ? '' : 'hidden' }}"
+                       class="min-h-10 sm:min-h-0 py-1.5 px-3 rounded-full border border-wukirsari-border bg-white hover:bg-rose-50 text-merapiText-secondary hover:text-rose-700 text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-2xs {{ $isFiltered ? '' : 'hidden' }}"
                        title="Reset filter pencarian">
                         <x-icon name="x-mark" class="w-3.5 h-3.5 shrink-0" />
                         <span>Reset</span>
                     </a>
 
                     @auth
-                    <button type="button" onclick="openCreateReviewModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold shadow-xs shadow-wukirsari-primary/20 transition-all cursor-pointer whitespace-nowrap">
+                    <button type="button" onclick="openCreateReviewModal()" class="min-h-10 sm:min-h-0 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold shadow-xs shadow-wukirsari-primary/20 transition-all cursor-pointer whitespace-nowrap">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                         <span>Tulis Ulasan Saya</span>
                     </button>
                     @else
-                    <a href="{{ route('login', ['redirect' => route('reviews.index', ['action' => 'write'])]) }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-wukirsari-primary text-wukirsari-primary hover:bg-wukirsari-sage text-xs font-bold transition-all whitespace-nowrap">
+                    <a href="{{ route('login', ['redirect' => route('reviews.index', ['action' => 'write'])]) }}" class="min-h-10 sm:min-h-0 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-wukirsari-primary text-wukirsari-primary hover:bg-wukirsari-sage text-xs font-bold transition-all whitespace-nowrap">
                         <span>Masuk untuk Tulis Ulasan</span>
                     </a>
                     @endauth
@@ -135,9 +135,9 @@
                                 {{ strtoupper(substr($review->user->name ?? 'W', 0, 1)) }}
                             </div>
                             <div class="min-w-0 flex-1">
-                                <h3 class="text-sm font-bold text-merapiText-primary font-display truncate" title="{{ $review->user->name ?? 'Wisatawan' }}">
+                                <h2 class="text-sm font-bold text-merapiText-primary font-display truncate" title="{{ $review->user->name ?? 'Wisatawan' }}">
                                     {{ $review->user->name ?? 'Wisatawan' }}
-                                </h3>
+                                </h2>
                                 <span class="text-xs text-merapiText-muted block truncate">
                                     {{ $review->city ?: 'Wisatawan' }}
                                 </span>
@@ -209,7 +209,7 @@
                 <div class="w-12 h-12 mx-auto rounded-lg bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </div>
-                <h3 class="text-base font-bold text-merapiText-primary font-display">Tidak Ada Ulasan yang Sesuai</h3>
+                <h2 class="text-base font-bold text-merapiText-primary font-display">Tidak Ada Ulasan yang Sesuai</h2>
                 <p class="text-xs text-merapiText-muted max-w-md mx-auto">
                     Belum ditemukan ulasan dengan filter yang dipilih. Silakan reset filter untuk melihat semua ulasan wisatawan lain.
                 </p>
@@ -230,9 +230,9 @@
         <!-- Floating Box Kembali ke Booking -->
         <div class="p-8 rounded-3xl bg-white border border-wukirsari-border shadow-xs flex flex-col sm:flex-row items-center justify-between gap-6">
             <div class="space-y-1 text-center sm:text-left">
-                <h3 class="text-base sm:text-lg font-bold text-merapiText-primary font-display">
+                <h2 class="text-base sm:text-lg font-bold text-merapiText-primary font-display">
                     Tertarik Menikmati Keseruan Seperti Mereka?
-                </h3>
+                </h2>
                 <p class="text-xs text-merapiText-secondary">
                     Pesan armada jeep Anda sekarang sebelum kuota sesi tour hari ini penuh.
                 </p>

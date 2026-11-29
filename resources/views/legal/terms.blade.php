@@ -8,7 +8,7 @@
         
         <!-- Breadcrumb & Header -->
         <div class="mb-8 text-center sm:text-left">
-            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-wukirsari-primary hover:text-wukirsari-hover mb-3">
+            <a href="{{ route('home') }}" class="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 text-xs font-semibold text-wukirsari-primary hover:text-wukirsari-hover mb-3">
                 <x-icon name="arrow-left" class="w-3.5 h-3.5 shrink-0" />
                 <span>Kembali ke Beranda</span>
             </a>

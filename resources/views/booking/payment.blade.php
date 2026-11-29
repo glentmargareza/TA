@@ -194,7 +194,7 @@
 
                     <!-- Header -->
                     <div class="flex items-center justify-between border-b border-wukirsari-border pb-3">
-                        <h3 class="text-base font-bold text-merapiText-primary font-display">
+                        <h2 class="text-base font-bold text-merapiText-primary font-display">
                             <span>BRI Virtual Account</span>
                         </h3>
                     </div>
@@ -416,7 +416,7 @@
                 <!-- ========================================== -->
                 <div id="panelDana" class="hidden bg-white rounded-3xl border border-wukirsari-border p-6 sm:p-7 shadow-xs space-y-5">
                     <div class="flex items-center justify-between border-b border-wukirsari-border pb-3">
-                        <h3 class="text-base font-bold text-merapiText-primary font-display">
+                        <h2 class="text-base font-bold text-merapiText-primary font-display">
                             <span>DANA (E-Wallet Digital)</span>
                         </h3>
                     </div>
@@ -484,7 +484,7 @@
                 <!-- ========================================== -->
                 <div id="panelCash" class="hidden bg-white rounded-3xl border border-wukirsari-border p-6 sm:p-7 shadow-xs space-y-6">
                     <div class="flex items-center justify-between border-b border-wukirsari-border pb-3">
-                        <h3 class="text-base font-bold text-merapiText-primary font-display">
+                        <h2 class="text-base font-bold text-merapiText-primary font-display">
                             <span>Bayar Tunai di Loket Kasir Basecamp</span>
                         </h3>
                     </div>

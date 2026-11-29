@@ -520,7 +520,7 @@
                     <a href="https://maps.app.goo.gl/hCfpPScNLVMCRwcj7"
                        target="_blank"
                        rel="noopener noreferrer"
-                       class="flex-shrink-0 ml-2 text-xs font-semibold text-[#1E3F20] hover:text-[#265029] flex items-center gap-1 transition-colors no-print">
+                       class="min-h-10 sm:min-h-0 flex-shrink-0 ml-2 text-xs font-semibold text-[#1E3F20] hover:text-[#265029] flex items-center gap-1 transition-colors no-print">
                         Lihat Lokasi
                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>

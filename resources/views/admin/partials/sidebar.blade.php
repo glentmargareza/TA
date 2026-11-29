@@ -79,13 +79,13 @@
                 </div>
             </a>
 
-            <!-- 2b. QR Scanner E-Tiket -->
+            <!-- 2b. QR Scanner -->
             <a href="{{ route('admin.scanner') }}" class="min-h-[40px] md:min-h-0 flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.scanner*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                <div class="flex items-center gap-3">
-                    <svg class="w-4 h-4 {{ request()->routeIs('admin.scanner*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
-                    <span>QR Scanner E-Tiket</span>
+                <div class="flex items-center gap-3 min-w-0">
+                    <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.scanner*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+                    <span class="whitespace-nowrap">QR Scanner</span>
                 </div>
-                <span class="px-1.5 py-0.5 rounded text-xs font-bold bg-emerald-500/30 text-emerald-200 border border-emerald-400/30">Scan</span>
+                <span class="px-1.5 py-0.5 rounded text-xs font-bold bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 shrink-0">Scan</span>
             </a>
 
             <!-- 3. Monitoring Armada -->

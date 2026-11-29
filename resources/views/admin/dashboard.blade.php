@@ -23,7 +23,7 @@
                 <!-- Right: Header Quick Controls (Date, Notifications, Avatar) -->
                 <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
                     <!-- Tombol Cepat Kunjungi Beranda -->
-                    <a href="{{ route('home') }}" target="_self" class="inline-flex items-center gap-2 bg-emerald-800 hover:bg-emerald-900 active:scale-95 text-white px-3.5 py-1.5 rounded-full text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer" title="Buka website Beranda wisatawan">
+                    <a href="{{ route('home') }}" target="_self" class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 bg-emerald-800 hover:bg-emerald-900 active:scale-95 text-white px-3.5 py-1.5 rounded-full text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer" title="Buka website Beranda wisatawan">
                         <svg class="w-3.5 h-3.5 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                         <span>Lihat Beranda</span>
                     </a>
@@ -36,7 +36,7 @@
 
                     <!-- Notification Bell with Dropdown -->
                     <div class="relative">
-                        <button type="button" onclick="toggleNotificationDropdown()" class="relative p-2 rounded-full bg-white/95 hover:bg-white backdrop-blur-md border border-wukirsari-border text-merapiText-primary inline-flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95" title="Notifikasi Sistem">
+                        <button type="button" onclick="toggleNotificationDropdown()" class="relative w-10 h-10 sm:w-auto sm:h-auto sm:p-2 rounded-full bg-white/95 hover:bg-white backdrop-blur-md border border-wukirsari-border text-merapiText-primary inline-flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95" title="Notifikasi Sistem">
                             <svg class="w-4 h-4 text-merapiText-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                             <span class="absolute -top-1 -right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-700 text-white text-xs font-extrabold shadow-xs tabular-nums">
                                 {{ $unreadNotificationsCount > 0 ? ($unreadNotificationsCount > 9 ? '9+' : $unreadNotificationsCount) : '3' }}
@@ -220,7 +220,7 @@
                             <div class="flex items-center gap-2.5">
                                 
                                 <div>
-                                    <h3 class="text-sm font-bold text-merapiText-primary">Tren Performa Penjualan</h3>
+                                    <h2 class="text-sm font-bold text-merapiText-primary">Tren Performa Penjualan</h2>
                                     <p class="text-xs text-merapiText-secondary font-medium" id="chartSubtitle">Statistik omzet penjualan harian</p>
                                 </div>
                             </div>
@@ -268,7 +268,7 @@
                     <div>
                         <div class="flex items-center gap-2 mb-3">
                             
-                            <h3 class="text-sm font-bold text-merapiText-primary">Status Pembayaran</h3>
+                            <h2 class="text-sm font-bold text-merapiText-primary">Status Pembayaran</h2>
                         </div>
 
                         <!-- Side by Side: Donut on Left, Legend on Right -->
@@ -310,9 +310,9 @@
                         <div class="flex items-center justify-between mb-3">
                             <div class="flex items-center gap-2">
                                 
-                                <h3 class="text-sm font-bold text-merapiText-primary">Armada Jeep</h3>
+                                <h2 class="text-sm font-bold text-merapiText-primary">Armada Jeep</h2>
                             </div>
-                            <a href="{{ route('admin.armada') }}" class="text-xs font-semibold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1">
+                            <a href="{{ route('admin.armada') }}" class="min-h-10 sm:min-h-0 text-xs font-semibold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1">
                                 <span>Lihat Detail</span>
                                 <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                             </a>
@@ -373,9 +373,9 @@
                         <div class="p-5 border-b border-wukirsari-border flex items-center justify-between">
                             <div class="flex items-center gap-2">
                                 
-                                <h3 class="text-sm font-bold text-merapiText-primary">Daftar Booking Terbaru</h3>
+                                <h2 class="text-sm font-bold text-merapiText-primary">Daftar Booking Terbaru</h2>
                             </div>
-                            <a href="{{ route('admin.bookings') }}" class="text-xs font-semibold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1">
+                            <a href="{{ route('admin.bookings') }}" class="min-h-10 sm:min-h-0 text-xs font-semibold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1">
                                 <span>Lihat Semua</span>
                                 <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                             </a>
@@ -430,7 +430,7 @@
                                     <tr class="hover:bg-wukirsari-cream/70 transition-colors">
                                         <td class="py-3 px-4 text-center">
                                             <div class="flex items-center justify-center gap-1.5">
-                                                <button type="button" data-booking='@json($rbDetail)' onclick="openBookingDetailModal(this)" class="p-1.5 rounded-lg border border-wukirsari-border bg-white hover:bg-emerald-50 hover:border-emerald-300 text-merapiText-secondary hover:text-emerald-700 shadow-2xs transition-all cursor-pointer" title="Lihat Detail Pesanan">
+                                                <button type="button" data-booking='@json($rbDetail)' onclick="openBookingDetailModal(this)" class="w-10 h-10 sm:w-auto sm:h-auto inline-flex items-center justify-center p-1.5 rounded-lg border border-wukirsari-border bg-white hover:bg-emerald-50 hover:border-emerald-300 text-merapiText-secondary hover:text-emerald-700 shadow-2xs transition-all cursor-pointer" title="Lihat Detail Pesanan">
                                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                                 </button>
                                             </div>
@@ -477,7 +477,7 @@
                                                 Dibatalkan
                                             </span>
                                             @else
-                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FEF3C7] text-[#D97706]">
+                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900">
                                                 Menunggu Pembayaran
                                             </span>
                                             @endif
@@ -509,9 +509,9 @@
                         <div class="flex items-center justify-between mb-5">
                             <div class="flex items-center gap-2">
                                 
-                                <h3 class="text-sm font-bold text-merapiText-primary">Aktivitas Terbaru</h3>
+                                <h2 class="text-sm font-bold text-merapiText-primary">Aktivitas Terbaru</h2>
                             </div>
-                            <a href="{{ route('admin.notifications') }}" class="text-xs font-semibold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1">
+                            <a href="{{ route('admin.notifications') }}" class="min-h-10 sm:min-h-0 text-xs font-semibold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1">
                                 <span>Lihat Semua</span>
                                 <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                             </a>

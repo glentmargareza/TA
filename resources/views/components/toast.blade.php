@@ -63,7 +63,7 @@
 
                     <button type="button"
                             onclick="dismissToast(this.closest('.toast-card'))"
-                            class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-primary hover:bg-wukirsari-sage transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer"
+                            class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-primary hover:bg-wukirsari-sage transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer"
                             aria-label="Tutup notifikasi">
                         <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                     </button>
@@ -99,7 +99,7 @@
 
                 <button type="button"
                         onclick="dismissToast(this.closest('.toast-card'))"
-                        class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-primary hover:bg-wukirsari-sage transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer"
+                        class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-primary hover:bg-wukirsari-sage transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer"
                         aria-label="Tutup notifikasi">
                     <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                 </button>
@@ -210,7 +210,7 @@
                     </div>
                     <p class="text-xs font-semibold text-merapiText-primary leading-snug break-words">${message}</p>
                 </div>
-                <button type="button" onclick="dismissToast(this.closest('.toast-card'))" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-primary hover:bg-wukirsari-sage transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer">
+                <button type="button" onclick="dismissToast(this.closest('.toast-card'))" class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-primary hover:bg-wukirsari-sage transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
