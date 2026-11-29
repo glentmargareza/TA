@@ -78,6 +78,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/driver/{id}/status', [AdminController::class, 'toggleDriverStatus'])->name('drivers.status');
     Route::delete('/driver/{id}', [AdminController::class, 'destroyDriver'])->name('drivers.destroy');
     Route::post('/notifikasi/mark-all-read', [AdminController::class, 'markAllNotificationsRead'])->name('notifications.markAllRead');
+    Route::post('/notifikasi/{id}/mark-read', [AdminController::class, 'markNotificationRead'])->name('notifications.markRead');
 
     // Laporan Penjualan
     Route::get('/laporan', [AdminController::class, 'reports'])->name('reports');

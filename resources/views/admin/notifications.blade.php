@@ -1,222 +1,482 @@
 <x-admin-layout title="Notifikasi & Aktivitas Operasional | Admin Jeep Wukirsari">
 
-    <!-- Header Bersih & Ringkas -->
-    <x-admin.header title="Notifikasi & Aktivitas" subtitle="Pemberitahuan transaksi pembayaran, alokasi armada, dan mutasi driver secara real-time.">
+    <!-- Header Bersih & Sejajar dengan Container Daftar -->
+    <x-admin.header
+        title="Notifikasi & Aktivitas"
+        subtitle="Pemberitahuan transaksi pembayaran, alokasi armada, dan mutasi driver secara real-time."
+        maxWidth="max-w-[960px]">
         <x-slot:actions>
             @if($unreadNotificationsCount > 0)
-            <form action="{{ route('admin.notifications.markAllRead') }}" method="POST">
+            <form id="markAllReadForm" action="{{ route('admin.notifications.markAllRead') }}" method="POST">
                 @csrf
-                <button type="submit" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-2xs transition-all cursor-pointer active:scale-95">
-                    <x-icon name="check" class="w-4 h-4 text-emerald-400" />
-                    <span>Tandai Semua Dibaca ({{ $unreadNotificationsCount }})</span>
+                <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-accent text-white text-xs font-semibold shadow-2xs transition-all cursor-pointer active:scale-95">
+                    <x-icon name="check" class="w-4 h-4 shrink-0" />
+                    <span>Tandai Semua Dibaca (<span id="markAllReadCount" class="tabular-nums">{{ $unreadNotificationsCount }}</span>)</span>
                 </button>
             </form>
             @endif
         </x-slot:actions>
     </x-admin.header>
 
-    <main class="p-4 sm:p-8 space-y-4 sm:space-y-5 flex-1 max-w-5xl w-full mx-auto">
-
-        @php
-            \Carbon\Carbon::setLocale('id');
-            $totalAll = $totalActivities ?? ($activities->total() ?? 0);
-            $counts = $typeCounts ?? [];
-            $currentType = $type ?? 'ALL';
-        @endphp
-
-        <!-- FILTER KATEGORI (SIMPEL & BISA DIGESER DI HP) -->
-        <div class="bg-slate-200/70 p-1 rounded-2xl flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth">
-            <!-- Semua -->
-            <a href="{{ route('admin.notifications', ['type' => 'ALL']) }}"
-               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 {{ $currentType === 'ALL' ? 'bg-white text-slate-900 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50' }}">
-                <span>Semua</span>
-                <span class="text-[11px] {{ $currentType === 'ALL' ? 'text-emerald-700 font-bold' : 'text-slate-400' }}">{{ $totalAll }}</span>
-            </a>
-
-            <!-- Pembayaran Masuk -->
-            <a href="{{ route('admin.notifications', ['type' => 'PAYMENT_SUCCESS']) }}"
-               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 {{ $currentType === 'PAYMENT_SUCCESS' ? 'bg-white text-slate-900 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50' }}">
-                <span>Pembayaran</span>
-                <span class="text-[11px] {{ $currentType === 'PAYMENT_SUCCESS' ? 'text-emerald-700 font-bold' : 'text-slate-400' }}">{{ $counts['PAYMENT_SUCCESS'] ?? 0 }}</span>
-            </a>
-
-            <!-- Penugasan Armada -->
-            <a href="{{ route('admin.notifications', ['type' => 'AUTO_ASSIGN']) }}"
-               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 {{ $currentType === 'AUTO_ASSIGN' ? 'bg-white text-slate-900 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50' }}">
-                <span>Penugasan Armada</span>
-                <span class="text-[11px] {{ $currentType === 'AUTO_ASSIGN' ? 'text-blue-700 font-bold' : 'text-slate-400' }}">{{ $counts['AUTO_ASSIGN'] ?? 0 }}</span>
-            </a>
-
-            <!-- WhatsApp E-Tiket -->
-            <a href="{{ route('admin.notifications', ['type' => 'NOTIFICATION_WA']) }}"
-               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 {{ $currentType === 'NOTIFICATION_WA' ? 'bg-white text-slate-900 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50' }}">
-                <span>WhatsApp Tiket</span>
-                <span class="text-[11px] {{ $currentType === 'NOTIFICATION_WA' ? 'text-teal-700 font-bold' : 'text-slate-400' }}">{{ $counts['NOTIFICATION_WA'] ?? 0 }}</span>
-            </a>
-
-            <!-- Aktivitas Admin -->
-            <a href="{{ route('admin.notifications', ['type' => 'ADMIN_ACTION']) }}"
-               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 {{ $currentType === 'ADMIN_ACTION' ? 'bg-white text-slate-900 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50' }}">
-                <span>Aktivitas Admin</span>
-                <span class="text-[11px] {{ $currentType === 'ADMIN_ACTION' ? 'text-amber-700 font-bold' : 'text-slate-400' }}">{{ $counts['ADMIN_ACTION'] ?? 0 }}</span>
-            </a>
-
-            <!-- Pesanan Baru -->
-            <a href="{{ route('admin.notifications', ['type' => 'BOOKING_NEW']) }}"
-               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 {{ $currentType === 'BOOKING_NEW' ? 'bg-white text-slate-900 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50' }}">
-                <span>Pesanan Baru</span>
-                <span class="text-[11px] {{ $currentType === 'BOOKING_NEW' ? 'text-indigo-700 font-bold' : 'text-slate-400' }}">{{ $counts['BOOKING_NEW'] ?? 0 }}</span>
-            </a>
-
-            <!-- Pembatalan -->
-            <a href="{{ route('admin.notifications', ['type' => 'BOOKING_CANCELLED']) }}"
-               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 {{ $currentType === 'BOOKING_CANCELLED' ? 'bg-white text-slate-900 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50' }}">
-                <span>Pembatalan</span>
-                <span class="text-[11px] {{ $currentType === 'BOOKING_CANCELLED' ? 'text-rose-700 font-bold' : 'text-slate-400' }}">{{ $counts['BOOKING_CANCELLED'] ?? 0 }}</span>
-            </a>
-
-            <!-- Jadwal Penuh -->
-            <a href="{{ route('admin.notifications', ['type' => 'SCHEDULE_FULL']) }}"
-               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 {{ $currentType === 'SCHEDULE_FULL' ? 'bg-white text-slate-900 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50' }}">
-                <span>Jadwal Penuh</span>
-                <span class="text-[11px] {{ $currentType === 'SCHEDULE_FULL' ? 'text-orange-700 font-bold' : 'text-slate-400' }}">{{ $counts['SCHEDULE_FULL'] ?? 0 }}</span>
-            </a>
-        </div>
-
-        <!-- DAFTAR NOTIFIKASI GAYA PESAN LUGAS (SANGAT MUDAH DIBACA) -->
-        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+    <main class="px-4 sm:px-8 py-4 sm:py-6 flex-1 w-full">
+        <div class="max-w-[960px] mx-auto w-full space-y-4 sm:space-y-5">
 
             @php
-                $groupedActivities = $activities->getCollection()->groupBy(function($item) {
-                    return $item->created_at->format('Y-m-d');
-                });
+                \Carbon\Carbon::setLocale('id');
+                $totalAll = $totalActivities ?? ($activities->total() ?? 0);
+                $counts = $typeCounts ?? [];
+                $currentType = $type ?? 'ALL';
+
+                $filterTabs = [
+                    ['key' => 'ALL',               'label' => 'Semua',             'count' => $totalAll],
+                    ['key' => 'PAYMENT_SUCCESS',   'label' => 'Pembayaran',        'count' => $counts['PAYMENT_SUCCESS'] ?? 0],
+                    ['key' => 'AUTO_ASSIGN',       'label' => 'Penugasan Armada',  'count' => $counts['AUTO_ASSIGN'] ?? 0],
+                    ['key' => 'NOTIFICATION_WA',   'label' => 'WhatsApp Tiket',    'count' => $counts['NOTIFICATION_WA'] ?? 0],
+                    ['key' => 'ADMIN_ACTION',      'label' => 'Aktivitas Admin',   'count' => $counts['ADMIN_ACTION'] ?? 0],
+                    ['key' => 'BOOKING_NEW',       'label' => 'Pesanan Baru',      'count' => $counts['BOOKING_NEW'] ?? 0],
+                    ['key' => 'BOOKING_CANCELLED', 'label' => 'Pembatalan',        'count' => $counts['BOOKING_CANCELLED'] ?? 0],
+                    ['key' => 'SCHEDULE_FULL',     'label' => 'Jadwal Penuh',      'count' => $counts['SCHEDULE_FULL'] ?? 0],
+                ];
+
+                $typeStyles = [
+                    'PAYMENT_SUCCESS'   => ['bg' => 'bg-emerald-50 text-emerald-700 border-emerald-200', 'label' => 'Pembayaran',          'icon' => 'cash'],
+                    'BOOKING_PAYMENT'   => ['bg' => 'bg-emerald-50 text-emerald-700 border-emerald-200', 'label' => 'Pembayaran Transfer', 'icon' => 'cash'],
+                    'BOOKING_CASH'      => ['bg' => 'bg-emerald-50 text-emerald-700 border-emerald-200', 'label' => 'Pembayaran Tunai',    'icon' => 'cash'],
+                    'AUTO_ASSIGN'       => ['bg' => 'bg-blue-50 text-blue-700 border-blue-200',          'label' => 'Penugasan Armada',    'icon' => 'car'],
+                    'NOTIFICATION_WA'   => ['bg' => 'bg-teal-50 text-teal-700 border-teal-200',          'label' => 'WhatsApp',            'icon' => 'whatsapp'],
+                    'ADMIN_ACTION'      => ['bg' => 'bg-amber-50 text-amber-700 border-amber-200',       'label' => 'Aktivitas Admin',     'icon' => 'user'],
+                    'EXPENSE'           => ['bg' => 'bg-amber-50 text-amber-700 border-amber-200',       'label' => 'Aktivitas Admin',     'icon' => 'user'],
+                    'BOOKING_NEW'       => ['bg' => 'bg-indigo-50 text-indigo-700 border-indigo-200',    'label' => 'Pesanan Baru',        'icon' => 'calendar'],
+                    'BOOKING_CANCELLED' => ['bg' => 'bg-rose-50 text-rose-700 border-rose-200',          'label' => 'Pembatalan',          'icon' => 'trash'],
+                    'SCHEDULE_FULL'     => ['bg' => 'bg-orange-50 text-orange-700 border-orange-200',    'label' => 'Jadwal Penuh',        'icon' => 'clock'],
+                ];
+
+                $emptyMessages = [
+                    'PAYMENT_SUCCESS'   => ['title' => 'Belum Ada Notifikasi Pembayaran',      'desc' => 'Riwayat pembayaran masuk, transfer bank, maupun pembayaran tunai loket akan muncul di sini.'],
+                    'AUTO_ASSIGN'       => ['title' => 'Belum Ada Penugasan Armada',           'desc' => 'Aktivitas alokasi otomatis driver dan unit Jeep ke pesanan wisatawan akan muncul di sini.'],
+                    'NOTIFICATION_WA'   => ['title' => 'Belum Ada Notifikasi WhatsApp',        'desc' => 'Log pengiriman e-tiket dan konfirmasi WhatsApp ke wisatawan akan tampil di sini.'],
+                    'ADMIN_ACTION'      => ['title' => 'Belum Ada Aktivitas Admin',            'desc' => 'Catatan perubahan data armada, driver, pelunasan loket, dan pengeluaran akan tampil di sini.'],
+                    'BOOKING_NEW'       => ['title' => 'Belum Ada Pesanan Baru',               'desc' => 'Notifikasi pemesanan paket Jeep baru dari wisatawan akan muncul di sini.'],
+                    'BOOKING_CANCELLED' => ['title' => 'Tidak Ada Pembatalan Pesanan',         'desc' => 'Belum ada riwayat pembatalan pesanan maupun pelepasan kuota armada.'],
+                    'SCHEDULE_FULL'     => ['title' => 'Belum Ada Peringatan Jadwal Penuh',    'desc' => 'Peringatan saat kuota Jeep pada sesi tertentu mencapai batas maksimal akan muncul di sini.'],
+                ];
             @endphp
 
-            @forelse($groupedActivities as $dateString => $itemsOnDate)
+            <!-- FILTER KATEGORI (SCROLL HORIZONTAL DENGAN FADE & PANAH NAVIGASI) -->
+            <div class="relative rounded-2xl bg-slate-200/75 p-1">
+                <nav id="notificationTabsNav"
+                     aria-label="Filter kategori notifikasi"
+                     class="flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth pr-8 sm:pr-10">
+                    @foreach($filterTabs as $tab)
+                        @php
+                            $isActive = $currentType === $tab['key'];
+                            $isEmptyTab = !$isActive && $tab['count'] === 0;
+                        @endphp
+                        <a href="{{ route('admin.notifications', ['type' => $tab['key']]) }}"
+                           @if($isActive) data-active-tab="true" aria-current="page" @endif
+                           @if($isEmptyTab) aria-disabled="true" @endif
+                           class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs transition-all shrink-0 whitespace-nowrap {{ $isActive ? 'bg-white text-slate-900 shadow-2xs font-bold' : ($isEmptyTab ? 'opacity-65 text-slate-700 font-medium hover:opacity-90 hover:bg-white/40' : 'text-slate-700 font-semibold hover:text-slate-900 hover:bg-white/60') }}">
+                            <span>{{ $tab['label'] }}</span>
+                            <span class="px-1.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums leading-none {{ $isActive ? 'bg-wukirsari-primary text-white' : ($isEmptyTab ? 'bg-slate-300/70 text-slate-700' : 'bg-slate-300/80 text-slate-800') }}">
+                                {{ $tab['count'] }}
+                            </span>
+                        </a>
+                    @endforeach
+                </nav>
+
+                <!-- Fade + Panah Kiri -->
+                <div id="tabScrollLeftWrap" class="hidden pointer-events-none absolute inset-y-1 left-1 w-10 rounded-l-xl bg-gradient-to-r from-slate-200 via-slate-200/85 to-transparent flex items-center justify-start pl-0.5">
+                    <button type="button"
+                            id="tabScrollLeftBtn"
+                            aria-label="Geser tab ke kiri"
+                            class="pointer-events-auto w-6 h-6 rounded-lg bg-white/95 hover:bg-white text-slate-700 border border-slate-300/80 shadow-2xs inline-flex items-center justify-center transition cursor-pointer">
+                        <svg class="w-3.5 h-3.5 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Fade + Panah Kanan -->
+                <div id="tabScrollRightWrap" class="hidden pointer-events-none absolute inset-y-1 right-1 w-12 rounded-r-xl bg-gradient-to-l from-slate-200 via-slate-200/85 to-transparent flex items-center justify-end pr-0.5">
+                    <button type="button"
+                            id="tabScrollRightBtn"
+                            aria-label="Geser tab ke kanan"
+                            class="pointer-events-auto w-6 h-6 rounded-lg bg-white/95 hover:bg-white text-slate-700 border border-slate-300/80 shadow-2xs inline-flex items-center justify-center transition cursor-pointer">
+                        <svg class="w-3.5 h-3.5 translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DAFTAR NOTIFIKASI -->
+            <div id="notificationListContainer" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden transition-opacity duration-150">
+
                 @php
-                    $carbonDate = \Carbon\Carbon::parse($dateString);
-                    if ($carbonDate->isToday()) {
-                        $labelDate = 'Hari Ini (' . $carbonDate->isoFormat('D MMMM Y') . ')';
-                    } elseif ($carbonDate->isYesterday()) {
-                        $labelDate = 'Kemarin (' . $carbonDate->isoFormat('D MMMM Y') . ')';
-                    } else {
-                        $labelDate = $carbonDate->isoFormat('dddd, D MMMM Y');
-                    }
+                    $groupedActivities = $activities->getCollection()->groupBy(function ($item) {
+                        return $item->created_at->format('Y-m-d');
+                    });
                 @endphp
 
-                <!-- Header Hari -->
-                <div class="px-5 py-2.5 bg-slate-50 border-b border-t first:border-t-0 border-slate-100 flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-700">{{ $labelDate }}</span>
-                    <span class="text-[11px] text-slate-400">{{ count($itemsOnDate) }} aktivitas</span>
-                </div>
+                @forelse($groupedActivities as $dateString => $itemsOnDate)
+                    @php
+                        $carbonDate = \Carbon\Carbon::parse($dateString);
+                        if ($carbonDate->isToday()) {
+                            $labelDate = 'Hari Ini (' . $carbonDate->isoFormat('D MMMM Y') . ')';
+                        } elseif ($carbonDate->isYesterday()) {
+                            $labelDate = 'Kemarin (' . $carbonDate->isoFormat('D MMMM Y') . ')';
+                        } else {
+                            $labelDate = $carbonDate->isoFormat('dddd, D MMMM Y');
+                        }
+                    @endphp
 
-                <div class="divide-y divide-slate-100">
-                    @foreach($itemsOnDate as $act)
-                        @php
-                            $typeIcons = [
-                                'PAYMENT_SUCCESS'   => ['bg' => 'bg-emerald-50 text-emerald-700 border-emerald-200', 'badge' => 'Pembayaran Masuk', 'badgeBg' => 'bg-emerald-50 text-emerald-800 border-emerald-200', 'icon' => 'check'],
-                                'AUTO_ASSIGN'       => ['bg' => 'bg-blue-50 text-blue-700 border-blue-200', 'badge' => 'Armada Ditugaskan', 'badgeBg' => 'bg-blue-50 text-blue-800 border-blue-200', 'icon' => 'car'],
-                                'NOTIFICATION_WA'   => ['bg' => 'bg-teal-50 text-teal-700 border-teal-200', 'badge' => 'WhatsApp Terkirim', 'badgeBg' => 'bg-teal-50 text-teal-800 border-teal-200', 'icon' => 'whatsapp'],
-                                'ADMIN_ACTION'      => ['bg' => 'bg-amber-50 text-amber-700 border-amber-200', 'badge' => 'Aktivitas Admin', 'badgeBg' => 'bg-amber-50 text-amber-800 border-amber-200', 'icon' => 'user'],
-                                'BOOKING_NEW'       => ['bg' => 'bg-indigo-50 text-indigo-700 border-indigo-200', 'badge' => 'Pesanan Baru', 'badgeBg' => 'bg-indigo-50 text-indigo-800 border-indigo-200', 'icon' => 'calendar'],
-                                'BOOKING_CANCELLED' => ['bg' => 'bg-rose-50 text-rose-700 border-rose-200', 'badge' => 'Dibatalkan', 'badgeBg' => 'bg-rose-50 text-rose-800 border-rose-200', 'icon' => 'trash'],
-                                'SCHEDULE_FULL'     => ['bg' => 'bg-orange-50 text-orange-700 border-orange-200', 'badge' => 'Sesi Penuh', 'badgeBg' => 'bg-orange-50 text-orange-800 border-orange-200', 'icon' => 'clock'],
-                            ];
-                            $style = $typeIcons[$act->action_type] ?? ['bg' => 'bg-slate-100 text-slate-700 border-slate-200', 'badge' => $act->action_type, 'badgeBg' => 'bg-slate-100 text-slate-700 border-slate-200', 'icon' => 'bell'];
-                        @endphp
+                    <!-- Header Grup Tanggal -->
+                    <div class="px-4 sm:px-6 py-2.5 bg-slate-50 border-b border-t first:border-t-0 border-slate-200/75 flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-slate-800">{{ $labelDate }}</span>
+                        <span class="text-xs font-medium text-slate-600 tabular-nums">{{ count($itemsOnDate) }} aktivitas</span>
+                    </div>
 
-                        <div class="p-4 sm:p-5 flex items-start gap-3.5 hover:bg-slate-50/70 transition-colors {{ !$act->is_read ? 'bg-emerald-50/20' : '' }}">
-                            <div class="w-9 h-9 rounded-xl {{ $style['bg'] }} border flex items-center justify-center shrink-0 shadow-2xs mt-0.5">
-                                <x-icon :name="$style['icon']" class="w-4 h-4" />
-                            </div>
+                    <div class="divide-y divide-slate-200/75">
+                        @foreach($itemsOnDate as $act)
+                            @php
+                                $style = $typeStyles[$act->type] ?? [
+                                    'bg'    => 'bg-slate-100 text-slate-700 border-slate-200',
+                                    'label' => 'Aktivitas Sistem',
+                                    'icon'  => 'cog',
+                                ];
 
-                            <div class="flex-1 min-w-0">
-                                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border {{ $style['badgeBg'] }}">
-                                            {{ $style['badge'] }}
-                                        </span>
-                                        @if(!$act->is_read)
-                                        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-                                        @endif
-                                    </div>
-                                    <span class="text-[11px] text-slate-400 font-mono">
-                                        {{ $act->created_at->format('H:i') }} WIB ({{ $act->created_at->diffForHumans() }})
-                                    </span>
+                                $cleanTitle = trim((string) preg_replace('/[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\x{FE00}-\x{FE0F}]/u', '', $act->title ?? ''));
+                                if ($cleanTitle === '') {
+                                    $cleanTitle = $style['label'];
+                                }
+
+                                $rawMessage = (string) ($act->message ?? '');
+                                preg_match('/#(WKR-[A-Z0-9\-]+)/i', $rawMessage, $codeMatch);
+                                $bookingCode = $codeMatch[1] ?? ($act->metadata['booking_code'] ?? null);
+                                $targetUrl = $act->link ?: ($bookingCode ? route('admin.bookings', ['search' => $bookingCode]) : null);
+
+                                $escapedMessage = e($rawMessage);
+                                // 1. Hanya kode booking (#WKR-xxxx) yang dijadikan chip link ke detail booking
+                                $formattedMessage = preg_replace_callback('/#(WKR-[A-Z0-9\-]+)/i', function ($m) {
+                                    $url = e(route('admin.bookings', ['search' => $m[1]]));
+                                    return '<a href="' . $url . '" onclick="event.stopPropagation()" class="relative z-10 inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-wukirsari-light text-slate-800 hover:text-wukirsari-primary font-semibold text-xs tabular-nums border border-slate-200/90 transition-colors">#' . e($m[1]) . '</a>';
+                                }, $escapedMessage);
+
+                                // 2. Nomor unit (#24, #17, dll.) cukup bold biasa tanpa chip
+                                $formattedMessage = preg_replace('/#(\d+)\b/', '<strong class="font-semibold text-slate-800 tabular-nums">#$1</strong>', $formattedMessage);
+
+                                // 3. Nominal Rp dibuat bold + tabular-nums
+                                $formattedMessage = preg_replace('/Rp\s?[\d.,]+/', '<strong class="font-bold text-slate-900 tabular-nums">$0</strong>', $formattedMessage);
+                            @endphp
+
+                            <div class="notification-row group relative px-4 py-3.5 sm:px-6 sm:py-4 flex items-start gap-3 sm:gap-4 transition-colors cursor-pointer {{ !$act->is_read ? 'bg-wukirsari-light/55 hover:bg-wukirsari-light/85' : 'bg-white hover:bg-slate-50/80' }}"
+                                 data-id="{{ $act->id }}"
+                                 data-read="{{ $act->is_read ? '1' : '0' }}"
+                                 data-mark-url="{{ route('admin.notifications.markRead', $act->id) }}"
+                                 data-href="{{ $targetUrl ?? '' }}"
+                                 onclick="handleNotificationRowClick(event, this)"
+                                 role="button"
+                                 tabindex="0"
+                                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleNotificationRowClick(event,this);}">
+
+                                <!-- Ikon Kategori -->
+                                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl {{ $style['bg'] }} border flex items-center justify-center shrink-0 mt-0.5"
+                                     title="{{ $style['label'] }}"
+                                     aria-label="{{ $style['label'] }}">
+                                    <x-icon :name="$style['icon']" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
                                 </div>
 
-                                <p class="text-xs text-slate-700 leading-relaxed font-normal">
-                                    @if($act->action_type === 'AUTO_ASSIGN')
-                                        @php
-                                            $parts = explode('Booking #', $act->message);
-                                            $driverPart = $parts[0] ?? '';
-                                            $code = isset($parts[1]) ? explode(' ', $parts[1])[0] : null;
-                                            $codeLink = $code ? route('admin.bookings', ['search' => $code]) : '#';
-                                        @endphp
-                                        {{ $driverPart }}
-                                        @if($code)
-                                            Booking <a href="{{ $codeLink }}" class="font-mono font-bold text-slate-900 hover:text-emerald-700 hover:underline">#{{ $code }}</a>.
-                                        @endif
+                                <!-- Konten Utama -->
+                                <div class="flex-1 min-w-0">
+                                    <!-- Baris Judul, Status Baca, Timestamp & Aksi Sejajar Vertikal -->
+                                    <div class="flex items-start justify-between gap-2 sm:gap-3">
+                                        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 pt-0.5">
+                                            @if(!$act->is_read)
+                                                <span class="unread-dot w-2 h-2 rounded-full bg-wukirsari-accent shrink-0" aria-label="Belum dibaca"></span>
+                                            @endif
 
-                                    @elseif($act->action_type === 'PAYMENT_SUCCESS')
-                                        @php
-                                            preg_match('/#([A-Z0-9\-]+)/', $act->message, $matches);
-                                            $code = $matches[1] ?? null;
-                                            $codeLink = $code ? route('admin.bookings', ['search' => $code]) : '#';
-                                        @endphp
-                                        {{ $act->message }}
-                                        @if($code)
-                                            <a href="{{ $codeLink }}" class="text-[11px] font-bold text-emerald-800 hover:underline inline-flex items-center gap-1 ml-1.5">
-                                                <span>Buka Pesanan</span>
-                                                <x-icon name="arrow-right" class="w-3 h-3" />
-                                            </a>
-                                        @endif
+                                            <h3 class="notification-title text-sm leading-snug {{ !$act->is_read ? 'font-bold text-slate-900' : 'font-semibold text-slate-800' }}">
+                                                {{ $cleanTitle }}
+                                            </h3>
 
-                                    @elseif($act->action_type === 'BOOKING_NEW')
-                                        @php
-                                            preg_match('/#([A-Z0-9\-]+)/', $act->message, $matches);
-                                            $code = $matches[1] ?? null;
-                                            $codeLink = $code ? route('admin.bookings', ['search' => $code]) : '#';
-                                        @endphp
-                                        {{ $act->message }}
-                                        @if($code)
-                                            <a href="{{ $codeLink }}" class="text-[11px] font-bold text-indigo-700 hover:underline inline-flex items-center gap-1 ml-1.5">
-                                                <span>Kelola Pesanan</span>
-                                                <x-icon name="arrow-right" class="w-3 h-3" />
-                                            </a>
-                                        @endif
+                                            <span class="text-xs text-slate-600 tabular-nums whitespace-nowrap">
+                                                {{ $act->created_at->format('H:i') }} WIB &middot; {{ $act->created_at->diffForHumans() }}
+                                            </span>
+                                        </div>
 
-                                    @else
-                                        {{ $act->message }}
+                                        <!-- Aksi Per Item: tampil saat hover di desktop pada semua item, ikon kecil tetap terlihat di mobile -->
+                                        <div class="shrink-0">
+                                            @if(!$act->is_read)
+                                                <button type="button"
+                                                        onclick="markSingleNotificationRead(event, {{ $act->id }})"
+                                                        title="Tandai dibaca"
+                                                        aria-label="Tandai notifikasi ini sudah dibaca"
+                                                        class="mark-read-btn inline-flex items-center justify-center gap-1.5 w-7 h-7 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1 rounded-lg text-xs font-semibold text-wukirsari-primary bg-white/95 hover:bg-wukirsari-primary hover:text-white border border-wukirsari-border shadow-2xs opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-all cursor-pointer">
+                                                    <x-icon name="check" class="w-3.5 h-3.5 shrink-0" />
+                                                    <span class="hidden sm:inline">Tandai dibaca</span>
+                                                </button>
+                                            @else
+                                                <span class="read-badge inline-flex items-center justify-center gap-1 w-7 h-7 sm:w-auto sm:h-auto sm:px-2 sm:py-1 rounded-lg text-xs font-medium text-slate-600 bg-slate-50 border border-slate-200/80 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
+                                                      title="Sudah dibaca"
+                                                      aria-label="Sudah dibaca">
+                                                    <x-icon name="check" class="w-3.5 h-3.5 shrink-0 text-slate-500" />
+                                                    <span class="hidden sm:inline">Dibaca</span>
+                                                </span>
+                                            @endif
+                                        </div>
+                                    </div>
+
+                                    <!-- Deskripsi (lebar baris maksimal 70ch agar nyaman dibaca) -->
+                                    @if($rawMessage !== '')
+                                        <p class="text-[13px] text-slate-600 leading-relaxed font-normal max-w-[70ch] mt-1">
+                                            {!! $formattedMessage !!}
+                                        </p>
                                     @endif
-                                </p>
+                                </div>
                             </div>
-                        </div>
-                    @endforeach
+                        @endforeach
+                    </div>
+
+                @empty
+                    @php
+                        $emptyInfo = $emptyMessages[$currentType] ?? [
+                            'title' => 'Tidak Ada Notifikasi pada Kategori Ini',
+                            'desc'  => 'Belum ada riwayat aktivitas terbaru yang sesuai dengan filter yang dipilih.',
+                        ];
+                    @endphp
+                    <x-empty-state
+                        :title="$emptyInfo['title']"
+                        :description="$emptyInfo['desc']"
+                        icon="bell">
+                        @if($currentType !== 'ALL')
+                        <x-slot:action>
+                            <a href="{{ route('admin.notifications', ['type' => 'ALL']) }}"
+                               data-ajax-filter="true"
+                               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-accent text-white text-xs font-semibold shadow-2xs transition-colors">
+                                <span>Lihat Semua Aktivitas</span>
+                            </a>
+                        </x-slot:action>
+                        @endif
+                    </x-empty-state>
+                @endforelse
+
+                @if($activities->hasPages())
+                <div id="notificationPagination" class="p-4 border-t border-slate-100 flex justify-center bg-slate-50/50">
+                    {{ $activities->links() }}
                 </div>
-
-            @empty
-                <x-empty-state 
-                    title="Tidak Ada Notifikasi pada Kategori Ini" 
-                    description="Belum ada riwayat aktivitas terbaru yang sesuai dengan filter yang dipilih." 
-                    icon="bell">
-                    @if($currentType !== 'ALL')
-                    <x-slot:action>
-                        <a href="{{ route('admin.notifications', ['type' => 'ALL']) }}" class="text-xs font-semibold text-emerald-700 hover:underline">
-                            Kembali ke Semua Aktivitas
-                        </a>
-                    </x-slot:action>
-                    @endif
-                </x-empty-state>
-            @endforelse
-
-            @if($activities->hasPages())
-            <div class="p-4 border-t border-slate-100 flex justify-center bg-slate-50/50">
-                {{ $activities->links() }}
+                @endif
             </div>
-            @endif
-        </div>
 
+        </div>
     </main>
+
+    @push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tabsNav = document.getElementById('notificationTabsNav');
+            const leftWrap = document.getElementById('tabScrollLeftWrap');
+            const rightWrap = document.getElementById('tabScrollRightWrap');
+            const leftBtn = document.getElementById('tabScrollLeftBtn');
+            const rightBtn = document.getElementById('tabScrollRightBtn');
+
+            function updateTabScrollIndicators() {
+                if (!tabsNav) return;
+                const maxScroll = tabsNav.scrollWidth - tabsNav.clientWidth;
+                if (maxScroll <= 4) {
+                    leftWrap?.classList.add('hidden');
+                    rightWrap?.classList.add('hidden');
+                    return;
+                }
+                leftWrap?.classList.toggle('hidden', tabsNav.scrollLeft <= 4);
+                rightWrap?.classList.toggle('hidden', tabsNav.scrollLeft >= maxScroll - 4);
+            }
+
+            const activeTab = document.querySelector('[data-active-tab="true"]');
+            if (activeTab) {
+                activeTab.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'center' });
+            }
+
+            updateTabScrollIndicators();
+            tabsNav?.addEventListener('scroll', updateTabScrollIndicators, { passive: true });
+            window.addEventListener('resize', updateTabScrollIndicators, { passive: true });
+
+            leftBtn?.addEventListener('click', function () {
+                tabsNav?.scrollBy({ left: -180, behavior: 'smooth' });
+            });
+            rightBtn?.addEventListener('click', function () {
+                tabsNav?.scrollBy({ left: 180, behavior: 'smooth' });
+            });
+
+            // Filtering & pagination tanpa reload halaman (progressive enhancement)
+            let activeAbortController = null;
+
+            async function loadNotificationsWithoutReload(url, pushHistory = true) {
+                const listContainer = document.getElementById('notificationListContainer');
+                if (!listContainer) {
+                    window.location.href = url;
+                    return;
+                }
+
+                if (activeAbortController) {
+                    activeAbortController.abort();
+                }
+                activeAbortController = new AbortController();
+
+                listContainer.classList.add('opacity-60', 'pointer-events-none');
+
+                try {
+                    const response = await fetch(url, {
+                        signal: activeAbortController.signal,
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Accept': 'text/html'
+                        }
+                    });
+
+                    if (!response.ok) {
+                        window.location.href = url;
+                        return;
+                    }
+
+                    const html = await response.text();
+                    const doc = new DOMParser().parseFromString(html, 'text/html');
+
+                    const nextTabsNav = doc.getElementById('notificationTabsNav');
+                    const nextListContainer = doc.getElementById('notificationListContainer');
+
+                    if (!nextTabsNav || !nextListContainer) {
+                        window.location.href = url;
+                        return;
+                    }
+
+                    if (tabsNav) {
+                        const prevScrollLeft = tabsNav.scrollLeft;
+                        tabsNav.innerHTML = nextTabsNav.innerHTML;
+                        tabsNav.scrollLeft = prevScrollLeft;
+
+                        const newActiveTab = tabsNav.querySelector('[data-active-tab="true"]');
+                        if (newActiveTab) {
+                            newActiveTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                        }
+                        updateTabScrollIndicators();
+                    }
+
+                    listContainer.innerHTML = nextListContainer.innerHTML;
+
+                    if (pushHistory) {
+                        window.history.pushState({ url: url }, '', url);
+                    }
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        window.location.href = url;
+                    }
+                } finally {
+                    listContainer.classList.remove('opacity-60', 'pointer-events-none');
+                }
+            }
+
+            document.addEventListener('click', function (event) {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+                const tabLink = event.target.closest('#notificationTabsNav a');
+                const paginationLink = event.target.closest('#notificationPagination a');
+                const emptyActionLink = event.target.closest('#notificationListContainer [data-ajax-filter="true"]');
+                const link = tabLink || paginationLink || emptyActionLink;
+
+                if (!link || !link.href) return;
+
+                event.preventDefault();
+                loadNotificationsWithoutReload(link.href, true);
+            });
+
+            window.addEventListener('popstate', function () {
+                loadNotificationsWithoutReload(window.location.href, false);
+            });
+        });
+
+        function updateRowAsRead(row, unreadCount) {
+            if (!row || row.dataset.read === '1') return;
+            row.dataset.read = '1';
+            row.classList.remove('bg-wukirsari-light/55', 'hover:bg-wukirsari-light/85');
+            row.classList.add('bg-white', 'hover:bg-slate-50/80');
+
+            const dot = row.querySelector('.unread-dot');
+            if (dot) dot.remove();
+
+            const title = row.querySelector('.notification-title');
+            if (title) {
+                title.classList.remove('font-bold', 'text-slate-900');
+                title.classList.add('font-semibold', 'text-slate-800');
+            }
+
+            const btn = row.querySelector('.mark-read-btn');
+            if (btn && btn.parentElement) {
+                btn.parentElement.innerHTML = `
+                    <span class="read-badge inline-flex items-center justify-center gap-1 w-7 h-7 sm:w-auto sm:h-auto sm:px-2 sm:py-1 rounded-lg text-xs font-medium text-slate-600 bg-slate-50 border border-slate-200/80 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity" title="Sudah dibaca" aria-label="Sudah dibaca">
+                        <svg class="w-3.5 h-3.5 shrink-0 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span class="hidden sm:inline">Dibaca</span>
+                    </span>
+                `;
+            }
+
+            if (typeof unreadCount === 'number') {
+                const countEl = document.getElementById('markAllReadCount');
+                const formEl = document.getElementById('markAllReadForm');
+                if (unreadCount <= 0 && formEl) {
+                    formEl.remove();
+                } else if (countEl) {
+                    countEl.textContent = unreadCount;
+                }
+            }
+        }
+
+        function sendMarkReadRequest(url, keepalive = false) {
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+            return fetch(url, {
+                method: 'POST',
+                keepalive: keepalive,
+                headers: {
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            }).then(res => res.ok ? res.json() : null).catch(() => null);
+        }
+
+        function markSingleNotificationRead(event, id) {
+            event.stopPropagation();
+            const row = document.querySelector(`.notification-row[data-id="${id}"]`);
+            if (!row) return;
+            const markUrl = row.dataset.markUrl;
+            sendMarkReadRequest(markUrl).then(data => {
+                updateRowAsRead(row, data?.unread_count);
+            });
+        }
+
+        function handleNotificationRowClick(event, row) {
+            if (event.target.closest('a, button')) return;
+
+            const isUnread = row.dataset.read !== '1';
+            const markUrl = row.dataset.markUrl;
+            const href = row.dataset.href;
+
+            if (href) {
+                if (isUnread && markUrl) {
+                    sendMarkReadRequest(markUrl, true);
+                }
+                window.location.href = href;
+                return;
+            }
+
+            if (isUnread && markUrl) {
+                sendMarkReadRequest(markUrl).then(data => {
+                    updateRowAsRead(row, data?.unread_count);
+                });
+            }
+        }
+    </script>
+    @endpush
 
 </x-admin-layout>

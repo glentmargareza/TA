@@ -341,16 +341,46 @@ class AdminController extends Controller
         }
 
         $type = $request->query('type', 'ALL');
+
+        $categoryMap = [
+            'PAYMENT_SUCCESS'   => ['PAYMENT_SUCCESS', 'BOOKING_PAYMENT', 'BOOKING_CASH'],
+            'AUTO_ASSIGN'       => ['AUTO_ASSIGN'],
+            'NOTIFICATION_WA'   => ['NOTIFICATION_WA'],
+            'ADMIN_ACTION'      => ['ADMIN_ACTION', 'EXPENSE'],
+            'BOOKING_NEW'       => ['BOOKING_NEW'],
+            'BOOKING_CANCELLED' => ['BOOKING_CANCELLED'],
+            'SCHEDULE_FULL'     => ['SCHEDULE_FULL'],
+        ];
+
         $query = ActivityLog::with('user')->orderBy('id', 'desc');
 
         if ($type !== 'ALL' && !empty($type)) {
-            $query->where('type', $type);
+            if (isset($categoryMap[$type])) {
+                $query->whereIn('type', $categoryMap[$type]);
+            } else {
+                $query->where('type', $type);
+            }
         }
 
         $activities = $query->paginate(20)->withQueryString();
         $unreadNotificationsCount = ActivityLog::unread()->count();
         $totalActivities = ActivityLog::count();
-        $typeCounts = ActivityLog::selectRaw('type, count(*) as total')->groupBy('type')->pluck('total', 'type')->toArray();
+        $rawTypeCounts = ActivityLog::selectRaw('type, count(*) as total')->groupBy('type')->pluck('total', 'type')->toArray();
+
+        $typeCounts = array_fill_keys(array_keys($categoryMap), 0);
+        foreach ($rawTypeCounts as $rawType => $count) {
+            $matched = false;
+            foreach ($categoryMap as $categoryKey => $rawTypes) {
+                if (in_array($rawType, $rawTypes, true)) {
+                    $typeCounts[$categoryKey] += (int) $count;
+                    $matched = true;
+                    break;
+                }
+            }
+            if (!$matched) {
+                $typeCounts['ADMIN_ACTION'] += (int) $count;
+            }
+        }
 
         return view('admin.notifications', compact(
             'activities',
@@ -2153,10 +2183,33 @@ class AdminController extends Controller
         ActivityLog::unread()->update(['is_read' => true]);
 
         if ($request->wantsJson()) {
-            return response()->json(['success' => true]);
+            return response()->json([
+                'success' => true,
+                'unread_count' => 0,
+            ]);
         }
 
         return redirect()->back()->with('success', 'Semua notifikasi telah ditandai sudah dibaca.');
+    }
+
+    /**
+     * Tandai Satu Notifikasi Sudah Dibaca
+     */
+    public function markNotificationRead(Request $request, int $id)
+    {
+        $activity = ActivityLog::findOrFail($id);
+        if (!$activity->is_read) {
+            $activity->update(['is_read' => true]);
+        }
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'unread_count' => ActivityLog::unread()->count(),
+            ]);
+        }
+
+        return redirect()->back();
     }
 
     /**
