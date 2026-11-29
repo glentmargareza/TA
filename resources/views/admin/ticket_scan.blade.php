@@ -57,7 +57,7 @@
                         </span>
                         @endif
                     </div>
-                    <span class="text-xs text-slate-400 font-mono">{{ $booking->booking_code }}</span>
+                    <span class="text-xs text-slate-400 font-display tabular-nums tracking-wide">{{ $booking->booking_code }}</span>
                 </div>
 
                 {{-- INFORMASI BOOKING --}}
@@ -79,7 +79,7 @@
                         </div>
                         <div>
                             <span class="text-xs text-slate-400 block mb-0.5">Kode Booking</span>
-                            <span class="font-mono font-bold text-wukirsari-primary">{{ $booking->booking_code }}</span>
+                            <span class="font-display tabular-nums tracking-wide font-bold text-wukirsari-primary">{{ $booking->booking_code }}</span>
                         </div>
                         <div>
                             <span class="text-xs text-slate-400 block mb-0.5">Tanggal Booking</span>
@@ -174,7 +174,7 @@
                                 <div class="text-right">
                                     <span class="font-semibold">Rp{{ number_format($pay->gross_amount, 0, ',', '.') }}</span>
                                     @if(!empty($pay->admin_fee) && $pay->admin_fee > 0)
-                                    <span class="text-[10px] text-slate-400 block">(Termasuk admin Rp{{ number_format($pay->admin_fee, 0, ',', '.') }})</span>
+                                    <span class="text-xs text-slate-400 block">(Termasuk admin Rp{{ number_format($pay->admin_fee, 0, ',', '.') }})</span>
                                     @endif
                                 </div>
                             </div>

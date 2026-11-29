@@ -41,7 +41,7 @@
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs text-slate-700 min-w-[680px]">
-                        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase text-[11px] tracking-wider select-none">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase text-xs tracking-wider select-none">
                             <tr>
                                 <th class="py-4 px-4 w-12 text-center">No</th>
                                 <th class="py-4 px-4 text-center whitespace-nowrap">Aksi</th>
@@ -125,7 +125,7 @@
                                                             elseif (str_contains($badgeLower, 'lengkap') || str_contains($badgeLower, 'long')) $badgeStyle = 'bg-purple-50 text-purple-800 border-purple-200';
                                                             elseif (str_contains($badgeLower, 'sunrise')) $badgeStyle = 'bg-rose-50 text-rose-800 border-rose-200';
                                                         @endphp
-                                                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border {{ $badgeStyle }} shrink-0">
+                                                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border {{ $badgeStyle }} shrink-0">
                                                             {{ $pkg->category_badge }}
                                                         </span>
                                                     @endif
@@ -149,7 +149,7 @@
                                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-bold text-xs">
                                                 <span>{{ $pkg->effective_duration_text }}</span>
                                             </span>
-                                            <span class="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
+                                            <span class="text-xs text-slate-500 font-semibold flex items-center gap-1">
                                                 <span>{{ $pkg->destinations_count }} Titik Destinasi</span>
                                             </span>
                                         </div>
@@ -159,11 +159,11 @@
                                     <td class="py-4 px-5">
                                         <div class="flex flex-wrap gap-1.5 max-w-md">
                                             @forelse($routes as $r)
-                                                <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-900 rounded-lg text-[11px] font-semibold border border-slate-200/80 transition-colors">
+                                                <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-900 rounded-lg text-xs font-semibold border border-slate-200/80 transition-colors">
                                                     <span>{{ $r }}</span>
                                                 </span>
                                             @empty
-                                                <span class="text-slate-400 italic text-[11px]">Belum ada rute rincian</span>
+                                                <span class="text-slate-400 italic text-xs">Belum ada rute rincian</span>
                                             @endforelse
                                         </div>
                                     </td>
@@ -251,10 +251,10 @@
                     <div class="p-3 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-3">
                         <div class="flex items-center gap-3.5">
                             <div class="relative w-24 h-20 rounded overflow-hidden bg-slate-200 border border-slate-300/80 shrink-0 shadow-inner flex items-center justify-center">
-                                <img id="create_cover_preview" src="" alt="Preview Sampul" class="w-full h-full object-cover hidden">
+                                <img id="create_cover_preview" alt="Preview Sampul" class="w-full h-full object-cover hidden">
                                 <div id="create_cover_empty" class="flex flex-col items-center justify-center text-slate-400 p-2 text-center">
                                     <svg class="w-6 h-6 mb-1 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                    <span class="text-[9px] font-semibold leading-tight">Default Jeep</span>
+                                    <span class="text-xs font-semibold leading-tight">Default Jeep</span>
                                 </div>
                             </div>
                             <div class="flex-1 min-w-0">
@@ -268,12 +268,12 @@
                                         Batal File
                                     </button>
                                 </div>
-                                <p id="create_file_name_display" class="text-[11px] text-slate-500 truncate">Format: JPG, PNG, WEBP (Maks. 5 MB)</p>
+                                <p id="create_file_name_display" class="text-xs text-slate-500 truncate">Format: JPG, PNG, WEBP (Maks. 5 MB)</p>
                             </div>
                         </div>
 
                         <div class="pt-2 border-t border-slate-200/70">
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Atau gunakan URL Gambar online (Opsional)</label>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Atau gunakan URL Gambar online (Opsional)</label>
                             <input type="url" id="create_cover_image" name="cover_image" placeholder="https://images.unsplash.com/..." oninput="previewCreateCoverUrl(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                         </div>
                     </div>
@@ -354,10 +354,10 @@
                     <div class="p-3 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-3">
                         <div class="flex items-center gap-3.5">
                             <div class="relative w-24 h-20 rounded overflow-hidden bg-slate-200 border border-slate-300/80 shrink-0 shadow-inner flex items-center justify-center">
-                                <img id="edit_cover_preview" src="" alt="Preview Sampul" class="w-full h-full object-cover">
+                                <img id="edit_cover_preview" alt="Preview Sampul" class="w-full h-full object-cover hidden">
                                 <div id="edit_cover_empty" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-100 text-slate-400 p-2 text-center hidden">
                                     <svg class="w-6 h-6 mb-1 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                    <span class="text-[9px] font-semibold leading-tight">Default Jeep</span>
+                                    <span class="text-xs font-semibold leading-tight">Default Jeep</span>
                                 </div>
                             </div>
                             <div class="flex-1 min-w-0">
@@ -371,22 +371,22 @@
                                         Batal File
                                     </button>
                                 </div>
-                                <p id="edit_file_name_display" class="text-[11px] text-slate-500 truncate">Format: JPG, PNG, WEBP (Maks. 5 MB)</p>
+                                <p id="edit_file_name_display" class="text-xs text-slate-500 truncate">Format: JPG, PNG, WEBP (Maks. 5 MB)</p>
                             </div>
                         </div>
 
                         <div class="pt-2 border-t border-slate-200/70">
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Atau gunakan URL Gambar online (Opsional)</label>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Atau gunakan URL Gambar online (Opsional)</label>
                             <input type="url" id="edit_cover_image" name="cover_image" placeholder="https://images.unsplash.com/..." oninput="previewEditCoverUrl(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                         </div>
 
                         <!-- Callout Kelola 4 Galeri di Detail Paket -->
                         <div class="mt-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200/90 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
-                            <div class="flex items-center gap-2 text-[11px] text-emerald-950">
+                            <div class="flex items-center gap-2 text-xs text-emerald-950">
                                 <svg class="w-4 h-4 text-emerald-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                 <span>Kelola <strong>Foto Cover & 4 Foto Galeri</strong> lebih mudah langsung di halaman detail paket.</span>
                             </div>
-                            <a id="edit_view_package_detail_link" href="#" target="_blank" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[11px] transition-all inline-flex items-center gap-1 shadow-2xs">
+                            <a id="edit_view_package_detail_link" href="#" target="_blank" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition-all inline-flex items-center gap-1 shadow-2xs">
                                 <span>Buka Halaman Detail</span>
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                             </a>

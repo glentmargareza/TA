@@ -21,7 +21,7 @@ export default {
         merapiText: {
           primary: '#19231A',    // Judul & Teks Kontras Tinggi
           secondary: '#526054',  // Deskripsi & Caption
-          muted: '#7E8E81',      // Sub-label & Placeholder
+          muted: '#5C6B5F',      // Sub-label & Placeholder (WCAG AA >= 4.5:1)
         },
         sunrise: {
           gold: '#F59E0B',       // Aksen Bintang & Golden Hour

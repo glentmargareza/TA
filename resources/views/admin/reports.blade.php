@@ -91,7 +91,7 @@
                 <h2 class="text-sm font-bold underline uppercase pt-2 text-slate-800">
                     {{ $activeTab === 'laba_rugi' ? 'LAPORAN LABA RUGI KOMPREHENSIF OPERASIONAL JEEP' : 'LAPORAN REKAPITULASI PENJUALAN TIKET TOUR JEEP' }}
                 </h2>
-                <p class="text-[11px] text-slate-500">
+                <p class="text-xs text-slate-500">
                     Periode: {{ $startDate ? date('d/m/Y', strtotime($startDate)) : 'Semua Periode' }} s/d {{ $endDate ? date('d/m/Y', strtotime($endDate)) : date('d/m/Y') }}
                 </p>
             </div>
@@ -277,7 +277,7 @@
                         <span class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight block">
                             Rp {{ number_format($grossIncome, 0, ',', '.') }}
                         </span>
-                        <p class="text-[11px] font-semibold text-slate-500 mt-1 flex items-center gap-1.5 flex-wrap">
+                        <p class="text-xs font-semibold text-slate-500 mt-1 flex items-center gap-1.5 flex-wrap">
                             <span class="text-emerald-700 font-bold">Paket: Rp {{ number_format($incomePackage, 0, ',', '.') }}</span>
                             @if($incomePickup > 0)
                             <span>&bull; Shuttle: Rp {{ number_format($incomePickup, 0, ',', '.') }}</span>
@@ -295,7 +295,7 @@
                         <span class="text-xl sm:text-2xl font-black text-rose-700 tracking-tight block">
                             Rp {{ number_format($totalExpenses, 0, ',', '.') }}
                         </span>
-                        <p class="text-[11px] font-semibold text-slate-500 mt-1 flex items-center gap-1.5 flex-wrap">
+                        <p class="text-xs font-semibold text-slate-500 mt-1 flex items-center gap-1.5 flex-wrap">
                             <span class="text-rose-600 font-bold">Operasional: Rp {{ number_format($totalOperationalExpenses ?? $totalExpenses, 0, ',', '.') }}</span>
                             @if(!empty($paymentGatewayFee) && $paymentGatewayFee > 0)
                             <span>&bull; Gateway: Rp {{ number_format($paymentGatewayFee, 0, ',', '.') }}</span>
@@ -314,10 +314,10 @@
                             Rp {{ number_format($netProfit, 0, ',', '.') }}
                         </span>
                         <div class="flex items-center gap-1.5 mt-1 flex-wrap">
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                            <span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200">
                                 Margin {{ $netMargin }}%
                             </span>
-                            <span class="text-[11px] font-semibold text-slate-500">
+                            <span class="text-xs font-semibold text-slate-500">
                                 Rp {{ number_format($avgProfitPerJeep, 0, ',', '.') }}/Jeep
                             </span>
                         </div>
@@ -333,7 +333,7 @@
                         <span class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight block">
                             {{ $pnlOrdersCount }} <span class="text-xs font-normal text-slate-400">Order</span>
                         </span>
-                        <p class="text-[11px] font-semibold text-blue-700 mt-1 flex items-center gap-1">
+                        <p class="text-xs font-semibold text-blue-700 mt-1 flex items-center gap-1">
                             <span>{{ $pnlJeepsCount }} Unit Jeep Operasional</span>
                         </p>
                     </div>
@@ -395,7 +395,7 @@
 
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs print-table min-w-[550px]">
-                <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-[10px] border-b border-slate-200">
+                <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-xs border-b border-slate-200">
                     <tr>
                         <th class="py-3 px-4 sm:px-6">Uraian / Akun Laba Rugi</th>
                         <th class="py-3 px-4 sm:px-6 text-right whitespace-nowrap w-48">Jumlah (Rp)</th>
@@ -602,7 +602,7 @@
                 <div style="width: 7%" class="bg-slate-400" title="Operasional Basecamp & Sistem: 7%"></div>
                 <div style="width: 18%" class="bg-emerald-600" title="Laba Bersih Paguyuban: 18%"></div>
             </div>
-            <div class="flex items-center gap-3 sm:gap-6 flex-wrap text-[11px] font-semibold text-slate-600 pt-1">
+            <div class="flex items-center gap-3 sm:gap-6 flex-wrap text-xs font-semibold text-slate-600 pt-1">
                 <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Driver (45%)</div>
                 <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> BBM & Mesin (20%)</div>
                 <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span> Retribusi (10%)</div>
@@ -621,7 +621,7 @@
 
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs min-w-[650px]">
-                <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-[10px] border-b border-slate-200">
+                <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-xs border-b border-slate-200">
                     <tr>
                         <th class="py-3 px-4 sm:px-6">Paket Wisata</th>
                         <th class="py-3 px-4 text-center">Pesanan</th>
@@ -693,10 +693,10 @@
             @endphp
             <div class="p-4 space-y-2 hover:bg-slate-50/80 transition-colors">
                 <div class="flex items-center justify-between">
-                    <span class="font-mono font-bold text-xs text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">
+                    <span class="font-display tabular-nums tracking-wide font-bold text-xs text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">
                         {{ $pb->booking_code }}
                     </span>
-                    <span class="text-[11px] font-semibold text-slate-500">
+                    <span class="text-xs font-semibold text-slate-500">
                         {{ date('d/m/Y', strtotime($pb->trip_date)) }}
                     </span>
                 </div>
@@ -706,15 +706,15 @@
                 </div>
                 <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-center">
                     <div class="bg-slate-50 p-1.5 rounded-lg">
-                        <span class="text-[10px] text-slate-500 block">Pendapatan</span>
+                        <span class="text-xs text-slate-500 block">Pendapatan</span>
                         <span class="text-xs font-bold text-slate-900">Rp {{ number_format($bRev, 0, ',', '.') }}</span>
                     </div>
                     <div class="bg-rose-50/60 p-1.5 rounded-lg">
-                        <span class="text-[10px] text-rose-600 block">Pengeluaran</span>
+                        <span class="text-xs text-rose-600 block">Pengeluaran</span>
                         <span class="text-xs font-bold text-rose-700">Rp {{ number_format($bExp, 0, ',', '.') }}</span>
                     </div>
                     <div class="bg-emerald-50/60 p-1.5 rounded-lg">
-                        <span class="text-[10px] text-emerald-600 block">Laba Bersih</span>
+                        <span class="text-xs text-emerald-600 block">Laba Bersih</span>
                         <span class="text-xs font-bold text-emerald-800">Rp {{ number_format($bNet, 0, ',', '.') }}</span>
                     </div>
                 </div>
@@ -729,7 +729,7 @@
         <!-- Tampilan Desktop (Tabel) -->
         <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left text-xs min-w-[700px]">
-                <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-[10px] border-b border-slate-200">
+                <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-xs border-b border-slate-200">
                     <tr>
                         <th class="py-3 px-4">No</th>
                         <th class="py-3 px-4">Kode Booking</th>
@@ -754,7 +754,7 @@
                     <tr class="hover:bg-slate-50/80 transition-colors">
                         <td class="py-3 px-4 text-slate-400">{{ $idx + 1 }}</td>
                         <td class="py-3 px-4">
-                            <span class="font-mono font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">
+                            <span class="font-display tabular-nums tracking-wide font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">
                                 {{ $pb->booking_code }}
                             </span>
                         </td>
@@ -763,11 +763,11 @@
                         </td>
                         <td class="py-3 px-4">
                             <span class="font-bold text-slate-900 block">{{ $pb->customer_name }}</span>
-                            <span class="text-[11px] text-slate-500">{{ $pb->customer_phone }}</span>
+                            <span class="text-xs text-slate-500">{{ $pb->customer_phone }}</span>
                         </td>
                         <td class="py-3 px-4">
                             <span class="font-semibold text-slate-800">{{ $pb->package->name ?? 'Paket Jeep' }}</span>
-                            <span class="text-[11px] text-slate-500 block">{{ $pb->jeep_quantity }} Jeep</span>
+                            <span class="text-xs text-slate-500 block">{{ $pb->jeep_quantity }} Jeep</span>
                         </td>
                         <td class="py-3 px-4 text-right font-bold text-slate-900">
                             Rp {{ number_format($bRev, 0, ',', '.') }}
@@ -779,7 +779,7 @@
                             Rp {{ number_format($bNet, 0, ',', '.') }}
                         </td>
                         <td class="py-3 px-4 text-center">
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $pb->booking_status === 'FULL_PAID' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
+                            <span class="px-2 py-0.5 rounded-full text-xs font-bold {{ $pb->booking_status === 'FULL_PAID' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
                                 {{ $pb->booking_status === 'FULL_PAID' ? 'LUNAS' : 'DP' }}
                             </span>
                         </td>
@@ -806,11 +806,11 @@
         <!-- 1. Total Kas Masuk (Terbayar) -->
         <div class="bg-white p-3 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-xs relative overflow-hidden flex items-center justify-between min-w-0">
             <div class="min-w-0">
-                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 block truncate">Kas Masuk (Terbayar)</span>
+                <span class="text-xs sm:text-xs font-semibold text-slate-500 block truncate">Kas Masuk (Terbayar)</span>
                 <span class="text-base sm:text-xl md:text-2xl font-black text-emerald-700 block mt-0.5 sm:mt-1 tracking-tight truncate">
                     Rp {{ number_format($totalRevenue, 0, ',', '.') }}
                 </span>
-                <span class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] text-emerald-700 font-semibold mt-1 truncate">
+                <span class="inline-flex items-center gap-1 text-xs text-xs text-emerald-700 font-semibold mt-1 truncate">
                     Kas Real Diterima
                 </span>
             </div>
@@ -819,11 +819,11 @@
         <!-- 2. Total Nilai Penjualan -->
         <div class="bg-white p-3 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-xs relative overflow-hidden flex items-center justify-between min-w-0">
             <div class="min-w-0">
-                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 block truncate">Total Nilai Penjualan</span>
+                <span class="text-xs sm:text-xs font-semibold text-slate-500 block truncate">Total Nilai Penjualan</span>
                 <span class="text-base sm:text-xl md:text-2xl font-black text-slate-900 block mt-0.5 sm:mt-1 tracking-tight truncate">
                     Rp {{ number_format($totalBilled, 0, ',', '.') }}
                 </span>
-                <span class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] text-slate-600 font-semibold mt-1 truncate">
+                <span class="inline-flex items-center gap-1 text-xs text-xs text-slate-600 font-semibold mt-1 truncate">
                     Akumulasi Tagihan
                 </span>
             </div>
@@ -832,11 +832,11 @@
         <!-- 3. Sisa Belum Lunas (Piutang) -->
         <div class="bg-white p-3 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-xs relative overflow-hidden flex items-center justify-between min-w-0">
             <div class="min-w-0">
-                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 block truncate">Sisa Piutang Loket</span>
+                <span class="text-xs sm:text-xs font-semibold text-slate-500 block truncate">Sisa Piutang Loket</span>
                 <span class="text-base sm:text-xl md:text-2xl font-black text-amber-700 block mt-0.5 sm:mt-1 tracking-tight truncate">
                     Rp {{ number_format($totalUnpaid, 0, ',', '.') }}
                 </span>
-                <span class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] text-amber-700 font-semibold mt-1 truncate">
+                <span class="inline-flex items-center gap-1 text-xs text-xs text-amber-700 font-semibold mt-1 truncate">
                     Pelunasan di Loket
                 </span>
             </div>
@@ -845,11 +845,11 @@
         <!-- 4. Transaksi & Armada -->
         <div class="bg-white p-3 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-xs relative overflow-hidden flex items-center justify-between min-w-0">
             <div class="min-w-0">
-                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 block truncate">Transaksi & Armada</span>
+                <span class="text-xs sm:text-xs font-semibold text-slate-500 block truncate">Transaksi & Armada</span>
                 <span class="text-base sm:text-xl md:text-2xl font-black text-slate-900 block mt-0.5 sm:mt-1 tracking-tight truncate">
                     {{ $totalOrders }} <span class="text-xs font-normal text-slate-400">Order</span> / {{ $totalJeepsBooked }} <span class="text-xs font-normal text-slate-400">Jeep</span>
                 </span>
-                <span class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] text-slate-600 font-semibold mt-1 truncate">
+                <span class="inline-flex items-center gap-1 text-xs text-xs text-slate-600 font-semibold mt-1 truncate">
                     Volume Pemesanan
                 </span>
             </div>
@@ -872,32 +872,32 @@
                 <!-- Header Kartu: Kode & Status -->
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5">
-                        <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold inline-flex items-center justify-center">
+                        <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 text-xs font-bold inline-flex items-center justify-center">
                             {{ $bookings->firstItem() + $idx }}
                         </span>
-                        <span class="font-mono font-bold text-xs text-emerald-800 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-100">
+                        <span class="font-display tabular-nums tracking-wide font-bold text-xs text-emerald-800 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-100">
                             {{ $b->booking_code }}
                         </span>
                     </div>
                     <div>
                         @if($b->booking_status === 'FULL_PAID')
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                        <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
                             LUNAS (100%)
                         </span>
                         @elseif($b->booking_status === 'DP_PAID')
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                        <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
                             DP LOKET
                         </span>
                         @elseif($b->booking_status === 'CANCELLED')
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">
+                        <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">
                             BATAL
                         </span>
                         @elseif($b->booking_status === 'COMPLETED')
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-100 text-teal-800 border border-teal-200">
+                        <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800 border border-teal-200">
                             SELESAI
                         </span>
                         @else
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                        <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
                             {{ $b->booking_status }}
                         </span>
                         @endif
@@ -908,9 +908,9 @@
                 <div class="space-y-1 text-xs">
                     <div class="flex items-center justify-between">
                         <span class="font-bold text-slate-900">{{ $b->customer_name }}</span>
-                        <span class="text-slate-500 font-mono text-[11px]">{{ $b->customer_phone }}</span>
+                        <span class="text-slate-500 font-display tabular-nums tracking-wide text-xs">{{ $b->customer_phone }}</span>
                     </div>
-                    <div class="text-[11px] text-slate-600 flex items-center justify-between flex-wrap gap-1">
+                    <div class="text-xs text-slate-600 flex items-center justify-between flex-wrap gap-1">
                         <span>{{ $b->package->name ?? '-' }} ({{ $b->jeep_quantity }} Unit)</span>
                         <span class="font-medium text-slate-500">{{ $b->trip_date ? $b->trip_date->format('d/m/Y') : '-' }} &bull; {{ $b->slot->slot_label ?? 'Sesi Trip' }}</span>
                     </div>
@@ -919,16 +919,16 @@
                 <!-- Strip Keuangan (Ringkas 3 Kolom) -->
                 <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 grid grid-cols-3 gap-2 text-center text-xs">
                     <div>
-                        <span class="text-[10px] text-slate-500 block">Total</span>
-                        <span class="font-bold text-slate-800 block text-[11px]">Rp {{ number_format($b->total_amount, 0, ',', '.') }}</span>
+                        <span class="text-xs text-slate-500 block">Total</span>
+                        <span class="font-bold text-slate-800 block text-xs">Rp {{ number_format($b->total_amount, 0, ',', '.') }}</span>
                     </div>
                     <div>
-                        <span class="text-[10px] text-emerald-600 block">Terbayar</span>
-                        <span class="font-bold text-emerald-700 block text-[11px]">Rp {{ number_format($b->paid_amount, 0, ',', '.') }}</span>
+                        <span class="text-xs text-emerald-600 block">Terbayar</span>
+                        <span class="font-bold text-emerald-700 block text-xs">Rp {{ number_format($b->paid_amount, 0, ',', '.') }}</span>
                     </div>
                     <div>
-                        <span class="text-[10px] text-amber-600 block">Sisa</span>
-                        <span class="font-bold {{ $b->remaining_amount > 0 ? 'text-amber-700' : 'text-slate-400' }} block text-[11px]">Rp {{ number_format($b->remaining_amount, 0, ',', '.') }}</span>
+                        <span class="text-xs text-amber-600 block">Sisa</span>
+                        <span class="font-bold {{ $b->remaining_amount > 0 ? 'text-amber-700' : 'text-slate-400' }} block text-xs">Rp {{ number_format($b->remaining_amount, 0, ',', '.') }}</span>
                     </div>
                 </div>
             </div>
@@ -943,7 +943,7 @@
         <!-- 2. TAMPILAN DESKTOP & CETAK (TABEL LENGKAP 10 KOLOM) -->
         <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left text-xs text-slate-700 print-table min-w-[760px]">
-                <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-[10px] border-b border-slate-200">
+                <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-xs border-b border-slate-200">
                     <tr>
                         <th class="py-3 px-3.5 w-12 text-center">No</th>
                         <th class="py-3 px-4 whitespace-nowrap min-w-[130px]">Kode Booking</th>
@@ -969,7 +969,7 @@
 
                         <!-- Kode Booking -->
                         <td class="py-3.5 px-4 whitespace-nowrap">
-                            <span class="font-bold font-mono text-xs text-emerald-800 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-100">
+                            <span class="font-bold font-display tabular-nums tracking-wide text-xs text-emerald-800 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-100">
                                 {{ $b->booking_code }}
                             </span>
                         </td>
@@ -985,7 +985,7 @@
                         <td class="py-3.5 px-4">
                             <div class="space-y-0.5">
                                 <span class="font-bold text-slate-900 text-xs block leading-tight">{{ $b->customer_name }}</span>
-                                <span class="text-[11px] text-slate-500 font-mono block">{{ $b->customer_phone }}</span>
+                                <span class="text-xs text-slate-500 font-display tabular-nums tracking-wide block">{{ $b->customer_phone }}</span>
                             </div>
                         </td>
 
@@ -993,7 +993,7 @@
                         <td class="py-3.5 px-4">
                             <div class="space-y-0.5">
                                 <span class="font-semibold text-slate-800 text-xs block leading-tight">{{ $b->package->name ?? '-' }}</span>
-                                <span class="text-[11px] text-slate-500 block">
+                                <span class="text-xs text-slate-500 block">
                                     {{ $b->slot->slot_label ?? '-' }}
                                 </span>
                             </div>
@@ -1002,7 +1002,7 @@
                         <!-- Jeep -->
                         <td class="py-3.5 px-3 text-center whitespace-nowrap">
                             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 font-bold text-slate-800 text-xs">
-                                {{ $b->jeep_quantity }} <span class="font-normal text-[10px] text-slate-500 uppercase">Unit</span>
+                                {{ $b->jeep_quantity }} <span class="font-normal text-xs text-slate-500 uppercase">Unit</span>
                             </span>
                         </td>
 
@@ -1036,23 +1036,23 @@
                         <!-- Status -->
                         <td class="py-3.5 px-4 text-center whitespace-nowrap">
                             @if($b->booking_status === 'FULL_PAID')
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
                                 LUNAS
                             </span>
                             @elseif($b->booking_status === 'DP_PAID')
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
                                 DP LOKET
                             </span>
                             @elseif($b->booking_status === 'CANCELLED')
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">
                                 BATAL
                             </span>
                             @elseif($b->booking_status === 'COMPLETED')
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-teal-100 text-teal-800 border border-teal-200">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800 border border-teal-200">
                                 SELESAI
                             </span>
                             @else
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
                                 {{ $b->booking_status }}
                             </span>
                             @endif
@@ -1071,7 +1071,7 @@
                 </tbody>
                 <tfoot class="bg-slate-50/90 font-bold text-slate-800 border-t-2 border-slate-200">
                     <tr>
-                        <td colspan="6" class="py-3.5 px-4 text-right uppercase tracking-wider text-[11px] font-bold text-slate-600">
+                        <td colspan="6" class="py-3.5 px-4 text-right uppercase tracking-wider text-xs font-bold text-slate-600">
                             Subtotal Halaman Ini:
                         </td>
                         <td class="py-3.5 px-4 text-right font-bold text-slate-900 text-xs">
@@ -1119,16 +1119,7 @@
 
     @if($activeTab === 'laba_rugi')
     <!-- Data JSON Chart -->
-    <script type="application/json" id="pnlChartData">
-        {
-            !!json_encode([
-                'labels' => $chartLabels,
-                'revenue' => $chartRevenueData,
-                'expense' => $chartExpenseData,
-                'netProfit' => $chartNetProfitData,
-            ]) !!
-        }
-    </script>
+    <script type="application/json" id="pnlChartData">{!! json_encode(['labels' => $chartLabels, 'revenue' => $chartRevenueData, 'expense' => $chartExpenseData, 'netProfit' => $chartNetProfitData]) !!}</script>
     <script>
         let pnlChart = null;
         let currentChartType = 'bar';

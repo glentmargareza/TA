@@ -50,7 +50,7 @@
                             <button type="button" onclick="openPackagePhotosModal('cover')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 hover:bg-white text-merapiText-primary font-bold text-xs shadow-lg backdrop-blur-md border border-wukirsari-border transition-all hover:scale-105 cursor-pointer">
                                 <x-icon name="photo" class="w-4 h-4 text-wukirsari-primary shrink-0" />
                                 <span>Ubah Foto Paket</span>
-                                <span class="px-1.5 py-0.5 rounded-md bg-wukirsari-sage text-wukirsari-primary text-[10px] font-extrabold uppercase">Admin</span>
+                                <span class="px-1.5 py-0.5 rounded-md bg-wukirsari-sage text-wukirsari-primary text-xs font-extrabold uppercase">Admin</span>
                             </button>
                         </div>
                         @endif
@@ -63,7 +63,7 @@
                     <div class="grid grid-cols-4 gap-2 sm:gap-4 mt-3 sm:mt-4">
                         @foreach($gallery as $index => $imgUrl)
                         <div class="relative group">
-                            <button type="button" data-src="{{ $imgUrl }}" onclick="selectGalleryImage(this)" class="gallery-thumb w-full relative aspect-[16/10] rounded-xl overflow-hidden border-2 transition-all block cursor-pointer {{ $index === 0 ? 'border-wukirsari-primary ring-2 ring-wukirsari-primary/30' : 'border-transparent opacity-75 hover:opacity-100 hover:border-wukirsari-border' }}">
+                            <button type="button" data-src="{{ $imgUrl }}" aria-label="Lihat foto {{ $index + 1 }}" onclick="selectGalleryImage(this)" class="gallery-thumb w-full min-h-[40px] relative aspect-[16/10] rounded-xl overflow-hidden border-2 transition-all block cursor-pointer {{ $index === 0 ? 'border-wukirsari-primary ring-2 ring-wukirsari-primary/30' : 'border-transparent opacity-75 hover:opacity-100 hover:border-wukirsari-border' }}">
                                 <img src="{{ $imgUrl }}" alt="Galeri {{ $package->name }} {{ $index + 1 }}" class="w-full h-full object-cover">
                             </button>
                             @if(auth()->check() && auth()->user()->role === 'admin')
@@ -113,9 +113,9 @@
                         <svg class="w-5 h-5 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.286L13 21l-2.286-6.857L5 12l5.714-2.286L13 3z"></path>
                         </svg>
-                        <h3 class="text-base sm:text-lg font-bold text-merapiText-primary font-display">
+                        <h2 class="text-base sm:text-lg font-bold text-merapiText-primary font-display">
                             Fasilitas yang Didapat
-                        </h3>
+                        </h2>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-6 text-xs sm:text-sm text-merapiText-primary">
@@ -202,9 +202,9 @@
                                         {{ $idx + 1 }}
                                     </div>
                                     <div class="space-y-1">
-                                        <h5 class="text-base font-semibold text-merapiText-primary font-display">
+                                        <h3 class="text-base font-semibold text-merapiText-primary font-display">
                                             {{ $routeItem }}
-                                        </h5>
+                                        </h3>
                                         <p class="text-sm text-merapiText-secondary leading-relaxed">
                                             @if(str_contains(strtolower($routeItem), 'manuver air'))
                                             Atraksi basah-basahan memacu adrenalin dengan manuver melintasi aliran air yang seru.
@@ -327,9 +327,9 @@
         <div class="pt-6 space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                    <h3 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-merapiText-primary font-display">
+                    <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-merapiText-primary font-display">
                         Apa Kata Orang Lain Tentang {{ $package->name }}?
-                    </h3>
+                    </h2>
                     <p class="text-xs sm:text-sm text-merapiText-secondary mt-1">
                         Pengalaman dan penilaian langsung dari wisatawan lain yang telah mencoba rute ini.
                     </p>
@@ -359,9 +359,9 @@
                                     {{ strtoupper(substr($rev->user->name ?? 'W', 0, 1)) }}
                                 </div>
                                 <div class="min-w-0 flex-1">
-                                    <h4 class="text-sm font-bold text-merapiText-primary font-display truncate" title="{{ $rev->user->name ?? 'Wisatawan' }}">
+                                    <h3 class="text-sm font-bold text-merapiText-primary font-display truncate" title="{{ $rev->user->name ?? 'Wisatawan' }}">
                                         {{ $rev->user->name ?? 'Wisatawan' }}
-                                    </h4>
+                                    </h3>
                                     <span class="text-xs text-merapiText-muted truncate block">
                                         {{ $rev->city ?: 'Wisatawan' }}
                                     </span>
@@ -388,7 +388,7 @@
                             @endif
                         </div>
 
-                        <div class="flex items-center gap-1 text-yellow-400">
+                        <div class="flex items-center gap-1 text-sunrise-gold">
                             @for($i = 1; $i <= 5; $i++)
                                 @if($i <= $rev->rating)
                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
@@ -404,7 +404,7 @@
                         </p>
                     </div>
 
-                    <div class="pt-2 border-t border-wukirsari-border/70 text-[11px] text-merapiText-muted flex items-center justify-between">
+                    <div class="pt-2 border-t border-wukirsari-border/70 text-xs text-merapiText-muted flex items-center justify-between">
                         <span>{{ $rev->created_at->diffForHumans() }}</span>
                     </div>
                 </div>
@@ -500,7 +500,7 @@
                     <div>
                         <div class="flex items-center justify-between mb-1">
                             <label class="block text-xs font-semibold text-merapiText-primary">Cerita Pengalaman Anda *</label>
-                            <span id="pkgCharCounter" class="text-[11px] text-merapiText-muted font-mono">0 / 1000</span>
+                            <span id="pkgCharCounter" class="text-xs text-merapiText-muted font-display tabular-nums tracking-wide">0 / 1000</span>
                         </div>
                         <textarea name="comment" id="pkgCommentTextarea" rows="3" required minlength="3" maxlength="1000" oninput="updatePkgCharCount(this)" placeholder="Bagikan bagaimana rute, driver, dan pengalaman seru Anda pada paket ini..." class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">{{ old('comment', $myExistingReview ? $myExistingReview->comment : '') }}</textarea>
                         @error('comment')
@@ -582,7 +582,7 @@
         <div class="pt-8 space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                    <h3 class="text-xl sm:text-2xl font-extrabold text-merapiText-primary font-display">Paket Wisata Lainnya</h3>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-merapiText-primary font-display">Paket Wisata Lainnya</h2>
                 </div>
                 <a href="{{ route('home') }}#paket" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-wukirsari-primary hover:text-wukirsari-hover transition-colors">
                     <span>Lihat Paket Lainnya di Beranda</span>
@@ -596,13 +596,13 @@
                     <div class="space-y-2">
                         <div class="relative aspect-[16/10] rounded-lg overflow-hidden bg-wukirsari-sage">
                             <img src="{{ $other->cover_image }}" alt="{{ $other->name }}" class="w-full h-full object-cover">
-                            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-wukirsari-primary text-white text-[10px] font-bold tabular-nums">
+                            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-wukirsari-primary text-white text-xs font-bold tabular-nums">
                                 {{ $other->destinations_count }} Destinasi
                             </span>
                         </div>
-                        <h4 class="text-base font-bold text-merapiText-primary font-display mt-2">
+                        <h3 class="text-base font-bold text-merapiText-primary font-display mt-2">
                             {{ $other->name }}
-                        </h4>
+                        </h3>
                         <div class="flex items-center gap-3 text-xs text-merapiText-secondary tabular-nums">
                             <span>{{ $other->effective_duration_text }}</span>
                             <span aria-hidden="true">•</span>
@@ -632,7 +632,7 @@
 <div class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-wukirsari-border px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
         <div class="min-w-0 tabular-nums">
-            <span class="block text-[11px] font-medium text-merapiText-secondary truncate">{{ $package->name }}</span>
+            <span class="block text-xs font-medium text-merapiText-secondary truncate">{{ $package->name }}</span>
             <div class="flex items-baseline gap-1">
                 <span class="text-lg font-extrabold text-merapiText-primary font-display">{{ $package->formatted_price }}</span>
                 <span class="text-xs font-medium text-merapiText-secondary">/ jeep</span>
@@ -662,7 +662,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <h3 class="text-base sm:text-lg font-bold font-display leading-tight">Kelola Foto Paket: {{ $package->name }}</h3>
-                        <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-extrabold uppercase tracking-wider">Admin</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-extrabold uppercase tracking-wider">Admin</span>
                     </div>
                     <p class="text-xs text-emerald-200/90 mt-0.5">Ubah foto cover utama dan 4 foto thumbnail galeri paket wisata ini.</p>
                 </div>
@@ -704,7 +704,7 @@
                 <!-- Preview Box Cover -->
                 <div class="relative aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden bg-slate-900 border-2 border-slate-200 shadow-inner group">
                     <img id="coverModalPreview" src="{{ $package->cover_image }}" alt="Preview Cover" class="w-full h-full object-cover">
-                    <div class="absolute bottom-3 left-3 bg-black/75 backdrop-blur text-white text-[11px] font-semibold px-3 py-1 rounded-lg flex items-center">
+                    <div class="absolute bottom-3 left-3 bg-black/75 backdrop-blur text-white text-xs font-semibold px-3 py-1 rounded-lg flex items-center">
                         <span id="coverPreviewLabel">Preview Foto Aktif</span>
                     </div>
                 </div>
@@ -716,7 +716,7 @@
                             1. Upload File dari Perangkat (PC / HP)
                         </label>
                         <input type="file" id="cover_file_input" name="cover_image_file" accept="image/png, image/jpeg, image/jpg, image/webp" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 file:cursor-pointer cursor-pointer" onchange="previewCoverFile(this)">
-                        <p class="text-[11px] text-slate-500">Format yang didukung: JPG, JPEG, PNG, WEBP (Maksimal 5 MB)</p>
+                        <p class="text-xs text-slate-500">Format yang didukung: JPG, JPEG, PNG, WEBP (Maksimal 5 MB)</p>
                     </div>
 
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
@@ -724,7 +724,7 @@
                             2. Atau Tautkan URL Gambar Online
                         </label>
                         <input type="url" id="cover_url_input" name="cover_image_url" placeholder="https://images.unsplash.com/photo-..." class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-white" oninput="previewCoverUrl(this.value)">
-                        <p class="text-[11px] text-slate-500">Gunakan jika gambar tersimpan di CDN atau hosting eksternal</p>
+                        <p class="text-xs text-slate-500">Gunakan jika gambar tersimpan di CDN atau hosting eksternal</p>
                     </div>
                 </div>
             </div>
@@ -751,7 +751,7 @@
                                 <svg class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                 <span>Galeri {{ $i + 1 }}</span>
                             </span>
-                            <label class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-lg border border-rose-200 transition-colors">
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-lg border border-rose-200 transition-colors">
                                 <input type="checkbox" name="reset_gallery[{{ $i }}]" value="1" id="reset_gallery_cb_{{ $i }}" onchange="toggleResetGallery({{ $i }}, this)" class="rounded text-rose-600 focus:ring-rose-500">
                                 <span>Reset Default</span>
                             </label>
@@ -760,7 +760,7 @@
                         <!-- Preview Thumbnail -->
                         <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900 border border-slate-200 shadow-inner">
                             <img id="gallery_preview_{{ $i }}" src="{{ $curThumb }}" alt="Galeri {{ $i + 1 }}" class="w-full h-full object-cover">
-                            <span id="gallery_label_{{ $i }}" class="absolute bottom-2 left-2 bg-black/75 backdrop-blur text-white text-[10px] font-medium px-2 py-0.5 rounded">
+                            <span id="gallery_label_{{ $i }}" class="absolute bottom-2 left-2 bg-black/75 backdrop-blur text-white text-xs font-medium px-2 py-0.5 rounded">
                                 Foto Saat Ini
                             </span>
                         </div>
@@ -768,11 +768,11 @@
                         <!-- Inputs File & URL -->
                         <div class="space-y-2 pt-1">
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Upload File Baru:</label>
-                                <input type="file" id="gallery_file_{{ $i }}" name="gallery_files[{{ $i }}]" accept="image/png, image/jpeg, image/jpg, image/webp" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-[11px] file:font-semibold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 file:cursor-pointer cursor-pointer" onchange="previewGalleryFile({{ $i }}, this)">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Upload File Baru:</label>
+                                <input type="file" id="gallery_file_{{ $i }}" name="gallery_files[{{ $i }}]" accept="image/png, image/jpeg, image/jpg, image/webp" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 file:cursor-pointer cursor-pointer" onchange="previewGalleryFile({{ $i }}, this)">
                             </div>
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Atau Link URL Gambar:</label>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Atau Link URL Gambar:</label>
                                 <input type="url" id="gallery_url_{{ $i }}" name="gallery_urls[{{ $i }}]" placeholder="https://..." class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-white" oninput="previewGalleryUrl({{ $i }}, this.value)">
                             </div>
                         </div>

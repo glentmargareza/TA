@@ -42,7 +42,7 @@
             <div class="flex items-center justify-between h-16 sm:h-20 gap-3 xl:gap-6">
                 
                 <!-- Logo Brand (Logo Asli Jeep Wukirsari) -->
-                <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+                <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3 group shrink-0 min-h-[40px] py-1">
                     <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl {{ request()->routeIs('home') ? 'bg-black/40 border border-white/20' : 'bg-wukirsari-primary/10 border border-wukirsari-border' }} p-1 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform shrink-0">
                         <img src="{{ asset('img/logo.png') }}" alt="Logo Jeep Wukirsari" class="w-full h-full object-contain">
                     </div>
@@ -50,7 +50,7 @@
                         <span class="block font-display font-extrabold text-sm sm:text-base {{ request()->routeIs('home') ? 'text-white' : 'text-merapiText-primary' }} tracking-tight leading-none">
                             JEEP WUKIRSARI
                         </span>
-                        <span class="block text-[9px] sm:text-[10px] font-medium {{ request()->routeIs('home') ? 'text-emerald-300' : 'text-merapiText-secondary' }} uppercase tracking-widest mt-0.5">
+                        <span class="block text-xs text-xs font-medium {{ request()->routeIs('home') ? 'text-emerald-300' : 'text-merapiText-secondary' }} uppercase tracking-widest mt-0.5">
                             ADVENTURE
                         </span>
                     </div>
@@ -93,17 +93,17 @@
                         <!-- Menu Khusus Admin (Image 2) -->
                         <div class="relative shrink-0">
                             <button type="button" id="btnAuthAdmin" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-wukirsari-sage border border-wukirsari-border text-wukirsari-primary text-xs font-bold hover:bg-wukirsari-border/70 transition-all cursor-pointer whitespace-nowrap shrink-0 shadow-xs">
-                                <span class="w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center text-[10px] font-extrabold shrink-0">A</span>
+                                <span class="w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center text-xs font-extrabold shrink-0">A</span>
                                 <span class="max-w-[80px] xl:max-w-[110px] truncate">{{ Auth::user()->name }}</span>
-                                <span class="text-[9px] px-1.5 py-0.5 rounded bg-wukirsari-primary text-white font-extrabold uppercase tracking-wider shrink-0">ADMIN</span>
+                                <span class="text-xs px-1.5 py-0.5 rounded bg-wukirsari-primary text-white font-extrabold uppercase tracking-wider shrink-0">ADMIN</span>
                                 <svg class="w-3 h-3 text-wukirsari-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </button>
 
                             <div id="menuAuthAdmin" class="app-dropdown-menu hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-wukirsari-border py-0 overflow-hidden transition-all z-50">
                                 <div class="px-4 py-2.5 border-b border-wukirsari-border">
-                                    <p class="text-[10px] font-extrabold text-wukirsari-primary uppercase tracking-wider">PERAN: ADMINISTRATOR</p>
+                                    <p class="text-xs font-extrabold text-wukirsari-primary uppercase tracking-wider">PERAN: ADMINISTRATOR</p>
                                     <p class="text-xs font-bold text-merapiText-primary truncate mt-0.5">{{ Auth::user()->name }}</p>
-                                    <p class="text-[11px] text-merapiText-muted truncate">{{ Auth::user()->email }}</p>
+                                    <p class="text-xs text-merapiText-muted truncate">{{ Auth::user()->email }}</p>
                                 </div>
                                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-merapiText-primary hover:bg-wukirsari-sage/60 hover:text-wukirsari-primary transition-colors">
                                     Dashboard
@@ -111,7 +111,7 @@
                                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-merapiText-primary hover:bg-wukirsari-sage/60 hover:text-wukirsari-primary transition-colors">
                                     Beranda
                                 </a>
-                                <div class="border-t border-gray-100">
+                                <div class="border-t border-wukirsari-border">
                                     <form action="{{ route('logout') }}" method="POST"
                                           data-confirm-title="Keluar Sesi Administrator"
                                           data-confirm-message="Apakah Anda yakin ingin keluar dari akun Anda?"
@@ -130,16 +130,16 @@
                         <!-- Menu Khusus Wisatawan / User -->
                         <div class="relative shrink-0">
                             <button type="button" id="btnAuthUser" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-wukirsari-sage border border-wukirsari-border text-wukirsari-primary text-xs font-bold hover:bg-wukirsari-border/70 transition-all cursor-pointer whitespace-nowrap shrink-0 shadow-xs">
-                                <span class="w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center text-[10px] font-extrabold shrink-0">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</span>
+                                <span class="w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center text-xs font-extrabold shrink-0">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</span>
                                 <span class="max-w-[80px] xl:max-w-[110px] truncate">{{ Auth::user()->name }}</span>
                                 <svg class="w-3 h-3 text-wukirsari-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </button>
 
                             <div id="menuAuthUser" class="app-dropdown-menu hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-wukirsari-border py-0 overflow-hidden transition-all z-50">
                                 <div class="px-4 py-2.5 border-b border-wukirsari-border">
-                                    <p class="text-[10px] font-extrabold text-wukirsari-primary uppercase tracking-wider">Akun Wisatawan</p>
+                                    <p class="text-xs font-extrabold text-wukirsari-primary uppercase tracking-wider">Akun Wisatawan</p>
                                     <p class="text-xs font-bold text-merapiText-primary truncate mt-0.5">{{ Auth::user()->name }}</p>
-                                    <p class="text-[11px] text-merapiText-muted truncate">{{ Auth::user()->email }}</p>
+                                    <p class="text-xs text-merapiText-muted truncate">{{ Auth::user()->email }}</p>
                                 </div>
                                 <a href="{{ route('profile') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-merapiText-primary hover:bg-wukirsari-sage/60 hover:text-wukirsari-primary transition-colors">
                                     Profil & Tiket Saya
@@ -147,7 +147,7 @@
                                 <a href="{{ route('booking.create') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-merapiText-primary hover:bg-wukirsari-sage/60 hover:text-wukirsari-primary transition-colors">
                                     Booking Jeep Baru
                                 </a>
-                                <div class="border-t border-gray-100">
+                                <div class="border-t border-wukirsari-border">
                                     <form action="{{ route('logout') }}" method="POST"
                                           data-confirm-title="Keluar Sesi Akun"
                                           data-confirm-message="Apakah Anda yakin ingin keluar dari akun Anda?"
@@ -184,12 +184,12 @@
                         <svg class="w-4 h-4 fill-none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                     </a>
 
-                    <a href="{{ route('booking.create') }}" class="px-3.5 sm:px-4 py-1.5 rounded-full {{ request()->routeIs('home') ? 'bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-sm' : 'bg-wukirsari-primary hover:bg-wukirsari-hover text-white' }} border border-white/20 text-xs font-bold transition-all shrink-0 active:scale-95">
+                    <a href="{{ route('booking.create') }}" class="min-h-[40px] inline-flex items-center px-4 py-2 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-sm border border-white/20 text-xs font-bold transition-all shrink-0 active:scale-95">
                         Booking
                     </a>
 
                     <!-- Hamburger Button -->
-                    <button type="button" id="btnMobileMenuToggle" aria-label="Buka Menu Navigasi" class="p-2 rounded-xl border {{ request()->routeIs('home') ? 'border-white/25 text-white hover:bg-white/10' : 'border-wukirsari-border text-merapiText-primary hover:bg-wukirsari-sage/50' }} active:scale-95 transition-all cursor-pointer shrink-0">
+                    <button type="button" id="btnMobileMenuToggle" aria-label="Buka Menu Navigasi" class="w-10 h-10 inline-flex items-center justify-center rounded-xl border {{ request()->routeIs('home') ? 'border-white/25 text-white hover:bg-white/10' : 'border-wukirsari-border text-merapiText-primary hover:bg-wukirsari-sage/50' }} active:scale-95 transition-all cursor-pointer shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
@@ -215,7 +215,7 @@
                     </div>
                     <div>
                         <span class="block font-display font-bold text-sm text-merapiText-primary leading-tight">JEEP WUKIRSARI</span>
-                        <span class="block text-[10px] text-merapiText-secondary uppercase tracking-wider">Adventure Tour</span>
+                        <span class="block text-xs text-merapiText-secondary uppercase tracking-wider">Adventure Tour</span>
                     </div>
                 </div>
                 <button type="button" id="btnMobileMenuClose" aria-label="Tutup Menu" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-merapiText-secondary flex items-center justify-center transition-colors cursor-pointer">
@@ -235,9 +235,9 @@
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-1.5">
                                     <h4 class="text-xs font-bold text-merapiText-primary truncate">{{ Auth::user()->name }}</h4>
-                                    <span class="text-[9px] px-1.5 py-0.5 rounded bg-wukirsari-primary text-white font-extrabold uppercase tracking-wider">Admin</span>
+                                    <span class="text-xs px-1.5 py-0.5 rounded bg-wukirsari-primary text-white font-extrabold uppercase tracking-wider">Admin</span>
                                 </div>
-                                <p class="text-[11px] text-merapiText-muted truncate">{{ Auth::user()->email }}</p>
+                                <p class="text-xs text-merapiText-muted truncate">{{ Auth::user()->email }}</p>
                             </div>
                         </div>
                         <div class="grid grid-cols-2 gap-2 pt-1">
@@ -261,9 +261,9 @@
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-1.5">
                                     <h4 class="text-xs font-bold text-merapiText-primary truncate">{{ Auth::user()->name }}</h4>
-                                    <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-700 text-white font-extrabold uppercase tracking-wider">User</span>
+                                    <span class="text-xs px-1.5 py-0.5 rounded bg-emerald-700 text-white font-extrabold uppercase tracking-wider">User</span>
                                 </div>
-                                <p class="text-[11px] text-merapiText-muted truncate">{{ Auth::user()->email }}</p>
+                                <p class="text-xs text-merapiText-muted truncate">{{ Auth::user()->email }}</p>
                             </div>
                         </div>
                         <div class="grid grid-cols-2 gap-2 pt-1">
@@ -281,7 +281,7 @@
                     @endif
                 @else
                     <div class="space-y-2">
-                        <p class="text-[11px] font-bold text-merapiText-muted uppercase tracking-wider">Akses Akun</p>
+                        <p class="text-xs font-bold text-merapiText-muted uppercase tracking-wider">Akses Akun</p>
                         <div class="grid grid-cols-2 gap-2">
                             <a href="{{ route('login') }}" class="px-3 py-2.5 rounded-xl bg-wukirsari-primary text-white text-xs font-bold text-center shadow-xs transition-colors">
                                 Masuk Akun
@@ -333,7 +333,7 @@
                 <span>Bantuan CS WhatsApp</span>
             </a>
 
-            <p class="text-[11px] text-center text-merapiText-muted pt-1">
+            <p class="text-xs text-center text-merapiText-muted pt-1">
                 Basecamp Jeep Wukirsari • Siaga 24 Jam
             </p>
         </div>
@@ -410,7 +410,7 @@
                             <span class="block font-display font-extrabold text-base sm:text-lg text-white tracking-tight leading-none">
                                 JEEP WUKIRSARI
                             </span>
-                            <span class="block text-[10px] sm:text-[11px] font-semibold text-emerald-300 uppercase tracking-widest mt-1">
+                            <span class="block text-xs text-xs font-semibold text-emerald-300 uppercase tracking-widest mt-1">
                                 ADVENTURE TOUR
                             </span>
                         </div>
@@ -495,7 +495,7 @@
 
                     <!-- Social Media Pills -->
                     <div class="pt-2">
-                        <span class="block text-[11px] font-semibold text-white/50 uppercase tracking-wider mb-2.5">IKUTI MEDIA SOSIAL</span>
+                        <span class="block text-xs font-semibold text-white/50 uppercase tracking-wider mb-2.5">IKUTI MEDIA SOSIAL</span>
                         <div class="flex items-center gap-2.5">
                             <!-- Instagram -->
                             <a href="https://www.instagram.com/jeep_wukirsari?rpxt=Z3puazN5aDMwNm5s" target="_blank" class="w-10 h-10 rounded-2xl bg-white/5 hover:bg-emerald-500 hover:text-white border border-white/10 flex items-center justify-center text-white/80 transition-all hover:-translate-y-1 shadow-sm" title="Instagram">
@@ -580,7 +580,7 @@
             </div>
             <div class="flex-1 min-w-0 pt-0.5">
                 <p class="text-xs font-bold text-merapiText-primary font-display">Terjadi Kesalahan Pengisian</p>
-                <ul class="text-[11px] text-rose-600 mt-1 space-y-0.5 list-disc list-inside">
+                <ul class="text-xs text-rose-600 mt-1 space-y-0.5 list-disc list-inside">
                     @foreach($errors->all() as $err)
                     <li>{{ $err }}</li>
                     @endforeach
@@ -640,7 +640,7 @@
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <label class="block text-xs font-semibold text-merapiText-primary">Komentar / Pengalaman *</label>
-                        <span id="editCharCounter" class="text-[11px] text-merapiText-muted font-mono tabular-nums">0 / 1000</span>
+                        <span id="editCharCounter" class="text-xs text-merapiText-muted font-display tabular-nums tracking-wide tabular-nums">0 / 1000</span>
                     </div>
                     <textarea name="comment" id="editCommentTextarea" rows="4" required minlength="3" maxlength="1000" oninput="updateEditCharCount(this)" placeholder="Ceritakan pengalaman seru Anda..." class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary"></textarea>
                 </div>

@@ -109,7 +109,7 @@
                                 <!-- Moving Laser Line -->
                                 <div class="laser-line absolute left-2 right-2 h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_12px_#10B981]"></div>
                                 
-                                <span class="text-[11px] font-bold text-white/70 tracking-wider uppercase mt-40 drop-shadow">Posisikan QR Code di sini</span>
+                                <span class="text-xs font-bold text-white/70 tracking-wider uppercase mt-40 drop-shadow">Posisikan QR Code di sini</span>
                             </div>
                         </div>
 
@@ -178,7 +178,7 @@
                             </div>
                             <div>
                                 <h3 class="text-sm font-black text-slate-800 tracking-tight font-display">Input Manual Kode E-Tiket</h3>
-                                <p class="text-[11px] text-slate-500">Alternatif jika kamera terkendala atau QR code buram</p>
+                                <p class="text-xs text-slate-500">Alternatif jika kamera terkendala atau QR code buram</p>
                             </div>
                         </div>
 
@@ -192,7 +192,7 @@
                                         type="text" 
                                         id="manualInputCode" 
                                         placeholder="Contoh: WKR-2026-0001 / WKR-QR-..." 
-                                        class="w-full text-xs font-mono uppercase bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all font-semibold"
+                                        class="w-full text-xs font-display tabular-nums tracking-wide uppercase bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all font-semibold"
                                         required
                                     >
                                     <button 
@@ -225,19 +225,19 @@
                         </div>
                         <ul class="text-xs text-white/80 space-y-2.5 leading-relaxed font-normal tabular-nums">
                             <li class="flex items-start gap-2">
-                                <span class="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">1</span>
+                                <span class="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
                                 <span>Arahkan kamera ke QR Code e-tiket di HP pelanggan saat tiba di basecamp.</span>
                             </li>
                             <li class="flex items-start gap-2">
-                                <span class="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">2</span>
+                                <span class="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
                                 <span>Periksa nominal <strong>Sisa Pelunasan</strong> pada pop-up konfirmasi.</span>
                             </li>
                             <li class="flex items-start gap-2">
-                                <span class="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">3</span>
+                                <span class="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
                                 <span>Terima uang tunai atau cek mutasi transfer kasir, lalu klik <strong>"Ya, Pelunasan Diterima"</strong>.</span>
                             </li>
                             <li class="flex items-start gap-2">
-                                <span class="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">4</span>
+                                <span class="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">4</span>
                                 <span>Sistem otomatis mengubah status menjadi <strong>LUNAS</strong> dan menugaskan Driver & Jeep.</span>
                             </li>
                         </ul>
@@ -266,7 +266,7 @@
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs text-slate-600">
-                        <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                        <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
                             <tr>
                                 <th class="py-3 px-4">Waktu</th>
                                 <th class="py-3 px-4">Kode Booking</th>
@@ -287,7 +287,7 @@
                                     <td class="py-3.5 px-4 text-slate-500 whitespace-nowrap">
                                         {{ $st->created_at ? $st->created_at->format('d/m/Y H:i') : '-' }}
                                     </td>
-                                    <td class="py-3.5 px-4 font-mono font-bold text-slate-900 whitespace-nowrap">
+                                    <td class="py-3.5 px-4 font-display tabular-nums tracking-wide font-bold text-slate-900 whitespace-nowrap">
                                         {{ $b?->booking_code ?? '-' }}
                                     </td>
                                     <td class="py-3.5 px-4 font-semibold text-slate-900">
@@ -300,12 +300,12 @@
                                         Rp {{ number_format($st->gross_amount, 0, ',', '.') }}
                                     </td>
                                     <td class="py-3.5 px-4">
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-700">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-700">
                                             {{ $st->payment_method ?? ($st->payment_type === 'TRANSFER_BASECAMP' ? 'Transfer Bank' : 'Tunai Loket') }}
                                         </span>
                                     </td>
                                     <td class="py-3.5 px-4">
-                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
                                             <svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                                             LUNAS
                                         </span>
@@ -350,8 +350,8 @@
                 <div class="px-6 py-5 bg-gradient-to-r from-wukirsari-dark to-wukirsari-primary text-white flex items-center justify-between">
                     <div>
                         <div class="flex items-center gap-2">
-                            <span class="text-xs font-bold text-emerald-300 font-mono tracking-wider uppercase">Verifikasi E-Tiket</span>
-                            <span id="modalStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase"></span>
+                            <span class="text-xs font-bold text-emerald-300 font-display tabular-nums tracking-wide tracking-wider uppercase">Verifikasi E-Tiket</span>
+                            <span id="modalStatusBadge" class="px-2 py-0.5 rounded-full text-xs font-extrabold uppercase"></span>
                         </div>
                         <h3 class="text-lg font-black font-display text-white mt-0.5" id="modalBookingCode"></h3>
                     </div>
@@ -366,16 +366,16 @@
                     <!-- Customer Info Section -->
                     <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2.5">
                         <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Informasi Pelanggan</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Informasi Pelanggan</span>
                             <span id="modalTripDate" class="text-xs font-bold text-slate-700 bg-white px-2 py-0.5 rounded-md border border-slate-200"></span>
                         </div>
                         <div class="grid grid-cols-2 gap-2 text-xs">
                             <div>
-                                <span class="text-slate-400 text-[11px] block">Nama Pelanggan:</span>
+                                <span class="text-slate-400 text-xs block">Nama Pelanggan:</span>
                                 <strong id="modalCustomerName" class="text-slate-900 text-sm"></strong>
                             </div>
                             <div>
-                                <span class="text-slate-400 text-[11px] block">No. WhatsApp:</span>
+                                <span class="text-slate-400 text-xs block">No. WhatsApp:</span>
                                 <a id="modalCustomerPhoneLink" href="#" target="_blank" class="text-emerald-700 font-bold hover:underline inline-flex items-center gap-1">
                                     <span id="modalCustomerPhone"></span>
                                     <svg class="w-3 h-3 text-emerald-600" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.652c1.746.951 3.71 1.452 5.711 1.453h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
@@ -383,11 +383,11 @@
                             </div>
                             <div class="col-span-2 pt-1 border-t border-slate-200/60 flex items-center justify-between">
                                 <div>
-                                    <span class="text-slate-400 text-[11px] block">Paket Wisata:</span>
+                                    <span class="text-slate-400 text-xs block">Paket Wisata:</span>
                                     <strong id="modalPackageName" class="text-slate-900"></strong>
                                 </div>
                                 <div class="text-right">
-                                    <span class="text-slate-400 text-[11px] block">Sesi Jam:</span>
+                                    <span class="text-slate-400 text-xs block">Sesi Jam:</span>
                                     <span id="modalTimeSlot" class="font-bold text-slate-800"></span>
                                 </div>
                             </div>
@@ -400,7 +400,7 @@
 
                     <!-- Payment Breakdown Card -->
                     <div class="bg-emerald-50/60 rounded-2xl p-4 border border-emerald-200/80 space-y-3">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block">Rincian Pembayaran</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block">Rincian Pembayaran</span>
                         
                         <div class="space-y-1.5 text-xs">
                             <div class="flex items-center justify-between text-slate-600">
@@ -417,7 +417,7 @@
                         <div id="remainingBox" class="pt-3 border-t border-emerald-200/80 flex items-center justify-between">
                             <div>
                                 <span class="text-xs font-bold text-slate-700 uppercase tracking-wide block">Sisa Pelunasan:</span>
-                                <span class="text-[11px] text-slate-500">Wajib dibayar saat tiba di loket</span>
+                                <span class="text-xs text-slate-500">Wajib dibayar saat tiba di loket</span>
                             </div>
                             <div class="text-right">
                                 <span id="modalRemainingAmount" class="text-2xl font-black text-emerald-800 font-display"></span>
@@ -437,7 +437,7 @@
                                         <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
                                     </div>
                                 </div>
-                                <span class="text-[10px] text-slate-500 leading-tight">Uang fisik diterima langsung oleh kasir loket basecamp</span>
+                                <span class="text-xs text-slate-500 leading-tight">Uang fisik diterima langsung oleh kasir loket basecamp</span>
                             </label>
 
                             <label class="relative flex flex-col p-3 rounded-xl border-2 border-slate-200 bg-white cursor-pointer transition-all hover:bg-slate-50" id="labelMethodTransfer">
@@ -448,7 +448,7 @@
                                         <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
                                     </div>
                                 </div>
-                                <span class="text-[10px] text-slate-500 leading-tight">Transfer ke rekening kas Paguyuban (BPD DIY) / QRIS</span>
+                                <span class="text-xs text-slate-500 leading-tight">Transfer ke rekening kas Paguyuban (BPD DIY) / QRIS</span>
                             </label>
                         </div>
 
@@ -469,7 +469,7 @@
                         </div>
                         <h4 class="text-sm font-black text-emerald-900">Booking Sudah Berstatus LUNAS</h4>
                         <p class="text-xs text-emerald-800 mt-1">E-Tiket ini valid dan seluruh tagihan telah dilunasi sebelumnya. Pelanggan dapat langsung diarahkan ke antrean keberangkatan Jeep.</p>
-                        <div id="settleInfoDetails" class="text-[11px] text-emerald-700 font-semibold mt-2 pt-2 border-t border-emerald-200"></div>
+                        <div id="settleInfoDetails" class="text-xs text-emerald-700 font-semibold mt-2 pt-2 border-t border-emerald-200"></div>
                     </div>
 
                     <!-- Cancelled or Pending Box -->
@@ -771,14 +771,14 @@
 
             if (lookupResponse.code === 'DP_PAID') {
                 // Siap Dilunasi
-                badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-400 text-amber-950';
+                badge.className = 'px-2 py-0.5 rounded-full text-xs font-extrabold uppercase bg-amber-400 text-amber-950';
                 badge.textContent = 'Uang Muka (DP 30%)';
                 settlementSection.classList.remove('hidden');
                 btnConfirm.classList.remove('hidden');
                 document.getElementById('btnConfirmText').textContent = `Ya, Pelunasan Diterima (${b.formatted_remaining})`;
             } else if (lookupResponse.code === 'FULL_PAID') {
                 // Sudah Lunas
-                badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-400 text-emerald-950';
+                badge.className = 'px-2 py-0.5 rounded-full text-xs font-extrabold uppercase bg-emerald-400 text-emerald-950';
                 badge.textContent = 'LUNAS (100%)';
                 alreadyPaidSection.classList.remove('hidden');
                 if (lookupResponse.settlement_info) {
@@ -788,7 +788,7 @@
                 }
             } else {
                 // Cancelled atau Pending
-                badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-rose-400 text-rose-950';
+                badge.className = 'px-2 py-0.5 rounded-full text-xs font-extrabold uppercase bg-rose-400 text-rose-950';
                 badge.textContent = b.booking_status;
                 warningSection.classList.remove('hidden');
                 document.getElementById('warningNoticeTitle').textContent = `Perhatian: Status ${b.booking_status}`;
@@ -861,7 +861,7 @@
                     showToast('success', 'Pelunasan Berhasil!', resData.message);
 
                     // Perbarui tampilan di modal menjadi LUNAS
-                    document.getElementById('modalStatusBadge').className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-400 text-emerald-950';
+                    document.getElementById('modalStatusBadge').className = 'px-2 py-0.5 rounded-full text-xs font-extrabold uppercase bg-emerald-400 text-emerald-950';
                     document.getElementById('modalStatusBadge').textContent = 'LUNAS (100%)';
                     document.getElementById('modalRemainingAmount').textContent = 'Rp 0';
                     document.getElementById('settlementActionSection').classList.add('hidden');
@@ -895,17 +895,17 @@
             tr.className = 'hover:bg-slate-50/70 transition-colors bg-emerald-50/40 animate-pulse';
             tr.innerHTML = `
                 <td class="py-3.5 px-4 text-slate-500 whitespace-nowrap">${data.paid_at}</td>
-                <td class="py-3.5 px-4 font-mono font-bold text-slate-900 whitespace-nowrap">#${data.booking_code}</td>
+                <td class="py-3.5 px-4 font-display tabular-nums tracking-wide font-bold text-slate-900 whitespace-nowrap">#${data.booking_code}</td>
                 <td class="py-3.5 px-4 font-semibold text-slate-900">${data.customer_name}</td>
                 <td class="py-3.5 px-4 text-slate-700">${data.package_name}</td>
                 <td class="py-3.5 px-4 font-bold text-emerald-700 whitespace-nowrap">${data.formatted_remaining_paid}</td>
                 <td class="py-3.5 px-4">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-700">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-700">
                         ${data.payment_method}
                     </span>
                 </td>
                 <td class="py-3.5 px-4">
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
                         <svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                         LUNAS
                     </span>

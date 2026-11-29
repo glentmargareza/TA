@@ -77,7 +77,7 @@
                            @if($isEmptyTab) aria-disabled="true" @endif
                            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs transition-all shrink-0 whitespace-nowrap {{ $isActive ? 'bg-white text-slate-900 shadow-2xs font-bold' : ($isEmptyTab ? 'opacity-65 text-slate-700 font-medium hover:opacity-90 hover:bg-white/40' : 'text-slate-700 font-semibold hover:text-slate-900 hover:bg-white/60') }}">
                             <span>{{ $tab['label'] }}</span>
-                            <span class="px-1.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums leading-none {{ $isActive ? 'bg-wukirsari-primary text-white' : ($isEmptyTab ? 'bg-slate-300/70 text-slate-700' : 'bg-slate-300/80 text-slate-800') }}">
+                            <span class="px-1.5 py-0.5 rounded-full text-xs font-bold tabular-nums leading-none {{ $isActive ? 'bg-wukirsari-primary text-white' : ($isEmptyTab ? 'bg-slate-300/70 text-slate-700' : 'bg-slate-300/80 text-slate-800') }}">
                                 {{ $tab['count'] }}
                             </span>
                         </a>

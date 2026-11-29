@@ -65,10 +65,10 @@
                             </div>
                             <div>
                                 <h3 class="text-sm sm:text-base font-bold text-slate-900 font-display">Profil Administrator</h3>
-                                <p class="text-[11px] sm:text-xs text-slate-500">Kelola identitas akun dan kontak admin yang bertugas.</p>
+                                <p class="text-xs sm:text-xs text-slate-500">Kelola identitas akun dan kontak admin yang bertugas.</p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold bg-emerald-100 text-emerald-800 self-start sm:self-auto">
+                        <span class="px-2.5 py-0.5 sm:py-1 rounded-full text-xs text-xs font-bold bg-emerald-100 text-emerald-800 self-start sm:self-auto">
                             Role: Admin Paguyuban
                         </span>
                     </div>
@@ -83,7 +83,7 @@
                             </div>
                             <div class="min-w-0">
                                 <h4 class="font-bold text-slate-900 text-xs sm:text-sm truncate">{{ $user->name ?? 'Admin Loket' }}</h4>
-                                <p class="text-[11px] sm:text-xs text-slate-500 truncate">{{ $user->email }}</p>
+                                <p class="text-xs sm:text-xs text-slate-500 truncate">{{ $user->email }}</p>
                             </div>
                         </div>
 
@@ -127,7 +127,7 @@
                             </div>
                             <div>
                                 <h3 class="text-sm sm:text-base font-bold text-slate-900 font-display">Ganti Kata Sandi</h3>
-                                <p class="text-[11px] sm:text-xs text-slate-500">Perbarui kata sandi secara berkala untuk menjaga keamanan akun admin.</p>
+                                <p class="text-xs sm:text-xs text-slate-500">Perbarui kata sandi secara berkala untuk menjaga keamanan akun admin.</p>
                             </div>
                         </div>
                     </div>
@@ -167,7 +167,7 @@
                 <div class="bg-rose-50/60 rounded-2xl border border-rose-200/70 p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                     <div>
                         <h4 class="font-bold text-rose-950 text-xs sm:text-sm">Keluar Sesi Administrator</h4>
-                        <p class="text-[11px] sm:text-xs text-rose-700 mt-0.5">Akhiri sesi login saat ini dan amankan akun loket Anda.</p>
+                        <p class="text-xs sm:text-xs text-rose-700 mt-0.5">Akhiri sesi login saat ini dan amankan akun loket Anda.</p>
                     </div>
                     <form action="{{ route('logout') }}" method="POST"
                           data-confirm-title="Keluar Sesi Administrator"
@@ -198,7 +198,7 @@
                             </div>
                             <div>
                                 <h3 class="text-sm sm:text-base font-bold text-slate-900 font-display">Identitas Usaha & Basecamp</h3>
-                                <p class="text-[11px] sm:text-xs text-slate-500">Informasi nama paguyuban, alamat titik kumpul, jam buka, dan kontak WhatsApp resmi.</p>
+                                <p class="text-xs sm:text-xs text-slate-500">Informasi nama paguyuban, alamat titik kumpul, jam buka, dan kontak WhatsApp resmi.</p>
                             </div>
                         </div>
                     </div>
@@ -267,9 +267,9 @@
                         <div class="p-4 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-slate-50/50">
                             <div>
                                 <h3 class="text-sm sm:text-base font-bold text-slate-900 font-display">Background Utama Beranda (Slide 01)</h3>
-                                <p class="text-[11px] sm:text-xs text-slate-500">Foto utama yang pertama kali dilihat wisatawan saat membuka website.</p>
+                                <p class="text-xs sm:text-xs text-slate-500">Foto utama yang pertama kali dilihat wisatawan saat membuka website.</p>
                             </div>
-                            <span class="px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] font-bold self-start sm:self-auto {{ !empty($basecamp['hero_background']) ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-emerald-50 text-emerald-800 border border-emerald-200' }}">
+                            <span class="px-2.5 py-0.5 sm:py-1 rounded-full text-xs font-bold self-start sm:self-auto {{ !empty($basecamp['hero_background']) ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-emerald-50 text-emerald-800 border border-emerald-200' }}">
                                 {{ !empty($basecamp['hero_background']) ? 'Foto Kustom Aktif' : 'Foto Default' }}
                             </span>
                         </div>
@@ -283,7 +283,7 @@
                                      class="w-full h-full object-cover object-center filter brightness-90 transition-all duration-300">
                                 
                                 <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-transparent flex flex-col justify-end p-4 sm:p-6 text-white pointer-events-none">
-                                    <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-emerald-400">Pratinjau Tampilan Beranda</span>
+                                    <span class="text-xs text-xs font-bold uppercase tracking-wider text-emerald-400">Pratinjau Tampilan Beranda</span>
                                     <h5 class="text-sm sm:text-xl font-extrabold font-display leading-snug drop-shadow-md max-w-xl line-clamp-2">
                                         {{ $basecamp['hero_headline'] ?? 'Jelajahi Keindahan Alam Merapi Bersama Jeep Wukirsari' }}
                                     </h5>
@@ -302,12 +302,12 @@
                                     Batal File
                                 </button>
                             </div>
-                            <p id="label_hero_bg_filename" class="text-[11px] text-slate-500">Format didukung: JPG, PNG, WEBP (Maksimal 5 MB)</p>
+                            <p id="label_hero_bg_filename" class="text-xs text-slate-500">Format didukung: JPG, PNG, WEBP (Maksimal 5 MB)</p>
 
                             <!-- Optional Online URL -->
                             <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-3">
                                 <div class="flex-1 w-full">
-                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Atau gunakan URL Gambar Online (Opsional):</label>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Atau gunakan URL Gambar Online (Opsional):</label>
                                     <input type="url" name="hero_background" id="input_hero_bg_url" value="{{ old('hero_background', $basecamp['hero_background'] ?? '') }}" placeholder="https://images.unsplash.com/..." oninput="previewHeroBgUrl(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                                 </div>
                                 
@@ -327,7 +327,7 @@
                     <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
                         <div class="p-4 sm:p-6 border-b border-slate-100 bg-slate-50/50">
                             <h3 class="text-sm sm:text-base font-bold text-slate-900 font-display">Slide Foto Destinasi Tambahan (02 &ndash; 05)</h3>
-                            <p class="text-[11px] sm:text-xs text-slate-500">Foto yang berganti otomatis saat slider beranda berjalan.</p>
+                            <p class="text-xs sm:text-xs text-slate-500">Foto yang berganti otomatis saat slider beranda berjalan.</p>
                         </div>
 
                         <div class="p-4 sm:p-6">
@@ -348,8 +348,8 @@
                                     @endphp
                                     <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5">
                                         <div class="flex items-center justify-between">
-                                            <span class="px-2 py-0.5 rounded-lg bg-emerald-800 text-white font-extrabold text-[10px] sm:text-[11px]">Slide {{ $cfg['num'] }}</span>
-                                            <span class="text-[11px] sm:text-xs font-semibold text-slate-600">{{ $cfg['default_loc'] }}</span>
+                                            <span class="px-2 py-0.5 rounded-lg bg-emerald-800 text-white font-extrabold text-xs text-xs">Slide {{ $cfg['num'] }}</span>
+                                            <span class="text-xs sm:text-xs font-semibold text-slate-600">{{ $cfg['default_loc'] }}</span>
                                         </div>
 
                                         <div class="flex items-center gap-3">
@@ -357,22 +357,22 @@
                                                 <img id="preview_slide_{{ $idx }}" src="{{ $slideSrc }}" alt="Slide {{ $cfg['num'] }}" class="w-full h-full object-cover">
                                             </div>
                                             <div class="flex-1 min-w-0 space-y-1.5">
-                                                <label for="input_slide_{{ $idx }}_file" class="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white rounded-lg text-[11px] font-bold cursor-pointer transition">
+                                                <label for="input_slide_{{ $idx }}_file" class="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white rounded-lg text-xs font-bold cursor-pointer transition">
                                                     <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                                                     <span>Ganti Foto</span>
                                                 </label>
                                                 <input type="file" id="input_slide_{{ $idx }}_file" name="hero_slide_{{ $idx }}_file" accept="image/png, image/jpeg, image/jpg, image/webp" class="hidden" data-slide-index="{{ $idx }}" onchange="previewExtraSlideFile(this)">
-                                                <p id="label_slide_{{ $idx }}_name" class="text-[10px] text-slate-500 truncate">Pilih foto dari device</p>
+                                                <p id="label_slide_{{ $idx }}_name" class="text-xs text-slate-500 truncate">Pilih foto dari device</p>
                                             </div>
                                         </div>
 
                                         <div>
-                                            <input type="url" name="hero_slide_{{ $idx }}" id="input_slide_{{ $idx }}_url" value="{{ old("hero_slide_{$idx}", $slideVal ?? '') }}" placeholder="Atau URL Online: https://..." data-slide-index="{{ $idx }}" oninput="previewExtraSlideUrl(this)" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                            <input type="url" name="hero_slide_{{ $idx }}" id="input_slide_{{ $idx }}_url" value="{{ old("hero_slide_{$idx}", $slideVal ?? '') }}" placeholder="Atau URL Online: https://..." data-slide-index="{{ $idx }}" oninput="previewExtraSlideUrl(this)" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
                                         </div>
 
                                         @if(!empty($slideVal))
                                         <div class="pt-0.5">
-                                            <label class="inline-flex items-center gap-1 text-[11px] text-rose-600 hover:text-rose-700 font-semibold cursor-pointer">
+                                            <label class="inline-flex items-center gap-1 text-xs text-rose-600 hover:text-rose-700 font-semibold cursor-pointer">
                                                 <input type="checkbox" name="reset_hero_slide_{{ $idx }}" value="1" class="rounded text-rose-600 focus:ring-rose-500">
                                                 <span>Kembalikan default</span>
                                             </label>
@@ -399,7 +399,7 @@
                     <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
                         <div class="p-4 sm:p-6 border-b border-slate-100 bg-slate-50/50">
                             <h3 class="text-sm sm:text-base font-bold text-slate-900 font-display">Galeri 5 Foto Momen Petualangan</h3>
-                            <p class="text-[11px] sm:text-xs text-slate-500">Foto dokumentasi wisata yang tampil pada bagian "Jelajahi Momen Indah Bersama Kami".</p>
+                            <p class="text-xs sm:text-xs text-slate-500">Foto dokumentasi wisata yang tampil pada bagian "Jelajahi Momen Indah Bersama Kami".</p>
                         </div>
 
                         <div class="p-4 sm:p-6 space-y-4 sm:space-y-5">
@@ -425,8 +425,8 @@
                                 @endphp
                                 <div class="p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5">
                                     <div class="flex items-center justify-between">
-                                        <span class="px-2 py-0.5 rounded-lg bg-emerald-800 text-white font-extrabold text-[10px]">Foto 0{{ $i }}</span>
-                                        <span class="text-[10px] font-bold {{ $isCustom ? 'text-amber-700' : 'text-slate-400' }}">
+                                        <span class="px-2 py-0.5 rounded-lg bg-emerald-800 text-white font-extrabold text-xs">Foto 0{{ $i }}</span>
+                                        <span class="text-xs font-bold {{ $isCustom ? 'text-amber-700' : 'text-slate-400' }}">
                                             {{ $isCustom ? 'Kustom' : 'Default' }}
                                         </span>
                                     </div>
@@ -441,7 +441,7 @@
                                             <span>Upload Foto</span>
                                         </label>
                                         <input type="file" id="input_gallery_{{ $i }}_file" name="gallery_image_{{ $i }}_file" accept="image/png, image/jpeg, image/jpg, image/webp" class="hidden" data-gallery-index="{{ $i }}" onchange="previewGalleryFile(this)">
-                                        <p id="label_gallery_{{ $i }}_filename" class="text-[10px] text-slate-500 truncate text-center">JPG, PNG, WEBP</p>
+                                        <p id="label_gallery_{{ $i }}_filename" class="text-xs text-slate-500 truncate text-center">JPG, PNG, WEBP</p>
                                     </div>
 
                                     <div>
@@ -450,7 +450,7 @@
 
                                     @if($isCustom)
                                     <div class="pt-0.5">
-                                        <label class="inline-flex items-center gap-1 text-[10px] text-rose-600 font-semibold cursor-pointer">
+                                        <label class="inline-flex items-center gap-1 text-xs text-rose-600 font-semibold cursor-pointer">
                                             <input type="checkbox" name="reset_gallery_{{ $i }}" value="1" data-gallery-index="{{ $i }}" onchange="toggleResetGallery(this)" class="rounded text-rose-600 focus:ring-rose-500">
                                             <span>Kembalikan default</span>
                                         </label>
@@ -484,7 +484,7 @@
                             </div>
                             <div>
                                 <h3 class="text-sm sm:text-base font-bold text-slate-900 font-display">Ketentuan Operasional & Kebijakan Trip</h3>
-                                <p class="text-[11px] sm:text-xs text-slate-500">Atur batas muatan penumpang, minimal pembayaran DP, dan kebijakan pembatalan.</p>
+                                <p class="text-xs sm:text-xs text-slate-500">Atur batas muatan penumpang, minimal pembayaran DP, dan kebijakan pembatalan.</p>
                             </div>
                         </div>
                     </div>
@@ -500,7 +500,7 @@
                                 </div>
                                 <div>
                                     <h4 class="font-bold text-slate-900 text-xs sm:text-sm">Maksimal Kapasitas Penumpang per Jeep</h4>
-                                    <p class="text-[11px] text-slate-600 mt-0.5">Standar resmi keselamatan off-road lereng Merapi.</p>
+                                    <p class="text-xs text-slate-600 mt-0.5">Standar resmi keselamatan off-road lereng Merapi.</p>
                                 </div>
                             </div>
                             <span class="px-3 py-1 rounded-xl bg-emerald-800 text-white font-black text-xs font-display shrink-0 shadow-2xs self-start sm:self-auto">
@@ -556,10 +556,10 @@
                             </div>
                             <div>
                                 <h3 class="text-sm sm:text-base font-bold text-slate-900 font-display">Metode & Kanal Pembayaran</h3>
-                                <p class="text-[11px] sm:text-xs text-slate-500">Konfigurasi rekening kasir, QRIS loket, dan payment gateway.</p>
+                                <p class="text-xs sm:text-xs text-slate-500">Konfigurasi rekening kasir, QRIS loket, dan payment gateway.</p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold bg-emerald-100 text-emerald-800 flex items-center gap-1.5 self-start sm:self-auto">
+                        <span class="px-2.5 py-1 rounded-full text-xs text-xs font-bold bg-emerald-100 text-emerald-800 flex items-center gap-1.5 self-start sm:self-auto">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
                             <span>Payment Gateway Terhubung</span>
                         </span>
@@ -594,12 +594,12 @@
                                 </div>
                                 <div>
                                     <span class="font-bold text-slate-800 text-xs block">Google Places & Maps API</span>
-                                    <span class="text-slate-500 text-[11px]">
+                                    <span class="text-slate-500 text-xs">
                                         {{ $hasGoogleKey ? 'Places API (New) & Geocoding terhubung.' : 'Google Places belum aktif, menggunakan fallback gratis Photon & OpenStreetMap.' }}
                                     </span>
                                 </div>
                             </div>
-                            <span class="px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] font-bold self-start sm:self-auto shrink-0 {{ $hasGoogleKey ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900 border border-amber-300' }}">
+                            <span class="px-2.5 py-0.5 sm:py-1 rounded-full text-xs font-bold self-start sm:self-auto shrink-0 {{ $hasGoogleKey ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900 border border-amber-300' }}">
                                 {{ $hasGoogleKey ? 'Aktif' : 'Fallback OSM' }}
                             </span>
                         </div>
@@ -622,7 +622,7 @@
                             </div>
                             <div>
                                 <h3 class="text-sm sm:text-base font-bold text-slate-900 font-display">Pemberitahuan & Notifikasi Sistem</h3>
-                                <p class="text-[11px] sm:text-xs text-slate-500">Atur jenis notifikasi yang ingin dicatat ke linimasa dan dikirimkan ke wisatawan.</p>
+                                <p class="text-xs sm:text-xs text-slate-500">Atur jenis notifikasi yang ingin dicatat ke linimasa dan dikirimkan ke wisatawan.</p>
                             </div>
                         </div>
                     </div>
@@ -640,7 +640,7 @@
                                     </div>
                                     <div class="min-w-0">
                                         <span class="font-bold text-slate-900 text-xs block truncate">Notifikasi Pesanan Tiket Baru</span>
-                                        <span class="text-[11px] text-slate-500 block line-clamp-1">Pemberitahuan otomatis saat wisatawan memesan trip.</span>
+                                        <span class="text-xs text-slate-500 block line-clamp-1">Pemberitahuan otomatis saat wisatawan memesan trip.</span>
                                     </div>
                                 </div>
                                 <input type="checkbox" name="notify_booking_new" value="1" {{ ($basecamp['notify_booking_new'] ?? true) ? 'checked' : '' }} class="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500 shrink-0">
@@ -654,7 +654,7 @@
                                     </div>
                                     <div class="min-w-0">
                                         <span class="font-bold text-slate-900 text-xs block truncate">Notifikasi Pembayaran Masuk</span>
-                                        <span class="text-[11px] text-slate-500 block line-clamp-1">Pemberitahuan saat DP atau pelunasan berhasil diverifikasi.</span>
+                                        <span class="text-xs text-slate-500 block line-clamp-1">Pemberitahuan saat DP atau pelunasan berhasil diverifikasi.</span>
                                     </div>
                                 </div>
                                 <input type="checkbox" name="notify_payment_success" value="1" {{ ($basecamp['notify_payment_success'] ?? true) ? 'checked' : '' }} class="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500 shrink-0">
@@ -668,7 +668,7 @@
                                     </div>
                                     <div class="min-w-0">
                                         <span class="font-bold text-slate-900 text-xs block truncate">Notifikasi Pembatalan Tiket</span>
-                                        <span class="text-[11px] text-slate-500 block line-clamp-1">Pemberitahuan saat booking dibatalkan dan kuota jeep dikembalikan.</span>
+                                        <span class="text-xs text-slate-500 block line-clamp-1">Pemberitahuan saat booking dibatalkan dan kuota jeep dikembalikan.</span>
                                     </div>
                                 </div>
                                 <input type="checkbox" name="notify_cancellation" value="1" {{ ($basecamp['notify_cancellation'] ?? true) ? 'checked' : '' }} class="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500 shrink-0">
@@ -682,7 +682,7 @@
                                     </div>
                                     <div class="min-w-0">
                                         <span class="font-bold text-slate-900 text-xs block truncate">Integrasi WhatsApp Wisatawan</span>
-                                        <span class="text-[11px] text-slate-500 block line-clamp-1">Kirim tiket resmi & panduan titik kumpul via WA otomatis.</span>
+                                        <span class="text-xs text-slate-500 block line-clamp-1">Kirim tiket resmi & panduan titik kumpul via WA otomatis.</span>
                                     </div>
                                 </div>
                                 <input type="checkbox" name="notify_wa" value="1" {{ ($basecamp['notify_wa'] ?? true) ? 'checked' : '' }} class="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500 shrink-0">

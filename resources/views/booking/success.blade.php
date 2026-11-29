@@ -298,17 +298,17 @@
                 <div class="relative z-10 flex items-start justify-between">
                     <div>
                         <span class="block font-extrabold text-white text-base sm:text-lg leading-tight tracking-wide">JEEP WUKIRSARI</span>
-                        <span class="block text-[10px] text-white/70 font-medium uppercase tracking-widest">Adventure Tour</span>
+                        <span class="block text-xs text-white/70 font-medium uppercase tracking-widest">Adventure Tour</span>
                     </div>
                 </div>
 
                 {{-- Bottom area: Label & Status message --}}
                 <div class="relative z-10 mt-5">
                     @if($booking->booking_status === 'FULL_PAID')
-                        <span class="block text-[11px] font-semibold text-emerald-300 uppercase tracking-widest mb-0.5">E-TIKET WISATA RESMI</span>
+                        <span class="block text-xs font-semibold text-emerald-300 uppercase tracking-widest mb-0.5">E-TIKET WISATA RESMI</span>
                         <h2 class="text-xl sm:text-2xl font-extrabold text-white leading-tight">Selamat menikmati perjalanan Anda!</h2>
                     @else
-                        <span class="block text-[11px] font-semibold text-amber-300 uppercase tracking-widest mb-0.5">BUKTI RESERVASI (DP)</span>
+                        <span class="block text-xs font-semibold text-amber-300 uppercase tracking-widest mb-0.5">BUKTI RESERVASI (DP)</span>
                         <h2 class="text-xl sm:text-2xl font-extrabold text-white leading-tight">Uang Muka Terkonfirmasi</h2>
                     @endif
                 </div>
@@ -316,8 +316,8 @@
 
             {{-- ----- BOOKING CODE STRIP ----- --}}
             <div class="px-5 sm:px-7 py-3 sm:py-4 bg-[#F7F7F2] border-b border-[#E2EAE3]">
-                <span class="block text-[10px] font-semibold text-[#526054] uppercase tracking-widest mb-0.5">Kode Booking</span>
-                <span class="font-mono font-extrabold text-2xl sm:text-3xl text-[#19231A] tracking-wider">{{ $booking->booking_code }}</span>
+                <span class="block text-xs font-semibold text-[#526054] uppercase tracking-widest mb-0.5">Kode Booking</span>
+                <span class="font-display tabular-nums tracking-wide font-extrabold text-2xl sm:text-3xl text-[#19231A] tracking-wider">{{ $booking->booking_code }}</span>
             </div>
 
             {{-- ----- PERFORASI LINE 1 ----- --}}
@@ -337,7 +337,7 @@
                     @php $assignment = $booking->assignments->first(); @endphp
                     @if($assignment)
                     <div class="sm:col-span-2 p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200/80">
-                        <span class="block text-[11px] font-semibold text-emerald-800 uppercase tracking-wider">Armada &amp; Driver Paguyuban</span>
+                        <span class="block text-xs font-semibold text-emerald-800 uppercase tracking-wider">Armada &amp; Driver Paguyuban</span>
                         <div class="font-bold text-emerald-950 text-xs sm:text-sm mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                             <span>{{ $assignment->jeep?->model_name ?? 'Jeep Armada' }}</span>
                             <span class="text-emerald-400 font-normal">&bull;</span>
@@ -349,7 +349,7 @@
                     {{-- Nama Pemesan --}}
                     <div class="info-row-item">
                         <div class="min-w-0">
-                            <span class="block text-[10px] font-semibold text-[#7E8E81] uppercase tracking-wider">Nama Pemesan</span>
+                            <span class="block text-xs font-semibold text-[#7E8E81] uppercase tracking-wider">Nama Pemesan</span>
                             <span class="font-bold text-[#19231A] text-sm mt-0.5 block truncate">{{ $booking->customer_name }}</span>
                         </div>
                     </div>
@@ -357,7 +357,7 @@
                     {{-- Paket Wisata --}}
                     <div class="info-row-item">
                         <div class="min-w-0">
-                            <span class="block text-[10px] font-semibold text-[#7E8E81] uppercase tracking-wider">Paket Wisata</span>
+                            <span class="block text-xs font-semibold text-[#7E8E81] uppercase tracking-wider">Paket Wisata</span>
                             <span class="font-bold text-[#19231A] text-sm mt-0.5 block">Paket {{ $booking->package->name }}</span>
                         </div>
                     </div>
@@ -365,7 +365,7 @@
                     {{-- Tanggal Wisata --}}
                     <div class="info-row-item">
                         <div class="min-w-0">
-                            <span class="block text-[10px] font-semibold text-[#7E8E81] uppercase tracking-wider">Tanggal Wisata</span>
+                            <span class="block text-xs font-semibold text-[#7E8E81] uppercase tracking-wider">Tanggal Wisata</span>
                             <span class="font-bold text-[#19231A] text-sm mt-0.5 block tabular-nums">{{ $booking->trip_date->translatedFormat('d F Y') }}</span>
                         </div>
                     </div>
@@ -373,7 +373,7 @@
                     {{-- Jumlah Peserta --}}
                     <div class="info-row-item">
                         <div class="min-w-0">
-                            <span class="block text-[10px] font-semibold text-[#7E8E81] uppercase tracking-wider">Jumlah Peserta</span>
+                            <span class="block text-xs font-semibold text-[#7E8E81] uppercase tracking-wider">Jumlah Peserta</span>
                             <span class="font-bold text-[#19231A] text-sm mt-0.5 block tabular-nums">{{ $booking->passenger_count }} Orang</span>
                         </div>
                     </div>
@@ -381,7 +381,7 @@
                     {{-- Jumlah Jeep --}}
                     <div class="info-row-item">
                         <div class="min-w-0">
-                            <span class="block text-[10px] font-semibold text-[#7E8E81] uppercase tracking-wider">Jumlah Jeep</span>
+                            <span class="block text-xs font-semibold text-[#7E8E81] uppercase tracking-wider">Jumlah Jeep</span>
                             <span class="font-bold text-[#19231A] text-sm mt-0.5 block tabular-nums">{{ $booking->jeep_quantity }} Jeep</span>
                         </div>
                     </div>
@@ -389,7 +389,7 @@
                     {{-- Jenis Kedatangan --}}
                     <div class="info-row-item">
                         <div class="min-w-0">
-                            <span class="block text-[10px] font-semibold text-[#7E8E81] uppercase tracking-wider">Kedatangan</span>
+                            <span class="block text-xs font-semibold text-[#7E8E81] uppercase tracking-wider">Kedatangan</span>
                             <span class="font-bold text-[#19231A] text-sm mt-0.5 block">
                                 {{ $booking->arrival_type === 'self_drive' ? 'Datang Sendiri' : 'Jemputan Shuttle' }}
                             </span>
@@ -412,12 +412,12 @@
                         <span class="font-bold text-[#19231A] text-sm">Ringkasan Pembayaran</span>
                     </div>
                     @if($booking->booking_status === 'FULL_PAID')
-                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1E3F20] text-white text-[10px] font-bold tabular-nums">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1E3F20] text-white text-xs font-bold tabular-nums">
                         <svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                         LUNAS (100%)
                     </span>
                     @else
-                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
                         UANG MUKA TERVERIFIKASI (DP)
                     </span>
                     @endif
@@ -515,7 +515,7 @@
                 <div class="flex items-center justify-between p-3.5 rounded-2xl bg-[#F7F7F2] border border-[#E2EAE3]">
                     <div class="min-w-0">
                         <span class="font-bold text-[#19231A] text-xs block">Basecamp Jeep Wukirsari</span>
-                        <span class="text-[11px] text-[#526054] block truncate">Kapanewon Cangkringan, Sleman, D.I. Yogyakarta</span>
+                        <span class="text-xs text-[#526054] block truncate">Kapanewon Cangkringan, Sleman, D.I. Yogyakarta</span>
                     </div>
                     <a href="https://maps.app.goo.gl/hCfpPScNLVMCRwcj7"
                        target="_blank"

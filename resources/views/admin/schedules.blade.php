@@ -35,7 +35,7 @@
 
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs text-slate-700 min-w-[640px]">
-                    <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-[10px] border-b border-slate-200 select-none">
+                    <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-xs border-b border-slate-200 select-none">
                         <tr>
                             <th class="py-3.5 px-4 w-12 text-center">No</th>
                             <th class="py-3.5 px-4 text-center whitespace-nowrap">Aksi</th>
@@ -90,13 +90,13 @@
                                 <td class="py-3.5 px-5">
                                     <div class="space-y-0.5">
                                         <span class="font-bold text-slate-800 text-sm block leading-tight">{{ $slot->slot_label }}</span>
-                                        <span class="text-[11px] text-slate-400 font-medium block font-mono">ID Sesi: #{{ $slot->id }}</span>
+                                        <span class="text-xs text-slate-400 font-medium block font-display tabular-nums tracking-wide">ID Sesi: #{{ $slot->id }}</span>
                                     </div>
                                 </td>
 
                                 <!-- Rentang Waktu -->
                                 <td class="py-3.5 px-5 whitespace-nowrap">
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-bold text-xs font-mono">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-bold text-xs font-display tabular-nums tracking-wide">
                                         <x-icon name="clock" class="w-3.5 h-3.5 text-slate-400" />
                                         <span>{{ $startTimeFormatted }} &ndash; {{ $endTimeFormatted }} WIB</span>
                                     </span>
@@ -179,7 +179,7 @@
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">Maksimal Armada Jeep / Sesi <span class="text-rose-500">*</span></label>
                     <input type="number" name="max_jeeps" required min="1" max="50" value="10" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <span class="text-[10px] text-slate-400 mt-1 block">Batas kuota armada jeep yang dapat diberangkatkan bersamaan pada sesi ini.</span>
+                    <span class="text-xs text-slate-400 mt-1 block">Batas kuota armada jeep yang dapat diberangkatkan bersamaan pada sesi ini.</span>
                 </div>
 
                 <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100">

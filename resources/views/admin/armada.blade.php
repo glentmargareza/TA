@@ -34,7 +34,7 @@
                     <button type="button" id="quotaNext" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 inline-flex items-center justify-center cursor-pointer text-slate-700" aria-label="Tanggal Berikutnya">
                         <svg class="w-4 h-4 translate-x-px shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </button>
-                    <button type="button" id="quotaToday" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-bold text-slate-700 cursor-pointer">Hari Ini</button>
+                    <button type="button" id="quotaToday" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer">Hari Ini</button>
                 </div>
             </div>
             <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 tabular-nums" id="quotaGrid">
@@ -59,7 +59,7 @@
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
                                 <h4 class="text-sm font-extrabold text-slate-800 tracking-tight font-display">Daftar Driver yang Aktif</h4>
-                                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold font-mono tabular-nums">{{ $activeDriversCount }}</span>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold font-display tabular-nums tracking-wide tabular-nums">{{ $activeDriversCount }}</span>
                             </div>
                         </div>
 
@@ -74,7 +74,7 @@
                                         <span class="font-bold text-slate-900 text-xs sm:text-sm block capitalize truncate">
                                             {{ $d->full_name }}
                                         </span>
-                                        <span class="text-[11px] text-slate-400 block font-mono">
+                                        <span class="text-xs text-slate-400 block font-display tabular-nums tracking-wide">
                                             ID: #DRV-{{ str_pad($d->id, 2, '0', STR_PAD_LEFT) }} @if($d->license_number) &bull; {{ $d->license_number }} @endif
                                         </span>
                                     </div>
@@ -118,7 +118,7 @@
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
                                 <h4 class="text-sm font-extrabold text-slate-800 tracking-tight font-display">Daftar Driver yang Tidak Aktif</h4>
-                                <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold font-mono tabular-nums">{{ $inactiveDriversCount }}</span>
+                                <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs font-bold font-display tabular-nums tracking-wide tabular-nums">{{ $inactiveDriversCount }}</span>
                             </div>
                         </div>
 
@@ -133,7 +133,7 @@
                                         <span class="font-bold text-slate-700 text-xs sm:text-sm block capitalize truncate">
                                             {{ $d->full_name }}
                                         </span>
-                                        <span class="text-[11px] text-slate-400 block font-mono">
+                                        <span class="text-xs text-slate-400 block font-display tabular-nums tracking-wide">
                                             ID: #DRV-{{ str_pad($d->id, 2, '0', STR_PAD_LEFT) }} @if($d->license_number) &bull; {{ $d->license_number }} @endif
                                         </span>
                                     </div>
@@ -205,8 +205,8 @@
                         <label for="jeep_plate_number" class="block font-bold text-slate-700 mb-1.5 text-xs">
                             Nomor Armada / Plat (Urut dari 1) <span class="text-rose-500">*</span>
                         </label>
-                        <input type="text" name="plate_number" id="jeep_plate_number" value="{{ $nextJeepNo }}" oninput="syncJeepName()" placeholder="Contoh: {{ $nextJeepNo }}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 font-mono font-bold tracking-wider focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <span class="text-[10px] text-slate-400 mt-1 block">Otomatis urut mulai dari nomor 1.</span>
+                        <input type="text" name="plate_number" id="jeep_plate_number" value="{{ $nextJeepNo }}" oninput="syncJeepName()" placeholder="Contoh: {{ $nextJeepNo }}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 font-display tabular-nums tracking-wide font-bold tracking-wider focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <span class="text-xs text-slate-400 mt-1 block">Otomatis urut mulai dari nomor 1.</span>
                     </div>
 
                     <!-- 2. Nama Driver Baru (Ketik Manual) -->
@@ -215,7 +215,7 @@
                             Nama Lengkap Driver Baru <span class="text-rose-500">*</span>
                         </label>
                         <input type="text" name="driver_name" id="jeep_driver_name" required oninput="syncJeepName()" placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <span class="text-[10px] text-slate-400 mt-1 block">Nama driver yang diketik akan otomatis ditambahkan ke daftar driver paguyuban.</span>
+                        <span class="text-xs text-slate-400 mt-1 block">Nama driver yang diketik akan otomatis ditambahkan ke daftar driver paguyuban.</span>
                     </div>
 
                     <!-- 3. Nomor Telepon / WhatsApp Driver -->
@@ -232,7 +232,7 @@
                             Format Nama / Identitas Armada
                         </label>
                         <input type="text" name="model_name" id="jeep_model_name" value="Jeep #{{ $nextJeepNo }}" required placeholder="Contoh: Jeep #{{ $nextJeepNo }} (Nama Driver)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <span class="text-[10px] text-slate-400 mt-1 block">Otomatis terformat menjadi Jeep #{{ $nextJeepNo }} (Nama Driver).</span>
+                        <span class="text-xs text-slate-400 mt-1 block">Otomatis terformat menjadi Jeep #{{ $nextJeepNo }} (Nama Driver).</span>
                     </div>
 
                     <!-- 5. Status Awal -->
@@ -360,16 +360,16 @@
                             <div class="p-4 rounded-2xl border ${box} space-y-3 ${s.passed ? 'opacity-60' : ''}">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="font-bold text-sm text-slate-900">${esc(s.label)}</span>
-                                    ${s.passed ? '<span class="text-[10px] font-bold text-slate-500">Sudah lewat</span>'
-                                      : full ? '<span class="text-[10px] font-bold text-rose-600">PENUH</span>' : ''}
+                                    ${s.passed ? '<span class="text-xs font-bold text-slate-500">Sudah lewat</span>'
+                                      : full ? '<span class="text-xs font-bold text-rose-600">PENUH</span>' : ''}
                                 </div>
                                 <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
                                     <div class="h-full ${bar} transition-all" style="width:${pct}%"></div>
                                 </div>
                                 <div class="grid grid-cols-3 gap-2 text-center">
-                                    <div><span class="block text-lg font-extrabold text-slate-900">${max}</span><span class="text-[10px] text-slate-500">Kuota</span></div>
-                                    <div><span class="block text-lg font-extrabold text-amber-700">${booked}</span><span class="text-[10px] text-slate-500">Dipesan</span></div>
-                                    <div><span class="block text-lg font-extrabold ${full ? 'text-rose-600' : 'text-emerald-700'}">${sisa}</span><span class="text-[10px] text-slate-500">Sisa</span></div>
+                                    <div><span class="block text-lg font-extrabold text-slate-900">${max}</span><span class="text-xs text-slate-500">Kuota</span></div>
+                                    <div><span class="block text-lg font-extrabold text-amber-700">${booked}</span><span class="text-xs text-slate-500">Dipesan</span></div>
+                                    <div><span class="block text-lg font-extrabold ${full ? 'text-rose-600' : 'text-emerald-700'}">${sisa}</span><span class="text-xs text-slate-500">Sisa</span></div>
                                 </div>
                             </div>`;
                         }).join('') || '<div class="col-span-full text-xs text-slate-400">Tidak ada sesi.</div>';

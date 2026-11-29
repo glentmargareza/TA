@@ -22,7 +22,7 @@
 
             <!-- Filter Bintang (Radio Pills) -->
             <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 w-full md:w-auto text-xs no-scrollbar">
-                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1 shrink-0">Bintang:</span>
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1 shrink-0">Bintang:</span>
                 
                 <label class="cursor-pointer shrink-0">
                     <input type="radio" name="rating" value="" class="sr-only peer" {{ empty($rating) ? 'checked' : '' }}>
@@ -60,7 +60,7 @@
 
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs min-w-[680px]">
-                    <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-[10px] sm:text-[11px] border-b border-slate-200 select-none">
+                    <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-xs text-xs border-b border-slate-200 select-none">
                         <tr>
                             <th class="py-3 px-4 text-center whitespace-nowrap">Aksi</th>
                             <th class="py-3 px-4">Wisatawan</th>
@@ -105,7 +105,7 @@
                                     </div>
                                     <div>
                                         <span class="font-bold text-slate-800 block">{{ $rev->user->name ?? 'Wisatawan' }}</span>
-                                        <span class="text-[10px] text-slate-400 block">{{ $rev->city ?? 'Indonesia' }}</span>
+                                        <span class="text-xs text-slate-400 block">{{ $rev->city ?? 'Indonesia' }}</span>
                                     </div>
                                 </div>
                             </td>
@@ -121,9 +121,9 @@
                             <td class="py-3.5 px-4 max-w-sm text-slate-600 italic">
                                 "{{ $rev->comment }}"
                             </td>
-                            <td class="py-3.5 px-4 text-slate-400 text-[11px] whitespace-nowrap">
+                            <td class="py-3.5 px-4 text-slate-400 text-xs whitespace-nowrap">
                                 <div>{{ $rev->created_at->diffForHumans() }}</div>
-                                <div class="text-[10px] text-slate-400">{{ $rev->created_at->format('d/m/Y H:i') }}</div>
+                                <div class="text-xs text-slate-400">{{ $rev->created_at->format('d/m/Y H:i') }}</div>
                             </td>
                         </tr>
                         @empty

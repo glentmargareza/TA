@@ -25,7 +25,7 @@
     <div class="overflow-x-auto">
         <table class="w-full text-left text-xs min-w-[680px] tabular-nums">
             @if(isset($head))
-            <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-[10px] sm:text-[11px] border-b border-slate-200 select-none">
+            <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-xs text-xs border-b border-slate-200 select-none">
                 {{ $head }}
             </thead>
             @endif

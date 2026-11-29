@@ -76,11 +76,11 @@
             {{-- Kode Booking --}}
             <div class="px-5 py-4 border-b border-[#E2EAE3] bg-[#F7F7F2] flex items-center justify-between">
                 <div>
-                    <span class="text-[10px] text-[#7E8E81] uppercase tracking-widest font-semibold block">Kode Booking</span>
-                    <span class="font-mono font-black text-lg text-[#1E3F20] tracking-wide">{{ $booking->booking_code }}</span>
+                    <span class="text-xs text-[#7E8E81] uppercase tracking-widest font-semibold block">Kode Booking</span>
+                    <span class="font-display tabular-nums tracking-wide font-black text-lg text-[#1E3F20] tracking-wide">{{ $booking->booking_code }}</span>
                 </div>
                 <div class="text-right">
-                    <span class="text-[10px] text-[#7E8E81] uppercase tracking-widest font-semibold block">Pemesan</span>
+                    <span class="text-xs text-[#7E8E81] uppercase tracking-widest font-semibold block">Pemesan</span>
                     <span class="font-semibold text-sm text-[#19231A]">{{ $booking->customer_name }}</span>
                 </div>
             </div>
@@ -151,7 +151,7 @@
         <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-[#E2EAE3] mb-4">
             <div class="min-w-0">
                 <span class="font-bold text-[#19231A] text-xs block">Basecamp Jeep Wukirsari</span>
-                <span class="text-[11px] text-[#526054] block truncate">Kapanewon Cangkringan, Sleman, D.I. Yogyakarta</span>
+                <span class="text-xs text-[#526054] block truncate">Kapanewon Cangkringan, Sleman, D.I. Yogyakarta</span>
             </div>
             <a href="https://maps.app.goo.gl/hCfpPScNLVMCRwcj7"
                target="_blank" rel="noopener noreferrer"
@@ -180,7 +180,7 @@
 
         {{-- ===== LINK PETUGAS BASECAMP (tidak mencolok, di bagian bawah) ===== --}}
         <div class="border-t border-[#E2EAE3] pt-4 text-center">
-            <p class="text-[11px] text-[#7E8E81] mb-1.5">Petugas Basecamp?</p>
+            <p class="text-xs text-[#7E8E81] mb-1.5">Petugas Basecamp?</p>
             <a href="{{ route('admin.scan', strtoupper($code)) }}"
                class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#526054] hover:text-[#1E3F20] transition-colors border border-[#E2EAE3] rounded-full px-4 py-1.5 hover:border-[#1E3F20] bg-white">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

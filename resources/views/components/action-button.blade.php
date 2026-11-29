@@ -72,19 +72,19 @@
     $config = $configs[$type] ?? $configs['view'];
     $iconName = $icon ?? $config['icon'];
     $tooltip = $title ?: $config['defaultTitle'];
-    $baseClasses = 'p-1.5 rounded-xl border text-xs shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center shrink-0 ' . $config['classes'];
+    $baseClasses = 'w-10 h-10 sm:w-8 sm:h-8 p-1.5 rounded-xl border text-xs shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center shrink-0 ' . $config['classes'];
 @endphp
 
 @if($as === 'a')
-    <a title="{{ $tooltip }}" {{ $attributes->merge(['class' => $baseClasses]) }}>
-        <x-icon :name="$iconName" class="w-4 h-4" />
+    <a title="{{ $tooltip }}" aria-label="{{ $tooltip }}" {{ $attributes->merge(['class' => $baseClasses]) }}>
+        <x-icon :name="$iconName" class="w-4 h-4 shrink-0" />
     </a>
 @elseif($as === 'submit')
-    <button type="submit" title="{{ $tooltip }}" {{ $attributes->merge(['class' => $baseClasses]) }}>
-        <x-icon :name="$iconName" class="w-4 h-4" />
+    <button type="submit" title="{{ $tooltip }}" aria-label="{{ $tooltip }}" {{ $attributes->merge(['class' => $baseClasses]) }}>
+        <x-icon :name="$iconName" class="w-4 h-4 shrink-0" />
     </button>
 @else
-    <button type="button" title="{{ $tooltip }}" {{ $attributes->merge(['class' => $baseClasses]) }}>
-        <x-icon :name="$iconName" class="w-4 h-4" />
+    <button type="button" title="{{ $tooltip }}" aria-label="{{ $tooltip }}" {{ $attributes->merge(['class' => $baseClasses]) }}>
+        <x-icon :name="$iconName" class="w-4 h-4 shrink-0" />
     </button>
 @endif

@@ -53,8 +53,8 @@
 
                     <div class="flex-1 min-w-0 pt-0.5">
                         <div class="flex items-center justify-between gap-2 mb-1">
-                            <span class="text-[11px] font-bold uppercase tracking-wider {{ $config['titleColor'] }}">{{ $config['title'] }}</span>
-                            <span class="text-[10px] text-slate-400 font-medium">Baru saja</span>
+                            <span class="text-xs font-bold uppercase tracking-wider {{ $config['titleColor'] }}">{{ $config['title'] }}</span>
+                            <span class="text-xs text-slate-400 font-medium">Baru saja</span>
                         </div>
                         <p class="text-xs font-semibold text-slate-700 leading-snug break-words">
                             {{ session($type) }}
@@ -89,8 +89,8 @@
 
                 <div class="flex-1 min-w-0 pt-0.5">
                     <div class="flex items-center justify-between gap-2 mb-1">
-                        <span class="text-[11px] font-bold uppercase tracking-wider {{ $flashTypes['error']['titleColor'] }}">Gagal Validasi</span>
-                        <span class="text-[10px] text-slate-400 font-medium">Baru saja</span>
+                        <span class="text-xs font-bold uppercase tracking-wider {{ $flashTypes['error']['titleColor'] }}">Gagal Validasi</span>
+                        <span class="text-xs text-slate-400 font-medium">Baru saja</span>
                     </div>
                     <p class="text-xs font-semibold text-slate-700 leading-snug break-words">
                         {{ $errors->first() }}
@@ -205,8 +205,8 @@
                 </div>
                 <div class="flex-1 min-w-0 pt-0.5">
                     <div class="flex items-center justify-between gap-2 mb-1">
-                        <span class="text-[11px] font-bold uppercase tracking-wider ${cfg.titleColor}">${cfg.title}</span>
-                        <span class="text-[10px] text-slate-400 font-medium">Baru saja</span>
+                        <span class="text-xs font-bold uppercase tracking-wider ${cfg.titleColor}">${cfg.title}</span>
+                        <span class="text-xs text-slate-400 font-medium">Baru saja</span>
                     </div>
                     <p class="text-xs font-semibold text-slate-700 leading-snug break-words">${message}</p>
                 </div>

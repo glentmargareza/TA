@@ -13,7 +13,7 @@
                     {{ $title }}
                 </h1>
                 @if($badge)
-                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wide">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wide">
                     {{ $badge }}
                 </span>
                 @endif

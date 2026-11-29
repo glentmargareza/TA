@@ -8,14 +8,14 @@
         
         {{-- Header Section --}}
         <div class="text-center space-y-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-wukirsari-primary font-display block">
+            <span class="text-xs font-bold uppercase tracking-wider text-wukirsari-primary font-display block">
                 Pelacakan Tiket Online
             </span>
             <h1 class="text-2xl sm:text-3xl font-extrabold text-merapiText-primary font-display tracking-tight">
                 Cek Status Pemesanan Jeep
             </h1>
             <p class="text-merapiText-secondary text-xs sm:text-sm max-w-md mx-auto leading-relaxed">
-                Masukkan kode booking (contoh: <code class="font-mono font-bold text-wukirsari-primary bg-wukirsari-sage/50 px-1.5 py-0.5 rounded">WKR-123456</code>) atau nomor WhatsApp pemesan untuk melihat status dan e-tiket Anda.
+                Masukkan kode booking (contoh: <code class="font-display tabular-nums tracking-wide font-bold text-wukirsari-primary bg-wukirsari-sage/50 px-1.5 py-0.5 rounded">WKR-123456</code>) atau nomor WhatsApp pemesan untuk melihat status dan e-tiket Anda.
             </p>
         </div>
 
@@ -39,36 +39,36 @@
             {{-- Header Kode & Badge --}}
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-wukirsari-border pb-4">
                 <div class="min-w-0">
-                    <span class="text-[10px] sm:text-[11px] font-semibold text-merapiText-muted uppercase tracking-wider block">
+                    <span class="text-xs text-xs font-semibold text-merapiText-muted uppercase tracking-wider block">
                         Kode Reservasi
                     </span>
-                    <span class="text-base sm:text-xl font-mono font-bold text-wukirsari-primary whitespace-nowrap tracking-wide">
+                    <span class="text-base sm:text-xl font-display tabular-nums tracking-wide font-bold text-wukirsari-primary whitespace-nowrap tracking-wide">
                         {{ $booking->booking_code }}
                     </span>
                 </div>
                 <div class="shrink-0 self-start sm:self-center">
                     @if($booking->booking_status === 'FULL_PAID')
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/90 shadow-2xs whitespace-nowrap tabular-nums">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/90 shadow-2xs whitespace-nowrap tabular-nums">
                         Lunas (100%)
                     </span>
                     @elseif($booking->booking_status === 'DP_PAID')
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200/90 shadow-2xs whitespace-nowrap">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200/90 shadow-2xs whitespace-nowrap">
                         Uang Muka Terverifikasi (DP)
                     </span>
                     @elseif($booking->booking_status === 'WAITING_CONFIRMATION')
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200/90 shadow-2xs whitespace-nowrap">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200/90 shadow-2xs whitespace-nowrap">
                         Menunggu Verifikasi Bukti
                     </span>
                     @elseif($booking->booking_status === 'PENDING')
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200/90 shadow-2xs whitespace-nowrap">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200/90 shadow-2xs whitespace-nowrap">
                         Menunggu Pembayaran
                     </span>
                     @elseif($booking->booking_status === 'CANCELLED')
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200/90 shadow-2xs whitespace-nowrap">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200/90 shadow-2xs whitespace-nowrap">
                         Dibatalkan
                     </span>
                     @else
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200/90 shadow-2xs whitespace-nowrap">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200/90 shadow-2xs whitespace-nowrap">
                         {{ $booking->booking_status }}
                     </span>
                     @endif
@@ -78,15 +78,15 @@
             {{-- Informasi Detail Booking --}}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 py-1 text-xs sm:text-sm">
                 <div class="space-y-0.5">
-                    <span class="text-[10px] sm:text-[11px] font-semibold text-merapiText-muted uppercase tracking-wider block">Nama Pemesan</span>
+                    <span class="text-xs text-xs font-semibold text-merapiText-muted uppercase tracking-wider block">Nama Pemesan</span>
                     <span class="font-bold text-merapiText-primary block text-sm">{{ $booking->customer_name }}</span>
                 </div>
                 <div class="space-y-0.5">
-                    <span class="text-[10px] sm:text-[11px] font-semibold text-merapiText-muted uppercase tracking-wider block">Paket Wisata</span>
+                    <span class="text-xs text-xs font-semibold text-merapiText-muted uppercase tracking-wider block">Paket Wisata</span>
                     <span class="font-bold text-merapiText-primary block text-sm">{{ $booking->package->name ?? '-' }}</span>
                 </div>
                 <div class="space-y-0.5">
-                    <span class="text-[10px] sm:text-[11px] font-semibold text-merapiText-muted uppercase tracking-wider block">Jadwal Tour</span>
+                    <span class="text-xs text-xs font-semibold text-merapiText-muted uppercase tracking-wider block">Jadwal Tour</span>
                     <div class="font-bold text-merapiText-primary text-xs sm:text-sm tabular-nums">
                         <span>{{ \Carbon\Carbon::parse($booking->trip_date)->translatedFormat('d M Y') }}</span>
                         @if($booking->slot)
@@ -95,7 +95,7 @@
                     </div>
                 </div>
                 <div class="space-y-0.5">
-                    <span class="text-[10px] sm:text-[11px] font-semibold text-merapiText-muted uppercase tracking-wider block">Peserta &amp; Armada</span>
+                    <span class="text-xs text-xs font-semibold text-merapiText-muted uppercase tracking-wider block">Peserta &amp; Armada</span>
                     <span class="font-bold text-merapiText-primary block text-xs sm:text-sm tabular-nums">
                         {{ $booking->passenger_count }} Orang <span class="text-merapiText-secondary font-medium">({{ $booking->jeep_quantity }} Jeep)</span>
                     </span>
@@ -133,22 +133,24 @@
                          class="w-16 h-16 sm:w-18 sm:h-18 rounded-md border border-wukirsari-border bg-white p-1 shrink-0 shadow-2xs object-contain">
                     <div class="min-w-0 space-y-0.5">
                         <span class="font-bold text-merapiText-primary text-xs sm:text-sm block">QR E-Tiket Resmi</span>
-                        <p class="text-merapiText-secondary text-[11px] sm:text-xs leading-relaxed">
+                        <p class="text-merapiText-secondary text-xs sm:text-xs leading-relaxed">
                             Tunjukkan QR Code ini kepada petugas loket pangkalan saat tiba di basecamp.
                         </p>
                     </div>
                 </div>
                 <a href="{{ route('booking.success', $booking->booking_code) }}"
-                   class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs active:scale-95 whitespace-nowrap">
-                    {{ $booking->booking_status === 'FULL_PAID' ? 'Buka E-Tiket Lengkap →' : 'Buka E-Tiket DP →' }}
+                   class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs active:scale-95 whitespace-nowrap">
+                    <span>{{ $booking->booking_status === 'FULL_PAID' ? 'Buka E-Tiket Lengkap' : 'Buka E-Tiket DP' }}</span>
+                    <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                 </a>
             </div>
             @else
             <div class="text-center pt-1">
                 @if($booking->booking_status === 'WAITING_CONFIRMATION')
                 <a href="{{ route('booking.payment', $booking->booking_code) }}"
-                   class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition-colors shadow-xs">
-                    Lihat Status Verifikasi Bukti →
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition-colors shadow-xs">
+                    <span>Lihat Status Verifikasi Bukti</span>
+                    <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                 </a>
                 @elseif($booking->booking_status === 'PENDING')
                 <a href="{{ route('booking.payment', $booking->booking_code) }}"

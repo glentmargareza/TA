@@ -85,7 +85,7 @@
                     <svg class="w-4 h-4 {{ request()->routeIs('admin.scanner*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
                     <span>QR Scanner E-Tiket</span>
                 </div>
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/30 text-emerald-200 border border-emerald-400/30">Scan</span>
+                <span class="px-1.5 py-0.5 rounded text-xs font-bold bg-emerald-500/30 text-emerald-200 border border-emerald-400/30">Scan</span>
             </a>
 
             <!-- 3. Monitoring Armada -->
@@ -133,7 +133,7 @@
             <!-- 7. Manajemen Ulasan -->
             <a href="{{ route('admin.reviews') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.reviews*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                 <div class="flex items-center gap-3">
-                    <svg class="w-4 h-4 {{ request()->routeIs('admin.reviews*') ? 'text-yellow-300' : 'text-yellow-400' }}" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    <svg class="w-4 h-4 {{ request()->routeIs('admin.reviews*') ? 'text-yellow-300' : 'text-sunrise-gold' }}" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                     <span>Manajemen Ulasan</span>
                 </div>
             </a>
@@ -148,7 +148,7 @@
                     <span>Notifikasi</span>
                 </div>
                 @if($sidebarUnreadCount > 0)
-                <span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white text-[10px] font-black shadow-xs animate-pulse tabular-nums">
+                <span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white text-xs font-black shadow-xs animate-pulse tabular-nums">
                     {{ $sidebarUnreadCount }}
                 </span>
                 @endif
@@ -172,7 +172,7 @@
             </div>
             <div class="min-w-0 flex-1">
                 <span class="block text-white font-bold text-xs truncate">{{ Auth::user()->name ?? 'Admin Loket' }}</span>
-                <span class="block text-emerald-300/80 text-[10px] truncate">{{ Auth::user()->email ?? 'admin@jeepwukirsari.id' }}</span>
+                <span class="block text-emerald-300/80 text-xs truncate">{{ Auth::user()->email ?? 'admin@jeepwukirsari.id' }}</span>
             </div>
         </div>
         

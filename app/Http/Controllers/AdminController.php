@@ -3054,4 +3054,75 @@ class AdminController extends Controller
             ], 500);
         }
     }
+
+    /**
+     * Halaman verifikasi & pelunasan tiket via QR Code (GET /admin/scan/{code})
+     */
+    public function scanTicket(string $code)
+    {
+        /** @var User|null $user */
+        $user = Auth::user();
+        if (!$user || $user->role !== 'admin') {
+            return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin Paguyuban.');
+        }
+
+        $cleanCode = strtoupper(trim($code));
+        $booking = Booking::with(['package', 'slot', 'assignments.jeep', 'assignments.driver', 'payments'])
+            ->where('booking_code', $cleanCode)
+            ->orWhere('qr_token', trim($code))
+            ->first();
+
+        return view('admin.ticket_scan', [
+            'booking' => $booking,
+            'code' => $cleanCode,
+        ]);
+    }
+
+    /**
+     * Proses pelunasan sisa tagihan DP dari halaman /admin/scan/{code}
+     */
+    public function settleTicket(Request $request, string $code)
+    {
+        /** @var User|null $user */
+        $user = Auth::user();
+        if (!$user || $user->role !== 'admin') {
+            return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin Paguyuban.');
+        }
+
+        $booking = Booking::where('booking_code', strtoupper(trim($code)))->firstOrFail();
+
+        if ($booking->booking_status !== 'DP_PAID' || (float) $booking->remaining_amount <= 0) {
+            return redirect()->route('admin.scan', $booking->booking_code)
+                ->with('info', "Booking #{$booking->booking_code} tidak memiliki sisa tagihan DP untuk dilunasi.");
+        }
+
+        $remaining = (float) $booking->remaining_amount;
+        DB::transaction(function () use ($booking, $remaining) {
+            Payment::create([
+                'booking_id' => $booking->id,
+                'order_id' => 'CASH-' . $booking->booking_code . '-' . time(),
+                'transaction_ref' => 'CASH-BASECAMP',
+                'payment_stage' => 'SETTLEMENT',
+                'base_amount' => $remaining,
+                'admin_fee' => 0.00,
+                'gross_amount' => $remaining,
+                'payment_type' => 'CASH_BASECAMP',
+                'payment_status' => 'SETTLED',
+                'paid_at' => now(),
+            ]);
+
+            $booking->update([
+                'booking_status' => 'FULL_PAID',
+                'paid_amount' => $booking->total_amount,
+                'remaining_amount' => 0.00,
+                'lock_expires_at' => null,
+            ]);
+
+            \App\Services\BookingAssignmentService::autoAssign($booking);
+            ActivityLog::logPaymentSuccess($booking, $remaining, 'Loket Kasir Basecamp (QR Scan)');
+        });
+
+        return redirect()->route('admin.scan', $booking->booking_code)
+            ->with('success', "Pelunasan untuk booking #{$booking->booking_code} berhasil dikonfirmasi!");
+    }
 }

@@ -111,7 +111,7 @@
                                 <button type="button" id="calPrevBtn" class="w-8 h-8 rounded-md bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-all cursor-pointer" title="Bulan Sebelumnya">
                                     <svg class="w-4 h-4 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
                                 </button>
-                                <button type="button" id="calTodayBtn" class="px-2.5 py-1.5 rounded-md bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-bold text-slate-700 transition-all cursor-pointer">
+                                <button type="button" id="calTodayBtn" class="px-2.5 py-1.5 rounded-md bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700 transition-all cursor-pointer">
                                     Hari Ini
                                 </button>
                                 <button type="button" id="calNextBtn" class="w-8 h-8 rounded-md bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-all cursor-pointer" title="Bulan Berikutnya">
@@ -121,7 +121,7 @@
                         </div>
 
                         <!-- Baris Nama Hari -->
-                        <div class="grid grid-cols-7 gap-1 text-center text-[10px] sm:text-xs font-bold text-merapiText-muted pb-1 border-b border-slate-200/60">
+                        <div class="grid grid-cols-7 gap-1 text-center text-xs sm:text-xs font-bold text-merapiText-muted pb-1 border-b border-slate-200/60">
                             <div class="text-rose-500">Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div class="text-emerald-700">Sab</div>
                         </div>
 
@@ -130,9 +130,9 @@
                             <!-- Dihasilkan dinamis oleh JavaScript -->
                         </div>
 
-                        <div class="pt-2 border-t border-slate-200/60 flex flex-wrap items-center justify-between text-[10px] sm:text-[11px] text-merapiText-secondary gap-2">
+                        <div class="pt-2 border-t border-slate-200/60 flex flex-wrap items-center justify-between text-xs text-xs text-merapiText-secondary gap-2">
                             <span></span>
-                            <span class="text-[10px] text-slate-400">Klik tanggal pada kalender untuk memilih trip</span>
+                            <span class="text-xs text-slate-400">Klik tanggal pada kalender untuk memilih trip</span>
                         </div>
                     </div>
  
@@ -143,13 +143,13 @@
                     <div id="dateDetectionBox" class="p-4 sm:p-5 rounded-lg bg-slate-50/70 border border-wukirsari-border space-y-3.5 transition-all tabular-nums">
                         <div class="pb-2.5 border-b border-slate-200/70">
                             <h4 class="text-xs sm:text-sm font-bold text-merapiText-primary font-display" id="detDateTitle">Jadwal Tanggal: ...</h4>
-                            <p class="text-[11px] text-merapiText-secondary" id="detDateSub">Memeriksa ketersediaan armada...</p>
+                            <p class="text-xs text-merapiText-secondary" id="detDateSub">Memeriksa ketersediaan armada...</p>
                         </div>
 
                         <!-- Kartu Interaktif Seluruh Jadwal Sesi -->
                         <div>
-                            <span class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">Pilih Sesi Keberangkatan (Klik Sesi yang Tersedia):</span>
-                            <span class="block text-[11px] font-medium text-amber-600 mb-2" id="sessHint"></span>
+                            <span class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Pilih Sesi Keberangkatan (Klik Sesi yang Tersedia):</span>
+                            <span class="block text-xs font-medium text-amber-600 mb-2" id="sessHint"></span>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="detSessionsCards">
                                 <div class="col-span-full text-xs text-slate-400">Memuat jadwal sesi...</div>
                             </div>
@@ -176,7 +176,7 @@
                                 <output id="pax" class="font-extrabold text-lg text-merapiText-primary font-display tabular-nums">4</output>
                                 <button type="button" id="paxPlus" class="w-9 h-9 rounded-sm bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary font-bold flex items-center justify-center leading-none text-base transition-colors cursor-pointer active:scale-95">+</button>
                             </div>
-                            <span class="block text-[11px] text-merapiText-secondary">*Maksimal 4 penumpang per armada jeep.</span>
+                            <span class="block text-xs text-merapiText-secondary">*Maksimal 4 penumpang per armada jeep.</span>
                         </div>
  
                         <!-- Jeep Counter -->
@@ -187,7 +187,7 @@
                                 <output id="qty" class="font-extrabold text-lg text-wukirsari-primary font-display tabular-nums">1</output>
                                 <button type="button" id="plus" class="w-9 h-9 rounded-sm bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary font-bold flex items-center justify-center leading-none text-base transition-colors cursor-pointer active:scale-95">+</button>
                             </div>
-                            <span class="block text-[11px] font-bold text-wukirsari-primary tabular-nums" id="jeepHint"></span>
+                            <span class="block text-xs font-bold text-wukirsari-primary tabular-nums" id="jeepHint"></span>
                         </div>
                     </div>
                 </section>
@@ -211,13 +211,13 @@
                         <div class="space-y-1.5" id="waGroup">
                             <div class="flex items-center justify-between">
                                 <label for="wa" class="block text-xs font-bold text-merapiText-primary">Nomor WhatsApp Aktif *</label>
-                                <span id="waStatusBadge" class="hidden text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full transition-all"></span>
+                                <span id="waStatusBadge" class="hidden text-xs text-xs font-bold px-2.5 py-0.5 rounded-full transition-all"></span>
                             </div>
                             <div class="relative">
                                 <input id="wa" value="{{ old('customer_phone', auth()->user()->phone ?? '') }}" class="w-full pl-4 pr-11 py-3 rounded-lg border border-wukirsari-border bg-white text-merapiText-primary text-sm tabular-nums focus:outline-none focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" inputmode="tel" placeholder="Contoh: 081234567890" autocomplete="tel">
                                 <div id="waStatusIcon" class="absolute right-3.5 top-1/2 -translate-y-1/2 flex items-center justify-center transition-all pointer-events-none"></div>
                             </div>
-                            <span id="waFeedback" class="hidden text-[11px] text-rose-600 font-medium transition-colors"></span>
+                            <span id="waFeedback" class="hidden text-xs text-rose-600 font-medium transition-colors"></span>
                         </div>
                     </div>
  
@@ -225,7 +225,7 @@
                     <div class="space-y-1.5">
                         <div class="flex items-center justify-between">
                             <label for="notes" class="block text-xs font-bold text-merapiText-primary">Pesan / Catatan Khusus (Opsional)</label>
-                            <span class="text-[11px] text-merapiText-muted tabular-nums"><span id="notesCount">0</span>/500 karakter</span>
+                            <span class="text-xs text-merapiText-muted tabular-nums"><span id="notesCount">0</span>/500 karakter</span>
                         </div>
                         <textarea id="notes" rows="3" maxlength="500" class="w-full px-4 py-3 rounded-lg border border-wukirsari-border bg-white text-merapiText-primary text-sm focus:outline-none focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" placeholder="Contoh: Request driver ramah untuk lansia atau anak-anak, minta helm bersih.">{{ old('notes') }}</textarea>
                     </div>
@@ -265,11 +265,11 @@
                         <div class="grid grid-cols-2 gap-2.5 pay tabular-nums">
                             <button type="button" class="po sel p-3 rounded-lg border text-left transition-all cursor-pointer" data-p="full">
                                 <strong class="block text-xs font-bold text-merapiText-primary">Lunas (100%)</strong>
-                                <span class="block text-[10px] text-merapiText-secondary mt-0.5">Langsung beres</span>
+                                <span class="block text-xs text-merapiText-secondary mt-0.5">Langsung beres</span>
                             </button>
                             <button type="button" class="po p-3 rounded-lg border text-left transition-all cursor-pointer" data-p="dp">
                                 <strong class="block text-xs font-bold text-merapiText-primary">Uang Muka (DP 30%)</strong>
-                                <span class="block text-[10px] text-merapiText-secondary mt-0.5">Sisa di basecamp</span>
+                                <span class="block text-xs text-merapiText-secondary mt-0.5">Sisa di basecamp</span>
                             </button>
                         </div>
                     </div>
@@ -295,7 +295,7 @@
 <!-- Mobile Bottom Floating Bar -->
 <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-wukirsari-border px-4 pt-3 flex items-center justify-between gap-3 z-40 shadow-2xl mbar">
     <div>
-        <span class="block text-[10px] font-bold uppercase tracking-wider text-merapiText-muted">Total Tagihan</span>
+        <span class="block text-xs font-bold uppercase tracking-wider text-merapiText-muted">Total Tagihan</span>
         <strong class="text-lg font-extrabold text-wukirsari-primary font-display tabular-nums" id="mTotal">Rp 0</strong>
     </div>
     <a href="#pay" class="px-5 py-3 rounded-full bg-wukirsari-primary text-white text-xs font-bold shadow-md whitespace-nowrap">
@@ -327,7 +327,7 @@
             </div>
         </div>
 
-        <p id="pkgConfirmWarn" class="hidden text-[11px] font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2"></p>
+        <p id="pkgConfirmWarn" class="hidden text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2"></p>
 
         <div class="grid grid-cols-2 gap-2.5 pt-1">
             <button type="button" id="pkgConfirmNo" class="py-3 rounded-full border border-wukirsari-border bg-white hover:bg-slate-50 text-merapiText-primary text-sm font-bold transition-all cursor-pointer">
@@ -422,9 +422,9 @@ function renderPackageCards() {
     <button type="button" class="pkg ${String(p.id)===String(state.pkg)?'sel':''} p-4 rounded-lg border border-wukirsari-border bg-white text-left transition-all flex flex-col justify-between gap-3 cursor-pointer hover:border-wukirsari-primary/50 relative group" data-id="${p.id}">
       <div>
         <h3 class="font-bold text-sm text-merapiText-primary font-display group-hover:text-wukirsari-primary transition-colors">${esc(p.name)}</h3>
-        <div class="text-xs font-extrabold text-wukirsari-primary font-display mt-0.5 tabular-nums">${rp(p.price)} <span class="text-[10px] font-normal text-merapiText-muted">/ jeep</span></div>
+        <div class="text-xs font-extrabold text-wukirsari-primary font-display mt-0.5 tabular-nums">${rp(p.price)} <span class="text-xs font-normal text-merapiText-muted">/ jeep</span></div>
       </div>
-      ${p.dur ? `<div class="text-[11px] text-merapiText-secondary flex items-center gap-1 tabular-nums"><svg class="w-3.5 h-3.5 text-merapiText-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>${esc(p.dur)}</span></div>` : ''}
+      ${p.dur ? `<div class="text-xs text-merapiText-secondary flex items-center gap-1 tabular-nums"><svg class="w-3.5 h-3.5 text-merapiText-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>${esc(p.dur)}</span></div>` : ''}
       <span class="absolute top-3 right-3 w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center opacity-0 group-[.sel]:opacity-100 transition-opacity"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
     </button>`).join('');
 }
@@ -636,7 +636,7 @@ function renderInteractiveCalendar() {
 
     html += `
       <button type="button" class="${btnClass}" data-date="${dStr}" ${isPast ? 'disabled' : ''}>
-        <span class="text-[11px] sm:text-xs font-bold leading-none">${day}</span>
+        <span class="text-xs sm:text-xs font-bold leading-none">${day}</span>
         ${indicatorHtml}
       </button>
     `;
@@ -753,28 +753,28 @@ function renderDateDetectionPanel(data) {
     let quotaDetail = '';
     if (passed) {
       quotaDetail = `
-        <div class="flex items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center justify-between gap-2 text-xs">
           <span class="text-slate-500 font-medium">Sudah lewat</span>
           <span class="text-slate-400">${booked} Jeep dipesan</span>
         </div>`;
     } else if (sisa <= 0) {
       quotaDetail = `
-        <div class="flex items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center justify-between gap-2 text-xs">
           <span class="text-rose-600 font-bold">Penuh</span>
           <span class="text-rose-500">${booked} Jeep dipesan</span>
         </div>`;
     } else {
       const warna = 'text-emerald-700';
       quotaDetail = `
-        <div class="flex items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center justify-between gap-2 text-xs">
           <span class="text-slate-600 font-medium">Sisa: <strong class="${warna}">${sisa} dari ${maxJ} Jeep</strong></span>
           ${booked > 0 ? `<span class="text-emerald-600">${booked} dipesan</span>` : ''}
         </div>
-        ${isFull ? `<div class="text-[10px] text-rose-600 font-semibold">Kurang untuk ${state.qty} jeep yang dipilih</div>` : ''}`;
+        ${isFull ? `<div class="text-xs text-rose-600 font-semibold">Kurang untuk ${state.qty} jeep yang dipilih</div>` : ''}`;
     }
 
     if (isMismatched && !passed) {
-      quotaDetail += `<div class="text-[10px] text-slate-400">${isSunrisePkg ? 'Bukan untuk paket Sunrise' : 'Khusus paket Sunrise'}</div>`;
+      quotaDetail += `<div class="text-xs text-slate-400">${isSunrisePkg ? 'Bukan untuk paket Sunrise' : 'Khusus paket Sunrise'}</div>`;
     }
 
     return `
@@ -1113,7 +1113,7 @@ function checkWhatsAppNumber(raw) {
     status: 'valid',
     localNumber: digits,
     intlNumber: intlNumber,
-    reason: '✓ WhatsApp Aktif',
+    reason: 'WhatsApp Aktif',
     detail: '*Nomor WhatsApp terverifikasi. E-tiket siap dikirim ke nomor ini.'
   };
 }
@@ -1137,7 +1137,8 @@ function updateWhatsAppUI() {
   }
   
   if (res.status === 'valid') {
-    badge.className = 'text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 transition-all';
+    badge.className = 'inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 transition-all';
+    badge.innerHTML = '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>' + res.reason + '</span>';
     badge.textContent = res.reason;
     icon.innerHTML = `<svg class="w-5 h-5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>`;
     waInput.classList.remove('border-rose-400', 'ring-rose-400/15', 'err');
@@ -1145,19 +1146,19 @@ function updateWhatsAppUI() {
     feedback.className = 'hidden';
     feedback.textContent = '';
   } else if (res.status === 'typing') {
-    badge.className = 'text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 transition-all';
+    badge.className = 'text-xs text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 transition-all';
     badge.textContent = res.reason;
     icon.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>`;
     waInput.classList.remove('border-emerald-500', 'ring-emerald-500/15', 'border-rose-400', 'ring-rose-400/15', 'err');
     feedback.className = 'hidden';
     feedback.textContent = '';
   } else {
-    badge.className = 'text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 transition-all';
+    badge.className = 'text-xs text-xs font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 transition-all';
     badge.textContent = res.reason;
     icon.innerHTML = `<svg class="w-4 h-4 text-rose-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>`;
     waInput.classList.remove('border-emerald-500', 'ring-emerald-500/15');
     waInput.classList.add('border-rose-400', 'ring-2', 'ring-rose-400/15');
-    feedback.className = 'block text-[11px] text-rose-600 font-medium transition-colors mt-1';
+    feedback.className = 'block text-xs text-rose-600 font-medium transition-colors mt-1';
     feedback.textContent = res.detail;
   }
 }

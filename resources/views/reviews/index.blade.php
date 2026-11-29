@@ -28,7 +28,7 @@
                         <div class="text-3xl sm:text-4xl font-extrabold font-display text-emerald-300 tabular-nums">
                             {{ number_format($avgRating, 1) }} <span class="text-lg text-white/70">/ 5.0</span>
                         </div>
-                        <div class="flex items-center justify-center gap-1 text-yellow-400 my-1.5">
+                        <div class="flex items-center justify-center gap-1 text-sunrise-gold my-1.5">
                             @for($i = 0; $i < 5; $i++)
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                             @endfor
@@ -175,7 +175,7 @@
 
                     <!-- Label Paket Wisata -->
                     @if($review->package)
-                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-slate-100 text-[11px] font-semibold text-wukirsari-primary">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-slate-100 text-xs font-semibold text-wukirsari-primary">
                         <svg class="w-3.5 h-3.5 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1"/></svg>
                         <span>{{ $review->package->name }}</span>
                     </div>
@@ -187,7 +187,7 @@
                     </p>
                 </div>
 
-                <div class="pt-3 border-t border-wukirsari-border flex items-center justify-between text-[11px] text-merapiText-muted">
+                <div class="pt-3 border-t border-wukirsari-border flex items-center justify-between text-xs text-merapiText-muted">
                     @php
                         $isVerified = $review->user && in_array($review->user->email, $verifiedEmails ?? []);
                     @endphp
@@ -308,7 +308,7 @@
             <div>
                 <div class="flex items-center justify-between mb-1">
                     <label class="block text-xs font-semibold text-merapiText-primary">Cerita Pengalaman Anda *</label>
-                    <span id="createCharCounter" class="text-[11px] text-merapiText-muted font-mono tabular-nums">0 / 1000</span>
+                    <span id="createCharCounter" class="text-xs text-merapiText-muted font-display tabular-nums tracking-wide tabular-nums">0 / 1000</span>
                 </div>
                 <textarea name="comment" id="createCommentTextarea" rows="4" required minlength="3" maxlength="1000" oninput="updateCreateCharCount(this)" placeholder="Ceritakan keseruan rute, driver, dan petualangan Anda bersama Jeep Wukirsari..." class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">{{ old('comment') }}</textarea>
             </div>

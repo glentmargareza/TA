@@ -65,7 +65,7 @@
                         <h1 class="text-xl sm:text-2xl font-bold text-merapiText-primary font-display leading-tight">
                             {{ $user->name }}
                         </h1>
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-wukirsari-sage text-wukirsari-primary border border-wukirsari-border/70">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-wukirsari-sage text-wukirsari-primary border border-wukirsari-border/70">
                             Wisatawan
                         </span>
                     </div>
@@ -76,7 +76,7 @@
                         <span class="tabular-nums">{{ $user->phone }}</span>
                         @endif
                     </div>
-                    <p class="text-[11px] text-merapiText-muted tabular-nums">
+                    <p class="text-xs text-merapiText-muted tabular-nums">
                         Bergabung sejak: {{ $user->created_at->translatedFormat('d M Y') }}
                     </p>
                 </div>
@@ -145,30 +145,30 @@
                         {{-- Header Kartu --}}
                         <div class="flex items-center justify-between border-b border-wukirsari-border/70 pb-1 sm:pb-1.5 gap-2">
                             <div class="flex items-center gap-1.5 min-w-0">
-                                <span class="text-[9px] uppercase font-bold tracking-wider text-merapiText-muted shrink-0">Kode:</span>
-                                <h3 class="text-xs sm:text-sm font-bold font-mono text-wukirsari-primary truncate leading-tight tabular-nums">
+                                <span class="text-xs uppercase font-bold tracking-wider text-merapiText-muted shrink-0">Kode:</span>
+                                <h3 class="text-xs sm:text-sm font-bold font-display tabular-nums tracking-wide text-wukirsari-primary truncate leading-tight tabular-nums">
                                     {{ $booking->booking_code }}
                                 </h3>
                             </div>
                             <div class="shrink-0">
                                 @if($booking->booking_status === 'FULL_PAID')
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/90 shadow-2xs tracking-wide tabular-nums">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/90 shadow-2xs tracking-wide tabular-nums">
                                     Lunas (100%)
                                 </span>
                                 @elseif($booking->booking_status === 'DP_PAID')
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-200/90 shadow-2xs tracking-wide tabular-nums">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200/90 shadow-2xs tracking-wide tabular-nums">
                                     DP (Sisa Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }})
                                 </span>
                                 @elseif($booking->booking_status === 'PENDING')
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200/90 shadow-2xs tracking-wide">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200/90 shadow-2xs tracking-wide">
                                     Menunggu Pembayaran
                                 </span>
                                 @elseif($booking->booking_status === 'CANCELLED')
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200/90 shadow-2xs tracking-wide">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200/90 shadow-2xs tracking-wide">
                                     Dibatalkan
                                 </span>
                                 @else
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200/90 shadow-2xs tracking-wide">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200/90 shadow-2xs tracking-wide">
                                     {{ $booking->booking_status }}
                                 </span>
                                 @endif
@@ -179,19 +179,19 @@
                         <div class="space-y-1 sm:space-y-2 text-xs py-0.5">
                             {{-- Paket Wisata --}}
                             <div class="flex items-center justify-between gap-3">
-                                <span class="text-merapiText-muted text-[11px] sm:text-xs shrink-0">Paket Wisata</span>
-                                <span class="font-bold text-merapiText-primary text-[11px] sm:text-xs text-right truncate">{{ $booking->package->name ?? '-' }}</span>
+                                <span class="text-merapiText-muted text-xs sm:text-xs shrink-0">Paket Wisata</span>
+                                <span class="font-bold text-merapiText-primary text-xs sm:text-xs text-right truncate">{{ $booking->package->name ?? '-' }}</span>
                             </div>
 
                             {{-- Jadwal Tour (Tanggal & Jam / Sesi) --}}
                             <div class="flex items-center justify-between gap-3">
-                                <span class="text-merapiText-muted text-[11px] sm:text-xs shrink-0">Jadwal Tour</span>
+                                <span class="text-merapiText-muted text-xs sm:text-xs shrink-0">Jadwal Tour</span>
                                 <div class="text-right min-w-0">
-                                    <span class="font-semibold text-merapiText-primary text-[11px] sm:text-xs leading-tight">
+                                    <span class="font-semibold text-merapiText-primary text-xs sm:text-xs leading-tight">
                                         {{ \Carbon\Carbon::parse($booking->trip_date)->translatedFormat('d M Y') }}
                                     </span>
                                     @if($booking->slot)
-                                    <span class="text-[10px] sm:text-[11px] text-merapiText-muted block sm:inline sm:ml-1 font-normal leading-tight">
+                                    <span class="text-xs text-xs text-merapiText-muted block sm:inline sm:ml-1 font-normal leading-tight">
                                         • {{ $booking->slot->slot_label }}
                                     </span>
                                     @endif
@@ -200,15 +200,15 @@
 
                             {{-- Jumlah Armada --}}
                             <div class="flex items-center justify-between gap-3">
-                                <span class="text-merapiText-muted text-[11px] sm:text-xs shrink-0">Jumlah Armada</span>
-                                <span class="font-semibold text-merapiText-primary text-[11px] sm:text-xs text-right">
+                                <span class="text-merapiText-muted text-xs sm:text-xs shrink-0">Jumlah Armada</span>
+                                <span class="font-semibold text-merapiText-primary text-xs sm:text-xs text-right">
                                     {{ $booking->jeep_quantity }} Jeep <span class="text-merapiText-muted font-normal">({{ $booking->passenger_count }} Orang)</span>
                                 </span>
                             </div>
 
                             {{-- Total Tagihan --}}
                             <div class="flex items-center justify-between gap-3 pt-1 sm:pt-1.5 border-t border-dashed border-wukirsari-border">
-                                <span class="text-merapiText-muted font-medium text-[11px] sm:text-xs shrink-0">Total Tagihan</span>
+                                <span class="text-merapiText-muted font-medium text-xs sm:text-xs shrink-0">Total Tagihan</span>
                                 <span class="font-bold text-xs sm:text-sm text-merapiText-primary text-right">
                                     Rp {{ number_format($booking->total_amount, 0, ',', '.') }}
                                 </span>
@@ -217,11 +217,11 @@
 
                         {{-- Footer Kartu --}}
                         <div class="pt-1 sm:pt-1.5 flex items-center justify-between border-t border-wukirsari-border/60">
-                            <span class="text-[10px] sm:text-[11px] text-merapiText-muted">
+                            <span class="text-xs text-xs text-merapiText-muted">
                                 {{ $booking->created_at->diffForHumans() }}
                             </span>
                             <a href="{{ route('booking.success', $booking->booking_code) }}"
-                               class="inline-flex items-center justify-center px-3 py-1 rounded-full border border-wukirsari-primary/20 bg-wukirsari-sage/70 hover:bg-wukirsari-primary hover:text-white text-wukirsari-primary text-[11px] sm:text-xs font-bold transition-all shadow-2xs active:scale-95">
+                               class="inline-flex items-center justify-center px-3 py-1 rounded-full border border-wukirsari-primary/20 bg-wukirsari-sage/70 hover:bg-wukirsari-primary hover:text-white text-wukirsari-primary text-xs sm:text-xs font-bold transition-all shadow-2xs active:scale-95">
                                 Buka E-Tiket
                             </a>
                         </div>
@@ -298,7 +298,7 @@
                         </p>
                     </div>
 
-                    <div class="pt-2 border-t border-wukirsari-border/60 text-[10px] text-merapiText-muted flex items-center justify-between">
+                    <div class="pt-2 border-t border-wukirsari-border/60 text-xs text-merapiText-muted flex items-center justify-between">
                         <span>Kota: {{ $rev->city ?? 'Wisatawan' }}</span>
                         <span>{{ $rev->created_at->diffForHumans() }}</span>
                     </div>
@@ -329,9 +329,9 @@
             <div>
                 <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Kode Booking *</label>
                 <input type="text" name="booking_code" required placeholder="Contoh: WKR-XXXXXXXX" maxlength="20"
-                    class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs font-mono uppercase focus:outline-none focus:border-wukirsari-primary tracking-widest tabular-nums"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs font-display tabular-nums tracking-wide uppercase focus:outline-none focus:border-wukirsari-primary tracking-widest tabular-nums"
                     oninput="this.value = this.value.toUpperCase()">
-                <p class="text-[11px] text-merapiText-muted mt-1.5 leading-relaxed">
+                <p class="text-xs text-merapiText-muted mt-1.5 leading-relaxed">
                     Kode booking tercantum di halaman konfirmasi atau pesan WhatsApp yang Anda terima saat memesan.
                 </p>
             </div>
@@ -382,7 +382,7 @@
 
             <div class="pt-2 border-t border-wukirsari-border/70">
                 <span class="block text-xs font-bold text-merapiText-primary mb-1">Ganti Kata Sandi (Opsional)</span>
-                <p class="text-[11px] text-merapiText-muted mb-3">Kosongkan jika tidak ingin mengganti kata sandi.</p>
+                <p class="text-xs text-merapiText-muted mb-3">Kosongkan jika tidak ingin mengganti kata sandi.</p>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>

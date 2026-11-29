@@ -147,7 +147,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs border-collapse">
                         <thead>
-                            <tr class="bg-slate-50/80 text-slate-500 font-bold uppercase tracking-wider text-[11px] border-b border-slate-200/90">
+                            <tr class="bg-slate-50/80 text-slate-500 font-bold uppercase tracking-wider text-xs border-b border-slate-200/90">
                                 <th class="py-3.5 px-4 w-12 text-center">No</th>
                                 <th class="py-3.5 px-4 whitespace-nowrap">Tanggal</th>
                                 <th class="py-3.5 px-4">Nama Pengeluaran</th>
@@ -197,7 +197,7 @@
                                 <!-- Tanggal -->
                                 <td class="py-3.5 px-4 whitespace-nowrap">
                                     <div class="font-bold text-slate-900">{{ $expense->date->translatedFormat('d M Y') }}</div>
-                                    <span class="text-[10px] text-slate-400">{{ $expense->date->translatedFormat('l') }}</span>
+                                    <span class="text-xs text-slate-400">{{ $expense->date->translatedFormat('l') }}</span>
                                 </td>
 
                                 <!-- Nama & Nomor Bukti -->
@@ -205,11 +205,11 @@
                                     <div class="space-y-0.5">
                                         <div class="flex items-center gap-1.5 flex-wrap">
                                             <span class="font-extrabold text-slate-900 text-xs sm:text-sm font-display">{{ $expense->name }}</span>
-                                            <span class="px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 text-[10px] font-mono border border-slate-200">
+                                            <span class="px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 text-xs font-display tabular-nums tracking-wide border border-slate-200">
                                                 {{ $expense->expense_number }}
                                             </span>
                                         </div>
-                                        <div class="text-[11px] text-slate-400">
+                                        <div class="text-xs text-slate-400">
                                             Dicatat: <span class="text-slate-600 font-medium">{{ $expense->user ? $expense->user->name : 'Admin Loket' }}</span>
                                         </div>
                                     </div>
@@ -244,22 +244,22 @@
                                             data-url="{{ $expense->receipt_url }}" 
                                             data-caption="{{ $expense->name }}"
                                             onclick="openLightbox(this.dataset.url, this.dataset.caption)" 
-                                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] font-semibold border border-emerald-200 transition cursor-pointer">
+                                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition cursor-pointer">
                                             <x-icon name="photo" class="w-3.5 h-3.5 text-emerald-600" />
                                             <span>Foto</span>
                                         </button>
                                         @elseif($expense->is_receipt_pdf)
-                                        <a href="{{ $expense->receipt_url }}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 text-[11px] font-semibold border border-rose-200 transition cursor-pointer">
+                                        <a href="{{ $expense->receipt_url }}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-semibold border border-rose-200 transition cursor-pointer">
                                             <svg class="w-3.5 h-3.5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                                             <span>PDF</span>
                                         </a>
                                         @else
-                                        <a href="{{ $expense->receipt_url }}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-semibold transition cursor-pointer">
+                                        <a href="{{ $expense->receipt_url }}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition cursor-pointer">
                                             <span>File</span>
                                         </a>
                                         @endif
                                     @else
-                                        <span class="text-slate-400 text-[11px] italic">Tanpa Bukti</span>
+                                        <span class="text-slate-400 text-xs italic">Tanpa Bukti</span>
                                     @endif
                                 </td>
 
@@ -409,10 +409,10 @@
                     </label>
                     <div class="relative">
                         <span class="absolute left-3.5 top-2.5 text-xs font-bold text-slate-400">Rp</span>
-                        <input type="text" id="create_amount_display" required placeholder="0" oninput="handleCurrencyInput(this, 'create_amount')" class="w-full pl-10 pr-3.5 py-2.5 text-xs font-bold text-slate-900 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white font-mono">
+                        <input type="text" id="create_amount_display" required placeholder="0" oninput="handleCurrencyInput(this, 'create_amount')" class="w-full pl-10 pr-3.5 py-2.5 text-xs font-bold text-slate-900 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white font-display tabular-nums tracking-wide">
                         <input type="hidden" id="create_amount" name="amount" required value="">
                     </div>
-                    <p class="text-[11px] text-slate-500 mt-1">Ketikkan angka murni, format rupiah akan terisi otomatis.</p>
+                    <p class="text-xs text-slate-500 mt-1">Ketikkan angka murni, format rupiah akan terisi otomatis.</p>
                 </div>
 
                 <!-- Keterangan (Opsional) -->
@@ -429,7 +429,7 @@
                         Upload Bukti Pengeluaran <span class="text-slate-400 font-normal">(Nota / Kuitansi / Struk)</span>
                     </label>
                     <input type="file" id="create_receipt_file" name="receipt_file" accept="image/jpeg,image/png,image/jpg,image/webp,application/pdf" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 file:cursor-pointer cursor-pointer">
-                    <p class="text-[11px] text-slate-500">Mendukung format JPG, PNG, WEBP, atau PDF (Ukuran maksimal 5 MB).</p>
+                    <p class="text-xs text-slate-500">Mendukung format JPG, PNG, WEBP, atau PDF (Ukuran maksimal 5 MB).</p>
                 </div>
 
                 <!-- Footer Buttons -->
@@ -461,7 +461,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <h3 class="text-base sm:text-lg font-bold font-display leading-tight">Edit Data Pengeluaran</h3>
-                            <span id="edit_badge_number" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-mono border border-emerald-400/30">EXP-...</span>
+                            <span id="edit_badge_number" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-display tabular-nums tracking-wide border border-emerald-400/30">EXP-...</span>
                         </div>
                         <p class="text-xs text-emerald-200/90 mt-0.5">Perbarui rincian atau bukti kuitansi pengeluaran.</p>
                     </div>
@@ -513,7 +513,7 @@
                     </label>
                     <div class="relative">
                         <span class="absolute left-3.5 top-2.5 text-xs font-bold text-slate-400">Rp</span>
-                        <input type="text" id="edit_amount_display" required placeholder="0" oninput="handleCurrencyInput(this, 'edit_amount')" class="w-full pl-10 pr-3.5 py-2.5 text-xs font-bold text-slate-900 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white font-mono">
+                        <input type="text" id="edit_amount_display" required placeholder="0" oninput="handleCurrencyInput(this, 'edit_amount')" class="w-full pl-10 pr-3.5 py-2.5 text-xs font-bold text-slate-900 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white font-display tabular-nums tracking-wide">
                         <input type="hidden" id="edit_amount" name="amount" required value="">
                     </div>
                 </div>
@@ -533,7 +533,7 @@
                             Bukti Pengeluaran
                         </label>
                         <div id="edit_existing_receipt_box" class="hidden">
-                            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-rose-600 hover:text-rose-700 cursor-pointer">
+                            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:text-rose-700 cursor-pointer">
                                 <input type="checkbox" name="remove_receipt" value="1" id="edit_remove_receipt_cb" class="rounded text-rose-600 focus:ring-rose-500">
                                 <span>Hapus Bukti Lama</span>
                             </label>
@@ -546,13 +546,13 @@
                             <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
                             <span id="edit_receipt_filename" class="font-medium text-slate-800 truncate">bukti.jpg</span>
                         </div>
-                        <a id="edit_receipt_view_btn" href="#" target="_blank" class="text-[11px] font-bold text-emerald-700 hover:text-emerald-900 shrink-0 ml-2">Lihat File</a>
+                        <a id="edit_receipt_view_btn" href="#" target="_blank" class="text-xs font-bold text-emerald-700 hover:text-emerald-900 shrink-0 ml-2">Lihat File</a>
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Unggah File Pengganti (Opsional):</label>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Unggah File Pengganti (Opsional):</label>
                         <input type="file" id="edit_receipt_file" name="receipt_file" accept="image/jpeg,image/png,image/jpg,image/webp,application/pdf" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 file:cursor-pointer cursor-pointer">
-                        <p class="text-[11px] text-slate-500 mt-1">Kosongkan jika tidak ingin mengubah file bukti pengeluaran.</p>
+                        <p class="text-xs text-slate-500 mt-1">Kosongkan jika tidak ingin mengubah file bukti pengeluaran.</p>
                     </div>
                 </div>
 
@@ -585,7 +585,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <h3 class="text-base sm:text-lg font-bold font-display leading-tight">Detail Pengeluaran</h3>
-                            <span id="detail_expense_number" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-mono border border-emerald-400/30">EXP-...</span>
+                            <span id="detail_expense_number" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-display tabular-nums tracking-wide border border-emerald-400/30">EXP-...</span>
                         </div>
                         <p class="text-xs text-emerald-200/90 mt-0.5">Rincian audit dan lampiran nota pembayaran.</p>
                     </div>
@@ -660,7 +660,7 @@
                 <x-icon name="x-mark" class="w-4 h-4" />
                 <span>Tutup</span>
             </button>
-            <img id="lightboxImage" src="" alt="Bukti Pengeluaran" class="max-w-full max-h-[82vh] rounded-2xl object-contain border border-white/20 shadow-2xl">
+            <img id="lightboxImage" alt="Bukti Pengeluaran" class="hidden max-w-full max-h-[82vh] rounded-2xl object-contain border border-white/20 shadow-2xl">
             <span id="lightboxCaption" class="mt-3 text-xs text-slate-300 font-semibold tracking-wide"></span>
         </div>
     </div>
@@ -850,7 +850,7 @@
                                                 <svg class="w-6 h-6 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                                                 <div>
                                                     <span class="font-bold text-slate-800 block text-xs truncate max-w-xs">${d.receipt_original_name || 'Dokumen_Bukti.pdf'}</span>
-                                                    <span class="text-[11px] text-slate-500">File Dokumen PDF</span>
+                                                    <span class="text-xs text-slate-500">File Dokumen PDF</span>
                                                 </div>
                                             </div>
                                             <a href="${d.receipt_url}" target="_blank" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition">
@@ -907,6 +907,7 @@
             if (!modal || !img) return;
 
             img.src = url;
+            img.classList.remove('hidden');
             if (cap) cap.textContent = caption || 'Bukti Pengeluaran';
 
             modal.classList.remove('hidden');
@@ -914,6 +915,11 @@
 
         function closeLightbox() {
             const modal = document.getElementById('modalReceiptLightbox');
+            const img = document.getElementById('lightboxImage');
+            if (img) {
+                img.classList.add('hidden');
+                img.removeAttribute('src');
+            }
             if (!modal) return;
             modal.classList.add('hidden');
         }

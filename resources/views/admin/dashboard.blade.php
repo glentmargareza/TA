@@ -38,7 +38,7 @@
                     <div class="relative">
                         <button type="button" onclick="toggleNotificationDropdown()" class="relative p-2 rounded-full bg-white/95 hover:bg-white backdrop-blur-md border border-slate-200 text-slate-700 inline-flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95" title="Notifikasi Sistem">
                             <svg class="w-4 h-4 text-slate-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                            <span class="absolute -top-1 -right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-500 text-white text-[10px] font-extrabold shadow-xs tabular-nums">
+                            <span class="absolute -top-1 -right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-500 text-white text-xs font-extrabold shadow-xs tabular-nums">
                                 {{ $unreadNotificationsCount > 0 ? ($unreadNotificationsCount > 9 ? '9+' : $unreadNotificationsCount) : '3' }}
                             </span>
                         </button>
@@ -49,14 +49,14 @@
                                 <div class="flex items-center gap-2">
                                     <h4 class="font-bold text-slate-800 text-sm">Notifikasi Masuk</h4>
                                     @if($unreadNotificationsCount > 0)
-                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700">
                                         {{ $unreadNotificationsCount }} Baru
                                     </span>
                                     @endif
                                 </div>
                                 <form action="{{ route('admin.notifications.markAllRead') }}" method="POST">
                                     @csrf
-                                    <button type="submit" class="text-[11px] font-semibold text-emerald-800 hover:underline cursor-pointer">
+                                    <button type="submit" class="text-xs font-semibold text-emerald-800 hover:underline cursor-pointer">
                                         Tandai Dibaca
                                     </button>
                                 </form>
@@ -85,9 +85,9 @@
                                     <div class="flex-1 min-w-0">
                                         <div class="flex items-center justify-between gap-1">
                                             <span class="text-xs font-bold text-slate-800 truncate">{{ $notif->title }}</span>
-                                            <span class="text-[10px] text-slate-400 shrink-0">{{ $notif->created_at->diffForHumans(null, true, true) }}</span>
+                                            <span class="text-xs text-slate-400 shrink-0">{{ $notif->created_at->diffForHumans(null, true, true) }}</span>
                                         </div>
-                                        <p class="text-[11px] text-slate-600 line-clamp-2 mt-0.5">{{ $notif->message }}</p>
+                                        <p class="text-xs text-slate-600 line-clamp-2 mt-0.5">{{ $notif->message }}</p>
                                     </div>
                                 </a>
                                 @empty
@@ -118,11 +118,11 @@
                         <div class="flex items-center justify-between mb-3">
                             
                             @if($todayPercentChange >= 0)
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#DCFCE7] text-[#16A34A] border border-emerald-200/60 tabular-nums">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-[#DCFCE7] text-[#16A34A] border border-emerald-200/60 tabular-nums">
                                 &uarr; +{{ $todayPercentChange }}%
                             </span>
                             @else
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FEE2E2] text-[#DC2626] border border-rose-200/60 tabular-nums">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-[#FEE2E2] text-[#DC2626] border border-rose-200/60 tabular-nums">
                                 &darr; {{ $todayPercentChange }}%
                             </span>
                             @endif
@@ -133,7 +133,7 @@
                         </span>
                     </div>
                     <div class="mt-4 pt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-[11px] text-slate-400 tabular-nums">Dibanding kemarin: {{ $yesterdayBookingsCount }}</span>
+                        <span class="text-xs text-slate-400 tabular-nums">Dibanding kemarin: {{ $yesterdayBookingsCount }}</span>
                         <!-- Subtle wave decoration -->
                         <svg class="w-16 h-5 {{ $todayPercentChange >= 0 ? 'text-emerald-500/50' : 'text-rose-400/60' }}" viewBox="0 0 80 20" fill="none">
                             <path d="{{ $todayPercentChange >= 0 ? 'M0 15 C 20 18, 40 5, 80 8' : 'M0 6 C 30 10, 50 16, 80 18' }}" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
@@ -146,7 +146,7 @@
                     <div>
                         <div class="flex items-center justify-between mb-3">
                            
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#DCFCE7] text-[#16A34A] border border-emerald-200/60 tabular-nums">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-[#DCFCE7] text-[#16A34A] border border-emerald-200/60 tabular-nums">
                                 &uarr; +{{ $upcomingPercentage }}%
                             </span>
                         </div>
@@ -156,7 +156,7 @@
                         </span>
                     </div>
                     <div class="mt-4 pt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-[11px] text-slate-400 tabular-nums">Untuk 7 hari ke depan</span>
+                        <span class="text-xs text-slate-400 tabular-nums">Untuk 7 hari ke depan</span>
                         <svg class="w-16 h-5 text-emerald-500/50" viewBox="0 0 80 20" fill="none">
                             <path d="M0 16 C 30 18, 50 8, 80 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
                         </svg>
@@ -168,7 +168,7 @@
                     <div>
                         <div class="flex items-center justify-between mb-3">
                            
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#DCFCE7] text-[#16A34A] border border-emerald-200/60 tabular-nums">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-[#DCFCE7] text-[#16A34A] border border-emerald-200/60 tabular-nums">
                                 &uarr; +{{ $completedPercentage }}%
                             </span>
                         </div>
@@ -178,7 +178,7 @@
                         </span>
                     </div>
                     <div class="mt-4 pt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-[11px] text-slate-400">Total sejak awal bulan</span>
+                        <span class="text-xs text-slate-400">Total sejak awal bulan</span>
                         <svg class="w-16 h-5 text-emerald-500/50" viewBox="0 0 80 20" fill="none">
                             <path d="M0 18 C 25 15, 45 10, 80 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
                         </svg>
@@ -190,7 +190,7 @@
                     <div>
                         <div class="flex items-center justify-between mb-3">
                            
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FEE2E2] text-[#DC2626] border border-rose-200/60 tabular-nums">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-[#FEE2E2] text-[#DC2626] border border-rose-200/60 tabular-nums">
                                 &darr; -{{ $cancelPercentage }}%
                             </span>
                         </div>
@@ -200,7 +200,7 @@
                         </span>
                     </div>
                     <div class="mt-4 pt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-[11px] text-slate-400">Total bulan ini</span>
+                        <span class="text-xs text-slate-400">Total bulan ini</span>
                         <svg class="w-16 h-5 text-rose-400/60" viewBox="0 0 80 20" fill="none">
                             <path d="M0 6 C 30 10, 50 16, 80 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
                         </svg>
@@ -221,7 +221,7 @@
                                 
                                 <div>
                                     <h3 class="text-sm font-bold text-slate-800">Tren Performa Penjualan</h3>
-                                    <p class="text-[11px] text-slate-500 font-medium" id="chartSubtitle">Statistik omzet penjualan harian</p>
+                                    <p class="text-xs text-slate-500 font-medium" id="chartSubtitle">Statistik omzet penjualan harian</p>
                                 </div>
                             </div>
                             
@@ -278,7 +278,7 @@
                                 <canvas id="chartPaymentStatus"></canvas>
                                 <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                                     <span class="text-xl font-black text-slate-900 leading-none">{{ $paidPercentage }}%</span>
-                                    <span class="text-[10px] font-semibold text-slate-500 mt-1">Berhasil</span>
+                                    <span class="text-xs font-semibold text-slate-500 mt-1">Berhasil</span>
                                 </div>
                             </div>
 
@@ -286,17 +286,17 @@
                             <div class="flex-1 space-y-2 text-xs">
                                 <div class="flex items-center gap-2">
                                     <span class="w-2.5 h-2.5 rounded-full bg-[#10B981] shrink-0"></span>
-                                    <span class="text-slate-600 font-medium text-[11px]">Berhasil</span>
+                                    <span class="text-slate-600 font-medium text-xs">Berhasil</span>
                                     <span class="font-bold text-slate-800 ml-auto text-xs">{{ $paidPercentage }}%</span>
                                 </div>
                                 <div class="flex items-center gap-2">
                                     <span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B] shrink-0"></span>
-                                    <span class="text-slate-600 font-medium text-[11px]">Menunggu</span>
+                                    <span class="text-slate-600 font-medium text-xs">Menunggu</span>
                                     <span class="font-bold text-slate-800 ml-auto text-xs">{{ $pendingPercentage }}%</span>
                                 </div>
                                 <div class="flex items-center gap-2">
                                     <span class="w-2.5 h-2.5 rounded-full bg-[#F87171] shrink-0"></span>
-                                    <span class="text-slate-600 font-medium text-[11px]">Gagal</span>
+                                    <span class="text-slate-600 font-medium text-xs">Gagal</span>
                                     <span class="font-bold text-slate-800 ml-auto text-xs">{{ $cancelPercentage }}%</span>
                                 </div>
                             </div>
@@ -334,17 +334,17 @@
                             <div class="flex-1 space-y-2 text-xs">
                                 <div class="flex items-center gap-2">
                                     <span class="w-2.5 h-2.5 rounded-full bg-[#10B981] shrink-0"></span>
-                                    <span class="text-slate-600 font-medium text-[11px]">Tersedia</span>
+                                    <span class="text-slate-600 font-medium text-xs">Tersedia</span>
                                     <span class="font-bold text-slate-800 ml-auto text-xs">{{ $readyJeepsCount }}</span>
                                 </div>
                                 <div class="flex items-center gap-2">
                                     <span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B] shrink-0"></span>
-                                    <span class="text-slate-600 font-medium text-[11px]">Digunakan</span>
+                                    <span class="text-slate-600 font-medium text-xs">Digunakan</span>
                                     <span class="font-bold text-slate-800 ml-auto text-xs">{{ $onTripJeepsCount }}</span>
                                 </div>
                                 <div class="flex items-center gap-2">
                                     <span class="w-2.5 h-2.5 rounded-full bg-[#94A3B8] shrink-0"></span>
-                                    <span class="text-slate-600 font-medium text-[11px]">Tidak Tersedia</span>
+                                    <span class="text-slate-600 font-medium text-xs">Tidak Tersedia</span>
                                     <span class="font-bold text-slate-800 ml-auto text-xs">{{ $maintenanceJeepsCount }}</span>
                                 </div>
                             </div>
@@ -384,7 +384,7 @@
                         <!-- Table -->
                         <div class="overflow-x-auto">
                             <table class="w-full text-left text-xs min-w-[640px]">
-                                <thead class="bg-slate-50/80 text-slate-500 font-bold uppercase tracking-wider text-[10px] border-b border-slate-100">
+                                <thead class="bg-slate-50/80 text-slate-500 font-bold uppercase tracking-wider text-xs border-b border-slate-100">
                                     <tr>
                                         <th class="py-3 px-4 text-center whitespace-nowrap">Aksi</th>
                                         <th class="py-3 px-4">Kode Booking</th>
@@ -435,14 +435,14 @@
                                                 </button>
                                             </div>
                                         </td>
-                                        <td class="py-3 px-4 font-mono font-bold text-slate-800">
+                                        <td class="py-3 px-4 font-display tabular-nums tracking-wide font-bold text-slate-800">
                                             {{ $rb->booking_code }}
                                         </td>
                                         <td class="py-3 px-4 font-semibold text-slate-800">
                                             <div class="flex items-center gap-1.5 flex-wrap">
                                                 <span>{{ $rb->customer_name }}</span>
                                                 @if(strtolower((string)$rb->arrival_type) === 'pickup')
-                                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200" title="{{ $rb->pickup_address }}">
+                                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200" title="{{ $rb->pickup_address }}">
                                                     <svg class="w-2.5 h-2.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                                     Pickup
                                                 </span>
@@ -452,32 +452,32 @@
                                         <td class="py-3 px-4 text-slate-600">
                                             {{ $rb->package?->name ?? 'Paket' }}
                                         </td>
-                                        <td class="py-3 px-4 text-slate-500 text-[11px]">
+                                        <td class="py-3 px-4 text-slate-500 text-xs">
                                             {{ $rb->trip_date ? $rb->trip_date->translatedFormat('d M Y') : '-' }} &bull; {{ $rb->slot?->start_time ?? '09.00' }}
                                         </td>
                                         <td class="py-3 px-4">
                                             @if($rb->booking_status === 'FULL_PAID')
-                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#DCFCE7] text-[#16A34A]">
+                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#DCFCE7] text-[#16A34A]">
                                                 Dikonfirmasi
                                             </span>
                                             @elseif($rb->booking_status === 'DP_PAID')
-                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#DCFCE7] text-[#16A34A]">
+                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#DCFCE7] text-[#16A34A]">
                                                 Dikonfirmasi (DP)
                                             </span>
                                             @elseif($rb->booking_status === 'WAITING_CONFIRMATION')
-                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">
+                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800">
                                                 Menunggu Verifikasi
                                             </span>
                                             @elseif($rb->booking_status === 'COMPLETED')
-                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#DCFCE7] text-[#16A34A]">
+                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#DCFCE7] text-[#16A34A]">
                                                 Selesai
                                             </span>
                                             @elseif($rb->booking_status === 'CANCELLED')
-                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FEE2E2] text-[#DC2626]">
+                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FEE2E2] text-[#DC2626]">
                                                 Dibatalkan
                                             </span>
                                             @else
-                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FEF3C7] text-[#D97706]">
+                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FEF3C7] text-[#D97706]">
                                                 Menunggu Pembayaran
                                             </span>
                                             @endif
@@ -491,7 +491,7 @@
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
                                                 </svg>
                                                 <p class="text-xs font-semibold text-slate-500">Belum ada booking terbaru</p>
-                                                <p class="text-[11px] text-slate-400 mt-0.5">Semua reservasi booking yang masuk akan ditampilkan di sini.</p>
+                                                <p class="text-xs text-slate-400 mt-0.5">Semua reservasi booking yang masuk akan ditampilkan di sini.</p>
                                             </div>
                                         </td>
                                     </tr>
@@ -533,9 +533,9 @@
                                 
                                 <div class="min-w-0 flex-1">
                                     <span class="block text-xs font-bold text-slate-800 leading-snug">{{ $act->title }}</span>
-                                    <p class="text-[11px] text-slate-500 truncate mt-0.5">{{ $act->message }}</p>
+                                    <p class="text-xs text-slate-500 truncate mt-0.5">{{ $act->message }}</p>
                                 </div>
-                                <span class="text-[10px] text-slate-400 shrink-0 font-medium">
+                                <span class="text-xs text-slate-400 shrink-0 font-medium">
                                     {{ $act->created_at->diffForHumans(null, true, true) }}
                                 </span>
                             </div>
@@ -545,7 +545,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                 </svg>
                                 <p class="text-xs font-semibold text-slate-500">Belum ada aktivitas terbaru</p>
-                                <p class="text-[10px] text-slate-400 mt-0.5">Aktivitas reservasi dan sistem akan muncul di sini.</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Aktivitas reservasi dan sistem akan muncul di sini.</p>
                             </div>
                             @endforelse
                         </div>
@@ -563,13 +563,13 @@
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="text-xs text-slate-400 font-medium">Reservasi</span>
-                                <span id="detail_booking_code" class="font-mono font-bold text-slate-900 text-base"></span>
+                                <span id="detail_booking_code" class="font-display tabular-nums tracking-wide font-bold text-slate-900 text-base"></span>
                                 <button type="button" onclick="copyDetailText('detail_booking_code', this)" class="text-slate-400 hover:text-emerald-600 transition p-1" title="Salin Kode">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                 </button>
                                 <span id="detail_status_badge"></span>
                             </div>
-                            <p id="detail_created_at" class="text-[11px] text-slate-400 mt-0.5"></p>
+                            <p id="detail_created_at" class="text-xs text-slate-400 mt-0.5"></p>
                         </div>
                         <button type="button" onclick="closeBookingDetailModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 inline-flex items-center justify-center transition cursor-pointer shrink-0" aria-label="Tutup Modal">
                             <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
@@ -581,7 +581,7 @@
 
                         <!-- 1. Kontak & Pemesan -->
                         <div>
-                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Informasi Pemesan</h4>
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Informasi Pemesan</h4>
                             <div class="bg-slate-50/70 rounded-xl p-3.5 border border-slate-100 space-y-2">
                                 <div class="flex items-center justify-between flex-wrap gap-2">
                                     <div>
@@ -589,7 +589,7 @@
                                         <span id="detail_customer_email" class="text-xs text-slate-500 block"></span>
                                     </div>
                                     <div class="flex items-center gap-2">
-                                        <span id="detail_customer_phone" class="font-mono text-xs font-semibold text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200"></span>
+                                        <span id="detail_customer_phone" class="font-display tabular-nums tracking-wide text-xs font-semibold text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200"></span>
                                         <button type="button" onclick="copyDetailText('detail_customer_phone', this)" class="text-slate-400 hover:text-emerald-600 text-xs p-1" title="Salin HP">
                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                         </button>
@@ -601,7 +601,7 @@
 
                                 <!-- Catatan Wisatawan (Hanya tampil jika ada) -->
                                 <div id="detail_notes_container" class="pt-2 border-t border-slate-200/60 hidden">
-                                    <span class="text-[10px] text-amber-800 font-bold block uppercase tracking-wider">Catatan Pemesan:</span>
+                                    <span class="text-xs text-amber-800 font-bold block uppercase tracking-wider">Catatan Pemesan:</span>
                                     <p id="detail_customer_notes" class="text-xs text-slate-700 italic mt-0.5"></p>
                                 </div>
                             </div>
@@ -609,7 +609,7 @@
 
                         <!-- 2. Jadwal & Penugasan Armada -->
                         <div>
-                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Trip & Armada</h4>
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Trip & Armada</h4>
                             <div class="border border-slate-100 rounded-xl overflow-hidden divide-y divide-slate-100 text-xs">
                                 <div class="flex items-center justify-between p-3 bg-white">
                                     <span class="text-slate-400 font-medium">Paket Wisata</span>
@@ -619,7 +619,7 @@
                                     <span class="text-slate-400 font-medium">Jadwal & Sesi</span>
                                     <div class="text-right">
                                         <span id="detail_trip_date" class="font-semibold text-slate-800 block"></span>
-                                        <span id="detail_slot_label" class="text-[11px] text-slate-500 block"></span>
+                                        <span id="detail_slot_label" class="text-xs text-slate-500 block"></span>
                                     </div>
                                 </div>
                                 <div class="flex items-center justify-between p-3 bg-white">
@@ -639,7 +639,7 @@
 
                         <!-- 3. Titik Kumpul / Kedatangan -->
                         <div>
-                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Lokasi Kedatangan</h4>
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Lokasi Kedatangan</h4>
                             <span id="detail_arrival_type" class="hidden"></span>
 
                             <!-- Kondisi A: Antar-Jemput -->
@@ -672,8 +672,8 @@
                         <!-- 4. Rincian Tagihan & Kasir Loket -->
                         <div>
                             <div class="flex items-center justify-between mb-2">
-                                <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Pembayaran & Status Kasir</h4>
-                                <span id="detail_payment_mode_badge" class="text-[11px] font-medium text-slate-500"></span>
+                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Pembayaran & Status Kasir</h4>
+                                <span id="detail_payment_mode_badge" class="text-xs font-medium text-slate-500"></span>
                             </div>
                             
                             <div class="border border-slate-100 rounded-xl overflow-hidden divide-y divide-slate-100 text-xs">
@@ -700,7 +700,7 @@
                                 <div id="detail_remaining_box" class="flex justify-between p-3.5 items-center">
                                     <div>
                                         <span id="detail_remaining_label" class="block font-bold"></span>
-                                        <span id="detail_remaining_sublabel" class="text-[10px] block mt-0.5"></span>
+                                        <span id="detail_remaining_sublabel" class="text-xs block mt-0.5"></span>
                                     </div>
                                     <span id="detail_remaining_amount" class="text-base font-extrabold"></span>
                                 </div>
@@ -857,7 +857,7 @@
                             remainingAmount.textContent = 'Rp 0';
                         }
                         if (remainingSublabel) {
-                            remainingSublabel.className = 'text-[11px] text-emerald-700 block mt-0.5';
+                            remainingSublabel.className = 'text-xs text-emerald-700 block mt-0.5';
                             remainingSublabel.textContent = 'Lunas 100% (Tidak ada tagihan loket)';
                         }
                     } else {
@@ -873,7 +873,7 @@
                             remainingAmount.textContent = 'Rp ' + data.remaining_amount;
                         }
                         if (remainingSublabel) {
-                            remainingSublabel.className = 'text-[11px] text-rose-600 block mt-0.5 font-medium';
+                            remainingSublabel.className = 'text-xs text-rose-600 block mt-0.5 font-medium';
                             remainingSublabel.textContent = 'Wajib ditagih sebelum tour berangkat';
                         }
                     }
@@ -882,15 +882,15 @@
                     const badgeContainer = document.getElementById('detail_status_badge');
                     if (badgeContainer) {
                         if (data.booking_status === 'FULL_PAID') {
-                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Lunas 100%</span>';
+                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Lunas 100%</span>';
                         } else if (data.booking_status === 'DP_PAID') {
-                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">DP Terbayar</span>';
+                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">DP Terbayar</span>';
                         } else if (data.booking_status === 'COMPLETED') {
-                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">Trip Selesai</span>';
+                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Trip Selesai</span>';
                         } else if (data.booking_status === 'CANCELLED') {
-                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">Dibatalkan</span>';
+                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">Dibatalkan</span>';
                         } else {
-                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">Menunggu</span>';
+                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">Menunggu</span>';
                         }
                     }
 
