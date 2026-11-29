@@ -168,7 +168,7 @@
                                     Dibatalkan
                                 </span>
                                 @else
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200/90 shadow-2xs tracking-wide">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs text-xs font-bold bg-wukirsari-sage text-merapiText-primary border border-wukirsari-border/90 shadow-2xs tracking-wide">
                                     {{ $booking->booking_status }}
                                 </span>
                                 @endif
@@ -319,7 +319,7 @@
                 <h3 class="text-base font-bold text-merapiText-primary font-display">Klaim Booking Saya</h3>
                 <p class="text-xs text-merapiText-secondary">Hubungkan tiket booking ke akun profil Anda</p>
             </div>
-            <button type="button" onclick="closeClaimModal()" class="px-3 py-1.5 rounded-full hover:bg-slate-100 text-slate-500 hover:text-slate-700 text-xs font-semibold transition-colors cursor-pointer">
+            <button type="button" onclick="closeClaimModal()" class="px-3 py-1.5 rounded-full hover:bg-wukirsari-sage text-merapiText-secondary hover:text-merapiText-primary text-xs font-semibold transition-colors cursor-pointer">
                 Tutup
             </button>
         </div>
@@ -336,7 +336,7 @@
                 </p>
             </div>
             <div class="flex items-center justify-end gap-2.5 pt-2">
-                <button type="button" onclick="closeClaimModal()" class="px-5 py-2.5 rounded-full border border-wukirsari-border text-merapiText-secondary hover:bg-slate-50 text-xs font-semibold transition-all cursor-pointer">
+                <button type="button" onclick="closeClaimModal()" class="px-5 py-2.5 rounded-full border border-wukirsari-border text-merapiText-secondary hover:bg-wukirsari-cream text-xs font-semibold transition-all cursor-pointer">
                     Batal
                 </button>
                 <button type="submit" class="px-6 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95">
@@ -355,7 +355,7 @@
                 <h3 class="text-base font-bold text-merapiText-primary font-display">Ubah Profil Saya</h3>
                 <p class="text-xs text-merapiText-secondary">Perbarui informasi data diri atau kata sandi akun</p>
             </div>
-            <button type="button" onclick="closeEditProfileModal()" class="px-3 py-1.5 rounded-full hover:bg-slate-100 text-slate-500 hover:text-slate-700 text-xs font-semibold transition-colors cursor-pointer">
+            <button type="button" onclick="closeEditProfileModal()" class="px-3 py-1.5 rounded-full hover:bg-wukirsari-sage text-merapiText-secondary hover:text-merapiText-primary text-xs font-semibold transition-colors cursor-pointer">
                 Tutup
             </button>
         </div>
@@ -397,7 +397,7 @@
             </div>
 
             <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-wukirsari-border">
-                <button type="button" onclick="closeEditProfileModal()" class="px-5 py-2.5 rounded-full border border-wukirsari-border text-merapiText-secondary hover:bg-slate-50 text-xs font-semibold transition-all cursor-pointer">
+                <button type="button" onclick="closeEditProfileModal()" class="px-5 py-2.5 rounded-full border border-wukirsari-border text-merapiText-secondary hover:bg-wukirsari-cream text-xs font-semibold transition-all cursor-pointer">
                     Batal
                 </button>
                 <button type="submit" class="px-6 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95">

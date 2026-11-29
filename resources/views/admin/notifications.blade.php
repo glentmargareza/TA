@@ -75,9 +75,9 @@
                         <a href="{{ route('admin.notifications', ['type' => $tab['key']]) }}"
                            @if($isActive) data-active-tab="true" aria-current="page" @endif
                            @if($isEmptyTab) aria-disabled="true" @endif
-                           class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs transition-all shrink-0 whitespace-nowrap {{ $isActive ? 'bg-white text-slate-900 shadow-2xs font-bold' : ($isEmptyTab ? 'opacity-65 text-slate-700 font-medium hover:opacity-90 hover:bg-white/40' : 'text-slate-700 font-semibold hover:text-slate-900 hover:bg-white/60') }}">
+                           class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs transition-all shrink-0 whitespace-nowrap {{ $isActive ? 'bg-white text-merapiText-primary shadow-2xs font-bold' : ($isEmptyTab ? 'opacity-65 text-merapiText-primary font-medium hover:opacity-90 hover:bg-white/40' : 'text-merapiText-primary font-semibold hover:text-merapiText-primary hover:bg-white/60') }}">
                             <span>{{ $tab['label'] }}</span>
-                            <span class="px-1.5 py-0.5 rounded-full text-xs font-bold tabular-nums leading-none {{ $isActive ? 'bg-wukirsari-primary text-white' : ($isEmptyTab ? 'bg-slate-300/70 text-slate-700' : 'bg-slate-300/80 text-slate-800') }}">
+                            <span class="px-1.5 py-0.5 rounded-full text-xs font-bold tabular-nums leading-none {{ $isActive ? 'bg-wukirsari-primary text-white' : ($isEmptyTab ? 'bg-slate-300/70 text-merapiText-primary' : 'bg-slate-300/80 text-merapiText-primary') }}">
                                 {{ $tab['count'] }}
                             </span>
                         </a>
@@ -89,7 +89,7 @@
                     <button type="button"
                             id="tabScrollLeftBtn"
                             aria-label="Geser tab ke kiri"
-                            class="pointer-events-auto w-6 h-6 rounded-lg bg-white/95 hover:bg-white text-slate-700 border border-slate-300/80 shadow-2xs inline-flex items-center justify-center transition cursor-pointer">
+                            class="pointer-events-auto w-6 h-6 rounded-lg bg-white/95 hover:bg-white text-merapiText-primary border border-wukirsari-border/80 shadow-2xs inline-flex items-center justify-center transition cursor-pointer">
                         <svg class="w-3.5 h-3.5 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
                         </svg>
@@ -101,7 +101,7 @@
                     <button type="button"
                             id="tabScrollRightBtn"
                             aria-label="Geser tab ke kanan"
-                            class="pointer-events-auto w-6 h-6 rounded-lg bg-white/95 hover:bg-white text-slate-700 border border-slate-300/80 shadow-2xs inline-flex items-center justify-center transition cursor-pointer">
+                            class="pointer-events-auto w-6 h-6 rounded-lg bg-white/95 hover:bg-white text-merapiText-primary border border-wukirsari-border/80 shadow-2xs inline-flex items-center justify-center transition cursor-pointer">
                         <svg class="w-3.5 h-3.5 translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
                         </svg>
@@ -110,7 +110,7 @@
             </div>
 
             <!-- DAFTAR NOTIFIKASI -->
-            <div id="notificationListContainer" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden transition-opacity duration-150">
+            <div id="notificationListContainer" class="bg-white rounded-2xl border border-wukirsari-border/90 shadow-2xs overflow-hidden transition-opacity duration-150">
 
                 @php
                     $groupedActivities = $activities->getCollection()->groupBy(function ($item) {
@@ -131,16 +131,16 @@
                     @endphp
 
                     <!-- Header Grup Tanggal -->
-                    <div class="px-4 sm:px-6 py-2.5 bg-slate-50 border-b border-t first:border-t-0 border-slate-200/75 flex items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-slate-800">{{ $labelDate }}</span>
-                        <span class="text-xs font-medium text-slate-600 tabular-nums">{{ count($itemsOnDate) }} aktivitas</span>
+                    <div class="px-4 sm:px-6 py-2.5 bg-wukirsari-cream border-b border-t first:border-t-0 border-wukirsari-border/75 flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-merapiText-primary">{{ $labelDate }}</span>
+                        <span class="text-xs font-medium text-merapiText-secondary tabular-nums">{{ count($itemsOnDate) }} aktivitas</span>
                     </div>
 
-                    <div class="divide-y divide-slate-200/75">
+                    <div class="divide-y divide-wukirsari-border/75">
                         @foreach($itemsOnDate as $act)
                             @php
                                 $style = $typeStyles[$act->type] ?? [
-                                    'bg'    => 'bg-slate-100 text-slate-700 border-slate-200',
+                                    'bg'    => 'bg-wukirsari-sage text-merapiText-primary border-wukirsari-border',
                                     'label' => 'Aktivitas Sistem',
                                     'icon'  => 'cog',
                                 ];
@@ -159,17 +159,17 @@
                                 // 1. Hanya kode booking (#WKR-xxxx) yang dijadikan chip link ke detail booking
                                 $formattedMessage = preg_replace_callback('/#(WKR-[A-Z0-9\-]+)/i', function ($m) {
                                     $url = e(route('admin.bookings', ['search' => $m[1]]));
-                                    return '<a href="' . $url . '" onclick="event.stopPropagation()" class="relative z-10 inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-wukirsari-sage text-slate-800 hover:text-wukirsari-primary font-semibold text-xs tabular-nums border border-slate-200/90 transition-colors">#' . e($m[1]) . '</a>';
+                                    return '<a href="' . $url . '" onclick="event.stopPropagation()" class="relative z-10 inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded-md bg-wukirsari-sage hover:bg-wukirsari-sage text-merapiText-primary hover:text-wukirsari-primary font-semibold text-xs tabular-nums border border-wukirsari-border/90 transition-colors">#' . e($m[1]) . '</a>';
                                 }, $escapedMessage);
 
                                 // 2. Nomor unit (#24, #17, dll.) cukup bold biasa tanpa chip
-                                $formattedMessage = preg_replace('/#(\d+)\b/', '<strong class="font-semibold text-slate-800 tabular-nums">#$1</strong>', $formattedMessage);
+                                $formattedMessage = preg_replace('/#(\d+)\b/', '<strong class="font-semibold text-merapiText-primary tabular-nums">#$1</strong>', $formattedMessage);
 
                                 // 3. Nominal Rp dibuat bold + tabular-nums
-                                $formattedMessage = preg_replace('/Rp\s?[\d.,]+/', '<strong class="font-bold text-slate-900 tabular-nums">$0</strong>', $formattedMessage);
+                                $formattedMessage = preg_replace('/Rp\s?[\d.,]+/', '<strong class="font-bold text-merapiText-primary tabular-nums">$0</strong>', $formattedMessage);
                             @endphp
 
-                            <div class="notification-row group relative px-4 py-3.5 sm:px-6 sm:py-4 flex items-start gap-3 sm:gap-4 transition-colors cursor-pointer {{ !$act->is_read ? 'bg-wukirsari-sage/55 hover:bg-wukirsari-sage/85' : 'bg-white hover:bg-slate-50/80' }}"
+                            <div class="notification-row group relative px-4 py-3.5 sm:px-6 sm:py-4 flex items-start gap-3 sm:gap-4 transition-colors cursor-pointer {{ !$act->is_read ? 'bg-wukirsari-sage/55 hover:bg-wukirsari-sage/85' : 'bg-white hover:bg-wukirsari-cream/80' }}"
                                  data-id="{{ $act->id }}"
                                  data-read="{{ $act->is_read ? '1' : '0' }}"
                                  data-mark-url="{{ route('admin.notifications.markRead', $act->id) }}"
@@ -195,11 +195,11 @@
                                                 <span class="unread-dot w-2 h-2 rounded-full wukirsari-primary" aria-label="Belum dibaca"></span>
                                             @endif
 
-                                            <h3 class="notification-title text-sm leading-snug {{ !$act->is_read ? 'font-bold text-slate-900' : 'font-semibold text-slate-800' }}">
+                                            <h3 class="notification-title text-sm leading-snug {{ !$act->is_read ? 'font-bold text-merapiText-primary' : 'font-semibold text-merapiText-primary' }}">
                                                 {{ $cleanTitle }}
                                             </h3>
 
-                                            <span class="text-xs text-slate-600 tabular-nums whitespace-nowrap">
+                                            <span class="text-xs text-merapiText-secondary tabular-nums whitespace-nowrap">
                                                 {{ $act->created_at->format('H:i') }} WIB &middot; {{ $act->created_at->diffForHumans() }}
                                             </span>
                                         </div>
@@ -211,15 +211,15 @@
                                                         onclick="markSingleNotificationRead(event, {{ $act->id }})"
                                                         title="Tandai dibaca"
                                                         aria-label="Tandai notifikasi ini sudah dibaca"
-                                                        class="mark-read-btn inline-flex items-center justify-center gap-1.5 w-7 h-7 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1 rounded-lg text-xs font-semibold text-wukirsari-primary bg-white/95 hover:bg-wukirsari-primary hover:text-white border border-wukirsari-border shadow-2xs opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-all cursor-pointer">
+                                                        class="mark-read-btn inline-flex items-center justify-center gap-1.5 w-10 h-10 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1 rounded-lg text-xs font-semibold text-wukirsari-primary bg-white/95 hover:bg-wukirsari-primary hover:text-white border border-wukirsari-border shadow-2xs opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-all cursor-pointer">
                                                     <x-icon name="check" class="w-3.5 h-3.5 shrink-0" />
                                                     <span class="hidden sm:inline">Tandai dibaca</span>
                                                 </button>
                                             @else
-                                                <span class="read-badge inline-flex items-center justify-center gap-1 w-7 h-7 sm:w-auto sm:h-auto sm:px-2 sm:py-1 rounded-lg text-xs font-medium text-slate-600 bg-slate-50 border border-slate-200/80 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
+                                                <span class="read-badge inline-flex items-center justify-center gap-1 w-7 h-7 sm:w-auto sm:h-auto sm:px-2 sm:py-1 rounded-lg text-xs font-medium text-merapiText-secondary bg-wukirsari-cream border border-wukirsari-border/80 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
                                                       title="Sudah dibaca"
                                                       aria-label="Sudah dibaca">
-                                                    <x-icon name="check" class="w-3.5 h-3.5 shrink-0 text-slate-500" />
+                                                    <x-icon name="check" class="w-3.5 h-3.5 shrink-0 text-merapiText-secondary" />
                                                     <span class="hidden sm:inline">Dibaca</span>
                                                 </span>
                                             @endif
@@ -228,7 +228,7 @@
 
                                     <!-- Deskripsi (lebar baris maksimal 70ch agar nyaman dibaca) -->
                                     @if($rawMessage !== '')
-                                        <p class="text-[13px] text-slate-600 leading-relaxed font-normal max-w-[70ch] mt-1">
+                                        <p class="text-[13px] text-merapiText-secondary leading-relaxed font-normal max-w-[70ch] mt-1">
                                             {!! $formattedMessage !!}
                                         </p>
                                     @endif
@@ -261,7 +261,7 @@
                 @endforelse
 
                 @if($activities->hasPages())
-                <div id="notificationPagination" class="p-4 border-t border-slate-100 flex justify-center bg-slate-50/50">
+                <div id="notificationPagination" class="p-4 border-t border-wukirsari-border flex justify-center bg-wukirsari-cream/50">
                     {{ $activities->links() }}
                 </div>
                 @endif
@@ -398,22 +398,22 @@
             if (!row || row.dataset.read === '1') return;
             row.dataset.read = '1';
             row.classList.remove('bg-wukirsari-sage/55', 'hover:bg-wukirsari-sage/85');
-            row.classList.add('bg-white', 'hover:bg-slate-50/80');
+            row.classList.add('bg-white', 'hover:bg-wukirsari-cream/80');
 
             const dot = row.querySelector('.unread-dot');
             if (dot) dot.remove();
 
             const title = row.querySelector('.notification-title');
             if (title) {
-                title.classList.remove('font-bold', 'text-slate-900');
-                title.classList.add('font-semibold', 'text-slate-800');
+                title.classList.remove('font-bold', 'text-merapiText-primary');
+                title.classList.add('font-semibold', 'text-merapiText-primary');
             }
 
             const btn = row.querySelector('.mark-read-btn');
             if (btn && btn.parentElement) {
                 btn.parentElement.innerHTML = `
-                    <span class="read-badge inline-flex items-center justify-center gap-1 w-7 h-7 sm:w-auto sm:h-auto sm:px-2 sm:py-1 rounded-lg text-xs font-medium text-slate-600 bg-slate-50 border border-slate-200/80 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity" title="Sudah dibaca" aria-label="Sudah dibaca">
-                        <svg class="w-3.5 h-3.5 shrink-0 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <span class="read-badge inline-flex items-center justify-center gap-1 w-7 h-7 sm:w-auto sm:h-auto sm:px-2 sm:py-1 rounded-lg text-xs font-medium text-merapiText-secondary bg-wukirsari-cream border border-wukirsari-border/80 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity" title="Sudah dibaca" aria-label="Sudah dibaca">
+                        <svg class="w-3.5 h-3.5 shrink-0 text-merapiText-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                         </svg>
                         <span class="hidden sm:inline">Dibaca</span>

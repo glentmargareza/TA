@@ -27,21 +27,21 @@
         </div>
 
             <!-- TABEL DAFTAR PAKET WISATA -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
-                <div class="p-4 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
+            <div class="bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden">
+                <div class="p-4 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
                     <div class="flex items-center gap-3">
                         
                         <div>
-                            <h3 class="text-base font-extrabold text-slate-900 font-display tracking-tight">Daftar Paket Tour</h3>
-                            <p class="text-xs text-slate-500 mt-0.5">Paket berstatus aktif otomatis dapat dipilih oleh wisatawan pada form reservasi online.</p>
+                            <h3 class="text-base font-extrabold text-merapiText-primary font-display tracking-tight">Daftar Paket Tour</h3>
+                            <p class="text-xs text-merapiText-secondary mt-0.5">Paket berstatus aktif otomatis dapat dipilih oleh wisatawan pada form reservasi online.</p>
                         </div>
                     </div>
                     
                 </div>
 
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs text-slate-700 min-w-[680px]">
-                        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase text-xs tracking-wider select-none">
+                    <table class="w-full text-left text-xs text-merapiText-primary min-w-[680px]">
+                        <thead class="bg-wukirsari-cream border-b border-wukirsari-border text-merapiText-secondary font-bold uppercase text-xs tracking-wider select-none">
                             <tr>
                                 <th class="py-4 px-4 w-12 text-center">No</th>
                                 <th class="py-4 px-4 text-center whitespace-nowrap">Aksi</th>
@@ -52,16 +52,16 @@
                                 <th class="py-4 px-4 text-center whitespace-nowrap">Status</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100">
+                        <tbody class="divide-y divide-wukirsari-border">
                             @forelse($packages as $idx => $pkg)
                                 @php
                                     $routes = is_array($pkg->routes_list) ? $pkg->routes_list : [];
                                     $routesRawText = implode(', ', $routes);
                                 @endphp
-                                <tr class="hover:bg-slate-50/80 transition-colors {{ !$pkg->is_active ? 'bg-slate-50/50 opacity-75' : '' }}">
+                                <tr class="hover:bg-wukirsari-cream/80 transition-colors {{ !$pkg->is_active ? 'bg-wukirsari-cream/50 opacity-75' : '' }}">
                                     <!-- No -->
                                     <td class="py-4 px-4 text-center">
-                                        <span class="w-7 h-7 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs inline-flex items-center justify-center">
+                                        <span class="w-7 h-7 rounded-xl bg-wukirsari-sage text-merapiText-primary font-bold text-xs inline-flex items-center justify-center">
                                             {{ $idx + 1 }}
                                         </span>
                                     </td>
@@ -96,7 +96,7 @@
                                             <!-- Tombol Hapus dengan Konfirmasi Modal Kustom -->
                                             <form action="{{ route('admin.packages.destroy', $pkg->id) }}" method="POST" class="inline"
                                                   data-confirm-title="Hapus Paket Wisata"
-                                                  data-confirm-message="Apakah Anda yakin ingin menghapus paket <strong class='text-slate-800 font-bold'>{{ $pkg->name }}</strong>? Paket tidak akan dapat dipesan lagi oleh wisatawan."
+                                                  data-confirm-message="Apakah Anda yakin ingin menghapus paket <strong class='text-merapiText-primary font-bold'>{{ $pkg->name }}</strong>? Paket tidak akan dapat dipesan lagi oleh wisatawan."
                                                   data-confirm-type="danger"
                                                   data-confirm-text="Ya, Hapus Paket"
                                                   data-confirm-cancel="Batal">
@@ -111,11 +111,11 @@
                                     <td class="py-4 px-4">
                                         <div class="flex items-center gap-3.5">
                                             <div class="relative shrink-0">
-                                                <img src="{{ $pkg->cover_image ?: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=400&q=80' }}" alt="{{ $pkg->name }}" class="w-16 h-14 rounded-2xl object-cover border border-slate-200/90 shadow-2xs">
+                                                <img src="{{ $pkg->cover_image ?: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=400&q=80' }}" alt="{{ $pkg->name }}" class="w-16 h-14 rounded-2xl object-cover border border-wukirsari-border/90 shadow-2xs">
                                             </div>
                                             <div class="min-w-0 flex-1">
                                                 <div class="flex items-center gap-2 flex-wrap">
-                                                    <span class="font-extrabold text-slate-900 text-sm font-display leading-tight">{{ $pkg->name }}</span>
+                                                    <span class="font-extrabold text-merapiText-primary text-sm font-display leading-tight">{{ $pkg->name }}</span>
                                                     @if($pkg->category_badge)
                                                         @php
                                                             $badgeLower = strtolower($pkg->category_badge);
@@ -146,10 +146,10 @@
                                     <!-- Durasi & Destinasi -->
                                     <td class="py-4 px-4 whitespace-nowrap">
                                         <div class="space-y-1">
-                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-bold text-xs">
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-wukirsari-sage text-merapiText-primary font-bold text-xs">
                                                 <span>{{ $pkg->effective_duration_text }}</span>
                                             </span>
-                                            <span class="text-xs text-slate-500 font-semibold flex items-center gap-1">
+                                            <span class="text-xs text-merapiText-secondary font-semibold flex items-center gap-1">
                                                 <span>{{ $pkg->destinations_count }} Titik Destinasi</span>
                                             </span>
                                         </div>
@@ -159,11 +159,11 @@
                                     <td class="py-4 px-5">
                                         <div class="flex flex-wrap gap-1.5 max-w-md">
                                             @forelse($routes as $r)
-                                                <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-900 rounded-lg text-xs font-semibold border border-slate-200/80 transition-colors">
+                                                <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-wukirsari-cream hover:bg-emerald-50 text-merapiText-primary hover:text-emerald-900 rounded-lg text-xs font-semibold border border-wukirsari-border/80 transition-colors">
                                                     <span>{{ $r }}</span>
                                                 </span>
                                             @empty
-                                                <span class="text-slate-400 italic text-xs">Belum ada rute rincian</span>
+                                                <span class="text-merapiText-muted italic text-xs">Belum ada rute rincian</span>
                                             @endforelse
                                         </div>
                                     </td>
@@ -172,12 +172,12 @@
                                     <td class="py-4 px-4 text-center whitespace-nowrap">
                                         <form action="{{ route('admin.packages.toggle', $pkg->id) }}" method="POST" class="inline-block"
                                               data-confirm-title="{{ $pkg->is_active ? 'Nonaktifkan Paket' : 'Aktifkan Paket' }}"
-                                              data-confirm-message="Ubah status paket wisata <strong class='text-slate-800 font-bold'>{{ $pkg->name }}</strong> menjadi <strong class='{{ $pkg->is_active ? 'text-amber-700' : 'text-emerald-700' }} font-bold'>{{ $pkg->is_active ? 'DRAFT (NONAKTIF)' : 'AKTIF' }}</strong>?"
+                                              data-confirm-message="Ubah status paket wisata <strong class='text-merapiText-primary font-bold'>{{ $pkg->name }}</strong> menjadi <strong class='{{ $pkg->is_active ? 'text-amber-700' : 'text-emerald-700' }} font-bold'>{{ $pkg->is_active ? 'DRAFT (NONAKTIF)' : 'AKTIF' }}</strong>?"
                                               data-confirm-type="{{ $pkg->is_active ? 'warning' : 'success' }}"
                                               data-confirm-text="{{ $pkg->is_active ? 'Ya, Nonaktifkan' : 'Ya, Aktifkan' }}"
                                               data-confirm-cancel="Batal">
                                             @csrf
-                                            <button type="submit" title="Klik untuk mengubah status aktif / draft" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shadow-2xs {{ $pkg->is_active ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100' : 'bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200' }}">
+                                            <button type="submit" title="Klik untuk mengubah status aktif / draft" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shadow-2xs {{ $pkg->is_active ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100' : 'bg-wukirsari-sage text-merapiText-secondary border border-wukirsari-border hover:bg-slate-200' }}">
                                                 <span>{{ $pkg->is_active ? 'Aktif' : 'Draft' }}</span>
                                             </button>
                                         </form>
@@ -185,10 +185,10 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="7" class="py-12 text-center text-slate-400">
+                                    <td colspan="7" class="py-12 text-center text-merapiText-muted">
                                         <div class="max-w-sm mx-auto space-y-2">
-                                            <p class="font-bold text-slate-700 text-sm">Belum ada paket wisata terdaftar</p>
-                                            <p class="text-xs text-slate-500">Klik tombol "Tambah Paket Baru" di atas untuk menambahkan rute pertama.</p>
+                                            <p class="font-bold text-merapiText-primary text-sm">Belum ada paket wisata terdaftar</p>
+                                            <p class="text-xs text-merapiText-secondary">Klik tombol "Tambah Paket Baru" di atas untuk menambahkan rute pertama.</p>
                                         </div>
                                     </td>
                                 </tr>
@@ -202,18 +202,18 @@
 
     <!-- MODAL: Tambah Paket Baru -->
     <div id="modalCreatePackage" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
-        <div id="modalCreatePackageCard" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100 transform transition-all duration-200 scale-95 opacity-0">
-            <div class="p-6 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-xs z-10">
+        <div id="modalCreatePackageCard" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0">
+            <div class="p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-xs z-10">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shadow-xs">
                         <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                     </div>
                     <div>
-                        <h3 class="font-extrabold text-slate-900 text-base font-display">Tambah Paket Wisata Baru</h3>
-                        <p class="text-xs text-slate-500">Lengkapi informasi tarif, durasi, dan rute destinasi Jeep</p>
+                        <h3 class="font-extrabold text-merapiText-primary text-base font-display">Tambah Paket Wisata Baru</h3>
+                        <p class="text-xs text-merapiText-secondary">Lengkapi informasi tarif, durasi, dan rute destinasi Jeep</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeCreatePackageModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
+                <button type="button" onclick="closeCreatePackageModal()" class="w-8 h-8 rounded-full hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
                     <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                 </button>
             </div>
@@ -222,38 +222,38 @@
                 @csrf
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Paket <span class="text-rose-500">*</span></label>
-                        <input type="text" name="name" required placeholder="Contoh: Short Trip (Rute A)" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Nama Paket <span class="text-rose-700">*</span></label>
+                        <input type="text" name="name" required placeholder="Contoh: Short Trip (Rute A)" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Badge Kategori</label>
-                        <input type="text" name="category_badge" placeholder="Contoh: Paling Populer / Jalur Terlengkap" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Badge Kategori</label>
+                        <input type="text" name="category_badge" placeholder="Contoh: Paling Populer / Jalur Terlengkap" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Tarif per Jeep (Rp) <span class="text-rose-500">*</span></label>
-                        <input type="number" name="price_per_jeep" required min="10000" step="5000" placeholder="Contoh: 450000" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-bold text-emerald-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Tarif per Jeep (Rp) <span class="text-rose-700">*</span></label>
+                        <input type="number" name="price_per_jeep" required min="10000" step="5000" placeholder="Contoh: 450000" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-bold text-emerald-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Durasi (Menit) <span class="text-rose-500">*</span></label>
-                        <input type="number" name="duration_minutes" required min="15" step="15" placeholder="Contoh: 120" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Durasi (Menit) <span class="text-rose-700">*</span></label>
+                        <input type="number" name="duration_minutes" required min="15" step="15" placeholder="Contoh: 120" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Label Durasi Teks</label>
-                        <input type="text" name="duration_text" placeholder="Contoh: 1.5 - 2 Jam" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Label Durasi Teks</label>
+                        <input type="text" name="duration_text" placeholder="Contoh: 1.5 - 2 Jam" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Foto Sampul Paket Wisata</label>
-                    <div class="p-3 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-3">
+                    <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Foto Sampul Paket Wisata</label>
+                    <div class="p-3 bg-wukirsari-cream/80 rounded-2xl border border-wukirsari-border space-y-3">
                         <div class="flex items-center gap-3.5">
-                            <div class="relative w-24 h-20 rounded overflow-hidden bg-slate-200 border border-slate-300/80 shrink-0 shadow-inner flex items-center justify-center">
+                            <div class="relative w-24 h-20 rounded overflow-hidden bg-slate-200 border border-wukirsari-border/80 shrink-0 shadow-inner flex items-center justify-center">
                                 <img id="create_cover_preview" alt="Preview Sampul" class="w-full h-full object-cover hidden">
-                                <div id="create_cover_empty" class="flex flex-col items-center justify-center text-slate-400 p-2 text-center">
-                                    <svg class="w-6 h-6 mb-1 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                <div id="create_cover_empty" class="flex flex-col items-center justify-center text-merapiText-muted p-2 text-center">
+                                    <svg class="w-6 h-6 mb-1 text-merapiText-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                     <span class="text-xs font-semibold leading-tight">Default Jeep</span>
                                 </div>
                             </div>
@@ -264,33 +264,33 @@
                                         <span>Pilih Foto dari Device</span>
                                     </label>
                                     <input type="file" id="create_cover_file_input" name="cover_image_file" accept="image/png, image/jpeg, image/jpg, image/webp" class="hidden" onchange="previewCreateCover(this)">
-                                    <button type="button" id="create_reset_file_btn" onclick="resetCreateCoverFile()" class="hidden px-2.5 py-1.5 text-xs text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg font-medium transition cursor-pointer">
+                                    <button type="button" id="create_reset_file_btn" onclick="resetCreateCoverFile()" class="hidden px-2.5 py-1.5 text-xs text-rose-700 hover:bg-rose-50 border border-rose-200 rounded-lg font-medium transition cursor-pointer">
                                         Batal File
                                     </button>
                                 </div>
-                                <p id="create_file_name_display" class="text-xs text-slate-500 truncate">Format: JPG, PNG, WEBP (Maks. 5 MB)</p>
+                                <p id="create_file_name_display" class="text-xs text-merapiText-secondary truncate">Format: JPG, PNG, WEBP (Maks. 5 MB)</p>
                             </div>
                         </div>
 
-                        <div class="pt-2 border-t border-slate-200/70">
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Atau gunakan URL Gambar online (Opsional)</label>
-                            <input type="url" id="create_cover_image" name="cover_image" placeholder="https://images.unsplash.com/..." oninput="previewCreateCoverUrl(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <div class="pt-2 border-t border-wukirsari-border/70">
+                            <label class="block text-xs font-semibold text-merapiText-secondary mb-1">Atau gunakan URL Gambar online (Opsional)</label>
+                            <input type="url" id="create_cover_image" name="cover_image" placeholder="https://images.unsplash.com/..." oninput="previewCreateCoverUrl(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                         </div>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Destinasi Rute Kunjungan (Pisahkan dengan koma)</label>
-                    <textarea name="routes_raw" rows="3" placeholder="Contoh: Susur Kali Gendol, Museum Kampung Hilang, Lorong Oksigen, Gerbang Tol Sukario, Manuver Air" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Destinasi Rute Kunjungan (Pisahkan dengan koma)</label>
+                    <textarea name="routes_raw" rows="3" placeholder="Contoh: Susur Kali Gendol, Museum Kampung Hilang, Lorong Oksigen, Gerbang Tol Sukario, Manuver Air" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Deskripsi Lengkap Paket <span class="text-rose-500">*</span></label>
-                    <textarea name="description" rows="3" required placeholder="Jelaskan daya tarik, keunggulan paket, dan pengalaman yang didapatkan wisatawan..." class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Deskripsi Lengkap Paket <span class="text-rose-700">*</span></label>
+                    <textarea name="description" rows="3" required placeholder="Jelaskan daya tarik, keunggulan paket, dan pengalaman yang didapatkan wisatawan..." class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
 
-                <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-100">
-                    <button type="button" onclick="closeCreatePackageModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors cursor-pointer">
+                <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-wukirsari-border">
+                    <button type="button" onclick="closeCreatePackageModal()" class="px-4 py-2.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary text-xs font-bold transition-colors cursor-pointer">
                         Batal
                     </button>
                     <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-xs hover:shadow cursor-pointer">
@@ -304,18 +304,18 @@
 
     <!-- MODAL: Edit Paket Wisata -->
     <div id="modalEditPackage" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
-        <div id="modalEditPackageCard" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100 transform transition-all duration-200 scale-95 opacity-0">
-            <div class="p-6 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-xs z-10">
+        <div id="modalEditPackageCard" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0">
+            <div class="p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-xs z-10">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shadow-xs">
                         <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                     </div>
                     <div>
-                        <h3 class="font-extrabold text-slate-900 text-base font-display">Edit Informasi Paket</h3>
-                        <p class="text-xs text-slate-500">Perbarui rincian tarif, durasi, atau daftar destinasi paket</p>
+                        <h3 class="font-extrabold text-merapiText-primary text-base font-display">Edit Informasi Paket</h3>
+                        <p class="text-xs text-merapiText-secondary">Perbarui rincian tarif, durasi, atau daftar destinasi paket</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeEditPackageModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
+                <button type="button" onclick="closeEditPackageModal()" class="w-8 h-8 rounded-full hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
                     <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                 </button>
             </div>
@@ -325,38 +325,38 @@
                 @method('PUT')
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Paket <span class="text-rose-500">*</span></label>
-                        <input type="text" id="edit_name" name="name" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Nama Paket <span class="text-rose-700">*</span></label>
+                        <input type="text" id="edit_name" name="name" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Badge Kategori</label>
-                        <input type="text" id="edit_category_badge" name="category_badge" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Badge Kategori</label>
+                        <input type="text" id="edit_category_badge" name="category_badge" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Tarif per Jeep (Rp) <span class="text-rose-500">*</span></label>
-                        <input type="number" id="edit_price_per_jeep" name="price_per_jeep" required min="10000" step="5000" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-bold text-emerald-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Tarif per Jeep (Rp) <span class="text-rose-700">*</span></label>
+                        <input type="number" id="edit_price_per_jeep" name="price_per_jeep" required min="10000" step="5000" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-bold text-emerald-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Durasi (Menit) <span class="text-rose-500">*</span></label>
-                        <input type="number" id="edit_duration_minutes" name="duration_minutes" required min="15" step="15" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Durasi (Menit) <span class="text-rose-700">*</span></label>
+                        <input type="number" id="edit_duration_minutes" name="duration_minutes" required min="15" step="15" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Label Durasi Teks</label>
-                        <input type="text" id="edit_duration_text" name="duration_text" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Label Durasi Teks</label>
+                        <input type="text" id="edit_duration_text" name="duration_text" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Foto Sampul Paket Wisata</label>
-                    <div class="p-3 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-3">
+                    <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Foto Sampul Paket Wisata</label>
+                    <div class="p-3 bg-wukirsari-cream/80 rounded-2xl border border-wukirsari-border space-y-3">
                         <div class="flex items-center gap-3.5">
-                            <div class="relative w-24 h-20 rounded overflow-hidden bg-slate-200 border border-slate-300/80 shrink-0 shadow-inner flex items-center justify-center">
+                            <div class="relative w-24 h-20 rounded overflow-hidden bg-slate-200 border border-wukirsari-border/80 shrink-0 shadow-inner flex items-center justify-center">
                                 <img id="edit_cover_preview" alt="Preview Sampul" class="w-full h-full object-cover hidden">
-                                <div id="edit_cover_empty" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-100 text-slate-400 p-2 text-center hidden">
-                                    <svg class="w-6 h-6 mb-1 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                <div id="edit_cover_empty" class="absolute inset-0 flex flex-col items-center justify-center bg-wukirsari-sage text-merapiText-muted p-2 text-center hidden">
+                                    <svg class="w-6 h-6 mb-1 text-merapiText-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                     <span class="text-xs font-semibold leading-tight">Default Jeep</span>
                                 </div>
                             </div>
@@ -367,17 +367,17 @@
                                         <span>Pilih Foto dari Device</span>
                                     </label>
                                     <input type="file" id="edit_cover_file_input" name="cover_image_file" accept="image/png, image/jpeg, image/jpg, image/webp" class="hidden" onchange="previewEditCover(this)">
-                                    <button type="button" id="edit_reset_file_btn" onclick="resetEditCoverFile()" class="hidden px-2.5 py-1.5 text-xs text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg font-medium transition cursor-pointer">
+                                    <button type="button" id="edit_reset_file_btn" onclick="resetEditCoverFile()" class="hidden px-2.5 py-1.5 text-xs text-rose-700 hover:bg-rose-50 border border-rose-200 rounded-lg font-medium transition cursor-pointer">
                                         Batal File
                                     </button>
                                 </div>
-                                <p id="edit_file_name_display" class="text-xs text-slate-500 truncate">Format: JPG, PNG, WEBP (Maks. 5 MB)</p>
+                                <p id="edit_file_name_display" class="text-xs text-merapiText-secondary truncate">Format: JPG, PNG, WEBP (Maks. 5 MB)</p>
                             </div>
                         </div>
 
-                        <div class="pt-2 border-t border-slate-200/70">
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Atau gunakan URL Gambar online (Opsional)</label>
-                            <input type="url" id="edit_cover_image" name="cover_image" placeholder="https://images.unsplash.com/..." oninput="previewEditCoverUrl(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <div class="pt-2 border-t border-wukirsari-border/70">
+                            <label class="block text-xs font-semibold text-merapiText-secondary mb-1">Atau gunakan URL Gambar online (Opsional)</label>
+                            <input type="url" id="edit_cover_image" name="cover_image" placeholder="https://images.unsplash.com/..." oninput="previewEditCoverUrl(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                         </div>
 
                         <!-- Callout Kelola 4 Galeri di Detail Paket -->
@@ -395,17 +395,17 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Destinasi Rute Kunjungan (Pisahkan dengan koma)</label>
-                    <textarea id="edit_routes_raw" name="routes_raw" rows="3" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Destinasi Rute Kunjungan (Pisahkan dengan koma)</label>
+                    <textarea id="edit_routes_raw" name="routes_raw" rows="3" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Deskripsi Lengkap Paket <span class="text-rose-500">*</span></label>
-                    <textarea id="edit_description" name="description" rows="3" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Deskripsi Lengkap Paket <span class="text-rose-700">*</span></label>
+                    <textarea id="edit_description" name="description" rows="3" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
 
-                <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-100">
-                    <button type="button" onclick="closeEditPackageModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors cursor-pointer">
+                <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-wukirsari-border">
+                    <button type="button" onclick="closeEditPackageModal()" class="px-4 py-2.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary text-xs font-bold transition-colors cursor-pointer">
                         Batal
                     </button>
                     <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-xs hover:shadow cursor-pointer">

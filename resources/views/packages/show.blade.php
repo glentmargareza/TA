@@ -8,7 +8,7 @@
         
         <!-- Tombol Kembali -->
         <div>
-            <a href="{{ route('home') }}#paket" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-wukirsari-border text-merapiText-primary hover:text-wukirsari-primary hover:border-wukirsari-primary text-xs sm:text-sm font-semibold shadow-xs hover:shadow-md transition-all group">
+            <a href="{{ route('home') }}#paket" class="min-h-[40px] sm:min-h-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-wukirsari-border text-merapiText-primary hover:text-wukirsari-primary hover:border-wukirsari-primary text-xs sm:text-sm font-semibold shadow-xs hover:shadow-md transition-all group">
                 <x-icon name="arrow-left" class="w-4 h-4 text-wukirsari-primary group-hover:-translate-x-1 transition-transform shrink-0" />
                 <span>Kembali ke Beranda</span>
             </a>
@@ -182,10 +182,10 @@
                     
                     <!-- Tab Headers -->
                     <div class="flex items-center gap-2 border-b border-wukirsari-border pb-3 overflow-x-auto whitespace-nowrap" id="tab-nav">
-                        <button type="button" onclick="switchTab('itinerary', this)" class="tab-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-wukirsari-primary text-white transition-all shadow-xs tabular-nums">
+                        <button type="button" onclick="switchTab('itinerary', this)" class="tab-btn min-h-[40px] sm:min-h-0 px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-wukirsari-primary text-white transition-all shadow-xs tabular-nums">
                             Itinerary ({{ count($package->routes_array) }} Destinasi)
                         </button>
-                        <button type="button" onclick="switchTab('ketentuan', this)" class="tab-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-merapiText-secondary hover:text-wukirsari-primary hover:bg-wukirsari-sage/50 transition-all">
+                        <button type="button" onclick="switchTab('ketentuan', this)" class="tab-btn min-h-[40px] sm:min-h-0 px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-merapiText-secondary hover:text-wukirsari-primary hover:bg-wukirsari-sage/50 transition-all">
                             Ketentuan
                         </button>
                     </div>
@@ -265,9 +265,9 @@
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-wukirsari-primary to-wukirsari-dark text-white p-6 sm:p-8 shadow-md">
                     <div class="relative z-10 space-y-1 text-center sm:text-left">
                         <span class="text-xs font-accent italic text-wukirsari-sage">Kenangan Tak Terlupakan</span>
-                        <h4 class="text-xl sm:text-2xl font-extrabold font-accent italic text-white">
+                        <h3 class="text-xl sm:text-2xl font-extrabold font-accent italic text-white">
                             "Jelajahi keindahan alam bersama kami, Jeep Wukirsari!"
-                        </h4>
+                        </h3>
                         <p class="text-xs sm:text-sm text-white/85">
                             Dapatkan garansi pelayanan ramah, driver andal, dan armada 4x4 terbaik di lereng Merapi.
                         </p>
@@ -445,7 +445,7 @@
                 <div class="bg-emerald-50/80 border border-emerald-200/90 rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                     <div class="space-y-1">
                         <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-900 tabular-nums">
-                            <x-icon name="star" class="w-4 h-4 text-amber-500 shrink-0" />
+                            <x-icon name="star" class="w-4 h-4 text-amber-700 shrink-0" />
                             <span>Anda telah memberi nilai: {{ $myExistingReview->rating }}.0 / 5.0</span>
                         </span>
                         <p class="text-xs text-merapiText-secondary italic line-clamp-1">"{{ $myExistingReview->comment }}"</p>
@@ -483,7 +483,7 @@
                                 <span id="pkgRatingLabel" class="text-xs font-bold text-wukirsari-primary ml-1">5 Bintang (Sangat Puas)</span>
                             </div>
                             @error('rating')
-                            <p class="text-xs text-rose-600 mt-1 font-medium">{{ $message }}</p>
+                            <p class="text-xs text-rose-700 mt-1 font-medium">{{ $message }}</p>
                             @enderror
                         </div>
 
@@ -492,7 +492,7 @@
                             <label class="block text-xs font-semibold text-merapiText-primary mb-1">Kota Asal (Opsional)</label>
                             <input type="text" name="city" value="{{ old('city', $myExistingReview ? $myExistingReview->city : '') }}" maxlength="100" placeholder="Contoh: Jakarta / Solo / Bandung" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
                             @error('city')
-                            <p class="text-xs text-rose-600 mt-1 font-medium">{{ $message }}</p>
+                            <p class="text-xs text-rose-700 mt-1 font-medium">{{ $message }}</p>
                             @enderror
                         </div>
                     </div>
@@ -504,7 +504,7 @@
                         </div>
                         <textarea name="comment" id="pkgCommentTextarea" rows="3" required minlength="3" maxlength="1000" oninput="updatePkgCharCount(this)" placeholder="Bagikan bagaimana rute, driver, dan pengalaman seru Anda pada paket ini..." class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">{{ old('comment', $myExistingReview ? $myExistingReview->comment : '') }}</textarea>
                         @error('comment')
-                        <p class="text-xs text-rose-600 mt-1 font-medium">{{ $message }}</p>
+                        <p class="text-xs text-rose-700 mt-1 font-medium">{{ $message }}</p>
                         @enderror
                     </div>
 
@@ -551,9 +551,9 @@
                         const len = textarea.value.length;
                         counter.textContent = len + ' / 1000';
                         if (len > 950) {
-                            counter.classList.add('text-rose-600', 'font-bold');
+                            counter.classList.add('text-rose-700', 'font-bold');
                         } else {
-                            counter.classList.remove('text-rose-600', 'font-bold');
+                            counter.classList.remove('text-rose-700', 'font-bold');
                         }
                     }
 
@@ -648,7 +648,7 @@
 @if(auth()->check() && auth()->user()->role === 'admin')
 <!-- Modal Kelola & Ubah Foto Paket (Admin) -->
 <div id="modalEditPackagePhotos" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div id="modalEditPackagePhotosCard" class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full border border-slate-200 overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
+    <div id="modalEditPackagePhotosCard" class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
         
         <!-- Modal Header -->
         <div class="p-5 sm:p-6 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white flex items-center justify-between gap-4 shrink-0">
@@ -673,13 +673,13 @@
         </div>
 
         <!-- Segmented Tab Header -->
-        <div class="px-5 sm:px-6 pt-3 bg-slate-100/90 border-b border-slate-200 flex items-center gap-2 shrink-0 overflow-x-auto">
+        <div class="px-5 sm:px-6 pt-3 bg-wukirsari-sage/90 border-b border-wukirsari-border flex items-center gap-2 shrink-0 overflow-x-auto">
             <button type="button" onclick="switchPhotoModalTab('cover')" id="tabBtnCover" class="px-4 py-2.5 rounded-t-2xl font-bold text-xs sm:text-sm border-b-2 border-emerald-700 text-emerald-900 bg-white shadow-2xs transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer">
                 <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                 <span>1. Foto Utama (Cover)</span>
             </button>
-            <button type="button" onclick="switchPhotoModalTab('gallery')" id="tabBtnGallery" class="px-4 py-2.5 rounded-t-2xl font-bold text-xs sm:text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:bg-white/60 transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer">
-                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            <button type="button" onclick="switchPhotoModalTab('gallery')" id="tabBtnGallery" class="px-4 py-2.5 rounded-t-2xl font-bold text-xs sm:text-sm border-b-2 border-transparent text-merapiText-secondary hover:text-merapiText-primary hover:bg-white/60 transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer">
+                <svg class="w-4 h-4 text-merapiText-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                 <span>2. Galeri Wisata (4 Foto)</span>
             </button>
         </div>
@@ -690,19 +690,19 @@
 
             <!-- TAB 1: FOTO UTAMA (COVER) -->
             <div id="photoTabCover" class="space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-wukirsari-border">
                     <div>
-                        <h4 class="text-sm font-extrabold text-slate-900">Foto Utama (Hero Cover)</h4>
-                        <p class="text-xs text-slate-500">Foto ini tampil sebagai gambar paling besar di halaman detail dan kartu paket beranda.</p>
+                        <h4 class="text-sm font-extrabold text-merapiText-primary">Foto Utama (Hero Cover)</h4>
+                        <p class="text-xs text-merapiText-secondary">Foto ini tampil sebagai gambar paling besar di halaman detail dan kartu paket beranda.</p>
                     </div>
                     <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-xl border border-rose-200 transition-colors w-fit">
-                        <input type="checkbox" name="reset_cover" value="1" id="reset_cover_cb" onchange="toggleResetCover(this)" class="rounded text-rose-600 focus:ring-rose-500">
+                        <input type="checkbox" name="reset_cover" value="1" id="reset_cover_cb" onchange="toggleResetCover(this)" class="rounded text-rose-700 focus:ring-rose-500">
                         <span>Kembalikan Foto Bawaan</span>
                     </label>
                 </div>
 
                 <!-- Preview Box Cover -->
-                <div class="relative aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden bg-slate-900 border-2 border-slate-200 shadow-inner group">
+                <div class="relative aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden bg-slate-900 border-2 border-wukirsari-border shadow-inner group">
                     <img id="coverModalPreview" src="{{ $package->cover_image }}" alt="Preview Cover" class="w-full h-full object-cover">
                     <div class="absolute bottom-3 left-3 bg-black/75 backdrop-blur text-white text-xs font-semibold px-3 py-1 rounded-lg flex items-center">
                         <span id="coverPreviewLabel">Preview Foto Aktif</span>
@@ -711,29 +711,29 @@
 
                 <!-- Input Grid Cover -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                        <label class="block text-xs font-bold text-slate-800">
+                    <div class="p-4 rounded-2xl bg-wukirsari-cream border border-wukirsari-border space-y-2">
+                        <label class="block text-xs font-bold text-merapiText-primary">
                             1. Upload File dari Perangkat (PC / HP)
                         </label>
-                        <input type="file" id="cover_file_input" name="cover_image_file" accept="image/png, image/jpeg, image/jpg, image/webp" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 file:cursor-pointer cursor-pointer" onchange="previewCoverFile(this)">
-                        <p class="text-xs text-slate-500">Format yang didukung: JPG, JPEG, PNG, WEBP (Maksimal 5 MB)</p>
+                        <input type="file" id="cover_file_input" name="cover_image_file" accept="image/png, image/jpeg, image/jpg, image/webp" class="w-full text-xs text-merapiText-secondary file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 file:cursor-pointer cursor-pointer" onchange="previewCoverFile(this)">
+                        <p class="text-xs text-merapiText-secondary">Format yang didukung: JPG, JPEG, PNG, WEBP (Maksimal 5 MB)</p>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                        <label for="cover_url_input" class="block text-xs font-bold text-slate-800">
+                    <div class="p-4 rounded-2xl bg-wukirsari-cream border border-wukirsari-border space-y-2">
+                        <label for="cover_url_input" class="block text-xs font-bold text-merapiText-primary">
                             2. Atau Tautkan URL Gambar Online
                         </label>
-                        <input type="url" id="cover_url_input" name="cover_image_url" placeholder="https://images.unsplash.com/photo-..." class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-white" oninput="previewCoverUrl(this.value)">
-                        <p class="text-xs text-slate-500">Gunakan jika gambar tersimpan di CDN atau hosting eksternal</p>
+                        <input type="url" id="cover_url_input" name="cover_image_url" placeholder="https://images.unsplash.com/photo-..." class="w-full px-3.5 py-2 text-xs rounded-xl border border-wukirsari-border focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-white" oninput="previewCoverUrl(this.value)">
+                        <p class="text-xs text-merapiText-secondary">Gunakan jika gambar tersimpan di CDN atau hosting eksternal</p>
                     </div>
                 </div>
             </div>
 
             <!-- TAB 2: 4 FOTO GALERI -->
             <div id="photoTabGallery" class="space-y-4 hidden">
-                <div class="pb-2 border-b border-slate-100">
-                    <h4 class="text-sm font-extrabold text-slate-900">4 Foto Galeri Destinasi</h4>
-                    <p class="text-xs text-slate-500">Foto-foto ini muncul pada 4 kolom thumbnail di bawah foto utama. Pengunjung dapat mengkliknya untuk melihat di foto utama.</p>
+                <div class="pb-2 border-b border-wukirsari-border">
+                    <h4 class="text-sm font-extrabold text-merapiText-primary">4 Foto Galeri Destinasi</h4>
+                    <p class="text-xs text-merapiText-secondary">Foto-foto ini muncul pada 4 kolom thumbnail di bawah foto utama. Pengunjung dapat mengkliknya untuk melihat di foto utama.</p>
                 </div>
 
                 @php
@@ -745,20 +745,20 @@
                     @php
                         $curThumb = $effectiveGallery[$i] ?? asset('img/7.jpeg');
                     @endphp
-                    <div id="gallery_card_{{ $i }}" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 transition-all duration-300">
+                    <div id="gallery_card_{{ $i }}" class="p-4 rounded-2xl bg-wukirsari-cream border border-wukirsari-border space-y-3 transition-all duration-300">
                         <div class="flex items-center justify-between">
                             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-100 text-emerald-950 text-xs font-extrabold">
                                 <svg class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                 <span>Galeri {{ $i + 1 }}</span>
                             </span>
                             <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-lg border border-rose-200 transition-colors">
-                                <input type="checkbox" name="reset_gallery[{{ $i }}]" value="1" id="reset_gallery_cb_{{ $i }}" onchange="toggleResetGallery({{ $i }}, this)" class="rounded text-rose-600 focus:ring-rose-500">
+                                <input type="checkbox" name="reset_gallery[{{ $i }}]" value="1" id="reset_gallery_cb_{{ $i }}" onchange="toggleResetGallery({{ $i }}, this)" class="rounded text-rose-700 focus:ring-rose-500">
                                 <span>Reset Default</span>
                             </label>
                         </div>
 
                         <!-- Preview Thumbnail -->
-                        <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900 border border-slate-200 shadow-inner">
+                        <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900 border border-wukirsari-border shadow-inner">
                             <img id="gallery_preview_{{ $i }}" src="{{ $curThumb }}" alt="Galeri {{ $i + 1 }}" class="w-full h-full object-cover">
                             <span id="gallery_label_{{ $i }}" class="absolute bottom-2 left-2 bg-black/75 backdrop-blur text-white text-xs font-medium px-2 py-0.5 rounded">
                                 Foto Saat Ini
@@ -768,12 +768,12 @@
                         <!-- Inputs File & URL -->
                         <div class="space-y-2 pt-1">
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Upload File Baru:</label>
-                                <input type="file" id="gallery_file_{{ $i }}" name="gallery_files[{{ $i }}]" accept="image/png, image/jpeg, image/jpg, image/webp" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 file:cursor-pointer cursor-pointer" onchange="previewGalleryFile({{ $i }}, this)">
+                                <label class="block text-xs font-bold text-merapiText-primary mb-1">Upload File Baru:</label>
+                                <input type="file" id="gallery_file_{{ $i }}" name="gallery_files[{{ $i }}]" accept="image/png, image/jpeg, image/jpg, image/webp" class="w-full text-xs text-merapiText-secondary file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 file:cursor-pointer cursor-pointer" onchange="previewGalleryFile({{ $i }}, this)">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Atau Link URL Gambar:</label>
-                                <input type="url" id="gallery_url_{{ $i }}" name="gallery_urls[{{ $i }}]" placeholder="https://..." class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-white" oninput="previewGalleryUrl({{ $i }}, this.value)">
+                                <label class="block text-xs font-bold text-merapiText-primary mb-1">Atau Link URL Gambar:</label>
+                                <input type="url" id="gallery_url_{{ $i }}" name="gallery_urls[{{ $i }}]" placeholder="https://..." class="w-full px-3 py-1.5 text-xs rounded-xl border border-wukirsari-border focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-white" oninput="previewGalleryUrl({{ $i }}, this.value)">
                             </div>
                         </div>
                     </div>
@@ -782,8 +782,8 @@
             </div>
 
             <!-- Modal Footer -->
-            <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
-                <button type="button" onclick="closePackagePhotosModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm transition-all cursor-pointer">
+            <div class="pt-4 border-t border-wukirsari-border flex items-center justify-between gap-3">
+                <button type="button" onclick="closePackagePhotosModal()" class="px-5 py-2.5 rounded-xl border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary font-semibold text-xs sm:text-sm transition-all cursor-pointer">
                     Batal
                 </button>
                 <button type="submit" id="btnSubmitPhotos" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all cursor-pointer">
@@ -863,19 +863,19 @@
             tabGallery.classList.add('hidden');
 
             btnCover.classList.add('border-emerald-700', 'text-emerald-900', 'bg-white', 'shadow-2xs');
-            btnCover.classList.remove('border-transparent', 'text-slate-500');
+            btnCover.classList.remove('border-transparent', 'text-merapiText-secondary');
 
             btnGallery.classList.remove('border-emerald-700', 'text-emerald-900', 'bg-white', 'shadow-2xs');
-            btnGallery.classList.add('border-transparent', 'text-slate-500');
+            btnGallery.classList.add('border-transparent', 'text-merapiText-secondary');
         } else {
             tabCover.classList.add('hidden');
             tabGallery.classList.remove('hidden');
 
             btnGallery.classList.add('border-emerald-700', 'text-emerald-900', 'bg-white', 'shadow-2xs');
-            btnGallery.classList.remove('border-transparent', 'text-slate-500');
+            btnGallery.classList.remove('border-transparent', 'text-merapiText-secondary');
 
             btnCover.classList.remove('border-emerald-700', 'text-emerald-900', 'bg-white', 'shadow-2xs');
-            btnCover.classList.add('border-transparent', 'text-slate-500');
+            btnCover.classList.add('border-transparent', 'text-merapiText-secondary');
         }
     }
 

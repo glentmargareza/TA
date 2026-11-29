@@ -119,7 +119,7 @@
                                           data-confirm-text="Ya, Keluar"
                                           data-confirm-cancel="Batal">
                                         @csrf
-                                        <button type="submit" class="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-rose-600 bg-rose-50/70 hover:bg-rose-100 transition-colors text-left cursor-pointer">
+                                        <button type="submit" class="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-rose-700 bg-rose-50/70 hover:bg-rose-100 transition-colors text-left cursor-pointer">
                                             Keluar (Logout)
                                         </button>
                                     </form>
@@ -155,7 +155,7 @@
                                           data-confirm-text="Ya, Keluar"
                                           data-confirm-cancel="Batal">
                                         @csrf
-                                        <button type="submit" class="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-rose-600 bg-rose-50/70 hover:bg-rose-100 transition-colors text-left cursor-pointer">
+                                        <button type="submit" class="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-rose-700 bg-rose-50/70 hover:bg-rose-100 transition-colors text-left cursor-pointer">
                                             Keluar (Logout)
                                         </button>
                                     </form>
@@ -218,13 +218,13 @@
                         <span class="block text-xs text-merapiText-secondary uppercase tracking-wider">Adventure Tour</span>
                     </div>
                 </div>
-                <button type="button" id="btnMobileMenuClose" aria-label="Tutup Menu" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-merapiText-secondary flex items-center justify-center transition-colors cursor-pointer">
+                <button type="button" id="btnMobileMenuClose" aria-label="Tutup Menu" class="w-9 h-9 rounded-full bg-wukirsari-sage hover:bg-slate-200 text-merapiText-secondary flex items-center justify-center transition-colors cursor-pointer">
                     <x-icon name="x-mark" class="w-4 h-4" />
                 </button>
             </div>
 
             <!-- Profile / Account Box in Drawer -->
-            <div class="p-4 border-b border-wukirsari-border bg-slate-50/70">
+            <div class="p-4 border-b border-wukirsari-border bg-wukirsari-cream/70">
                 @auth
                     @if(Auth::user()->isAdmin())
                     <div class="space-y-3">
@@ -296,27 +296,27 @@
 
             <!-- Navigation Links in Drawer -->
             <nav class="p-4 space-y-1">
-                <a href="{{ route('home') }}" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition-colors {{ request()->routeIs('home') ? 'bg-wukirsari-sage/70 text-wukirsari-primary font-bold' : 'text-merapiText-primary hover:bg-slate-50' }}">
+                <a href="{{ route('home') }}" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition-colors {{ request()->routeIs('home') ? 'bg-wukirsari-sage/70 text-wukirsari-primary font-bold' : 'text-merapiText-primary hover:bg-wukirsari-cream' }}">
                     <span>Beranda</span>
                 </a>
 
-                <a href="{{ route('home') }}#paket" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-slate-50 transition-colors">
+                <a href="{{ route('home') }}#paket" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
                     <span>Paket Wisata</span>
                 </a>
 
-                <a href="{{ route('home') }}#tentang" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-slate-50 transition-colors">
+                <a href="{{ route('home') }}#tentang" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
                     <span>Tentang Kami</span>
                 </a>
 
-                <a href="{{ route('home') }}#galeri" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-slate-50 transition-colors">
+                <a href="{{ route('home') }}#galeri" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
                     <span>Galeri Momen</span>
                 </a>
 
-                <a href="{{ route('home') }}#kontak" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-slate-50 transition-colors">
+                <a href="{{ route('home') }}#kontak" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
                     <span>Kontak</span>
                 </a>
 
-                <a href="{{ route('home') }}#ulasan" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-slate-50 transition-colors">
+                <a href="{{ route('home') }}#ulasan" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
                     <span>Ulasan Wisatawan</span>
                 </a>
             </nav>
@@ -329,7 +329,7 @@
             </a>
 
             <a href="https://wa.me/6281228677843" target="_blank" class="w-full py-2.5 px-4 rounded-full border border-wukirsari-border bg-white text-merapiText-primary text-xs font-semibold flex items-center justify-center gap-2 hover:bg-wukirsari-sage/40 transition-colors">
-                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                 <span>Bantuan CS WhatsApp</span>
             </a>
 
@@ -357,7 +357,7 @@
         <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
             <!-- Ambient Glowing Lights -->
             <div class="absolute -top-24 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"></div>
-            <div class="absolute -bottom-24 right-1/4 w-96 h-96 bg-emerald-600/10 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-24 right-1/4 w-96 h-96 bg-emerald-700/10 rounded-full blur-3xl"></div>
 
             <!-- Topographic Contour Lines - Left -->
             <svg class="absolute bottom-0 left-0 w-80 sm:w-96 lg:w-[540px] h-auto opacity-20 text-emerald-400" viewBox="0 0 500 280" fill="none" stroke="currentColor" stroke-width="1.2">
@@ -432,33 +432,33 @@
                     <h4 class="text-white font-bold text-xs sm:text-sm tracking-wider mb-4 font-display flex items-center gap-2">   
                         <span>Navigasi</span>
                     </h4>
-                    <ul class="space-y-2.5 text-xs sm:text-sm text-white/75">
+                    <ul class="space-y-1 sm:space-y-2.5 text-xs sm:text-sm text-white/75">
                         <li>
-                            <a href="{{ route('home') }}" class="hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                            <a href="{{ route('home') }}" class="min-h-[40px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
                                 <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Beranda</span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('home') }}#paket" class="hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                            <a href="{{ route('home') }}#paket" class="min-h-[40px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
                                 <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Paket Wisata</span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('home') }}#tentang" class="hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                            <a href="{{ route('home') }}#tentang" class="min-h-[40px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
                                 <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Tentang Kami</span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('home') }}#galeri" class="hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                            <a href="{{ route('home') }}#galeri" class="min-h-[40px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
                                 <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Galeri Foto</span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('reviews.index') }}" class="hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                            <a href="{{ route('reviews.index') }}" class="min-h-[40px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
                                 <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Ulasan Wisatawan</span>
                             </a>
@@ -472,14 +472,14 @@
                         <span>Basecamp & Kontak</span>
                     </h4>
                     
-                    <ul class="space-y-2.5 text-xs sm:text-sm text-white/75">
+                    <ul class="space-y-1 sm:space-y-2.5 text-xs sm:text-sm text-white/75">
                         <li class="flex items-center gap-2.5">
                             <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/30">
                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                                     <path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/>
                                 </svg>
                             </div>
-                            <a href="https://wa.me/+6281228677843" target="_blank" class="hover:text-emerald-300 transition-colors font-medium tabular-nums">+62 812-2867‑7843</a>
+                            <a href="https://wa.me/+6281228677843" target="_blank" class="min-h-[40px] sm:min-h-0 inline-flex items-center hover:text-emerald-300 transition-colors font-medium tabular-nums">+62 812-2867‑7843</a>
                         </li>
 
                         <li class="flex items-start gap-2.5">
@@ -489,7 +489,7 @@
                                     <circle cx="12" cy="9" r="2.2" fill="currentColor"/>
                                 </svg>
                             </div>
-                            <a href="https://maps.app.goo.gl/4JDthdZY315Qpf6D6" target="_blank" rel="noopener noreferrer" class="text-white/70 hover:text-emerald-300 transition-colors leading-snug">Wukirsari, Cangkringan, Sleman, D.I. Yogyakarta 55583</a>
+                            <a href="https://maps.app.goo.gl/4JDthdZY315Qpf6D6" target="_blank" rel="noopener noreferrer" class="min-h-[40px] sm:min-h-0 inline-flex items-center text-white/70 hover:text-emerald-300 transition-colors leading-snug">Wukirsari, Cangkringan, Sleman, D.I. Yogyakarta 55583</a>
                         </li>
                     </ul>
 
@@ -498,15 +498,15 @@
                         <span class="block text-xs font-semibold text-white/50 uppercase tracking-wider mb-2.5">IKUTI MEDIA SOSIAL</span>
                         <div class="flex items-center gap-2.5">
                             <!-- Instagram -->
-                            <a href="https://www.instagram.com/jeep_wukirsari?rpxt=Z3puazN5aDMwNm5s" target="_blank" class="w-10 h-10 rounded-2xl bg-white/5 hover:bg-emerald-500 hover:text-white border border-white/10 flex items-center justify-center text-white/80 transition-all hover:-translate-y-1 shadow-sm" title="Instagram">
+                            <a href="https://www.instagram.com/jeep_wukirsari?rpxt=Z3puazN5aDMwNm5s" target="_blank" class="w-10 h-10 rounded-2xl bg-white/5 hover:bg-emerald-800 hover:text-white border border-white/10 flex items-center justify-center text-white/80 transition-all hover:-translate-y-1 shadow-sm" title="Instagram">
                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                             </a>
                             <!-- TikTok -->
-                            <a href="https://www.tiktok.com/@antocingoh.26?_r=1&_t=ZS-9BJ4ZkjdNwK" target="_blank" class="w-10 h-10 rounded-2xl bg-white/5 hover:bg-emerald-500 hover:text-white border border-white/10 flex items-center justify-center text-white/80 transition-all hover:-translate-y-1 shadow-sm" title="TikTok">
+                            <a href="https://www.tiktok.com/@antocingoh.26?_r=1&_t=ZS-9BJ4ZkjdNwK" target="_blank" class="w-10 h-10 rounded-2xl bg-white/5 hover:bg-emerald-800 hover:text-white border border-white/10 flex items-center justify-center text-white/80 transition-all hover:-translate-y-1 shadow-sm" title="TikTok">
                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
                             </a>
                             <!-- WhatsApp -->
-                            <a href="https://wa.me/6281228677843" target="_blank" class="w-10 h-10 rounded-2xl bg-white/5 hover:bg-emerald-500 hover:text-white border border-white/10 flex items-center justify-center text-white/80 transition-all hover:-translate-y-1 shadow-sm" title="WhatsApp">
+                            <a href="https://wa.me/6281228677843" target="_blank" class="w-10 h-10 rounded-2xl bg-white/5 hover:bg-emerald-800 hover:text-white border border-white/10 flex items-center justify-center text-white/80 transition-all hover:-translate-y-1 shadow-sm" title="WhatsApp">
                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.004 2C6.48 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.37L2.1 21.9l4.67-1.42A9.95 9.95 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12.004 2zm5.82 14.28c-.24.68-1.2 1.25-1.68 1.33-.45.07-1.04.1-3.03-.72-2.54-1.05-4.18-3.64-4.31-3.81-.13-.17-1.03-1.37-1.03-2.61s.65-1.85.88-2.1c.23-.25.5-.31.67-.31.17 0 .34 0 .49.01.15.01.36-.06.56.43.21.5.72 1.76.78 1.89.06.13.1.28.02.45-.09.17-.13.28-.26.43-.13.15-.27.33-.39.45-.13.13-.27.27-.12.53.15.26.68 1.12 1.46 1.81 1 .89 1.84 1.17 2.1 1.3.26.13.41.11.56-.06.15-.17.65-.76.82-1.02.17-.26.35-.22.59-.13.24.09 1.52.72 1.78.85.26.13.43.2.49.31.06.11.06.64-.18 1.32z"/></svg>
                             </a>
                         </div>
@@ -518,12 +518,12 @@
             <!-- 3. BOTTOM COPYRIGHT & LEGAL BAR -->
             <div class="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs text-white/60 gap-3 text-center md:text-left">
                 <p class="tabular-nums">© {{ date('Y') }} <span class="text-white font-medium">Jeep Wukirsari Adventure Tour</span>. Seluruh hak cipta dilindungi.</p>
-                <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-white/60">
-                    <a href="{{ route('terms') }}" class="hover:text-emerald-300 transition-colors">Syarat & Ketentuan</a>
+                <div class="flex flex-col sm:flex-row items-center gap-1 sm:gap-4 text-white/60">
+                    <a href="{{ route('terms') }}" class="min-h-[40px] py-2.5 sm:min-h-0 sm:py-0 inline-flex items-center hover:text-emerald-300 transition-colors">Syarat & Ketentuan</a>
                     <span class="hidden sm:inline text-white/20" aria-hidden="true">•</span>
-                    <a href="{{ route('privacy') }}" class="hover:text-emerald-300 transition-colors">Kebijakan Privasi</a>
+                    <a href="{{ route('privacy') }}" class="min-h-[40px] py-2.5 sm:min-h-0 sm:py-0 inline-flex items-center hover:text-emerald-300 transition-colors">Kebijakan Privasi</a>
                     <span class="hidden sm:inline text-white/20" aria-hidden="true">•</span>
-                    <a href="https://wa.me/+6281228677843" target="_blank" class="hover:text-emerald-300 transition-colors">Pusat Bantuan</a>
+                    <a href="https://wa.me/+6281228677843" target="_blank" class="min-h-[40px] py-2.5 sm:min-h-0 sm:py-0 inline-flex items-center hover:text-emerald-300 transition-colors">Pusat Bantuan</a>
                 </div>
             </div>
 
@@ -543,7 +543,7 @@
                 <p class="text-xs font-bold text-merapiText-primary font-display">Berhasil!</p>
                 <p class="text-xs text-merapiText-secondary mt-0.5 leading-relaxed">{{ session('success') }}</p>
             </div>
-            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
+            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
         </div>
         @endif
 
@@ -556,7 +556,7 @@
                 <p class="text-xs font-bold text-merapiText-primary font-display">Perhatian</p>
                 <p class="text-xs text-merapiText-secondary mt-0.5 leading-relaxed">{{ session('error') }}</p>
             </div>
-            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
+            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
         </div>
         @endif
 
@@ -569,7 +569,7 @@
                 <p class="text-xs font-bold text-merapiText-primary font-display">Informasi</p>
                 <p class="text-xs text-merapiText-secondary mt-0.5 leading-relaxed">{{ session('info') }}</p>
             </div>
-            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
+            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
         </div>
         @endif
 
@@ -580,13 +580,13 @@
             </div>
             <div class="flex-1 min-w-0 pt-0.5">
                 <p class="text-xs font-bold text-merapiText-primary font-display">Terjadi Kesalahan Pengisian</p>
-                <ul class="text-xs text-rose-600 mt-1 space-y-0.5 list-disc list-inside">
+                <ul class="text-xs text-rose-700 mt-1 space-y-0.5 list-disc list-inside">
                     @foreach($errors->all() as $err)
                     <li>{{ $err }}</li>
                     @endforeach
                 </ul>
             </div>
-            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
+            <button type="button" onclick="this.closest('[role=alert]').remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
         </div>
         @endif
     </div>
@@ -604,7 +604,7 @@
                         <p class="text-xs text-merapiText-muted">Perbarui rating bintang dan cerita pengalaman Anda</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeEditReviewModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-merapiText-secondary inline-flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup Modal">
+                <button type="button" onclick="closeEditReviewModal()" class="w-8 h-8 rounded-full bg-wukirsari-sage hover:bg-slate-200 text-merapiText-secondary inline-flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup Modal">
                     <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                 </button>
             </div>
@@ -646,7 +646,7 @@
                 </div>
 
                 <div class="flex items-center justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeEditReviewModal()" class="px-4 py-2.5 rounded-full border border-wukirsari-border text-merapiText-secondary hover:bg-slate-50 text-xs font-semibold transition-all">
+                    <button type="button" onclick="closeEditReviewModal()" class="px-4 py-2.5 rounded-full border border-wukirsari-border text-merapiText-secondary hover:bg-wukirsari-cream text-xs font-semibold transition-all">
                         Batal
                     </button>
                     <button type="submit" id="btnEditReviewSubmit" class="px-6 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5">
@@ -695,9 +695,9 @@
             const len = textarea.value.length;
             counter.textContent = len + ' / 1000';
             if (len > 950) {
-                counter.classList.add('text-rose-600', 'font-bold');
+                counter.classList.add('text-rose-700', 'font-bold');
             } else {
-                counter.classList.remove('text-rose-600', 'font-bold');
+                counter.classList.remove('text-rose-700', 'font-bold');
             }
         }
 

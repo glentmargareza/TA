@@ -21,20 +21,20 @@
 
                 <!-- 1. Pencarian Kode Booking / Nama / Kontak -->
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Cari Booking / Nama</label>
-                    <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Contoh: JKR-1025 / Budi" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
+                    <label class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Cari Booking / Nama</label>
+                    <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Contoh: JKR-1025 / Budi" class="w-full px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary placeholder-merapiText-muted focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
                 </div>
 
                 <!-- 2. Filter Tanggal Booking -->
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Tanggal Trip</label>
-                    <input type="date" name="trip_date" value="{{ $tripDate ?? '' }}" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
+                    <label class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Tanggal Trip</label>
+                    <input type="date" name="trip_date" value="{{ $tripDate ?? '' }}" class="w-full px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
                 </div>
 
                 <!-- 3. Filter Paket Wisata -->
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Paket Wisata</label>
-                    <select name="package_id" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
+                    <label class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Paket Wisata</label>
+                    <select name="package_id" class="w-full px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
                         <option value="">Semua Paket</option>
                         @foreach($packages as $p)
                         <option value="{{ $p->id }}" {{ (isset($packageId) && (string)$packageId === (string)$p->id) ? 'selected' : '' }}>{{ $p->name }}</option>
@@ -44,8 +44,8 @@
 
                 <!-- 4. Filter Status Pembayaran -->
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Status Pembayaran</label>
-                    <select name="status" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
+                    <label class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Status Pembayaran</label>
+                    <select name="status" class="w-full px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
                         <option value="">Semua Status</option>
                         <option value="WAITING_CONFIRMATION" {{ (isset($status) && $status === 'WAITING_CONFIRMATION') ? 'selected' : '' }}>Menunggu Verifikasi Bukti</option>
                         <option value="PENDING" {{ (isset($status) && $status === 'PENDING') ? 'selected' : '' }}>Menunggu Bayar</option>
@@ -58,10 +58,10 @@
             </x-admin.filter-card>
 
             <!-- TABEL DATA LENGKAP BOOKING -->
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden table-custom-container" data-table-container="true">
+            <div class="bg-white rounded-2xl border border-wukirsari-border/80 shadow-xs overflow-hidden table-custom-container" data-table-container="true">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs min-w-[820px]">
-                        <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-xs border-b border-slate-200">
+                        <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
                             <tr>
                                 <th class="py-3 px-4 text-center whitespace-nowrap">Aksi Loket</th>
                                 <th class="py-3 px-4">Kode Booking</th>
@@ -72,7 +72,7 @@
                                 <th class="py-3 px-4">Penugasan Driver</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100">
+                        <tbody class="divide-y divide-wukirsari-border">
                             @forelse($bookings as $b)
                             @php
                                 $assign = $b->assignments->first();
@@ -138,7 +138,7 @@
                                     'slot_label' => $cleanSlotTime . ' • ' . $cleanSlotName,
                                 ];
                             @endphp
-                            <tr class="hover:bg-slate-50/70 transition-colors">
+                            <tr class="hover:bg-wukirsari-cream/70 transition-colors">
                                 <td class="py-3 px-4 text-center whitespace-nowrap">
                                     <div class="flex items-center justify-center gap-1.5">
                                         @php
@@ -148,7 +148,7 @@
                                         @if($b->booking_status === 'PENDING' && $pendingCash)
                                         <form action="{{ route('admin.confirm_cash', $b->id) }}" method="POST" class="inline"
                                               data-confirm-title="Konfirmasi Pembayaran Kasir"
-                                              data-confirm-message="Konfirmasi penerimaan pembayaran kasir <strong class='text-emerald-700 font-bold'>Rp {{ number_format($pendingCash->gross_amount, 0, ',', '.') }}</strong> untuk booking <strong class='font-bold text-emerald-800'>#{{ $b->booking_code }}</strong> atas nama <strong class='text-slate-800'>{{ $b->customer_name }}</strong>?"
+                                              data-confirm-message="Konfirmasi penerimaan pembayaran kasir <strong class='text-emerald-700 font-bold'>Rp {{ number_format($pendingCash->gross_amount, 0, ',', '.') }}</strong> untuk booking <strong class='font-bold text-emerald-800'>#{{ $b->booking_code }}</strong> atas nama <strong class='text-merapiText-primary'>{{ $b->customer_name }}</strong>?"
                                               data-confirm-type="success"
                                               data-confirm-text="Ya, Terima Kasir"
                                               data-confirm-cancel="Batal">
@@ -185,7 +185,7 @@
                                         @if($b->booking_status === 'DP_PAID')
                                         <form action="{{ route('admin.settle', $b->id) }}" method="POST" class="inline"
                                               data-confirm-title="Konfirmasi Pelunasan Loket"
-                                              data-confirm-message="Terima pelunasan sisa tagihan untuk booking <strong class='font-bold text-emerald-800'>#{{ $b->booking_code }}</strong> atas nama <strong class='text-slate-800'>{{ $b->customer_name }}</strong> sebesar <strong class='text-emerald-700 font-bold'>Rp {{ number_format($b->remaining_amount ?? 0, 0, ',', '.') }}</strong>?"
+                                              data-confirm-message="Terima pelunasan sisa tagihan untuk booking <strong class='font-bold text-emerald-800'>#{{ $b->booking_code }}</strong> atas nama <strong class='text-merapiText-primary'>{{ $b->customer_name }}</strong> sebesar <strong class='text-emerald-700 font-bold'>Rp {{ number_format($b->remaining_amount ?? 0, 0, ',', '.') }}</strong>?"
                                               data-confirm-type="success"
                                               data-confirm-text="Ya, Terima Pelunasan"
                                               data-confirm-cancel="Batal">
@@ -198,7 +198,7 @@
                                         @if($b->booking_status !== 'CANCELLED' && $b->booking_status !== 'COMPLETED')
                                         <form action="{{ route('admin.cancel', $b->id) }}" method="POST" class="inline"
                                               data-confirm-title="Batalkan Booking"
-                                              data-confirm-message="Apakah Anda yakin ingin membatalkan booking <strong class='font-bold text-rose-700'>#{{ $b->booking_code }}</strong> atas nama <strong class='text-slate-800'>{{ $b->customer_name }}</strong>? Tindakan ini tidak dapat dibatalkan."
+                                              data-confirm-message="Apakah Anda yakin ingin membatalkan booking <strong class='font-bold text-rose-700'>#{{ $b->booking_code }}</strong> atas nama <strong class='text-merapiText-primary'>{{ $b->customer_name }}</strong>? Tindakan ini tidak dapat dibatalkan."
                                               data-confirm-type="danger"
                                               data-confirm-text="Ya, Batalkan Booking"
                                               data-confirm-cancel="Kembali">
@@ -209,29 +209,29 @@
                                     </div>
                                 </td>
                                 <td class="py-3 px-4">
-                                    <button type="button" data-booking="{{ json_encode($detailData) }}" onclick="openBookingDetailModal(this)" class="font-display tabular-nums tracking-wide font-bold text-slate-800 hover:text-emerald-700 hover:underline flex items-center gap-1.5 cursor-pointer text-left" title="Klik untuk lihat detail">
+                                    <button type="button" data-booking="{{ json_encode($detailData) }}" onclick="openBookingDetailModal(this)" class="font-display tabular-nums tracking-wide font-bold text-merapiText-primary hover:text-emerald-700 hover:underline flex items-center gap-1.5 cursor-pointer text-left" title="Klik untuk lihat detail">
                                         <span>{{ $b->booking_code }}</span>
-                                        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                        <svg class="w-3.5 h-3.5 text-merapiText-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                     </button>
                                 </td>
                                 <td class="py-3 px-4">
                                     <div class="flex items-center gap-1.5 flex-wrap">
-                                        <span class="font-bold text-slate-800">{{ $b->customer_name }}</span>
+                                        <span class="font-bold text-merapiText-primary">{{ $b->customer_name }}</span>
                                         @if(strtolower((string)$b->arrival_type) === 'pickup')
                                         <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200" title="{{ $b->pickup_address }}">
-                                            <svg class="w-2.5 h-2.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                            <svg class="w-2.5 h-2.5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                             Pickup
                                         </span>
                                         @endif
                                     </div>
-                                    <span class="text-slate-500 text-xs block">{{ $b->customer_phone }}</span>
+                                    <span class="text-merapiText-secondary text-xs block">{{ $b->customer_phone }}</span>
                                 </td>
                                 <td class="py-3 px-4">
-                                    <span class="font-semibold text-slate-800 block">{{ $b->package?->name ?? 'Paket' }}</span>
-                                    <span class="text-slate-500 text-xs block mt-0.5">{{ $b->trip_date ? $b->trip_date->translatedFormat('d/m/Y') : '-' }} &bull; {{ $b->slot ? substr((string)$b->slot->start_time, 0, 5) : '09:00' }} WIB</span>
+                                    <span class="font-semibold text-merapiText-primary block">{{ $b->package?->name ?? 'Paket' }}</span>
+                                    <span class="text-merapiText-secondary text-xs block mt-0.5">{{ $b->trip_date ? $b->trip_date->translatedFormat('d/m/Y') : '-' }} &bull; {{ $b->slot ? substr((string)$b->slot->start_time, 0, 5) : '09:00' }} WIB</span>
                                 </td>
                                 <td class="py-3 px-4">
-                                    <span class="font-medium text-slate-700">{{ $b->jeep_quantity }} Jeep ({{ $b->passenger_count }} Org)</span>
+                                    <span class="font-medium text-merapiText-primary">{{ $b->jeep_quantity }} Jeep ({{ $b->passenger_count }} Org)</span>
                                 </td>
                                 <td class="py-3 px-4">
                                     @if($b->booking_status === 'FULL_PAID')
@@ -243,7 +243,7 @@
                                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
                                             DP TERBAYAR
                                         </span>
-                                        <span class="block text-xs text-rose-600 font-bold mt-0.5">
+                                        <span class="block text-xs text-rose-700 font-bold mt-0.5">
                                             Sisa: Rp {{ number_format($b->remaining_amount, 0, ',', '.') }}
                                         </span>
                                     </div>
@@ -261,7 +261,7 @@
                                         SELESAI
                                     </span>
                                     @else
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-800">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-wukirsari-sage text-merapiText-primary">
                                         MENUNGGU BAYAR
                                     </span>
                                     @endif
@@ -280,12 +280,12 @@
                                     @endphp
                                     @if($assign)
                                     <div class="space-y-1">
-                                        <span class="font-bold text-slate-800 text-xs flex items-center gap-1.5 truncate">
+                                        <span class="font-bold text-merapiText-primary text-xs flex items-center gap-1.5 truncate">
                                             <svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                                             {{ $assign->driver?->full_name ?? 'Auto Paguyuban' }}
                                         </span>
                                         @if($assign->driver?->phone_number)
-                                        <div class="text-xs text-slate-500">
+                                        <div class="text-xs text-merapiText-secondary">
                                             HP: {{ $assign->driver->phone_number }}
                                         </div>
                                         @endif
@@ -299,9 +299,9 @@
                                     @else
                                     <div class="space-y-1">
                                         @if($b->booking_status === 'CANCELLED')
-                                        <span class="text-slate-400 text-xs italic">-</span>
+                                        <span class="text-merapiText-muted text-xs italic">-</span>
                                         @elseif($b->booking_status === 'PENDING')
-                                        <div class="text-xs text-slate-500 font-medium">
+                                        <div class="text-xs text-merapiText-secondary font-medium">
                                             <span>Auto saat bayar</span>
                                         </div>
                                         @else
@@ -321,10 +321,10 @@
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="7" class="py-12 text-center text-slate-400">
+                                <td colspan="7" class="py-12 text-center text-merapiText-muted">
                                     <div class="max-w-sm mx-auto space-y-2">
-                                        <p class="font-bold text-slate-700 text-sm">Tidak ada transaksi ditemukan</p>
-                                        <p class="text-xs text-slate-500">Coba ubah kata kunci pencarian atau reset filter di atas.</p>
+                                        <p class="font-bold text-merapiText-primary text-sm">Tidak ada transaksi ditemukan</p>
+                                        <p class="text-xs text-merapiText-secondary">Coba ubah kata kunci pencarian atau reset filter di atas.</p>
                                     </div>
                                 </td>
                             </tr>
@@ -334,7 +334,7 @@
                 </div>
 
                 @if($bookings instanceof \Illuminate\Pagination\LengthAwarePaginator && $bookings->hasPages())
-                <div class="p-4 border-t border-slate-200 bg-slate-50/50">
+                <div class="p-4 border-t border-wukirsari-border bg-wukirsari-cream/50">
                     {{ $bookings->links() }}
                 </div>
                 @endif
@@ -342,22 +342,22 @@
 
             <!-- MODAL DETAIL LENGKAP INFORMASI PEMESAN (CLEAN MINIMALIST SHEET) -->
             <div id="modalBookingDetail" onclick="if(event.target === this) closeBookingDetailModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 hidden transition-opacity duration-200">
-                <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden text-slate-800">
+                <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-wukirsari-border overflow-hidden text-merapiText-primary">
                     
                     <!-- Header: Bersih & Tenang -->
-                    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
+                    <div class="px-6 py-4 border-b border-wukirsari-border flex items-center justify-between bg-white shrink-0">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
-                                <span class="text-xs text-slate-400 font-medium">Reservasi</span>
-                                <span id="detail_booking_code" class="font-display tabular-nums tracking-wide font-bold text-slate-900 text-base tabular-nums"></span>
-                                <button type="button" onclick="copyDetailText('detail_booking_code', this)" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-emerald-600 hover:bg-slate-100 transition cursor-pointer" title="Salin Kode">
+                                <span class="text-xs text-merapiText-muted font-medium">Reservasi</span>
+                                <span id="detail_booking_code" class="font-display tabular-nums tracking-wide font-bold text-merapiText-primary text-base tabular-nums"></span>
+                                <button type="button" onclick="copyDetailText('detail_booking_code', this)" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 hover:bg-wukirsari-sage transition cursor-pointer" title="Salin Kode">
                                     <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                 </button>
                                 <span id="detail_status_badge"></span>
                             </div>
-                            <p id="detail_created_at" class="text-xs text-slate-400 mt-0.5 tabular-nums"></p>
+                            <p id="detail_created_at" class="text-xs text-merapiText-muted mt-0.5 tabular-nums"></p>
                         </div>
-                        <button type="button" onclick="closeBookingDetailModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 inline-flex items-center justify-center transition cursor-pointer shrink-0" aria-label="Tutup Modal">
+                        <button type="button" onclick="closeBookingDetailModal()" class="w-8 h-8 rounded-lg hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-secondary inline-flex items-center justify-center transition cursor-pointer shrink-0" aria-label="Tutup Modal">
                             <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                         </button>
                     </div>
@@ -367,57 +367,57 @@
 
                         <!-- 1. Kontak & Pemesan -->
                         <div>
-                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Informasi Pemesan</h4>
-                            <div class="bg-slate-50/70 rounded-xl p-3.5 border border-slate-100 space-y-2">
+                            <h4 class="text-xs font-bold text-merapiText-muted uppercase tracking-wider mb-2">Informasi Pemesan</h4>
+                            <div class="bg-wukirsari-cream/70 rounded-xl p-3.5 border border-wukirsari-border space-y-2">
                                 <div class="flex items-center justify-between flex-wrap gap-2">
                                     <div>
-                                        <span id="detail_customer_name" class="font-bold text-slate-900 text-sm sm:text-base block"></span>
-                                        <span id="detail_customer_email" class="text-xs text-slate-500 block"></span>
+                                        <span id="detail_customer_name" class="font-bold text-merapiText-primary text-sm sm:text-base block"></span>
+                                        <span id="detail_customer_email" class="text-xs text-merapiText-secondary block"></span>
                                     </div>
                                     <div class="flex items-center gap-2">
-                                        <span id="detail_customer_phone" class="font-display tabular-nums tracking-wide text-xs font-semibold text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200 tabular-nums"></span>
-                                        <button type="button" onclick="copyDetailText('detail_customer_phone', this)" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-emerald-600 hover:bg-slate-100 text-xs transition cursor-pointer" title="Salin HP">
+                                        <span id="detail_customer_phone" class="font-display tabular-nums tracking-wide text-xs font-semibold text-merapiText-primary bg-white px-2.5 py-1 rounded-lg border border-wukirsari-border tabular-nums"></span>
+                                        <button type="button" onclick="copyDetailText('detail_customer_phone', this)" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 hover:bg-wukirsari-sage text-xs transition cursor-pointer" title="Salin HP">
                                             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                         </button>
-                                        <a id="btnQuickWa" href="#" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs transition">
+                                        <a id="btnQuickWa" href="#" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-700 text-white font-medium text-xs transition">
                                             <span>WhatsApp</span>
                                         </a>
                                     </div>
                                 </div>
 
                                 <!-- Catatan Wisatawan (Hanya tampil jika ada) -->
-                                <div id="detail_notes_container" class="pt-2 border-t border-slate-200/60 hidden">
+                                <div id="detail_notes_container" class="pt-2 border-t border-wukirsari-border/60 hidden">
                                     <span class="text-xs text-amber-800 font-bold block uppercase tracking-wider">Catatan Pemesan:</span>
-                                    <p id="detail_customer_notes" class="text-xs text-slate-700 italic mt-0.5"></p>
+                                    <p id="detail_customer_notes" class="text-xs text-merapiText-primary italic mt-0.5"></p>
                                 </div>
                             </div>
                         </div>
 
                         <!-- 2. Jadwal & Penugasan Armada -->
                         <div>
-                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Trip & Armada</h4>
-                            <div class="border border-slate-100 rounded-xl overflow-hidden divide-y divide-slate-100 text-xs">
+                            <h4 class="text-xs font-bold text-merapiText-muted uppercase tracking-wider mb-2">Trip & Armada</h4>
+                            <div class="border border-wukirsari-border rounded-xl overflow-hidden divide-y divide-wukirsari-border text-xs">
                                 <div class="flex items-center justify-between p-3 bg-white">
-                                    <span class="text-slate-400 font-medium">Paket Wisata</span>
-                                    <span id="detail_package_name" class="font-bold text-slate-900 text-right"></span>
+                                    <span class="text-merapiText-muted font-medium">Paket Wisata</span>
+                                    <span id="detail_package_name" class="font-bold text-merapiText-primary text-right"></span>
                                 </div>
-                                <div class="flex items-center justify-between p-3 bg-slate-50/50">
-                                    <span class="text-slate-400 font-medium">Jadwal & Sesi</span>
+                                <div class="flex items-center justify-between p-3 bg-wukirsari-cream/50">
+                                    <span class="text-merapiText-muted font-medium">Jadwal & Sesi</span>
                                     <div class="text-right">
-                                        <span id="detail_trip_date" class="font-semibold text-slate-800 block"></span>
-                                        <span id="detail_slot_label" class="text-xs text-slate-500 block"></span>
+                                        <span id="detail_trip_date" class="font-semibold text-merapiText-primary block"></span>
+                                        <span id="detail_slot_label" class="text-xs text-merapiText-secondary block"></span>
                                     </div>
                                 </div>
                                 <div class="flex items-center justify-between p-3 bg-white">
-                                    <span class="text-slate-400 font-medium">Armada & Kapasitas</span>
-                                    <span id="detail_armada_pax" class="font-medium text-slate-800 text-right"></span>
+                                    <span class="text-merapiText-muted font-medium">Armada & Kapasitas</span>
+                                    <span id="detail_armada_pax" class="font-medium text-merapiText-primary text-right"></span>
                                 </div>
-                                <div class="flex items-center justify-between p-3 bg-slate-50/50">
-                                    <span class="text-slate-400 font-medium">Armada Jeep Ditugaskan</span>
-                                    <span id="detail_jeep_name" class="font-semibold text-slate-900 text-right"></span>
+                                <div class="flex items-center justify-between p-3 bg-wukirsari-cream/50">
+                                    <span class="text-merapiText-muted font-medium">Armada Jeep Ditugaskan</span>
+                                    <span id="detail_jeep_name" class="font-semibold text-merapiText-primary text-right"></span>
                                 </div>
                                 <div class="flex items-center justify-between p-3 bg-white">
-                                    <span class="text-slate-400 font-medium">Driver Paguyuban</span>
+                                    <span class="text-merapiText-muted font-medium">Driver Paguyuban</span>
                                     <span id="detail_driver_name" class="font-bold text-emerald-800 text-right"></span>
                                 </div>
                             </div>
@@ -425,7 +425,7 @@
 
                         <!-- 3. Titik Kumpul / Kedatangan -->
                         <div>
-                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Lokasi Kedatangan</h4>
+                            <h4 class="text-xs font-bold text-merapiText-muted uppercase tracking-wider mb-2">Lokasi Kedatangan</h4>
                             <span id="detail_arrival_type" class="hidden"></span>
 
                             <!-- Kondisi A: Antar-Jemput -->
@@ -436,20 +436,20 @@
                                         <span class="inline-flex items-center gap-1">Buka Google Maps <x-icon name="arrow-right" class="w-3 h-3 shrink-0" /></span>
                                     </a>
                                 </div>
-                                <p class="text-slate-700">
-                                    <strong id="detail_pickup_zone" class="text-slate-900 font-semibold"></strong> &bull; <span id="detail_pickup_address"></span>
+                                <p class="text-merapiText-primary">
+                                    <strong id="detail_pickup_zone" class="text-merapiText-primary font-semibold"></strong> &bull; <span id="detail_pickup_address"></span>
                                 </p>
                             </div>
 
                             <!-- Kondisi B: Datang Sendiri ke Basecamp -->
-                            <div id="detail_basecamp_container" class="hidden p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1">
+                            <div id="detail_basecamp_container" class="hidden p-3.5 bg-wukirsari-cream rounded-xl border border-wukirsari-border text-xs space-y-1">
                                 <div class="flex items-center justify-between">
-                                    <span class="font-bold text-slate-900">Datang Sendiri ke Basecamp Paguyuban</span>
+                                    <span class="font-bold text-merapiText-primary">Datang Sendiri ke Basecamp Paguyuban</span>
                                     <a href="https://maps.google.com/?q=Basecamp+Jeep+Wukirsari+Adventure+Cangkringan+Sleman" target="_blank" rel="noopener noreferrer" class="font-semibold text-emerald-700 hover:text-emerald-900 text-xs hover:underline">
                                         <span class="inline-flex items-center gap-1">Buka Rute Basecamp <x-icon name="arrow-right" class="w-3 h-3 shrink-0" /></span>
                                     </a>
                                 </div>
-                                <p class="text-slate-500">
+                                <p class="text-merapiText-secondary">
                                     Basecamp Jeep Wukirsari: Dusun Pusung, Wukirsari, Cangkringan, Sleman. Wisatawan berkumpul langsung di meeting point.
                                 </p>
                             </div>
@@ -458,26 +458,26 @@
                         <!-- 4. Rincian Tagihan & Kasir Loket -->
                         <div>
                             <div class="flex items-center justify-between mb-2">
-                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Pembayaran & Status Kasir</h4>
-                                <span id="detail_payment_mode_badge" class="text-xs font-medium text-slate-500"></span>
+                                <h4 class="text-xs font-bold text-merapiText-muted uppercase tracking-wider">Pembayaran & Status Kasir</h4>
+                                <span id="detail_payment_mode_badge" class="text-xs font-medium text-merapiText-secondary"></span>
                             </div>
                             
-                            <div class="border border-slate-100 rounded-xl overflow-hidden divide-y divide-slate-100 text-xs">
+                            <div class="border border-wukirsari-border rounded-xl overflow-hidden divide-y divide-wukirsari-border text-xs">
                                 <div class="flex justify-between p-3 bg-white">
-                                    <span class="text-slate-400 font-medium">Biaya Paket</span>
-                                    <span id="detail_package_subtotal" class="font-medium text-slate-700"></span>
+                                    <span class="text-merapiText-muted font-medium">Biaya Paket</span>
+                                    <span id="detail_package_subtotal" class="font-medium text-merapiText-primary"></span>
                                 </div>
                                 <div class="flex justify-between p-3 bg-white">
-                                    <span class="text-slate-400 font-medium">Biaya Antar-Jemput</span>
-                                    <span id="detail_pickup_fee" class="font-medium text-slate-700"></span>
+                                    <span class="text-merapiText-muted font-medium">Biaya Antar-Jemput</span>
+                                    <span id="detail_pickup_fee" class="font-medium text-merapiText-primary"></span>
                                 </div>
-                                <div class="flex justify-between p-3 bg-slate-50/70 font-semibold">
-                                    <span class="text-slate-700">Total Tagihan</span>
-                                    <span id="detail_total_amount" class="text-slate-900 text-sm font-bold"></span>
+                                <div class="flex justify-between p-3 bg-wukirsari-cream/70 font-semibold">
+                                    <span class="text-merapiText-primary">Total Tagihan</span>
+                                    <span id="detail_total_amount" class="text-merapiText-primary text-sm font-bold"></span>
                                 </div>
                                 <div class="flex justify-between p-3 bg-white items-center">
-                                    <span class="text-slate-500 font-medium">Metode / Saluran Bayar</span>
-                                    <span id="detail_payment_channel" class="font-bold text-slate-800 text-xs bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200"></span>
+                                    <span class="text-merapiText-secondary font-medium">Metode / Saluran Bayar</span>
+                                    <span id="detail_payment_channel" class="font-bold text-merapiText-primary text-xs bg-wukirsari-sage px-2.5 py-1 rounded-lg border border-wukirsari-border"></span>
                                 </div>
                                 <div class="flex justify-between p-3 bg-emerald-50/40">
                                     <span class="text-emerald-800 font-medium">Telah Dibayar (Transfer)</span>
@@ -496,9 +496,9 @@
                     </div>
 
                     <!-- Footer: Bersih & Fungsional -->
-                    <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50/50 flex items-center justify-between shrink-0">
+                    <div class="px-6 py-3.5 border-t border-wukirsari-border bg-wukirsari-cream/50 flex items-center justify-between shrink-0">
                         <div class="flex items-center gap-2">
-                            <a id="btnWhatsappCustomer" href="#" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs transition">
+                            <a id="btnWhatsappCustomer" href="#" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-700 text-white font-medium text-xs transition">
                                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
                                 <span>Hubungi WhatsApp</span>
                             </a>
@@ -507,7 +507,7 @@
                                 <span>Ubah Jadwal</span>
                             </button>
                         </div>
-                        <button type="button" onclick="closeBookingDetailModal()" class="px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium text-xs transition cursor-pointer">
+                        <button type="button" onclick="closeBookingDetailModal()" class="px-4 py-2 rounded-lg border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary font-medium text-xs transition cursor-pointer">
                             Tutup
                         </button>
                     </div>
@@ -516,21 +516,21 @@
 
             <!-- MODAL PILIH / UBAH DRIVER & JEEP SECARA MANUAL -->
             <div id="modalAssignDriver" onclick="if(event.target === this) closeAssignModal()" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden transition-opacity duration-200">
-                <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 transform transition-all animate-in fade-in zoom-in-95">
+                <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-wukirsari-border transform transition-all animate-in fade-in zoom-in-95">
                     <form id="formAssignDriver" action="" method="POST">
                         @csrf
                         <!-- Modal Header -->
-                        <div class="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
+                        <div class="p-5 sm:p-6 border-b border-wukirsari-border flex items-center justify-between bg-wukirsari-cream/80">
                             <div class="flex items-center gap-3">
                                 <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
                                     <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                                 </div>
                                 <div>
-                                    <h3 class="font-bold text-slate-800 text-base">Atur / Ganti Driver Paguyuban</h3>
-                                    <p class="text-xs text-slate-500">Sistem otomatis menugaskan driver secara bergiliran. Pilih manual jika ada permintaan khusus wisatawan.</p>
+                                    <h3 class="font-bold text-merapiText-primary text-base">Atur / Ganti Driver Paguyuban</h3>
+                                    <p class="text-xs text-merapiText-secondary">Sistem otomatis menugaskan driver secara bergiliran. Pilih manual jika ada permintaan khusus wisatawan.</p>
                                 </div>
                             </div>
-                            <button type="button" onclick="closeAssignModal()" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-400 hover:text-slate-700 inline-flex items-center justify-center cursor-pointer shrink-0 transition-colors" aria-label="Tutup Modal">
+                            <button type="button" onclick="closeAssignModal()" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer shrink-0 transition-colors" aria-label="Tutup Modal">
                                 <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                             </button>
                         </div>
@@ -538,10 +538,10 @@
                         <!-- Modal Body -->
                         <div class="p-6 space-y-4 text-xs">
                             <!-- Info Booking -->
-                            <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80 flex items-center justify-between">
+                            <div class="p-3.5 bg-wukirsari-cream rounded-2xl border border-wukirsari-border/80 flex items-center justify-between">
                                 <div>
-                                    <span class="text-xs text-slate-400 block">Kode Booking & Pemesan</span>
-                                    <span id="assign_booking_title" class="font-bold text-slate-800 text-xs block"></span>
+                                    <span class="text-xs text-merapiText-muted block">Kode Booking & Pemesan</span>
+                                    <span id="assign_booking_title" class="font-bold text-merapiText-primary text-xs block"></span>
                                 </div>
                                 <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Paguyuban Wukirsari</span>
                             </div>
@@ -557,22 +557,22 @@
 
                             <!-- 1. Dropdown Pilih Driver Manual -->
                             <div>
-                                <label class="block font-bold text-slate-700 mb-1.5 text-xs">
+                                <label class="block font-bold text-merapiText-primary mb-1.5 text-xs">
                                     Pilih Driver Paguyuban <span class="text-emerald-700 font-semibold">(Bisa pilih manual jika ada request)</span>:
                                 </label>
-                                <select name="driver_id" id="assign_driver_select" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-semibold cursor-pointer">
+                                <select name="driver_id" id="assign_driver_select" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500 font-semibold cursor-pointer">
                                     <option value="random">Auto-Alokasi Paguyuban (Acak / Giliran Driver)</option>
                                     @foreach($drivers as $d)
                                     <option value="{{ $d->id }}">{{ $d->full_name }} (HP: {{ $d->phone_number }})</option>
                                     @endforeach
                                 </select>
-                                <span class="text-xs text-slate-400 block mt-1">*Jika pemesan me-request driver tertentu, pilih langsung namanya dari daftar di atas.</span>
+                                <span class="text-xs text-merapiText-muted block mt-1">*Jika pemesan me-request driver tertentu, pilih langsung namanya dari daftar di atas.</span>
                             </div>
                         </div>
 
                         <!-- Modal Footer -->
-                        <div class="p-5 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-2.5">
-                            <button type="button" onclick="closeAssignModal()" class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs cursor-pointer">
+                        <div class="p-5 border-t border-wukirsari-border bg-wukirsari-cream flex items-center justify-end gap-2.5">
+                            <button type="button" onclick="closeAssignModal()" class="px-4 py-2 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary font-semibold text-xs cursor-pointer">
                                 Batal
                             </button>
                             <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs shadow-sm hover:shadow transition-all cursor-pointer">
@@ -585,21 +585,21 @@
 
             <!-- MODAL UBAH JADWAL BOOKING (RESCHEDULE / SELESAIKAN BENTROK) -->
             <div id="modalRescheduleBooking" onclick="if(event.target === this) closeRescheduleModal()" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden transition-opacity duration-200">
-                <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 transform transition-all animate-in fade-in zoom-in-95">
+                <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-wukirsari-border transform transition-all animate-in fade-in zoom-in-95">
                     <form id="formRescheduleBooking" action="" method="POST">
                         @csrf
                         <!-- Modal Header: Bersih & Nyaman Dilihat -->
-                        <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-white">
+                        <div class="px-6 py-5 border-b border-wukirsari-border flex items-center justify-between bg-white">
                             <div class="flex items-center gap-3">
                                 <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center font-bold">
                                     <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                 </div>
                                 <div>
-                                    <h3 class="font-bold text-slate-800 text-base">Ubah Jadwal Booking (Reschedule)</h3>
-                                    <p class="text-xs text-slate-500">Pindahkan sesi tanggal & jam tanpa ribet</p>
+                                    <h3 class="font-bold text-merapiText-primary text-base">Ubah Jadwal Booking (Reschedule)</h3>
+                                    <p class="text-xs text-merapiText-secondary">Pindahkan sesi tanggal & jam tanpa ribet</p>
                                 </div>
                             </div>
-                            <button type="button" onclick="closeRescheduleModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
+                            <button type="button" onclick="closeRescheduleModal()" class="w-8 h-8 rounded-lg hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
                                 <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                             </button>
                         </div>
@@ -607,53 +607,53 @@
                         <!-- Modal Body -->
                         <div class="p-6 space-y-4 text-xs">
                             <!-- Card Info Booking Saat Ini: Rapi, Terstruktur 2 Kolom -->
-                            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-3">
-                                <div class="flex items-center justify-between pb-2.5 border-b border-slate-200/60">
+                            <div class="p-4 bg-wukirsari-cream rounded-2xl border border-wukirsari-border/80 space-y-3">
+                                <div class="flex items-center justify-between pb-2.5 border-b border-wukirsari-border/60">
                                     <div class="flex items-center gap-2">
-                                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Booking:</span>
-                                        <span id="reschedule_booking_code" class="font-display tabular-nums tracking-wide font-bold text-slate-800 text-xs px-2 py-0.5 bg-white rounded-md border border-slate-200 shadow-2xs"></span>
+                                        <span class="text-xs font-bold text-merapiText-muted uppercase tracking-wider">Booking:</span>
+                                        <span id="reschedule_booking_code" class="font-display tabular-nums tracking-wide font-bold text-merapiText-primary text-xs px-2 py-0.5 bg-white rounded-md border border-wukirsari-border shadow-2xs"></span>
                                     </div>
                                     <span id="reschedule_pax_badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"></span>
                                 </div>
 
                                 <div class="grid grid-cols-2 gap-3 text-xs">
                                     <div>
-                                        <span class="text-xs text-slate-400 block mb-0.5">Nama Pemesan</span>
-                                        <span id="reschedule_customer_name" class="font-bold text-slate-800 block truncate"></span>
+                                        <span class="text-xs text-merapiText-muted block mb-0.5">Nama Pemesan</span>
+                                        <span id="reschedule_customer_name" class="font-bold text-merapiText-primary block truncate"></span>
                                     </div>
                                     <div>
-                                        <span class="text-xs text-slate-400 block mb-0.5">Paket Wisata</span>
-                                        <span id="reschedule_package_name" class="font-semibold text-slate-700 block truncate"></span>
+                                        <span class="text-xs text-merapiText-muted block mb-0.5">Paket Wisata</span>
+                                        <span id="reschedule_package_name" class="font-semibold text-merapiText-primary block truncate"></span>
                                     </div>
                                     <div>
-                                        <span class="text-xs text-slate-400 block mb-0.5">Tanggal Trip Saat Ini</span>
-                                        <span id="reschedule_current_date" class="font-bold text-slate-800 block"></span>
+                                        <span class="text-xs text-merapiText-muted block mb-0.5">Tanggal Trip Saat Ini</span>
+                                        <span id="reschedule_current_date" class="font-bold text-merapiText-primary block"></span>
                                     </div>
                                     <div>
-                                        <span class="text-xs text-slate-400 block mb-0.5">Sesi Jam Saat Ini</span>
+                                        <span class="text-xs text-merapiText-muted block mb-0.5">Sesi Jam Saat Ini</span>
                                         <span id="reschedule_current_time" class="font-bold text-emerald-800 block"></span>
-                                        <span id="reschedule_current_slot_name" class="text-xs text-slate-500 block"></span>
+                                        <span id="reschedule_current_slot_name" class="text-xs text-merapiText-secondary block"></span>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Pilih Tanggal Baru -->
                             <div>
-                                <label class="block font-bold text-slate-700 mb-1.5 text-xs">
+                                <label class="block font-bold text-merapiText-primary mb-1.5 text-xs">
                                     Pilih Tanggal Baru
                                 </label>
-                                <input type="date" name="trip_date" id="reschedule_date_input" required min="{{ date('Y-m-d') }}" onchange="onRescheduleDateChange(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 font-semibold cursor-pointer shadow-2xs">
+                                <input type="date" name="trip_date" id="reschedule_date_input" required min="{{ date('Y-m-d') }}" onchange="onRescheduleDateChange(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-600 font-semibold cursor-pointer shadow-2xs">
                             </div>
 
                             <!-- Pilih Sesi Jam Baru -->
                             <div>
                                 <div class="flex items-center justify-between mb-1.5">
-                                    <label class="block font-bold text-slate-700 text-xs">
+                                    <label class="block font-bold text-merapiText-primary text-xs">
                                         Pilih Sesi Jam Baru
                                     </label>
                                     <span id="reschedule_slot_loading" class="text-xs text-emerald-700 font-semibold hidden animate-pulse">Memeriksa kuota sesi...</span>
                                 </div>
-                                <select name="slot_id" id="reschedule_slot_select" required onchange="onRescheduleSlotChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 font-medium cursor-pointer shadow-2xs">
+                                <select name="slot_id" id="reschedule_slot_select" required onchange="onRescheduleSlotChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-600 font-medium cursor-pointer shadow-2xs">
                                     @foreach($slots as $s)
                                     @php
                                         $sTime = substr((string)$s->start_time, 0, 5);
@@ -671,7 +671,7 @@
                             <!-- Warning Box jika Slot Bentrok / Penuh -->
                             <div id="reschedule_clash_box" class="p-3.5 bg-rose-50 border border-rose-200 rounded-2xl space-y-2 hidden">
                                 <div class="flex items-start gap-2.5">
-                                    <div class="w-6 h-6 rounded-sm bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                                    <div class="w-6 h-6 rounded-sm bg-rose-100 text-rose-700 flex items-center justify-center shrink-0 mt-0.5 font-bold">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                                     </div>
                                     <div class="text-xs text-rose-900 leading-relaxed">
@@ -680,30 +680,30 @@
                                     </div>
                                 </div>
                                 <label class="flex items-center gap-2 cursor-pointer pt-2 border-t border-rose-200/80">
-                                    <input type="checkbox" name="force" value="1" id="reschedule_force_checkbox" class="w-4 h-4 rounded text-rose-600 focus:ring-rose-500 cursor-pointer">
+                                    <input type="checkbox" name="force" value="1" id="reschedule_force_checkbox" class="w-4 h-4 rounded text-rose-700 focus:ring-rose-500 cursor-pointer">
                                     <span class="text-xs font-bold text-rose-900">Tetap Jadwalkan (Override Kuota Paguyuban)</span>
                                 </label>
                             </div>
 
                             <!-- Alasan Perubahan Jadwal -->
                             <div>
-                                <label class="block font-bold text-slate-700 mb-1.5 text-xs">
+                                <label class="block font-bold text-merapiText-primary mb-1.5 text-xs">
                                     Alasan Perubahan Jadwal
                                 </label>
-                                <select name="reason" id="reschedule_reason_select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 font-medium cursor-pointer mb-2 shadow-2xs">
+                                <select name="reason" id="reschedule_reason_select" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-600 font-medium cursor-pointer mb-2 shadow-2xs">
                                     <option value="Permintaan Reschedule dari Wisatawan">Permintaan Reschedule dari Wisatawan</option>
                                     <option value="Bentrok Jadwal / Overbooking Sesi">Bentrok Jadwal / Overbooking Sesi</option>
                                     <option value="Kondisi Cuaca / Jalur Wisata Ditutup Sementara">Kondisi Cuaca / Jalur Wisata Ditutup Sementara</option>
                                     <option value="Penyesuaian Operasional Armada Loket">Penyesuaian Operasional Armada Loket</option>
                                     <option value="Lainnya">Alasan Lainnya</option>
                                 </select>
-                                <input type="text" name="admin_note" id="reschedule_admin_note" placeholder="Catatan tambahan (opsional, misal: 'Pindah atas permintaan tamu via WA')" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 shadow-2xs">
+                                <input type="text" name="admin_note" id="reschedule_admin_note" placeholder="Catatan tambahan (opsional, misal: 'Pindah atas permintaan tamu via WA')" class="w-full px-3.5 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-600 shadow-2xs">
                             </div>
                         </div>
 
                         <!-- Modal Footer -->
-                        <div class="px-6 py-4 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-2.5">
-                            <button type="button" onclick="closeRescheduleModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs transition-colors cursor-pointer shadow-2xs">
+                        <div class="px-6 py-4 border-t border-wukirsari-border bg-wukirsari-cream flex items-center justify-end gap-2.5">
+                            <button type="button" onclick="closeRescheduleModal()" class="px-4 py-2.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary font-semibold text-xs transition-colors cursor-pointer shadow-2xs">
                                 Batal
                             </button>
                             <button type="submit" id="btnSubmitReschedule" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs shadow-xs hover:shadow transition-all cursor-pointer">
@@ -728,7 +728,7 @@
                     }
                     navigator.clipboard.writeText(text.trim()).then(() => {
                         const originalHtml = btn.innerHTML;
-                        btn.innerHTML = '<svg class="w-3.5 h-3.5 text-emerald-600 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>';
+                        btn.innerHTML = '<svg class="w-3.5 h-3.5 text-emerald-700 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>';
                         btn.classList.add('text-emerald-700');
                         setTimeout(() => {
                             btn.innerHTML = originalHtml;
@@ -869,7 +869,7 @@
                             remainingAmount.textContent = 'Rp ' + data.remaining_amount;
                         }
                         if (remainingSublabel) {
-                            remainingSublabel.className = 'text-xs text-rose-600 block mt-0.5 font-medium';
+                            remainingSublabel.className = 'text-xs text-rose-700 block mt-0.5 font-medium';
                             remainingSublabel.textContent = 'Wajib ditagih sebelum tour berangkat';
                         }
                     }
@@ -886,7 +886,7 @@
                         } else if (data.booking_status === 'CANCELLED') {
                             badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">Dibatalkan</span>';
                         } else {
-                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">Menunggu</span>';
+                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-wukirsari-sage text-merapiText-primary border border-wukirsari-border">Menunggu</span>';
                         }
                     }
 
@@ -964,8 +964,8 @@
                         reqText.textContent = '"' + data.customer_notes + '"';
                     } else {
                         reqBox.classList.remove('hidden');
-                        reqBox.className = "p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-0.5";
-                        reqText.className = "text-slate-500 text-xs";
+                        reqBox.className = "p-3 bg-wukirsari-cream rounded-2xl border border-wukirsari-border space-y-0.5";
+                        reqText.className = "text-merapiText-secondary text-xs";
                         reqText.textContent = 'Tidak ada catatan atau permintaan khusus dari pelanggan.';
                     }
 

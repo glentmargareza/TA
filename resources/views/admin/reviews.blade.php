@@ -22,11 +22,11 @@
 
             <!-- Filter Bintang (Radio Pills) -->
             <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 w-full md:w-auto text-xs no-scrollbar">
-                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1 shrink-0">Bintang:</span>
+                <span class="text-xs font-bold text-merapiText-muted uppercase tracking-wider mr-1 shrink-0">Bintang:</span>
                 
                 <label class="cursor-pointer shrink-0">
                     <input type="radio" name="rating" value="" class="sr-only peer" {{ empty($rating) ? 'checked' : '' }}>
-                    <span class="px-3 py-1.5 rounded-xl text-xs font-semibold inline-block transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 peer-checked:bg-wukirsari-primary peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold">
+                    <span class="px-3 py-1.5 rounded-xl text-xs font-semibold inline-block transition-all bg-wukirsari-sage text-merapiText-secondary hover:bg-slate-200 peer-checked:bg-wukirsari-primary peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold">
                         Semua
                     </span>
                 </label>
@@ -34,8 +34,8 @@
                 @for($s = 5; $s >= 1; $s--)
                 <label class="cursor-pointer shrink-0">
                     <input type="radio" name="rating" value="{{ $s }}" class="sr-only peer" {{ (string)$rating === (string)$s ? 'checked' : '' }}>
-                    <span class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold leading-none transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 peer-checked:bg-emerald-700 peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold tabular-nums">
-                        <x-icon name="star" class="w-3.5 h-3.5 text-amber-500 peer-checked:text-amber-300 shrink-0 -translate-y-[0.5px]" />
+                    <span class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold leading-none transition-all bg-wukirsari-sage text-merapiText-secondary hover:bg-slate-200 peer-checked:bg-emerald-700 peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold tabular-nums">
+                        <x-icon name="star" class="w-3.5 h-3.5 text-amber-700 peer-checked:text-amber-300 shrink-0 -translate-y-[0.5px]" />
                         <span>{{ $s }}</span>
                     </span>
                 </label>
@@ -44,23 +44,23 @@
 
             <!-- Input Search -->
             <div class="flex-1 sm:w-64 md:ml-auto">
-                <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama, kota, ulasan..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50 shadow-2xs">
+                <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama, kota, ulasan..." class="w-full px-3.5 py-2 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-wukirsari-cream shadow-2xs">
             </div>
 
         </x-admin.filter-card>
 
         <!-- TABEL DAFTAR ULASAN -->
-        <div class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden table-custom-container" data-table-container="true">
-            <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+        <div class="bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden table-custom-container" data-table-container="true">
+            <div class="p-4 sm:p-5 border-b border-wukirsari-border flex items-center justify-between">
                 <div>
-                    <h3 class="font-bold text-slate-800 text-sm font-display">Daftar Seluruh Ulasan Masuk</h3>
-                    <p class="text-xs text-slate-400 mt-0.5">Total ditampilkan: <span data-summary-badge="true">{{ $reviews->total() }}</span> ulasan wisatawan</p>
+                    <h3 class="font-bold text-merapiText-primary text-sm font-display">Daftar Seluruh Ulasan Masuk</h3>
+                    <p class="text-xs text-merapiText-muted mt-0.5">Total ditampilkan: <span data-summary-badge="true">{{ $reviews->total() }}</span> ulasan wisatawan</p>
                 </div>
             </div>
 
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs min-w-[680px]">
-                    <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-xs text-xs border-b border-slate-200 select-none">
+                    <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs text-xs border-b border-wukirsari-border select-none">
                         <tr>
                             <th class="py-3 px-4 text-center whitespace-nowrap">Aksi</th>
                             <th class="py-3 px-4">Wisatawan</th>
@@ -70,9 +70,9 @@
                             <th class="py-3 px-4">Waktu</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                    <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
                         @forelse($reviews as $rev)
-                        <tr class="hover:bg-slate-50/70 transition-colors">
+                        <tr class="hover:bg-wukirsari-cream/70 transition-colors">
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">
                                 <div class="flex items-center justify-center gap-1.5">
                                     <!-- Tombol Edit Admin -->
@@ -88,7 +88,7 @@
                                     <!-- Tombol Hapus Admin -->
                                     <form action="{{ route('reviews.destroy', $rev->id) }}" method="POST" class="inline"
                                           data-confirm-title="Hapus Ulasan"
-                                          data-confirm-message="Apakah Anda yakin ingin menghapus ulasan dari <strong class='text-slate-800 font-bold'>{{ $rev->reviewer_name }}</strong> secara permanen?"
+                                          data-confirm-message="Apakah Anda yakin ingin menghapus ulasan dari <strong class='text-merapiText-primary font-bold'>{{ $rev->reviewer_name }}</strong> secara permanen?"
                                           data-confirm-type="danger"
                                           data-confirm-text="Ya, Hapus Ulasan"
                                           data-confirm-cancel="Batal">
@@ -104,26 +104,26 @@
                                         {{ strtoupper(substr($rev->user->name ?? 'W', 0, 1)) }}
                                     </div>
                                     <div>
-                                        <span class="font-bold text-slate-800 block">{{ $rev->user->name ?? 'Wisatawan' }}</span>
-                                        <span class="text-xs text-slate-400 block">{{ $rev->city ?? 'Indonesia' }}</span>
+                                        <span class="font-bold text-merapiText-primary block">{{ $rev->user->name ?? 'Wisatawan' }}</span>
+                                        <span class="text-xs text-merapiText-muted block">{{ $rev->city ?? 'Indonesia' }}</span>
                                     </div>
                                 </div>
                             </td>
-                            <td class="py-3.5 px-4 text-slate-600 font-medium">
+                            <td class="py-3.5 px-4 text-merapiText-secondary font-medium">
                                 {{ $rev->package->name ?? 'Tour Jeep Merapi' }}
                             </td>
                             <td class="py-3.5 px-4">
                                 <span class="inline-flex items-center justify-center gap-1 text-amber-700 font-bold leading-none bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200 text-xs tabular-nums">
-                                    <x-icon name="star" class="w-3.5 h-3.5 text-amber-500 shrink-0 -translate-y-[0.5px]" />
+                                    <x-icon name="star" class="w-3.5 h-3.5 text-amber-700 shrink-0 -translate-y-[0.5px]" />
                                     <span>{{ $rev->rating }}.0</span>
                                 </span>
                             </td>
-                            <td class="py-3.5 px-4 max-w-sm text-slate-600 italic">
+                            <td class="py-3.5 px-4 max-w-sm text-merapiText-secondary italic">
                                 "{{ $rev->comment }}"
                             </td>
-                            <td class="py-3.5 px-4 text-slate-400 text-xs whitespace-nowrap">
+                            <td class="py-3.5 px-4 text-merapiText-muted text-xs whitespace-nowrap">
                                 <div>{{ $rev->created_at->diffForHumans() }}</div>
-                                <div class="text-xs text-slate-400">{{ $rev->created_at->format('d/m/Y H:i') }}</div>
+                                <div class="text-xs text-merapiText-muted">{{ $rev->created_at->format('d/m/Y H:i') }}</div>
                             </td>
                         </tr>
                         @empty
@@ -141,7 +141,7 @@
             </div>
 
             @if($reviews->hasPages())
-            <div class="p-4 border-t border-slate-100 bg-slate-50/60">
+            <div class="p-4 border-t border-wukirsari-border bg-wukirsari-cream/60">
                 {{ $reviews->links() }}
             </div>
             @endif
@@ -151,10 +151,10 @@
 
     <!-- MODAL EDIT ULASAN (ADMIN) -->
     <div id="adminEditReviewModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden select-none">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 transform transition-all duration-200">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
-                <h3 class="font-bold text-slate-800 text-sm font-display">Edit Ulasan Wisatawan</h3>
-                <button type="button" onclick="closeAdminEditReviewModal()" class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup modal">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-wukirsari-border transform transition-all duration-200">
+            <div class="flex items-center justify-between pb-3 border-b border-wukirsari-border mb-4">
+                <h3 class="font-bold text-merapiText-primary text-sm font-display">Edit Ulasan Wisatawan</h3>
+                <button type="button" onclick="closeAdminEditReviewModal()" class="w-7 h-7 rounded-lg hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-secondary flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup modal">
                     <x-icon name="x-mark" class="w-4 h-4" />
                 </button>
             </div>
@@ -164,8 +164,8 @@
                 @method('PUT')
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Rating Bintang *</label>
-                    <select name="rating" id="adminEditRatingSelect" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <label class="block text-xs font-semibold text-merapiText-primary mb-1">Rating Bintang *</label>
+                    <select name="rating" id="adminEditRatingSelect" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
                         <option value="5">5 Bintang - Sangat Puas</option>
                         <option value="4">4 Bintang - Puas</option>
                         <option value="3">3 Bintang - Cukup</option>
@@ -175,17 +175,17 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Kota Asal Wisatawan</label>
-                    <input type="text" name="city" id="adminEditCityInput" placeholder="Contoh: Jakarta / Surabaya" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <label class="block text-xs font-semibold text-merapiText-primary mb-1">Kota Asal Wisatawan</label>
+                    <input type="text" name="city" id="adminEditCityInput" placeholder="Contoh: Jakarta / Surabaya" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Isi Ulasan / Komentar *</label>
-                    <textarea name="comment" id="adminEditCommentTextarea" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    <label class="block text-xs font-semibold text-merapiText-primary mb-1">Isi Ulasan / Komentar *</label>
+                    <textarea name="comment" id="adminEditCommentTextarea" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
 
                 <div class="flex items-center justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeAdminEditReviewModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold cursor-pointer">
+                    <button type="button" onclick="closeAdminEditReviewModal()" class="px-4 py-2 rounded-xl border border-wukirsari-border text-merapiText-secondary hover:bg-wukirsari-cream text-xs font-semibold cursor-pointer">
                         Batal
                     </button>
                     <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs cursor-pointer">

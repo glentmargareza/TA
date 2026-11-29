@@ -125,7 +125,7 @@
     <script src="{{ asset('js/hero-slider.js') }}"></script>
 
     <!-- 2. VALUE BAR (4 FITUR KEUNGGULAN) -->
-    <section class="bg-[#F8F9F5] py-5 sm:py-10 border-b border-[#E3EBE4] relative overflow-hidden select-none">
+    <section class="bg-wukirsari-cream py-5 sm:py-10 border-b border-wukirsari-border relative overflow-hidden select-none">
         
         <!-- Botanical Mountain Fern Illustration - Left Edge (Bentuk Khas Pakis Merapi Rimbun, Rapi & Elegan) -->
         <div class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none opacity-55 lg:opacity-65 z-0">
@@ -269,8 +269,8 @@
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6 lg:gap-0 lg:divide-x divide-[#DCE6DE] items-center">
                 
                 <!-- Fitur 1: Jeep 4x4 -->
-                <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 first:lg:pl-0 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-[#E3EBE4]/70 shadow-2xs sm:shadow-none">
-                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-md sm:rounded-[22px] bg-[#E1EDE4] flex items-center justify-center shrink-0 shadow-2xs">
+                <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 first:lg:pl-0 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-wukirsari-border/70 shadow-2xs sm:shadow-none">
+                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-md sm:rounded-[22px] bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
                         <svg class="w-5 h-5 sm:w-8 sm:h-8 text-[#1E3F20]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M5 10 L6.8 4.5 C7 4 7.5 3.5 8.2 3.5 L15.8 3.5 C16.5 3.5 17 4 17.2 4.5 L19 10" />
                             <path d="M12 4 L12 10" />
@@ -287,13 +287,13 @@
                     </div>
                     <div class="min-w-0">
                         <p class="text-xs sm:text-base font-extrabold text-merapiText-primary font-display truncate leading-tight">Jeep 4x4</p>
-                        <p class="text-xs sm:text-xs text-[#5E7264] truncate mt-0.5 sm:mt-1">Segala medan</p>
+                        <p class="text-xs sm:text-xs text-merapiText-secondary truncate mt-0.5 sm:mt-1">Segala medan</p>
                     </div>
                 </div>
 
                 <!-- Fitur 2: Driver Berpengalaman -->
-                <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-[#E3EBE4]/70 shadow-2xs sm:shadow-none">
-                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-md sm:rounded-[22px] bg-[#E1EDE4] flex items-center justify-center shrink-0 shadow-2xs">
+                <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-wukirsari-border/70 shadow-2xs sm:shadow-none">
+                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-md sm:rounded-[22px] bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
                         <svg class="w-5 h-5 sm:w-8 sm:h-8 text-[#1E3F20]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                             <circle cx="12" cy="11" r="2.2" fill="currentColor" />
@@ -301,13 +301,13 @@
                     </div>
                     <div class="min-w-0">
                         <p class="text-xs sm:text-base font-extrabold text-merapiText-primary font-display truncate leading-tight">Driver Handal</p>
-                        <p class="text-xs sm:text-xs text-[#5E7264] truncate mt-0.5 sm:mt-1">Pemandu lokal</p>
+                        <p class="text-xs sm:text-xs text-merapiText-secondary truncate mt-0.5 sm:mt-1">Pemandu lokal</p>
                     </div>
                 </div>
 
                 <!-- Fitur 3: Fasilitas Lengkap -->
-                <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-[#E3EBE4]/70 shadow-2xs sm:shadow-none">
-                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-md sm:rounded-[22px] bg-[#E1EDE4] flex items-center justify-center shrink-0 shadow-2xs">
+                <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-wukirsari-border/70 shadow-2xs sm:shadow-none">
+                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-md sm:rounded-[22px] bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
                         <svg class="w-5 h-5 sm:w-8 sm:h-8 text-[#1E3F20]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                             <path d="M12 8.5v5M9.5 11h5" stroke-width="2.5" />
@@ -315,13 +315,13 @@
                     </div>
                     <div class="min-w-0">
                         <p class="text-xs sm:text-base font-extrabold text-merapiText-primary font-display truncate leading-tight">Fasilitas Aman</p>
-                        <p class="text-xs sm:text-xs text-[#5E7264] truncate mt-0.5 sm:mt-1">Standar resmi</p>
+                        <p class="text-xs sm:text-xs text-merapiText-secondary truncate mt-0.5 sm:mt-1">Standar resmi</p>
                     </div>
                 </div>
 
                 <!-- Fitur 4: Lokasi Strategis -->
-                <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 last:lg:pr-0 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-[#E3EBE4]/70 shadow-2xs sm:shadow-none">
-                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-md sm:rounded-[22px] bg-[#E1EDE4] flex items-center justify-center shrink-0 shadow-2xs">
+                <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 last:lg:pr-0 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-wukirsari-border/70 shadow-2xs sm:shadow-none">
+                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-md sm:rounded-[22px] bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
                         <svg class="w-5 h-5 sm:w-8 sm:h-8 text-[#1E3F20]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
                             <circle cx="12" cy="10" r="3" fill="currentColor" />
@@ -329,7 +329,7 @@
                     </div>
                     <div class="min-w-0">
                         <p class="text-xs sm:text-base font-extrabold text-merapiText-primary font-display truncate leading-tight">Lokasi Strategis</p>
-                        <p class="text-xs sm:text-xs text-[#5E7264] truncate mt-0.5 sm:mt-1">Lereng Merapi</p>
+                        <p class="text-xs sm:text-xs text-merapiText-secondary truncate mt-0.5 sm:mt-1">Lereng Merapi</p>
                     </div>
                 </div>
 
@@ -390,10 +390,10 @@
                             </div>
 
                             <div class="grid grid-cols-2 gap-2.5">
-                                <a href="{{ route('packages.show', $pkg->slug) }}" class="py-2.5 px-3 rounded-full border border-wukirsari-border text-merapiText-primary hover:border-wukirsari-primary hover:text-wukirsari-primary text-xs font-semibold text-center transition-all">
+                                <a href="{{ route('packages.show', $pkg->slug) }}" class="min-h-[40px] inline-flex items-center justify-center py-2.5 px-3 rounded-full border border-wukirsari-border text-merapiText-primary hover:border-wukirsari-primary hover:text-wukirsari-primary text-xs font-semibold text-center transition-all">
                                     Lihat Detail
                                 </a>
-                                <a href="{{ route('booking.create', ['package' => $pkg->slug]) }}" class="py-2.5 px-3 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-semibold text-center transition-all shadow-sm">
+                                <a href="{{ route('booking.create', ['package' => $pkg->slug]) }}" class="min-h-[40px] inline-flex items-center justify-center py-2.5 px-3 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-semibold text-center transition-all shadow-sm">
                                     Booking Sekarang
                                 </a>
                             </div>
@@ -894,15 +894,15 @@
                                     {{ $initials ?: 'W' }}
                                 </div>
                                 <div class="min-w-0">
-                                    <h3 class="text-sm font-bold text-slate-900 font-display truncate">{{ $name }}</h3>
-                                    <span class="text-xs text-slate-500 block truncate">{{ $review->city ?? ($review->package->name ?? 'Wisatawan') }}</span>
+                                    <h3 class="text-sm font-bold text-merapiText-primary font-display truncate">{{ $name }}</h3>
+                                    <span class="text-xs text-merapiText-secondary block truncate">{{ $review->city ?? ($review->package->name ?? 'Wisatawan') }}</span>
                                 </div>
                             </div>
-                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
+                            <p class="text-xs sm:text-sm text-merapiText-primary leading-relaxed font-normal">
                                 "{{ $review->comment }}"
                             </p>
                         </div>
-                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <div class="pt-3 border-t border-wukirsari-border flex items-center justify-between">
                             <div class="flex items-center gap-1 text-amber-400">
                                 @for($i = 1; $i <= 5; $i++)
                                     <x-icon :name="$i <= $review->rating ? 'star' : 'star-outline'" class="w-4 h-4 text-amber-400" />
@@ -924,15 +924,15 @@
                                     AP
                                 </div>
                                 <div>
-                                    <h3 class="text-sm font-bold text-slate-900 font-display">Andi Pratama</h3>
-                                    <span class="text-xs text-slate-500 block">Yogyakarta</span>
+                                    <h3 class="text-sm font-bold text-merapiText-primary font-display">Andi Pratama</h3>
+                                    <span class="text-xs text-merapiText-secondary block">Yogyakarta</span>
                                 </div>
                             </div>
-                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
+                            <p class="text-xs sm:text-sm text-merapiText-primary leading-relaxed font-normal">
                                 "Pengalaman yang luar biasa! Driver-nya ramah dan sangat berpengalaman. Pemandangannya keren banget!"
                             </p>
                         </div>
-                        <div class="pt-3 border-t border-slate-100 flex items-center gap-1 text-amber-400">
+                        <div class="pt-3 border-t border-wukirsari-border flex items-center gap-1 text-amber-400">
                             @for($i = 0; $i < 5; $i++)
                                 <x-icon name="star" class="w-4 h-4 text-amber-400" />
                             @endfor
@@ -946,15 +946,15 @@
                                     SN
                                 </div>
                                 <div>
-                                    <h3 class="text-sm font-bold text-slate-900 font-display">Siti Nurhaliza</h3>
-                                    <span class="text-xs text-slate-500 block">Sleman</span>
+                                    <h3 class="text-sm font-bold text-merapiText-primary font-display">Siti Nurhaliza</h3>
+                                    <span class="text-xs text-merapiText-secondary block">Sleman</span>
                                 </div>
                             </div>
-                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
+                            <p class="text-xs sm:text-sm text-merapiText-primary leading-relaxed font-normal">
                                 "Sunrise di Merapi benar-benar magical. Timnya profesional dan semua sesuai dengan yang dijanjikan."
                             </p>
                         </div>
-                        <div class="pt-3 border-t border-slate-100 flex items-center gap-1 text-amber-400">
+                        <div class="pt-3 border-t border-wukirsari-border flex items-center gap-1 text-amber-400">
                             @for($i = 0; $i < 5; $i++)
                                 <x-icon name="star" class="w-4 h-4 text-amber-400" />
                             @endfor
@@ -968,15 +968,15 @@
                                     RM
                                 </div>
                                 <div>
-                                    <h3 class="text-sm font-bold text-slate-900 font-display">Rizky Maulana</h3>
-                                    <span class="text-xs text-slate-500 block">Bandung</span>
+                                    <h3 class="text-sm font-bold text-merapiText-primary font-display">Rizky Maulana</h3>
+                                    <span class="text-xs text-merapiText-secondary block">Bandung</span>
                                 </div>
                             </div>
-                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
+                            <p class="text-xs sm:text-sm text-merapiText-primary leading-relaxed font-normal">
                                 "Booking-nya mudah, adminnya responsif, dan semuanya sesuai dengan yang dijanjikan."
                             </p>
                         </div>
-                        <div class="pt-3 border-t border-slate-100 flex items-center gap-1 text-amber-400">
+                        <div class="pt-3 border-t border-wukirsari-border flex items-center gap-1 text-amber-400">
                             @for($i = 0; $i < 5; $i++)
                                 <x-icon name="star" class="w-4 h-4 text-amber-400" />
                             @endfor
@@ -987,12 +987,12 @@
 
             <!-- Link to Full Reviews / Form -->
             <div class="text-center pt-2 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
-                <a href="{{ route('reviews.index') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-merapiText-secondary hover:text-wukirsari-primary transition-colors">
+                <a href="{{ route('reviews.index') }}" class="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 text-xs font-semibold text-merapiText-secondary hover:text-wukirsari-primary transition-colors">
                     <span>Lihat Semua Ulasan Wisatawan</span>
                     <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                 </a>
                 <span class="hidden sm:inline text-wukirsari-border" aria-hidden="true">•</span>
-                <a href="{{ route('reviews.index', ['action' => 'write']) }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-wukirsari-primary hover:text-wukirsari-hover transition-colors">
+                <a href="{{ route('reviews.index', ['action' => 'write']) }}" class="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 text-xs font-bold text-wukirsari-primary hover:text-wukirsari-hover transition-colors">
                     <x-icon name="pencil" class="w-3.5 h-3.5 text-wukirsari-primary shrink-0" />
                     <span>Tulis Testimoni Anda</span>
                 </a>

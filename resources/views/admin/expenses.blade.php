@@ -6,7 +6,7 @@
         badge="Operasional"
     >
         <x-slot:actions>
-            <a href="{{ route('admin.reports', ['tab' => 'laba_rugi']) }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold shadow-2xs transition-all cursor-pointer">
+            <a href="{{ route('admin.reports', ['tab' => 'laba_rugi']) }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary text-xs font-bold shadow-2xs transition-all cursor-pointer">
                 <x-icon name="chart-bar" class="w-4 h-4 text-emerald-700" />
                 <span>Laporan Laba Rugi</span>
             </a>
@@ -63,17 +63,17 @@
                 
                 <!-- Pencarian -->
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Cari Pengeluaran</label>
+                    <label class="block text-xs font-bold text-merapiText-primary mb-1">Cari Pengeluaran</label>
                     <div class="relative">
-                        <input type="text" name="search" value="{{ $search }}" placeholder="Ketik nama pengeluaran, no. bukti, keterangan..." class="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
-                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <input type="text" name="search" value="{{ $search }}" placeholder="Ketik nama pengeluaran, no. bukti, keterangan..." class="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                        <svg class="w-4 h-4 text-merapiText-muted absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     </div>
                 </div>
 
                 <!-- Filter Kategori -->
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
-                    <select name="category" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <label class="block text-xs font-bold text-merapiText-primary mb-1">Kategori</label>
+                    <select name="category" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                         <option value="ALL">Semua Kategori (8)</option>
                         @foreach($categories as $catKey => $catLabel)
                         <option value="{{ $catKey }}" {{ $category === $catKey ? 'selected' : '' }}>{{ $catLabel }}</option>
@@ -83,8 +83,8 @@
 
                 <!-- Filter Periode Cepat -->
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Rentang Periode</label>
-                    <select name="period" id="periodSelect" onchange="toggleCustomDates(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <label class="block text-xs font-bold text-merapiText-primary mb-1">Rentang Periode</label>
+                    <select name="period" id="periodSelect" onchange="toggleCustomDates(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                         <option value="all" {{ $period === 'all' ? 'selected' : '' }}>Semua Waktu</option>
                         <option value="today" {{ $period === 'today' ? 'selected' : '' }}>Hari Ini</option>
                         <option value="this_month" {{ $period === 'this_month' ? 'selected' : '' }}>Bulan Ini</option>
@@ -94,18 +94,18 @@
                 </div>
 
                 <!-- Input Tanggal Kustom (Jika dipilih) -->
-                <div id="customDateRow" class="{{ $period === 'custom' ? 'grid' : 'hidden' }} col-span-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
+                <div id="customDateRow" class="{{ $period === 'custom' ? 'grid' : 'hidden' }} col-span-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-wukirsari-border">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Mulai Tanggal</label>
-                        <input type="date" name="start_date" value="{{ $startDate }}" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-bold text-merapiText-primary mb-1">Mulai Tanggal</label>
+                        <input type="date" name="start_date" value="{{ $startDate }}" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Sampai Tanggal</label>
-                        <input type="date" name="end_date" value="{{ $endDate }}" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-bold text-merapiText-primary mb-1">Sampai Tanggal</label>
+                        <input type="date" name="end_date" value="{{ $endDate }}" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Urutan Berdasarkan</label>
-                        <select name="sort_by" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-bold text-merapiText-primary mb-1">Urutan Berdasarkan</label>
+                        <select name="sort_by" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                             <option value="date" {{ $sortBy === 'date' ? 'selected' : '' }}>Tanggal Pengeluaran</option>
                             <option value="amount" {{ $sortBy === 'amount' ? 'selected' : '' }}>Nominal Pengeluaran</option>
                             <option value="created_at" {{ $sortBy === 'created_at' ? 'selected' : '' }}>Waktu Input</option>
@@ -113,8 +113,8 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Arah Urutan</label>
-                        <select name="sort_order" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-bold text-merapiText-primary mb-1">Arah Urutan</label>
+                        <select name="sort_order" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                             <option value="desc" {{ $sortOrder === 'desc' ? 'selected' : '' }}>Terbaru / Terbesar</option>
                             <option value="asc" {{ $sortOrder === 'asc' ? 'selected' : '' }}>Terlama / Terkecil</option>
                         </select>
@@ -122,13 +122,13 @@
                 </div>
 
                 <x-slot:actions>
-                    <div class="col-span-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100 filter-actions-bar">
-                        <div class="text-xs text-slate-500">
-                            Menampilkan hasil filter: <strong class="text-slate-800">{{ $expenses->total() }}</strong> transaksi (Total: <strong class="text-emerald-800">Rp {{ number_format($filteredTotal, 0, ',', '.') }}</strong>)
+                    <div class="col-span-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-wukirsari-border filter-actions-bar">
+                        <div class="text-xs text-merapiText-secondary">
+                            Menampilkan hasil filter: <strong class="text-merapiText-primary">{{ $expenses->total() }}</strong> transaksi (Total: <strong class="text-emerald-800">Rp {{ number_format($filteredTotal, 0, ',', '.') }}</strong>)
                         </div>
                         <div class="flex items-center gap-2">
                             @if($search || ($category && $category !== 'ALL') || $period !== 'all' || $startDate || $endDate)
-                            <a href="{{ route('admin.expenses') }}" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 hover:text-rose-600 text-xs font-semibold transition-all shadow-2xs">
+                            <a href="{{ route('admin.expenses') }}" class="px-3.5 py-2 rounded-xl border border-wukirsari-border hover:bg-wukirsari-cream text-merapiText-secondary hover:text-rose-700 text-xs font-semibold transition-all shadow-2xs">
                                 Reset Filter
                             </a>
                             @endif
@@ -143,11 +143,11 @@
             </x-admin.filter-card>
 
             <!-- C. TABEL DATA PENGELUARAN -->
-            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden table-custom-container" data-table-container="true">
+            <div class="bg-white rounded-2xl border border-wukirsari-border/90 shadow-2xs overflow-hidden table-custom-container" data-table-container="true">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs border-collapse">
                         <thead>
-                            <tr class="bg-slate-50/80 text-slate-500 font-bold uppercase tracking-wider text-xs border-b border-slate-200/90">
+                            <tr class="bg-wukirsari-cream/80 text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border/90">
                                 <th class="py-3.5 px-4 w-12 text-center">No</th>
                                 <th class="py-3.5 px-4 whitespace-nowrap">Tanggal</th>
                                 <th class="py-3.5 px-4">Nama Pengeluaran</th>
@@ -158,10 +158,10 @@
                                 <th class="py-3.5 px-4 text-center whitespace-nowrap w-28">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 text-slate-700">
+                        <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
                             @forelse($expenses as $index => $expense)
                             @php
-                                $badgeStyle = 'bg-slate-100 text-slate-800 border-slate-200';
+                                $badgeStyle = 'bg-wukirsari-sage text-merapiText-primary border-wukirsari-border';
                                 switch($expense->category) {
                                     case 'BBM':
                                         $badgeStyle = 'bg-amber-50 text-amber-800 border-amber-200';
@@ -188,29 +188,29 @@
                                         $badgeStyle = 'bg-purple-50 text-purple-800 border-purple-200';
                                 }
                             @endphp
-                            <tr class="hover:bg-slate-50/60 transition-colors">
+                            <tr class="hover:bg-wukirsari-cream/60 transition-colors">
                                 <!-- No -->
-                                <td class="py-3.5 px-4 text-center text-slate-400 font-semibold">
+                                <td class="py-3.5 px-4 text-center text-merapiText-muted font-semibold">
                                     {{ $expenses->firstItem() + $index }}
                                 </td>
 
                                 <!-- Tanggal -->
                                 <td class="py-3.5 px-4 whitespace-nowrap">
-                                    <div class="font-bold text-slate-900">{{ $expense->date->translatedFormat('d M Y') }}</div>
-                                    <span class="text-xs text-slate-400">{{ $expense->date->translatedFormat('l') }}</span>
+                                    <div class="font-bold text-merapiText-primary">{{ $expense->date->translatedFormat('d M Y') }}</div>
+                                    <span class="text-xs text-merapiText-muted">{{ $expense->date->translatedFormat('l') }}</span>
                                 </td>
 
                                 <!-- Nama & Nomor Bukti -->
                                 <td class="py-3.5 px-4">
                                     <div class="space-y-0.5">
                                         <div class="flex items-center gap-1.5 flex-wrap">
-                                            <span class="font-extrabold text-slate-900 text-xs sm:text-sm font-display">{{ $expense->name }}</span>
-                                            <span class="px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 text-xs font-display tabular-nums tracking-wide border border-slate-200">
+                                            <span class="font-extrabold text-merapiText-primary text-xs sm:text-sm font-display">{{ $expense->name }}</span>
+                                            <span class="px-1.5 py-0.2 rounded bg-wukirsari-sage text-merapiText-secondary text-xs font-display tabular-nums tracking-wide border border-wukirsari-border">
                                                 {{ $expense->expense_number }}
                                             </span>
                                         </div>
-                                        <div class="text-xs text-slate-400">
-                                            Dicatat: <span class="text-slate-600 font-medium">{{ $expense->user ? $expense->user->name : 'Admin Loket' }}</span>
+                                        <div class="text-xs text-merapiText-muted">
+                                            Dicatat: <span class="text-merapiText-secondary font-medium">{{ $expense->user ? $expense->user->name : 'Admin Loket' }}</span>
                                         </div>
                                     </div>
                                 </td>
@@ -224,14 +224,14 @@
 
                                 <!-- Nominal -->
                                 <td class="py-3.5 px-4 text-right whitespace-nowrap">
-                                    <span class="font-black text-sm text-slate-900 font-display block">
+                                    <span class="font-black text-sm text-merapiText-primary font-display block">
                                         {{ $expense->formatted_amount }}
                                     </span>
                                 </td>
 
                                 <!-- Keterangan -->
                                 <td class="py-3.5 px-4 max-w-xs">
-                                    <span class="text-slate-600 line-clamp-2" title="{{ $expense->description }}">
+                                    <span class="text-merapiText-secondary line-clamp-2" title="{{ $expense->description }}">
                                         {{ $expense->description ?: '-' }}
                                     </span>
                                 </td>
@@ -245,21 +245,21 @@
                                             data-caption="{{ $expense->name }}"
                                             onclick="openLightbox(this.dataset.url, this.dataset.caption)" 
                                             class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition cursor-pointer">
-                                            <x-icon name="photo" class="w-3.5 h-3.5 text-emerald-600" />
+                                            <x-icon name="photo" class="w-3.5 h-3.5 text-emerald-700" />
                                             <span>Foto</span>
                                         </button>
                                         @elseif($expense->is_receipt_pdf)
                                         <a href="{{ $expense->receipt_url }}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-semibold border border-rose-200 transition cursor-pointer">
-                                            <svg class="w-3.5 h-3.5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                            <svg class="w-3.5 h-3.5 text-rose-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                                             <span>PDF</span>
                                         </a>
                                         @else
-                                        <a href="{{ $expense->receipt_url }}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition cursor-pointer">
+                                        <a href="{{ $expense->receipt_url }}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-wukirsari-sage hover:bg-slate-200 text-merapiText-primary text-xs font-semibold transition cursor-pointer">
                                             <span>File</span>
                                         </a>
                                         @endif
                                     @else
-                                        <span class="text-slate-400 text-xs italic">Tanpa Bukti</span>
+                                        <span class="text-merapiText-muted text-xs italic">Tanpa Bukti</span>
                                     @endif
                                 </td>
 
@@ -296,7 +296,7 @@
                                         <!-- Hapus -->
                                         <form action="{{ route('admin.expenses.destroy', $expense->id) }}" method="POST" class="inline"
                                               data-confirm-title="Hapus Data Pengeluaran"
-                                              data-confirm-message="Apakah Anda yakin ingin menghapus catatan pengeluaran <strong class='text-slate-800 font-bold'>{{ $expense->name }}</strong> sebesar <strong class='text-emerald-700 font-bold'>{{ $expense->formatted_amount }}</strong>?"
+                                              data-confirm-message="Apakah Anda yakin ingin menghapus catatan pengeluaran <strong class='text-merapiText-primary font-bold'>{{ $expense->name }}</strong> sebesar <strong class='text-emerald-700 font-bold'>{{ $expense->formatted_amount }}</strong>?"
                                               data-confirm-type="danger"
                                               data-confirm-text="Ya, Hapus Pengeluaran"
                                               data-confirm-cancel="Batal">
@@ -309,13 +309,13 @@
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="8" class="py-12 text-center text-slate-400">
+                                <td colspan="8" class="py-12 text-center text-merapiText-muted">
                                     <div class="max-w-sm mx-auto space-y-3">
                                         <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto">
                                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                         </div>
-                                        <p class="font-bold text-slate-700 text-sm">Belum Ada Data Pengeluaran</p>
-                                        <p class="text-xs text-slate-500">
+                                        <p class="font-bold text-merapiText-primary text-sm">Belum Ada Data Pengeluaran</p>
+                                        <p class="text-xs text-merapiText-secondary">
                                             @if($search || $category !== 'ALL' || $period !== 'all')
                                                 Tidak ditemukan catatan pengeluaran dengan filter saat ini. Coba ubah atau reset filter.
                                             @else
@@ -336,7 +336,7 @@
 
                 <!-- Pagination Footer -->
                 @if($expenses->hasPages())
-                <div class="p-4 border-t border-slate-200/80 bg-slate-50/50">
+                <div class="p-4 border-t border-wukirsari-border/80 bg-wukirsari-cream/50">
                     {{ $expenses->links() }}
                 </div>
                 @endif
@@ -349,7 +349,7 @@
     <!-- MODAL 1: FORM TAMBAH PENGELUARAN                         -->
     <!-- ======================================================== -->
     <div id="modalCreateExpense" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-        <div id="modalCreateExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-xl w-full border border-slate-200 overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
+        <div id="modalCreateExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-xl w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
             
             <!-- Modal Header -->
             <div class="p-5 sm:p-6 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white flex items-center justify-between gap-4 shrink-0">
@@ -373,19 +373,19 @@
 
                 <!-- Nama Pengeluaran -->
                 <div>
-                    <label for="create_name" class="block text-xs font-bold text-slate-800 mb-1.5">
-                        Nama Pengeluaran <span class="text-rose-500">*</span>
+                    <label for="create_name" class="block text-xs font-bold text-merapiText-primary mb-1.5">
+                        Nama Pengeluaran <span class="text-rose-700">*</span>
                     </label>
-                    <input type="text" id="create_name" name="name" required placeholder="Contoh: Pengisian BBM Pertalite Jeep 04" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                    <input type="text" id="create_name" name="name" required placeholder="Contoh: Pengisian BBM Pertalite Jeep 04" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <!-- Kategori Pengeluaran -->
                     <div>
-                        <label for="create_category" class="block text-xs font-bold text-slate-800 mb-1.5">
-                            Kategori Pengeluaran <span class="text-rose-500">*</span>
+                        <label for="create_category" class="block text-xs font-bold text-merapiText-primary mb-1.5">
+                            Kategori Pengeluaran <span class="text-rose-700">*</span>
                         </label>
-                        <select id="create_category" name="category" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                        <select id="create_category" name="category" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
                             <option value="" disabled selected>-- Pilih Kategori --</option>
                             @foreach($categories as $catKey => $catLabel)
                             <option value="{{ $catKey }}">{{ $catLabel }}</option>
@@ -395,46 +395,46 @@
 
                     <!-- Tanggal Pengeluaran -->
                     <div>
-                        <label for="create_date" class="block text-xs font-bold text-slate-800 mb-1.5">
-                            Tanggal Pengeluaran <span class="text-rose-500">*</span>
+                        <label for="create_date" class="block text-xs font-bold text-merapiText-primary mb-1.5">
+                            Tanggal Pengeluaran <span class="text-rose-700">*</span>
                         </label>
-                        <input type="date" id="create_date" name="date" required value="{{ Carbon\Carbon::today()->toDateString() }}" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                        <input type="date" id="create_date" name="date" required value="{{ Carbon\Carbon::today()->toDateString() }}" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
                     </div>
                 </div>
 
                 <!-- Nominal Pengeluaran (Formatted) -->
                 <div>
-                    <label for="create_amount_display" class="block text-xs font-bold text-slate-800 mb-1.5">
-                        Nominal Pengeluaran (Rp) <span class="text-rose-500">*</span>
+                    <label for="create_amount_display" class="block text-xs font-bold text-merapiText-primary mb-1.5">
+                        Nominal Pengeluaran (Rp) <span class="text-rose-700">*</span>
                     </label>
                     <div class="relative">
-                        <span class="absolute left-3.5 top-2.5 text-xs font-bold text-slate-400">Rp</span>
-                        <input type="text" id="create_amount_display" required placeholder="0" oninput="handleCurrencyInput(this, 'create_amount')" class="w-full pl-10 pr-3.5 py-2.5 text-xs font-bold text-slate-900 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white font-display tabular-nums tracking-wide">
+                        <span class="absolute left-3.5 top-2.5 text-xs font-bold text-merapiText-muted">Rp</span>
+                        <input type="text" id="create_amount_display" required placeholder="0" oninput="handleCurrencyInput(this, 'create_amount')" class="w-full pl-10 pr-3.5 py-2.5 text-xs font-bold text-merapiText-primary rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white font-display tabular-nums tracking-wide">
                         <input type="hidden" id="create_amount" name="amount" required value="">
                     </div>
-                    <p class="text-xs text-slate-500 mt-1">Ketikkan angka murni, format rupiah akan terisi otomatis.</p>
+                    <p class="text-xs text-merapiText-secondary mt-1">Ketikkan angka murni, format rupiah akan terisi otomatis.</p>
                 </div>
 
                 <!-- Keterangan (Opsional) -->
                 <div>
-                    <label for="create_description" class="block text-xs font-bold text-slate-800 mb-1.5">
-                        Keterangan Tambahan <span class="text-slate-400 font-normal">(Opsional)</span>
+                    <label for="create_description" class="block text-xs font-bold text-merapiText-primary mb-1.5">
+                        Keterangan Tambahan <span class="text-merapiText-muted font-normal">(Opsional)</span>
                     </label>
-                    <textarea id="create_description" name="description" rows="2.5" placeholder="Tuliskan catatan teknis, plat armada jeep, nama toko, atau rincian pembelian..." class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"></textarea>
+                    <textarea id="create_description" name="description" rows="2.5" placeholder="Tuliskan catatan teknis, plat armada jeep, nama toko, atau rincian pembelian..." class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"></textarea>
                 </div>
 
                 <!-- Upload Bukti Pengeluaran -->
-                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                    <label class="block text-xs font-bold text-slate-800">
-                        Upload Bukti Pengeluaran <span class="text-slate-400 font-normal">(Nota / Kuitansi / Struk)</span>
+                <div class="p-3.5 rounded-2xl bg-wukirsari-cream border border-wukirsari-border space-y-2">
+                    <label class="block text-xs font-bold text-merapiText-primary">
+                        Upload Bukti Pengeluaran <span class="text-merapiText-muted font-normal">(Nota / Kuitansi / Struk)</span>
                     </label>
-                    <input type="file" id="create_receipt_file" name="receipt_file" accept="image/jpeg,image/png,image/jpg,image/webp,application/pdf" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 file:cursor-pointer cursor-pointer">
-                    <p class="text-xs text-slate-500">Mendukung format JPG, PNG, WEBP, atau PDF (Ukuran maksimal 5 MB).</p>
+                    <input type="file" id="create_receipt_file" name="receipt_file" accept="image/jpeg,image/png,image/jpg,image/webp,application/pdf" class="w-full text-xs text-merapiText-secondary file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 file:cursor-pointer cursor-pointer">
+                    <p class="text-xs text-merapiText-secondary">Mendukung format JPG, PNG, WEBP, atau PDF (Ukuran maksimal 5 MB).</p>
                 </div>
 
                 <!-- Footer Buttons -->
-                <div class="pt-4 border-t border-slate-200 flex items-center justify-end gap-3">
-                    <button type="button" onclick="closeCreateExpenseModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-xs transition cursor-pointer">
+                <div class="pt-4 border-t border-wukirsari-border flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeCreateExpenseModal()" class="px-5 py-2.5 rounded-xl border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary font-semibold text-xs transition cursor-pointer">
                         Batal
                     </button>
                     <button type="submit" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-md transition cursor-pointer">
@@ -450,7 +450,7 @@
     <!-- MODAL 2: FORM EDIT PENGELUARAN                           -->
     <!-- ======================================================== -->
     <div id="modalEditExpense" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-        <div id="modalEditExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-xl w-full border border-slate-200 overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
+        <div id="modalEditExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-xl w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
             
             <!-- Modal Header -->
             <div class="p-5 sm:p-6 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white flex items-center justify-between gap-4 shrink-0">
@@ -478,19 +478,19 @@
 
                 <!-- Nama Pengeluaran -->
                 <div>
-                    <label for="edit_name" class="block text-xs font-bold text-slate-800 mb-1.5">
-                        Nama Pengeluaran <span class="text-rose-500">*</span>
+                    <label for="edit_name" class="block text-xs font-bold text-merapiText-primary mb-1.5">
+                        Nama Pengeluaran <span class="text-rose-700">*</span>
                     </label>
-                    <input type="text" id="edit_name" name="name" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                    <input type="text" id="edit_name" name="name" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <!-- Kategori Pengeluaran -->
                     <div>
-                        <label for="edit_category" class="block text-xs font-bold text-slate-800 mb-1.5">
-                            Kategori Pengeluaran <span class="text-rose-500">*</span>
+                        <label for="edit_category" class="block text-xs font-bold text-merapiText-primary mb-1.5">
+                            Kategori Pengeluaran <span class="text-rose-700">*</span>
                         </label>
-                        <select id="edit_category" name="category" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                        <select id="edit_category" name="category" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
                             @foreach($categories as $catKey => $catLabel)
                             <option value="{{ $catKey }}">{{ $catLabel }}</option>
                             @endforeach
@@ -499,66 +499,66 @@
 
                     <!-- Tanggal Pengeluaran -->
                     <div>
-                        <label for="edit_date" class="block text-xs font-bold text-slate-800 mb-1.5">
-                            Tanggal Pengeluaran <span class="text-rose-500">*</span>
+                        <label for="edit_date" class="block text-xs font-bold text-merapiText-primary mb-1.5">
+                            Tanggal Pengeluaran <span class="text-rose-700">*</span>
                         </label>
-                        <input type="date" id="edit_date" name="date" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                        <input type="date" id="edit_date" name="date" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
                     </div>
                 </div>
 
                 <!-- Nominal Pengeluaran -->
                 <div>
-                    <label for="edit_amount_display" class="block text-xs font-bold text-slate-800 mb-1.5">
-                        Nominal Pengeluaran (Rp) <span class="text-rose-500">*</span>
+                    <label for="edit_amount_display" class="block text-xs font-bold text-merapiText-primary mb-1.5">
+                        Nominal Pengeluaran (Rp) <span class="text-rose-700">*</span>
                     </label>
                     <div class="relative">
-                        <span class="absolute left-3.5 top-2.5 text-xs font-bold text-slate-400">Rp</span>
-                        <input type="text" id="edit_amount_display" required placeholder="0" oninput="handleCurrencyInput(this, 'edit_amount')" class="w-full pl-10 pr-3.5 py-2.5 text-xs font-bold text-slate-900 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white font-display tabular-nums tracking-wide">
+                        <span class="absolute left-3.5 top-2.5 text-xs font-bold text-merapiText-muted">Rp</span>
+                        <input type="text" id="edit_amount_display" required placeholder="0" oninput="handleCurrencyInput(this, 'edit_amount')" class="w-full pl-10 pr-3.5 py-2.5 text-xs font-bold text-merapiText-primary rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white font-display tabular-nums tracking-wide">
                         <input type="hidden" id="edit_amount" name="amount" required value="">
                     </div>
                 </div>
 
                 <!-- Keterangan -->
                 <div>
-                    <label for="edit_description" class="block text-xs font-bold text-slate-800 mb-1.5">
-                        Keterangan Tambahan <span class="text-slate-400 font-normal">(Opsional)</span>
+                    <label for="edit_description" class="block text-xs font-bold text-merapiText-primary mb-1.5">
+                        Keterangan Tambahan <span class="text-merapiText-muted font-normal">(Opsional)</span>
                     </label>
-                    <textarea id="edit_description" name="description" rows="2.5" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"></textarea>
+                    <textarea id="edit_description" name="description" rows="2.5" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"></textarea>
                 </div>
 
                 <!-- Existing Bukti Info & Ganti Bukti -->
-                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <div class="p-3.5 rounded-2xl bg-wukirsari-cream border border-wukirsari-border space-y-3">
                     <div class="flex items-center justify-between">
-                        <label class="block text-xs font-bold text-slate-800">
+                        <label class="block text-xs font-bold text-merapiText-primary">
                             Bukti Pengeluaran
                         </label>
                         <div id="edit_existing_receipt_box" class="hidden">
-                            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:text-rose-700 cursor-pointer">
-                                <input type="checkbox" name="remove_receipt" value="1" id="edit_remove_receipt_cb" class="rounded text-rose-600 focus:ring-rose-500">
+                            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 hover:text-rose-700 cursor-pointer">
+                                <input type="checkbox" name="remove_receipt" value="1" id="edit_remove_receipt_cb" class="rounded text-rose-700 focus:ring-rose-500">
                                 <span>Hapus Bukti Lama</span>
                             </label>
                         </div>
                     </div>
 
                     <!-- Link File Eksisting -->
-                    <div id="edit_receipt_preview_link" class="hidden p-2 rounded-xl bg-white border border-slate-200 text-xs flex items-center justify-between">
+                    <div id="edit_receipt_preview_link" class="hidden p-2 rounded-xl bg-white border border-wukirsari-border text-xs flex items-center justify-between">
                         <div class="flex items-center gap-2 truncate">
-                            <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
-                            <span id="edit_receipt_filename" class="font-medium text-slate-800 truncate">bukti.jpg</span>
+                            <svg class="w-4 h-4 text-emerald-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+                            <span id="edit_receipt_filename" class="font-medium text-merapiText-primary truncate">bukti.jpg</span>
                         </div>
                         <a id="edit_receipt_view_btn" href="#" target="_blank" class="text-xs font-bold text-emerald-700 hover:text-emerald-900 shrink-0 ml-2">Lihat File</a>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Unggah File Pengganti (Opsional):</label>
-                        <input type="file" id="edit_receipt_file" name="receipt_file" accept="image/jpeg,image/png,image/jpg,image/webp,application/pdf" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 file:cursor-pointer cursor-pointer">
-                        <p class="text-xs text-slate-500 mt-1">Kosongkan jika tidak ingin mengubah file bukti pengeluaran.</p>
+                        <label class="block text-xs font-semibold text-merapiText-secondary mb-1">Unggah File Pengganti (Opsional):</label>
+                        <input type="file" id="edit_receipt_file" name="receipt_file" accept="image/jpeg,image/png,image/jpg,image/webp,application/pdf" class="w-full text-xs text-merapiText-secondary file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 file:cursor-pointer cursor-pointer">
+                        <p class="text-xs text-merapiText-secondary mt-1">Kosongkan jika tidak ingin mengubah file bukti pengeluaran.</p>
                     </div>
                 </div>
 
                 <!-- Footer Buttons -->
-                <div class="pt-4 border-t border-slate-200 flex items-center justify-end gap-3">
-                    <button type="button" onclick="closeEditExpenseModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-xs transition cursor-pointer">
+                <div class="pt-4 border-t border-wukirsari-border flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeEditExpenseModal()" class="px-5 py-2.5 rounded-xl border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary font-semibold text-xs transition cursor-pointer">
                         Batal
                     </button>
                     <button type="submit" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-md transition cursor-pointer">
@@ -574,7 +574,7 @@
     <!-- MODAL 3: DETAIL RINCIAN PENGELUARAN                      -->
     <!-- ======================================================== -->
     <div id="modalDetailExpense" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-        <div id="modalDetailExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-lg w-full border border-slate-200 overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
+        <div id="modalDetailExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-lg w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
             
             <!-- Modal Header -->
             <div class="p-5 sm:p-6 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white flex items-center justify-between gap-4 shrink-0">
@@ -605,35 +605,35 @@
                     <span id="detail_category" class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-bold bg-white text-emerald-800 border border-emerald-300 shadow-2xs">Kategori</span>
                 </div>
 
-                <div class="space-y-3 text-xs divide-y divide-slate-100">
+                <div class="space-y-3 text-xs divide-y divide-wukirsari-border">
                     <div class="flex items-center justify-between pt-1">
-                        <span class="text-slate-500">Nama Pengeluaran</span>
-                        <span id="detail_name" class="font-bold text-slate-800 text-right">Nama</span>
+                        <span class="text-merapiText-secondary">Nama Pengeluaran</span>
+                        <span id="detail_name" class="font-bold text-merapiText-primary text-right">Nama</span>
                     </div>
 
                     <div class="flex items-center justify-between pt-2">
-                        <span class="text-slate-500">Tanggal Pengeluaran</span>
-                        <span id="detail_date" class="font-bold text-slate-800 text-right">Tanggal</span>
+                        <span class="text-merapiText-secondary">Tanggal Pengeluaran</span>
+                        <span id="detail_date" class="font-bold text-merapiText-primary text-right">Tanggal</span>
                     </div>
 
                     <div class="flex items-center justify-between pt-2">
-                        <span class="text-slate-500">Dicatat Oleh</span>
-                        <span id="detail_recorded_by" class="font-bold text-slate-800 text-right">Admin</span>
+                        <span class="text-merapiText-secondary">Dicatat Oleh</span>
+                        <span id="detail_recorded_by" class="font-bold text-merapiText-primary text-right">Admin</span>
                     </div>
 
                     <div class="flex items-center justify-between pt-2">
-                        <span class="text-slate-500">Waktu Pencatatan</span>
-                        <span id="detail_created_at" class="font-medium text-slate-600 text-right">-</span>
+                        <span class="text-merapiText-secondary">Waktu Pencatatan</span>
+                        <span id="detail_created_at" class="font-medium text-merapiText-secondary text-right">-</span>
                     </div>
 
                     <div class="pt-2 space-y-1">
-                        <span class="text-slate-500 block">Keterangan Tambahan:</span>
-                        <p id="detail_description" class="text-slate-800 bg-slate-50 p-3 rounded-xl border border-slate-200/80 italic whitespace-pre-line">-</p>
+                        <span class="text-merapiText-secondary block">Keterangan Tambahan:</span>
+                        <p id="detail_description" class="text-merapiText-primary bg-wukirsari-cream p-3 rounded-xl border border-wukirsari-border/80 italic whitespace-pre-line">-</p>
                     </div>
 
                     <!-- Bukti Section -->
                     <div class="pt-3 space-y-2">
-                        <span class="text-slate-500 block font-bold">Bukti / Lampiran:</span>
+                        <span class="text-merapiText-secondary block font-bold">Bukti / Lampiran:</span>
                         <div id="detail_receipt_container" class="space-y-2">
                             <!-- Populated by JS -->
                         </div>
@@ -643,7 +643,7 @@
             </div>
 
             <!-- Modal Footer -->
-            <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-end">
+            <div class="p-4 bg-wukirsari-cream border-t border-wukirsari-border flex justify-end">
                 <button type="button" onclick="closeDetailExpenseModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs transition cursor-pointer">
                     Tutup
                 </button>
@@ -831,10 +831,10 @@
                             if (d.receipt_url) {
                                 if (d.is_receipt_image) {
                                     receiptContainer.innerHTML = `
-                                        <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 group aspect-[16/10]">
+                                        <div class="relative rounded-2xl overflow-hidden border border-wukirsari-border bg-slate-900 group aspect-[16/10]">
                                             <img src="${d.receipt_url}" alt="Bukti ${d.name}" class="w-full h-full object-cover">
                                             <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                                                <button type="button" onclick="openLightbox('${d.receipt_url}', '${d.name}')" class="px-3 py-1.5 rounded-lg bg-white/90 text-slate-800 text-xs font-bold shadow hover:bg-white transition cursor-pointer">
+                                                <button type="button" onclick="openLightbox('${d.receipt_url}', '${d.name}')" class="px-3 py-1.5 rounded-lg bg-white/90 text-merapiText-primary text-xs font-bold shadow hover:bg-white transition cursor-pointer">
                                                     Perbesar Gambar
                                                 </button>
                                                 <a href="${d.receipt_url}" download class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold shadow hover:bg-emerald-800 transition">
@@ -847,10 +847,10 @@
                                     receiptContainer.innerHTML = `
                                         <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-between">
                                             <div class="flex items-center gap-2.5">
-                                                <svg class="w-6 h-6 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                                <svg class="w-6 h-6 text-rose-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                                                 <div>
-                                                    <span class="font-bold text-slate-800 block text-xs truncate max-w-xs">${d.receipt_original_name || 'Dokumen_Bukti.pdf'}</span>
-                                                    <span class="text-xs text-slate-500">File Dokumen PDF</span>
+                                                    <span class="font-bold text-merapiText-primary block text-xs truncate max-w-xs">${d.receipt_original_name || 'Dokumen_Bukti.pdf'}</span>
+                                                    <span class="text-xs text-merapiText-secondary">File Dokumen PDF</span>
                                                 </div>
                                             </div>
                                             <a href="${d.receipt_url}" target="_blank" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition">
@@ -860,14 +860,14 @@
                                     `;
                                 } else {
                                     receiptContainer.innerHTML = `
-                                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                                            <span class="font-medium text-slate-700 text-xs">${d.receipt_original_name || 'Lampiran Bukti'}</span>
+                                        <div class="p-3 rounded-xl bg-wukirsari-cream border border-wukirsari-border flex items-center justify-between">
+                                            <span class="font-medium text-merapiText-primary text-xs">${d.receipt_original_name || 'Lampiran Bukti'}</span>
                                             <a href="${d.receipt_url}" target="_blank" class="text-xs font-bold text-emerald-700 hover:underline">Buka File</a>
                                         </div>
                                     `;
                                 }
                             } else {
-                                receiptContainer.innerHTML = `<span class="text-slate-400 italic">Tidak ada lampiran bukti nota yang diunggah.</span>`;
+                                receiptContainer.innerHTML = `<span class="text-merapiText-muted italic">Tidak ada lampiran bukti nota yang diunggah.</span>`;
                             }
                         }
 

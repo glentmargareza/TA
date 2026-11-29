@@ -68,7 +68,7 @@
                         Dibatalkan
                     </span>
                     @else
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200/90 shadow-2xs whitespace-nowrap">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-xs font-bold bg-wukirsari-sage text-merapiText-primary border border-wukirsari-border/90 shadow-2xs whitespace-nowrap">
                         {{ $booking->booking_status }}
                     </span>
                     @endif

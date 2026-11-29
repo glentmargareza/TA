@@ -1,29 +1,29 @@
 <!-- Custom Global Confirmation Modal Component -->
 <div id="globalCustomConfirmModal" class="fixed inset-0 z-[9999] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
     <!-- Modal Card -->
-    <div id="globalCustomConfirmCard" class="relative bg-white rounded-3xl max-w-sm sm:max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100 transform transition-all duration-200 scale-95 opacity-0 text-center">
+    <div id="globalCustomConfirmCard" class="relative bg-white rounded-3xl max-w-sm sm:max-w-md w-full p-6 sm:p-7 shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0 text-center">
         
         <!-- Close Button (X) -->
-        <button type="button" onclick="closeConfirmModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer" title="Tutup">
+        <button type="button" onclick="closeConfirmModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
 
         <!-- Dynamic Icon Container -->
         <div id="confirmIconWrapper" class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-xs border">
             <!-- Icon Success (Emerald) -->
-            <div id="confirmIconSuccess" class="hidden text-emerald-600">
+            <div id="confirmIconSuccess" class="hidden text-emerald-700">
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
             </div>
             <!-- Icon Danger (Rose/Red) -->
-            <div id="confirmIconDanger" class="hidden text-rose-600">
+            <div id="confirmIconDanger" class="hidden text-rose-700">
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                 </svg>
             </div>
             <!-- Icon Warning (Amber) -->
-            <div id="confirmIconWarning" class="hidden text-amber-600">
+            <div id="confirmIconWarning" class="hidden text-amber-700">
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -37,18 +37,18 @@
         </div>
 
         <!-- Title -->
-        <h3 id="confirmModalTitle" class="text-lg sm:text-xl font-black text-slate-900 tracking-tight mb-2">
+        <h3 id="confirmModalTitle" class="text-lg sm:text-xl font-black text-merapiText-primary tracking-tight mb-2">
             Konfirmasi Tindakan
         </h3>
 
         <!-- Description Message -->
-        <div id="confirmModalMessage" class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-6 px-1">
+        <div id="confirmModalMessage" class="text-xs sm:text-sm text-merapiText-secondary leading-relaxed font-normal mb-6 px-1">
             Apakah Anda yakin ingin melanjutkan tindakan ini?
         </div>
 
         <!-- Action Buttons -->
         <div class="flex items-center gap-3">
-            <button type="button" id="btnConfirmCancel" onclick="closeConfirmModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-2xs">
+            <button type="button" id="btnConfirmCancel" onclick="closeConfirmModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-2xs">
                 Batal
             </button>
             <button type="button" id="btnConfirmSubmit" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white transition-all cursor-pointer shadow-sm hover:shadow">

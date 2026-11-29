@@ -19,17 +19,17 @@
         ],
         'delete' => [
             'icon' => 'trash',
-            'classes' => 'bg-rose-50 border-rose-200 text-rose-600 hover:bg-rose-100 hover:border-rose-300 hover:text-rose-800',
+            'classes' => 'bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100 hover:border-rose-300 hover:text-rose-800',
             'defaultTitle' => 'Hapus Data',
         ],
         'cancel' => [
             'icon' => 'x-mark',
-            'classes' => 'bg-rose-50 border-rose-200 text-rose-600 hover:bg-rose-100 hover:border-rose-300 hover:text-rose-800',
+            'classes' => 'bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100 hover:border-rose-300 hover:text-rose-800',
             'defaultTitle' => 'Batalkan',
         ],
         'print' => [
             'icon' => 'printer',
-            'classes' => 'bg-slate-100 border-slate-300 text-slate-700 hover:bg-slate-200 hover:border-slate-400 hover:text-slate-900',
+            'classes' => 'bg-wukirsari-sage border-wukirsari-border text-merapiText-primary hover:bg-slate-200 hover:border-slate-400 hover:text-merapiText-primary',
             'defaultTitle' => 'Cetak',
         ],
         'settle' => [

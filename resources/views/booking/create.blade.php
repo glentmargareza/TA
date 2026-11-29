@@ -30,7 +30,7 @@
         @if(session('error'))
         <div class="p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-3xl text-xs sm:text-sm font-semibold shadow-xs flex items-center justify-between gap-3">
             <div class="flex items-center gap-2">
-                <span class="text-rose-600 text-base shrink-0">⚠</span>
+                <span class="text-rose-700 text-base shrink-0">⚠</span>
                 <span>{{ session('error') }}</span>
             </div>
             <button type="button" onclick="this.parentElement.remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-rose-700 hover:text-rose-950 hover:bg-rose-100 cursor-pointer shrink-0 transition-colors" aria-label="Tutup pesan">
@@ -42,7 +42,7 @@
         @if($errors->any())
         <div class="p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-3xl text-xs sm:text-sm font-semibold shadow-xs flex items-center justify-between gap-3">
             <div class="flex items-center gap-2">
-                <span class="text-rose-600 text-base shrink-0">⚠</span>
+                <span class="text-rose-700 text-base shrink-0">⚠</span>
                 <span>{{ $errors->first() }}</span>
             </div>
             <button type="button" onclick="this.parentElement.remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-rose-700 hover:text-rose-950 hover:bg-rose-100 cursor-pointer shrink-0 transition-colors" aria-label="Tutup pesan">
@@ -95,44 +95,44 @@
                                 <p class="text-xs text-merapiText-secondary">Deteksi otomatis ketersediaan jadwal & status bookingan armada jeep.</p>
                             </div>
                         </div>
-                        <button type="button" id="toggleCalBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-wukirsari-border hover:border-wukirsari-primary/50 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-merapiText-primary transition-all cursor-pointer">
+                        <button type="button" id="toggleCalBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-wukirsari-border hover:border-wukirsari-primary/50 bg-wukirsari-cream hover:bg-wukirsari-sage text-xs font-bold text-merapiText-primary transition-all cursor-pointer">
                             <svg class="w-3.5 h-3.5 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                             <span id="toggleCalText">Tutup Kalender Visual</span>
                         </button>
                     </div>
 
                     <!-- Kalender Visual Interaktif -->
-                    <div id="interactiveCalendar" class="p-3.5 sm:p-5 rounded-lg bg-slate-50/90 border border-wukirsari-border space-y-3 transition-all">
+                    <div id="interactiveCalendar" class="p-3.5 sm:p-5 rounded-lg bg-wukirsari-cream/90 border border-wukirsari-border space-y-3 transition-all">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
                                 <span class="font-bold text-sm sm:text-base text-merapiText-primary font-display" id="calMonthTitle">November 2026</span>
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <button type="button" id="calPrevBtn" class="w-8 h-8 rounded-md bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-all cursor-pointer" title="Bulan Sebelumnya">
+                                <button type="button" id="calPrevBtn" class="w-8 h-8 rounded-md bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Sebelumnya">
                                     <svg class="w-4 h-4 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
                                 </button>
-                                <button type="button" id="calTodayBtn" class="px-2.5 py-1.5 rounded-md bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700 transition-all cursor-pointer">
+                                <button type="button" id="calTodayBtn" class="px-2.5 py-1.5 rounded-md bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-xs font-bold text-merapiText-primary transition-all cursor-pointer">
                                     Hari Ini
                                 </button>
-                                <button type="button" id="calNextBtn" class="w-8 h-8 rounded-md bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-all cursor-pointer" title="Bulan Berikutnya">
+                                <button type="button" id="calNextBtn" class="w-8 h-8 rounded-md bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Berikutnya">
                                     <svg class="w-4 h-4 translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                                 </button>
                             </div>
                         </div>
 
                         <!-- Baris Nama Hari -->
-                        <div class="grid grid-cols-7 gap-1 text-center text-xs sm:text-xs font-bold text-merapiText-muted pb-1 border-b border-slate-200/60">
-                            <div class="text-rose-500">Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div class="text-emerald-700">Sab</div>
+                        <div class="grid grid-cols-7 gap-1 text-center text-xs sm:text-xs font-bold text-merapiText-muted pb-1 border-b border-wukirsari-border/60">
+                            <div class="text-rose-700">Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div class="text-emerald-700">Sab</div>
                         </div>
 
                         <!-- Grid Tanggal Bulanan -->
-                        <div class="grid grid-cols-7 gap-1 sm:gap-1.5 tabular-nums" id="calGrid">
+                        <div class="grid grid-cols-7 gap-0.5 sm:gap-1.5 tabular-nums" id="calGrid">
                             <!-- Dihasilkan dinamis oleh JavaScript -->
                         </div>
 
-                        <div class="pt-2 border-t border-slate-200/60 flex flex-wrap items-center justify-between text-xs text-xs text-merapiText-secondary gap-2">
+                        <div class="pt-2 border-t border-wukirsari-border/60 flex flex-wrap items-center justify-between text-xs text-xs text-merapiText-secondary gap-2">
                             <span></span>
-                            <span class="text-xs text-slate-400">Klik tanggal pada kalender untuk memilih trip</span>
+                            <span class="text-xs text-merapiText-muted">Klik tanggal pada kalender untuk memilih trip</span>
                         </div>
                     </div>
  
@@ -140,18 +140,18 @@
                     <input id="date" type="hidden" value="{{ $defaultDate ?? '' }}">
 
                     <!-- Panel Jadwal Tanggal Terpilih -->
-                    <div id="dateDetectionBox" class="p-4 sm:p-5 rounded-lg bg-slate-50/70 border border-wukirsari-border space-y-3.5 transition-all tabular-nums">
-                        <div class="pb-2.5 border-b border-slate-200/70">
+                    <div id="dateDetectionBox" class="p-4 sm:p-5 rounded-lg bg-wukirsari-cream/70 border border-wukirsari-border space-y-3.5 transition-all tabular-nums">
+                        <div class="pb-2.5 border-b border-wukirsari-border/70">
                             <h4 class="text-xs sm:text-sm font-bold text-merapiText-primary font-display" id="detDateTitle">Jadwal Tanggal: ...</h4>
                             <p class="text-xs text-merapiText-secondary" id="detDateSub">Memeriksa ketersediaan armada...</p>
                         </div>
 
                         <!-- Kartu Interaktif Seluruh Jadwal Sesi -->
                         <div>
-                            <span class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Pilih Sesi Keberangkatan (Klik Sesi yang Tersedia):</span>
-                            <span class="block text-xs font-medium text-amber-600 mb-2" id="sessHint"></span>
+                            <span class="block text-xs font-bold text-merapiText-primary uppercase tracking-wider mb-2">Pilih Sesi Keberangkatan (Klik Sesi yang Tersedia):</span>
+                            <span class="block text-xs font-medium text-amber-700 mb-2" id="sessHint"></span>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="detSessionsCards">
-                                <div class="col-span-full text-xs text-slate-400">Memuat jadwal sesi...</div>
+                                <div class="col-span-full text-xs text-merapiText-muted">Memuat jadwal sesi...</div>
                             </div>
                         </div>
                     </div>
@@ -217,7 +217,7 @@
                                 <input id="wa" value="{{ old('customer_phone', auth()->user()->phone ?? '') }}" class="w-full pl-4 pr-11 py-3 rounded-lg border border-wukirsari-border bg-white text-merapiText-primary text-sm tabular-nums focus:outline-none focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" inputmode="tel" placeholder="Contoh: 081234567890" autocomplete="tel">
                                 <div id="waStatusIcon" class="absolute right-3.5 top-1/2 -translate-y-1/2 flex items-center justify-center transition-all pointer-events-none"></div>
                             </div>
-                            <span id="waFeedback" class="hidden text-xs text-rose-600 font-medium transition-colors"></span>
+                            <span id="waFeedback" class="hidden text-xs text-rose-700 font-medium transition-colors"></span>
                         </div>
                     </div>
  
@@ -330,7 +330,7 @@
         <p id="pkgConfirmWarn" class="hidden text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2"></p>
 
         <div class="grid grid-cols-2 gap-2.5 pt-1">
-            <button type="button" id="pkgConfirmNo" class="py-3 rounded-full border border-wukirsari-border bg-white hover:bg-slate-50 text-merapiText-primary text-sm font-bold transition-all cursor-pointer">
+            <button type="button" id="pkgConfirmNo" class="py-3 rounded-full border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary text-sm font-bold transition-all cursor-pointer">
                 Batal
             </button>
             <button type="button" id="pkgConfirmYes" class="py-3 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-sm font-bold shadow-md transition-all cursor-pointer active:scale-[0.98]">
@@ -614,15 +614,15 @@ function renderInteractiveCalendar() {
     const isToday = dStr === todayIso;
     const isSelected = dStr === selectedDate;
 
-    let btnClass = 'flex flex-col items-center justify-center p-1 sm:p-1.5 h-10 sm:h-12 rounded-xl border text-xs font-semibold transition-all relative select-none ';
+    let btnClass = 'flex flex-col items-center justify-center p-1 sm:p-1.5 min-h-[42px] sm:h-12 rounded-xl border text-xs font-semibold transition-all relative select-none ';
     let indicatorHtml = '';
 
     if (isPast) {
-      btnClass += 'border-transparent bg-slate-100/60 text-slate-300 cursor-not-allowed';
+      btnClass += 'border-transparent bg-wukirsari-sage/60 text-slate-300 cursor-not-allowed';
     } else if (isSelected) {
       btnClass += 'border-wukirsari-dark bg-wukirsari-dark text-white shadow-sm ring-2 ring-emerald-500 cursor-pointer';
     } else {
-      btnClass += 'border-slate-200/90 bg-white hover:border-emerald-500 hover:bg-emerald-50/40 text-slate-800 cursor-pointer';
+      btnClass += 'border-wukirsari-border/90 bg-white hover:border-emerald-500 hover:bg-emerald-50/40 text-merapiText-primary cursor-pointer';
     }
 
     // Ada keterangan (mis. "Pilih"): angka di atas, keterangan di bawah
@@ -716,7 +716,7 @@ function renderDateDetectionPanel(data) {
   const isSunrisePkg = isSunrisePkgObj(curPkg());
   const slots = data?.slots || SESSIONS || [];
   if (!slots.length) {
-    cardsEl.innerHTML = '<div class="col-span-full text-xs text-slate-400">Tidak ada jadwal sesi tersedia.</div>';
+    cardsEl.innerHTML = '<div class="col-span-full text-xs text-merapiText-muted">Tidak ada jadwal sesi tersedia.</div>';
     return;
   }
 
@@ -733,17 +733,17 @@ function renderDateDetectionPanel(data) {
     let cardBorder;
 
     if (passed) {
-      cardBorder = 'border-slate-200 bg-slate-50/70 opacity-60 cursor-not-allowed';
+      cardBorder = 'border-wukirsari-border bg-wukirsari-cream cursor-not-allowed';
     } else if (isMismatched) {
-      cardBorder = 'border-slate-200 bg-slate-50/50 opacity-50 cursor-not-allowed';
+      cardBorder = 'border-wukirsari-border bg-wukirsari-cream cursor-not-allowed';
     } else if (isFull) {
-      cardBorder = 'border-rose-200 bg-rose-50/50 opacity-70 cursor-not-allowed';
+      cardBorder = 'border-rose-200 bg-rose-50 cursor-not-allowed';
     } else if (isSelected) {
       cardBorder = 'border-emerald-600 bg-emerald-50/90 shadow-xs ring-2 ring-emerald-600/20 cursor-pointer';
     } else if (booked > 0) {
-      cardBorder = 'border-emerald-300 bg-emerald-50/40 hover:bg-emerald-50 text-slate-800 cursor-pointer';
+      cardBorder = 'border-emerald-300 bg-emerald-50/40 hover:bg-emerald-50 text-merapiText-primary cursor-pointer';
     } else {
-      cardBorder = 'border-slate-200 bg-white hover:border-emerald-500 hover:bg-emerald-50/30 text-slate-800 cursor-pointer';
+      cardBorder = 'border-wukirsari-border bg-white hover:border-emerald-500 hover:bg-emerald-50/30 text-merapiText-primary cursor-pointer';
     }
 
     // Tampilkan sisa jeep untuk SEMUA jam
@@ -754,27 +754,27 @@ function renderDateDetectionPanel(data) {
     if (passed) {
       quotaDetail = `
         <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="text-slate-500 font-medium">Sudah lewat</span>
-          <span class="text-slate-400">${booked} Jeep dipesan</span>
+          <span class="text-merapiText-secondary font-medium">Sudah lewat</span>
+          <span class="text-merapiText-muted">${booked} Jeep dipesan</span>
         </div>`;
     } else if (sisa <= 0) {
       quotaDetail = `
         <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="text-rose-600 font-bold">Penuh</span>
-          <span class="text-rose-500">${booked} Jeep dipesan</span>
+          <span class="text-rose-700 font-bold">Penuh</span>
+          <span class="text-rose-700">${booked} Jeep dipesan</span>
         </div>`;
     } else {
       const warna = 'text-emerald-700';
       quotaDetail = `
         <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="text-slate-600 font-medium">Sisa: <strong class="${warna}">${sisa} dari ${maxJ} Jeep</strong></span>
-          ${booked > 0 ? `<span class="text-emerald-600">${booked} dipesan</span>` : ''}
+          <span class="text-merapiText-secondary font-medium">Sisa: <strong class="${warna}">${sisa} dari ${maxJ} Jeep</strong></span>
+          ${booked > 0 ? `<span class="text-emerald-700">${booked} dipesan</span>` : ''}
         </div>
-        ${isFull ? `<div class="text-xs text-rose-600 font-semibold">Kurang untuk ${state.qty} jeep yang dipilih</div>` : ''}`;
+        ${isFull ? `<div class="text-xs text-rose-700 font-semibold">Kurang untuk ${state.qty} jeep yang dipilih</div>` : ''}`;
     }
 
     if (isMismatched && !passed) {
-      quotaDetail += `<div class="text-xs text-slate-400">${isSunrisePkg ? 'Bukan untuk paket Sunrise' : 'Khusus paket Sunrise'}</div>`;
+      quotaDetail += `<div class="text-xs text-merapiText-muted">${isSunrisePkg ? 'Bukan untuk paket Sunrise' : 'Khusus paket Sunrise'}</div>`;
     }
 
     return `
@@ -1140,25 +1140,25 @@ function updateWhatsAppUI() {
     badge.className = 'inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 transition-all';
     badge.innerHTML = '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>' + res.reason + '</span>';
     badge.textContent = res.reason;
-    icon.innerHTML = `<svg class="w-5 h-5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>`;
+    icon.innerHTML = `<svg class="w-5 h-5 text-emerald-700" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>`;
     waInput.classList.remove('border-rose-400', 'ring-rose-400/15', 'err');
     waInput.classList.add('border-emerald-500', 'ring-2', 'ring-emerald-500/15');
     feedback.className = 'hidden';
     feedback.textContent = '';
   } else if (res.status === 'typing') {
-    badge.className = 'text-xs text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 transition-all';
+    badge.className = 'text-xs text-xs font-semibold px-2 py-0.5 rounded-full bg-wukirsari-sage text-merapiText-secondary border border-wukirsari-border transition-all';
     badge.textContent = res.reason;
     icon.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>`;
     waInput.classList.remove('border-emerald-500', 'ring-emerald-500/15', 'border-rose-400', 'ring-rose-400/15', 'err');
     feedback.className = 'hidden';
     feedback.textContent = '';
   } else {
-    badge.className = 'text-xs text-xs font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 transition-all';
+    badge.className = 'text-xs text-xs font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 transition-all';
     badge.textContent = res.reason;
-    icon.innerHTML = `<svg class="w-4 h-4 text-rose-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>`;
+    icon.innerHTML = `<svg class="w-4 h-4 text-rose-700" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>`;
     waInput.classList.remove('border-emerald-500', 'ring-emerald-500/15');
     waInput.classList.add('border-rose-400', 'ring-2', 'ring-rose-400/15');
-    feedback.className = 'block text-xs text-rose-600 font-medium transition-colors mt-1';
+    feedback.className = 'block text-xs text-rose-700 font-medium transition-colors mt-1';
     feedback.textContent = res.detail;
   }
 }

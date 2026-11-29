@@ -349,7 +349,7 @@
                     {{-- Nama Pemesan --}}
                     <div class="info-row-item">
                         <div class="min-w-0">
-                            <span class="block text-xs font-semibold text-[#7E8E81] uppercase tracking-wider">Nama Pemesan</span>
+                            <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Nama Pemesan</span>
                             <span class="font-bold text-[#19231A] text-sm mt-0.5 block truncate">{{ $booking->customer_name }}</span>
                         </div>
                     </div>
@@ -357,7 +357,7 @@
                     {{-- Paket Wisata --}}
                     <div class="info-row-item">
                         <div class="min-w-0">
-                            <span class="block text-xs font-semibold text-[#7E8E81] uppercase tracking-wider">Paket Wisata</span>
+                            <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Paket Wisata</span>
                             <span class="font-bold text-[#19231A] text-sm mt-0.5 block">Paket {{ $booking->package->name }}</span>
                         </div>
                     </div>
@@ -365,7 +365,7 @@
                     {{-- Tanggal Wisata --}}
                     <div class="info-row-item">
                         <div class="min-w-0">
-                            <span class="block text-xs font-semibold text-[#7E8E81] uppercase tracking-wider">Tanggal Wisata</span>
+                            <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Tanggal Wisata</span>
                             <span class="font-bold text-[#19231A] text-sm mt-0.5 block tabular-nums">{{ $booking->trip_date->translatedFormat('d F Y') }}</span>
                         </div>
                     </div>
@@ -373,7 +373,7 @@
                     {{-- Jumlah Peserta --}}
                     <div class="info-row-item">
                         <div class="min-w-0">
-                            <span class="block text-xs font-semibold text-[#7E8E81] uppercase tracking-wider">Jumlah Peserta</span>
+                            <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Jumlah Peserta</span>
                             <span class="font-bold text-[#19231A] text-sm mt-0.5 block tabular-nums">{{ $booking->passenger_count }} Orang</span>
                         </div>
                     </div>
@@ -381,7 +381,7 @@
                     {{-- Jumlah Jeep --}}
                     <div class="info-row-item">
                         <div class="min-w-0">
-                            <span class="block text-xs font-semibold text-[#7E8E81] uppercase tracking-wider">Jumlah Jeep</span>
+                            <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Jumlah Jeep</span>
                             <span class="font-bold text-[#19231A] text-sm mt-0.5 block tabular-nums">{{ $booking->jeep_quantity }} Jeep</span>
                         </div>
                     </div>
@@ -389,7 +389,7 @@
                     {{-- Jenis Kedatangan --}}
                     <div class="info-row-item">
                         <div class="min-w-0">
-                            <span class="block text-xs font-semibold text-[#7E8E81] uppercase tracking-wider">Kedatangan</span>
+                            <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Kedatangan</span>
                             <span class="font-bold text-[#19231A] text-sm mt-0.5 block">
                                 {{ $booking->arrival_type === 'self_drive' ? 'Datang Sendiri' : 'Jemputan Shuttle' }}
                             </span>

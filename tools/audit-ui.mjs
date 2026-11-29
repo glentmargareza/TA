@@ -129,15 +129,19 @@ async function runDomAudit(page, isMobile) {
             }
         }
 
-        // 6. Touch Targets on Mobile (< 40x40)
+        // 6. Touch Targets on Mobile (< 40x40), kecualikan tautan inline di dalam paragraf
         const smallTouchTargets = [];
         if (isMobileView) {
             for (const el of document.querySelectorAll('a, button, input:not([type="hidden"]), select, textarea, [role="button"]')) {
                 if (!isVisible(el)) continue;
+                if (el.classList.contains('sr-only')) continue;
+                if (el.tagName === 'A' && el.closest('p')) continue;
                 const r = el.getBoundingClientRect();
                 if (r.width < 40 || r.height < 40) {
                     smallTouchTargets.push({
                         selector: getSelector(el),
+                        width: Math.round(r.width),
+                        height: Math.round(r.height),
                         size: `${Math.round(r.width)}x${Math.round(r.height)}`,
                         text: (el.innerText || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim().slice(0, 30),
                     });
@@ -178,8 +182,7 @@ async function runDomAudit(page, isMobile) {
             }
         }
         const topNonTokenColors = Array.from(nonTokenColors.values())
-            .sort((a, b) => b.count - a.count)
-            .slice(0, 10);
+            .sort((a, b) => b.count - a.count);
 
         // 9. Forbidden Characters in UI Text
         const forbiddenChars = [];
@@ -211,10 +214,11 @@ async function runDomAudit(page, isMobile) {
             }
         }
 
-        // 11. Empty Elements (abaikan elemen dekoratif aria-hidden="true" atau pointer-events-none)
+        // 11. Empty Elements (abaikan elemen dekoratif aria-hidden="true" / pointer-events-none / input form)
         const emptyElements = [];
         for (const el of document.querySelectorAll('button, [role="button"], .rounded-full')) {
             if (!isVisible(el)) continue;
+            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') continue;
             if (el.closest('[aria-hidden="true"]') || el.closest('.pointer-events-none') || window.getComputedStyle(el).pointerEvents === 'none') {
                 continue;
             }
@@ -236,7 +240,7 @@ async function runDomAudit(page, isMobile) {
             overflow: { hasOverflow, docWidth, winWidth, elements: overflowEls.slice(0, 5) },
             brokenImages,
             smallText: { count: smallText.length, samples: smallText.slice(0, 5) },
-            smallTouchTargets: { count: smallTouchTargets.length, samples: smallTouchTargets.slice(0, 5) },
+            smallTouchTargets: { count: smallTouchTargets.length, all: smallTouchTargets, samples: smallTouchTargets.slice(0, 5) },
             fonts: { used: Object.keys(fontCounts), nonToken: Array.from(nonTokenFonts) },
             nonTokenColors: topNonTokenColors,
             forbiddenChars: { count: forbiddenChars.length, samples: forbiddenChars.slice(0, 5) },
@@ -423,6 +427,98 @@ function generateReportMarkdown(results, baselineResults, isNewBaseline) {
             lines.push(`- \`${r.viewport}/${r.prefix}\`: ${breakdown}`);
         }
     }
+
+    // === AGREGAT SITUS-WIDE ===
+    lines.push('');
+    lines.push('## Agregat Situs-Wide');
+
+    // a. Kontras per pasangan (fg, bg, ratio)
+    const contrastMap = new Map();
+    for (const r of results) {
+        for (const v of (r.axe.colorContrastAll || [])) {
+            const key = `${v.fg}|${v.bg}|${v.ratio}`;
+            const cur = contrastMap.get(key) || { fg: v.fg, bg: v.bg, ratio: v.ratio, count: 0, selectors: new Map() };
+            cur.count++;
+            cur.selectors.set(v.selector, (cur.selectors.get(v.selector) || 0) + 1);
+            contrastMap.set(key, cur);
+        }
+    }
+    const contrastGroups = Array.from(contrastMap.values()).sort((a, b) => b.count - a.count);
+    lines.push(`### a. Kontras Warna (${contrastGroups.length} pasangan unik)`);
+    if (contrastGroups.length === 0) {
+        lines.push('- 0 pelanggaran kontras.');
+    } else {
+        for (const g of contrastGroups.slice(0, 15)) {
+            const topSel = Array.from(g.selectors.entries()).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([s]) => `\`${s}\``).join(', ');
+            lines.push(`- **${g.count}x** (${g.fg} di atas ${g.bg}, rasio ${g.ratio}): ${topSel}`);
+        }
+    }
+
+    // b. Warna di luar token (daftar lengkap dikelompokkan per warna)
+    const classifyColor = (hex) => {
+        const neutralHexes = new Set(['#E5E7EB', '#D1D5DB', '#9CA3AF', '#6B7280', '#4B5563', '#374151', '#1F2937', '#111827', '#F3F4F6', '#F9FAFB', '#E2EAE3', '#F4F6F8']);
+        if (neutralHexes.has(hex)) return 'netral slate/gray';
+        const semanticHexes = new Set(['#FACC15', '#FEF08A', '#FDE047', '#EAB308', '#CA8A04', '#A16207', '#14532D', '#166534', '#15803D', '#16A34A', '#22C55E', '#4ADE80', '#86EFAC', '#DCFCE7', '#F0FDF4', '#FCA5A5', '#F87171', '#EF4444', '#DC2626', '#991B1B', '#FEE2E2', '#FEF2F2', '#FDBA74', '#FB923C', '#F97316', '#EA580C', '#C2410C', '#FFEDD5', '#FFF7ED', '#818CF8', '#6366F1', '#4F46E5', '#4338CA', '#E0E7FF', '#EEF2FF']);
+        if (semanticHexes.has(hex)) return 'semantik status';
+        return 'lainnya';
+    };
+    const colorMap = new Map();
+    for (const r of results) {
+        for (const c of (r.dom.nonTokenColors || [])) {
+            const cur = colorMap.get(c.color) || { color: c.color, total: 0, pages: new Set(), selectors: new Set() };
+            cur.total += c.count;
+            cur.pages.add(`${r.viewport}/${r.prefix}`);
+            if (cur.selectors.size < 3) cur.selectors.add(c.sampleSelector);
+            colorMap.set(c.color, cur);
+        }
+    }
+    const colorGroups = Array.from(colorMap.values()).sort((a, b) => b.total - a.total);
+    lines.push(`### b. Warna di Luar Token (${colorGroups.length} warna unik)`);
+    for (const g of colorGroups) {
+        lines.push(`- \`${g.color}\` [${classifyColor(g.color)}]: **${g.total}x** di ${g.pages.size} halaman — ${Array.from(g.selectors).map((s) => `\`${s}\``).join(', ')}`);
+    }
+
+    // c. Axe per ID aturan khusus halaman Pengaturan admin
+    const settingsRuleMap = new Map();
+    for (const r of results.filter((x) => x.prefix.includes('admin-settings'))) {
+        for (const [ruleId, cnt] of Object.entries(r.axe.otherByRule || {})) {
+            const cur = settingsRuleMap.get(ruleId) || { count: 0, samples: new Set() };
+            cur.count += cnt;
+            for (const s of (r.axe.otherByRuleSamples?.[ruleId] || [])) {
+                if (cur.samples.size < 3) cur.samples.add(s);
+            }
+            settingsRuleMap.set(ruleId, cur);
+        }
+    }
+    lines.push('### c. Axe Halaman Pengaturan Admin (per Rule ID)');
+    if (settingsRuleMap.size === 0) {
+        lines.push('- 0 pelanggaran axe di Pengaturan admin.');
+    } else {
+        for (const [ruleId, info] of settingsRuleMap.entries()) {
+            lines.push(`- \`${ruleId}\`: **${info.count}x** — ${Array.from(info.samples).map((s) => `\`${s}\``).join(', ')}`);
+        }
+    }
+
+    // d. Target sentuh mobile (top 10 kelompok komponen/selector, tanpa tautan inline di paragraf)
+    const touchMap = new Map();
+    for (const r of results.filter((x) => x.viewport === 'mobile')) {
+        for (const t of (r.dom.smallTouchTargets.all || [])) {
+            const cur = touchMap.get(t.selector) || { selector: t.selector, count: 0, sumW: 0, sumH: 0 };
+            cur.count++;
+            cur.sumW += t.width || 0;
+            cur.sumH += t.height || 0;
+            touchMap.set(t.selector, cur);
+        }
+    }
+    const touchGroups = Array.from(touchMap.values()).sort((a, b) => b.count - a.count).slice(0, 10);
+    lines.push('### d. Target Sentuh Mobile < 40x40px (Top 10 Kelompok)');
+    if (touchGroups.length === 0) {
+        lines.push('- 0 target sentuh < 40x40px.');
+    } else {
+        for (const g of touchGroups) {
+            lines.push(`- \`${g.selector}\`: **${g.count}x** (rata-rata ${Math.round(g.sumW / g.count)}x${Math.round(g.sumH / g.count)}px)`);
+        }
+    }
     lines.push('');
     return lines.join('\n');
 }
@@ -523,6 +619,18 @@ async function run() {
 
                     const axe = {
                         colorContrastCount: contrastViol ? contrastViol.nodes.length : 0,
+                        colorContrastAll: contrastViol
+                            ? contrastViol.nodes.map((n) => {
+                                const d = n.any?.[0]?.data || {};
+                                return {
+                                    selector: (n.target || []).join(' '),
+                                    fg: d.fgColor || '?',
+                                    bg: d.bgColor || '?',
+                                    ratio: d.contrastRatio ? Number(d.contrastRatio).toFixed(2) : '?',
+                                    summary: (n.failureSummary || '').replace(/\s+/g, ' ').slice(0, 90),
+                                };
+                            })
+                            : [],
                         colorContrastTop: contrastViol
                             ? contrastViol.nodes.slice(0, 5).map((n) => ({
                                 selector: (n.target || []).join(' '),
@@ -531,6 +639,9 @@ async function run() {
                             : [],
                         otherCount: otherViols.reduce((sum, v) => sum + v.nodes.length, 0),
                         otherByRule: Object.fromEntries(otherViols.map((v) => [v.id, v.nodes.length])),
+                        otherByRuleSamples: Object.fromEntries(
+                            otherViols.map((v) => [v.id, v.nodes.slice(0, 3).map((n) => (n.target || []).join(' '))])
+                        ),
                         otherTop: otherViols.flatMap((v) =>
                             v.nodes.slice(0, 2).map((n) => ({
                                 id: v.id,

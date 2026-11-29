@@ -57,7 +57,7 @@
                 
                 <label class="cursor-pointer shrink-0">
                     <input type="radio" name="rating" value="" class="sr-only peer" {{ empty($ratingFilter) ? 'checked' : '' }}>
-                    <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold inline-block transition-all bg-slate-100 text-merapiText-secondary hover:bg-slate-200 peer-checked:bg-wukirsari-primary peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold">
+                    <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold inline-block transition-all bg-wukirsari-sage text-merapiText-secondary hover:bg-slate-200 peer-checked:bg-wukirsari-primary peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold">
                         Semua Bintang
                     </span>
                 </label>
@@ -65,8 +65,8 @@
                 @for($star = 5; $star >= 1; $star--)
                 <label class="cursor-pointer shrink-0">
                     <input type="radio" name="rating" value="{{ $star }}" class="sr-only peer" {{ (string)$ratingFilter === (string)$star ? 'checked' : '' }}>
-                    <span class="inline-flex items-center justify-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold leading-none transition-all bg-slate-100 text-merapiText-secondary hover:bg-slate-200 peer-checked:bg-wukirsari-primary peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold tabular-nums">
-                        <x-icon name="star" class="w-3.5 h-3.5 text-amber-500 peer-checked:text-amber-300 shrink-0 -translate-y-[0.5px]" />
+                    <span class="inline-flex items-center justify-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold leading-none transition-all bg-wukirsari-sage text-merapiText-secondary hover:bg-slate-200 peer-checked:bg-wukirsari-primary peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold tabular-nums">
+                        <x-icon name="star" class="w-3.5 h-3.5 text-amber-700 peer-checked:text-amber-300 shrink-0 -translate-y-[0.5px]" />
                         <span>{{ $star }}</span>
                     </span>
                 </label>
@@ -75,7 +75,7 @@
 
             <!-- Dropdown Pilih Paket -->
             <div class="shrink-0">
-                <select name="package" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-merapiText-primary border border-wukirsari-border focus:outline-none focus:border-wukirsari-primary cursor-pointer shadow-2xs">
+                <select name="package" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-wukirsari-sage text-merapiText-primary border border-wukirsari-border focus:outline-none focus:border-wukirsari-primary cursor-pointer shadow-2xs">
                     <option value="">Semua Paket Wisata</option>
                     @foreach($packages as $pkg)
                     <option value="{{ $pkg->slug }}" {{ $packageFilter === $pkg->slug ? 'selected' : '' }}>
@@ -87,7 +87,7 @@
 
             <!-- Input Pencarian -->
             <div class="flex-1 sm:w-56 min-w-[180px]">
-                <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Cari ulasan, kota, nama..." class="w-full px-3.5 py-1.5 rounded-full border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary bg-slate-50 text-merapiText-primary shadow-2xs">
+                <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Cari ulasan, kota, nama..." class="w-full px-3.5 py-1.5 rounded-full border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary bg-wukirsari-cream text-merapiText-primary shadow-2xs">
             </div>
 
             <!-- Slot Aksi & CTA Tulis Ulasan -->
@@ -103,7 +103,7 @@
                     @endphp
                     <a href="{{ route('reviews.index') }}"
                        data-role="clear-filter"
-                       class="py-1.5 px-3 rounded-full border border-slate-200 bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-2xs {{ $isFiltered ? '' : 'hidden' }}"
+                       class="py-1.5 px-3 rounded-full border border-wukirsari-border bg-white hover:bg-rose-50 text-merapiText-secondary hover:text-rose-700 text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-2xs {{ $isFiltered ? '' : 'hidden' }}"
                        title="Reset filter pencarian">
                         <x-icon name="x-mark" class="w-3.5 h-3.5 shrink-0" />
                         <span>Reset</span>
@@ -146,14 +146,14 @@
 
                         <div class="flex items-center gap-1.5 shrink-0">
                             <!-- Rating Badge -->
-                            <div class="inline-flex items-center justify-center gap-1 text-amber-500 text-xs font-bold leading-none bg-amber-50/80 px-2.5 py-1.5 rounded-full border border-amber-200 shadow-2xs tabular-nums">
-                                <x-icon name="star" class="w-3.5 h-3.5 text-amber-500 shrink-0 -translate-y-[0.5px]" />
-                                <span class="text-slate-800">{{ $review->rating }}.0</span>
+                            <div class="inline-flex items-center justify-center gap-1 text-amber-700 text-xs font-bold leading-none bg-amber-50/80 px-2.5 py-1.5 rounded-full border border-amber-200 shadow-2xs tabular-nums">
+                                <x-icon name="star" class="w-3.5 h-3.5 text-amber-700 shrink-0 -translate-y-[0.5px]" />
+                                <span class="text-merapiText-primary">{{ $review->rating }}.0</span>
                             </div>
 
                             @if(Auth::check() && (Auth::id() === $review->user_id || Auth::user()->isAdmin()))
                             <!-- Aksi Khusus Pemilik / Admin (Icon-only dari Komponen) -->
-                            <div class="flex items-center gap-1 ml-1 pl-1.5 border-l border-slate-200">
+                            <div class="flex items-center gap-1 ml-1 pl-1.5 border-l border-wukirsari-border">
                                 <x-action-button 
                                     type="edit" 
                                     onclick="handleEditReviewClick(this)"
@@ -175,7 +175,7 @@
 
                     <!-- Label Paket Wisata -->
                     @if($review->package)
-                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-slate-100 text-xs font-semibold text-wukirsari-primary">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-wukirsari-sage text-xs font-semibold text-wukirsari-primary">
                         <svg class="w-3.5 h-3.5 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1"/></svg>
                         <span>{{ $review->package->name }}</span>
                     </div>
@@ -197,7 +197,7 @@
                         Wisatawan Terverifikasi
                     </span>
                     @else
-                    <span class="text-slate-500 font-medium flex items-center gap-1">
+                    <span class="text-merapiText-secondary font-medium flex items-center gap-1">
                         Wisatawan Jeep Wukirsari
                     </span>
                     @endif
@@ -260,7 +260,7 @@
                     <p class="text-xs text-merapiText-muted">Bagikan cerita keseruan trip offroad Anda di Merapi</p>
                 </div>
             </div>
-            <button type="button" onclick="closeCreateReviewModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-merapiText-secondary inline-flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup Modal">
+            <button type="button" onclick="closeCreateReviewModal()" class="w-8 h-8 rounded-full bg-wukirsari-sage hover:bg-slate-200 text-merapiText-secondary inline-flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup Modal">
                 <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
             </button>
         </div>
@@ -314,7 +314,7 @@
             </div>
 
             <div class="flex items-center justify-end gap-2 pt-2">
-                <button type="button" onclick="closeCreateReviewModal()" class="px-4 py-2.5 rounded-full border border-wukirsari-border text-merapiText-secondary hover:bg-slate-50 text-xs font-semibold transition-all">
+                <button type="button" onclick="closeCreateReviewModal()" class="px-4 py-2.5 rounded-full border border-wukirsari-border text-merapiText-secondary hover:bg-wukirsari-cream text-xs font-semibold transition-all">
                     Batal
                 </button>
                 <button type="submit" id="btnCreateReviewSubmit" class="px-6 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5">
@@ -362,9 +362,9 @@
         const len = textarea.value.length;
         counter.textContent = len + ' / 1000';
         if (len > 950) {
-            counter.classList.add('text-rose-600', 'font-bold');
+            counter.classList.add('text-rose-700', 'font-bold');
         } else {
-            counter.classList.remove('text-rose-600', 'font-bold');
+            counter.classList.remove('text-rose-700', 'font-bold');
         }
     }
 

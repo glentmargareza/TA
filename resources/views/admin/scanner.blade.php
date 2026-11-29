@@ -36,7 +36,7 @@
     <!-- Header Banner -->
     <x-admin.header title="QR Scanner E-Tiket" subtitle="Pindai QR code e-tiket pelanggan untuk konfirmasi check-in dan proses pelunasan sisa tagihan DP di loket basecamp." badge="Check-in & Pelunasan">
         <x-slot:actions>
-            <a href="{{ route('admin.bookings') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold shadow-2xs transition-all cursor-pointer">
+            <a href="{{ route('admin.bookings') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary text-xs font-bold shadow-2xs transition-all cursor-pointer">
                 <x-icon name="calendar" class="w-4 h-4 text-emerald-700" />
                 <span>Daftar Booking</span>
             </a>
@@ -58,7 +58,7 @@
                         <h4 id="toastTitle" class="text-sm font-bold"></h4>
                         <p id="toastMessage" class="text-xs mt-0.5"></p>
                     </div>
-                    <button type="button" onclick="closeToast()" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+                    <button type="button" onclick="closeToast()" class="text-merapiText-muted hover:text-merapiText-secondary cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
@@ -68,21 +68,21 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 
                 <!-- Left Column: Camera Scanner Viewport (7 Cols) -->
-                <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-sm">
-                    <div class="flex items-center justify-between pb-4 border-b border-slate-100 gap-3 flex-wrap">
+                <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border border-wukirsari-border/90 shadow-sm">
+                    <div class="flex items-center justify-between pb-4 border-b border-wukirsari-border gap-3 flex-wrap">
                         <div class="flex items-center gap-2.5">
                             <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
                             </div>
                             <div>
-                                <h2 class="text-base font-black text-slate-800 tracking-tight font-display">Kamera Scanner E-Tiket</h2>
-                                <p class="text-xs text-slate-500">Arahkan lensa kamera perangkat ke QR Code pelanggan</p>
+                                <h2 class="text-base font-black text-merapiText-primary tracking-tight font-display">Kamera Scanner E-Tiket</h2>
+                                <p class="text-xs text-merapiText-secondary">Arahkan lensa kamera perangkat ke QR Code pelanggan</p>
                             </div>
                         </div>
 
                         <!-- Live Status Badge -->
                         <div class="flex items-center gap-2">
-                            <span id="scannerIndicator" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">
+                            <span id="scannerIndicator" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-wukirsari-sage text-merapiText-secondary">
                                 <span class="w-2 h-2 rounded-full bg-slate-400"></span>
                                 <span>Kamera Standby</span>
                             </span>
@@ -119,10 +119,10 @@
                                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                             </div>
                             <h3 class="text-sm font-bold text-white font-display">Kamera Belum Aktif</h3>
-                            <p class="text-xs text-slate-400 mt-1 mb-4 leading-relaxed">
-                                Klik tombol <strong>Mulai Scan</strong> di bawah untuk mengaktifkan kamera smartphone atau webcam desktop Anda.
+                            <p class="text-xs text-white/85 mt-1 mb-4 leading-relaxed">
+                                Klik tombol <strong class="text-white">Mulai Scan</strong> di bawah untuk mengaktifkan kamera smartphone atau webcam desktop Anda.
                             </p>
-                            <button type="button" onclick="startScanner()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-lg shadow-emerald-950/40 cursor-pointer active:scale-95">
+                            <button type="button" onclick="startScanner()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-lg shadow-emerald-950/40 cursor-pointer active:scale-95">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                 <span>Mulai Kamera Scanner</span>
                             </button>
@@ -145,16 +145,16 @@
                     </div>
 
                     <!-- Camera Controls Bar -->
-                    <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-100">
+                    <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-wukirsari-border">
                         <div class="w-full sm:w-auto flex items-center gap-2">
-                            <label for="cameraSelect" class="text-xs font-semibold text-slate-500 shrink-0">Kamera:</label>
-                            <select id="cameraSelect" class="w-full sm:w-56 text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium">
+                            <label for="cameraSelect" class="text-xs font-semibold text-merapiText-secondary shrink-0">Kamera:</label>
+                            <select id="cameraSelect" class="w-full sm:w-56 text-xs bg-wukirsari-cream border border-wukirsari-border rounded-xl px-2.5 py-2 text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium">
                                 <option value="">Pilih Kamera Perangkat...</option>
                             </select>
                         </div>
 
                         <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-                            <button type="button" id="btnStartScan" onclick="startScanner()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer">
+                            <button type="button" id="btnStartScan" onclick="startScanner()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/></svg>
                                 <span>Mulai Scan</span>
                             </button>
@@ -171,20 +171,20 @@
                 <div class="lg:col-span-5 space-y-5">
                     
                     <!-- Manual Input Card -->
-                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-sm">
-                        <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-wukirsari-border/90 shadow-sm">
+                        <div class="flex items-center gap-2.5 pb-3 border-b border-wukirsari-border">
                             <div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                             </div>
                             <div>
-                                <h3 class="text-sm font-black text-slate-800 tracking-tight font-display">Input Manual Kode E-Tiket</h3>
-                                <p class="text-xs text-slate-500">Alternatif jika kamera terkendala atau QR code buram</p>
+                                <h3 class="text-sm font-black text-merapiText-primary tracking-tight font-display">Input Manual Kode E-Tiket</h3>
+                                <p class="text-xs text-merapiText-secondary">Alternatif jika kamera terkendala atau QR code buram</p>
                             </div>
                         </div>
 
                         <form id="formManualLookup" onsubmit="handleManualLookup(event)" class="mt-4 space-y-3">
                             <div>
-                                <label for="manualInputCode" class="block text-xs font-bold text-slate-700 mb-1">
+                                <label for="manualInputCode" class="block text-xs font-bold text-merapiText-primary mb-1">
                                     Kode Booking / Token QR:
                                 </label>
                                 <div class="relative">
@@ -192,14 +192,14 @@
                                         type="text" 
                                         id="manualInputCode" 
                                         placeholder="Contoh: WKR-2026-0001 / WKR-QR-..." 
-                                        class="w-full text-xs font-display tabular-nums tracking-wide uppercase bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all font-semibold"
+                                        class="w-full text-xs font-display tabular-nums tracking-wide uppercase bg-wukirsari-cream border border-wukirsari-border rounded-xl px-3.5 py-2.5 text-merapiText-primary placeholder-merapiText-muted focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all font-semibold"
                                         required
                                     >
                                     <button 
                                         type="button" 
                                         onclick="pasteFromClipboard()" 
                                         title="Paste dari Clipboard" 
-                                        class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 inline-flex items-center justify-center text-slate-400 hover:text-emerald-700 cursor-pointer"
+                                        class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 cursor-pointer"
                                     >
                                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                                     </button>
@@ -248,25 +248,25 @@
             </div>
 
             <!-- Bottom Section: Riwayat Pelunasan Terakhir (Tabel Sesi Ini) -->
-            <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
-                <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="bg-white rounded-3xl border border-wukirsari-border/90 shadow-sm overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <h3 class="text-base font-black text-slate-800 tracking-tight font-display">
+                        <h3 class="text-base font-black text-merapiText-primary tracking-tight font-display">
                             Riwayat Pelunasan E-Tiket Loket
                         </h3>
-                        <p class="text-xs text-slate-500 mt-0.5">
+                        <p class="text-xs text-merapiText-secondary mt-0.5">
                             Daftar transaksi pelunasan sisa tagihan DP yang baru saja dicatat di loket basecamp.
                         </p>
                     </div>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold self-start sm:self-auto">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-wukirsari-sage text-merapiText-primary text-xs font-bold self-start sm:self-auto">
                         <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                         <span>{{ count($recentSettlements) }} Transaksi Pelunasan Terakhir</span>
                     </span>
                 </div>
 
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs text-slate-600">
-                        <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                    <table class="w-full text-left text-xs text-merapiText-secondary">
+                        <thead class="bg-wukirsari-cream text-xs font-bold uppercase tracking-wider text-merapiText-secondary border-b border-wukirsari-border">
                             <tr>
                                 <th class="py-3 px-4">Waktu</th>
                                 <th class="py-3 px-4">Kode Booking</th>
@@ -278,35 +278,35 @@
                                 <th class="py-3 px-4 text-center">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody id="settlementsTableBody" class="divide-y divide-slate-100 font-medium">
+                        <tbody id="settlementsTableBody" class="divide-y divide-wukirsari-border font-medium">
                             @forelse($recentSettlements as $st)
                                 @php
                                     $b = $st->booking;
                                 @endphp
-                                <tr class="hover:bg-slate-50/70 transition-colors">
-                                    <td class="py-3.5 px-4 text-slate-500 whitespace-nowrap">
+                                <tr class="hover:bg-wukirsari-cream/70 transition-colors">
+                                    <td class="py-3.5 px-4 text-merapiText-secondary whitespace-nowrap">
                                         {{ $st->created_at ? $st->created_at->format('d/m/Y H:i') : '-' }}
                                     </td>
-                                    <td class="py-3.5 px-4 font-display tabular-nums tracking-wide font-bold text-slate-900 whitespace-nowrap">
+                                    <td class="py-3.5 px-4 font-display tabular-nums tracking-wide font-bold text-merapiText-primary whitespace-nowrap">
                                         {{ $b?->booking_code ?? '-' }}
                                     </td>
-                                    <td class="py-3.5 px-4 font-semibold text-slate-900">
+                                    <td class="py-3.5 px-4 font-semibold text-merapiText-primary">
                                         {{ $b?->customer_name ?? 'Pelanggan Loket' }}
                                     </td>
-                                    <td class="py-3.5 px-4 text-slate-700">
+                                    <td class="py-3.5 px-4 text-merapiText-primary">
                                         {{ $b?->package?->name ?? 'Paket Trip Jeep' }}
                                     </td>
                                     <td class="py-3.5 px-4 font-bold text-emerald-700 whitespace-nowrap">
                                         Rp {{ number_format($st->gross_amount, 0, ',', '.') }}
                                     </td>
                                     <td class="py-3.5 px-4">
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-700">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-wukirsari-sage text-merapiText-primary">
                                             {{ $st->payment_method ?? ($st->payment_type === 'TRANSFER_BASECAMP' ? 'Transfer Bank' : 'Tunai Loket') }}
                                         </span>
                                     </td>
                                     <td class="py-3.5 px-4">
                                         <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
-                                            <svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                            <svg class="w-3 h-3 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                                             LUNAS
                                         </span>
                                     </td>
@@ -317,13 +317,13 @@
                                                 <span>E-Tiket</span>
                                             </a>
                                         @else
-                                            <span class="text-slate-400">-</span>
+                                            <span class="text-merapiText-muted">-</span>
                                         @endif
                                     </td>
                                 </tr>
                             @empty
                                 <tr id="emptySettlementsRow">
-                                    <td colspan="8" class="py-8 text-center text-slate-400 text-xs">
+                                    <td colspan="8" class="py-8 text-center text-merapiText-muted text-xs">
                                         Belum ada riwayat pelunasan di loket untuk sesi saat ini.
                                     </td>
                                 </tr>
@@ -344,7 +344,7 @@
         <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity" onclick="closeModal()"></div>
 
         <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
-            <div class="relative transform overflow-hidden rounded-3xl bg-white text-left shadow-2xl transition-all sm:my-8 w-full max-w-lg border border-slate-100">
+            <div class="relative transform overflow-hidden rounded-3xl bg-white text-left shadow-2xl transition-all sm:my-8 w-full max-w-lg border border-wukirsari-border">
                 
                 <!-- Modal Header -->
                 <div class="px-6 py-5 bg-gradient-to-r from-wukirsari-dark to-wukirsari-primary text-white flex items-center justify-between">
@@ -364,34 +364,34 @@
                 <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
 
                     <!-- Customer Info Section -->
-                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2.5">
+                    <div class="bg-wukirsari-cream rounded-2xl p-4 border border-wukirsari-border/80 space-y-2.5">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Informasi Pelanggan</span>
-                            <span id="modalTripDate" class="text-xs font-bold text-slate-700 bg-white px-2 py-0.5 rounded-md border border-slate-200"></span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-merapiText-muted">Informasi Pelanggan</span>
+                            <span id="modalTripDate" class="text-xs font-bold text-merapiText-primary bg-white px-2 py-0.5 rounded-md border border-wukirsari-border"></span>
                         </div>
                         <div class="grid grid-cols-2 gap-2 text-xs">
                             <div>
-                                <span class="text-slate-400 text-xs block">Nama Pelanggan:</span>
-                                <strong id="modalCustomerName" class="text-slate-900 text-sm"></strong>
+                                <span class="text-merapiText-muted text-xs block">Nama Pelanggan:</span>
+                                <strong id="modalCustomerName" class="text-merapiText-primary text-sm"></strong>
                             </div>
                             <div>
-                                <span class="text-slate-400 text-xs block">No. WhatsApp:</span>
+                                <span class="text-merapiText-muted text-xs block">No. WhatsApp:</span>
                                 <a id="modalCustomerPhoneLink" href="#" target="_blank" class="text-emerald-700 font-bold hover:underline inline-flex items-center gap-1">
                                     <span id="modalCustomerPhone"></span>
-                                    <svg class="w-3 h-3 text-emerald-600" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.652c1.746.951 3.71 1.452 5.711 1.453h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                                    <svg class="w-3 h-3 text-emerald-700" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.652c1.746.951 3.71 1.452 5.711 1.453h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                                 </a>
                             </div>
-                            <div class="col-span-2 pt-1 border-t border-slate-200/60 flex items-center justify-between">
+                            <div class="col-span-2 pt-1 border-t border-wukirsari-border/60 flex items-center justify-between">
                                 <div>
-                                    <span class="text-slate-400 text-xs block">Paket Wisata:</span>
-                                    <strong id="modalPackageName" class="text-slate-900"></strong>
+                                    <span class="text-merapiText-muted text-xs block">Paket Wisata:</span>
+                                    <strong id="modalPackageName" class="text-merapiText-primary"></strong>
                                 </div>
                                 <div class="text-right">
-                                    <span class="text-slate-400 text-xs block">Sesi Jam:</span>
-                                    <span id="modalTimeSlot" class="font-bold text-slate-800"></span>
+                                    <span class="text-merapiText-muted text-xs block">Sesi Jam:</span>
+                                    <span id="modalTimeSlot" class="font-bold text-merapiText-primary"></span>
                                 </div>
                             </div>
-                            <div class="col-span-2 flex items-center justify-between text-slate-600 bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="col-span-2 flex items-center justify-between text-merapiText-secondary bg-white p-2 rounded-lg border border-wukirsari-border">
                                 <span>Peserta: <strong id="modalPax"></strong> orang (<strong id="modalJeepCount"></strong> Jeep)</span>
                                 <span>Tipe: <strong id="modalArrivalType"></strong></span>
                             </div>
@@ -403,11 +403,11 @@
                         <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block">Rincian Pembayaran</span>
                         
                         <div class="space-y-1.5 text-xs">
-                            <div class="flex items-center justify-between text-slate-600">
+                            <div class="flex items-center justify-between text-merapiText-secondary">
                                 <span>Total Harga Booking:</span>
-                                <strong id="modalTotalAmount" class="text-slate-900"></strong>
+                                <strong id="modalTotalAmount" class="text-merapiText-primary"></strong>
                             </div>
-                            <div class="flex items-center justify-between text-slate-600">
+                            <div class="flex items-center justify-between text-merapiText-secondary">
                                 <span>Uang Muka (DP) Sudah Dibayar:</span>
                                 <strong id="modalPaidAmount" class="text-emerald-700"></strong>
                             </div>
@@ -416,8 +416,8 @@
                         <!-- Big Remaining Balance Highlight -->
                         <div id="remainingBox" class="pt-3 border-t border-emerald-200/80 flex items-center justify-between">
                             <div>
-                                <span class="text-xs font-bold text-slate-700 uppercase tracking-wide block">Sisa Pelunasan:</span>
-                                <span class="text-xs text-slate-500">Wajib dibayar saat tiba di loket</span>
+                                <span class="text-xs font-bold text-merapiText-primary uppercase tracking-wide block">Sisa Pelunasan:</span>
+                                <span class="text-xs text-merapiText-secondary">Wajib dibayar saat tiba di loket</span>
                             </div>
                             <div class="text-right">
                                 <span id="modalRemainingAmount" class="text-2xl font-black text-emerald-800 font-display"></span>
@@ -427,34 +427,34 @@
 
                     <!-- Pilihan Metode Pembayaran (Hanya tampil jika belum lunas) -->
                     <div id="settlementActionSection" class="space-y-3">
-                        <label class="block text-xs font-bold text-slate-700">Pilih Metode Pembayaran Pelunasan:</label>
+                        <label class="block text-xs font-bold text-merapiText-primary">Pilih Metode Pembayaran Pelunasan:</label>
                         <div class="grid grid-cols-2 gap-3">
                             <label class="relative flex flex-col p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50/40 cursor-pointer transition-all hover:bg-emerald-50/70" id="labelMethodCash">
                                 <input type="radio" name="payment_method" value="CASH" checked onchange="togglePaymentMethod(this)" class="sr-only">
                                 <div class="flex items-center justify-between mb-1">
-                                    <span class="text-xs font-extrabold text-slate-900">Tunai / Cash</span>
-                                    <div class="w-4 h-4 rounded-full border-2 border-emerald-600 bg-emerald-600 flex items-center justify-center text-white" id="indicatorCash">
+                                    <span class="text-xs font-extrabold text-merapiText-primary">Tunai / Cash</span>
+                                    <div class="w-4 h-4 rounded-full border-2 border-emerald-600 bg-emerald-700 flex items-center justify-center text-white" id="indicatorCash">
                                         <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
                                     </div>
                                 </div>
-                                <span class="text-xs text-slate-500 leading-tight">Uang fisik diterima langsung oleh kasir loket basecamp</span>
+                                <span class="text-xs text-merapiText-secondary leading-tight">Uang fisik diterima langsung oleh kasir loket basecamp</span>
                             </label>
 
-                            <label class="relative flex flex-col p-3 rounded-xl border-2 border-slate-200 bg-white cursor-pointer transition-all hover:bg-slate-50" id="labelMethodTransfer">
+                            <label class="relative flex flex-col p-3 rounded-xl border-2 border-wukirsari-border bg-white cursor-pointer transition-all hover:bg-wukirsari-cream" id="labelMethodTransfer">
                                 <input type="radio" name="payment_method" value="TRANSFER" onchange="togglePaymentMethod(this)" class="sr-only">
                                 <div class="flex items-center justify-between mb-1">
-                                    <span class="text-xs font-extrabold text-slate-900">Transfer Langsung</span>
-                                    <div class="w-4 h-4 rounded-full border-2 border-slate-300 bg-white flex items-center justify-center" id="indicatorTransfer">
+                                    <span class="text-xs font-extrabold text-merapiText-primary">Transfer Langsung</span>
+                                    <div class="w-4 h-4 rounded-full border-2 border-wukirsari-border bg-white flex items-center justify-center" id="indicatorTransfer">
                                         <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
                                     </div>
                                 </div>
-                                <span class="text-xs text-slate-500 leading-tight">Transfer ke rekening kas Paguyuban (BPD DIY) / QRIS</span>
+                                <span class="text-xs text-merapiText-secondary leading-tight">Transfer ke rekening kas Paguyuban (BPD DIY) / QRIS</span>
                             </label>
                         </div>
 
                         <!-- Pertanyaan Konfirmasi -->
                         <div class="bg-amber-50 rounded-xl p-3.5 border border-amber-200 flex items-start gap-2.5">
-                            <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                            <svg class="w-5 h-5 text-amber-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                             <p class="text-xs text-amber-900 font-medium leading-relaxed">
                                 Apakah Anda yakin sudah menerima uang pelunasan dari pelanggan sebesar 
                                 <strong id="confirmAmountText" class="text-amber-950 font-black"></strong>?
@@ -464,7 +464,7 @@
 
                     <!-- Already Paid Box (Tampil jika sudah FULL_PAID) -->
                     <div id="alreadyPaidSection" class="hidden bg-emerald-100/70 border border-emerald-300 rounded-2xl p-4 text-center">
-                        <div class="w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center mx-auto mb-2 shadow-sm">
+                        <div class="w-12 h-12 rounded-full bg-emerald-700 text-white flex items-center justify-center mx-auto mb-2 shadow-sm">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                         </div>
                         <h4 class="text-sm font-black text-emerald-900">Booking Sudah Berstatus LUNAS</h4>
@@ -484,8 +484,8 @@
                 </div>
 
                 <!-- Modal Footer -->
-                <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-3">
-                    <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition-all cursor-pointer">
+                <div class="px-6 py-4 bg-wukirsari-cream border-t border-wukirsari-border flex items-center justify-between gap-3">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary text-xs font-bold transition-all cursor-pointer">
                         Tutup
                     </button>
 
@@ -499,7 +499,7 @@
                             type="button" 
                             id="btnConfirmSettle" 
                             onclick="submitSettlement()" 
-                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-md shadow-emerald-950/20 cursor-pointer active:scale-95"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-md shadow-emerald-950/20 cursor-pointer active:scale-95"
                         >
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                             <span id="btnConfirmText">Ya, Pelunasan Diterima</span>
@@ -642,7 +642,7 @@
                 btnStart.classList.add('hidden');
                 btnStop.classList.remove('hidden');
             } else {
-                indicator.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600';
+                indicator.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-wukirsari-sage text-merapiText-secondary';
                 indicator.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400"></span><span>Kamera Standby</span>';
                 btnStart.classList.remove('hidden');
                 btnStop.classList.add('hidden');
@@ -812,14 +812,14 @@
 
             if (selectedMethod === 'CASH') {
                 labelCash.className = 'relative flex flex-col p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50/40 cursor-pointer transition-all hover:bg-emerald-50/70';
-                labelTransfer.className = 'relative flex flex-col p-3 rounded-xl border-2 border-slate-200 bg-white cursor-pointer transition-all hover:bg-slate-50';
-                indCash.className = 'w-4 h-4 rounded-full border-2 border-emerald-600 bg-emerald-600 flex items-center justify-center text-white';
-                indTransfer.className = 'w-4 h-4 rounded-full border-2 border-slate-300 bg-white flex items-center justify-center';
+                labelTransfer.className = 'relative flex flex-col p-3 rounded-xl border-2 border-wukirsari-border bg-white cursor-pointer transition-all hover:bg-wukirsari-cream';
+                indCash.className = 'w-4 h-4 rounded-full border-2 border-emerald-600 bg-emerald-700 flex items-center justify-center text-white';
+                indTransfer.className = 'w-4 h-4 rounded-full border-2 border-wukirsari-border bg-white flex items-center justify-center';
             } else {
-                labelCash.className = 'relative flex flex-col p-3 rounded-xl border-2 border-slate-200 bg-white cursor-pointer transition-all hover:bg-slate-50';
+                labelCash.className = 'relative flex flex-col p-3 rounded-xl border-2 border-wukirsari-border bg-white cursor-pointer transition-all hover:bg-wukirsari-cream';
                 labelTransfer.className = 'relative flex flex-col p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50/40 cursor-pointer transition-all hover:bg-emerald-50/70';
-                indCash.className = 'w-4 h-4 rounded-full border-2 border-slate-300 bg-white flex items-center justify-center';
-                indTransfer.className = 'w-4 h-4 rounded-full border-2 border-emerald-600 bg-emerald-600 flex items-center justify-center text-white';
+                indCash.className = 'w-4 h-4 rounded-full border-2 border-wukirsari-border bg-white flex items-center justify-center';
+                indTransfer.className = 'w-4 h-4 rounded-full border-2 border-emerald-600 bg-emerald-700 flex items-center justify-center text-white';
             }
         }
 
@@ -892,21 +892,21 @@
             if (emptyRow) emptyRow.remove();
 
             const tr = document.createElement('tr');
-            tr.className = 'hover:bg-slate-50/70 transition-colors bg-emerald-50/40 animate-pulse';
+            tr.className = 'hover:bg-wukirsari-cream/70 transition-colors bg-emerald-50/40 animate-pulse';
             tr.innerHTML = `
-                <td class="py-3.5 px-4 text-slate-500 whitespace-nowrap">${data.paid_at}</td>
-                <td class="py-3.5 px-4 font-display tabular-nums tracking-wide font-bold text-slate-900 whitespace-nowrap">#${data.booking_code}</td>
-                <td class="py-3.5 px-4 font-semibold text-slate-900">${data.customer_name}</td>
-                <td class="py-3.5 px-4 text-slate-700">${data.package_name}</td>
+                <td class="py-3.5 px-4 text-merapiText-secondary whitespace-nowrap">${data.paid_at}</td>
+                <td class="py-3.5 px-4 font-display tabular-nums tracking-wide font-bold text-merapiText-primary whitespace-nowrap">#${data.booking_code}</td>
+                <td class="py-3.5 px-4 font-semibold text-merapiText-primary">${data.customer_name}</td>
+                <td class="py-3.5 px-4 text-merapiText-primary">${data.package_name}</td>
                 <td class="py-3.5 px-4 font-bold text-emerald-700 whitespace-nowrap">${data.formatted_remaining_paid}</td>
                 <td class="py-3.5 px-4">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-700">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-wukirsari-sage text-merapiText-primary">
                         ${data.payment_method}
                     </span>
                 </td>
                 <td class="py-3.5 px-4">
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
-                        <svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <svg class="w-3 h-3 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                         LUNAS
                     </span>
                 </td>

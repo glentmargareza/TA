@@ -88,7 +88,7 @@
                      data-description="{{ strtolower($pkg->description . ' ' . implode(' ', $routes)) }}">
                     
                     <!-- Cover Image & Badges -->
-                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                    <div class="relative aspect-[16/10] overflow-hidden bg-wukirsari-sage">
                         <img src="{{ $pkg->cover_image }}" alt="{{ $pkg->name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>

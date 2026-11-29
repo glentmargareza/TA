@@ -13,10 +13,10 @@
     };
 
     $themes = [
-        'success' => ['bg' => 'bg-emerald-50 border-emerald-200 text-emerald-900', 'icon' => 'check', 'iconColor' => 'text-emerald-600'],
-        'danger'  => ['bg' => 'bg-rose-50 border-rose-200 text-rose-900', 'icon' => 'x-mark', 'iconColor' => 'text-rose-600'],
-        'warning' => ['bg' => 'bg-amber-50 border-amber-200 text-amber-900', 'icon' => 'x-mark', 'iconColor' => 'text-amber-600'],
-        'info'    => ['bg' => 'bg-sky-50 border-sky-200 text-sky-900', 'icon' => 'eye', 'iconColor' => 'text-sky-600'],
+        'success' => ['bg' => 'bg-emerald-50 border-emerald-200 text-emerald-900', 'icon' => 'check', 'iconColor' => 'text-emerald-700'],
+        'danger'  => ['bg' => 'bg-rose-50 border-rose-200 text-rose-900', 'icon' => 'x-mark', 'iconColor' => 'text-rose-700'],
+        'warning' => ['bg' => 'bg-amber-50 border-amber-200 text-amber-900', 'icon' => 'x-mark', 'iconColor' => 'text-amber-700'],
+        'info'    => ['bg' => 'bg-sky-50 border-sky-200 text-sky-900', 'icon' => 'eye', 'iconColor' => 'text-sky-700'],
     ];
 
     $t = $themes[$normalizedType];

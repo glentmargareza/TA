@@ -5,11 +5,11 @@
     'maxWidth' => null,
 ])
 
-<header {{ $attributes->merge(['class' => 'bg-white border-b border-slate-200 px-4 sm:px-8 py-4 sm:py-5 sticky top-0 z-20 shadow-2xs']) }}>
+<header {{ $attributes->merge(['class' => 'bg-white border-b border-wukirsari-border px-4 sm:px-8 py-4 sm:py-5 sticky top-0 z-20 shadow-2xs']) }}>
     <div class="{{ $maxWidth ? $maxWidth . ' mx-auto w-full' : 'w-full' }} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <div class="flex items-center gap-2.5 flex-wrap">
-                <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight font-display">
+                <h1 class="text-xl sm:text-2xl font-black text-merapiText-primary tracking-tight font-display">
                     {{ $title }}
                 </h1>
                 @if($badge)
@@ -19,7 +19,7 @@
                 @endif
             </div>
             @if($subtitle)
-            <p class="text-xs text-slate-500 mt-0.5">
+            <p class="text-xs text-merapiText-secondary mt-0.5">
                 {{ $subtitle }}
             </p>
             @endif

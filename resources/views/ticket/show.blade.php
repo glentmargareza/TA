@@ -15,14 +15,14 @@
             </div>
             <span class="text-xs font-bold uppercase tracking-widest text-[#1E3F20] block mb-1">Verifikasi E-Ticket</span>
             <h1 class="text-xl sm:text-2xl font-extrabold text-[#19231A]">Jeep Wukirsari</h1>
-            <p class="text-xs text-[#7E8E81] mt-1">Kapanewon Cangkringan, Sleman, D.I. Yogyakarta</p>
+            <p class="text-xs text-merapiText-muted mt-1">Kapanewon Cangkringan, Sleman, D.I. Yogyakarta</p>
         </div>
 
         @if(!$booking)
         {{-- ===== TIKET TIDAK DITEMUKAN ===== --}}
         <div class="bg-white rounded-3xl border border-[#E2EAE3] shadow-sm p-8 text-center space-y-4">
             <div class="w-14 h-14 mx-auto rounded-lg bg-rose-50 border border-rose-200 flex items-center justify-center">
-                <svg class="w-7 h-7 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-7 h-7 text-rose-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                 </svg>
             </div>
@@ -54,7 +54,7 @@
                 DP TERBAYAR — LUNASI DI LOKET
             </span>
             @elseif($booking->booking_status === 'PENDING')
-            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-slate-100 text-slate-700 text-xs font-black border border-slate-200">
+            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-wukirsari-sage text-merapiText-primary text-xs font-black border border-wukirsari-border">
                 <span class="w-2 h-2 rounded-full bg-slate-400"></span>
                 MENUNGGU PEMBAYARAN
             </span>
@@ -64,7 +64,7 @@
                 DIBATALKAN
             </span>
             @else
-            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-slate-100 text-slate-700 text-xs font-black border border-slate-200">
+            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-wukirsari-sage text-merapiText-primary text-xs font-black border border-wukirsari-border">
                 {{ $booking->booking_status }}
             </span>
             @endif
@@ -76,11 +76,11 @@
             {{-- Kode Booking --}}
             <div class="px-5 py-4 border-b border-[#E2EAE3] bg-[#F7F7F2] flex items-center justify-between">
                 <div>
-                    <span class="text-xs text-[#7E8E81] uppercase tracking-widest font-semibold block">Kode Booking</span>
+                    <span class="text-xs text-merapiText-muted uppercase tracking-widest font-semibold block">Kode Booking</span>
                     <span class="font-display tabular-nums tracking-wide font-black text-lg text-[#1E3F20] tracking-wide">{{ $booking->booking_code }}</span>
                 </div>
                 <div class="text-right">
-                    <span class="text-xs text-[#7E8E81] uppercase tracking-widest font-semibold block">Pemesan</span>
+                    <span class="text-xs text-merapiText-muted uppercase tracking-widest font-semibold block">Pemesan</span>
                     <span class="font-semibold text-sm text-[#19231A]">{{ $booking->customer_name }}</span>
                 </div>
             </div>
@@ -88,32 +88,32 @@
             {{-- Detail Trip --}}
             <div class="px-5 py-5 space-y-3">
                 <div class="flex items-start justify-between text-sm">
-                    <span class="text-[#7E8E81] text-xs">Paket Wisata</span>
+                    <span class="text-merapiText-muted text-xs">Paket Wisata</span>
                     <span class="font-semibold text-[#19231A] text-right max-w-[55%]">{{ $booking->package?->name ?? '-' }}</span>
                 </div>
                 <div class="flex items-start justify-between text-sm">
-                    <span class="text-[#7E8E81] text-xs">Tanggal Trip</span>
+                    <span class="text-merapiText-muted text-xs">Tanggal Trip</span>
                     <span class="font-semibold text-[#19231A] tabular-nums">
                         {{ $booking->trip_date?->translatedFormat('d F Y') ?? '-' }}
                     </span>
                 </div>
                 <div class="flex items-start justify-between text-sm">
-                    <span class="text-[#7E8E81] text-xs">Sesi Waktu</span>
+                    <span class="text-merapiText-muted text-xs">Sesi Waktu</span>
                     <span class="font-semibold text-[#19231A] tabular-nums">{{ $booking->slot?->slot_label ?? '-' }}</span>
                 </div>
                 <div class="flex items-start justify-between text-sm">
-                    <span class="text-[#7E8E81] text-xs">Jumlah Jeep</span>
+                    <span class="text-merapiText-muted text-xs">Jumlah Jeep</span>
                     <span class="font-semibold text-[#19231A] tabular-nums">{{ $booking->jeep_quantity }} Unit</span>
                 </div>
 
                 {{-- Ringkasan Pembayaran --}}
                 <div class="border-t border-[#E2EAE3] pt-3 mt-1 space-y-2 tabular-nums">
                     <div class="flex items-center justify-between text-xs">
-                        <span class="text-[#7E8E81]">Total Tagihan</span>
+                        <span class="text-merapiText-muted">Total Tagihan</span>
                         <span class="font-semibold text-[#19231A]">Rp{{ number_format($booking->total_amount, 0, ',', '.') }}</span>
                     </div>
                     <div class="flex items-center justify-between text-xs">
-                        <span class="text-[#7E8E81]">Sudah Dibayar</span>
+                        <span class="text-merapiText-muted">Sudah Dibayar</span>
                         <span class="font-semibold text-emerald-700">Rp{{ number_format($booking->paid_amount, 0, ',', '.') }}</span>
                     </div>
                     @if($booking->remaining_amount > 0)
@@ -128,7 +128,7 @@
             {{-- Status Footer --}}
             @if($booking->booking_status === 'FULL_PAID')
             <div class="px-5 py-4 bg-emerald-50 border-t border-emerald-100 flex items-center gap-3">
-                <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-5 h-5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
                 <p class="text-xs text-emerald-800 font-medium">
@@ -137,7 +137,7 @@
             </div>
             @elseif($booking->booking_status === 'DP_PAID')
             <div class="px-5 py-4 bg-amber-50 border-t border-amber-100 flex items-center gap-3">
-                <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-5 h-5 text-amber-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
                 <p class="text-xs text-amber-800 font-medium tabular-nums">
@@ -180,7 +180,7 @@
 
         {{-- ===== LINK PETUGAS BASECAMP (tidak mencolok, di bagian bawah) ===== --}}
         <div class="border-t border-[#E2EAE3] pt-4 text-center">
-            <p class="text-xs text-[#7E8E81] mb-1.5">Petugas Basecamp?</p>
+            <p class="text-xs text-merapiText-muted mb-1.5">Petugas Basecamp?</p>
             <a href="{{ route('admin.scan', strtoupper($code)) }}"
                class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#526054] hover:text-[#1E3F20] transition-colors border border-[#E2EAE3] rounded-full px-4 py-1.5 hover:border-[#1E3F20] bg-white">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

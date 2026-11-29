@@ -20,7 +20,7 @@
             
             <!-- 1. Pendahuluan -->
             <section class="space-y-3">
-                <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <h2 class="text-lg font-bold text-merapiText-primary flex items-center gap-2">
                     <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-extrabold">1</span>
                     Komitmen Privasi
                 </h2>
@@ -31,14 +31,14 @@
 
             <!-- 2. Data yang Dikumpulkan -->
             <section class="space-y-3">
-                <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <h2 class="text-lg font-bold text-merapiText-primary flex items-center gap-2">
                     <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-extrabold">2</span>
                     Informasi Pribadi yang Kami Kumpulkan
                 </h2>
                 <p>
                     Saat Anda melakukan reservasi atau membuat akun, informasi yang kami kumpulkan meliputi:
                 </p>
-                <ul class="list-disc list-inside space-y-1.5 pl-2 text-slate-600">
+                <ul class="list-disc list-inside space-y-1.5 pl-2 text-merapiText-secondary">
                     <li><strong>Identitas Pemesan</strong>: Nama lengkap, alamat email, dan nomor WhatsApp aktif.</li>
                     <li><strong>Detail Reservasi</strong>: Tanggal trip, pilihan sesi jam, jumlah rombongan, dan paket tur yang dipilih.</li>
                     <li><strong>Data Penjemputan</strong>: Alamat hotel, vila, titik kumpul, dan koordinat geolokasi penjemputan shuttle.</li>
@@ -48,14 +48,14 @@
 
             <!-- 3. Penggunaan Data -->
             <section class="space-y-3">
-                <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <h2 class="text-lg font-bold text-merapiText-primary flex items-center gap-2">
                     <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-extrabold">3</span>
                     Tujuan Penggunaan Informasi
                 </h2>
                 <p>
                     Data pribadi yang dikumpulkan digunakan semata-mata untuk keperluan operasional wisata:
                 </p>
-                <ul class="list-disc list-inside space-y-1.5 pl-2 text-slate-600">
+                <ul class="list-disc list-inside space-y-1.5 pl-2 text-merapiText-secondary">
                     <li>Menerbitkan dan mengirimkan bukti e-tiket resmi beserta QR Code check-in loket.</li>
                     <li>Menghubungi pemesan melalui WhatsApp mengenai koordinasi jadwal dan penjemputan armada.</li>
                     <li>Memproses verifikasi transaksi keuangan melalui gerbang pembayaran resmi berlisensi Bank Indonesia (Midtrans).</li>
@@ -65,7 +65,7 @@
 
             <!-- 4. Keamanan Pembayaran -->
             <section class="space-y-3">
-                <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <h2 class="text-lg font-bold text-merapiText-primary flex items-center gap-2">
                     <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-extrabold">4</span>
                     Keamanan Transaksi & Payment Gateway
                 </h2>
@@ -76,7 +76,7 @@
 
             <!-- 5. Pembagian Data ke Pihak Ketiga -->
             <section class="space-y-3">
-                <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <h2 class="text-lg font-bold text-merapiText-primary flex items-center gap-2">
                     <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-extrabold">5</span>
                     Kerahasiaan & Pembagian Data
                 </h2>

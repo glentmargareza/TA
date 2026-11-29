@@ -44,7 +44,7 @@
 
                     <!-- Step 3: Tiket & Konfirmasi -->
                     <div class="flex items-center gap-2 text-merapiText-muted">
-                        <span class="w-7 h-7 rounded-full bg-slate-100 text-merapiText-muted flex items-center justify-center text-xs font-bold shrink-0">
+                        <span class="w-7 h-7 rounded-full bg-wukirsari-sage text-merapiText-muted flex items-center justify-center text-xs font-bold shrink-0">
                             3
                         </span>
                         <span class="hidden sm:inline">E-Tiket</span>
@@ -56,7 +56,7 @@
         <!-- NOTIFIKASI FLASH & FEEDBACK -->
         @if(session('success'))
         <div class="mb-6 p-4 bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-2xl text-xs sm:text-sm font-medium flex items-center gap-3 shadow-xs">
-            <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-5 h-5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
             <div>{{ session('success') }}</div>
@@ -74,7 +74,7 @@
 
         @if(session('warning'))
         <div class="mb-6 p-4 bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl text-xs sm:text-sm font-medium flex items-center gap-3 shadow-xs">
-            <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-5 h-5 text-amber-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
             </svg>
             <div>{{ session('warning') }}</div>
@@ -83,7 +83,7 @@
 
         @if(session('error'))
         <div class="mb-6 p-4 bg-rose-50 border border-rose-300 text-rose-900 rounded-2xl text-xs sm:text-sm font-medium flex items-center gap-3 shadow-xs">
-            <svg class="w-5 h-5 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-5 h-5 text-rose-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
             <div>{{ session('error') }}</div>
@@ -93,7 +93,7 @@
         @if(isset($errors) && $errors->any())
         <div class="mb-6 p-4 bg-rose-50 border border-rose-300 text-rose-900 rounded-2xl text-xs sm:text-sm shadow-xs">
             <div class="font-bold mb-1 flex items-center gap-2">
-                <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 text-rose-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
                 <span>Terdapat kesalahan:</span>
@@ -155,8 +155,8 @@
 
                     <!-- TAB 2: DANA -->
                     <div id="tabBtnDana" onclick="switchTab('dana')"
-                         class="p-4 sm:p-5 rounded-3xl border-2 transition-all cursor-pointer text-left bg-white border-wukirsari-border hover:border-slate-300 opacity-90 flex items-start gap-3.5">
-                        <div class="w-11 h-11 rounded-lg bg-sky-500 text-white font-extrabold flex items-center justify-center text-xs tracking-wider shrink-0 shadow-xs">
+                         class="p-4 sm:p-5 rounded-3xl border-2 transition-all cursor-pointer text-left bg-white border-wukirsari-border hover:border-wukirsari-border opacity-90 flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-lg bg-sky-700 text-white font-extrabold flex items-center justify-center text-xs tracking-wider shrink-0 shadow-xs">
                             DANA
                         </div>
                         <div class="min-w-0 flex-1">
@@ -171,7 +171,7 @@
 
                     <!-- TAB 3: BAYAR TUNAI DI LOKET KASIR -->
                     <div id="tabBtnCash" onclick="switchTab('cash')"
-                         class="p-4 sm:p-5 rounded-3xl border-2 transition-all cursor-pointer text-left bg-white border-wukirsari-border hover:border-slate-300 flex items-start gap-3.5 sm:col-span-2">
+                         class="p-4 sm:p-5 rounded-3xl border-2 transition-all cursor-pointer text-left bg-white border-wukirsari-border hover:border-wukirsari-border flex items-start gap-3.5 sm:col-span-2">
                         <div class="w-11 h-11 rounded-lg bg-emerald-700 text-white font-extrabold flex items-center justify-center text-xs tracking-wider shrink-0 shadow-xs">
                             CASH
                         </div>
@@ -264,7 +264,7 @@
                                 </span>
                                 <button type="button" id="btnCopyBriVa"
                                         onclick="copyToClipboard(document.getElementById('briVaDisplay').innerText.trim(), 'btnCopyBriVaText')"
-                                        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 hover:border-slate-400 bg-white hover:bg-slate-50 text-xs sm:text-sm font-semibold text-merapiText-primary shadow-xs transition-all active:scale-95">
+                                        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-wukirsari-border hover:border-slate-400 bg-white hover:bg-wukirsari-cream text-xs sm:text-sm font-semibold text-merapiText-primary shadow-xs transition-all active:scale-95">
                                     <svg class="w-4 h-4 text-merapiText-secondary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
                                     </svg>
@@ -275,7 +275,7 @@
 
                         <!-- Nominal & Countdown -->
                         <div class="grid grid-cols-2 gap-3 tabular-nums">
-                            <div class="p-3.5 rounded-lg bg-slate-50 border border-wukirsari-border">
+                            <div class="p-3.5 rounded-lg bg-wukirsari-cream border border-wukirsari-border">
                                 <span class="text-xs text-merapiText-muted block">Nominal Tepat:</span>
                                 <div class="flex items-center gap-2 mt-0.5">
                                     <span id="briGrossDisplay" class="text-sm font-extrabold text-wukirsari-primary font-display tabular-nums">—</span>
@@ -284,7 +284,7 @@
                                         <span id="btnCopyBriAmtText">Salin</span>
                                     </button>
                                 </div>
-                                <span class="text-xs text-slate-500 block mt-1 tabular-nums" id="briGrossSubnote">
+                                <span class="text-xs text-merapiText-secondary block mt-1 tabular-nums" id="briGrossSubnote">
                                     (Termasuk biaya admin Rp {{ number_format($briFee['admin_fee'], 0, ',', '.') }})
                                 </span>
                             </div>
@@ -308,7 +308,7 @@
                                 <!-- BRImo -->
                                 <div class="border border-wukirsari-border rounded-2xl overflow-hidden">
                                     <button type="button" onclick="toggleBriAccordion('brimo')"
-                                            class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-merapiText-primary hover:bg-slate-50 transition-colors text-left">
+                                            class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors text-left">
                                         <span class="flex items-center gap-2">
                                             <svg class="w-4 h-4 text-[#00529C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
@@ -333,7 +333,7 @@
                                 <!-- ATM BRI -->
                                 <div class="border border-wukirsari-border rounded-2xl overflow-hidden">
                                     <button type="button" onclick="toggleBriAccordion('atm')"
-                                            class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-merapiText-primary hover:bg-slate-50 transition-colors text-left">
+                                            class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors text-left">
                                         <span class="flex items-center gap-2">
                                             <svg class="w-4 h-4 text-[#00529C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
@@ -358,7 +358,7 @@
                                 <!-- Internet Banking -->
                                 <div class="border border-wukirsari-border rounded-2xl overflow-hidden">
                                     <button type="button" onclick="toggleBriAccordion('ibank')"
-                                            class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-merapiText-primary hover:bg-slate-50 transition-colors text-left">
+                                            class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors text-left">
                                         <span class="flex items-center gap-2">
                                             <svg class="w-4 h-4 text-[#00529C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
@@ -382,7 +382,7 @@
                                 <!-- Transfer Bank Lain -->
                                 <div class="border border-wukirsari-border rounded-2xl overflow-hidden">
                                     <button type="button" onclick="toggleBriAccordion('other')"
-                                            class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-merapiText-primary hover:bg-slate-50 transition-colors text-left">
+                                            class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors text-left">
                                         <span class="flex items-center gap-2">
                                             <svg class="w-4 h-4 text-merapiText-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
@@ -472,7 +472,7 @@
                                 ← Gunakan BRI Virtual Account
                             </button>
                             <button type="button" onclick="switchTab('cash')" 
-                                    class="px-4 py-2 rounded-md bg-white border border-slate-300 text-merapiText-primary text-xs font-semibold hover:bg-slate-50 transition-all">
+                                    class="px-4 py-2 rounded-md bg-white border border-wukirsari-border text-merapiText-primary text-xs font-semibold hover:bg-wukirsari-cream transition-all">
                                 Pilih Bayar di Loket Kasir →
                             </button>
                         </div>
@@ -629,13 +629,13 @@
 
                     <!-- Jadwal & Opsi Kedatangan -->
                     <div class="grid grid-cols-2 gap-2.5 text-xs tabular-nums">
-                        <div class="p-2.5 rounded-lg bg-slate-50 border border-wukirsari-border">
+                        <div class="p-2.5 rounded-lg bg-wukirsari-cream border border-wukirsari-border">
                             <span class="text-merapiText-muted block text-xs">Tanggal Trip:</span>
                             <span class="font-bold text-merapiText-primary">
                                 {{ $booking->trip_date->format('d M Y') }}
                             </span>
                         </div>
-                        <div class="p-2.5 rounded-lg bg-slate-50 border border-wukirsari-border">
+                        <div class="p-2.5 rounded-lg bg-wukirsari-cream border border-wukirsari-border">
                             <span class="text-merapiText-muted block text-xs">Sesi Waktu:</span>
                             <span class="font-bold text-merapiText-primary truncate block">
                                 {{ $booking->slot->slot_label }}
@@ -657,7 +657,7 @@
                         @endif
                         <div class="flex justify-between text-merapiText-secondary">
                             <span>Asuransi & Tiket Masuk</span>
-                            <span class="font-semibold text-emerald-600">Gratis (Termasuk)</span>
+                            <span class="font-semibold text-emerald-700">Gratis (Termasuk)</span>
                         </div>
                         <div class="pt-2 border-t border-wukirsari-border flex justify-between items-baseline">
                             <span class="font-bold text-merapiText-primary">Total Biaya Reservasi</span>

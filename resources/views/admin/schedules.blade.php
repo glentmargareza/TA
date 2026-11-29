@@ -25,17 +25,17 @@
         </div>
 
         <!-- TABEL DAFTAR SESI JADWAL -->
-        <div class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
-            <div class="p-4 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
+        <div class="bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden">
+            <div class="p-4 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
                 <div>
-                    <h3 class="text-base font-bold text-slate-800 font-display">Daftar Slot Waktu Keberangkatan</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Wisatawan hanya dapat memilih sesi yang berstatus aktif saat melakukan pemesanan tiket.</p>
+                    <h3 class="text-base font-bold text-merapiText-primary font-display">Daftar Slot Waktu Keberangkatan</h3>
+                    <p class="text-xs text-merapiText-secondary mt-0.5">Wisatawan hanya dapat memilih sesi yang berstatus aktif saat melakukan pemesanan tiket.</p>
                 </div>
             </div>
 
             <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs text-slate-700 min-w-[640px]">
-                    <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-xs border-b border-slate-200 select-none">
+                <table class="w-full text-left text-xs text-merapiText-primary min-w-[640px]">
+                    <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border select-none">
                         <tr>
                             <th class="py-3.5 px-4 w-12 text-center">No</th>
                             <th class="py-3.5 px-4 text-center whitespace-nowrap">Aksi</th>
@@ -45,16 +45,16 @@
                             <th class="py-3.5 px-5 text-center whitespace-nowrap">Status Operasional</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100">
+                    <tbody class="divide-y divide-wukirsari-border">
                         @forelse($slots as $idx => $slot)
                             @php
                                 $startTimeFormatted = date('H:i', strtotime($slot->start_time));
                                 $endTimeFormatted = date('H:i', strtotime($slot->end_time));
                             @endphp
-                            <tr class="hover:bg-slate-50/80 transition-colors {{ !$slot->is_active ? 'bg-slate-50/50 opacity-75' : '' }}">
+                            <tr class="hover:bg-wukirsari-cream/80 transition-colors {{ !$slot->is_active ? 'bg-wukirsari-cream/50 opacity-75' : '' }}">
                                 <!-- No -->
                                 <td class="py-4 px-4 text-center">
-                                    <span class="w-7 h-7 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs inline-flex items-center justify-center">
+                                    <span class="w-7 h-7 rounded-xl bg-wukirsari-sage text-merapiText-primary font-bold text-xs inline-flex items-center justify-center">
                                          {{ $idx + 1 }}
                                     </span>
                                 </td>
@@ -75,7 +75,7 @@
                                         <!-- Tombol Hapus dengan Konfirmasi Modal Kustom -->
                                         <form action="{{ route('admin.schedules.destroy', $slot->id) }}" method="POST" class="inline-block"
                                               data-confirm-title="Hapus Sesi Jadwal"
-                                              data-confirm-message="Apakah Anda yakin ingin menghapus sesi jadwal <strong class='text-slate-800 font-bold'>{{ $slot->slot_label }}</strong>? Tindakan ini akan menghapus slot waktu keberangkatan."
+                                              data-confirm-message="Apakah Anda yakin ingin menghapus sesi jadwal <strong class='text-merapiText-primary font-bold'>{{ $slot->slot_label }}</strong>? Tindakan ini akan menghapus slot waktu keberangkatan."
                                               data-confirm-type="danger"
                                               data-confirm-text="Ya, Hapus Sesi"
                                               data-confirm-cancel="Batal">
@@ -89,15 +89,15 @@
                                 <!-- Nama Sesi -->
                                 <td class="py-3.5 px-5">
                                     <div class="space-y-0.5">
-                                        <span class="font-bold text-slate-800 text-sm block leading-tight">{{ $slot->slot_label }}</span>
-                                        <span class="text-xs text-slate-400 font-medium block font-display tabular-nums tracking-wide">ID Sesi: #{{ $slot->id }}</span>
+                                        <span class="font-bold text-merapiText-primary text-sm block leading-tight">{{ $slot->slot_label }}</span>
+                                        <span class="text-xs text-merapiText-muted font-medium block font-display tabular-nums tracking-wide">ID Sesi: #{{ $slot->id }}</span>
                                     </div>
                                 </td>
 
                                 <!-- Rentang Waktu -->
                                 <td class="py-3.5 px-5 whitespace-nowrap">
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-bold text-xs font-display tabular-nums tracking-wide">
-                                        <x-icon name="clock" class="w-3.5 h-3.5 text-slate-400" />
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-wukirsari-sage text-merapiText-primary font-bold text-xs font-display tabular-nums tracking-wide">
+                                        <x-icon name="clock" class="w-3.5 h-3.5 text-merapiText-muted" />
                                         <span>{{ $startTimeFormatted }} &ndash; {{ $endTimeFormatted }} WIB</span>
                                     </span>
                                 </td>
@@ -113,12 +113,12 @@
                                 <td class="py-3.5 px-5 text-center whitespace-nowrap">
                                     <form action="{{ route('admin.schedules.toggle', $slot->id) }}" method="POST" class="inline-block"
                                           data-confirm-title="{{ $slot->is_active ? 'Tutup Sesi Jadwal' : 'Buka Sesi Jadwal' }}"
-                                          data-confirm-message="Ubah status operasional sesi keberangkatan <strong class='text-slate-800 font-bold'>{{ $slot->slot_label }}</strong> menjadi <strong class='{{ $slot->is_active ? 'text-amber-700' : 'text-emerald-700' }} font-bold'>{{ $slot->is_active ? 'TUTUP (LIBUR)' : 'BUKA (AKTIF)' }}</strong>?"
+                                          data-confirm-message="Ubah status operasional sesi keberangkatan <strong class='text-merapiText-primary font-bold'>{{ $slot->slot_label }}</strong> menjadi <strong class='{{ $slot->is_active ? 'text-amber-700' : 'text-emerald-700' }} font-bold'>{{ $slot->is_active ? 'TUTUP (LIBUR)' : 'BUKA (AKTIF)' }}</strong>?"
                                           data-confirm-type="{{ $slot->is_active ? 'warning' : 'success' }}"
                                           data-confirm-text="{{ $slot->is_active ? 'Ya, Tutup Sesi' : 'Ya, Buka Sesi' }}"
                                           data-confirm-cancel="Batal">
                                         @csrf
-                                        <button type="submit" title="Klik untuk mengubah status buka/tutup sesi" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shadow-2xs {{ $slot->is_active ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100' : 'bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200' }}">
+                                        <button type="submit" title="Klik untuk mengubah status buka/tutup sesi" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shadow-2xs {{ $slot->is_active ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100' : 'bg-wukirsari-sage text-merapiText-secondary border border-wukirsari-border hover:bg-slate-200' }}">
                                             <span>{{ $slot->is_active ? 'Aktif' : 'Tutup' }}</span>
                                         </button>
                                     </form>
@@ -142,18 +142,18 @@
 
     <!-- MODAL: Tambah Sesi Baru -->
     <div id="modalCreateSchedule" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
-        <div id="modalCreateScheduleCard" class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-100 transform transition-all duration-200 scale-95 opacity-0 overflow-hidden">
-            <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
+        <div id="modalCreateScheduleCard" class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0 overflow-hidden">
+            <div class="p-6 border-b border-wukirsari-border flex items-center justify-between bg-wukirsari-cream/80">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shadow-xs">
                         <x-icon name="clock" class="w-5 h-5 text-emerald-700" />
                     </div>
                     <div>
-                        <h3 class="font-extrabold text-slate-900 text-base font-display">Tambah Sesi Baru</h3>
-                        <p class="text-xs text-slate-500">Tentukan jam dan batas armada per sesi</p>
+                        <h3 class="font-extrabold text-merapiText-primary text-base font-display">Tambah Sesi Baru</h3>
+                        <p class="text-xs text-merapiText-secondary">Tentukan jam dan batas armada per sesi</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeCreateScheduleModal()" class="w-8 h-8 rounded-full hover:bg-slate-200 text-slate-400 hover:text-slate-700 inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
+                <button type="button" onclick="closeCreateScheduleModal()" class="w-8 h-8 rounded-full hover:bg-slate-200 text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
                     <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                 </button>
             </div>
@@ -161,29 +161,29 @@
             <form action="{{ route('admin.schedules.store') }}" method="POST" class="p-6 space-y-4">
                 @csrf
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Label Sesi <span class="text-rose-500">*</span></label>
-                    <input type="text" name="slot_label" required placeholder="Contoh: Sesi 1 Pagi (Sunrise)" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Nama Label Sesi <span class="text-rose-700">*</span></label>
+                    <input type="text" name="slot_label" required placeholder="Contoh: Sesi 1 Pagi (Sunrise)" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Jam Mulai <span class="text-rose-500">*</span></label>
-                        <input type="time" name="start_time" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Jam Mulai <span class="text-rose-700">*</span></label>
+                        <input type="time" name="start_time" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Jam Selesai <span class="text-rose-500">*</span></label>
-                        <input type="time" name="end_time" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Jam Selesai <span class="text-rose-700">*</span></label>
+                        <input type="time" name="end_time" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Maksimal Armada Jeep / Sesi <span class="text-rose-500">*</span></label>
-                    <input type="number" name="max_jeeps" required min="1" max="50" value="10" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <span class="text-xs text-slate-400 mt-1 block">Batas kuota armada jeep yang dapat diberangkatkan bersamaan pada sesi ini.</span>
+                    <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Maksimal Armada Jeep / Sesi <span class="text-rose-700">*</span></label>
+                    <input type="number" name="max_jeeps" required min="1" max="50" value="10" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <span class="text-xs text-merapiText-muted mt-1 block">Batas kuota armada jeep yang dapat diberangkatkan bersamaan pada sesi ini.</span>
                 </div>
 
-                <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100">
-                    <button type="button" onclick="closeCreateScheduleModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors cursor-pointer">
+                <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-wukirsari-border">
+                    <button type="button" onclick="closeCreateScheduleModal()" class="px-4 py-2.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary text-xs font-bold transition-colors cursor-pointer">
                         Batal
                     </button>
                     <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-xs hover:shadow cursor-pointer">
@@ -197,18 +197,18 @@
 
     <!-- MODAL: Edit Sesi Jadwal -->
     <div id="modalEditSchedule" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
-        <div id="modalEditScheduleCard" class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-100 transform transition-all duration-200 scale-95 opacity-0 overflow-hidden">
-            <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
+        <div id="modalEditScheduleCard" class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0 overflow-hidden">
+            <div class="p-6 border-b border-wukirsari-border flex items-center justify-between bg-wukirsari-cream/80">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shadow-xs">
                         <x-icon name="pencil" class="w-5 h-5 text-emerald-700" />
                     </div>
                     <div>
-                        <h3 class="font-extrabold text-slate-900 text-base font-display">Edit Sesi Jadwal</h3>
-                        <p class="text-xs text-slate-500">Perbarui jam keberangkatan atau batas kuota</p>
+                        <h3 class="font-extrabold text-merapiText-primary text-base font-display">Edit Sesi Jadwal</h3>
+                        <p class="text-xs text-merapiText-secondary">Perbarui jam keberangkatan atau batas kuota</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeEditScheduleModal()" class="w-8 h-8 rounded-full hover:bg-slate-200 text-slate-400 hover:text-slate-700 inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
+                <button type="button" onclick="closeEditScheduleModal()" class="w-8 h-8 rounded-full hover:bg-slate-200 text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
                     <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                 </button>
             </div>
@@ -217,28 +217,28 @@
                 @csrf
                 @method('PUT')
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Label Sesi <span class="text-rose-500">*</span></label>
-                    <input type="text" id="edit_slot_label" name="slot_label" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Nama Label Sesi <span class="text-rose-700">*</span></label>
+                    <input type="text" id="edit_slot_label" name="slot_label" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Jam Mulai <span class="text-rose-500">*</span></label>
-                        <input type="time" id="edit_start_time" name="start_time" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Jam Mulai <span class="text-rose-700">*</span></label>
+                        <input type="time" id="edit_start_time" name="start_time" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Jam Selesai <span class="text-rose-500">*</span></label>
-                        <input type="time" id="edit_end_time" name="end_time" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Jam Selesai <span class="text-rose-700">*</span></label>
+                        <input type="time" id="edit_end_time" name="end_time" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Maksimal Armada Jeep / Sesi <span class="text-rose-500">*</span></label>
-                    <input type="number" id="edit_max_jeeps" name="max_jeeps" required min="1" max="50" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Maksimal Armada Jeep / Sesi <span class="text-rose-700">*</span></label>
+                    <input type="number" id="edit_max_jeeps" name="max_jeeps" required min="1" max="50" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
 
-                <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100">
-                    <button type="button" onclick="closeEditScheduleModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors cursor-pointer">
+                <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-wukirsari-border">
+                    <button type="button" onclick="closeEditScheduleModal()" class="px-4 py-2.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary text-xs font-bold transition-colors cursor-pointer">
                         Batal
                     </button>
                     <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-xs hover:shadow cursor-pointer">

@@ -16,10 +16,10 @@
         'ON_TRIP'               => ['bg' => 'bg-blue-50 text-blue-800 border-blue-200', 'text' => 'Sedang Bertugas', 'dotColor' => 'bg-blue-500'],
         'MAINTENANCE'           => ['bg' => 'bg-rose-50 text-rose-800 border-rose-200', 'text' => 'Perbaikan / Rusak', 'dotColor' => 'bg-rose-500'],
         'ACTIVE'                => ['bg' => 'bg-emerald-50 text-emerald-800 border-emerald-200', 'text' => 'Aktif', 'dotColor' => 'bg-emerald-500'],
-        'INACTIVE'              => ['bg' => 'bg-slate-100 text-slate-600 border-slate-200', 'text' => 'Non-Aktif', 'dotColor' => 'bg-slate-400'],
+        'INACTIVE'              => ['bg' => 'bg-wukirsari-sage text-merapiText-secondary border-wukirsari-border', 'text' => 'Non-Aktif', 'dotColor' => 'bg-slate-400'],
     ];
 
-    $cfg = $styles[$status] ?? ['bg' => 'bg-slate-100 text-slate-700 border-slate-200', 'text' => $status, 'dotColor' => 'bg-slate-400'];
+    $cfg = $styles[$status] ?? ['bg' => 'bg-wukirsari-sage text-merapiText-primary border-wukirsari-border', 'text' => $status, 'dotColor' => 'bg-slate-400'];
     $displayText = $label ?? $cfg['text'];
 @endphp
 

@@ -11,7 +11,7 @@
                 'border' => 'border-emerald-200/90 shadow-emerald-600/15',
                 'iconWrapper' => 'bg-emerald-100 text-emerald-700 ring-4 ring-emerald-50',
                 'titleColor' => 'text-emerald-800',
-                'barColor' => 'bg-emerald-600',
+                'barColor' => 'bg-emerald-700',
                 'title' => 'Berhasil',
             ],
             'error' => [
@@ -54,23 +54,23 @@
                     <div class="flex-1 min-w-0 pt-0.5">
                         <div class="flex items-center justify-between gap-2 mb-1">
                             <span class="text-xs font-bold uppercase tracking-wider {{ $config['titleColor'] }}">{{ $config['title'] }}</span>
-                            <span class="text-xs text-slate-400 font-medium">Baru saja</span>
+                            <span class="text-xs text-merapiText-muted font-medium">Baru saja</span>
                         </div>
-                        <p class="text-xs font-semibold text-slate-700 leading-snug break-words">
+                        <p class="text-xs font-semibold text-merapiText-primary leading-snug break-words">
                             {{ session($type) }}
                         </p>
                     </div>
 
                     <button type="button"
                             onclick="dismissToast(this.closest('.toast-card'))"
-                            class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer"
+                            class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-primary hover:bg-wukirsari-sage transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer"
                             aria-label="Tutup notifikasi">
                         <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                     </button>
                 </div>
 
                 {{-- Animated Progress Bar Countdown --}}
-                <div class="h-1 w-full bg-slate-100 overflow-hidden">
+                <div class="h-1 w-full bg-wukirsari-sage overflow-hidden">
                     <div class="toast-progress-bar h-full {{ $config['barColor'] }}" style="animation: toastProgressBar 3800ms linear forwards;"></div>
                 </div>
             </div>
@@ -90,23 +90,23 @@
                 <div class="flex-1 min-w-0 pt-0.5">
                     <div class="flex items-center justify-between gap-2 mb-1">
                         <span class="text-xs font-bold uppercase tracking-wider {{ $flashTypes['error']['titleColor'] }}">Gagal Validasi</span>
-                        <span class="text-xs text-slate-400 font-medium">Baru saja</span>
+                        <span class="text-xs text-merapiText-muted font-medium">Baru saja</span>
                     </div>
-                    <p class="text-xs font-semibold text-slate-700 leading-snug break-words">
+                    <p class="text-xs font-semibold text-merapiText-primary leading-snug break-words">
                         {{ $errors->first() }}
                     </p>
                 </div>
 
                 <button type="button"
                         onclick="dismissToast(this.closest('.toast-card'))"
-                        class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer"
+                        class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-primary hover:bg-wukirsari-sage transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer"
                         aria-label="Tutup notifikasi">
                     <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                 </button>
             </div>
 
             {{-- Animated Progress Bar Countdown --}}
-            <div class="h-1 w-full bg-slate-100 overflow-hidden">
+            <div class="h-1 w-full bg-wukirsari-sage overflow-hidden">
                 <div class="toast-progress-bar h-full {{ $flashTypes['error']['barColor'] }}" style="animation: toastProgressBar 3800ms linear forwards;"></div>
             </div>
         </div>
@@ -163,7 +163,7 @@
                 border: 'border-emerald-200/90 shadow-emerald-600/15',
                 iconWrapper: 'bg-emerald-100 text-emerald-700 ring-4 ring-emerald-50',
                 titleColor: 'text-emerald-800',
-                barColor: 'bg-emerald-600',
+                barColor: 'bg-emerald-700',
                 title: 'Berhasil',
                 iconSvg: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>'
             },
@@ -206,15 +206,15 @@
                 <div class="flex-1 min-w-0 pt-0.5">
                     <div class="flex items-center justify-between gap-2 mb-1">
                         <span class="text-xs font-bold uppercase tracking-wider ${cfg.titleColor}">${cfg.title}</span>
-                        <span class="text-xs text-slate-400 font-medium">Baru saja</span>
+                        <span class="text-xs text-merapiText-muted font-medium">Baru saja</span>
                     </div>
-                    <p class="text-xs font-semibold text-slate-700 leading-snug break-words">${message}</p>
+                    <p class="text-xs font-semibold text-merapiText-primary leading-snug break-words">${message}</p>
                 </div>
-                <button type="button" onclick="dismissToast(this.closest('.toast-card'))" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer">
+                <button type="button" onclick="dismissToast(this.closest('.toast-card'))" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-primary hover:bg-wukirsari-sage transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
-            <div class="h-1 w-full bg-slate-100 overflow-hidden">
+            <div class="h-1 w-full bg-wukirsari-sage overflow-hidden">
                 <div class="toast-progress-bar h-full ${cfg.barColor}" style="animation: toastProgressBar ${duration}ms linear forwards;"></div>
             </div>
         `;
