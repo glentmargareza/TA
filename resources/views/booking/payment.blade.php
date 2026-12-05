@@ -533,6 +533,26 @@
                         </ol>
                     </div>
 
+                    @if($isCashActive)
+                    <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200/90 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <span class="inline-flex items-center gap-2 text-xs font-bold text-amber-900">
+                                <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                                Menunggu Pembayaran di Loket Basecamp
+                            </span>
+                            <span class="font-mono font-extrabold text-xs text-wukirsari-primary bg-white px-2.5 py-0.5 rounded border border-amber-200">
+                                {{ $booking->booking_code }}
+                            </span>
+                        </div>
+                        <p class="text-xs text-amber-900 leading-relaxed">
+                            Pesanan Anda telah tercatat untuk pembayaran tunai. Tunjukkan kode booking <strong>{{ $booking->booking_code }}</strong> kepada petugas kasir di basecamp
+                            @if($booking->lock_expires_at)
+                                paling lambat <strong>{{ $booking->lock_expires_at->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB</strong>
+                            @endif
+                            agar kasir dapat memverifikasi pembayaran dan menerbitkan E-Tiket Anda.
+                        </p>
+                    </div>
+                    @else
                     <form action="{{ route('booking.confirm_cash', $booking->booking_code) }}" method="POST">
                         @csrf
                         <button type="submit" 
@@ -540,6 +560,7 @@
                             <span>Konfirmasi Bayar Tunai di Loket Basecamp →</span>
                         </button>
                     </form>
+                    @endif
                 </div>
 
             </div>
@@ -1047,6 +1068,9 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
+        @if($isCashActive)
+        switchTab('cash');
+        @endif
         // Load any active BRIVA session
         loadActiveBriOnLoad();
     });

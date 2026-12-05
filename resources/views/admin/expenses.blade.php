@@ -805,6 +805,19 @@
         }
 
         // 3. Detail Modal Handlers (AJAX)
+        function sanitizeReceiptUrl(url) {
+            if (typeof url !== 'string' || url.trim() === '') return null;
+            try {
+                const parsed = new URL(url, window.location.origin);
+                if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+                    return parsed.href;
+                }
+            } catch (e) {
+                // Invalid URL
+            }
+            return null;
+        }
+
         function openDetailExpenseModal(id) {
             const modal = document.getElementById('modalDetailExpense');
             const card = document.getElementById('modalDetailExpenseCard');
@@ -828,46 +841,100 @@
                         // Receipt container
                         const receiptContainer = document.getElementById('detail_receipt_container');
                         if (receiptContainer) {
-                            if (d.receipt_url) {
+                            receiptContainer.textContent = '';
+                            const safeReceiptUrl = sanitizeReceiptUrl(d.receipt_url);
+
+                            if (safeReceiptUrl) {
                                 if (d.is_receipt_image) {
-                                    receiptContainer.innerHTML = `
-                                        <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 group aspect-[16/10]">
-                                            <img src="${d.receipt_url}" alt="Bukti ${d.name}" class="w-full h-full object-cover">
-                                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                                                <button type="button" onclick="openLightbox('${d.receipt_url}', '${d.name}')" class="px-3 py-1.5 rounded-lg bg-white/90 text-slate-800 text-xs font-bold shadow hover:bg-white transition cursor-pointer">
-                                                    Perbesar Gambar
-                                                </button>
-                                                <a href="${d.receipt_url}" download class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold shadow hover:bg-emerald-800 transition">
-                                                    Unduh
-                                                </a>
-                                            </div>
-                                        </div>
-                                    `;
+                                    const wrapper = document.createElement('div');
+                                    wrapper.className = 'relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 group aspect-[16/10]';
+
+                                    const img = document.createElement('img');
+                                    img.src = safeReceiptUrl;
+                                    img.alt = 'Bukti ' + (d.name || '');
+                                    img.className = 'w-full h-full object-cover';
+
+                                    const overlay = document.createElement('div');
+                                    overlay.className = 'absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2';
+
+                                    const zoomBtn = document.createElement('button');
+                                    zoomBtn.type = 'button';
+                                    zoomBtn.className = 'px-3 py-1.5 rounded-lg bg-white/90 text-slate-800 text-xs font-bold shadow hover:bg-white transition cursor-pointer';
+                                    zoomBtn.textContent = 'Perbesar Gambar';
+                                    zoomBtn.addEventListener('click', () => openLightbox(safeReceiptUrl, d.name || ''));
+
+                                    const downloadLink = document.createElement('a');
+                                    downloadLink.href = safeReceiptUrl;
+                                    downloadLink.setAttribute('download', '');
+                                    downloadLink.className = 'px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold shadow hover:bg-emerald-800 transition';
+                                    downloadLink.textContent = 'Unduh';
+
+                                    overlay.append(zoomBtn, downloadLink);
+                                    wrapper.append(img, overlay);
+                                    receiptContainer.appendChild(wrapper);
                                 } else if (d.is_receipt_pdf) {
-                                    receiptContainer.innerHTML = `
-                                        <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-between">
-                                            <div class="flex items-center gap-2.5">
-                                                <svg class="w-6 h-6 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                                                <div>
-                                                    <span class="font-bold text-slate-800 block text-xs truncate max-w-xs">${d.receipt_original_name || 'Dokumen_Bukti.pdf'}</span>
-                                                    <span class="text-[11px] text-slate-500">File Dokumen PDF</span>
-                                                </div>
-                                            </div>
-                                            <a href="${d.receipt_url}" target="_blank" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition">
-                                                Buka PDF
-                                            </a>
-                                        </div>
-                                    `;
+                                    const box = document.createElement('div');
+                                    box.className = 'p-4 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-between';
+
+                                    const left = document.createElement('div');
+                                    left.className = 'flex items-center gap-2.5';
+
+                                    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                                    svg.setAttribute('class', 'w-6 h-6 text-rose-600 shrink-0');
+                                    svg.setAttribute('fill', 'none');
+                                    svg.setAttribute('stroke', 'currentColor');
+                                    svg.setAttribute('viewBox', '0 0 24 24');
+                                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                                    path.setAttribute('stroke-linecap', 'round');
+                                    path.setAttribute('stroke-linejoin', 'round');
+                                    path.setAttribute('stroke-width', '2');
+                                    path.setAttribute('d', 'M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z');
+                                    svg.appendChild(path);
+
+                                    const meta = document.createElement('div');
+                                    const fileNameSpan = document.createElement('span');
+                                    fileNameSpan.className = 'font-bold text-slate-800 block text-xs truncate max-w-xs';
+                                    fileNameSpan.textContent = d.receipt_original_name || 'Dokumen_Bukti.pdf';
+
+                                    const subSpan = document.createElement('span');
+                                    subSpan.className = 'text-[11px] text-slate-500';
+                                    subSpan.textContent = 'File Dokumen PDF';
+
+                                    meta.append(fileNameSpan, subSpan);
+                                    left.append(svg, meta);
+
+                                    const openPdfLink = document.createElement('a');
+                                    openPdfLink.href = safeReceiptUrl;
+                                    openPdfLink.target = '_blank';
+                                    openPdfLink.rel = 'noopener noreferrer';
+                                    openPdfLink.className = 'px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition';
+                                    openPdfLink.textContent = 'Buka PDF';
+
+                                    box.append(left, openPdfLink);
+                                    receiptContainer.appendChild(box);
                                 } else {
-                                    receiptContainer.innerHTML = `
-                                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                                            <span class="font-medium text-slate-700 text-xs">${d.receipt_original_name || 'Lampiran Bukti'}</span>
-                                            <a href="${d.receipt_url}" target="_blank" class="text-xs font-bold text-emerald-700 hover:underline">Buka File</a>
-                                        </div>
-                                    `;
+                                    const box = document.createElement('div');
+                                    box.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between';
+
+                                    const fileNameSpan = document.createElement('span');
+                                    fileNameSpan.className = 'font-medium text-slate-700 text-xs';
+                                    fileNameSpan.textContent = d.receipt_original_name || 'Lampiran Bukti';
+
+                                    const openFileLink = document.createElement('a');
+                                    openFileLink.href = safeReceiptUrl;
+                                    openFileLink.target = '_blank';
+                                    openFileLink.rel = 'noopener noreferrer';
+                                    openFileLink.className = 'text-xs font-bold text-emerald-700 hover:underline';
+                                    openFileLink.textContent = 'Buka File';
+
+                                    box.append(fileNameSpan, openFileLink);
+                                    receiptContainer.appendChild(box);
                                 }
                             } else {
-                                receiptContainer.innerHTML = `<span class="text-slate-400 italic">Tidak ada lampiran bukti nota yang diunggah.</span>`;
+                                const emptySpan = document.createElement('span');
+                                emptySpan.className = 'text-slate-400 italic';
+                                emptySpan.textContent = 'Tidak ada lampiran bukti nota yang diunggah.';
+                                receiptContainer.appendChild(emptySpan);
                             }
                         }
 
@@ -904,9 +971,10 @@
             const modal = document.getElementById('modalReceiptLightbox');
             const img = document.getElementById('lightboxImage');
             const cap = document.getElementById('lightboxCaption');
-            if (!modal || !img) return;
+            const safeUrl = sanitizeReceiptUrl(url);
+            if (!modal || !img || !safeUrl) return;
 
-            img.src = url;
+            img.src = safeUrl;
             if (cap) cap.textContent = caption || 'Bukti Pengeluaran';
 
             modal.classList.remove('hidden');

@@ -209,6 +209,7 @@ class AdminController extends Controller
 
         $search = $request->query('search');
         $tripDate = $request->query('trip_date');
+        $validTripDate = $this->parseValidYmdDate($tripDate);
         $packageId = $request->query('package_id');
         $status = $request->query('status', 'ALL');
 
@@ -226,8 +227,8 @@ class AdminController extends Controller
             });
         }
 
-        if (!empty($tripDate)) {
-            $query->whereDate('trip_date', $tripDate);
+        if ($validTripDate) {
+            $query->whereDate('trip_date', $validTripDate->toDateString());
         }
 
         if (!empty($packageId) && $packageId !== 'ALL') {
@@ -373,65 +374,18 @@ class AdminController extends Controller
         }
 
         $activeTab = $request->query('tab', 'penjualan');
-        $period = $request->query('period', 'monthly');
-        if (!in_array($period, ['daily', 'monthly', 'yearly', 'custom'])) {
-            if ($request->filled('start_date') || $request->filled('end_date')) {
-                $period = 'custom';
-            } else {
-                $period = 'monthly';
-            }
-        }
-
-        $selectedDate = $request->query('date', Carbon::now()->toDateString());
-        $selectedMonth = $request->query('month', (int) Carbon::now()->format('m'));
-        $selectedYear = (int) $request->query('year', (int) Carbon::now()->format('Y'));
-        $startDate = $request->query('start_date');
-        $endDate = $request->query('end_date');
+        $periodData = $this->resolveReportPeriod($request);
+        $period = $periodData['period'];
+        $selectedDate = $periodData['selectedDate'];
+        $selectedMonth = $periodData['selectedMonth'];
+        $selectedYear = $periodData['selectedYear'];
+        $startDate = $periodData['startDate'];
+        $endDate = $periodData['endDate'];
+        $filterStart = $periodData['filterStart'];
+        $filterEnd = $periodData['filterEnd'];
+        $periodLabel = $periodData['periodLabel'];
         $status = $request->query('status', 'ALL');
         $packageId = $request->query('package_id');
-
-        // Normalize month if passed as "YYYY-MM"
-        if (is_string($selectedMonth) && strpos($selectedMonth, '-') !== false) {
-            $parts = explode('-', $selectedMonth);
-            $selectedYear = (int) $parts[0];
-            $selectedMonth = (int) $parts[1];
-        } else {
-            $selectedMonth = (int) $selectedMonth;
-        }
-
-        // Hitung batas periode filter untuk Laporan Laba Rugi
-        $monthNames = [
-            1 => 'Januari',
-            2 => 'Februari',
-            3 => 'Maret',
-            4 => 'April',
-            5 => 'Mei',
-            6 => 'Juni',
-            7 => 'Juli',
-            8 => 'Agustus',
-            9 => 'September',
-            10 => 'Oktober',
-            11 => 'November',
-            12 => 'Desember'
-        ];
-
-        if ($period === 'daily') {
-            $filterStart = Carbon::parse($selectedDate)->startOfDay();
-            $filterEnd = Carbon::parse($selectedDate)->endOfDay();
-            $periodLabel = 'Harian (' . Carbon::parse($selectedDate)->format('d/m/Y') . ')';
-        } elseif ($period === 'monthly') {
-            $filterStart = Carbon::createFromDate($selectedYear, $selectedMonth, 1)->startOfMonth();
-            $filterEnd = Carbon::createFromDate($selectedYear, $selectedMonth, 1)->endOfMonth();
-            $periodLabel = 'Bulan ' . ($monthNames[$selectedMonth] ?? $selectedMonth) . ' ' . $selectedYear;
-        } elseif ($period === 'yearly') {
-            $filterStart = Carbon::createFromDate($selectedYear, 1, 1)->startOfYear();
-            $filterEnd = Carbon::createFromDate($selectedYear, 12, 31)->endOfYear();
-            $periodLabel = 'Tahun ' . $selectedYear;
-        } else { // custom
-            $filterStart = !empty($startDate) ? Carbon::parse($startDate)->startOfDay() : null;
-            $filterEnd = !empty($endDate) ? Carbon::parse($endDate)->endOfDay() : null;
-            $periodLabel = ($startDate ? Carbon::parse($startDate)->format('d/m/Y') : 'Awal') . ' s/d ' . ($endDate ? Carbon::parse($endDate)->format('d/m/Y') : 'Sekarang');
-        }
 
         // Query Rekapitulasi Kasir / Penjualan (Tab 1)
         $query = Booking::with(['package', 'slot']);
@@ -749,56 +703,17 @@ class AdminController extends Controller
         }
 
         $activeTab = $request->query('tab', 'penjualan');
-        $period = $request->query('period', 'monthly');
-        $selectedDate = $request->query('date', Carbon::now()->toDateString());
-        $selectedMonth = $request->query('month', (int) Carbon::now()->format('m'));
-        $selectedYear = (int) $request->query('year', (int) Carbon::now()->format('Y'));
-        $startDate = $request->query('start_date');
-        $endDate = $request->query('end_date');
+        $periodData = $this->resolveReportPeriod($request);
+        $period = $periodData['period'];
+        $startDate = $periodData['startDate'];
+        $endDate = $periodData['endDate'];
+        $filterStart = $periodData['filterStart'];
+        $filterEnd = $periodData['filterEnd'];
+        $periodLabel = $periodData['periodLabel'];
         $status = $request->query('status', 'ALL');
         $packageId = $request->query('package_id');
 
-        if (is_string($selectedMonth) && strpos($selectedMonth, '-') !== false) {
-            $parts = explode('-', $selectedMonth);
-            $selectedYear = (int) $parts[0];
-            $selectedMonth = (int) $parts[1];
-        } else {
-            $selectedMonth = (int) $selectedMonth;
-        }
-
         if ($activeTab === 'laba_rugi') {
-            $monthNames = [
-                1 => 'Januari',
-                2 => 'Februari',
-                3 => 'Maret',
-                4 => 'April',
-                5 => 'Mei',
-                6 => 'Juni',
-                7 => 'Juli',
-                8 => 'Agustus',
-                9 => 'September',
-                10 => 'Oktober',
-                11 => 'November',
-                12 => 'Desember'
-            ];
-
-            if ($period === 'daily') {
-                $filterStart = Carbon::parse($selectedDate)->startOfDay();
-                $filterEnd = Carbon::parse($selectedDate)->endOfDay();
-                $periodLabel = 'Harian (' . Carbon::parse($selectedDate)->format('d/m/Y') . ')';
-            } elseif ($period === 'monthly') {
-                $filterStart = Carbon::createFromDate($selectedYear, $selectedMonth, 1)->startOfMonth();
-                $filterEnd = Carbon::createFromDate($selectedYear, $selectedMonth, 1)->endOfMonth();
-                $periodLabel = 'Bulan ' . ($monthNames[$selectedMonth] ?? $selectedMonth) . ' ' . $selectedYear;
-            } elseif ($period === 'yearly') {
-                $filterStart = Carbon::createFromDate($selectedYear, 1, 1)->startOfYear();
-                $filterEnd = Carbon::createFromDate($selectedYear, 12, 31)->endOfYear();
-                $periodLabel = 'Tahun ' . $selectedYear;
-            } else { // custom
-                $filterStart = !empty($startDate) ? Carbon::parse($startDate)->startOfDay() : null;
-                $filterEnd = !empty($endDate) ? Carbon::parse($endDate)->endOfDay() : null;
-                $periodLabel = ($startDate ? Carbon::parse($startDate)->format('d/m/Y') : 'Awal') . ' s/d ' . ($endDate ? Carbon::parse($endDate)->format('d/m/Y') : 'Sekarang');
-            }
 
             $pnlQuery = Booking::whereIn('booking_status', ['FULL_PAID', 'DP_PAID', 'COMPLETED']);
             if ($filterStart) $pnlQuery->whereDate('trip_date', '>=', $filterStart->toDateString());
@@ -1531,18 +1446,122 @@ class AdminController extends Controller
         return view('admin.schedules', compact('slots', 'targetDate'));
     }
 
+    /**
+     * Mem-parsing string tanggal format Y-m-d secara aman tanpa melempar exception.
+     */
+    private function parseValidYmdDate(mixed $value): ?Carbon
+    {
+        if (!is_string($value)) {
+            return null;
+        }
+
+        $trimmed = trim($value);
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $trimmed)) {
+            return null;
+        }
+
+        $parsed = Carbon::createFromFormat('Y-m-d', $trimmed);
+        if (!$parsed || $parsed->format('Y-m-d') !== $trimmed) {
+            return null;
+        }
+
+        return $parsed;
+    }
+
+    /**
+     * Menyelesaikan parameter periode laporan secara aman dari query request.
+     */
+    private function resolveReportPeriod(Request $request): array
+    {
+        $now = Carbon::now();
+        $period = $request->query('period', 'monthly');
+        if (!is_string($period) || !in_array($period, ['daily', 'monthly', 'yearly', 'custom'], true)) {
+            $period = ($request->filled('start_date') || $request->filled('end_date')) ? 'custom' : 'monthly';
+        }
+
+        $parsedSelectedDate = $this->parseValidYmdDate($request->query('date')) ?? $now->copy();
+        $selectedDate = $parsedSelectedDate->toDateString();
+
+        $rawMonth = $request->query('month', (int) $now->format('m'));
+        $rawYear = $request->query('year', (int) $now->format('Y'));
+
+        if (is_string($rawMonth) && str_contains($rawMonth, '-')) {
+            $parts = explode('-', $rawMonth, 2);
+            $selectedYear = (int) $parts[0];
+            $selectedMonth = (int) $parts[1];
+        } else {
+            $selectedYear = (int) $rawYear;
+            $selectedMonth = (int) $rawMonth;
+        }
+
+        if ($selectedMonth < 1 || $selectedMonth > 12) {
+            $selectedMonth = (int) $now->format('m');
+        }
+        if ($selectedYear < 2000 || $selectedYear > 2100) {
+            $selectedYear = (int) $now->format('Y');
+        }
+
+        $parsedStart = $this->parseValidYmdDate($request->query('start_date'));
+        $parsedEnd = $this->parseValidYmdDate($request->query('end_date'));
+        if ($parsedStart && $parsedEnd && $parsedStart->gt($parsedEnd)) {
+            [$parsedStart, $parsedEnd] = [$parsedEnd, $parsedStart];
+        }
+
+        $startDate = $parsedStart?->toDateString();
+        $endDate = $parsedEnd?->toDateString();
+
+        $monthNames = [
+            1 => 'Januari',
+            2 => 'Februari',
+            3 => 'Maret',
+            4 => 'April',
+            5 => 'Mei',
+            6 => 'Juni',
+            7 => 'Juli',
+            8 => 'Agustus',
+            9 => 'September',
+            10 => 'Oktober',
+            11 => 'November',
+            12 => 'Desember',
+        ];
+
+        if ($period === 'daily') {
+            $filterStart = $parsedSelectedDate->copy()->startOfDay();
+            $filterEnd = $parsedSelectedDate->copy()->endOfDay();
+            $periodLabel = 'Harian (' . $parsedSelectedDate->format('d/m/Y') . ')';
+        } elseif ($period === 'monthly') {
+            $filterStart = Carbon::createFromDate($selectedYear, $selectedMonth, 1)->startOfMonth();
+            $filterEnd = Carbon::createFromDate($selectedYear, $selectedMonth, 1)->endOfMonth();
+            $periodLabel = 'Bulan ' . ($monthNames[$selectedMonth] ?? $selectedMonth) . ' ' . $selectedYear;
+        } elseif ($period === 'yearly') {
+            $filterStart = Carbon::createFromDate($selectedYear, 1, 1)->startOfYear();
+            $filterEnd = Carbon::createFromDate($selectedYear, 12, 31)->endOfYear();
+            $periodLabel = 'Tahun ' . $selectedYear;
+        } else {
+            $filterStart = $parsedStart ? $parsedStart->copy()->startOfDay() : null;
+            $filterEnd = $parsedEnd ? $parsedEnd->copy()->endOfDay() : null;
+            $periodLabel = ($parsedStart ? $parsedStart->format('d/m/Y') : 'Awal')
+                . ' s/d '
+                . ($parsedEnd ? $parsedEnd->format('d/m/Y') : 'Sekarang');
+        }
+
+        return compact(
+            'period',
+            'selectedDate',
+            'selectedMonth',
+            'selectedYear',
+            'startDate',
+            'endDate',
+            'filterStart',
+            'filterEnd',
+            'periodLabel'
+        );
+    }
+
     public function storeSchedule(Request $request)
     {
         $totalCapacity = $this->getTotalCapacity();
-
-        $validated = $request->validate([
-            'slot_label' => 'required|string|max:100',
-            'start_time' => 'required',
-            'end_time'   => 'required',
-            'max_jeeps'  => "nullable|integer|min:1|max:{$totalCapacity}",
-        ], [
-            'max_jeeps.max' => "Jumlah kuota jeep per sesi tidak boleh melebihi total armada ({$totalCapacity} Jeep).",
-        ]);
+        $validated = $this->validateScheduleInput($request, $totalCapacity);
 
         ScheduleSlot::create([
             'slot_label' => $validated['slot_label'],
@@ -1559,15 +1578,7 @@ class AdminController extends Controller
     {
         $slot = ScheduleSlot::findOrFail($id);
         $totalCapacity = $this->getTotalCapacity();
-
-        $validated = $request->validate([
-            'slot_label' => 'required|string|max:100',
-            'start_time' => 'required',
-            'end_time'   => 'required',
-            'max_jeeps'  => "nullable|integer|min:1|max:{$totalCapacity}",
-        ], [
-            'max_jeeps.max' => "Jumlah kuota jeep per sesi tidak boleh melebihi total armada ({$totalCapacity} Jeep).",
-        ]);
+        $validated = $this->validateScheduleInput($request, $totalCapacity);
 
         $slot->update([
             'slot_label' => $validated['slot_label'],
@@ -1577,6 +1588,33 @@ class AdminController extends Controller
         ]);
 
         return redirect()->back()->with('success', "Jadwal sesi {$slot->slot_label} berhasil diperbarui!");
+    }
+
+    /**
+     * Memvalidasi input sesi jadwal (mendukung format HH:MM / HH:MM:SS serta jadwal lintas tengah malam).
+     */
+    private function validateScheduleInput(Request $request, int $totalCapacity): array
+    {
+        $timeRegex = '/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/';
+
+        $validated = $request->validate([
+            'slot_label' => 'required|string|max:100',
+            'start_time' => ['required', 'string', "regex:{$timeRegex}"],
+            'end_time'   => ['required', 'string', "regex:{$timeRegex}"],
+            'max_jeeps'  => "nullable|integer|min:1|max:{$totalCapacity}",
+        ], [
+            'start_time.regex' => 'Format jam mulai tidak valid. Gunakan format HH:MM (contoh: 08:00).',
+            'end_time.regex'   => 'Format jam selesai tidak valid. Gunakan format HH:MM (contoh: 10:30).',
+            'max_jeeps.max'    => "Jumlah kuota jeep per sesi tidak boleh melebihi total armada ({$totalCapacity} Jeep).",
+        ]);
+
+        if (substr($validated['start_time'], 0, 5) === substr($validated['end_time'], 0, 5)) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'end_time' => 'Jam selesai tidak boleh sama persis dengan jam mulai.',
+            ]);
+        }
+
+        return $validated;
     }
 
     public function toggleSchedule(Request $request, int $id)
@@ -2134,7 +2172,13 @@ class AdminController extends Controller
      */
     public function checkSlotAvailability(Request $request)
     {
-        $date = $request->query('date', date('Y-m-d'));
+        $rawDate = $request->query('date', date('Y-m-d'));
+        $parsedDate = $this->parseValidYmdDate($rawDate);
+        if (!$parsedDate) {
+            return response()->json(['error' => 'Format tanggal tidak valid. Gunakan format YYYY-MM-DD.'], 422);
+        }
+
+        $date = $parsedDate->toDateString();
         $excludeBookingId = (int) $request->query('exclude_booking_id', 0);
 
         $result = \App\Services\SlotAvailabilityService::getSlotAvailability($date, 1, $excludeBookingId);
@@ -2562,9 +2606,16 @@ class AdminController extends Controller
                 return redirect()->back()->with('error', "Pesanan {$booking->booking_code} sudah berstatus terbayar sah sebelumnya.");
             }
 
-            // 2. Guard: Cegah booking yang sudah dibatalkan
+            // 2. Guard: Cegah booking yang sudah dibatalkan atau melewati batas waktu
             if ($booking->booking_status === 'CANCELLED') {
                 return redirect()->back()->with('error', "Pesanan {$booking->booking_code} telah dibatalkan dan tidak dapat dikonfirmasi.");
+            }
+
+            if ($booking->booking_status === 'PENDING' && $booking->lock_expires_at && $booking->lock_expires_at->isPast()) {
+                $booking->update(['booking_status' => 'CANCELLED']);
+                $booking->payments()->where('payment_status', 'PENDING')->update(['payment_status' => 'EXPIRED']);
+
+                return redirect()->back()->with('error', "Batas waktu pembayaran tunai untuk pesanan {$booking->booking_code} telah berakhir (kedaluwarsa).");
             }
 
             // Temukan transaksi pembayaran pending terkait CASH
@@ -2722,12 +2773,27 @@ class AdminController extends Controller
 
         $payment = Payment::where('id', $paymentId)->where('booking_id', $id)->firstOrFail();
 
-        $filePath = Storage::disk('local')->path($payment->proof_image ?? '');
-        if (!$payment->proof_image || !file_exists($filePath)) {
+        $proofPath = trim((string) ($payment->proof_image ?? ''));
+        if ($proofPath === '' || str_contains($proofPath, '..')) {
             abort(404, 'Berkas fisik bukti transfer tidak ditemukan di penyimpanan server.');
         }
 
-        return response()->file($filePath);
+        $privateBase = realpath(Storage::disk('local')->path(''));
+        $privateFile = realpath(Storage::disk('local')->path($proofPath));
+        if ($privateBase && $privateFile && str_starts_with($privateFile, $privateBase . DIRECTORY_SEPARATOR) && is_file($privateFile)) {
+            return response()->file($privateFile);
+        }
+
+        // Kompatibilitas file lama di public/uploads/proofs/ tanpa menghapus atau memindahkan data lama
+        if (str_starts_with($proofPath, 'uploads/proofs/')) {
+            $legacyBase = realpath(public_path('uploads/proofs'));
+            $legacyFile = realpath(public_path($proofPath));
+            if ($legacyBase && $legacyFile && str_starts_with($legacyFile, $legacyBase . DIRECTORY_SEPARATOR) && is_file($legacyFile)) {
+                return response()->file($legacyFile);
+            }
+        }
+
+        abort(404, 'Berkas fisik bukti transfer tidak ditemukan di penyimpanan server.');
     }
 
     /**
@@ -2757,9 +2823,9 @@ class AdminController extends Controller
      */
     public function scanQrLookup(Request $request)
     {
-        $rawQuery = trim($request->input('token') ?? $request->input('code') ?? '');
+        $rawInput = $request->input('token') ?? $request->input('code');
 
-        if (empty($rawQuery)) {
+        if ($rawInput === null || (is_string($rawInput) && trim($rawInput) === '')) {
             return response()->json([
                 'status' => 'error',
                 'code' => 'EMPTY_INPUT',
@@ -2767,21 +2833,39 @@ class AdminController extends Controller
             ], 400);
         }
 
+        if (!is_string($rawInput) || mb_strlen(trim($rawInput)) > 500) {
+            return response()->json([
+                'status' => 'error',
+                'code' => 'INVALID_INPUT',
+                'message' => 'Format atau panjang token QR / kode booking tidak valid.'
+            ], 422);
+        }
+
+        $rawQuery = trim($rawInput);
+
         // Ekstraksi jika admin memindai full URL e-tiket
         $token = $rawQuery;
         if (filter_var($rawQuery, FILTER_VALIDATE_URL)) {
             $parsedUrl = parse_url($rawQuery);
             if (!empty($parsedUrl['query'])) {
                 parse_str($parsedUrl['query'], $queryParams);
-                if (!empty($queryParams['code'])) {
+                if (!empty($queryParams['code']) && is_string($queryParams['code'])) {
                     $token = trim($queryParams['code']);
-                } elseif (!empty($queryParams['booking_code'])) {
+                } elseif (!empty($queryParams['booking_code']) && is_string($queryParams['booking_code'])) {
                     $token = trim($queryParams['booking_code']);
                 }
             } else {
                 $segments = explode('/', trim($parsedUrl['path'] ?? '', '/'));
-                $token = end($segments);
+                $token = trim((string) end($segments));
             }
+        }
+
+        if ($token === '' || mb_strlen($token) > 100 || !preg_match('/^[A-Za-z0-9\-_]+$/', $token)) {
+            return response()->json([
+                'status' => 'error',
+                'code' => 'INVALID_INPUT',
+                'message' => 'Token QR atau kode booking tidak valid.'
+            ], 422);
         }
 
         // Cari booking berdasarkan qr_token atau booking_code

@@ -71,6 +71,43 @@
             }
         }
 
+        function renderSafeConfirmMessage(targetEl, rawMessage) {
+            targetEl.textContent = '';
+            const text = String(rawMessage ?? '');
+            const allowedTags = new Set(['STRONG', 'B', 'EM', 'BR', 'SPAN']);
+
+            if (!/[<>]/.test(text)) {
+                targetEl.textContent = text;
+                return;
+            }
+
+            const parsed = new DOMParser().parseFromString(text, 'text/html');
+
+            function appendSafeNodes(sourceNode, destParent) {
+                sourceNode.childNodes.forEach(node => {
+                    if (node.nodeType === Node.TEXT_NODE) {
+                        destParent.appendChild(document.createTextNode(node.textContent || ''));
+                    } else if (node.nodeType === Node.ELEMENT_NODE) {
+                        if (allowedTags.has(node.tagName)) {
+                            const safeEl = document.createElement(node.tagName.toLowerCase());
+                            const classAttr = node.getAttribute('class');
+                            if (classAttr) {
+                                safeEl.setAttribute('class', classAttr);
+                            }
+                            if (node.tagName !== 'BR') {
+                                appendSafeNodes(node, safeEl);
+                            }
+                            destParent.appendChild(safeEl);
+                        } else if (node.textContent) {
+                            destParent.appendChild(document.createTextNode(node.textContent));
+                        }
+                    }
+                });
+            }
+
+            appendSafeNodes(parsed.body, targetEl);
+        }
+
         window.showConfirmModal = function (options) {
             ensureModalInBody();
 
@@ -92,7 +129,7 @@
             const type = options.type || 'warning'; // 'success' | 'danger' | 'warning' | 'info'
 
             titleEl.textContent = title;
-            msgEl.innerHTML = message;
+            renderSafeConfirmMessage(msgEl, message);
             btnSubmit.textContent = confirmText;
             btnCancel.textContent = cancelText;
 

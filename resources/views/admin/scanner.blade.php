@@ -885,6 +885,36 @@
             }
         }
 
+        function sanitizeSafeUrl(url) {
+            if (typeof url !== 'string' || url.trim() === '') return '#';
+            try {
+                const parsed = new URL(url, window.location.origin);
+                if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+                    return parsed.href;
+                }
+            } catch (e) {
+                // Invalid URL
+            }
+            return '#';
+        }
+
+        function createSvgIcon(paths, className) {
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('class', className);
+            svg.setAttribute('fill', 'none');
+            svg.setAttribute('stroke', 'currentColor');
+            svg.setAttribute('viewBox', '0 0 24 24');
+            paths.forEach(p => {
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('stroke-linecap', 'round');
+                path.setAttribute('stroke-linejoin', 'round');
+                path.setAttribute('stroke-width', p.width || '2');
+                path.setAttribute('d', p.d);
+                svg.appendChild(path);
+            });
+            return svg;
+        }
+
         // Menambahkan baris ke tabel riwayat secara langsung (Real-time DOM update)
         function prependSettlementRow(data) {
             const tbody = document.getElementById('settlementsTableBody');
@@ -893,31 +923,59 @@
 
             const tr = document.createElement('tr');
             tr.className = 'hover:bg-slate-50/70 transition-colors bg-emerald-50/40 animate-pulse';
-            tr.innerHTML = `
-                <td class="py-3.5 px-4 text-slate-500 whitespace-nowrap">${data.paid_at}</td>
-                <td class="py-3.5 px-4 font-mono font-bold text-slate-900 whitespace-nowrap">#${data.booking_code}</td>
-                <td class="py-3.5 px-4 font-semibold text-slate-900">${data.customer_name}</td>
-                <td class="py-3.5 px-4 text-slate-700">${data.package_name}</td>
-                <td class="py-3.5 px-4 font-bold text-emerald-700 whitespace-nowrap">${data.formatted_remaining_paid}</td>
-                <td class="py-3.5 px-4">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-700">
-                        ${data.payment_method}
-                    </span>
-                </td>
-                <td class="py-3.5 px-4">
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">
-                        <svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                        LUNAS
-                    </span>
-                </td>
-                <td class="py-3.5 px-4 text-center whitespace-nowrap">
-                    <a href="${data.ticket_url}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold transition-all">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                        <span>E-Tiket</span>
-                    </a>
-                </td>
-            `;
 
+            const tdTime = document.createElement('td');
+            tdTime.className = 'py-3.5 px-4 text-slate-500 whitespace-nowrap';
+            tdTime.textContent = data.paid_at || '-';
+
+            const tdCode = document.createElement('td');
+            tdCode.className = 'py-3.5 px-4 font-mono font-bold text-slate-900 whitespace-nowrap';
+            tdCode.textContent = '#' + (data.booking_code || '-');
+
+            const tdCustomer = document.createElement('td');
+            tdCustomer.className = 'py-3.5 px-4 font-semibold text-slate-900';
+            tdCustomer.textContent = data.customer_name || '-';
+
+            const tdPackage = document.createElement('td');
+            tdPackage.className = 'py-3.5 px-4 text-slate-700';
+            tdPackage.textContent = data.package_name || '-';
+
+            const tdAmount = document.createElement('td');
+            tdAmount.className = 'py-3.5 px-4 font-bold text-emerald-700 whitespace-nowrap';
+            tdAmount.textContent = data.formatted_remaining_paid || '-';
+
+            const tdMethod = document.createElement('td');
+            tdMethod.className = 'py-3.5 px-4';
+            const methodBadge = document.createElement('span');
+            methodBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-700';
+            methodBadge.textContent = data.payment_method || '-';
+            tdMethod.appendChild(methodBadge);
+
+            const tdStatus = document.createElement('td');
+            tdStatus.className = 'py-3.5 px-4';
+            const statusBadge = document.createElement('span');
+            statusBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800';
+            statusBadge.appendChild(createSvgIcon([{ d: 'M5 13l4 4L19 7', width: '2.5' }], 'w-3 h-3 text-emerald-600'));
+            statusBadge.appendChild(document.createTextNode('LUNAS'));
+            tdStatus.appendChild(statusBadge);
+
+            const tdAction = document.createElement('td');
+            tdAction.className = 'py-3.5 px-4 text-center whitespace-nowrap';
+            const ticketLink = document.createElement('a');
+            ticketLink.href = sanitizeSafeUrl(data.ticket_url);
+            ticketLink.target = '_blank';
+            ticketLink.rel = 'noopener noreferrer';
+            ticketLink.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold transition-all';
+            ticketLink.appendChild(createSvgIcon([
+                { d: 'M15 12a3 3 0 11-6 0 3 3 0 016 0z' },
+                { d: 'M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z' }
+            ], 'w-3.5 h-3.5'));
+            const ticketText = document.createElement('span');
+            ticketText.textContent = 'E-Tiket';
+            ticketLink.appendChild(ticketText);
+            tdAction.appendChild(ticketLink);
+
+            tr.append(tdTime, tdCode, tdCustomer, tdPackage, tdAmount, tdMethod, tdStatus, tdAction);
             tbody.insertBefore(tr, tbody.firstChild);
 
             // Hilangkan efek pulse setelah 3 detik

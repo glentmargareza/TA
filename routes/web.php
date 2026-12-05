@@ -51,7 +51,7 @@ Route::get('/cek-tiket', [TicketController::class, 'check'])->middleware('auth')
 Route::get('/tiket/{code}', [TicketController::class, 'show'])->name('ticket.show');
 
 // 4. Portal Admin & Loket Basecamp
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
     Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
     Route::get('/bookings', [AdminController::class, 'bookings'])->name('bookings');
     Route::get('/armada', [AdminController::class, 'armada'])->name('armada');

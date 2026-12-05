@@ -94,21 +94,52 @@ class MidtransCoreApiService
         // 6. Susun Payload Sesuai Metode Pembayaran Resmi Midtrans
         $payload = $this->buildChargePayload($booking, $orderId, $chargeAmount, $adminFee, $feeData, $paymentMethod, $paymentStage);
 
-        // 7. Eksekusi Request Charge ke Midtrans Sandbox API
+        // 7. Pastikan Server Key tersedia sebelum memanggil Midtrans API
+        $serverKey = config('services.midtrans.server_key');
+        if (!is_string($serverKey) || trim($serverKey) === '') {
+            Log::error("Midtrans Server Key belum dikonfigurasi saat memproses charge [{$orderId}].");
+            throw new \RuntimeException('Konfigurasi gateway pembayaran belum tersedia.');
+        }
+
+        // 8. Eksekusi Request Charge ke Midtrans Sandbox API
         try {
-            $response = \Midtrans\CoreApi::charge($payload);
+            $response = $this->executeMidtransCharge($payload);
         } catch (\Exception $e) {
             Log::error("Midtrans Core API Charge Error [{$orderId}]: " . $e->getMessage());
             throw new \RuntimeException('Gagal menghubungi gateway pembayaran Midtrans: ' . $e->getMessage(), $e->getCode(), $e);
         }
 
-        // 8. Ekstraksi dan Normalisasi Data Respons
+        // 9. Ekstraksi dan Normalisasi Data Respons
         $normalizedData = $this->extractNormalizedResponse($response, $orderId, $paymentMethod, $grossAmount, $chargeAmount, $adminFee, $feeData);
 
-        // 9. Simpan Transaksi ke Tabel payments (Defensif Kompatibel)
+        // 10. Batalkan pembayaran CASH PENDING jika pelanggan berpindah ke pembayaran online Midtrans
+        Payment::where('booking_id', $booking->id)
+            ->where('payment_type', 'CASH')
+            ->where('payment_status', 'PENDING')
+            ->update(['payment_status' => 'EXPIRED']);
+
+        // 11. Simpan Transaksi ke Tabel payments (Defensif Kompatibel)
         $payment = $this->persistPaymentRecord($booking, $normalizedData, $paymentStage);
 
+        // 12. Sinkronkan lock_expires_at booking dengan masa berlaku transaksi online Midtrans
+        $onlineExpiresAt = $payment->expires_at
+            ?? (!empty($normalizedData['expires_at'])
+                ? Carbon::parse($normalizedData['expires_at'], 'Asia/Jakarta')
+                : now('Asia/Jakarta')->addMinutes(30));
+
+        $booking->update([
+            'lock_expires_at' => $onlineExpiresAt,
+        ]);
+
         return $normalizedData;
+    }
+
+    /**
+     * Mengeksekusi pemanggilan statis Midtrans CoreApi::charge
+     */
+    protected function executeMidtransCharge(array $payload)
+    {
+        return \Midtrans\CoreApi::charge($payload);
     }
 
     /**
