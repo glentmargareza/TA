@@ -32,7 +32,7 @@
                     <div class="flex items-center gap-3">
                         
                         <div>
-                            <h3 class="text-base font-extrabold text-merapiText-primary font-display tracking-tight">Daftar Paket Tour</h3>
+                            <h2 class="text-base font-extrabold text-merapiText-primary font-display tracking-tight">Daftar Paket Tour</h2>
                             <p class="text-xs text-merapiText-secondary mt-0.5">Paket berstatus aktif otomatis dapat dipilih oleh wisatawan pada form reservasi online.</p>
                         </div>
                     </div>
@@ -67,8 +67,8 @@
                                     </td>
 
                                     <!-- Aksi (Foto, Edit & Hapus) -->
-                                    <td class="py-4 px-4 text-center whitespace-nowrap">
-                                        <div class="flex items-center justify-center gap-1.5">
+                                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                                        <x-admin.action-group>
                                             <!-- Tombol Buka Detail & Kelola Foto -->
                                             <x-action-button 
                                                 type="photo" 
@@ -94,7 +94,7 @@
                                                 onclick="handleEditPackageClick(this)" />
 
                                             <!-- Tombol Hapus dengan Konfirmasi Modal Kustom -->
-                                            <form action="{{ route('admin.packages.destroy', $pkg->id) }}" method="POST" class="inline"
+                                            <form action="{{ route('admin.packages.destroy', $pkg->id) }}" method="POST" class="inline ml-2"
                                                   data-confirm-title="Hapus Paket Wisata"
                                                   data-confirm-message="Apakah Anda yakin ingin menghapus paket <strong class='text-merapiText-primary font-bold'>{{ $pkg->name }}</strong>? Paket tidak akan dapat dipesan lagi oleh wisatawan."
                                                   data-confirm-type="danger"
@@ -104,7 +104,7 @@
                                                 @method('DELETE')
                                                 <x-action-button type="delete" as="submit" title="Hapus Paket" />
                                             </form>
-                                        </div>
+                                        </x-admin.action-group>
                                     </td>
 
                                     <!-- Paket Wisata & Gambar -->
@@ -209,7 +209,7 @@
                         <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                     </div>
                     <div>
-                        <h3 class="font-extrabold text-merapiText-primary text-base font-display">Tambah Paket Wisata Baru</h3>
+                        <h2 class="font-extrabold text-merapiText-primary text-base font-display">Tambah Paket Wisata Baru</h2>
                         <p class="text-xs text-merapiText-secondary">Lengkapi informasi tarif, durasi, dan rute destinasi Jeep</p>
                     </div>
                 </div>
@@ -311,7 +311,7 @@
                         <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                     </div>
                     <div>
-                        <h3 class="font-extrabold text-merapiText-primary text-base font-display">Edit Informasi Paket</h3>
+                        <h2 class="font-extrabold text-merapiText-primary text-base font-display">Edit Informasi Paket</h2>
                         <p class="text-xs text-merapiText-secondary">Perbarui rincian tarif, durasi, atau daftar destinasi paket</p>
                     </div>
                 </div>

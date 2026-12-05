@@ -51,13 +51,13 @@
         class="no-print"
     >
         <x-slot:actions>
-            <a href="{{ route('admin.reports.csv', request()->all()) }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary text-xs font-bold shadow-2xs transition-all cursor-pointer">
+            <a href="{{ route('admin.reports.csv', request()->all()) }}" class="btn-sm inline-flex items-center gap-1.5 px-3.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary shadow-2xs transition-all cursor-pointer">
                 <svg class="w-4 h-4 text-merapiText-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
                 <span>Unduh CSV</span>
             </a>
-            <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer active:scale-95">
+            <button type="button" onclick="window.print()" class="btn-sm inline-flex items-center gap-1.5 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-xs hover:shadow transition-all cursor-pointer active:scale-95">
                 <x-icon name="printer" class="w-4 h-4" />
                 <span>Cetak Laporan</span>
             </button>
@@ -344,7 +344,7 @@
     <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs no-print space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-wukirsari-border">
             <div>
-                <h3 class="text-base font-bold text-merapiText-primary flex items-center gap-2">
+                <h2 class="text-base font-bold text-merapiText-primary flex items-center gap-2">
                     <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
                     </svg>
@@ -383,7 +383,7 @@
     <div class="bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden">
         <div class="p-4 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-gradient-to-r from-slate-50 to-white">
             <div>
-                <h3 class="text-base font-bold text-merapiText-primary">Tabel Rincian Laba Rugi Komprehensif</h3>
+                <h2 class="text-base font-bold text-merapiText-primary">Tabel Rincian Laba Rugi Komprehensif</h2>
                 <p class="text-xs text-merapiText-secondary mt-0.5">
                     Periode: {{ $periodLabel }} &bull; Standar Akuntansi Entitas Mikro, Kecil, dan Menengah (SAK EMKM)
                 </p>
@@ -615,7 +615,7 @@
     <!-- 2. TABEL RINCIAN KINERJA PER PAKET WISATA -->
     <div class="bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden no-print">
         <div class="p-4 sm:p-6 border-b border-wukirsari-border bg-gradient-to-r from-slate-50 to-white">
-            <h3 class="text-base font-bold text-merapiText-primary">Rincian Kontribusi per Paket Wisata</h3>
+            <h2 class="text-base font-bold text-merapiText-primary">Rincian Kontribusi per Paket Wisata</h2>
             <p class="text-xs text-merapiText-secondary mt-0.5">Analisis pendapatan sewa paket, beban operasional, dan kontribusi laba bersih.</p>
         </div>
 
@@ -673,7 +673,7 @@
     <div class="bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden no-print">
         <div class="p-4 sm:p-6 border-b border-wukirsari-border flex items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
             <div>
-                <h3 class="text-base font-bold text-merapiText-primary">Daftar Transaksi Trip Sukses Periode Ini</h3>
+                <h2 class="text-base font-bold text-merapiText-primary">Daftar Transaksi Trip Sukses Periode Ini</h2>
                 <p class="text-xs text-merapiText-secondary mt-0.5">Rincian booking terverifikasi yang membentuk omzet dan laba periode ini.</p>
             </div>
             <span class="text-xs font-bold text-merapiText-secondary bg-wukirsari-sage px-3 py-1 rounded-full">
@@ -860,7 +860,7 @@
     <div class="bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden">
         <div class="p-4 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white no-print">
             <div>
-                <h3 class="text-base font-bold text-merapiText-primary">Rincian Transaksi Penjualan</h3>
+                <h2 class="text-base font-bold text-merapiText-primary">Rincian Transaksi Penjualan</h2>
                 <p class="text-xs text-merapiText-secondary mt-0.5">Daftar transaksi pesanan tiket Jeep, nominal kas terbayar, dan sisa pelunasan.</p>
             </div>
         </div>

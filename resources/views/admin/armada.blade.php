@@ -3,7 +3,7 @@
     <!-- Header Banner -->
     <x-admin.header title="Monitoring Armada Jeep & Driver" subtitle="Admin memantau kesiapan armada Jeep, ketersediaan pangkalan, serta status operasional driver Paguyuban.">
         <x-slot:actions>
-            <button type="button" onclick="openAddJeepModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold shadow-sm hover:shadow transition-all cursor-pointer active:scale-95">
+            <button type="button" onclick="openAddJeepModal()" class="btn-sm inline-flex items-center gap-1.5 px-3.5 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-sm hover:shadow transition-all cursor-pointer active:scale-95">
                 <x-icon name="plus" class="w-4 h-4" />
                 <span>Tambah Kendaraan</span>
             </button>
@@ -23,15 +23,15 @@
         <div class="bg-white rounded-2xl border border-wukirsari-border/80 shadow-xs overflow-hidden">
             <div class="p-5 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
                 <div>
-                    <h3 class="text-base font-bold text-merapiText-primary font-display">Pemakaian Armada per Sesi</h3>
+                    <h2 class="text-base font-bold text-merapiText-primary font-display">Pemakaian Armada per Sesi</h2>
                     <p class="text-xs text-merapiText-secondary mt-0.5" id="quotaSub">Data langsung dari sistem booking. Berkurang otomatis saat ada pesanan.</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="button" id="quotaPrev" class="w-8 h-8 rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage inline-flex items-center justify-center cursor-pointer text-merapiText-primary" aria-label="Tanggal Sebelumnya">
+                    <button type="button" id="quotaPrev" class="w-10 h-10 sm:w-8 sm:h-8 rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage inline-flex items-center justify-center cursor-pointer text-merapiText-primary" aria-label="Tanggal Sebelumnya">
                         <svg class="w-4 h-4 -translate-x-px shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                     </button>
                     <input type="date" id="quotaDate" aria-label="Tanggal Kuota Armada" class="px-3 py-1.5 rounded-xl border border-wukirsari-border text-xs font-bold text-merapiText-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
-                    <button type="button" id="quotaNext" class="w-8 h-8 rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage inline-flex items-center justify-center cursor-pointer text-merapiText-primary" aria-label="Tanggal Berikutnya">
+                    <button type="button" id="quotaNext" class="w-10 h-10 sm:w-8 sm:h-8 rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage inline-flex items-center justify-center cursor-pointer text-merapiText-primary" aria-label="Tanggal Berikutnya">
                         <svg class="w-4 h-4 translate-x-px shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </button>
                     <button type="button" id="quotaToday" class="px-3 py-1.5 rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-xs font-bold text-merapiText-primary cursor-pointer">Hari Ini</button>
@@ -46,7 +46,7 @@
         <div class="bg-white rounded-2xl border border-wukirsari-border/80 shadow-xs overflow-hidden">
             <div class="p-5 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
                 <div>
-                    <h3 class="text-base font-bold text-merapiText-primary font-display tabular-nums">Status & Kesiapan Driver ({{ $totalDriversCount }} Driver)</h3>
+                    <h2 class="text-base font-bold text-merapiText-primary font-display tabular-nums">Status & Kesiapan Driver ({{ $totalDriversCount }} Driver)</h2>
                     <p class="text-xs text-merapiText-secondary mt-0.5">Daftar driver yang siap ditugaskan melayani wisatawan dan driver yang sedang libur/tidak aktif.</p>
                 </div>
             </div>
@@ -58,7 +58,7 @@
                         <div class="flex items-center justify-between pb-3 mb-4 border-b border-emerald-200/70">
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                                <h4 class="text-sm font-extrabold text-merapiText-primary tracking-tight font-display">Daftar Driver yang Aktif</h4>
+                                <h3 class="text-sm font-extrabold text-merapiText-primary tracking-tight font-display">Daftar Driver yang Aktif</h3>
                                 <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold font-display tabular-nums tracking-wide tabular-nums">{{ $activeDriversCount }}</span>
                             </div>
                         </div>
@@ -126,7 +126,7 @@
                         <div class="flex items-center justify-between pb-3 mb-4 border-b border-wukirsari-border">
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                                <h4 class="text-sm font-extrabold text-merapiText-primary tracking-tight font-display">Daftar Driver yang Tidak Aktif</h4>
+                                <h3 class="text-sm font-extrabold text-merapiText-primary tracking-tight font-display">Daftar Driver yang Tidak Aktif</h3>
                                 <span class="px-2 py-0.5 rounded-full bg-slate-200 text-merapiText-primary text-xs font-bold font-display tabular-nums tracking-wide tabular-nums">{{ $inactiveDriversCount }}</span>
                             </div>
                         </div>
@@ -207,7 +207,7 @@
                             <x-icon name="car" class="w-5 h-5 text-emerald-700" />
                         </div>
                         <div>
-                            <h3 class="font-extrabold text-merapiText-primary text-base font-display">Tambah Kendaraan Baru</h3>
+                            <h2 class="font-extrabold text-merapiText-primary text-base font-display">Tambah Kendaraan Baru</h2>
                             <p class="text-xs text-merapiText-secondary">Nomor plat / unit diurutkan otomatis dari 1</p>
                         </div>
                     </div>

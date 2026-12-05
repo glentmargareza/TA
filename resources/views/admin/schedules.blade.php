@@ -3,7 +3,7 @@
     <!-- Header Banner -->
     <x-admin.header title="Kelola Jadwal & Sesi Keberangkatan" subtitle="Atur jam operasional trip dan ketersediaan waktu pemesanan tiket wisatawan.">
         <x-slot:actions>
-            <button type="button" onclick="openCreateScheduleModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer active:scale-95">
+            <button type="button" onclick="openCreateScheduleModal()" class="btn-sm inline-flex items-center gap-1.5 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-xs hover:shadow transition-all cursor-pointer active:scale-95">
                 <x-icon name="plus" class="w-4 h-4" />
                 <span>Tambah Sesi Baru</span>
             </button>
@@ -28,7 +28,7 @@
         <div class="bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden">
             <div class="p-4 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
                 <div>
-                    <h3 class="text-base font-bold text-merapiText-primary font-display">Daftar Slot Waktu Keberangkatan</h3>
+                    <h2 class="text-base font-bold text-merapiText-primary font-display">Daftar Slot Waktu Keberangkatan</h2>
                     <p class="text-xs text-merapiText-secondary mt-0.5">Wisatawan hanya dapat memilih sesi yang berstatus aktif saat melakukan pemesanan tiket.</p>
                 </div>
             </div>
@@ -60,8 +60,8 @@
                                 </td>
 
                                 <!-- Aksi (Edit & Hapus) -->
-                                <td class="py-4 px-4 text-center whitespace-nowrap">
-                                    <div class="flex items-center justify-center gap-1.5">
+                                <td class="py-4 px-4 text-right whitespace-nowrap">
+                                    <x-admin.action-group>
                                         <x-action-button 
                                             type="edit"
                                             title="Edit Sesi Jadwal"
@@ -73,7 +73,7 @@
                                             onclick="handleEditScheduleClick(this)" />
                                         
                                         <!-- Tombol Hapus dengan Konfirmasi Modal Kustom -->
-                                        <form action="{{ route('admin.schedules.destroy', $slot->id) }}" method="POST" class="inline-block"
+                                        <form action="{{ route('admin.schedules.destroy', $slot->id) }}" method="POST" class="inline-block ml-2"
                                               data-confirm-title="Hapus Sesi Jadwal"
                                               data-confirm-message="Apakah Anda yakin ingin menghapus sesi jadwal <strong class='text-merapiText-primary font-bold'>{{ $slot->slot_label }}</strong>? Tindakan ini akan menghapus slot waktu keberangkatan."
                                               data-confirm-type="danger"
@@ -83,7 +83,7 @@
                                             @method('DELETE')
                                             <x-action-button type="delete" as="submit" title="Hapus Sesi" />
                                         </form>
-                                    </div>
+                                    </x-admin.action-group>
                                 </td>
 
                                 <!-- Nama Sesi -->
@@ -118,7 +118,7 @@
                                           data-confirm-text="{{ $slot->is_active ? 'Ya, Tutup Sesi' : 'Ya, Buka Sesi' }}"
                                           data-confirm-cancel="Batal">
                                         @csrf
-                                        <button type="submit" title="Klik untuk mengubah status buka/tutup sesi" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shadow-2xs {{ $slot->is_active ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100' : 'bg-wukirsari-sage text-merapiText-secondary border border-wukirsari-border hover:bg-slate-200' }}">
+                                        <button type="submit" title="Klik untuk mengubah status buka/tutup sesi" class="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shadow-2xs {{ $slot->is_active ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100' : 'bg-wukirsari-sage text-merapiText-secondary border border-wukirsari-border hover:bg-slate-200' }}">
                                             <span>{{ $slot->is_active ? 'Aktif' : 'Tutup' }}</span>
                                         </button>
                                     </form>
@@ -149,7 +149,7 @@
                         <x-icon name="clock" class="w-5 h-5 text-emerald-700" />
                     </div>
                     <div>
-                        <h3 class="font-extrabold text-merapiText-primary text-base font-display">Tambah Sesi Baru</h3>
+                        <h2 class="font-extrabold text-merapiText-primary text-base font-display">Tambah Sesi Baru</h2>
                         <p class="text-xs text-merapiText-secondary">Tentukan jam dan batas armada per sesi</p>
                     </div>
                 </div>
@@ -204,7 +204,7 @@
                         <x-icon name="pencil" class="w-5 h-5 text-emerald-700" />
                     </div>
                     <div>
-                        <h3 class="font-extrabold text-merapiText-primary text-base font-display">Edit Sesi Jadwal</h3>
+                        <h2 class="font-extrabold text-merapiText-primary text-base font-display">Edit Sesi Jadwal</h2>
                         <p class="text-xs text-merapiText-secondary">Perbarui jam keberangkatan atau batas kuota</p>
                     </div>
                 </div>

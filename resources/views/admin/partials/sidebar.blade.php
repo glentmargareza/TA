@@ -64,77 +64,77 @@
         <!-- Menu Navigasi Admin -->
         <nav class="space-y-1.5">
             <!-- 1. Dashboard & Omzet -->
-            <a href="{{ route('admin.dashboard') }}" class="min-h-[40px] md:min-h-0 flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.dashboard') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                <div class="flex items-center gap-3">
-                    <svg class="w-4 h-4 {{ request()->routeIs('admin.dashboard') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-                    <span>Dashboard & Omzet</span>
+            <a href="{{ route('admin.dashboard') }}" class="h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.dashboard') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                <div class="flex items-center gap-3 min-w-0">
+                    <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.dashboard') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                    <span class="truncate">Dashboard & Omzet</span>
                 </div>
             </a>
 
             <!-- 2. Manajemen Booking -->
-            <a href="{{ route('admin.bookings') }}" class="min-h-[40px] md:min-h-0 flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.bookings*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                <div class="flex items-center gap-3">
-                    <svg class="w-4 h-4 {{ request()->routeIs('admin.bookings*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    <span>Manajemen Booking</span>
+            <a href="{{ route('admin.bookings') }}" class="h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.bookings*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                <div class="flex items-center gap-3 min-w-0">
+                    <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.bookings*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <span class="truncate">Manajemen Booking</span>
                 </div>
             </a>
 
             <!-- 2b. QR Scanner -->
-            <a href="{{ route('admin.scanner') }}" class="min-h-[40px] md:min-h-0 flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.scanner*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+            <a href="{{ route('admin.scanner') }}" class="h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.scanner*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                 <div class="flex items-center gap-3 min-w-0">
                     <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.scanner*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
-                    <span class="whitespace-nowrap">QR Scanner</span>
+                    <span class="truncate">QR Scanner</span>
                 </div>
-                <span class="px-1.5 py-0.5 rounded text-xs font-bold bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 shrink-0">Scan</span>
+                <span class="px-1.5 py-0.5 leading-none rounded-lg text-xs font-bold bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 shrink-0">Scan</span>
             </a>
 
             <!-- 3. Monitoring Armada -->
-            <a href="{{ route('admin.armada') }}" class="min-h-[40px] md:min-h-0 flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.armada*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                <div class="flex items-center gap-3">
-                    <svg class="w-4 h-4 {{ request()->routeIs('admin.armada*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 17a2 2 0 100-4 2 2 0 000 4zm8 0a2 2 0 100-4 2 2 0 000 4zM4 11h16M4 11l2-6h12l2 6M4 11v6a1 1 0 001 1h1m10 0h1a1 1 0 001-1v-6"/></svg>
-                    <span>Monitoring Armada</span>
+            <a href="{{ route('admin.armada') }}" class="h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.armada*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                <div class="flex items-center gap-3 min-w-0">
+                    <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.armada*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 17a2 2 0 100-4 2 2 0 000 4zm8 0a2 2 0 100-4 2 2 0 000 4zM4 11h16M4 11l2-6h12l2 6M4 11v6a1 1 0 001 1h1m10 0h1a1 1 0 001-1v-6"/></svg>
+                    <span class="truncate">Monitoring Armada</span>
                 </div>
             </a>
 
             <!-- 4. Kelola Paket Wisata -->
-            <a href="{{ route('admin.packages') }}" class="min-h-[40px] md:min-h-0 flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.packages*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                <div class="flex items-center gap-3">
-                    <svg class="w-4 h-4 {{ request()->routeIs('admin.packages*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-                    <span>Kelola Paket Wisata</span>
+            <a href="{{ route('admin.packages') }}" class="h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.packages*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                <div class="flex items-center gap-3 min-w-0">
+                    <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.packages*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                    <span class="truncate">Kelola Paket Wisata</span>
                 </div>
             </a>
 
             <!-- 5. Kelola Jadwal Sesi -->
-            <a href="{{ route('admin.schedules') }}" class="min-h-[40px] md:min-h-0 flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.schedules*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                <div class="flex items-center gap-3">
-                    <svg class="w-4 h-4 {{ request()->routeIs('admin.schedules*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <span>Kelola Jadwal Sesi</span>
+            <a href="{{ route('admin.schedules') }}" class="h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.schedules*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                <div class="flex items-center gap-3 min-w-0">
+                    <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.schedules*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span class="truncate">Kelola Jadwal Sesi</span>
                 </div>
             </a>
 
             <!-- 6. Pengeluaran Operasional -->
-            <a href="{{ route('admin.expenses') }}" class="min-h-[40px] md:min-h-0 flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.expenses*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                <div class="flex items-center gap-3">
-                    <svg class="w-4 h-4 {{ request()->routeIs('admin.expenses*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <a href="{{ route('admin.expenses') }}" class="h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.expenses*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                <div class="flex items-center gap-3 min-w-0">
+                    <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.expenses*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
                     </svg>
-                    <span>Pengeluaran</span>
+                    <span class="truncate">Pengeluaran</span>
                 </div>
             </a>
 
             <!-- 7. Laporan Penjualan & Laba Rugi -->
-            <a href="{{ route('admin.reports') }}" class="min-h-[40px] md:min-h-0 flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.reports*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                <div class="flex items-center gap-3">
-                    <svg class="w-4 h-4 {{ request()->routeIs('admin.reports*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                    <span>Laporan & Laba Rugi</span>
+            <a href="{{ route('admin.reports') }}" class="h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.reports*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                <div class="flex items-center gap-3 min-w-0">
+                    <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.reports*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    <span class="truncate">Laporan & Laba Rugi</span>
                 </div>
             </a>
 
             <!-- 7. Manajemen Ulasan -->
-            <a href="{{ route('admin.reviews') }}" class="min-h-[40px] md:min-h-0 flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.reviews*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                <div class="flex items-center gap-3">
-                    <svg class="w-4 h-4 {{ request()->routeIs('admin.reviews*') ? 'text-yellow-300' : 'text-sunrise-gold' }}" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    <span>Manajemen Ulasan</span>
+            <a href="{{ route('admin.reviews') }}" class="h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.reviews*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                <div class="flex items-center gap-3 min-w-0">
+                    <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.reviews*') ? 'text-yellow-300' : 'text-sunrise-gold' }}" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    <span class="truncate">Manajemen Ulasan</span>
                 </div>
             </a>
 
@@ -142,23 +142,23 @@
             @php
                 $sidebarUnreadCount = $unreadNotificationsCount ?? \App\Models\ActivityLog::unread()->count();
             @endphp
-            <a href="{{ route('admin.notifications') }}" class="min-h-[40px] md:min-h-0 flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.notifications*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                <div class="flex items-center gap-3">
-                    <svg class="w-4 h-4 {{ request()->routeIs('admin.notifications*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                    <span>Notifikasi</span>
+            <a href="{{ route('admin.notifications') }}" class="h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.notifications*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                <div class="flex items-center gap-3 min-w-0">
+                    <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.notifications*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                    <span class="truncate">Notifikasi</span>
                 </div>
                 @if($sidebarUnreadCount > 0)
-                <span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white text-xs font-black shadow-xs animate-pulse tabular-nums">
+                <span class="px-2 py-0.5 leading-none rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white text-xs font-black shadow-xs animate-pulse tabular-nums shrink-0">
                     {{ $sidebarUnreadCount }}
                 </span>
                 @endif
             </a>
 
             <!-- 9. Pengaturan -->
-            <a href="{{ route('admin.settings') }}" class="min-h-[40px] md:min-h-0 flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.settings*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                <div class="flex items-center gap-3">
+            <a href="{{ route('admin.settings') }}" class="h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs transition-all duration-200 {{ request()->routeIs('admin.settings*') ? 'bg-gradient-to-r from-emerald-600 via-emerald-600/90 to-emerald-700/80 text-white font-extrabold shadow-md shadow-emerald-950/60 border border-emerald-400/40' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                <div class="flex items-center gap-3 min-w-0">
                     <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.settings*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    <span>Pengaturan</span>
+                    <span class="truncate">Pengaturan</span>
                 </div>
             </a>
         </nav>
@@ -167,7 +167,7 @@
     <!-- Profil & Logout (Footer Sidebar) -->
     <div class="relative z-10 pt-4 border-t border-white/10 mt-6 space-y-2.5">
         <div class="flex items-center gap-3 p-2 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
-            <div class="w-8 h-8 rounded bg-emerald-700/60 border border-emerald-400/40 flex items-center justify-center text-white font-bold text-xs shrink-0 shadow-xs">
+            <div class="w-8 h-8 rounded-lg bg-emerald-700/60 border border-emerald-400/40 flex items-center justify-center text-white font-bold text-xs shrink-0 shadow-xs">
                 {{ strtoupper(substr(Auth::user()->name ?? 'A', 0, 1)) }}
             </div>
             <div class="min-w-0 flex-1">

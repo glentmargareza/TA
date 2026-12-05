@@ -270,7 +270,7 @@
                 
                 <!-- Fitur 1: Jeep 4x4 -->
                 <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 first:lg:pl-0 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-wukirsari-border/70 shadow-2xs sm:shadow-none">
-                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-md sm:rounded-[22px] bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
+                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-lg sm:rounded-3xl bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
                         <svg class="w-5 h-5 sm:w-8 sm:h-8 text-[#1E3F20]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M5 10 L6.8 4.5 C7 4 7.5 3.5 8.2 3.5 L15.8 3.5 C16.5 3.5 17 4 17.2 4.5 L19 10" />
                             <path d="M12 4 L12 10" />
@@ -293,7 +293,7 @@
 
                 <!-- Fitur 2: Driver Berpengalaman -->
                 <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-wukirsari-border/70 shadow-2xs sm:shadow-none">
-                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-md sm:rounded-[22px] bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
+                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-lg sm:rounded-3xl bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
                         <svg class="w-5 h-5 sm:w-8 sm:h-8 text-[#1E3F20]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                             <circle cx="12" cy="11" r="2.2" fill="currentColor" />
@@ -307,7 +307,7 @@
 
                 <!-- Fitur 3: Fasilitas Lengkap -->
                 <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-wukirsari-border/70 shadow-2xs sm:shadow-none">
-                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-md sm:rounded-[22px] bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
+                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-lg sm:rounded-3xl bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
                         <svg class="w-5 h-5 sm:w-8 sm:h-8 text-[#1E3F20]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                             <path d="M12 8.5v5M9.5 11h5" stroke-width="2.5" />
@@ -321,7 +321,7 @@
 
                 <!-- Fitur 4: Lokasi Strategis -->
                 <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 last:lg:pr-0 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-wukirsari-border/70 shadow-2xs sm:shadow-none">
-                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-md sm:rounded-[22px] bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
+                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-lg sm:rounded-3xl bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
                         <svg class="w-5 h-5 sm:w-8 sm:h-8 text-[#1E3F20]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
                             <circle cx="12" cy="10" r="3" fill="currentColor" />
@@ -658,7 +658,7 @@
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <!-- Unified Wide Banner Card -->
-            <div class="relative rounded-[28px] sm:rounded-[36px] overflow-hidden shadow-2xl shadow-emerald-950/20 border border-emerald-900/10">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-emerald-950/20 border border-emerald-900/10">
                 
                 <!-- Background Image & Atmospheric Fog Mountain Layers -->
                 <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">

@@ -19,7 +19,7 @@
  
         <!-- Judul Halaman -->
         <div class="space-y-1.5">
-            <h1 class="text-2xl sm:text-4xl font-extrabold text-merapiText-primary font-display tracking-tight">
+            <h1 class="text-[28px] sm:text-4xl font-extrabold text-merapiText-primary font-display tracking-tight">
                 Pemesanan Jeep Wukirsari
             </h1>
             <p class="text-merapiText-secondary text-xs sm:text-sm max-w-2xl">
@@ -108,13 +108,13 @@
                                 <span class="font-bold text-sm sm:text-base text-merapiText-primary font-display" id="calMonthTitle">November 2026</span>
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <button type="button" id="calPrevBtn" class="w-10 h-10 sm:w-8 sm:h-8 rounded-md bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Sebelumnya">
+                                <button type="button" id="calPrevBtn" class="w-10 h-10 sm:w-8 sm:h-8 rounded-lg bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Sebelumnya">
                                     <svg class="w-4 h-4 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
                                 </button>
-                                <button type="button" id="calTodayBtn" class="min-h-10 sm:min-h-0 px-2.5 py-1.5 rounded-md bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-xs font-bold text-merapiText-primary transition-all cursor-pointer">
+                                <button type="button" id="calTodayBtn" class="min-h-10 sm:min-h-0 px-2.5 py-1.5 rounded-lg bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-xs font-bold text-merapiText-primary transition-all cursor-pointer">
                                     Hari Ini
                                 </button>
-                                <button type="button" id="calNextBtn" class="w-10 h-10 sm:w-8 sm:h-8 rounded-md bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Berikutnya">
+                                <button type="button" id="calNextBtn" class="w-10 h-10 sm:w-8 sm:h-8 rounded-lg bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Berikutnya">
                                     <svg class="w-4 h-4 translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                                 </button>
                             </div>
@@ -171,10 +171,10 @@
                         <!-- Penumpang Counter -->
                         <div class="p-4 rounded-lg bg-wukirsari-cream/60 border border-wukirsari-border space-y-3">
                             <label class="block text-xs font-bold text-merapiText-primary">Jumlah Penumpang (Orang)</label>
-                            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-md border border-wukirsari-border shadow-2xs">
-                                <button type="button" id="paxMinus" class="w-9 h-9 rounded-sm bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary font-bold flex items-center justify-center leading-none text-base transition-colors cursor-pointer active:scale-95">−</button>
+                            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-wukirsari-border shadow-2xs">
+                                <button type="button" id="paxMinus" class="btn-icon w-10 h-10 rounded-lg bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center leading-none transition-colors cursor-pointer active:scale-95">−</button>
                                 <output id="pax" class="font-extrabold text-lg text-merapiText-primary font-display tabular-nums">4</output>
-                                <button type="button" id="paxPlus" class="w-9 h-9 rounded-sm bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary font-bold flex items-center justify-center leading-none text-base transition-colors cursor-pointer active:scale-95">+</button>
+                                <button type="button" id="paxPlus" class="btn-icon w-10 h-10 rounded-lg bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center leading-none transition-colors cursor-pointer active:scale-95">+</button>
                             </div>
                             <span class="block text-xs text-merapiText-secondary">*Maksimal 4 penumpang per armada jeep.</span>
                         </div>
@@ -182,10 +182,10 @@
                         <!-- Jeep Counter -->
                         <div class="p-4 rounded-lg bg-wukirsari-cream/60 border border-wukirsari-border space-y-3">
                             <label class="block text-xs font-bold text-merapiText-primary">Jumlah Armada Jeep</label>
-                            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-md border border-wukirsari-border shadow-2xs">
-                                <button type="button" id="minus" class="w-9 h-9 rounded-sm bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary font-bold flex items-center justify-center leading-none text-base transition-colors cursor-pointer active:scale-95">−</button>
+                            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-wukirsari-border shadow-2xs">
+                                <button type="button" id="minus" class="btn-icon w-10 h-10 rounded-lg bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center leading-none transition-colors cursor-pointer active:scale-95">−</button>
                                 <output id="qty" class="font-extrabold text-lg text-wukirsari-primary font-display tabular-nums">1</output>
-                                <button type="button" id="plus" class="w-9 h-9 rounded-sm bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary font-bold flex items-center justify-center leading-none text-base transition-colors cursor-pointer active:scale-95">+</button>
+                                <button type="button" id="plus" class="btn-icon w-10 h-10 rounded-lg bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center leading-none transition-colors cursor-pointer active:scale-95">+</button>
                             </div>
                             <span class="block text-xs font-bold text-wukirsari-primary tabular-nums" id="jeepHint"></span>
                         </div>

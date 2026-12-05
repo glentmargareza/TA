@@ -53,7 +53,7 @@
         <div class="bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden table-custom-container" data-table-container="true">
             <div class="p-4 sm:p-5 border-b border-wukirsari-border flex items-center justify-between">
                 <div>
-                    <h3 class="font-bold text-merapiText-primary text-sm font-display">Daftar Seluruh Ulasan Masuk</h3>
+                    <h2 class="font-bold text-merapiText-primary text-sm font-display">Daftar Seluruh Ulasan Masuk</h2>
                     <p class="text-xs text-merapiText-muted mt-0.5">Total ditampilkan: <span data-summary-badge="true">{{ $reviews->total() }}</span> ulasan wisatawan</p>
                 </div>
             </div>
@@ -73,8 +73,8 @@
                     <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
                         @forelse($reviews as $rev)
                         <tr class="hover:bg-wukirsari-cream/70 transition-colors">
-                            <td class="py-3.5 px-4 text-center whitespace-nowrap">
-                                <div class="flex items-center justify-center gap-1.5">
+                            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                                <x-admin.action-group>
                                     <!-- Tombol Edit Admin -->
                                     <x-action-button 
                                         type="edit"
@@ -86,7 +86,7 @@
                                         title="Edit Ulasan" />
 
                                     <!-- Tombol Hapus Admin -->
-                                    <form action="{{ route('reviews.destroy', $rev->id) }}" method="POST" class="inline"
+                                    <form action="{{ route('reviews.destroy', $rev->id) }}" method="POST" class="inline ml-2"
                                           data-confirm-title="Hapus Ulasan"
                                           data-confirm-message="Apakah Anda yakin ingin menghapus ulasan dari <strong class='text-merapiText-primary font-bold'>{{ $rev->reviewer_name }}</strong> secara permanen?"
                                           data-confirm-type="danger"
@@ -96,7 +96,7 @@
                                         @method('DELETE')
                                         <x-action-button type="delete" as="submit" title="Hapus Ulasan" />
                                     </form>
-                                </div>
+                                </x-admin.action-group>
                             </td>
                             <td class="py-3.5 px-4">
                                 <div class="flex items-center gap-2.5">
@@ -153,7 +153,7 @@
     <div id="adminEditReviewModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden select-none">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-wukirsari-border transform transition-all duration-200">
             <div class="flex items-center justify-between pb-3 border-b border-wukirsari-border mb-4">
-                <h3 class="font-bold text-merapiText-primary text-sm font-display">Edit Ulasan Wisatawan</h3>
+                <h2 class="font-bold text-merapiText-primary text-sm font-display">Edit Ulasan Wisatawan</h2>
                 <button type="button" onclick="closeAdminEditReviewModal()" class="w-7 h-7 rounded-lg hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-secondary flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup modal">
                     <x-icon name="x-mark" class="w-4 h-4" />
                 </button>

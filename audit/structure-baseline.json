@@ -1,0 +1,6369 @@
+{
+  "generatedAt": "2026-11-29T13:13:14.067Z",
+  "results": [
+    {
+      "prefix": "01-home",
+      "name": "home",
+      "url": "/",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 6,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "a.flex-1.inline-flex",
+            "text": "Booking Sekarang"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "672px",
+          "576px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 9,
+        "rareBtnVariants": [
+          {
+            "key": "32px|9999px|14px|400",
+            "count": 2,
+            "sample": "button.w-10.h-10"
+          },
+          {
+            "key": "34px|9999px|12px|600",
+            "count": 1,
+            "sample": "a.inline-flex.items-center"
+          },
+          {
+            "key": "38px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.whitespace-nowrap.shrink-0"
+          },
+          {
+            "key": "50px|9999px|14px|700",
+            "count": 1,
+            "sample": "a.flex-1.inline-flex"
+          },
+          {
+            "key": "50px|9999px|14px|600",
+            "count": 1,
+            "sample": "a.flex-1.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "52px"
+          ],
+          "h2": [
+            "36px",
+            "14px"
+          ],
+          "h3": [
+            "20px",
+            "16px",
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      }
+    },
+    {
+      "prefix": "02-package-detail",
+      "name": "package-detail",
+      "url": "/packages/short-trip",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 2,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "1280px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 9,
+        "rareBtnVariants": [
+          {
+            "key": "38px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.whitespace-nowrap.shrink-0"
+          },
+          {
+            "key": "42px|9999px|14px|600",
+            "count": 1,
+            "sample": "a.min-h-[40px].inline-flex"
+          },
+          {
+            "key": "36px|9999px|14px|700",
+            "count": 1,
+            "sample": "button.tab-btn.min-h-[40px]"
+          },
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 1,
+            "sample": "button.tab-btn.min-h-[40px]"
+          },
+          {
+            "key": "48px|9999px|14px|700",
+            "count": 1,
+            "sample": "a.w-full.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "18px",
+            "20px",
+            "30px",
+            "24px",
+            "14px"
+          ],
+          "h3": [
+            "16px",
+            "24px",
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [
+          "Lihat Paket Lainnya di Be"
+        ],
+        "stickyCount": 1
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "02-package-detail-ketentuan",
+      "name": "package-detail-ketentuan",
+      "url": "/packages/short-trip",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 2,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "1280px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 9,
+        "rareBtnVariants": [
+          {
+            "key": "38px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.whitespace-nowrap.shrink-0"
+          },
+          {
+            "key": "42px|9999px|14px|600",
+            "count": 1,
+            "sample": "a.min-h-[40px].inline-flex"
+          },
+          {
+            "key": "36px|9999px|14px|700",
+            "count": 1,
+            "sample": "button.tab-btn.min-h-[40px]"
+          },
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 1,
+            "sample": "button.tab-btn.min-h-[40px]"
+          },
+          {
+            "key": "48px|9999px|14px|700",
+            "count": 1,
+            "sample": "a.w-full.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "18px",
+            "20px",
+            "30px",
+            "24px",
+            "14px"
+          ],
+          "h3": [
+            "24px",
+            "14px",
+            "16px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [
+          "Lihat Paket Lainnya di Be"
+        ],
+        "stickyCount": 1
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "03-booking-create-empty",
+      "name": "booking-create-empty",
+      "url": "/booking",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "#submit",
+            "text": "Konfirmasi & Terbitkan E-Tiket"
+          }
+        ],
+        "maxWidths": [
+          "1280px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 12,
+        "rareBtnVariants": [
+          {
+            "key": "32px|8px|16px|400",
+            "count": 2,
+            "sample": "#calPrevBtn"
+          },
+          {
+            "key": "60px|8px|16px|400",
+            "count": 2,
+            "sample": "button.po.sel"
+          },
+          {
+            "key": "34px|9999px|12px|600",
+            "count": 1,
+            "sample": "a.inline-flex.items-center"
+          },
+          {
+            "key": "38px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.whitespace-nowrap.shrink-0"
+          },
+          {
+            "key": "38px|9999px|14px|600",
+            "count": 1,
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [
+          {
+            "selector": "#pkgs",
+            "items": 5,
+            "cols": 3,
+            "lastRow": 2
+          },
+          {
+            "selector": "#calGrid",
+            "items": 30,
+            "cols": 7,
+            "lastRow": 2
+          }
+        ],
+        "orphanGridsCount": 2,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "18px",
+            "14px"
+          ],
+          "h3": [
+            "14px",
+            "18px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "04-booking-create-filled",
+      "name": "booking-create-filled",
+      "url": "/booking",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "#submit",
+            "text": "Konfirmasi & Terbitkan E-Tiket"
+          }
+        ],
+        "maxWidths": [
+          "1280px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 12,
+        "rareBtnVariants": [
+          {
+            "key": "32px|8px|16px|400",
+            "count": 2,
+            "sample": "#calPrevBtn"
+          },
+          {
+            "key": "60px|8px|16px|400",
+            "count": 2,
+            "sample": "button.po.sel"
+          },
+          {
+            "key": "34px|9999px|12px|600",
+            "count": 1,
+            "sample": "a.inline-flex.items-center"
+          },
+          {
+            "key": "38px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.whitespace-nowrap.shrink-0"
+          },
+          {
+            "key": "38px|9999px|14px|600",
+            "count": 1,
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [
+          {
+            "selector": "#pkgs",
+            "items": 5,
+            "cols": 3,
+            "lastRow": 2
+          },
+          {
+            "selector": "#calGrid",
+            "items": 30,
+            "cols": 7,
+            "lastRow": 2
+          }
+        ],
+        "orphanGridsCount": 2,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "18px",
+            "14px"
+          ],
+          "h3": [
+            "14px",
+            "18px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "05-booking-payment",
+      "name": "booking-payment",
+      "url": "/booking/WKR-DM101/payment",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "1280px",
+          "1152px",
+          "768px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 4,
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px",
+          "8px",
+          "4px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "4px",
+            "count": 2,
+            "sample": "span.text-xs.text-[#00529C]"
+          }
+        ],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "16px",
+            "14px"
+          ],
+          "h3": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "06-booking-success",
+      "name": "booking-success",
+      "url": "/booking/WKR-DM112/success",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "1280px",
+          "576px",
+          "384px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 5,
+        "rareBtnVariants": [
+          {
+            "key": "42px|9999px|14px|600",
+            "count": 2,
+            "sample": "button.inline-flex.items-center"
+          },
+          {
+            "key": "34px|9999px|12px|600",
+            "count": 1,
+            "sample": "a.inline-flex.items-center"
+          },
+          {
+            "key": "38px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.whitespace-nowrap.shrink-0"
+          },
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 1,
+            "sample": "a.inline-flex.items-center"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [
+          {
+            "selector": "div.grid.grid-cols-1",
+            "items": 7,
+            "cols": 2,
+            "lastRow": 1
+          }
+        ],
+        "orphanGridsCount": 1,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "24px",
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "07-ticket-show-public",
+      "name": "ticket-show-public",
+      "url": "/tiket/WKR-DM112",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "a.min-h-10.inline-flex",
+            "text": "Buka E-Tiket Lengkap"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "512px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 5,
+        "rareBtnVariants": [
+          {
+            "key": "34px|9999px|12px|600",
+            "count": 1,
+            "sample": "a.inline-flex.items-center"
+          },
+          {
+            "key": "38px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.whitespace-nowrap.shrink-0"
+          },
+          {
+            "key": "36px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "30px|9999px|12px|600",
+            "count": 1,
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "08-reviews-index",
+      "name": "reviews-index",
+      "url": "/ulasan",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 2,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "button.min-h-10.py-1.5",
+            "text": "Cari"
+          }
+        ],
+        "maxWidths": [
+          "1280px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 6,
+        "rareBtnVariants": [
+          {
+            "key": "34px|9999px|12px|600",
+            "count": 1,
+            "sample": "a.inline-flex.items-center"
+          },
+          {
+            "key": "38px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.whitespace-nowrap.shrink-0"
+          },
+          {
+            "key": "28px|9999px|12px|700",
+            "count": 1,
+            "sample": "button.min-h-10.py-1.5"
+          },
+          {
+            "key": "34px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.min-h-10.w-full"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.px-7.py-3"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [
+          {
+            "selector": "#reviews-grid-container",
+            "items": 7,
+            "cols": 3,
+            "lastRow": 1
+          }
+        ],
+        "orphanGridsCount": 1,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "14px",
+            "18px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "09-legal-terms",
+      "name": "legal-terms",
+      "url": "/syarat-ketentuan",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "1280px",
+          "896px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 3,
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "18px",
+            "14px"
+          ],
+          "h3": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "10-legal-privacy",
+      "name": "legal-privacy",
+      "url": "/kebijakan-privasi",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "1280px",
+          "896px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 3,
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "18px",
+            "14px"
+          ],
+          "h3": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "11-auth-login",
+      "name": "auth-login",
+      "url": "/login",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "#btnSubmitLogin",
+            "text": "Masuk Sekarang"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "448px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 5,
+        "rareBtnVariants": [
+          {
+            "key": "34px|9999px|12px|600",
+            "count": 1,
+            "sample": "a.inline-flex.items-center"
+          },
+          {
+            "key": "38px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.whitespace-nowrap.shrink-0"
+          },
+          {
+            "key": "38px|0px|16px|400",
+            "count": 1,
+            "sample": "button.min-w-11.min-h-11"
+          },
+          {
+            "key": "44px|9999px|12px|700",
+            "count": 1,
+            "sample": "#btnSubmitLogin"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "12-auth-login-error",
+      "name": "auth-login-error",
+      "url": "/login",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "#btnSubmitLogin",
+            "text": "Masuk Sekarang"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "448px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 6,
+        "rareBtnVariants": [
+          {
+            "key": "28px|8px|16px|400",
+            "count": 2,
+            "sample": "button.w-10.h-10"
+          },
+          {
+            "key": "34px|9999px|12px|600",
+            "count": 1,
+            "sample": "a.inline-flex.items-center"
+          },
+          {
+            "key": "38px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.whitespace-nowrap.shrink-0"
+          },
+          {
+            "key": "38px|0px|16px|400",
+            "count": 1,
+            "sample": "button.min-w-11.min-h-11"
+          },
+          {
+            "key": "44px|9999px|12px|700",
+            "count": 1,
+            "sample": "#btnSubmitLogin"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "13-auth-register",
+      "name": "auth-register",
+      "url": "/register",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "button.w-full.py-3.5",
+            "text": "Daftar Akun Sekarang"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "448px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 5,
+        "rareBtnVariants": [
+          {
+            "key": "38px|0px|16px|400",
+            "count": 2,
+            "sample": "button.min-w-11.min-h-11"
+          },
+          {
+            "key": "34px|9999px|12px|600",
+            "count": 1,
+            "sample": "a.inline-flex.items-center"
+          },
+          {
+            "key": "38px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.whitespace-nowrap.shrink-0"
+          },
+          {
+            "key": "44px|9999px|12px|700",
+            "count": 1,
+            "sample": "button.w-full.py-3.5"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "14-user-profile",
+      "name": "user-profile",
+      "url": "/profile",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "a.btn-sm.inline-flex",
+            "text": "Booking Baru"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "1024px",
+          "672px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 8,
+        "rareBtnVariants": [
+          {
+            "key": "30px|9999px|12px|600",
+            "count": 2,
+            "sample": "button.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 2,
+            "sample": "button.btn-icon.w-10"
+          },
+          {
+            "key": "34px|9999px|12px|700",
+            "count": 1,
+            "sample": "#btnAuthUser"
+          },
+          {
+            "key": "38px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.whitespace-nowrap.shrink-0"
+          },
+          {
+            "key": "30px|9999px|12px|500",
+            "count": 1,
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "18px",
+            "14px"
+          ],
+          "h3": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "15-user-cek-tiket",
+      "name": "user-cek-tiket",
+      "url": "/cek-tiket?code=WKR-DM112",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "button.btn-md.w-full",
+            "text": "Cari Tiket"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "576px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 4,
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "4px",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "4px",
+            "count": 1,
+            "sample": "code.font-display.tabular-nums"
+          }
+        ],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "16-admin-dashboard",
+      "name": "admin-dashboard",
+      "url": "/admin",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [],
+        "maxWidths": [],
+        "alignmentIssues": [],
+        "btnVariantCount": 9,
+        "rareBtnVariants": [
+          {
+            "key": "36px|12px|14px|600",
+            "count": 2,
+            "sample": "#btnMetricRevenue"
+          },
+          {
+            "key": "26px|12px|14px|600",
+            "count": 2,
+            "sample": "#btnTypeLine"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "17-admin-bookings",
+      "name": "admin-bookings",
+      "url": "/admin/bookings",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [
+          {
+            "selector": "button.btn-sm.flex-1",
+            "text": "Filter"
+          }
+        ],
+        "maxWidths": [
+          "190px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 9,
+        "rareBtnVariants": [
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "36px|12px|14px|600",
+            "count": 1,
+            "sample": "button.btn-sm.flex-1"
+          },
+          {
+            "key": "38px|0px|14px|500",
+            "count": 1,
+            "sample": "a.min-h-10.min-w-10"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px",
+          "24px",
+          "6px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "6px",
+            "count": 1,
+            "sample": "a.min-h-10.min-w-10"
+          }
+        ],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "18-admin-bookings-modal-detail",
+      "name": "admin-bookings-modal-detail",
+      "url": "/admin/bookings",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [
+          {
+            "selector": "button.btn-sm.flex-1",
+            "text": "Filter"
+          }
+        ],
+        "maxWidths": [
+          "190px",
+          "576px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 14,
+        "rareBtnVariants": [
+          {
+            "key": "36px|12px|14px|600",
+            "count": 2,
+            "sample": "button.btn-sm.flex-1"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "38px|0px|14px|500",
+            "count": 1,
+            "sample": "a.min-h-10.min-w-10"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px",
+          "24px",
+          "6px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "6px",
+            "count": 2,
+            "sample": "a.min-h-10.min-w-10"
+          }
+        ],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "12px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#modalBookingDetail",
+            "heightPct": 97
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 1
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "19-admin-bookings-modal-assign",
+      "name": "admin-bookings-modal-assign",
+      "url": "/admin/bookings",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [
+          {
+            "selector": "button.btn-sm.flex-1",
+            "text": "Filter"
+          }
+        ],
+        "maxWidths": [
+          "190px",
+          "512px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 10,
+        "rareBtnVariants": [
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "38px|0px|14px|500",
+            "count": 1,
+            "sample": "a.min-h-10.min-w-10"
+          },
+          {
+            "key": "38px|6px|14px|500",
+            "count": 1,
+            "sample": "a.min-h-10.min-w-10"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px",
+          "24px",
+          "6px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "6px",
+            "count": 1,
+            "sample": "a.min-h-10.min-w-10"
+          }
+        ],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "16px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#modalAssignDriver",
+            "heightPct": 97
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 1
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "20-admin-bookings-modal-confirm",
+      "name": "admin-bookings-modal-confirm",
+      "url": "/admin/bookings",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [
+          {
+            "selector": "button.btn-sm.flex-1",
+            "text": "Filter"
+          }
+        ],
+        "maxWidths": [
+          "190px",
+          "448px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 11,
+        "rareBtnVariants": [
+          {
+            "key": "36px|12px|14px|600",
+            "count": 2,
+            "sample": "button.btn-sm.flex-1"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "38px|0px|14px|500",
+            "count": 1,
+            "sample": "a.min-h-10.min-w-10"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px",
+          "24px",
+          "6px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "6px",
+            "count": 1,
+            "sample": "a.min-h-10.min-w-10"
+          }
+        ],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [
+          {
+            "pair": "button.w-full.flex <-> button.min-h-10.font-display",
+            "dist": 0
+          }
+        ],
+        "dangerPairsCount": 1,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "20px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#globalCustomConfirmModal",
+            "heightPct": 100
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 1
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "21-admin-scanner",
+      "name": "admin-scanner",
+      "url": "/admin/scanner",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "384px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 9,
+        "rareBtnVariants": [
+          {
+            "key": "32px|12px|12px|700",
+            "count": 2,
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "36px|12px|12px|700",
+            "count": 2,
+            "sample": "button.inline-flex.items-center"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px",
+          "24px",
+          "6px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "6px",
+            "count": 1,
+            "sample": "span.inline-flex.items-center"
+          }
+        ],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "16px"
+          ],
+          "h3": [
+            "14px",
+            "16px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "22-admin-ticket-scan",
+      "name": "admin-ticket-scan",
+      "url": "/admin/scan/WKR-DM107",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "672px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 5,
+        "rareBtnVariants": [
+          {
+            "key": "34px|12px|12px|600",
+            "count": 2,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "48px|12px|14px|900",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "38px|12px|12px|600",
+            "count": 1,
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [
+          {
+            "selector": "div.px-5.py-4",
+            "items": 5,
+            "cols": 2,
+            "lastRow": 1
+          }
+        ],
+        "orphanGridsCount": 1,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "14px"
+          ],
+          "h3": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "23-admin-armada",
+      "name": "admin-armada",
+      "url": "/admin/armada",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [],
+        "alignmentIssues": [],
+        "btnVariantCount": 8,
+        "rareBtnVariants": [
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "36px|12px|14px|600",
+            "count": 1,
+            "sample": "button.btn-sm.inline-flex"
+          },
+          {
+            "key": "30px|12px|12px|700",
+            "count": 1,
+            "sample": "#quotaToday"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px",
+          "24px",
+          "4px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "4px",
+            "count": 22,
+            "sample": "div.flex.items-center"
+          }
+        ],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "16px"
+          ],
+          "h3": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "24-admin-packages",
+      "name": "admin-packages",
+      "url": "/admin/paket",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "448px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 7,
+        "rareBtnVariants": [
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "32px|12px|12px|700",
+            "count": 1,
+            "sample": "button.min-h-10.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [
+          {
+            "type": "row-height",
+            "selector": "tr.transition-colors",
+            "detail": "251px vs median 187px"
+          }
+        ],
+        "tableIssuesCount": 1,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "16px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "25-admin-schedules",
+      "name": "admin-schedules",
+      "url": "/admin/jadwal",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [],
+        "alignmentIssues": [],
+        "btnVariantCount": 7,
+        "rareBtnVariants": [
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "36px|12px|14px|600",
+            "count": 1,
+            "sample": "button.btn-sm.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "16px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "26-admin-expenses",
+      "name": "admin-expenses",
+      "url": "/admin/pengeluaran",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "button.btn-sm.px-4",
+            "text": "Terapkan Filter"
+          }
+        ],
+        "maxWidths": [],
+        "alignmentIssues": [],
+        "btnVariantCount": 6,
+        "rareBtnVariants": [
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px",
+          "24px",
+          "4px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "4px",
+            "count": 8,
+            "sample": "span.px-1.5.py-0.2"
+          }
+        ],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "27-admin-reports-penjualan",
+      "name": "admin-reports-penjualan",
+      "url": "/admin/laporan",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "button.btn-sm.flex-1",
+            "text": "Terapkan Filter"
+          }
+        ],
+        "maxWidths": [],
+        "alignmentIssues": [],
+        "btnVariantCount": 9,
+        "rareBtnVariants": [
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "36px|12px|12px|700",
+            "count": 1,
+            "sample": "a.inline-flex.items-center"
+          },
+          {
+            "key": "38px|12px|12px|700",
+            "count": 1,
+            "sample": "a.inline-flex.items-center"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px",
+          "24px",
+          "6px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "6px",
+            "count": 23,
+            "sample": "span.font-bold.font-display"
+          }
+        ],
+        "tableIssues": [
+          {
+            "type": "row-height",
+            "selector": "tr.transition-colors",
+            "detail": "78px vs median 62px"
+          },
+          {
+            "type": "row-height",
+            "selector": "tr.transition-colors",
+            "detail": "78px vs median 62px"
+          }
+        ],
+        "tableIssuesCount": 2,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "16px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "28-admin-reports-laba-rugi",
+      "name": "admin-reports-laba-rugi",
+      "url": "/admin/laporan?tab=laba_rugi",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "button.btn-sm.flex-1",
+            "text": "Terapkan Filter"
+          }
+        ],
+        "maxWidths": [],
+        "alignmentIssues": [],
+        "btnVariantCount": 11,
+        "rareBtnVariants": [
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "38px|12px|12px|700",
+            "count": 1,
+            "sample": "a.inline-flex.items-center"
+          },
+          {
+            "key": "36px|12px|12px|700",
+            "count": 1,
+            "sample": "a.inline-flex.items-center"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px",
+          "24px",
+          "4px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "4px",
+            "count": 14,
+            "sample": "span.font-display.tabular-nums"
+          }
+        ],
+        "tableIssues": [
+          {
+            "type": "row-height",
+            "selector": "tr.bg-wukirsari-sage/80.font-black",
+            "detail": "45px vs median 37px"
+          },
+          {
+            "type": "row-height",
+            "selector": "tr.bg-rose-100/70.font-black",
+            "detail": "45px vs median 37px"
+          },
+          {
+            "type": "row-height",
+            "selector": "tr.bg-gradient-to-r.from-emerald-100",
+            "detail": "53px vs median 37px"
+          }
+        ],
+        "tableIssuesCount": 3,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "16px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "29-admin-reviews",
+      "name": "admin-reviews",
+      "url": "/admin/ulasan",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [
+          {
+            "selector": "button.py-2.px-4",
+            "text": "Cari"
+          }
+        ],
+        "maxWidths": [],
+        "alignmentIssues": [],
+        "btnVariantCount": 6,
+        "rareBtnVariants": [
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "36px|8px|12px|700",
+            "count": 1,
+            "sample": "button.py-2.px-4"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "30-admin-notifications",
+      "name": "admin-notifications",
+      "url": "/admin/notifikasi",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "960px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 14,
+        "rareBtnVariants": [
+          {
+            "key": "32px|12px|12px|600",
+            "count": 2,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "28px|12px|12px|500",
+            "count": 2,
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "105px|0px|16px|400",
+            "count": 2,
+            "sample": "div.notification-row.group"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px",
+          "6px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "6px",
+            "count": 10,
+            "sample": "a.relative.z-10"
+          }
+        ],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "31-admin-settings-akun",
+      "name": "admin-settings-akun",
+      "url": "/admin/pengaturan",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [
+          {
+            "selector": "button.min-h-11.w-full",
+            "text": "Simpan Profil Admin"
+          }
+        ],
+        "maxWidths": [
+          "1152px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 8,
+        "rareBtnVariants": [
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|700",
+            "count": 1,
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "36px|12px|12px|700",
+            "count": 1,
+            "sample": "#tab-btn-akun"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "16px"
+          ],
+          "h3": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "32-admin-settings-usaha",
+      "name": "admin-settings-usaha",
+      "url": "/admin/pengaturan",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [
+          {
+            "selector": "button.min-h-11.w-full",
+            "text": "Simpan Identitas Usaha"
+          }
+        ],
+        "maxWidths": [
+          "1152px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 8,
+        "rareBtnVariants": [
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|700",
+            "count": 1,
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "36px|12px|12px|700",
+            "count": 1,
+            "sample": "#tab-btn-usaha"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "16px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "33-admin-settings-beranda",
+      "name": "admin-settings-beranda",
+      "url": "/admin/pengaturan",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 2,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "1152px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 8,
+        "rareBtnVariants": [
+          {
+            "key": "40px|12px|14px|700",
+            "count": 2,
+            "sample": "button.min-h-11.w-full"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|700",
+            "count": 1,
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [
+          {
+            "selector": "div.grid.grid-cols-1",
+            "items": 5,
+            "cols": 3,
+            "lastRow": 2
+          }
+        ],
+        "orphanGridsCount": 1,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "16px"
+          ],
+          "h3": [
+            "20px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "34-admin-settings-operasional",
+      "name": "admin-settings-operasional",
+      "url": "/admin/pengaturan",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [
+          {
+            "selector": "button.min-h-11.w-full",
+            "text": "Simpan Pengaturan Operasional"
+          }
+        ],
+        "maxWidths": [
+          "1152px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 8,
+        "rareBtnVariants": [
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|700",
+            "count": 1,
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "36px|12px|12px|700",
+            "count": 1,
+            "sample": "#tab-btn-operasional"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "16px"
+          ],
+          "h3": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "35-admin-settings-pembayaran",
+      "name": "admin-settings-pembayaran",
+      "url": "/admin/pengaturan",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 2,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [
+          {
+            "selector": "button.min-h-11.w-full",
+            "text": "Simpan Konfigurasi Pembayaran"
+          }
+        ],
+        "maxWidths": [
+          "1152px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 8,
+        "rareBtnVariants": [
+          {
+            "key": "40px|12px|14px|700",
+            "count": 2,
+            "sample": "button.min-h-11.w-full"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "32px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "34px|12px|12px|700",
+            "count": 1,
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "16px",
+          "12px",
+          "pill/full",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          },
+          {
+            "selector": "button.w-full.flex",
+            "detail": "32px vs median 44px (\"Keluar / Logout\")"
+          },
+          {
+            "selector": "a.w-full.flex",
+            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
+          }
+        ],
+        "navIssuesCount": 3,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "30px"
+          ],
+          "h2": [
+            "16px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "01-home",
+      "name": "home",
+      "url": "/",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 6,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "a.flex-1.inline-flex",
+            "text": "Booking Sekarang"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "672px",
+          "576px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 9,
+        "rareBtnVariants": [
+          {
+            "key": "40px|9999px|14px|400",
+            "count": 2,
+            "sample": "button.w-10.h-10"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.min-h-[40px].inline-flex"
+          },
+          {
+            "key": "40px|12px|16px|400",
+            "count": 1,
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "42px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.flex-1.inline-flex"
+          },
+          {
+            "key": "42px|9999px|12px|600",
+            "count": 1,
+            "sample": "a.flex-1.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "8px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "25px"
+          ],
+          "h2": [
+            "24px",
+            "12px"
+          ],
+          "h3": [
+            "18px",
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      }
+    },
+    {
+      "prefix": "02-package-detail",
+      "name": "package-detail",
+      "url": "/packages/short-trip",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 2,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "a.min-h-10.shrink-0",
+            "text": "Booking Sekarang"
+          }
+        ],
+        "maxWidths": [
+          "1280px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 5,
+        "rareBtnVariants": [
+          {
+            "key": "40px|12px|16px|400",
+            "count": 1,
+            "sample": "#btnMobileMenuToggle"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "28px"
+          ],
+          "h2": [
+            "16px",
+            "20px",
+            "12px"
+          ],
+          "h3": [
+            "16px",
+            "20px",
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "02-package-detail-ketentuan",
+      "name": "package-detail-ketentuan",
+      "url": "/packages/short-trip",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "a.min-h-10.shrink-0",
+            "text": "Booking Sekarang"
+          }
+        ],
+        "maxWidths": [
+          "1280px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 5,
+        "rareBtnVariants": [
+          {
+            "key": "40px|12px|16px|400",
+            "count": 1,
+            "sample": "#btnMobileMenuToggle"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "28px"
+          ],
+          "h2": [
+            "16px",
+            "20px",
+            "12px"
+          ],
+          "h3": [
+            "20px",
+            "14px",
+            "16px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "03-booking-create-empty",
+      "name": "booking-create-empty",
+      "url": "/booking",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 2,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "a.px-5.py-3",
+            "text": "Rincian Pembayaran"
+          }
+        ],
+        "maxWidths": [
+          "1280px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 12,
+        "rareBtnVariants": [
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 2,
+            "sample": "a.min-h-[40px].inline-flex"
+          },
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#calPrevBtn"
+          },
+          {
+            "key": "60px|8px|16px|400",
+            "count": 2,
+            "sample": "button.po.sel"
+          },
+          {
+            "key": "40px|12px|16px|400",
+            "count": 1,
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "40px|9999px|12px|600",
+            "count": 1,
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [
+          {
+            "selector": "#calGrid",
+            "items": 30,
+            "cols": 7,
+            "lastRow": 2
+          }
+        ],
+        "orphanGridsCount": 1,
+        "headingSizes": {
+          "h1": [
+            "28px"
+          ],
+          "h2": [
+            "16px",
+            "12px"
+          ],
+          "h3": [
+            "14px",
+            "12px",
+            "16px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "04-booking-create-filled",
+      "name": "booking-create-filled",
+      "url": "/booking",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 2,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "a.px-5.py-3",
+            "text": "Rincian Pembayaran"
+          }
+        ],
+        "maxWidths": [
+          "1280px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 12,
+        "rareBtnVariants": [
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 2,
+            "sample": "a.min-h-[40px].inline-flex"
+          },
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#calPrevBtn"
+          },
+          {
+            "key": "60px|8px|16px|400",
+            "count": 2,
+            "sample": "button.po.sel"
+          },
+          {
+            "key": "40px|12px|16px|400",
+            "count": 1,
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "40px|9999px|12px|600",
+            "count": 1,
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [
+          {
+            "selector": "#calGrid",
+            "items": 30,
+            "cols": 7,
+            "lastRow": 2
+          }
+        ],
+        "orphanGridsCount": 1,
+        "headingSizes": {
+          "h1": [
+            "28px"
+          ],
+          "h2": [
+            "16px",
+            "12px"
+          ],
+          "h3": [
+            "14px",
+            "12px",
+            "16px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "05-booking-payment",
+      "name": "booking-payment",
+      "url": "/booking/WKR-DM101/payment",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "1280px",
+          "1152px",
+          "768px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 4,
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px",
+          "8px",
+          "4px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "4px",
+            "count": 2,
+            "sample": "span.text-xs.text-[#00529C]"
+          }
+        ],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "28px"
+          ],
+          "h2": [
+            "16px",
+            "12px"
+          ],
+          "h3": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "06-booking-success",
+      "name": "booking-success",
+      "url": "/booking/WKR-DM112/success",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "a.flex-[1.5].min-h-[44px]",
+            "text": "WhatsApp"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "576px",
+          "384px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 5,
+        "rareBtnVariants": [
+          {
+            "key": "44px|9999px|12px|600",
+            "count": 2,
+            "sample": "#btnSaveMobile"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.min-h-[40px].inline-flex"
+          },
+          {
+            "key": "40px|12px|16px|400",
+            "count": 1,
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "44px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.flex-[1.5].min-h-[44px]"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "28px"
+          ],
+          "h2": [
+            "20px",
+            "12px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "07-ticket-show-public",
+      "name": "ticket-show-public",
+      "url": "/tiket/WKR-DM112",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "a.min-h-10.inline-flex",
+            "text": "Buka E-Tiket Lengkap"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "512px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 4,
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "28px"
+          ],
+          "h2": [
+            "12px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "08-reviews-index",
+      "name": "reviews-index",
+      "url": "/ulasan",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 2,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "button.min-h-10.py-1.5",
+            "text": "Cari"
+          }
+        ],
+        "maxWidths": [
+          "1280px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 3,
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "28px"
+          ],
+          "h2": [
+            "14px",
+            "16px",
+            "12px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "09-legal-terms",
+      "name": "legal-terms",
+      "url": "/syarat-ketentuan",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "1280px",
+          "896px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 3,
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "28px"
+          ],
+          "h2": [
+            "18px",
+            "12px"
+          ],
+          "h3": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "10-legal-privacy",
+      "name": "legal-privacy",
+      "url": "/kebijakan-privasi",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "1280px",
+          "896px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 3,
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "28px"
+          ],
+          "h2": [
+            "18px",
+            "12px"
+          ],
+          "h3": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "11-auth-login",
+      "name": "auth-login",
+      "url": "/login",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "#btnSubmitLogin",
+            "text": "Masuk Sekarang"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "448px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 5,
+        "rareBtnVariants": [
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.min-h-[40px].inline-flex"
+          },
+          {
+            "key": "40px|12px|16px|400",
+            "count": 1,
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "44px|0px|16px|400",
+            "count": 1,
+            "sample": "button.min-w-11.min-h-11"
+          },
+          {
+            "key": "44px|9999px|12px|700",
+            "count": 1,
+            "sample": "#btnSubmitLogin"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "12px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "12-auth-login-error",
+      "name": "auth-login-error",
+      "url": "/login",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "#btnSubmitLogin",
+            "text": "Masuk Sekarang"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "358.8px",
+          "448px",
+          "384px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 6,
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "button.w-10.h-10"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.min-h-[40px].inline-flex"
+          },
+          {
+            "key": "40px|12px|16px|400",
+            "count": 1,
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "44px|0px|16px|400",
+            "count": 1,
+            "sample": "button.min-w-11.min-h-11"
+          },
+          {
+            "key": "44px|9999px|12px|700",
+            "count": 1,
+            "sample": "#btnSubmitLogin"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "12px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [
+          "Beranda",
+          "Paket Wisata",
+          "Tentang Kami"
+        ],
+        "stickyCount": 3
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "13-auth-register",
+      "name": "auth-register",
+      "url": "/register",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "button.w-full.py-3.5",
+            "text": "Daftar Akun Sekarang"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "448px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 5,
+        "rareBtnVariants": [
+          {
+            "key": "44px|0px|16px|400",
+            "count": 2,
+            "sample": "button.min-w-11.min-h-11"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "sample": "a.min-h-[40px].inline-flex"
+          },
+          {
+            "key": "40px|12px|16px|400",
+            "count": 1,
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "44px|9999px|12px|700",
+            "count": 1,
+            "sample": "button.w-full.py-3.5"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "12px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "14-user-profile",
+      "name": "user-profile",
+      "url": "/profile",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "a.btn-sm.inline-flex",
+            "text": "Booking Baru"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "1024px",
+          "672px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 7,
+        "rareBtnVariants": [
+          {
+            "key": "40px|9999px|12px|600",
+            "count": 2,
+            "sample": "button.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 2,
+            "sample": "button.btn-icon.w-10"
+          },
+          {
+            "key": "40px|12px|16px|400",
+            "count": 1,
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "40px|9999px|12px|500",
+            "count": 1,
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "28px"
+          ],
+          "h2": [
+            "16px",
+            "18px",
+            "12px"
+          ],
+          "h3": [
+            "12px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "15-user-cek-tiket",
+      "name": "user-cek-tiket",
+      "url": "/cek-tiket?code=WKR-DM112",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "button.btn-md.w-full",
+            "text": "Cari Tiket"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "576px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 4,
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "4px",
+          "24px",
+          "8px",
+          "16px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "4px",
+            "count": 1,
+            "sample": "code.font-display.tabular-nums"
+          }
+        ],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "28px"
+          ],
+          "h2": [
+            "12px"
+          ]
+        },
+        "stickyLarge": [],
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "16-admin-dashboard",
+      "name": "admin-dashboard",
+      "url": "/admin",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [],
+        "maxWidths": [],
+        "alignmentIssues": [],
+        "btnVariantCount": 10,
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "44px|12px|14px|600",
+            "count": 2,
+            "sample": "#btnMetricRevenue"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 2,
+            "sample": "#btnTypeLine"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "40px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 1
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "17-admin-bookings",
+      "name": "admin-bookings",
+      "url": "/admin/bookings",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [
+          {
+            "selector": "button.btn-sm.flex-1",
+            "text": "Filter"
+          }
+        ],
+        "maxWidths": [
+          "190px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 9,
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "40px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "44px|12px|14px|600",
+            "count": 1,
+            "sample": "button.btn-sm.flex-1"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 17
+          }
+        ],
+        "stickyOverlaps": [
+          "WKR-DM121"
+        ],
+        "stickyCount": 3
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "18-admin-bookings-modal-detail",
+      "name": "admin-bookings-modal-detail",
+      "url": "/admin/bookings",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [
+          {
+            "selector": "button.btn-sm.flex-1",
+            "text": "Filter"
+          }
+        ],
+        "maxWidths": [
+          "190px",
+          "576px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 12,
+        "rareBtnVariants": [
+          {
+            "key": "44px|12px|14px|600",
+            "count": 2,
+            "sample": "button.btn-sm.flex-1"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "40px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "40px|12px|14px|500",
+            "count": 1,
+            "sample": "a.min-h-10.min-w-10"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px",
+          "24px",
+          "6px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "6px",
+            "count": 1,
+            "sample": "span.px-2.py-0.5"
+          }
+        ],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "12px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 17
+          },
+          {
+            "selector": "#modalBookingDetail",
+            "heightPct": 98
+          }
+        ],
+        "stickyOverlaps": [
+          "WKR-DM121"
+        ],
+        "stickyCount": 4
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "19-admin-bookings-modal-assign",
+      "name": "admin-bookings-modal-assign",
+      "url": "/admin/bookings",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [
+          {
+            "selector": "button.btn-sm.flex-1",
+            "text": "Filter"
+          }
+        ],
+        "maxWidths": [
+          "190px",
+          "512px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 9,
+        "rareBtnVariants": [
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "40px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "40px|12px|14px|500",
+            "count": 1,
+            "sample": "a.min-h-10.min-w-10"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "16px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 17
+          },
+          {
+            "selector": "#modalAssignDriver",
+            "heightPct": 98
+          }
+        ],
+        "stickyOverlaps": [
+          "Ganti Driver Paguyuban",
+          "Ganti Jadwal / Reschedule",
+          "Lihat detail lengkap peme"
+        ],
+        "stickyCount": 6
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "20-admin-bookings-modal-confirm",
+      "name": "admin-bookings-modal-confirm",
+      "url": "/admin/bookings",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "190px",
+          "384px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 11,
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "44px|12px|14px|600",
+            "count": 2,
+            "sample": "button.btn-sm.flex-1"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "40px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "18px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 17
+          },
+          {
+            "selector": "#globalCustomConfirmModal",
+            "heightPct": 100
+          }
+        ],
+        "stickyOverlaps": [
+          "Ganti Driver Paguyuban",
+          "Ganti Jadwal / Reschedule",
+          "Lihat detail lengkap peme"
+        ],
+        "stickyCount": 6
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "21-admin-scanner",
+      "name": "admin-scanner",
+      "url": "/admin/scanner",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "384px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 9,
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "40px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "52px|12px|12px|700",
+            "count": 1,
+            "sample": "button.inline-flex.items-center"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px",
+          "24px",
+          "6px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "6px",
+            "count": 1,
+            "sample": "span.inline-flex.items-center"
+          }
+        ],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "16px"
+          ],
+          "h3": [
+            "14px",
+            "16px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 22
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 2
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "22-admin-ticket-scan",
+      "name": "admin-ticket-scan",
+      "url": "/admin/scan/WKR-DM107",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "672px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 5,
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "48px|12px|14px|900",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "14px"
+          ],
+          "h3": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 18
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 2
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "23-admin-armada",
+      "name": "admin-armada",
+      "url": "/admin/armada",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [],
+        "alignmentIssues": [],
+        "btnVariantCount": 9,
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "40px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "44px|12px|14px|600",
+            "count": 1,
+            "sample": "button.btn-sm.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px",
+          "24px",
+          "4px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "4px",
+            "count": 22,
+            "sample": "div.flex.items-center"
+          }
+        ],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "16px"
+          ],
+          "h3": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 19
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 2
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "24-admin-packages",
+      "name": "admin-packages",
+      "url": "/admin/paket",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "448px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 8,
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "40px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "40px|12px|12px|700",
+            "count": 1,
+            "sample": "button.min-h-10.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [
+          {
+            "type": "row-height",
+            "selector": "tr.transition-colors",
+            "detail": "251px vs median 187px"
+          }
+        ],
+        "tableIssuesCount": 1,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "16px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 18
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 2
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "25-admin-schedules",
+      "name": "admin-schedules",
+      "url": "/admin/jadwal",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [],
+        "alignmentIssues": [],
+        "btnVariantCount": 8,
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "40px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "44px|12px|14px|600",
+            "count": 1,
+            "sample": "button.btn-sm.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "16px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 23
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 2
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "26-admin-expenses",
+      "name": "admin-expenses",
+      "url": "/admin/pengeluaran",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [],
+        "alignmentIssues": [],
+        "btnVariantCount": 7,
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "40px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px",
+          "24px",
+          "4px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "4px",
+            "count": 8,
+            "sample": "span.px-1.5.py-0.2"
+          }
+        ],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 29
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 2
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "27-admin-reports-penjualan",
+      "name": "admin-reports-penjualan",
+      "url": "/admin/laporan",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "button.btn-sm.flex-1",
+            "text": "Terapkan Filter"
+          }
+        ],
+        "maxWidths": [],
+        "alignmentIssues": [],
+        "btnVariantCount": 9,
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "40px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "48px|12px|12px|700",
+            "count": 1,
+            "sample": "a.inline-flex.items-center"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px",
+          "24px",
+          "6px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "6px",
+            "count": 30,
+            "sample": "span.w-5.h-5"
+          }
+        ],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "16px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 19
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 2
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "28-admin-reports-laba-rugi",
+      "name": "admin-reports-laba-rugi",
+      "url": "/admin/laporan?tab=laba_rugi",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "button.btn-sm.flex-1",
+            "text": "Terapkan Filter"
+          }
+        ],
+        "maxWidths": [],
+        "alignmentIssues": [],
+        "btnVariantCount": 12,
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "40px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "50px|12px|12px|700",
+            "count": 1,
+            "sample": "a.inline-flex.items-center"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px",
+          "24px",
+          "6px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "6px",
+            "count": 14,
+            "sample": "span.font-display.tabular-nums"
+          }
+        ],
+        "tableIssues": [
+          {
+            "type": "row-height",
+            "selector": "tr.bg-wukirsari-cream/70.font-bold",
+            "detail": "41px vs median 53px"
+          },
+          {
+            "type": "row-height",
+            "selector": "tr.bg-emerald-50/60.font-bold",
+            "detail": "37px vs median 53px"
+          },
+          {
+            "type": "row-height",
+            "selector": "tr.bg-wukirsari-cream/70.font-bold",
+            "detail": "41px vs median 53px"
+          },
+          {
+            "type": "row-height",
+            "selector": "tr.bg-wukirsari-cream/70.font-bold",
+            "detail": "41px vs median 53px"
+          }
+        ],
+        "tableIssuesCount": 4,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "16px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 19
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 2
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "29-admin-reviews",
+      "name": "admin-reviews",
+      "url": "/admin/ulasan",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [
+          {
+            "selector": "button.py-2.px-4",
+            "text": "Cari"
+          }
+        ],
+        "maxWidths": [],
+        "alignmentIssues": [],
+        "btnVariantCount": 7,
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "40px|12px|12px|600",
+            "count": 1,
+            "sample": "button.w-full.flex"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "32px|8px|12px|700",
+            "count": 1,
+            "sample": "button.py-2.px-4"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [
+          {
+            "type": "row-height",
+            "selector": "tr.transition-colors",
+            "detail": "141px vs median 221px"
+          },
+          {
+            "type": "row-height",
+            "selector": "tr.transition-colors",
+            "detail": "141px vs median 221px"
+          },
+          {
+            "type": "row-height",
+            "selector": "tr.transition-colors",
+            "detail": "269px vs median 221px"
+          }
+        ],
+        "tableIssuesCount": 3,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 98
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 15
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 2
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "30-admin-notifications",
+      "name": "admin-notifications",
+      "url": "/admin/notifikasi",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "960px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 22,
+        "rareBtnVariants": [
+          {
+            "key": "40px|12px|12px|500",
+            "count": 2,
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "117px|0px|16px|400",
+            "count": 2,
+            "sample": "div.notification-row.group"
+          },
+          {
+            "key": "151px|0px|16px|400",
+            "count": 2,
+            "sample": "div.notification-row.group"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px",
+          "6px"
+        ],
+        "nonScaleRadii": [
+          {
+            "radius": "6px",
+            "count": 10,
+            "sample": "a.relative.z-10"
+          }
+        ],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 18
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 2
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "31-admin-settings-akun",
+      "name": "admin-settings-akun",
+      "url": "/admin/pengaturan",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [
+          {
+            "selector": "button.min-h-11.w-full",
+            "text": "Simpan Profil Admin"
+          }
+        ],
+        "maxWidths": [
+          "1152px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 7,
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|12px|12px|700",
+            "count": 2,
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "14px"
+          ],
+          "h3": [
+            "12px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 22
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 2
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "32-admin-settings-usaha",
+      "name": "admin-settings-usaha",
+      "url": "/admin/pengaturan",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "1152px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 7,
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|12px|12px|700",
+            "count": 2,
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "44px|12px|12px|700",
+            "count": 1,
+            "sample": "button.min-h-11.w-full"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 22
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 2
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "33-admin-settings-beranda",
+      "name": "admin-settings-beranda",
+      "url": "/admin/pengaturan",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 2,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "1152px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 7,
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|12px|12px|700",
+            "count": 2,
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "44px|12px|12px|700",
+            "count": 2,
+            "sample": "button.min-h-11.w-full"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "14px"
+          ],
+          "h3": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 22
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 2
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "34-admin-settings-operasional",
+      "name": "admin-settings-operasional",
+      "url": "/admin/pengaturan",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [
+          {
+            "selector": "button.min-h-11.w-full",
+            "text": "Simpan Pengaturan Operasional"
+          }
+        ],
+        "maxWidths": [
+          "1152px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 7,
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|12px|12px|700",
+            "count": 2,
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          },
+          {
+            "key": "44px|12px|12px|700",
+            "count": 1,
+            "sample": "button.min-h-11.w-full"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "14px"
+          ],
+          "h3": [
+            "12px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 22
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 2
+      },
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "35-admin-settings-pembayaran",
+      "name": "admin-settings-pembayaran",
+      "url": "/admin/pengaturan",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 2,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [
+          {
+            "selector": "button.min-h-11.w-full",
+            "text": "Simpan Konfigurasi Pembayaran"
+          }
+        ],
+        "maxWidths": [
+          "1152px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 7,
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|12px|12px|700",
+            "count": 2,
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "44px|12px|12px|700",
+            "count": 2,
+            "sample": "button.min-h-11.w-full"
+          },
+          {
+            "key": "44px|12px|12px|800",
+            "count": 1,
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "42px|12px|12px|600",
+            "count": 1,
+            "sample": "a.w-full.flex"
+          }
+        ],
+        "radiusUsed": [
+          "8px",
+          "pill/full",
+          "16px",
+          "12px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [
+          {
+            "selector": "a.flex.flex-col",
+            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
+          }
+        ],
+        "navIssuesCount": 1,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "24px"
+          ],
+          "h2": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [
+          {
+            "selector": "#adminSidebar",
+            "heightPct": 100
+          },
+          {
+            "selector": "header.bg-white.border-b",
+            "heightPct": 22
+          }
+        ],
+        "stickyOverlaps": [],
+        "stickyCount": 2
+      },
+      "h1Mismatch": false
+    }
+  ]
+}

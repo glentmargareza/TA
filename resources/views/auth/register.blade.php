@@ -12,7 +12,7 @@
                 <div class="w-12 h-12 rounded-lg bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center mx-auto shadow-xs font-bold font-display text-sm tracking-wider">
                     JW
                 </div>
-                <h1 class="text-2xl font-extrabold text-merapiText-primary font-display">
+                <h1 class="text-2xl sm:text-[30px] font-extrabold text-merapiText-primary font-display">
                     Daftar Akun Wisatawan
                 </h1>
                 <p class="text-xs text-merapiText-secondary">

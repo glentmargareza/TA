@@ -78,7 +78,7 @@
 
                 <!-- Judul Paket, Metadata & Deskripsi (langsung di atas latar cream) -->
                 <div class="space-y-3 pb-6 border-b border-wukirsari-border">
-                    <h1 class="text-3xl sm:text-4xl font-extrabold text-merapiText-primary font-display">
+                    <h1 class="text-[28px] sm:text-4xl font-extrabold text-merapiText-primary font-display">
                         {{ $package->name }}
                     </h1>
 
@@ -234,26 +234,21 @@
 
                         <!-- TAB 3: KETENTUAN -->
                         <div id="tab-content-ketentuan" class="tab-pane hidden space-y-4">
-                            <ul class="space-y-3.5 text-sm leading-relaxed text-merapiText-secondary">
-                                <li class="flex items-start gap-3">
-                                    <span class="text-wukirsari-primary mt-0.5 font-bold" aria-hidden="true">•</span>
-                                    <span><strong class="font-semibold text-merapiText-primary">Kapasitas Penumpang</strong>: 1 armada Jeep maksimal diisi oleh 4 orang penumpang demi kenyamanan dan keselamatan perjalanan.</span>
+                            <ul class="list-disc pl-5 space-y-3.5 text-sm leading-relaxed text-merapiText-secondary marker:text-wukirsari-primary">
+                                <li>
+                                    <strong class="font-semibold text-merapiText-primary">Kapasitas Penumpang</strong>: 1 armada Jeep maksimal diisi oleh 4 orang penumpang demi kenyamanan dan keselamatan perjalanan.
                                 </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="text-wukirsari-primary mt-0.5 font-bold" aria-hidden="true">•</span>
-                                    <span><strong class="font-semibold text-merapiText-primary">Waktu Kedatangan</strong>: Harap tiba di Basecamp Jeep Wukirsari minimal 15–30 menit sebelum jadwal sesi trip dimulai untuk verifikasi e-tiket.</span>
+                                <li>
+                                    <strong class="font-semibold text-merapiText-primary">Waktu Kedatangan</strong>: Harap tiba di Basecamp Jeep Wukirsari minimal 15–30 menit sebelum jadwal sesi trip dimulai untuk verifikasi e-tiket.
                                 </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="text-wukirsari-primary mt-0.5 font-bold" aria-hidden="true">•</span>
-                                    <span><strong class="font-semibold text-merapiText-primary">Pakaian & Perlengkapan</strong>: Disarankan mengenakan pakaian nyaman, alas kaki outdoor, kacamata, dan membawa baju ganti jika mengikuti sesi Manuver Air.</span>
+                                <li>
+                                    <strong class="font-semibold text-merapiText-primary">Pakaian & Perlengkapan</strong>: Disarankan mengenakan pakaian nyaman, alas kaki outdoor, kacamata, dan membawa baju ganti jika mengikuti sesi Manuver Air.
                                 </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="text-wukirsari-primary mt-0.5 font-bold" aria-hidden="true">•</span>
-                                    <span><strong class="font-semibold text-merapiText-primary">Pembayaran & Reschedule</strong>: Pembayaran dapat dilakukan secara Uang Muka (DP 30%) atau Lunas 100%. Reschedule dapat dikoordinasikan minimal H-1 sebelum keberangkatan.</span>
+                                <li>
+                                    <strong class="font-semibold text-merapiText-primary">Pembayaran & Reschedule</strong>: Pembayaran dapat dilakukan secara Uang Muka (DP 30%) atau Lunas 100%. Reschedule dapat dikoordinasikan minimal H-1 sebelum keberangkatan.
                                 </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="text-wukirsari-primary mt-0.5 font-bold" aria-hidden="true">•</span>
-                                    <span><strong class="font-semibold text-merapiText-primary">Kondisi Cuaca</strong>: Perjalanan tetap aman dipandu driver berpengalaman; rute dapat disesuaikan demi keselamatan jika terjadi cuaca ekstrem.</span>
+                                <li>
+                                    <strong class="font-semibold text-merapiText-primary">Kondisi Cuaca</strong>: Perjalanan tetap aman dipandu driver berpengalaman; rute dapat disesuaikan demi keselamatan jika terjadi cuaca ekstrem.
                                 </li>
                             </ul>
                         </div>

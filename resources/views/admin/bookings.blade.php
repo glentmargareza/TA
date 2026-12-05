@@ -144,21 +144,21 @@
                                         <span>{{ $b->booking_code }}</span>
                                     </button>
                                 </td>
-                                <td class="py-3 px-4">
-                                    <div class="flex items-center gap-1.5 flex-wrap">
-                                        <span class="font-bold text-merapiText-primary">{{ $b->customer_name }}</span>
+                                <td class="py-3 px-4 max-w-[180px]">
+                                    <div class="flex items-center gap-1.5 min-w-0">
+                                        <span class="font-bold text-merapiText-primary truncate" title="{{ $b->customer_name }}">{{ $b->customer_name }}</span>
                                         @if(strtolower((string)$b->arrival_type) === 'pickup')
-                                        <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200" title="{{ $b->pickup_address }}">
+                                        <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 shrink-0" title="{{ $b->pickup_address }}">
                                             <svg class="w-2.5 h-2.5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                             Pickup
                                         </span>
                                         @endif
                                     </div>
-                                    <span class="text-merapiText-secondary text-xs block">{{ $b->customer_phone }}</span>
+                                    <span class="text-merapiText-secondary text-xs block truncate" title="{{ $b->customer_phone }}">{{ $b->customer_phone }}</span>
                                 </td>
-                                <td class="py-3 px-4">
-                                    <span class="font-semibold text-merapiText-primary block">{{ $b->package?->name ?? 'Paket' }}</span>
-                                    <span class="text-merapiText-secondary text-xs block mt-0.5">{{ $b->trip_date ? $b->trip_date->translatedFormat('d/m/Y') : '-' }} &bull; {{ $b->slot ? substr((string)$b->slot->start_time, 0, 5) : '09:00' }} WIB</span>
+                                <td class="py-3 px-4 max-w-[190px]">
+                                    <span class="font-semibold text-merapiText-primary block truncate" title="{{ $b->package?->name ?? 'Paket' }}">{{ $b->package?->name ?? 'Paket' }}</span>
+                                    <span class="text-merapiText-secondary text-xs block mt-0.5 truncate">{{ $b->trip_date ? $b->trip_date->translatedFormat('d/m/Y') : '-' }} &bull; {{ $b->slot ? substr((string)$b->slot->start_time, 0, 5) : '09:00' }} WIB</span>
                                 </td>
                                 <td class="py-3 px-4">
                                     <span class="font-medium text-merapiText-primary">{{ $b->jeep_quantity }} Jeep ({{ $b->passenger_count }} Org)</span>
@@ -169,12 +169,12 @@
                                         LUNAS
                                     </span>
                                     @elseif($b->booking_status === 'DP_PAID')
-                                    <div>
+                                    <div class="flex items-center gap-1.5 flex-nowrap whitespace-nowrap">
                                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
                                             DP TERBAYAR
                                         </span>
-                                        <span class="block text-xs text-rose-700 font-bold mt-0.5">
-                                            Sisa: Rp {{ number_format($b->remaining_amount, 0, ',', '.') }}
+                                        <span class="text-xs text-rose-700 font-bold" title="Sisa tagihan: Rp {{ number_format($b->remaining_amount, 0, ',', '.') }}">
+                                            Sisa Rp {{ number_format($b->remaining_amount, 0, ',', '.') }}
                                         </span>
                                     </div>
                                     @elseif($b->booking_status === 'WAITING_CONFIRMATION')
@@ -200,19 +200,18 @@
                                 <td class="py-3 px-4">
                                     @if($assign)
                                     <div class="space-y-0.5">
-                                        <span class="font-bold text-merapiText-primary text-xs flex items-center gap-1.5 truncate">
+                                        <span class="font-bold text-merapiText-primary text-xs flex items-center gap-1.5 truncate max-w-[190px]" title="{{ $assign->driver?->full_name ?? 'Auto Paguyuban' }}">
                                             <svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                                            {{ $assign->driver?->full_name ?? 'Auto Paguyuban' }}
+                                            <span class="truncate">{{ $assign->driver?->full_name ?? 'Auto Paguyuban' }}</span>
                                         </span>
-                                        @if($assign->driver?->phone_number)
-                                        <div class="text-xs text-merapiText-secondary">
-                                            HP: {{ $assign->driver->phone_number }}
-                                        </div>
-                                        @endif
                                         @if($b->customer_notes)
                                         <div class="text-xs text-merapiText-secondary flex items-center gap-1 max-w-[190px]" title="{{ $b->customer_notes }}">
                                             <x-icon name="info" class="w-3.5 h-3.5 text-merapiText-muted shrink-0" />
                                             <span class="truncate">{{ $b->customer_notes }}</span>
+                                        </div>
+                                        @elseif($assign->driver?->phone_number)
+                                        <div class="text-xs text-merapiText-secondary truncate max-w-[190px]">
+                                            HP: {{ $assign->driver->phone_number }}
                                         </div>
                                         @endif
                                     </div>
@@ -238,12 +237,13 @@
                                     </div>
                                     @endif
                                 </td>
-                                <td class="py-3 px-4 text-right whitespace-nowrap w-[184px]">
-                                    <div class="inline-flex items-center justify-end gap-1.5">
+                                <td class="py-3 px-4 text-right whitespace-nowrap w-[264px]">
+                                    <x-admin.action-group>
                                         @php
                                             $pendingCash = $b->payments->where('payment_type', 'CASH')->where('payment_status', 'PENDING')->first();
                                         @endphp
 
+                                        <!-- Slot 0: Kasir / Pelunasan -->
                                         @if($b->booking_status === 'PENDING' && $pendingCash)
                                         <form action="{{ route('admin.confirm_cash', $b->id) }}" method="POST" class="inline"
                                               data-confirm-title="Konfirmasi Pembayaran Kasir"
@@ -264,6 +264,8 @@
                                             @csrf
                                             <x-action-button type="settle" as="submit" title="Terima Pelunasan Kasir Loket" />
                                         </form>
+                                        @else
+                                        <span class="w-10 h-10 shrink-0 inline-block" aria-hidden="true"></span>
                                         @endif
 
                                         <!-- Slot 1: Tetapkan / Ganti Driver -->
@@ -274,7 +276,7 @@
                                             onclick="openAssignModal(this)" 
                                             title="{{ $assign ? 'Ganti Driver Paguyuban' : 'Atur / Pilih Driver Paguyuban' }}" />
                                         @else
-                                        <span class="w-10 h-10 sm:w-8 sm:h-8 shrink-0 inline-block" aria-hidden="true"></span>
+                                        <span class="w-10 h-10 shrink-0 inline-block" aria-hidden="true"></span>
                                         @endif
 
                                         <!-- Slot 2: Reschedule -->
@@ -285,7 +287,7 @@
                                             onclick="openRescheduleModal(this)" 
                                             title="Ganti Jadwal / Reschedule" />
                                         @else
-                                        <span class="w-10 h-10 sm:w-8 sm:h-8 shrink-0 inline-block" aria-hidden="true"></span>
+                                        <span class="w-10 h-10 shrink-0 inline-block" aria-hidden="true"></span>
                                         @endif
 
                                         <!-- Slot 3: Detail Informasi Pemesan -->
@@ -295,9 +297,9 @@
                                             onclick="openBookingDetailModal(this)" 
                                             title="Lihat detail lengkap pemesan" />
 
-                                        <!-- Slot 4: Batalkan Booking -->
+                                        <!-- Slot 4: Batalkan Booking (destruktif, +8px pemisah) -->
                                         @if($b->booking_status !== 'CANCELLED' && $b->booking_status !== 'COMPLETED')
-                                        <form action="{{ route('admin.cancel', $b->id) }}" method="POST" class="inline"
+                                        <form action="{{ route('admin.cancel', $b->id) }}" method="POST" class="inline ml-2"
                                               data-confirm-title="Batalkan Booking"
                                               data-confirm-message="Apakah Anda yakin ingin membatalkan booking <strong class='font-bold text-rose-700'>#{{ $b->booking_code }}</strong> atas nama <strong class='text-merapiText-primary'>{{ $b->customer_name }}</strong>? Tindakan ini tidak dapat dibatalkan."
                                               data-confirm-type="danger"
@@ -307,9 +309,9 @@
                                             <x-action-button type="cancel" as="submit" title="Batalkan booking" />
                                         </form>
                                         @else
-                                        <span class="w-10 h-10 sm:w-8 sm:h-8 shrink-0 inline-block" aria-hidden="true"></span>
+                                        <span class="w-10 h-10 ml-2 shrink-0 inline-block" aria-hidden="true"></span>
                                         @endif
-                                    </div>
+                                    </x-admin.action-group>
                                 </td>
                             </tr>
                             @empty
@@ -360,7 +362,7 @@
 
                         <!-- 1. Kontak & Pemesan -->
                         <div>
-                            <h4 class="text-xs font-bold text-merapiText-muted uppercase tracking-wider mb-2">Informasi Pemesan</h4>
+                            <h2 class="text-xs font-bold text-merapiText-muted uppercase tracking-wider mb-2">Informasi Pemesan</h2>
                             <div class="bg-wukirsari-cream/70 rounded-xl p-3.5 border border-wukirsari-border space-y-2">
                                 <div class="flex items-center justify-between flex-wrap gap-2">
                                     <div>
@@ -388,7 +390,7 @@
 
                         <!-- 2. Jadwal & Penugasan Armada -->
                         <div>
-                            <h4 class="text-xs font-bold text-merapiText-muted uppercase tracking-wider mb-2">Trip & Armada</h4>
+                            <h2 class="text-xs font-bold text-merapiText-muted uppercase tracking-wider mb-2">Trip & Armada</h2>
                             <div class="border border-wukirsari-border rounded-xl overflow-hidden divide-y divide-wukirsari-border text-xs">
                                 <div class="flex items-center justify-between p-3 bg-white">
                                     <span class="text-merapiText-muted font-medium">Paket Wisata</span>
@@ -418,7 +420,7 @@
 
                         <!-- 3. Titik Kumpul / Kedatangan -->
                         <div>
-                            <h4 class="text-xs font-bold text-merapiText-muted uppercase tracking-wider mb-2">Lokasi Kedatangan</h4>
+                            <h2 class="text-xs font-bold text-merapiText-muted uppercase tracking-wider mb-2">Lokasi Kedatangan</h2>
                             <span id="detail_arrival_type" class="hidden"></span>
 
                             <!-- Kondisi A: Antar-Jemput -->
@@ -451,7 +453,7 @@
                         <!-- 4. Rincian Tagihan & Kasir Loket -->
                         <div>
                             <div class="flex items-center justify-between mb-2">
-                                <h4 class="text-xs font-bold text-merapiText-muted uppercase tracking-wider">Pembayaran & Status Kasir</h4>
+                                <h2 class="text-xs font-bold text-merapiText-muted uppercase tracking-wider">Pembayaran & Status Kasir</h2>
                                 <span id="detail_payment_mode_badge" class="text-xs font-medium text-merapiText-secondary"></span>
                             </div>
                             
@@ -490,8 +492,8 @@
 
                     <!-- Footer: Bersih & Fungsional -->
                     <div class="px-6 py-3.5 border-t border-wukirsari-border bg-wukirsari-cream/50 flex items-center justify-between shrink-0">
-                        <div class="flex items-center gap-2">
-                            <a id="btnWhatsappCustomer" href="#" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-700 text-white font-medium text-xs transition">
+                        <div class="flex items-center gap-3">
+                            <a id="btnWhatsappCustomer" href="#" target="_blank" class="btn-sm inline-flex items-center gap-1.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white transition">
                                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
                                 <span>Hubungi WhatsApp</span>
                             </a>
@@ -519,11 +521,11 @@
                                     <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                                 </div>
                                 <div>
-                                    <h3 class="font-bold text-merapiText-primary text-base">Atur / Ganti Driver Paguyuban</h3>
+                                    <h2 class="font-bold text-merapiText-primary text-base">Atur / Ganti Driver Paguyuban</h2>
                                     <p class="text-xs text-merapiText-secondary">Sistem otomatis menugaskan driver secara bergiliran. Pilih manual jika ada permintaan khusus wisatawan.</p>
                                 </div>
                             </div>
-                            <button type="button" onclick="closeAssignModal()" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer shrink-0 transition-colors" aria-label="Tutup Modal">
+                            <button type="button" onclick="closeAssignModal()" class="w-10 h-10 sm:w-8 sm:h-8 rounded-lg hover:bg-slate-200 text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer shrink-0 transition-colors" aria-label="Tutup Modal">
                                 <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                             </button>
                         </div>
@@ -565,10 +567,10 @@
 
                         <!-- Modal Footer -->
                         <div class="p-5 border-t border-wukirsari-border bg-wukirsari-cream flex items-center justify-end gap-2.5">
-                            <button type="button" onclick="closeAssignModal()" class="px-4 py-2 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary font-semibold text-xs cursor-pointer">
+                            <button type="button" onclick="closeAssignModal()" class="btn-sm px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary cursor-pointer inline-flex items-center justify-center">
                                 Batal
                             </button>
-                            <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs shadow-sm hover:shadow transition-all cursor-pointer">
+                            <button type="submit" class="btn-sm px-5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white shadow-sm hover:shadow transition-all cursor-pointer inline-flex items-center justify-center">
                                 Simpan & Tetapkan Driver
                             </button>
                         </div>
@@ -588,7 +590,7 @@
                                     <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                 </div>
                                 <div>
-                                    <h3 class="font-bold text-merapiText-primary text-base">Ubah Jadwal Booking (Reschedule)</h3>
+                                    <h2 class="font-bold text-merapiText-primary text-base">Ubah Jadwal Booking (Reschedule)</h2>
                                     <p class="text-xs text-merapiText-secondary">Pindahkan sesi tanggal & jam tanpa ribet</p>
                                 </div>
                             </div>

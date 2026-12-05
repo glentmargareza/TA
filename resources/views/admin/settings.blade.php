@@ -17,35 +17,35 @@
                 
                 <!-- Tab 1: Akun & Keamanan -->
                 <button type="button" onclick="switchSettingsTab('akun')" id="tab-btn-akun" 
-                        class="settings-tab-btn min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-[10px] text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
+                        class="settings-tab-btn min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                     <span>Profil & Keamanan</span>
                 </button>
 
                 <!-- Tab 2: Identitas Usaha -->
                 <button type="button" onclick="switchSettingsTab('usaha')" id="tab-btn-usaha" 
-                        class="settings-tab-btn min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-[10px] text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
+                        class="settings-tab-btn min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                     <span>Identitas Usaha</span>
                 </button>
 
                 <!-- Tab 3: Tampilan Beranda -->
                 <button type="button" onclick="switchSettingsTab('beranda')" id="tab-btn-beranda" 
-                        class="settings-tab-btn min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-[10px] text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
+                        class="settings-tab-btn min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     <span>Tampilan Beranda</span>
                 </button>
 
                 <!-- Tab 4: Operasional Trip -->
                 <button type="button" onclick="switchSettingsTab('operasional')" id="tab-btn-operasional" 
-                        class="settings-tab-btn min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-[10px] text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
+                        class="settings-tab-btn min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
                     <span>Operasional Trip</span>
                 </button>
 
                 <!-- Tab 5: Pembayaran & Notifikasi -->
                 <button type="button" onclick="switchSettingsTab('pembayaran')" id="tab-btn-pembayaran" 
-                        class="settings-tab-btn min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-[10px] text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
+                        class="settings-tab-btn min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
                     <span>Pembayaran & Notifikasi</span>
                 </button>
@@ -353,7 +353,7 @@
                                         </div>
 
                                         <div class="flex items-center gap-3">
-                                            <div class="relative w-20 h-16 rounded-xl overflow-hidden bg-slate-200 border border-wukirsari-border shrink-0 shadow-inner">
+                                            <div class="relative w-20 h-16 rounded-lg overflow-hidden shrink-0">
                                                 <img id="preview_slide_{{ $idx }}" src="{{ $slideSrc }}" alt="Slide {{ $cfg['num'] }}" class="w-full h-full object-cover">
                                             </div>
                                             <div class="flex-1 min-w-0 space-y-1.5">
@@ -431,7 +431,7 @@
                                         </span>
                                     </div>
 
-                                    <div class="relative w-full h-36 sm:h-32 rounded-xl overflow-hidden bg-slate-200 border border-wukirsari-border shadow-inner">
+                                    <div class="relative w-full h-36 sm:h-32 rounded-lg overflow-hidden">
                                         <img id="preview_gallery_{{ $i }}" src="{{ $currentImg }}" alt="Galeri {{ $i }}" class="w-full h-full object-cover">
                                     </div>
 
@@ -643,7 +643,7 @@
                                         <span class="text-xs text-merapiText-secondary block line-clamp-1">Pemberitahuan otomatis saat wisatawan memesan trip.</span>
                                     </div>
                                 </div>
-                                <input aria-label="notify booking new" type="checkbox" name="notify_booking_new" value="1" {{ ($basecamp['notify_booking_new'] ?? true) ? 'checked' : '' }} class="w-5 h-5 text-emerald-700 rounded focus:ring-emerald-500 shrink-0">
+                                <input aria-label="notify booking new" type="checkbox" name="notify_booking_new" value="1" {{ ($basecamp['notify_booking_new'] ?? true) ? 'checked' : '' }} class="sr-only peer">
                             </label>
 
                             <!-- 2. Pembayaran Berhasil -->
@@ -657,7 +657,7 @@
                                         <span class="text-xs text-merapiText-secondary block line-clamp-1">Pemberitahuan saat DP atau pelunasan berhasil diverifikasi.</span>
                                     </div>
                                 </div>
-                                <input aria-label="notify payment success" type="checkbox" name="notify_payment_success" value="1" {{ ($basecamp['notify_payment_success'] ?? true) ? 'checked' : '' }} class="w-5 h-5 text-emerald-700 rounded focus:ring-emerald-500 shrink-0">
+                                <input aria-label="notify payment success" type="checkbox" name="notify_payment_success" value="1" {{ ($basecamp['notify_payment_success'] ?? true) ? 'checked' : '' }} class="sr-only peer">
                             </label>
 
                             <!-- 3. Pembatalan -->
@@ -671,7 +671,7 @@
                                         <span class="text-xs text-merapiText-secondary block line-clamp-1">Pemberitahuan saat booking dibatalkan dan kuota jeep dikembalikan.</span>
                                     </div>
                                 </div>
-                                <input aria-label="notify cancellation" type="checkbox" name="notify_cancellation" value="1" {{ ($basecamp['notify_cancellation'] ?? true) ? 'checked' : '' }} class="w-5 h-5 text-emerald-700 rounded focus:ring-emerald-500 shrink-0">
+                                <input aria-label="notify cancellation" type="checkbox" name="notify_cancellation" value="1" {{ ($basecamp['notify_cancellation'] ?? true) ? 'checked' : '' }} class="sr-only peer">
                             </label>
 
                             <!-- 4. WhatsApp -->
@@ -685,7 +685,7 @@
                                         <span class="text-xs text-merapiText-secondary block line-clamp-1">Kirim tiket resmi & panduan titik kumpul via WA otomatis.</span>
                                     </div>
                                 </div>
-                                <input aria-label="notify wa" type="checkbox" name="notify_wa" value="1" {{ ($basecamp['notify_wa'] ?? true) ? 'checked' : '' }} class="w-5 h-5 text-emerald-700 rounded focus:ring-emerald-500 shrink-0">
+                                <input aria-label="notify wa" type="checkbox" name="notify_wa" value="1" {{ ($basecamp['notify_wa'] ?? true) ? 'checked' : '' }} class="sr-only peer">
                             </label>
                         </div>
 

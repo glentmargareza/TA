@@ -6,11 +6,11 @@
         badge="Operasional"
     >
         <x-slot:actions>
-            <a href="{{ route('admin.reports', ['tab' => 'laba_rugi']) }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary text-xs font-bold shadow-2xs transition-all cursor-pointer">
+            <a href="{{ route('admin.reports', ['tab' => 'laba_rugi']) }}" class="btn-sm inline-flex items-center gap-1.5 px-3.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary shadow-2xs transition-all cursor-pointer">
                 <x-icon name="chart-bar" class="w-4 h-4 text-emerald-700" />
                 <span>Laporan Laba Rugi</span>
             </a>
-            <button type="button" onclick="openCreateExpenseModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer active:scale-95">
+            <button type="button" onclick="openCreateExpenseModal()" class="btn-sm inline-flex items-center gap-1.5 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-xs hover:shadow transition-all cursor-pointer active:scale-95">
                 <x-icon name="plus" class="w-4 h-4" />
                 <span>Tambah Pengeluaran</span>
             </button>
@@ -132,7 +132,7 @@
                                 Reset Filter
                             </a>
                             @endif
-                            <button type="submit" class="px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center gap-1.5">
+                            <button type="submit" class="btn-sm px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center gap-1.5">
                                 <x-icon name="search" class="w-3.5 h-3.5" />
                                 <span>Terapkan Filter</span>
                             </button>
@@ -264,8 +264,8 @@
                                 </td>
 
                                 <!-- Aksi (Detail, Edit, Hapus) -->
-                                <td class="py-3.5 px-4 text-center whitespace-nowrap">
-                                    <div class="flex items-center justify-center gap-1.5">
+                                <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                                    <x-admin.action-group>
                                         <!-- Detail -->
                                         <x-action-button 
                                             type="view" 
@@ -294,7 +294,7 @@
                                             onclick="openEditExpenseModal(this)" />
 
                                         <!-- Hapus -->
-                                        <form action="{{ route('admin.expenses.destroy', $expense->id) }}" method="POST" class="inline"
+                                        <form action="{{ route('admin.expenses.destroy', $expense->id) }}" method="POST" class="inline ml-2"
                                               data-confirm-title="Hapus Data Pengeluaran"
                                               data-confirm-message="Apakah Anda yakin ingin menghapus catatan pengeluaran <strong class='text-merapiText-primary font-bold'>{{ $expense->name }}</strong> sebesar <strong class='text-emerald-700 font-bold'>{{ $expense->formatted_amount }}</strong>?"
                                               data-confirm-type="danger"
@@ -304,7 +304,7 @@
                                             @method('DELETE')
                                             <x-action-button type="delete" as="submit" title="Hapus Pengeluaran" />
                                         </form>
-                                    </div>
+                                    </x-admin.action-group>
                                 </td>
                             </tr>
                             @empty

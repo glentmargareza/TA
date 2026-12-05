@@ -1,12 +1,12 @@
 # Laporan Audit UI Otomatis — Jeep Wukirsari
 
-Dihasilkan: 2026-11-29T11:37:20.206Z | Total halaman × viewport: **72**
+Dihasilkan: 2026-11-29T13:10:40.401Z | Total halaman × viewport: **72**
 
 ## Perubahan sejak baseline
 - **Temuan BARU**: 0
-- **Temuan TERSELESAIKAN**: 16
-- **Temuan Tetap**: 202
-- Contoh selesai: `desktop:17-admin-bookings|color|color:#115E59`, `desktop:17-admin-bookings|color|backgroundColor:#CCFBF1`, `desktop:18-admin-bookings-modal-detail|color|color:#115E59`
+- **Temuan TERSELESAIKAN**: 66
+- **Temuan Tetap**: 152
+- Contoh selesai: `desktop:17-admin-bookings|color|color:#115E59`, `desktop:17-admin-bookings|color|backgroundColor:#CCFBF1`, `desktop:18-admin-bookings-modal-detail|axe:heading-order|.space-y-5.overflow-y-auto.p-6 > div:nth-child(1) > h4`
 
 ## Ringkasan per Halaman
 | Halaman | VP | HTTP/Net | Ovfl | Img | <12px | Kontras | Axe | Touch | Font | Warna | Char | H1/Lvl | Empty |
@@ -29,18 +29,18 @@ Dihasilkan: 2026-11-29T11:37:20.206Z | Total halaman × viewport: **72**
 | `15-user-cek-tiket` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `16-admin-dashboard` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
 | `17-admin-bookings` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
-| `18-admin-bookings-modal-detail` | desktop | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 5 | 0 | 1 | 0 |
-| `19-admin-bookings-modal-assign` | desktop | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 4 | 0 | 1 | 0 |
+| `18-admin-bookings-modal-detail` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
+| `19-admin-bookings-modal-assign` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | `20-admin-bookings-modal-confirm` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | `21-admin-scanner` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `22-admin-ticket-scan` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `23-admin-armada` | desktop | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 3 | 0 | 1 | 0 |
-| `24-admin-packages` | desktop | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 1 | 0 |
-| `25-admin-schedules` | desktop | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 1 | 0 |
+| `23-admin-armada` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
+| `24-admin-packages` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `25-admin-schedules` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `26-admin-expenses` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 |
-| `27-admin-reports-penjualan` | desktop | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 1 | 0 |
-| `28-admin-reports-laba-rugi` | desktop | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 5 | 0 | 1 | 0 |
-| `29-admin-reviews` | desktop | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 2 | 0 | 1 | 0 |
+| `27-admin-reports-penjualan` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `28-admin-reports-laba-rugi` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
+| `29-admin-reviews` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `30-admin-notifications` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | `31-admin-settings-akun` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `32-admin-settings-usaha` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
@@ -63,60 +63,48 @@ Dihasilkan: 2026-11-29T11:37:20.206Z | Total halaman × viewport: **72**
 | `13-auth-register` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `14-user-profile` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `15-user-cek-tiket` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `16-admin-dashboard` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 5 | 0 | 0 | 0 |
+| `16-admin-dashboard` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
 | `17-admin-bookings` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
-| `18-admin-bookings-modal-detail` | mobile | 0 | 0 | 0 | 0 | 0 | 1 | 2 | 0 | 5 | 0 | 1 | 0 |
-| `19-admin-bookings-modal-assign` | mobile | 0 | 0 | 0 | 0 | 0 | 1 | 3 | 0 | 4 | 0 | 1 | 0 |
-| `20-admin-bookings-modal-confirm` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 4 | 0 | 0 | 0 |
+| `18-admin-bookings-modal-detail` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 5 | 0 | 0 | 0 |
+| `19-admin-bookings-modal-assign` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
+| `20-admin-bookings-modal-confirm` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 4 | 0 | 0 | 0 |
 | `21-admin-scanner` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `22-admin-ticket-scan` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `23-admin-armada` | mobile | 0 | 0 | 0 | 0 | 0 | 1 | 3 | 0 | 3 | 0 | 1 | 0 |
-| `24-admin-packages` | mobile | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 1 | 0 |
-| `25-admin-schedules` | mobile | 0 | 0 | 0 | 0 | 0 | 1 | 5 | 0 | 1 | 0 | 1 | 0 |
-| `26-admin-expenses` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 12 | 0 | 0 | 0 |
-| `27-admin-reports-penjualan` | mobile | 0 | 0 | 0 | 0 | 0 | 1 | 2 | 0 | 1 | 0 | 1 | 0 |
-| `28-admin-reports-laba-rugi` | mobile | 0 | 0 | 0 | 0 | 0 | 1 | 4 | 0 | 5 | 0 | 1 | 0 |
-| `29-admin-reviews` | mobile | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 2 | 0 | 1 | 0 |
+| `23-admin-armada` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 3 | 0 | 0 | 0 |
+| `24-admin-packages` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `25-admin-schedules` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `26-admin-expenses` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 |
+| `27-admin-reports-penjualan` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `28-admin-reports-laba-rugi` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 5 | 0 | 0 | 0 |
+| `29-admin-reviews` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 2 | 0 | 0 | 0 |
 | `30-admin-notifications` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | `31-admin-settings-akun` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `32-admin-settings-usaha` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `33-admin-settings-beranda` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 |
 | `34-admin-settings-operasional` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `35-admin-settings-pembayaran` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 4 | 0 | 0 | 0 |
+| `35-admin-settings-pembayaran` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 
 ## Detail Temuan Non-Nol (Maks. 5 Contoh per Kategori)
-### 5. Aksesibilitas Axe Lainnya (16 temuan sampel/grup)
-- `desktop/18-admin-bookings-modal-detail` [heading-order] `.space-y-5.overflow-y-auto.p-6 > div:nth-child(1) > h4`
-- `desktop/19-admin-bookings-modal-assign` [heading-order] `.bg-wukirsari-cream\/80 > .gap-3.flex > div:nth-child(2) > h3`
-- `desktop/23-admin-armada` [heading-order] `.border-wukirsari-border\/80.rounded-2xl.shadow-xs:nth-child(2) > .from-slate-50.to-white.sm\:flex-row > div:nth-child(1) > h3`
-- `desktop/24-admin-packages` [heading-order] `.sm\:p-6 > .gap-3.flex > div > h3`
-- `desktop/25-admin-schedules` [heading-order] `.sm\:p-6 > div > h3`
-### 7. Target Sentuh Mobile (< 40x40px) (34 temuan sampel/grup)
-- `mobile/16-admin-dashboard` `#btnMetricRevenue` (87x24) "Omzet (Rp)"
-- `mobile/16-admin-dashboard` `#btnMetricBookings` (69x24) "Booking"
-- `mobile/16-admin-dashboard` `#btnTypeLine` (26x26) "Tampilan Garis Area"
-- `mobile/16-admin-dashboard` `#btnTypeBar` (26x26) "Tampilan Grafik Batang"
+### 7. Target Sentuh Mobile (< 40x40px) (9 temuan sampel/grup)
 - `mobile/18-admin-bookings-modal-detail` `#btnQuickWa` (85x24) "WhatsApp"
+- `mobile/18-admin-bookings-modal-detail` `a.font-semibold.text-emerald-700` (103x32) "Buka Rute Basecamp"
+- `mobile/20-admin-bookings-modal-confirm` `button.absolute.top-4` (32x32) "Tutup"
+- `mobile/23-admin-armada` `#quotaPrev` (30x40) "Tanggal Sebelumnya"
+- `mobile/23-admin-armada` `#quotaNext` (30x40) "Tanggal Berikutnya"
 ### 9. Warna di Luar Token (Top Pemakaian) (81 temuan sampel/grup)
 - `desktop/01-home` color `#3D6B49` (66x, cth: `svg`)
 - `desktop/01-home` borderTopColor `#DCE6DE` (3x, cth: `div.flex.items-center`)
 - `desktop/05-booking-payment` backgroundColor `#00529C` (2x, cth: `div.w-11.h-11`)
 - `desktop/05-booking-payment` color `#00529C` (2x, cth: `span.text-xs.text-[#00529C]`)
 - `desktop/06-booking-success` color `#022C22` (3x, cth: `div.font-bold.text-emerald-950`)
-### 11. Struktur Heading (H1 != 1 atau Loncatan) (16 temuan sampel/grup)
-- `desktop/18-admin-bookings-modal-detail`: h1 -> h4 (h4.text-xs.font-bold)
-- `desktop/19-admin-bookings-modal-assign`: h1 -> h3 (h3.font-bold.text-merapiText-primary)
-- `desktop/23-admin-armada`: h1 -> h3 (h3.text-base.font-bold)
-- `desktop/24-admin-packages`: h1 -> h3 (h3.text-base.font-extrabold)
-- `desktop/25-admin-schedules`: h1 -> h3 (h3.text-base.font-bold)
 
 ## Agregat Situs-Wide
 ### a. Kontras Warna (0 pasangan unik)
 - 0 pelanggaran kontras.
 ### b. Warna di Luar Token (31 warna unik)
-- `#4338CA` [semantik status]: **324x** di 10 halaman — `button.w-10.h-10`, `div.w-9.h-9`
-- `#EEF2FF` [semantik status]: **108x** di 10 halaman — `button.w-10.h-10`, `div.w-9.h-9`
-- `#C7D2FE` [lainnya]: **108x** di 10 halaman — `button.w-10.h-10`, `div.w-9.h-9`
+- `#4338CA` [semantik status]: **300x** di 10 halaman — `button.btn-icon.w-10`, `div.w-9.h-9`
+- `#EEF2FF` [semantik status]: **100x** di 10 halaman — `button.btn-icon.w-10`, `div.w-9.h-9`
+- `#C7D2FE` [lainnya]: **100x** di 10 halaman — `button.btn-icon.w-10`, `div.w-9.h-9`
 - `#FB7185` [lainnya]: **80x** di 40 halaman — `svg`
 - `#3D6B49` [lainnya]: **66x** di 1 halaman — `svg`
 - `#022C22` [lainnya]: **24x** di 12 halaman — `div.font-bold.text-emerald-950`, `section.p-5.rounded-2xl`, `span.block.text-xs`
@@ -146,15 +134,14 @@ Dihasilkan: 2026-11-29T11:37:20.206Z | Total halaman × viewport: **72**
 - `#99F6E4` [lainnya]: **2x** di 2 halaman — `span.px-2.5.py-1`
 - `#CCFBF1` [lainnya]: **2x** di 2 halaman — `div.w-8.h-8`
 ### c. Axe Semua Halaman (per Rule ID)
-- `heading-order`: **16x** — `.space-y-5.overflow-y-auto.p-6 > div:nth-child(1) > h4`, `.bg-wukirsari-cream\/80 > .gap-3.flex > div:nth-child(2) > h3`, `.border-wukirsari-border\/80.rounded-2xl.shadow-xs:nth-child(2) > .from-slate-50.to-white.sm\:flex-row > div:nth-child(1) > h3`
+- 0 pelanggaran axe di seluruh halaman.
 ### d. Target Sentuh Mobile < 40x40px (Top 10 Kelompok)
-- `button.inline-flex.items-center`: **9x** (rata-rata 109x29px)
-- `input.w-5.h-5`: **4x** (rata-rata 20x20px)
-- `a.inline-flex.items-center`: **3x** (rata-rata 132x34px)
-- `button.px-4.py-2`: **2x** (rata-rata 101x33px)
-- `#btnMetricRevenue`: **1x** (rata-rata 87x24px)
-- `#btnMetricBookings`: **1x** (rata-rata 69x24px)
-- `#btnTypeLine`: **1x** (rata-rata 26x26px)
-- `#btnTypeBar`: **1x** (rata-rata 26x26px)
 - `#btnQuickWa`: **1x** (rata-rata 85x24px)
 - `a.font-semibold.text-emerald-700`: **1x** (rata-rata 103x32px)
+- `button.absolute.top-4`: **1x** (rata-rata 32x32px)
+- `#quotaPrev`: **1x** (rata-rata 30x40px)
+- `#quotaNext`: **1x** (rata-rata 30x40px)
+- `#btnChartBar`: **1x** (rata-rata 40x24px)
+- `#btnChartLine`: **1x** (rata-rata 44x24px)
+- `button.py-2.px-4`: **1x** (rata-rata 76x32px)
+- `input.rounded.text-rose-700`: **1x** (rata-rata 13x13px)

@@ -6,7 +6,8 @@
         "build": "vite build",
         "dev": "vite",
         "capture": "node tools/capture-screens.mjs",
-        "audit": "node tools/audit-ui.mjs"
+        "audit": "node tools/audit-ui.mjs",
+        "audit:structure": "node tools/audit-structure.mjs"
     },
     "devDependencies": {
         "@axe-core/playwright": "^4.14.1",

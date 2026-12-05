@@ -1,0 +1,677 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+    AUTH_DIR,
+    BASE_URL,
+    ROOT_DIR,
+    VIEWPORTS,
+    createStorageStates,
+    ensureDir,
+    ensureServer,
+    fetchDbTargets,
+    getJobs,
+    parseArgs,
+    preparePage,
+} from './shared-pages.mjs';
+
+const AUDIT_DIR = path.join(ROOT_DIR, 'audit');
+const STRUCTURE_JSON = path.join(AUDIT_DIR, 'structure.json');
+const STRUCTURE_BASELINE_JSON = path.join(AUDIT_DIR, 'structure-baseline.json');
+const STRUCTURE_MD = path.join(AUDIT_DIR, 'STRUCTURE.md');
+
+async function runStructureAudit(page, isMobile) {
+    // Scroll to bottom first? No, measure initial viewport first, then scroll to bottom for sticky overlap check.
+    const data = await page.evaluate(({ isMobileView }) => {
+        function getSelector(el) {
+            if (!el || el.nodeType !== 1) return '';
+            if (el.id) return `#${el.id}`;
+            const tag = el.tagName.toLowerCase();
+            const cls = typeof el.className === 'string'
+                ? el.className.trim().split(/\s+/).filter((c) => c && !c.includes(':')).slice(0, 2).join('.')
+                : '';
+            return cls ? `${tag}.${cls}` : tag;
+        }
+
+        function isIgnoredDecorative(el) {
+            if (!el || el.nodeType !== 1) return true;
+            if (el.tagName === 'IMG' || el.tagName === 'SVG') return true;
+            if (el.closest('[aria-hidden="true"]')) return true;
+            const st = window.getComputedStyle(el);
+            if (st.pointerEvents === 'none' && el.closest('.pointer-events-none')) return true;
+            return false;
+        }
+
+        function isVisible(el) {
+            if (!el || el.nodeType !== 1) return false;
+            const st = window.getComputedStyle(el);
+            if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity) === 0) return false;
+            const r = el.getBoundingClientRect();
+            return r.width > 0 && r.height > 0;
+        }
+
+        function parseRgba(str) {
+            if (!str || str === 'transparent') return { r: 0, g: 0, b: 0, a: 0 };
+            const m = str.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/i);
+            if (!m) return null;
+            return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+        }
+
+        function isTransparentBg(str) {
+            const c = parseRgba(str);
+            return !c || c.a < 0.05;
+        }
+
+        function getEffectiveBg(el) {
+            let cur = el;
+            while (cur && cur.nodeType === 1) {
+                const bg = window.getComputedStyle(cur).backgroundColor;
+                if (!isTransparentBg(bg)) return bg;
+                cur = cur.parentElement;
+            }
+            return 'rgb(255, 255, 255)';
+        }
+
+        function maxRadiusPx(st, rect) {
+            const vals = [st.borderTopLeftRadius, st.borderTopRightRadius, st.borderBottomRightRadius, st.borderBottomLeftRadius]
+                .map((v) => {
+                    if (!v) return 0;
+                    if (v.endsWith('%')) return (parseFloat(v) / 100) * Math.min(rect.width, rect.height);
+                    return parseFloat(v) || 0;
+                });
+            return Math.max(...vals);
+        }
+
+        const allVisible = Array.from(document.querySelectorAll('body *')).filter((el) => isVisible(el));
+
+        // 1. Kartu bersarang
+        function isCard(el) {
+            if (isIgnoredDecorative(el)) return false;
+            if (['BUTTON', 'A', 'INPUT', 'SELECT', 'TEXTAREA', 'LABEL', 'SPAN'].includes(el.tagName)) return false;
+            const rect = el.getBoundingClientRect();
+            if (rect.width < 80 || rect.height < 48) return false;
+            const st = window.getComputedStyle(el);
+            const rad = maxRadiusPx(st, rect);
+            if (rad < 12) return false;
+            const hasBorder = ['Top', 'Right', 'Bottom', 'Left'].some((side) => {
+                const bw = parseFloat(st[`border${side}Width`]) || 0;
+                const bc = st[`border${side}Color`];
+                return bw > 0 && !isTransparentBg(bc);
+            });
+            const hasShadow = st.boxShadow && st.boxShadow !== 'none';
+            const ownBg = st.backgroundColor;
+            const parentBg = el.parentElement ? getEffectiveBg(el.parentElement) : 'rgb(255, 255, 255)';
+            const diffBg = !isTransparentBg(ownBg) && ownBg !== parentBg;
+            return hasBorder || hasShadow || diffBg;
+        }
+
+        const cards = allVisible.filter(isCard);
+        const cardSet = new Set(cards);
+        let maxCardDepth = 0;
+        const nestedCardsOver2 = [];
+        for (const c of cards) {
+            const chain = [getSelector(c)];
+            let p = c.parentElement;
+            while (p) {
+                if (cardSet.has(p)) chain.unshift(getSelector(p));
+                p = p.parentElement;
+            }
+            if (chain.length > maxCardDepth) maxCardDepth = chain.length;
+            if (chain.length > 2) {
+                nestedCardsOver2.push({
+                    depth: chain.length,
+                    selector: getSelector(c),
+                    chain: chain.join(' > '),
+                });
+            }
+        }
+
+        // 2. Tombol primer (wukirsari-primary rgb(30,63,32) / sunrise.gold rgb(245,158,11))
+        const primaryColors = new Set(['rgb(30, 63, 32)', 'rgb(245, 158, 11)']);
+        const primaryMainInitial = [];
+        const primaryMainAll = [];
+        const primaryNavAll = [];
+        for (const el of document.querySelectorAll('button, a, [role="button"], input[type="submit"]')) {
+            if (!isVisible(el) || isIgnoredDecorative(el)) continue;
+            const bg = window.getComputedStyle(el).backgroundColor;
+            if (!primaryColors.has(bg)) continue;
+            const r = el.getBoundingClientRect();
+            const inNavOrSidebar = Boolean(el.closest('header, nav, aside'));
+            const item = { selector: getSelector(el), text: (el.innerText || el.value || '').trim().slice(0, 30) };
+            if (inNavOrSidebar) {
+                primaryNavAll.push(item);
+            } else {
+                primaryMainAll.push(item);
+                if (r.top < 900 && r.bottom > 0) primaryMainInitial.push(item);
+            }
+        }
+
+        // 3. Kesejajaran container
+        const maxWidthSet = new Set();
+        for (const el of document.querySelectorAll('main, header, nav, section, div')) {
+            if (!isVisible(el)) continue;
+            const mw = window.getComputedStyle(el).maxWidth;
+            if (mw && mw !== 'none' && mw !== '100%') maxWidthSet.add(mw);
+        }
+        const alignmentIssues = [];
+        if (!isMobileView) {
+            const navContainer = document.querySelector('header .max-w-7xl, nav .max-w-7xl, header > div, nav > div');
+            const mainEl = document.querySelector('main');
+            const hasSidebar = Boolean(document.querySelector('aside'));
+            if (navContainer && mainEl && !hasSidebar && isVisible(navContainer) && isVisible(mainEl)) {
+                const nr = navContainer.getBoundingClientRect();
+                const mainContainer = mainEl.querySelector('.max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl, .max-w-3xl') || mainEl;
+                const mr = mainContainer.getBoundingClientRect();
+                const leftDiff = Math.abs(mr.left - nr.left);
+                const widthDiff = Math.abs(mr.width - nr.width);
+                if (leftDiff > 4 || widthDiff > 4) {
+                    alignmentIssues.push({
+                        selector: getSelector(mainContainer),
+                        leftDiff: Math.round(leftDiff),
+                        widthDiff: Math.round(widthDiff),
+                    });
+                }
+            }
+        }
+
+        // 4. Konsistensi tombol
+        const btnVariantMap = new Map();
+        for (const el of document.querySelectorAll('button, [role="button"], a')) {
+            if (!isVisible(el) || isIgnoredDecorative(el)) continue;
+            const st = window.getComputedStyle(el);
+            const r = el.getBoundingClientRect();
+            const isBtnLike = el.tagName === 'BUTTON' || el.getAttribute('role') === 'button'
+                || (!isTransparentBg(st.backgroundColor))
+                || (parseFloat(st.borderTopWidth) > 0 && !isTransparentBg(st.borderTopColor))
+                || (typeof el.className === 'string' && /\bpx-\d/.test(el.className));
+            if (!isBtnLike) continue;
+            const key = `${Math.round(r.height)}px|${Math.round(maxRadiusPx(st, r))}px|${st.fontSize}|${st.fontWeight}`;
+            const cur = btnVariantMap.get(key) || { key, count: 0, sample: getSelector(el) };
+            cur.count++;
+            btnVariantMap.set(key, cur);
+        }
+        const btnVariants = Array.from(btnVariantMap.values()).sort((a, b) => b.count - a.count);
+        const rareBtnVariants = btnVariants.length > 4 ? btnVariants.filter((v) => v.count <= 2) : [];
+
+        // 5. Skala radius (lg=8, xl=12, 2xl=16, 3xl=24, pill/full>=999 or 50%, none=0)
+        const allowedRadii = [0, 8, 12, 16, 24];
+        const radiusUsed = new Set();
+        const nonScaleRadii = new Map();
+        for (const el of allVisible) {
+            if (isIgnoredDecorative(el)) continue;
+            if (el.tagName === 'INPUT' && (el.type === 'checkbox' || el.type === 'radio')) continue;
+            const st = window.getComputedStyle(el);
+            const r = el.getBoundingClientRect();
+            const rad = Math.round(maxRadiusPx(st, r));
+            if (rad === 0) continue;
+            const isCircleOrPill = rad >= Math.min(r.width, r.height) / 2 - 1 || rad >= 999;
+            const label = isCircleOrPill ? 'pill/full' : `${rad}px`;
+            radiusUsed.add(label);
+            const inScale = isCircleOrPill || allowedRadii.some((a) => Math.abs(rad - a) <= 1);
+            if (!inScale) {
+                const cur = nonScaleRadii.get(label) || { radius: label, count: 0, sample: getSelector(el) };
+                cur.count++;
+                nonScaleRadii.set(label, cur);
+            }
+        }
+
+        // 6. Tabel dan daftar
+        const tableIssues = [];
+        for (const tbl of document.querySelectorAll('table')) {
+            if (!isVisible(tbl)) continue;
+            const rows = Array.from(tbl.querySelectorAll('tbody tr')).filter(isVisible);
+            if (rows.length < 2) continue;
+
+            // (a) X position of n-th button/link/slot per column
+            const colBtnPositions = new Map();
+            for (const tr of rows) {
+                const cells = Array.from(tr.children);
+                cells.forEach((td, colIdx) => {
+                    const group = td.querySelector(':scope > div.inline-flex');
+                    if (group && group.children.length > 0) {
+                        Array.from(group.children).forEach((slotEl, slotIdx) => {
+                            const btn = slotEl.matches('button, a') ? slotEl : slotEl.querySelector('button, a');
+                            if (!btn || !isVisible(btn)) return;
+                            const k = `${colIdx}:${slotIdx}`;
+                            const arr = colBtnPositions.get(k) || [];
+                            arr.push(Math.round(btn.getBoundingClientRect().left));
+                            colBtnPositions.set(k, arr);
+                        });
+                        return;
+                    }
+                    const btns = Array.from(td.querySelectorAll('button, a')).filter(isVisible);
+                    if (!btns.length) return;
+                    btns.forEach((b, bi) => {
+                        const k = `${colIdx}:${bi}`;
+                        const arr = colBtnPositions.get(k) || [];
+                        arr.push(Math.round(b.getBoundingClientRect().left));
+                        colBtnPositions.set(k, arr);
+                    });
+                });
+            }
+            for (const [k, xs] of colBtnPositions.entries()) {
+                if (xs.length < 2) continue;
+                const diff = Math.max(...xs) - Math.min(...xs);
+                if (diff > 2) {
+                    tableIssues.push({ type: 'icon-align', selector: `${getSelector(tbl)} col[${k}]`, detail: `simpangan ${diff}px` });
+                }
+            }
+
+            // (b) Row height > 20% from median
+            const heights = rows.map((tr) => tr.getBoundingClientRect().height).sort((a, b) => a - b);
+            const medH = heights[Math.floor(heights.length / 2)];
+            if (medH > 0) {
+                for (const tr of rows) {
+                    const h = tr.getBoundingClientRect().height;
+                    if (Math.abs(h - medH) / medH > 0.2) {
+                        tableIssues.push({ type: 'row-height', selector: getSelector(tr), detail: `${Math.round(h)}px vs median ${Math.round(medH)}px` });
+                    }
+                }
+            }
+
+            // (c) Clipped cell text without ellipsis
+            for (const cell of tbl.querySelectorAll('th, td')) {
+                if (!isVisible(cell)) continue;
+                const st = window.getComputedStyle(cell);
+                if (cell.scrollWidth > cell.clientWidth + 2 && st.textOverflow !== 'ellipsis') {
+                    tableIssues.push({ type: 'cell-clip', selector: getSelector(cell), detail: `${cell.scrollWidth}px > ${cell.clientWidth}px` });
+                }
+            }
+        }
+
+        // 7. Item navigasi (sidebar/navbar)
+        const navIssues = [];
+        for (const container of document.querySelectorAll('aside, header nav')) {
+            if (!isVisible(container)) continue;
+            const items = Array.from(container.querySelectorAll('a, button')).filter((el) => isVisible(el) && !isIgnoredDecorative(el) && (el.innerText || '').trim().length > 0);
+            if (items.length < 2) continue;
+            const hs = items.map((el) => Math.round(el.getBoundingClientRect().height)).sort((a, b) => a - b);
+            const med = hs[Math.floor(hs.length / 2)];
+            for (const el of items) {
+                const r = el.getBoundingClientRect();
+                const st = window.getComputedStyle(el);
+                const lh = parseFloat(st.lineHeight) || (parseFloat(st.fontSize) * 1.4);
+                const textWrap = el.scrollHeight > lh * 1.8 && r.height > med + 4;
+                if (Math.abs(Math.round(r.height) - med) > 4 || textWrap) {
+                    navIssues.push({ selector: getSelector(el), detail: `${Math.round(r.height)}px vs median ${med}px ("${el.innerText.trim().slice(0, 25)}")` });
+                }
+            }
+        }
+
+        // 8. Pemisah menggantung
+        const danglingSeps = [];
+        const sepChars = new Set(['•', '·', '|', '/']);
+        for (const el of allVisible) {
+            if (el.children.length > 0) continue;
+            const txt = (el.textContent || '').trim();
+            if (!sepChars.has(txt)) continue;
+            const parent = el.parentElement;
+            if (!parent) continue;
+            const siblings = Array.from(parent.children);
+            const visSiblings = siblings.filter(isVisible);
+            const idx = visSiblings.indexOf(el);
+            const prevEmpty = idx > 0 && !(visSiblings[idx - 1].textContent || '').trim();
+            const nextEmpty = idx >= 0 && idx < visSiblings.length - 1 && !(visSiblings[idx + 1].textContent || '').trim();
+            if (idx === 0 || idx === visSiblings.length - 1 || prevEmpty || nextEmpty) {
+                danglingSeps.push({ selector: getSelector(el), char: txt });
+            }
+        }
+
+        // 9. Bahaya salah klik (danger icon button < 12px from another action button)
+        const dangerPairs = [];
+        const actionBtns = Array.from(document.querySelectorAll('button, a, [role="button"]')).filter((el) => isVisible(el) && !isIgnoredDecorative(el));
+        const isDangerBtn = (el) => {
+            const cls = typeof el.className === 'string' ? el.className : '';
+            const title = (el.getAttribute('title') || el.getAttribute('aria-label') || '').toLowerCase();
+            return /\b(bg-rose|text-rose|bg-red|text-red)\b/.test(cls) || title.includes('hapus') || title.includes('batalkan');
+        };
+        for (let i = 0; i < actionBtns.length; i++) {
+            const a = actionBtns[i];
+            if (!isDangerBtn(a)) continue;
+            const ar = a.getBoundingClientRect();
+            for (let j = 0; j < actionBtns.length; j++) {
+                if (i === j) continue;
+                const b = actionBtns[j];
+                if (a.closest('.fixed.inset-0') !== b.closest('.fixed.inset-0')) continue;
+                if (a.contains(b) || b.contains(a)) continue;
+                const br = b.getBoundingClientRect();
+                if (Math.abs(ar.top - br.top) > Math.max(ar.height, br.height)) continue;
+                const dx = Math.max(0, br.left - ar.right, ar.left - br.right);
+                const dy = Math.max(0, br.top - ar.bottom, ar.top - br.bottom);
+                const dist = Math.round(Math.hypot(dx, dy));
+                if (dist < 12) {
+                    dangerPairs.push({ pair: `${getSelector(a)} <-> ${getSelector(b)}`, dist });
+                    break;
+                }
+            }
+        }
+
+        // 10. Grid yatim
+        const orphanGrids = [];
+        for (const el of allVisible) {
+            if (isIgnoredDecorative(el)) continue;
+            const st = window.getComputedStyle(el);
+            const children = Array.from(el.children).filter(isVisible);
+            if (children.length < 3) continue;
+            if (st.display === 'grid') {
+                const cols = st.gridTemplateColumns.trim().split(/\s+/).filter((t) => t && t !== '0px').length;
+                if (cols >= 2 && children.length > cols && children.length % cols !== 0) {
+                    const lastCount = children.length % cols;
+                    // Check if last row items span full width or container is centered
+                    const lastItem = children[children.length - 1];
+                    const spansFull = lastItem.getBoundingClientRect().width > el.getBoundingClientRect().width * 0.7;
+                    if (!spansFull && st.justifyContent !== 'center') {
+                        orphanGrids.push({ selector: getSelector(el), items: children.length, cols, lastRow: lastCount });
+                    }
+                }
+            }
+        }
+
+        // 11. Hierarki heading sizes
+        const headingSizes = {};
+        for (const tag of ['h1', 'h2', 'h3']) {
+            const els = Array.from(document.querySelectorAll(tag)).filter(isVisible);
+            if (els.length) headingSizes[tag] = [...new Set(els.map((e) => window.getComputedStyle(e).fontSize))];
+        }
+
+        // 12. Elemen sticky/fixed (>15% viewport height)
+        const stickyLarge = [];
+        for (const el of allVisible) {
+            if (isIgnoredDecorative(el)) continue;
+            const st = window.getComputedStyle(el);
+            if (st.position !== 'fixed' && st.position !== 'sticky') continue;
+            const r = el.getBoundingClientRect();
+            if (r.height > window.innerHeight * 0.15 && r.width > window.innerWidth * 0.5) {
+                stickyLarge.push({ selector: getSelector(el), heightPct: Math.round((r.height / window.innerHeight) * 100) });
+            }
+        }
+
+        return {
+            maxCardDepth,
+            nestedCardsOver2: nestedCardsOver2.slice(0, 5),
+            nestedCardsCount: nestedCardsOver2.length,
+            primaryMainInitialCount: primaryMainInitial.length,
+            primaryMainTotalCount: primaryMainAll.length,
+            primaryNavCount: primaryNavAll.length,
+            primaryMainInitial: primaryMainInitial.slice(0, 5),
+            maxWidths: Array.from(maxWidthSet),
+            alignmentIssues,
+            btnVariantCount: btnVariants.length,
+            rareBtnVariants: rareBtnVariants.slice(0, 5),
+            radiusUsed: Array.from(radiusUsed),
+            nonScaleRadii: Array.from(nonScaleRadii.values()),
+            tableIssues: tableIssues.slice(0, 5),
+            tableIssuesCount: tableIssues.length,
+            navIssues: navIssues.slice(0, 5),
+            navIssuesCount: navIssues.length,
+            danglingSeps: danglingSeps.slice(0, 5),
+            danglingSepsCount: danglingSeps.length,
+            dangerPairs: dangerPairs.slice(0, 5),
+            dangerPairsCount: dangerPairs.length,
+            orphanGrids: orphanGrids.slice(0, 5),
+            orphanGridsCount: orphanGrids.length,
+            headingSizes,
+            stickyLarge,
+        };
+    }, { isMobileView: isMobile });
+
+    // Check 12b: sticky/fixed overlapping buttons/links at bottom of page
+    const stickyOverlaps = await page.evaluate(() => {
+        window.scrollTo(0, document.body.scrollHeight);
+        const fixedEls = Array.from(document.querySelectorAll('body *')).filter((el) => {
+            const st = window.getComputedStyle(el);
+            if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity) === 0) return false;
+            return st.position === 'fixed' || st.position === 'sticky';
+        }).map((el) => ({ el, r: el.getBoundingClientRect() })).filter((x) => x.r.width > 0 && x.r.height > 0 && x.r.height < window.innerHeight * 0.5);
+
+        const overlaps = [];
+        for (const target of document.querySelectorAll('footer a, footer button, main a, main button')) {
+            const st = window.getComputedStyle(target);
+            if (st.display === 'none' || st.visibility === 'hidden') continue;
+            const tr = target.getBoundingClientRect();
+            if (tr.width <= 0 || tr.height <= 0) continue;
+            for (const f of fixedEls) {
+                if (f.el.contains(target) || target.contains(f.el)) continue;
+                const ix = Math.max(0, Math.min(tr.right, f.r.right) - Math.max(tr.left, f.r.left));
+                const iy = Math.max(0, Math.min(tr.bottom, f.r.bottom) - Math.max(tr.top, f.r.top));
+                if (ix * iy > tr.width * tr.height * 0.5) {
+                    overlaps.push((target.innerText || target.getAttribute('aria-label') || 'btn').trim().slice(0, 25));
+                    break;
+                }
+            }
+        }
+        window.scrollTo(0, 0);
+        return overlaps.slice(0, 3);
+    });
+
+    data.stickyOverlaps = stickyOverlaps;
+    data.stickyCount = data.stickyLarge.length + stickyOverlaps.length;
+    return data;
+}
+
+function getFindingsForBaseline(results) {
+    const map = new Map();
+    for (const r of results) {
+        const id = `${r.viewport}:${r.prefix}`;
+        const s = r.structure;
+        if (s.nestedCardsCount > 0) map.set(`${id}|nested|${s.nestedCardsOver2[0]?.selector}`, s.nestedCardsCount);
+        if (s.primaryMainInitialCount > 1) map.set(`${id}|pri2`, s.primaryMainInitialCount);
+        for (const a of s.alignmentIssues) map.set(`${id}|align|${a.selector}`, 1);
+        if (s.btnVariantCount > 4) map.set(`${id}|btnvar`, s.btnVariantCount);
+        for (const nr of s.nonScaleRadii) map.set(`${id}|rad|${nr.radius}`, nr.count);
+        for (const ti of s.tableIssues) map.set(`${id}|tbl|${ti.type}|${ti.selector}`, 1);
+        for (const ni of s.navIssues) map.set(`${id}|nav|${ni.selector}`, 1);
+        for (const ds of s.danglingSeps) map.set(`${id}|sep|${ds.selector}`, 1);
+        for (const dp of s.dangerPairs) map.set(`${id}|dgr|${dp.pair}`, 1);
+        for (const og of s.orphanGrids) map.set(`${id}|grid|${og.selector}`, 1);
+        if (r.h1Mismatch) map.set(`${id}|h1`, 1);
+        if (s.stickyCount > 0) map.set(`${id}|sticky`, s.stickyCount);
+    }
+    return map;
+}
+
+function generateStructureMarkdown(results, baselineResults, isNewBaseline) {
+    const lines = [];
+    lines.push('# Laporan Audit Struktur UI — Jeep Wukirsari');
+    lines.push('');
+    lines.push(`Dihasilkan: ${new Date().toISOString()} | Total halaman × viewport: **${results.length}**`);
+    lines.push('');
+
+    // Diff baseline
+    if (baselineResults && !isNewBaseline) {
+        const curMap = getFindingsForBaseline(results);
+        const baseMap = getFindingsForBaseline(baselineResults);
+        let baru = 0; let selesai = 0; let tetap = 0;
+        for (const k of curMap.keys()) { if (baseMap.has(k)) tetap++; else baru++; }
+        for (const k of baseMap.keys()) { if (!curMap.has(k)) selesai++; }
+        lines.push('## Perubahan sejak baseline');
+        lines.push(`- **Temuan BARU**: ${baru} | **TERSELESAIKAN**: ${selesai} | **Tetap**: ${tetap}`);
+        lines.push('');
+    }
+
+    // Agregat Situs-Wide
+    const allBtnVariants = results.reduce((acc, r) => acc + r.structure.btnVariantCount, 0);
+    const radiiSet = new Set();
+    const mwSet = new Set();
+    const h1ByArea = { public: new Set(), admin: new Set() };
+    for (const r of results) {
+        for (const rad of r.structure.radiusUsed) radiiSet.add(rad);
+        for (const mw of r.structure.maxWidths) mwSet.add(mw);
+        const area = r.prefix.includes('admin') ? 'admin' : 'public';
+        for (const sz of (r.structure.headingSizes.h1 || [])) h1ByArea[area].add(`${r.viewport}:${sz}`);
+    }
+
+    lines.push('## Agregat Situs-Wide');
+    lines.push(`- **Rata-rata varian tombol/halaman**: ${(allBtnVariants / Math.max(results.length, 1)).toFixed(1)} | **Skala radius**: ${Array.from(radiiSet).join(', ')}`);
+    lines.push(`- **Container max-width**: ${Array.from(mwSet).join(', ') || '-'}`);
+    lines.push(`- **Ukuran H1 Publik**: ${Array.from(h1ByArea.public).join(', ') || '-'} | **Admin**: ${Array.from(h1ByArea.admin).join(', ') || '-'}`);
+    lines.push('');
+
+    // Ringkasan per Halaman (hanya baris yang punya temuan > 0 agar ringkas <= 150 baris)
+    lines.push('## Ringkasan per Halaman (Baris Non-Nol)');
+    lines.push('| Halaman | VP | 1.Card | 2.Pri | 3.Align | 4.Btn | 5.Rad | 6.Tbl | 7.Nav | 8.Sep | 9.Dgr | 10.Grid | 11.H1 | 12.Fix |');
+    lines.push('| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
+    for (const r of results) {
+        const s = r.structure;
+        const c = [
+            s.nestedCardsCount,
+            s.primaryMainInitialCount > 1 ? 1 : 0,
+            s.alignmentIssues.length,
+            s.btnVariantCount > 4 ? s.rareBtnVariants.length || 1 : 0,
+            s.nonScaleRadii.length,
+            s.tableIssuesCount,
+            s.navIssuesCount,
+            s.danglingSepsCount,
+            s.dangerPairsCount,
+            s.orphanGridsCount,
+            r.h1Mismatch ? 1 : 0,
+            s.stickyCount,
+        ];
+        if (c.every((v) => v === 0)) continue;
+        lines.push(`| \`${r.prefix}\` | ${r.viewport} | ${c.join(' | ')} |`);
+    }
+    lines.push('');
+
+    // Detail urut severity (maks 3 per check per halaman, total dibatasi agar <= 150 baris)
+    lines.push('## Detail Temuan Prioritas');
+    const detailItems = [];
+    for (const r of results) {
+        const s = r.structure;
+        const tag = `${r.viewport}/${r.prefix}`;
+        for (const x of s.nestedCardsOver2.slice(0, 3)) detailItems.push({ sev: 1, line: `- [S1 Kartu Bersarang d=${x.depth}] \`${tag}\`: \`${x.chain}\`` });
+        if (s.primaryMainInitialCount > 1) detailItems.push({ sev: 2, line: `- [S2 Tombol Primer Ganda=${s.primaryMainInitialCount}] \`${tag}\`: ${s.primaryMainInitial.slice(0, 3).map((b) => `\`${b.selector}\` "${b.text}"`).join(', ')}` });
+        for (const x of s.tableIssues.filter((t) => t.type === 'icon-align').slice(0, 3)) detailItems.push({ sev: 3, line: `- [S3 Ikon Tabel Tidak Sejajar] \`${tag}\`: \`${x.selector}\` (${x.detail})` });
+        for (const x of s.dangerPairs.slice(0, 3)) detailItems.push({ sev: 4, line: `- [S4 Bahaya Salah Klik] \`${tag}\`: \`${x.pair}\` (${x.dist}px)` });
+        for (const x of s.alignmentIssues.slice(0, 3)) detailItems.push({ sev: 5, line: `- [S5 Container] \`${tag}\`: \`${x.selector}\` (left Δ${x.leftDiff}px, width Δ${x.widthDiff}px)` });
+        for (const x of s.navIssues.slice(0, 3)) detailItems.push({ sev: 5, line: `- [S5 Nav] \`${tag}\`: \`${x.selector}\` ${x.detail}` });
+        for (const x of s.danglingSeps.slice(0, 3)) detailItems.push({ sev: 5, line: `- [S5 Pemisah] \`${tag}\`: \`${x.selector}\` "${x.char}"` });
+        for (const x of s.orphanGrids.slice(0, 3)) detailItems.push({ sev: 5, line: `- [S5 Grid Yatim] \`${tag}\`: \`${x.selector}\` (${x.items} item, ${x.cols} kol)` });
+        for (const x of s.nonScaleRadii.slice(0, 3)) detailItems.push({ sev: 6, line: `- [S6 Radius] \`${tag}\`: ${x.radius} (${x.count}x, \`${x.sample}\`)` });
+        if (s.stickyCount > 0) detailItems.push({ sev: 6, line: `- [S6 Sticky/Fixed] \`${tag}\`: ${s.stickyLarge.map((a) => `${a.selector}(${a.heightPct}%)`).concat(s.stickyOverlaps).join(', ')}` });
+    }
+    detailItems.sort((a, b) => a.sev - b.sev);
+    const maxDetailLines = Math.max(10, 148 - lines.length);
+    for (const d of detailItems.slice(0, maxDetailLines)) {
+        lines.push(d.line);
+    }
+    if (detailItems.length > maxDetailLines) {
+        lines.push(`- ...dan ${detailItems.length - maxDetailLines} temuan detail lainnya (lihat \`audit/structure.json\`).`);
+    }
+    lines.push('');
+    return lines.join('\n');
+}
+
+async function run() {
+    const args = parseArgs(process.argv.slice(2));
+    ensureDir(AUDIT_DIR);
+    ensureDir(AUTH_DIR);
+
+    const targets = await fetchDbTargets();
+    const allJobs = getJobs(targets);
+
+    if (args.list) {
+        for (const j of allJobs) console.log(`${j.prefix}  [${j.auth}]  ${j.url}  — ${j.state}`);
+        return;
+    }
+
+    const jobs = args.only
+        ? allJobs.filter((j) => args.only.some((q) => j.prefix.includes(q) || j.name.includes(q) || j.num === q))
+        : allJobs;
+
+    if (jobs.length === 0) {
+        console.error('Tidak ada halaman yang cocok dengan --only.');
+        process.exit(1);
+    }
+
+    const needUser = jobs.some((j) => j.auth === 'user');
+    const needAdmin = jobs.some((j) => j.auth === 'admin');
+    const server = await ensureServer();
+    const browser = await chromium.launch({ headless: true });
+
+    try {
+        await createStorageStates(browser, needUser, needAdmin);
+        const results = [];
+
+        for (const vp of VIEWPORTS) {
+            console.log(`\n=== Structure Audit: ${vp.name} (${vp.width}x${vp.height}) ===`);
+            const contexts = {};
+            for (const role of ['guest', 'user', 'admin']) {
+                const needRole = jobs.some((j) => j.auth === role);
+                if (!needRole) continue;
+                const ctxOpts = {
+                    viewport: { width: vp.width, height: vp.height },
+                    isMobile: vp.isMobile,
+                    hasTouch: vp.hasTouch,
+                    reducedMotion: 'reduce',
+                };
+                if (role === 'user') ctxOpts.storageState = path.join(AUTH_DIR, 'user.json');
+                if (role === 'admin') ctxOpts.storageState = path.join(AUTH_DIR, 'admin.json');
+                contexts[role] = await browser.newContext(ctxOpts);
+            }
+
+            for (const job of jobs) {
+                const ctx = contexts[job.auth];
+                const page = await ctx.newPage();
+                try {
+                    await page.goto(`${BASE_URL}${job.url}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+                    await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => { });
+                    if (job.beforeCapture) {
+                        await job.beforeCapture(page);
+                    }
+                    await preparePage(page, job.name !== 'auth-login-error');
+                    const structure = await runStructureAudit(page, vp.isMobile);
+                    console.log(`  [${vp.name}] ${job.prefix} (${job.url})`);
+                    results.push({
+                        prefix: job.prefix,
+                        name: job.name,
+                        url: job.url,
+                        viewport: vp.name,
+                        structure,
+                    });
+                } finally {
+                    await page.close();
+                }
+            }
+            for (const ctx of Object.values(contexts)) await ctx.close();
+        }
+
+        // Check H1 size consistency per area (public vs admin+auth-form; home Hero excluded)
+        const getArea = (r) => (r.prefix.includes('admin') || r.prefix.includes('auth-')) ? 'admin' : 'public';
+        for (const vpName of VIEWPORTS.map((v) => v.name)) {
+            for (const area of ['public', 'admin']) {
+                const subset = results.filter((r) => r.viewport === vpName && r.prefix !== '01-home' && getArea(r) === area);
+                const freq = new Map();
+                for (const r of subset) {
+                    const sz = r.structure.headingSizes.h1?.[0];
+                    if (sz) freq.set(sz, (freq.get(sz) || 0) + 1);
+                }
+                let modalSz = null; let maxF = 0;
+                for (const [sz, f] of freq.entries()) { if (f > maxF) { maxF = f; modalSz = sz; } }
+                for (const r of subset) {
+                    const sz = r.structure.headingSizes.h1?.[0];
+                    r.h1Mismatch = Boolean(modalSz && sz && sz !== modalSz);
+                }
+            }
+        }
+
+        let baselineResults = null;
+        if (fs.existsSync(STRUCTURE_BASELINE_JSON)) {
+            try { baselineResults = JSON.parse(fs.readFileSync(STRUCTURE_BASELINE_JSON, 'utf8')).results || null; } catch { }
+        }
+        fs.writeFileSync(STRUCTURE_JSON, JSON.stringify({ generatedAt: new Date().toISOString(), results }, null, 2), 'utf8');
+        if (args.updateBaseline) {
+            fs.writeFileSync(STRUCTURE_BASELINE_JSON, JSON.stringify({ generatedAt: new Date().toISOString(), results }, null, 2), 'utf8');
+        }
+        const md = generateStructureMarkdown(results, baselineResults, args.updateBaseline);
+        fs.writeFileSync(STRUCTURE_MD, md, 'utf8');
+        console.log(`\nAudit struktur selesai! Output: audit/structure.json, audit/STRUCTURE.md (${md.split('\n').length} baris)${args.updateBaseline ? ', audit/structure-baseline.json (updated)' : ''}`);
+    } finally {
+        await browser.close();
+        if (server) server.kill();
+    }
+}
+
+run().catch((err) => {
+    console.error(err);
+    process.exit(1);
+});

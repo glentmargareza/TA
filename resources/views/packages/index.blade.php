@@ -10,7 +10,7 @@
         <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4 border-b border-wukirsari-border pb-6">
             <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-wukirsari-primary font-display block mb-1">PILIHAN RESMI JEEP WUKIRSARI</span>
-                <h1 class="text-2xl sm:text-4xl font-extrabold text-merapiText-primary font-display">Paket Wisata</h1>
+                <h1 class="text-[28px] sm:text-4xl font-extrabold text-merapiText-primary font-display">Paket Wisata</h1>
                 <p class="text-merapiText-secondary text-xs sm:text-sm mt-1">Tarif resmi dihitung per armada jeep (maksimal 4 penumpang per jeep).</p>
             </div>
 

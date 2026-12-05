@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T11:37:20.196Z",
+  "generatedAt": "2026-11-29T13:10:40.374Z",
   "results": [
     {
       "prefix": "01-home",
@@ -1119,20 +1119,20 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 39,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 36,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 13,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 13,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "color",
@@ -1202,20 +1202,20 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 39,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 36,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 13,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 13,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "color",
@@ -1236,9 +1236,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h4 (h4.text-xs.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -1249,21 +1247,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".space-y-5.overflow-y-auto.p-6 > div:nth-child(1) > h4"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".space-y-5.overflow-y-auto.p-6 > div:nth-child(1) > h4"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -1304,20 +1291,20 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 39,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 36,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 13,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 13,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "color",
@@ -1332,9 +1319,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.font-bold.text-merapiText-primary)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -1345,21 +1330,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".bg-wukirsari-cream\\/80 > .gap-3.flex > div:nth-child(2) > h3"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".bg-wukirsari-cream\\/80 > .gap-3.flex > div:nth-child(2) > h3"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -1400,20 +1374,20 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 39,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 36,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 13,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 13,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "color",
@@ -1641,9 +1615,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.text-base.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -1654,21 +1626,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".border-wukirsari-border\\/80.rounded-2xl.shadow-xs:nth-child(2) > .from-slate-50.to-white.sm\\:flex-row > div:nth-child(1) > h3"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".border-wukirsari-border\\/80.rounded-2xl.shadow-xs:nth-child(2) > .from-slate-50.to-white.sm\\:flex-row > div:nth-child(1) > h3"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -1719,9 +1680,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.text-base.font-extrabold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -1732,21 +1691,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".sm\\:p-6 > .gap-3.flex > div > h3"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".sm\\:p-6 > .gap-3.flex > div > h3"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -1797,9 +1745,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.text-base.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -1810,21 +1756,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".sm\\:p-6 > div > h3"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".sm\\:p-6 > div > h3"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -2006,9 +1941,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.text-base.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -2019,21 +1952,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            "h3"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": "h3"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -2108,9 +2030,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.text-base.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -2121,21 +2041,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".pb-3.sm\\:flex-row.sm\\:items-center > div:nth-child(1) > h3"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".pb-3.sm\\:flex-row.sm\\:items-center > div:nth-child(1) > h3"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -2192,9 +2101,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.font-bold.text-merapiText-primary)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -2205,21 +2112,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".sm\\:p-5.border-b.p-4 > div > h3"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".sm\\:p-5.border-b.p-4 > div > h3"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -3662,67 +3558,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 4,
-          "all": [
-            {
-              "selector": "#btnMetricRevenue",
-              "width": 87,
-              "height": 24,
-              "size": "87x24",
-              "text": "Omzet (Rp)"
-            },
-            {
-              "selector": "#btnMetricBookings",
-              "width": 69,
-              "height": 24,
-              "size": "69x24",
-              "text": "Booking"
-            },
-            {
-              "selector": "#btnTypeLine",
-              "width": 26,
-              "height": 26,
-              "size": "26x26",
-              "text": "Tampilan Garis Area"
-            },
-            {
-              "selector": "#btnTypeBar",
-              "width": 26,
-              "height": 26,
-              "size": "26x26",
-              "text": "Tampilan Grafik Batang"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "#btnMetricRevenue",
-              "width": 87,
-              "height": 24,
-              "size": "87x24",
-              "text": "Omzet (Rp)"
-            },
-            {
-              "selector": "#btnMetricBookings",
-              "width": 69,
-              "height": 24,
-              "size": "69x24",
-              "text": "Booking"
-            },
-            {
-              "selector": "#btnTypeLine",
-              "width": 26,
-              "height": 26,
-              "size": "26x26",
-              "text": "Tampilan Garis Area"
-            },
-            {
-              "selector": "#btnTypeBar",
-              "width": 26,
-              "height": 26,
-              "size": "26x26",
-              "text": "Tampilan Grafik Batang"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -3824,20 +3662,20 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 39,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 36,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 13,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 13,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "color",
@@ -3937,20 +3775,20 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 39,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 36,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 13,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 13,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "color",
@@ -3971,9 +3809,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h4 (h4.text-xs.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -3984,21 +3820,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".space-y-5.overflow-y-auto.p-6 > div:nth-child(1) > h4"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".space-y-5.overflow-y-auto.p-6 > div:nth-child(1) > h4"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -4024,53 +3849,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 3,
-          "all": [
-            {
-              "selector": "button.w-8.h-8",
-              "width": 32,
-              "height": 32,
-              "size": "32x32",
-              "text": "Tutup Modal"
-            },
-            {
-              "selector": "button.px-4.py-2",
-              "width": 64,
-              "height": 34,
-              "size": "64x34",
-              "text": "Batal"
-            },
-            {
-              "selector": "button.px-5.py-2",
-              "width": 189,
-              "height": 32,
-              "size": "189x32",
-              "text": "Simpan & Tetapkan Driver"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "button.w-8.h-8",
-              "width": 32,
-              "height": 32,
-              "size": "32x32",
-              "text": "Tutup Modal"
-            },
-            {
-              "selector": "button.px-4.py-2",
-              "width": 64,
-              "height": 34,
-              "size": "64x34",
-              "text": "Batal"
-            },
-            {
-              "selector": "button.px-5.py-2",
-              "width": 189,
-              "height": 32,
-              "size": "189x32",
-              "text": "Simpan & Tetapkan Driver"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4083,20 +3864,20 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 39,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 36,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 13,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 13,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "color",
@@ -4111,9 +3892,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.font-bold.text-merapiText-primary)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -4124,21 +3903,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".bg-wukirsari-cream\\/80 > .gap-3.flex > div:nth-child(2) > h3"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".bg-wukirsari-cream\\/80 > .gap-3.flex > div:nth-child(2) > h3"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -4164,7 +3932,7 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 2,
+          "count": 1,
           "all": [
             {
               "selector": "button.absolute.top-4",
@@ -4172,13 +3940,6 @@
               "height": 32,
               "size": "32x32",
               "text": "Tutup"
-            },
-            {
-              "selector": "#btnConfirmCancel",
-              "width": 149,
-              "height": 38,
-              "size": "149x38",
-              "text": "Kembali"
             }
           ],
           "samples": [
@@ -4188,13 +3949,6 @@
               "height": 32,
               "size": "32x32",
               "text": "Tutup"
-            },
-            {
-              "selector": "#btnConfirmCancel",
-              "width": 149,
-              "height": 38,
-              "size": "149x38",
-              "text": "Kembali"
             }
           ]
         },
@@ -4209,20 +3963,20 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 39,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 36,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 13,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 13,
-            "sampleSelector": "button.w-10.h-10"
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "color",
@@ -4413,50 +4167,36 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 3,
+          "count": 2,
           "all": [
             {
-              "selector": "button.inline-flex.items-center",
-              "width": 161,
-              "height": 28,
-              "size": "161x28",
-              "text": "Tambah Kendaraan"
-            },
-            {
               "selector": "#quotaPrev",
-              "width": 28,
-              "height": 32,
-              "size": "28x32",
+              "width": 30,
+              "height": 40,
+              "size": "30x40",
               "text": "Tanggal Sebelumnya"
             },
             {
               "selector": "#quotaNext",
-              "width": 28,
-              "height": 32,
-              "size": "28x32",
+              "width": 30,
+              "height": 40,
+              "size": "30x40",
               "text": "Tanggal Berikutnya"
             }
           ],
           "samples": [
             {
-              "selector": "button.inline-flex.items-center",
-              "width": 161,
-              "height": 28,
-              "size": "161x28",
-              "text": "Tambah Kendaraan"
-            },
-            {
               "selector": "#quotaPrev",
-              "width": 28,
-              "height": 32,
-              "size": "28x32",
+              "width": 30,
+              "height": 40,
+              "size": "30x40",
               "text": "Tanggal Sebelumnya"
             },
             {
               "selector": "#quotaNext",
-              "width": 28,
-              "height": 32,
-              "size": "28x32",
+              "width": 30,
+              "height": 40,
+              "size": "30x40",
               "text": "Tanggal Berikutnya"
             }
           ]
@@ -4494,9 +4234,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.text-base.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -4507,21 +4245,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".border-wukirsari-border\\/80.rounded-2xl.shadow-xs:nth-child(2) > .from-slate-50.to-white.sm\\:flex-row > div:nth-child(1) > h3"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".border-wukirsari-border\\/80.rounded-2xl.shadow-xs:nth-child(2) > .from-slate-50.to-white.sm\\:flex-row > div:nth-child(1) > h3"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -4572,9 +4299,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.text-base.font-extrabold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -4585,21 +4310,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".sm\\:p-6 > .gap-3.flex > div > h3"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".sm\\:p-6 > .gap-3.flex > div > h3"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -4625,81 +4339,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 5,
-          "all": [
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 155,
-              "height": 32,
-              "size": "155x32",
-              "text": "Tambah Sesi Baru"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 54,
-              "height": 26,
-              "size": "54x26",
-              "text": "Aktif"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 54,
-              "height": 26,
-              "size": "54x26",
-              "text": "Aktif"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 54,
-              "height": 26,
-              "size": "54x26",
-              "text": "Aktif"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 54,
-              "height": 26,
-              "size": "54x26",
-              "text": "Aktif"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 155,
-              "height": 32,
-              "size": "155x32",
-              "text": "Tambah Sesi Baru"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 54,
-              "height": 26,
-              "size": "54x26",
-              "text": "Aktif"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 54,
-              "height": 26,
-              "size": "54x26",
-              "text": "Aktif"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 54,
-              "height": 26,
-              "size": "54x26",
-              "text": "Aktif"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 54,
-              "height": 26,
-              "size": "54x26",
-              "text": "Aktif"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4722,9 +4364,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.text-base.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -4735,21 +4375,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".sm\\:p-6 > div > h3"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".sm\\:p-6 > div > h3"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -4775,53 +4404,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 3,
-          "all": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 159,
-              "height": 34,
-              "size": "159x34",
-              "text": "Laporan Laba Rugi"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 175,
-              "height": 32,
-              "size": "175x32",
-              "text": "Tambah Pengeluaran"
-            },
-            {
-              "selector": "button.px-4.py-2",
-              "width": 137,
-              "height": 32,
-              "size": "137x32",
-              "text": "Terapkan Filter"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 159,
-              "height": 34,
-              "size": "159x34",
-              "text": "Laporan Laba Rugi"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 175,
-              "height": 32,
-              "size": "175x32",
-              "text": "Tambah Pengeluaran"
-            },
-            {
-              "selector": "button.px-4.py-2",
-              "width": 137,
-              "height": 32,
-              "size": "137x32",
-              "text": "Terapkan Filter"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4950,39 +4535,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 2,
-          "all": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 118,
-              "height": 34,
-              "size": "118x34",
-              "text": "Unduh CSV"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 139,
-              "height": 32,
-              "size": "139x32",
-              "text": "Cetak Laporan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 118,
-              "height": 34,
-              "size": "118x34",
-              "text": "Unduh CSV"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 139,
-              "height": 32,
-              "size": "139x32",
-              "text": "Cetak Laporan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -5005,9 +4560,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.text-base.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -5018,21 +4571,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            "h3"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": "h3"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -5058,22 +4600,8 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 4,
+          "count": 2,
           "all": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 118,
-              "height": 34,
-              "size": "118x34",
-              "text": "Unduh CSV"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 139,
-              "height": 32,
-              "size": "139x32",
-              "text": "Cetak Laporan"
-            },
             {
               "selector": "#btnChartBar",
               "width": 40,
@@ -5090,20 +4618,6 @@
             }
           ],
           "samples": [
-            {
-              "selector": "a.inline-flex.items-center",
-              "width": 118,
-              "height": 34,
-              "size": "118x34",
-              "text": "Unduh CSV"
-            },
-            {
-              "selector": "button.inline-flex.items-center",
-              "width": 139,
-              "height": 32,
-              "size": "139x32",
-              "text": "Cetak Laporan"
-            },
             {
               "selector": "#btnChartBar",
               "width": 40,
@@ -5165,9 +4679,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.text-base.font-bold)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -5178,21 +4690,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".pb-3.sm\\:flex-row.sm\\:items-center > div:nth-child(1) > h3"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".pb-3.sm\\:flex-row.sm\\:items-center > div:nth-child(1) > h3"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -5265,9 +4766,7 @@
         },
         "headings": {
           "h1Count": 1,
-          "jumps": [
-            "h1 -> h3 (h3.font-bold.text-merapiText-primary)"
-          ]
+          "jumps": []
         },
         "emptyElements": {
           "count": 0,
@@ -5278,21 +4777,10 @@
         "colorContrastCount": 0,
         "colorContrastAll": [],
         "colorContrastTop": [],
-        "otherCount": 1,
-        "otherByRule": {
-          "heading-order": 1
-        },
-        "otherByRuleSamples": {
-          "heading-order": [
-            ".sm\\:p-5.border-b.p-4 > div > h3"
-          ]
-        },
-        "otherTop": [
-          {
-            "id": "heading-order",
-            "selector": ".sm\\:p-5.border-b.p-4 > div > h3"
-          }
-        ]
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
       }
     },
     {
@@ -5683,67 +5171,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 4,
-          "all": [
-            {
-              "selector": "input.w-5.h-5",
-              "width": 20,
-              "height": 20,
-              "size": "20x20",
-              "text": "notify booking new"
-            },
-            {
-              "selector": "input.w-5.h-5",
-              "width": 20,
-              "height": 20,
-              "size": "20x20",
-              "text": "notify payment success"
-            },
-            {
-              "selector": "input.w-5.h-5",
-              "width": 20,
-              "height": 20,
-              "size": "20x20",
-              "text": "notify cancellation"
-            },
-            {
-              "selector": "input.w-5.h-5",
-              "width": 20,
-              "height": 20,
-              "size": "20x20",
-              "text": "notify wa"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "input.w-5.h-5",
-              "width": 20,
-              "height": 20,
-              "size": "20x20",
-              "text": "notify booking new"
-            },
-            {
-              "selector": "input.w-5.h-5",
-              "width": 20,
-              "height": 20,
-              "size": "20x20",
-              "text": "notify payment success"
-            },
-            {
-              "selector": "input.w-5.h-5",
-              "width": 20,
-              "height": 20,
-              "size": "20x20",
-              "text": "notify cancellation"
-            },
-            {
-              "selector": "input.w-5.h-5",
-              "width": 20,
-              "height": 20,
-              "size": "20x20",
-              "text": "notify wa"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [

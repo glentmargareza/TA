@@ -68,6 +68,38 @@
     .font-script {
         font-family: 'Caveat', cursive;
     }
+    .btn-lg {
+        min-height: 52px;
+        height: 52px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+    .btn-md {
+        min-height: 44px;
+        height: 44px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    .btn-sm {
+        min-height: 44px;
+        height: 44px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    @media (min-width: 640px) {
+        .btn-sm {
+            min-height: 36px;
+            height: 36px;
+        }
+    }
+    .btn-icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        min-height: 40px;
+        font-size: 14px;
+        font-weight: 600;
+    }
     @media (max-width: 639px) {
         input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not(.sr-only),
         select,

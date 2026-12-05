@@ -278,7 +278,7 @@
                     <circle class="checkmark-shimmer" cx="30" cy="30" r="23" transform="rotate(-90 30 30)"/>
                 </svg>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1E3F20] font-display tracking-tight">
+            <h1 class="text-[28px] sm:text-4xl font-extrabold text-[#1E3F20] font-display tracking-tight">
                 @if($booking->booking_status === 'FULL_PAID')
                     Pembayaran Berhasil
                 @else

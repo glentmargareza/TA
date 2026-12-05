@@ -14,7 +14,7 @@
                 </svg>
             </div>
             <span class="text-xs font-bold uppercase tracking-widest text-[#1E3F20] block mb-1">Verifikasi E-Ticket</span>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-[#19231A]">Jeep Wukirsari</h1>
+            <h1 class="text-[28px] sm:text-4xl font-extrabold text-[#19231A]">Jeep Wukirsari</h1>
             <p class="text-xs text-merapiText-muted mt-1">Kapanewon Cangkringan, Sleman, D.I. Yogyakarta</p>
         </div>
 

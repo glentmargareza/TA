@@ -16,7 +16,7 @@
             <div class="relative z-10 px-4 sm:px-8 py-5 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <!-- Left: Title & Subtitle -->
                 <div>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold text-merapiText-primary tracking-tight">Dashboard</h1>
+                    <h1 class="text-2xl sm:text-[30px] font-extrabold text-merapiText-primary tracking-tight">Dashboard</h1>
                     <p class="text-merapiText-secondary text-xs sm:text-sm mt-1 font-medium">Selamat datang, Admin! Berikut informasi terbaru hari ini.</p>
                 </div>
 
@@ -229,20 +229,20 @@
                             <div class="flex items-center gap-2 flex-wrap">
                                 <!-- Metric Tab Switcher -->
                                 <div class="inline-flex p-0.5 rounded-xl bg-wukirsari-sage border border-wukirsari-border/70 text-xs">
-                                    <button type="button" onclick="setChartMetric('revenue')" id="btnMetricRevenue" class="px-2.5 py-1 rounded-[10px] bg-white text-emerald-800 shadow-2xs font-bold transition-all cursor-pointer">
+                                    <button type="button" onclick="setChartMetric('revenue')" id="btnMetricRevenue" class="btn-sm px-2.5 rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer inline-flex items-center">
                                         Omzet (Rp)
                                     </button>
-                                    <button type="button" onclick="setChartMetric('bookings')" id="btnMetricBookings" class="px-2.5 py-1 rounded-[10px] text-merapiText-secondary hover:text-merapiText-primary font-semibold transition-all cursor-pointer">
+                                    <button type="button" onclick="setChartMetric('bookings')" id="btnMetricBookings" class="btn-sm px-2.5 rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer inline-flex items-center">
                                         Booking
                                     </button>
                                 </div>
 
                                 <!-- Chart Type Toggle (Area vs Bar) -->
                                 <div class="inline-flex p-0.5 rounded-xl bg-wukirsari-sage border border-wukirsari-border/70 text-xs">
-                                    <button type="button" onclick="setChartType('line')" id="btnTypeLine" class="p-1.5 rounded-[10px] bg-white text-emerald-800 shadow-2xs font-bold transition-all cursor-pointer" title="Tampilan Garis Area">
+                                    <button type="button" onclick="setChartType('line')" id="btnTypeLine" class="btn-icon sm:w-auto sm:h-auto sm:min-w-0 sm:min-h-0 p-1.5 rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center" title="Tampilan Garis Area">
                                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M4 17h16"/></svg>
                                     </button>
-                                    <button type="button" onclick="setChartType('bar')" id="btnTypeBar" class="p-1.5 rounded-[10px] text-merapiText-secondary hover:text-merapiText-primary font-semibold transition-all cursor-pointer" title="Tampilan Grafik Batang">
+                                    <button type="button" onclick="setChartType('bar')" id="btnTypeBar" class="btn-icon sm:w-auto sm:h-auto sm:min-w-0 sm:min-h-0 p-1.5 rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer inline-flex items-center justify-center" title="Tampilan Grafik Batang">
                                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                                     </button>
                                 </div>

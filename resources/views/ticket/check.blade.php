@@ -11,7 +11,7 @@
             <span class="text-xs font-bold uppercase tracking-wider text-wukirsari-primary font-display block">
                 Pelacakan Tiket Online
             </span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-merapiText-primary font-display tracking-tight">
+            <h1 class="text-[28px] sm:text-4xl font-extrabold text-merapiText-primary font-display tracking-tight">
                 Cek Status Pemesanan Jeep
             </h1>
             <p class="text-merapiText-secondary text-xs sm:text-sm max-w-md mx-auto leading-relaxed">
@@ -28,7 +28,7 @@
                    placeholder="Masukkan Kode Booking / No WhatsApp..."
                    class="w-full sm:flex-1 px-4 py-2.5 sm:py-3 rounded-full border border-wukirsari-border bg-white text-xs sm:text-sm focus:outline-none focus:border-wukirsari-primary shadow-2xs">
             <button type="submit"
-                    class="min-h-10 sm:min-h-0 w-full sm:w-auto px-6 py-2.5 sm:py-3 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs sm:text-sm font-semibold transition-all shadow-xs active:scale-95 cursor-pointer whitespace-nowrap">
+                    class="btn-md w-full sm:w-auto px-6 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white transition-all shadow-xs active:scale-95 cursor-pointer whitespace-nowrap inline-flex items-center justify-center">
                 Cari Tiket
             </button>
         </form>
@@ -139,7 +139,7 @@
                     </div>
                 </div>
                 <a href="{{ route('booking.success', $booking->booking_code) }}"
-                   class="min-h-10 sm:min-h-0 w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs active:scale-95 whitespace-nowrap">
+                   class="btn-md w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-5 rounded-full bg-white border border-wukirsari-border hover:border-wukirsari-primary text-merapiText-primary hover:text-wukirsari-primary transition-all shadow-2xs active:scale-95 whitespace-nowrap">
                     <span>{{ $booking->booking_status === 'FULL_PAID' ? 'Buka E-Tiket Lengkap' : 'Buka E-Tiket DP' }}</span>
                     <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                 </a>

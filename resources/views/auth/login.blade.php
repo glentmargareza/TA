@@ -14,7 +14,7 @@
                 <div class="w-12 h-12 rounded-lg bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center mx-auto shadow-xs font-bold font-display text-sm tracking-wider">
                     JW
                 </div>
-                <h1 class="text-2xl font-extrabold text-merapiText-primary font-display">
+                <h1 class="text-2xl sm:text-[30px] font-extrabold text-merapiText-primary font-display">
                     Masuk ke Akun
                 </h1>
                 <p class="text-xs text-merapiText-secondary">
@@ -55,7 +55,7 @@
                 <div class="flex items-center justify-between text-xs">
                     <label class="min-h-10 sm:min-h-0 inline-flex items-center gap-2.5 cursor-pointer text-merapiText-secondary select-none">
                         <input type="checkbox" name="remember" class="sr-only peer">
-                        <span class="w-4 h-4 rounded border border-wukirsari-border bg-white peer-checked:bg-wukirsari-primary peer-checked:border-wukirsari-primary peer-focus-visible:ring-2 peer-focus-visible:ring-wukirsari-primary/30 flex items-center justify-center transition-colors">
+                        <span class="w-4 h-4 rounded-lg border border-wukirsari-border bg-white peer-checked:bg-wukirsari-primary peer-checked:border-wukirsari-primary peer-focus-visible:ring-2 peer-focus-visible:ring-wukirsari-primary/30 flex items-center justify-center transition-colors">
                             <svg class="w-3 h-3 text-white opacity-0 peer-checked:opacity-100" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         </span>
                         <span>Ingat saya</span>

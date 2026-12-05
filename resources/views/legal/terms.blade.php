@@ -12,7 +12,7 @@
                 <x-icon name="arrow-left" class="w-3.5 h-3.5 shrink-0" />
                 <span>Kembali ke Beranda</span>
             </a>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-merapiText-primary tracking-tight">Syarat & Ketentuan Layanan</h1>
+            <h1 class="text-[28px] sm:text-4xl font-extrabold text-merapiText-primary tracking-tight">Syarat & Ketentuan Layanan</h1>
             <p class="text-merapiText-secondary text-xs sm:text-sm mt-1">Terakhir diperbarui: 11 November 2026 | Paguyuban Jeep Wisata Wukirsari</p>
         </div>
 

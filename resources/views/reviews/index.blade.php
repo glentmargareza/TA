@@ -15,7 +15,7 @@
                     <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/15 text-emerald-300 text-xs font-semibold backdrop-blur-sm">
                         <span>Ulasan & Testimoni Asli Wisatawan</span>
                     </span>
-                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight text-white">
+                    <h1 class="text-[28px] sm:text-4xl font-extrabold font-display tracking-tight text-white">
                         Apa Kata Wisatawan Lain?
                     </h1>
                     <p class="text-white/85 text-sm sm:text-base max-w-2xl leading-relaxed">

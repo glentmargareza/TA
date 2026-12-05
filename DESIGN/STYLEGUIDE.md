@@ -75,9 +75,11 @@ export default {
 * **Font Display / Heading (Judul Hero & Judul Seksi)**: `Outfit` atau `Plus Jakarta Sans` (Bobot `font-bold` / `font-extrabold`)
 * **Font Aksen Halus (Sub-heading & Script/Italic Tagline)**: `Playfair Display` (Italic) atau `Caveat` untuk teks seperti *"Petualangan di Lereng Merapi"* dan *"Mengapa Memilih"*
 
-| Level Teks | Mobile (<768px) | Desktop (>=1024px) | Bobot | Warna | Karakteristik |
+| Level Teks | Mobile (<640px) | Desktop (>=640px) | Bobot | Warna | Karakteristik |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Hero Title** | `text-2xl (28px)` | `text-5xl (48px)` | Extrabold (800) | `#FFFFFF` | Line-height `1.15`, text shadow halus |
+| **Hero Title (Beranda)** | `30px` | `52px` (`lg:text-[52px]`) | Extrabold (800) | `#FFFFFF` | Line-height `1.15`, text shadow halus |
+| **H1 Halaman Publik Lain** | `28px` (`text-[28px]`) | `36px` (`sm:text-4xl`) | Extrabold (800) | `#19231A` | Semua halaman publik non-Beranda |
+| **H1 Admin & Form (Login/Daftar)** | `24px` (`text-2xl`) | `30px` (`sm:text-[30px]`) | Extrabold (800) | `#19231A` | Header admin & kartu autentikasi |
 | **Section Title** | `text-xl (24px)` | `text-3xl (32px)` | Bold (700) | `#19231A` | Margin bottom rapat |
 | **Card Title** | `text-lg (18px)` | `text-xl (20px)` | SemiBold (600) | `#19231A` | Contoh: *"Adventure"*, *"Lavature"* |
 | **Price Tag** | `text-base (16px)` | `text-lg (18px)` | Bold (700) | `#19231A` | Contoh: *"Rp 450.000 / Jeep"* |
@@ -120,7 +122,14 @@ Berdasarkan referensi desain resmi, halaman utama tersusun dari 7 blok utama:
 
 ## 5. Spesifikasi Gaya Komponen (Component Styling)
 
-### 5.1 Tombol (Button Variants)
+### 5.1 Tombol (Button Variants & Skala Ukuran)
+Skala ukuran tombol resmi (diwujudkan via `.btn-lg`, `.btn-md`, `.btn-sm`, `.btn-icon` di `partials/design-tokens`):
+- **`.btn-lg`**: tinggi `52px`, `font-size: 16px`, `font-weight: 600` (Hero / CTA besar).
+- **`.btn-md`**: tinggi `44px`, `font-size: 14px`, `font-weight: 600` (Standar form, modal, dan mobile).
+- **`.btn-sm`**: tinggi `36px` pada `>=640px` (naik ke `44px` di mobile), `font-size: 14px`, `font-weight: 600` (Aksi sekunder/filter desktop).
+- **`.btn-icon`**: ukuran `40x40px`, `font-size: 14px`, `font-weight: 600` (Tombol ikon aksi tabel / `action-button`).
+- **Radius tombol**: `pill` (`rounded-full`) untuk area publik; `12px` (`rounded-xl`) untuk area admin dan form.
+
 * **Primary Button (Hijau Hutan)**:
   - Gaya: `bg-[#1E3F20] text-white font-medium rounded-full py-2.5 px-6 hover:bg-[#265029] transition-all flex items-center gap-2 shadow-sm`
   - Contoh: Tombol *"Booking Sekarang ->"* di Navbar, Hero, dan Kartu Paket.

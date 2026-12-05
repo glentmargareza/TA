@@ -48,10 +48,10 @@
 
         <!-- Action Buttons -->
         <div class="flex items-center gap-3">
-            <button type="button" id="btnConfirmCancel" onclick="closeConfirmModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-2xs">
+            <button type="button" id="btnConfirmCancel" onclick="closeConfirmModal()" class="btn-sm flex-1 px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition-all cursor-pointer shadow-2xs inline-flex items-center justify-center">
                 Batal
             </button>
-            <button type="button" id="btnConfirmSubmit" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white transition-all cursor-pointer shadow-sm hover:shadow">
+            <button type="button" id="btnConfirmSubmit" class="btn-sm flex-1 px-4 rounded-xl text-white transition-all cursor-pointer shadow-sm hover:shadow inline-flex items-center justify-center">
                 Ya, Konfirmasi
             </button>
         </div>

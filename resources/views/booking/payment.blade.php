@@ -110,7 +110,7 @@
         <div class="mb-8">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold text-merapiText-primary font-display">
+                    <h1 class="text-[28px] sm:text-4xl font-extrabold text-merapiText-primary font-display">
                         Pembayaran Reservasi
                     </h1>
                     <p class="text-merapiText-secondary text-sm mt-1">
@@ -605,7 +605,7 @@
                     <!-- Informasi Paket Wisata -->
                     <div class="flex items-start gap-3.5 p-3.5 rounded-lg bg-wukirsari-cream/60 border border-wukirsari-border">
                         <img src="{{ asset($booking->package->cover_image) }}" alt="{{ $booking->package->name }}" 
-                             class="w-16 h-16 rounded-sm object-cover shrink-0 border border-wukirsari-border"
+                             class="w-16 h-16 rounded-lg object-cover shrink-0 border border-wukirsari-border"
                              onerror="this.onerror=null; this.src='/img/short_trip.jpeg';">
                         <div class="flex-1 min-w-0">
                             <div class="flex items-center gap-2">
