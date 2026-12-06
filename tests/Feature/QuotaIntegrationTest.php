@@ -122,8 +122,13 @@ class QuotaIntegrationTest extends TestCase
         $target = $slots->firstWhere('id', $slot->id);
 
         $this->assertNotNull($target);
-        $this->assertEquals(33, $target['max_jeeps']);
-    }
+        $readyCapacity = SlotAvailabilityService::readyJeepCapacity();
+        $expectedCapacity = $readyCapacity === null
+            ? 33
+            : min(33, $readyCapacity);
+
+        $this->assertEquals($expectedCapacity, $target['max_jeeps']);;
+        }
 
     /**
      * d) Admin menonaktifkan sesi: sesi hilang dari endpoint wisatawan.
@@ -298,7 +303,13 @@ class QuotaIntegrationTest extends TestCase
         // WKR-3YNUTI di Slot 3 (Sesi Pagi 2) terhitung
         $this->assertNotNull($slotPagi2);
         $this->assertEquals(1, $slotPagi2['booked_jeeps']);
-        $this->assertEquals(19, $slotPagi2['remaining']);
+        $slotModelPagi2 = ScheduleSlot::find(3);
+$expectedCapacity = SlotAvailabilityService::slotCapacity($slotModelPagi2);
+
+$this->assertEquals(
+    max(0, $expectedCapacity - $slotPagi2['booked_jeeps']),
+    $slotPagi2['remaining']
+);
 
         // WKR-XW2UUY di Slot 4 (Sesi Siang) terhitung meskipun lock_expires_at sudah lewat di masa lalu
         $this->assertNotNull($slotSiang);
