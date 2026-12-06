@@ -1,0 +1,852 @@
+<?php
+
+namespace App\Services;
+
+use InvalidArgumentException;
+use RuntimeException;
+use Symfony\Component\Process\ExecutableFinder;
+use Symfony\Component\Process\Process;
+
+class SecurityMaintenanceService
+{
+    /**
+     * Direktori privat penyimpanan file backup database (tidak pernah di public/).
+     */
+    public function getBackupDirectory(): string
+    {
+        return storage_path('app' . DIRECTORY_SEPARATOR . 'private' . DIRECTORY_SEPARATOR . 'backups');
+    }
+
+    /**
+     * Informasi konfigurasi database non-rahasia untuk ditampilkan di ringkasan UI.
+     * Tidak pernah menyertakan DB_PASSWORD ataupun APP_KEY.
+     */
+    public function getDatabaseSummary(): array
+    {
+        $connectionName = (string) config('database.default');
+        $config = (array) config("database.connections.{$connectionName}", []);
+        $driver = strtolower((string) ($config['driver'] ?? 'unknown'));
+        $isSupported = in_array($driver, ['mysql', 'mariadb'], true);
+
+        return [
+            'connection' => $connectionName,
+            'driver' => $driver,
+            'database' => (string) ($config['database'] ?? '-'),
+            'host' => (string) ($config['host'] ?? '127.0.0.1'),
+            'port' => (string) ($config['port'] ?? '3306'),
+            'is_supported' => $isSupported,
+            'mysqldump_path' => $this->detectMysqldumpPath(),
+            'storage_path_display' => 'storage/app/private/backups/',
+        ];
+    }
+
+    /**
+     * Deteksi otomatis lokasi binary mysqldump melalui PATH dan fallback XAMPP.
+     */
+    public function detectMysqldumpPath(): ?string
+    {
+        $finder = new ExecutableFinder();
+        $found = $finder->find('mysqldump');
+        if ($found && is_file($found)) {
+            return $found;
+        }
+
+        $fallbacks = [
+            'C:\\xampp\\mysql\\bin\\mysqldump.exe',
+            'D:\\xampp\\mysql\\bin\\mysqldump.exe',
+            '/usr/bin/mysqldump',
+            '/usr/local/bin/mysqldump',
+        ];
+
+        foreach ($fallbacks as $candidate) {
+            if (is_file($candidate)) {
+                return $candidate;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Membuat backup seluruh database MySQL/MariaDB menggunakan mysqldump via Symfony Process.
+     * Password database dikirim lewat MYSQL_PWD environment proses (bukan argumen CLI).
+     *
+     * @return array{filename: string, path: string, size_bytes: int, size_human: string, created_at: string}
+     */
+    public function createDatabaseBackup(): array
+    {
+        $connectionName = (string) config('database.default');
+        $config = (array) config("database.connections.{$connectionName}", []);
+        $driver = strtolower((string) ($config['driver'] ?? ''));
+
+        if (!in_array($driver, ['mysql', 'mariadb'], true)) {
+            throw new RuntimeException("Backup mysqldump hanya mendukung koneksi MySQL atau MariaDB (saat ini: {$driver}).");
+        }
+
+        $database = (string) ($config['database'] ?? '');
+        $username = (string) ($config['username'] ?? '');
+        $password = (string) ($config['password'] ?? '');
+        $host = (string) ($config['host'] ?? '127.0.0.1');
+        $port = (string) ($config['port'] ?? '3306');
+
+        if ($database === '' || $username === '') {
+            throw new RuntimeException('Konfigurasi nama database atau username database tidak lengkap.');
+        }
+
+        $binary = $this->detectMysqldumpPath();
+        if ($binary === null) {
+            throw new RuntimeException('Binary mysqldump tidak ditemukan di PATH maupun di C:\\xampp\\mysql\\bin\\mysqldump.exe.');
+        }
+
+        $backupDir = $this->getBackupDirectory();
+        if (!is_dir($backupDir) && !mkdir($backupDir, 0750, true) && !is_dir($backupDir)) {
+            throw new RuntimeException('Gagal membuat direktori penyimpanan backup privat.');
+        }
+
+        $filename = $this->generateUniqueBackupFilename($backupDir);
+        $finalPath = $backupDir . DIRECTORY_SEPARATOR . $filename;
+        $tempPath = $backupDir . DIRECTORY_SEPARATOR . '.tmp_' . bin2hex(random_bytes(8)) . '.sql';
+
+        $command = [
+            $binary,
+            '--host=' . $host,
+            '--port=' . $port,
+            '--user=' . $username,
+            '--single-transaction',
+            '--routines',
+            '--triggers',
+            '--default-character-set=utf8mb4',
+            '--result-file=' . $tempPath,
+            $database,
+        ];
+
+        $env = $password !== '' ? ['MYSQL_PWD' => $password] : null;
+        $process = new Process($command, base_path(), $env, null, 180);
+
+        try {
+            $process->run();
+
+            if (!$process->isSuccessful()) {
+                $error = $this->sanitizeSensitiveText(trim($process->getErrorOutput() ?: $process->getOutput()), $password);
+                throw new RuntimeException('Proses mysqldump gagal dijalankan: ' . ($error !== '' ? $error : 'kode keluar ' . $process->getExitCode()));
+            }
+
+            if (!is_file($tempPath) || filesize($tempPath) === 0) {
+                throw new RuntimeException('File hasil backup kosong atau tidak berhasil ditulis.');
+            }
+
+            if (!rename($tempPath, $finalPath)) {
+                throw new RuntimeException('Gagal memindahkan file backup ke direktori akhir.');
+            }
+        } catch (\Throwable $e) {
+            if (is_file($tempPath)) {
+                @unlink($tempPath);
+            }
+            throw new RuntimeException($this->sanitizeSensitiveText($e->getMessage(), $password), 0, $e);
+        }
+
+        $sizeBytes = (int) filesize($finalPath);
+
+        return [
+            'filename' => $filename,
+            'path' => $finalPath,
+            'size_bytes' => $sizeBytes,
+            'size_human' => $this->formatBytes($sizeBytes),
+            'created_at' => date('d M Y, H:i:s', (int) filemtime($finalPath)),
+        ];
+    }
+
+    /**
+     * Daftar seluruh file backup (.sql) yang tersimpan di storage/app/private/backups/.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function listBackups(): array
+    {
+        $backupDir = $this->getBackupDirectory();
+        if (!is_dir($backupDir)) {
+            return [];
+        }
+
+        $files = glob($backupDir . DIRECTORY_SEPARATOR . '*.sql') ?: [];
+        $items = [];
+
+        foreach ($files as $filePath) {
+            if (!is_file($filePath)) {
+                continue;
+            }
+
+            $filename = basename($filePath);
+            if (!preg_match('/^[A-Za-z0-9._-]+\.sql$/', $filename) || str_starts_with($filename, '.tmp_')) {
+                continue;
+            }
+
+            $mtime = (int) filemtime($filePath);
+            $sizeBytes = (int) filesize($filePath);
+
+            $items[] = [
+                'filename' => $filename,
+                'size_bytes' => $sizeBytes,
+                'size_human' => $this->formatBytes($sizeBytes),
+                'timestamp' => $mtime,
+                'created_at_formatted' => date('d M Y, H:i:s', $mtime),
+                'storage_location' => 'storage/app/private/backups/' . $filename,
+            ];
+        }
+
+        usort($items, static fn (array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
+
+        return $items;
+    }
+
+    /**
+     * Validasi nama file backup menggunakan basename + realpath agar aman dari path traversal.
+     */
+    public function resolveBackupPath(string $filename): string
+    {
+        $safeName = basename($filename);
+
+        if (
+            $filename === '' ||
+            $safeName !== $filename ||
+            str_contains($safeName, '..') ||
+            !preg_match('/^[A-Za-z0-9_-][A-Za-z0-9._-]*\.sql$/', $safeName)
+        ) {
+            throw new InvalidArgumentException('Nama file backup tidak valid.');
+        }
+
+        $backupDir = $this->getBackupDirectory();
+        $baseReal = realpath($backupDir);
+
+        if ($baseReal === false || !is_dir($baseReal)) {
+            throw new RuntimeException('Direktori backup belum tersedia.');
+        }
+
+        $targetReal = realpath($baseReal . DIRECTORY_SEPARATOR . $safeName);
+        $expectedPrefix = rtrim($baseReal, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+
+        if (
+            $targetReal === false ||
+            !is_file($targetReal) ||
+            !str_starts_with(strtolower($targetReal), strtolower($expectedPrefix))
+        ) {
+            throw new RuntimeException('File backup tidak ditemukan.');
+        }
+
+        return $targetReal;
+    }
+
+    /**
+     * Menghapus satu file backup berdasarkan nama file tervalidasi.
+     */
+    public function deleteBackup(string $filename): bool
+    {
+        $path = $this->resolveBackupPath($filename);
+
+        if (!@unlink($path)) {
+            throw new RuntimeException('Gagal menghapus file backup dari penyimpanan.');
+        }
+
+        return true;
+    }
+
+    private function generateUniqueBackupFilename(string $backupDir): string
+    {
+        $base = 'backup_wukirsari_' . date('Y-m-d_H-i-s');
+        $candidate = $base . '.sql';
+        $counter = 2;
+
+        while (file_exists($backupDir . DIRECTORY_SEPARATOR . $candidate)) {
+            $candidate = $base . '_' . $counter . '.sql';
+            $counter++;
+        }
+
+        return $candidate;
+    }
+
+    private function sanitizeSensitiveText(string $text, string $dbPassword): string
+    {
+        $secrets = array_filter([
+            $dbPassword,
+            (string) config('app.key'),
+        ], static fn (string $value): bool => $value !== '');
+
+        if ($secrets !== []) {
+            $text = str_replace($secrets, '[REDACTED]', $text);
+        }
+
+        return $text;
+    }
+
+    private function formatBytes(int $bytes): string
+    {
+        if ($bytes < 1024) {
+            return $bytes . ' B';
+        }
+        if ($bytes < 1048576) {
+            return number_format($bytes / 1024, 2) . ' KB';
+        }
+
+        return number_format($bytes / 1048576, 2) . ' MB';
+    }
+
+    // =========================================================================
+    // TAHAP 3: AUDIT DEPENDENSI (COMPOSER AUDIT & NPM AUDIT)
+    // =========================================================================
+
+    /**
+     * Direktori privat penyimpanan snapshot & laporan keamanan (non-public).
+     */
+    public function getSecurityDirectory(): string
+    {
+        return storage_path('app' . DIRECTORY_SEPARATOR . 'private' . DIRECTORY_SEPARATOR . 'security');
+    }
+
+    /**
+     * Lokasi file snapshot audit dependensi.
+     */
+    public function getAuditReportPath(): string
+    {
+        return $this->getSecurityDirectory() . DIRECTORY_SEPARATOR . 'audit_report.json';
+    }
+
+    /**
+     * Membaca snapshot audit dependensi terakhir dari penyimpanan privat (jika sudah ada).
+     */
+    public function getLatestAuditReport(): ?array
+    {
+        $path = $this->getAuditReportPath();
+        if (!is_file($path)) {
+            return null;
+        }
+
+        $content = @file_get_contents($path);
+        if ($content === false || trim($content) === '') {
+            return null;
+        }
+
+        $decoded = json_decode($content, true);
+
+        return is_array($decoded) ? $decoded : null;
+    }
+
+    /**
+     * Menjalankan `composer audit --format=json --no-interaction` dan `npm.cmd audit --json`
+     * secara langsung dari direktori proyek, mem-parsing JSON asli, lalu menyimpan snapshot.
+     * Tidak pernah menjalankan composer update / npm update.
+     */
+    public function runDependencyAudit(): array
+    {
+        $composerResult = $this->runComposerAudit();
+        $npmResult = $this->runNpmAudit();
+
+        $severities = ['critical', 'high', 'moderate', 'low', 'informational'];
+        $summaryCounts = [
+            'critical' => 0,
+            'high' => 0,
+            'moderate' => 0,
+            'low' => 0,
+            'informational' => 0,
+            'total' => 0,
+        ];
+
+        $anySuccess = false;
+        $hasError = false;
+
+        foreach ([$composerResult, $npmResult] as $toolResult) {
+            if (($toolResult['status'] ?? '') === 'error' || !is_array($toolResult['counts'] ?? null)) {
+                $hasError = true;
+                continue;
+            }
+
+            $anySuccess = true;
+            foreach ($severities as $sev) {
+                $summaryCounts[$sev] += (int) ($toolResult['counts'][$sev] ?? 0);
+            }
+            $summaryCounts['total'] += (int) ($toolResult['counts']['total'] ?? 0);
+        }
+
+        $allPackages = array_merge(
+            $composerResult['packages'] ?? [],
+            $npmResult['packages'] ?? []
+        );
+
+        $checkedAt = now('Asia/Jakarta');
+
+        $report = [
+            'checked_at' => $checkedAt->toIso8601String(),
+            'checked_at_formatted' => $checkedAt->format('d M Y, H:i:s') . ' WIB',
+            'storage_location' => 'storage/app/private/security/audit_report.json',
+            'has_error' => $hasError,
+            'any_success' => $anySuccess,
+            'summary' => [
+                'counts' => $anySuccess ? $summaryCounts : null,
+                'status' => $hasError && !$anySuccess
+                    ? 'error'
+                    : ($summaryCounts['total'] > 0 ? 'vulnerable' : ($hasError ? 'partial_error' : 'clean')),
+            ],
+            'composer' => $composerResult,
+            'npm' => $npmResult,
+            'packages' => $allPackages,
+        ];
+
+        $securityDir = $this->getSecurityDirectory();
+        if (!is_dir($securityDir) && !mkdir($securityDir, 0750, true) && !is_dir($securityDir)) {
+            throw new RuntimeException('Gagal membuat direktori penyimpanan laporan keamanan.');
+        }
+
+        $encoded = json_encode($report, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        if ($encoded === false || file_put_contents($this->getAuditReportPath(), $encoded, LOCK_EX) === false) {
+            throw new RuntimeException('Gagal menyimpan snapshot hasil audit ke storage/app/private/security/audit_report.json.');
+        }
+
+        return $report;
+    }
+
+    /**
+     * Deteksi binary composer.
+     */
+    public function detectComposerPath(): ?string
+    {
+        $finder = new ExecutableFinder();
+        $candidates = PHP_OS_FAMILY === 'Windows' ? ['composer.bat', 'composer'] : ['composer'];
+
+        foreach ($candidates as $name) {
+            $found = $finder->find($name);
+            if ($found && is_file($found)) {
+                return $found;
+            }
+        }
+
+        $fallbacks = [
+            'C:\\xampp\\php\\composer.bat',
+            'C:\\ProgramData\\ComposerSetup\\bin\\composer.bat',
+            '/usr/local/bin/composer',
+            '/usr/bin/composer',
+        ];
+
+        foreach ($fallbacks as $path) {
+            if (is_file($path)) {
+                return $path;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Deteksi binary npm (memprioritaskan npm.cmd pada Windows untuk menghindari blokir npm.ps1).
+     */
+    public function detectNpmPath(): ?string
+    {
+        $finder = new ExecutableFinder();
+        $candidates = PHP_OS_FAMILY === 'Windows' ? ['npm.cmd', 'npm'] : ['npm'];
+
+        foreach ($candidates as $name) {
+            $found = $finder->find($name);
+            if ($found && is_file($found)) {
+                return $found;
+            }
+        }
+
+        $fallbacks = [
+            'C:\\Program Files\\nodejs\\npm.cmd',
+            'C:\\Program Files (x86)\\nodejs\\npm.cmd',
+            '/usr/local/bin/npm',
+            '/usr/bin/npm',
+        ];
+
+        foreach ($fallbacks as $path) {
+            if (is_file($path)) {
+                return $path;
+            }
+        }
+
+        return null;
+    }
+
+    private function runComposerAudit(): array
+    {
+        $binary = $this->detectComposerPath();
+        if ($binary === null) {
+            return $this->buildAuditErrorResult(
+                'composer',
+                'composer audit --format=json --no-interaction',
+                'Executable composer tidak ditemukan di PATH maupun lokasi standar.'
+            );
+        }
+
+        if (!is_file(base_path('composer.lock'))) {
+            return $this->buildAuditErrorResult(
+                'composer',
+                'composer audit --format=json --no-interaction',
+                'File composer.lock tidak ditemukan di direktori proyek.'
+            );
+        }
+
+        $process = new Process(
+            [$binary, 'audit', '--format=json', '--no-interaction'],
+            base_path(),
+            null,
+            null,
+            120
+        );
+
+        try {
+            $process->run();
+        } catch (\Throwable $e) {
+            return $this->buildAuditErrorResult(
+                'composer',
+                'composer audit --format=json --no-interaction',
+                $this->sanitizeOutput($e->getMessage())
+            );
+        }
+
+        return $this->parseComposerAuditOutput(
+            $process->getOutput(),
+            $process->getErrorOutput(),
+            $process->getExitCode()
+        );
+    }
+
+    private function runNpmAudit(): array
+    {
+        $binary = $this->detectNpmPath();
+        if ($binary === null) {
+            return $this->buildAuditErrorResult(
+                'npm',
+                'npm.cmd audit --json',
+                'Executable npm.cmd tidak ditemukan di PATH maupun C:\\Program Files\\nodejs\\npm.cmd.'
+            );
+        }
+
+        if (!is_file(base_path('package-lock.json'))) {
+            return $this->buildAuditErrorResult(
+                'npm',
+                'npm.cmd audit --json',
+                'File package-lock.json tidak ditemukan di direktori proyek.'
+            );
+        }
+
+        $command = str_ends_with(strtolower($binary), '.cmd')
+            ? ['cmd', '/c', $binary, 'audit', '--json']
+            : [$binary, 'audit', '--json'];
+
+        $process = new Process($command, base_path(), null, null, 120);
+
+        try {
+            $process->run();
+        } catch (\Throwable $e) {
+            return $this->buildAuditErrorResult(
+                'npm',
+                'npm.cmd audit --json',
+                $this->sanitizeOutput($e->getMessage())
+            );
+        }
+
+        return $this->parseNpmAuditOutput(
+            $process->getOutput(),
+            $process->getErrorOutput(),
+            $process->getExitCode()
+        );
+    }
+
+    /**
+     * Parsing output JSON asli `composer audit --format=json --no-interaction`.
+     */
+    public function parseComposerAuditOutput(string $stdout, string $stderr = '', ?int $exitCode = null): array
+    {
+        $command = 'composer audit --format=json --no-interaction';
+        $trimmed = trim($stdout);
+        $decoded = $trimmed !== '' ? json_decode($trimmed, true) : null;
+
+        if (!is_array($decoded) || !array_key_exists('advisories', $decoded) || !is_array($decoded['advisories'])) {
+            $rawError = trim($stderr !== '' ? $stderr : $stdout);
+            $message = $rawError !== ''
+                ? $this->sanitizeOutput($rawError)
+                : 'Gagal menjalankan composer audit (kode keluar ' . ($exitCode ?? 'unknown') . ').';
+
+            return $this->buildAuditErrorResult('composer', $command, $message);
+        }
+
+        $counts = [
+            'critical' => 0,
+            'high' => 0,
+            'moderate' => 0,
+            'low' => 0,
+            'informational' => 0,
+            'total' => 0,
+        ];
+        $packages = [];
+
+        foreach ($decoded['advisories'] as $packageName => $advisories) {
+            if (!is_array($advisories)) {
+                continue;
+            }
+
+            foreach ($advisories as $advisory) {
+                if (!is_array($advisory)) {
+                    continue;
+                }
+
+                $rawSeverity = strtolower((string) ($advisory['severity'] ?? 'informational'));
+                $normalized = $this->normalizeAuditSeverity($rawSeverity);
+
+                $counts[$normalized]++;
+                $counts['total']++;
+
+                $packages[] = [
+                    'ecosystem' => 'Composer',
+                    'package' => (string) ($advisory['packageName'] ?? $packageName),
+                    'severity' => $normalized,
+                    'severity_label' => ucfirst($normalized),
+                    'title' => (string) ($advisory['title'] ?? 'Advisory keamanan'),
+                    'cve' => (string) ($advisory['cve'] ?: ($advisory['advisoryId'] ?? '-')),
+                    'affected_versions' => (string) ($advisory['affectedVersions'] ?? '-'),
+                    'link' => isset($advisory['link']) ? (string) $advisory['link'] : null,
+                ];
+            }
+        }
+
+        $abandoned = [];
+        if (isset($decoded['abandoned']) && is_array($decoded['abandoned'])) {
+            foreach ($decoded['abandoned'] as $pkg => $replacement) {
+                $abandoned[] = [
+                    'package' => (string) $pkg,
+                    'replacement' => is_string($replacement) && $replacement !== '' ? $replacement : null,
+                ];
+            }
+        }
+
+        return [
+            'tool' => 'composer',
+            'command' => $command,
+            'status' => $counts['total'] > 0 ? 'vulnerable' : 'clean',
+            'error' => null,
+            'counts' => $counts,
+            'packages' => $packages,
+            'abandoned' => $abandoned,
+        ];
+    }
+
+    /**
+     * Parsing output JSON asli `npm.cmd audit --json`.
+     */
+    public function parseNpmAuditOutput(string $stdout, string $stderr = '', ?int $exitCode = null): array
+    {
+        $command = 'npm.cmd audit --json';
+        $trimmed = trim($stdout);
+        $decoded = $trimmed !== '' ? json_decode($trimmed, true) : null;
+
+        if (!is_array($decoded)) {
+            $rawError = trim($stderr !== '' ? $stderr : $stdout);
+            $message = $rawError !== ''
+                ? $this->sanitizeOutput($rawError)
+                : 'Gagal menjalankan npm audit (kode keluar ' . ($exitCode ?? 'unknown') . ').';
+
+            return $this->buildAuditErrorResult('npm', $command, $message);
+        }
+
+        if (isset($decoded['error']) && is_array($decoded['error'])) {
+            $summary = (string) ($decoded['error']['summary'] ?? 'npm audit mengembalikan error.');
+            $detail = (string) ($decoded['error']['detail'] ?? '');
+            $message = trim($summary . ($detail !== '' ? ' ' . $detail : ''));
+
+            return $this->buildAuditErrorResult('npm', $command, $this->sanitizeOutput($message));
+        }
+
+        if (!array_key_exists('vulnerabilities', $decoded) || !isset($decoded['metadata']['vulnerabilities'])) {
+            $rawError = trim($stderr);
+            $message = $rawError !== ''
+                ? $this->sanitizeOutput($rawError)
+                : 'Format output npm audit tidak dikenali.';
+
+            return $this->buildAuditErrorResult('npm', $command, $message);
+        }
+
+        $metaVulns = (array) $decoded['metadata']['vulnerabilities'];
+        $counts = [
+            'critical' => (int) ($metaVulns['critical'] ?? 0),
+            'high' => (int) ($metaVulns['high'] ?? 0),
+            'moderate' => (int) ($metaVulns['moderate'] ?? ($metaVulns['medium'] ?? 0)),
+            'low' => (int) ($metaVulns['low'] ?? 0),
+            'informational' => (int) ($metaVulns['info'] ?? ($metaVulns['informational'] ?? 0)),
+            'total' => (int) ($metaVulns['total'] ?? 0),
+        ];
+
+        if ($counts['total'] === 0) {
+            $counts['total'] = $counts['critical'] + $counts['high'] + $counts['moderate'] + $counts['low'] + $counts['informational'];
+        }
+
+        $packages = [];
+        foreach ((array) $decoded['vulnerabilities'] as $packageName => $vulnData) {
+            if (!is_array($vulnData)) {
+                continue;
+            }
+
+            $normalized = $this->normalizeAuditSeverity(strtolower((string) ($vulnData['severity'] ?? 'informational')));
+            $titles = [];
+            $links = [];
+            $viaRefs = [];
+
+            foreach ((array) ($vulnData['via'] ?? []) as $viaItem) {
+                if (is_array($viaItem)) {
+                    if (!empty($viaItem['title'])) {
+                        $titles[] = (string) $viaItem['title'];
+                    }
+                    if (!empty($viaItem['url'])) {
+                        $links[] = (string) $viaItem['url'];
+                    }
+                } elseif (is_string($viaItem)) {
+                    $viaRefs[] = $viaItem;
+                }
+            }
+
+            $title = $titles !== []
+                ? implode('; ', array_unique($titles))
+                : ($viaRefs !== [] ? 'Bergantung pada paket rentan: ' . implode(', ', array_unique($viaRefs)) : 'Kerentanan dependensi NPM');
+
+            $packages[] = [
+                'ecosystem' => 'NPM',
+                'package' => (string) ($vulnData['name'] ?? $packageName),
+                'severity' => $normalized,
+                'severity_label' => ucfirst($normalized),
+                'title' => $title,
+                'cve' => '-',
+                'affected_versions' => (string) ($vulnData['range'] ?? '*'),
+                'link' => $links[0] ?? null,
+            ];
+        }
+
+        return [
+            'tool' => 'npm',
+            'command' => $command,
+            'status' => $counts['total'] > 0 ? 'vulnerable' : 'clean',
+            'error' => null,
+            'counts' => $counts,
+            'packages' => $packages,
+        ];
+    }
+
+    private function buildAuditErrorResult(string $tool, string $command, string $errorMessage): array
+    {
+        return [
+            'tool' => $tool,
+            'command' => $command,
+            'status' => 'error',
+            'error' => $errorMessage,
+            'counts' => null,
+            'packages' => [],
+        ];
+    }
+
+    private function normalizeAuditSeverity(string $severity): string
+    {
+        return match (strtolower(trim($severity))) {
+            'critical' => 'critical',
+            'high' => 'high',
+            'moderate', 'medium' => 'moderate',
+            'low' => 'low',
+            default => 'informational',
+        };
+    }
+
+    private function sanitizeOutput(string $text): string
+    {
+        return $this->sanitizeSensitiveText(
+            $text,
+            (string) config('database.connections.mysql.password', '')
+        );
+    }
+
+    // =========================================================================
+    // TAHAP 4: PEMERIKSAAN SECURITY HEADERS (READ-ONLY)
+    // =========================================================================
+
+    /**
+     * Memeriksa konfigurasi middleware SecurityHeaders (tanpa mengubah file apa pun)
+     * dan membaca header HTTP aktual yang dikirim oleh respons aplikasi.
+     */
+    public function inspectSecurityHeaders(): array
+    {
+        $middlewarePath = app_path('Http' . DIRECTORY_SEPARATOR . 'Middleware' . DIRECTORY_SEPARATOR . 'SecurityHeaders.php');
+        $bootstrapPath = base_path('bootstrap' . DIRECTORY_SEPARATOR . 'app.php');
+
+        $middlewareFileExists = is_file($middlewarePath);
+        $middlewareClassExists = class_exists(\App\Http\Middleware\SecurityHeaders::class);
+
+        $bootstrapSource = is_file($bootstrapPath) ? (string) @file_get_contents($bootstrapPath) : '';
+        $registeredInBootstrapFile = $bootstrapSource !== ''
+            && str_contains($bootstrapSource, 'SecurityHeaders::class')
+            && str_contains($bootstrapSource, 'append(');
+
+        $kernel = app(\Illuminate\Contracts\Http\Kernel::class);
+        $registeredInKernel = method_exists($kernel, 'hasMiddleware')
+            ? (bool) $kernel->hasMiddleware(\App\Http\Middleware\SecurityHeaders::class)
+            : $registeredInBootstrapFile;
+
+        $httpStatus = null;
+        $httpError = null;
+        $responseHeaders = null;
+
+        $previousRequest = app()->bound('request') ? app('request') : null;
+
+        try {
+            $subRequest = \Illuminate\Http\Request::create('/up', 'GET');
+            $subResponse = $kernel->handle($subRequest);
+            $httpStatus = $subResponse->getStatusCode();
+            $responseHeaders = $subResponse->headers;
+        } catch (\Throwable $e) {
+            $httpError = $this->sanitizeOutput($e->getMessage());
+        } finally {
+            if ($previousRequest !== null) {
+                app()->instance('request', $previousRequest);
+            }
+        }
+
+        $targetHeaders = [
+            'X-Content-Type-Options' => 'Mencegah browser menebak MIME type di luar Content-Type resmi.',
+            'X-Frame-Options' => 'Mencegah serangan Clickjacking lewat pembatasan iframe.',
+            'Referrer-Policy' => 'Membatasi kebocoran informasi URL perujuk ke situs eksternal.',
+            'Permissions-Policy' => 'Mengontrol izin akses fitur perangkat keras (kamera, mikrofon, geolokasi).',
+            'Content-Security-Policy' => 'Membatasi sumber eksekusi skrip, gaya, dan media untuk mencegah XSS.',
+            'Strict-Transport-Security' => 'Memaksa browser selalu menggunakan HTTPS (HSTS) di lingkungan TLS.',
+        ];
+
+        $items = [];
+        $activeCount = 0;
+
+        foreach ($targetHeaders as $headerName => $description) {
+            $actualValue = $responseHeaders ? $responseHeaders->get($headerName) : null;
+            $isActive = is_string($actualValue) && trim($actualValue) !== '';
+
+            if ($isActive) {
+                $activeCount++;
+            }
+
+            $items[] = [
+                'name' => $headerName,
+                'value' => $isActive ? $actualValue : null,
+                'is_active' => $isActive,
+                'status_label' => $responseHeaders === null
+                    ? 'Gagal Diperiksa'
+                    : ($isActive ? 'Aktif' : 'Belum Aktif'),
+                'description' => $description,
+            ];
+        }
+
+        return [
+            'checked_at_formatted' => now('Asia/Jakarta')->format('d M Y, H:i:s') . ' WIB',
+            'inspected_endpoint' => 'GET /up',
+            'http_status' => $httpStatus,
+            'http_error' => $httpError,
+            'middleware_file_exists' => $middlewareFileExists,
+            'middleware_class_exists' => $middlewareClassExists,
+            'registered_in_bootstrap' => $registeredInBootstrapFile,
+            'registered_in_kernel' => $registeredInKernel,
+            'active_count' => $activeCount,
+            'total_checked' => count($items),
+            'headers' => $items,
+        ];
+    }
+}

@@ -5,6 +5,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminSecurityController;
 use App\Http\Controllers\PaymentWebhookController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PaymentController;
@@ -115,6 +116,18 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/pengaturan', [AdminController::class, 'settings'])->name('settings');
     Route::put('/pengaturan/profile', [AdminController::class, 'updateAdminProfile'])->name('settings.profile');
     Route::post('/pengaturan/basecamp', [AdminController::class, 'updateBasecampSettings'])->name('settings.basecamp');
+
+    // Manajemen Keamanan (Prioritas 6)
+    Route::get('/keamanan', [AdminSecurityController::class, 'index'])->name('security');
+    Route::post('/keamanan/backup', [AdminSecurityController::class, 'createBackup'])->name('security.backup.create');
+    Route::get('/keamanan/backup/{filename}/download', [AdminSecurityController::class, 'downloadBackup'])
+        ->where('filename', '[A-Za-z0-9._-]+')
+        ->name('security.backup.download');
+    Route::delete('/keamanan/backup/{filename}', [AdminSecurityController::class, 'deleteBackup'])
+        ->where('filename', '[A-Za-z0-9._-]+')
+        ->name('security.backup.delete');
+    Route::post('/keamanan/audit', [AdminSecurityController::class, 'runAudit'])->name('security.audit.run');
+    Route::post('/keamanan/headers/check', [AdminSecurityController::class, 'checkHeaders'])->name('security.headers.check');
 });
 
 // 5. Payment Gateway Webhook (Midtrans)
