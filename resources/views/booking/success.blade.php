@@ -485,7 +485,7 @@
                         <img src="{{ $qrUrl }}"
                              crossorigin="anonymous"
                              alt="QR Code Tiket {{ $booking->booking_code }}"
-                             class="w-full h-full object-contain rounded-md"
+                             class="w-full h-full object-contain rounded-lg"
                              onerror="this.style.display='none'; document.getElementById('qrFallback').style.display='flex'">
                         <div id="qrFallback" class="hidden w-full h-full items-center justify-center">
                             <svg class="w-10 h-10 text-[#1E3F20]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">

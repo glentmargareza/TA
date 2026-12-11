@@ -65,6 +65,7 @@
             <!-- FILTER KATEGORI (SCROLL HORIZONTAL DENGAN FADE & PANAH NAVIGASI) -->
             <div class="relative rounded-2xl bg-slate-200/75 p-1">
                 <nav id="notificationTabsNav"
+                     role="tablist"
                      aria-label="Filter kategori notifikasi"
                      class="flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth pr-8 sm:pr-10">
                     @foreach($filterTabs as $tab)
@@ -73,9 +74,11 @@
                             $isEmptyTab = !$isActive && $tab['count'] === 0;
                         @endphp
                         <a href="{{ route('admin.notifications', ['type' => $tab['key']]) }}"
+                           role="tab"
+                           aria-selected="{{ $isActive ? 'true' : 'false' }}"
                            @if($isActive) data-active-tab="true" aria-current="page" @endif
                            @if($isEmptyTab) aria-disabled="true" @endif
-                           class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs transition-all shrink-0 whitespace-nowrap {{ $isActive ? 'bg-white text-merapiText-primary shadow-2xs font-bold' : ($isEmptyTab ? 'opacity-65 text-merapiText-primary font-medium hover:opacity-90 hover:bg-white/40' : 'text-merapiText-primary font-semibold hover:text-merapiText-primary hover:bg-white/60') }}">
+                           class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 whitespace-nowrap {{ $isActive ? 'bg-white text-merapiText-primary shadow-2xs' : ($isEmptyTab ? 'opacity-65 text-merapiText-primary hover:opacity-90 hover:bg-white/40' : 'text-merapiText-primary hover:text-merapiText-primary hover:bg-white/60') }}">
                             <span>{{ $tab['label'] }}</span>
                             <span class="px-1.5 py-0.5 rounded-full text-xs font-bold tabular-nums leading-none {{ $isActive ? 'bg-wukirsari-primary text-white' : ($isEmptyTab ? 'bg-slate-300/70 text-merapiText-primary' : 'bg-slate-300/80 text-merapiText-primary') }}">
                                 {{ $tab['count'] }}
@@ -89,7 +92,7 @@
                     <button type="button"
                             id="tabScrollLeftBtn"
                             aria-label="Geser tab ke kiri"
-                            class="pointer-events-auto w-10 h-10 sm:w-6 sm:h-6 rounded-lg bg-white/95 hover:bg-white text-merapiText-primary border border-wukirsari-border/80 shadow-2xs inline-flex items-center justify-center transition cursor-pointer">
+                            class="pointer-events-auto btn-icon rounded-lg bg-white/95 hover:bg-white text-merapiText-primary border border-wukirsari-border/80 shadow-2xs inline-flex items-center justify-center transition cursor-pointer">
                         <svg class="w-3.5 h-3.5 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
                         </svg>
@@ -101,7 +104,7 @@
                     <button type="button"
                             id="tabScrollRightBtn"
                             aria-label="Geser tab ke kanan"
-                            class="pointer-events-auto w-10 h-10 sm:w-6 sm:h-6 rounded-lg bg-white/95 hover:bg-white text-merapiText-primary border border-wukirsari-border/80 shadow-2xs inline-flex items-center justify-center transition cursor-pointer">
+                            class="pointer-events-auto btn-icon rounded-lg bg-white/95 hover:bg-white text-merapiText-primary border border-wukirsari-border/80 shadow-2xs inline-flex items-center justify-center transition cursor-pointer">
                         <svg class="w-3.5 h-3.5 translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
                         </svg>
@@ -159,7 +162,7 @@
                                 // 1. Hanya kode booking (#WKR-xxxx) yang dijadikan chip link ke detail booking
                                 $formattedMessage = preg_replace_callback('/#(WKR-[A-Z0-9\-]+)/i', function ($m) {
                                     $url = e(route('admin.bookings', ['search' => $m[1]]));
-                                    return '<a href="' . $url . '" onclick="event.stopPropagation()" class="relative z-10 inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded-md bg-wukirsari-sage hover:bg-wukirsari-sage text-merapiText-primary hover:text-wukirsari-primary font-semibold text-xs tabular-nums border border-wukirsari-border/90 transition-colors">#' . e($m[1]) . '</a>';
+                                    return '<a href="' . $url . '" onclick="event.stopPropagation()" class="relative z-10 inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded-lg bg-wukirsari-sage hover:bg-wukirsari-sage text-merapiText-primary hover:text-wukirsari-primary font-semibold text-xs tabular-nums border border-wukirsari-border/90 transition-colors">#' . e($m[1]) . '</a>';
                                 }, $escapedMessage);
 
                                 // 2. Nomor unit (#24, #17, dll.) cukup bold biasa tanpa chip
@@ -175,7 +178,6 @@
                                  data-mark-url="{{ route('admin.notifications.markRead', $act->id) }}"
                                  data-href="{{ $targetUrl ?? '' }}"
                                  onclick="handleNotificationRowClick(event, this)"
-                                 role="button"
                                  tabindex="0"
                                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleNotificationRowClick(event,this);}">
 

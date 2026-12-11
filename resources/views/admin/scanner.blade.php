@@ -36,11 +36,11 @@
     <!-- Header Banner -->
     <x-admin.header title="QR Scanner E-Tiket" subtitle="Pindai QR code e-tiket pelanggan untuk konfirmasi check-in dan proses pelunasan sisa tagihan DP di loket basecamp." badge="Check-in & Pelunasan">
         <x-slot:actions>
-            <a href="{{ route('admin.bookings') }}" class="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary text-xs font-bold shadow-2xs transition-all cursor-pointer">
+            <a href="{{ route('admin.bookings') }}" class="btn-sm inline-flex items-center gap-1.5 px-3.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary shadow-2xs transition-all cursor-pointer">
                 <x-icon name="calendar" class="w-4 h-4 text-emerald-700" />
                 <span>Daftar Booking</span>
             </a>
-            <a href="{{ route('admin.armada') }}" class="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer">
+            <a href="{{ route('admin.armada') }}" class="btn-sm inline-flex items-center gap-1.5 px-3.5 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-xs hover:shadow transition-all cursor-pointer">
                 <x-icon name="car" class="w-4 h-4" />
                 <span>Monitoring Armada</span>
             </a>
@@ -154,7 +154,7 @@
                         </div>
 
                         <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-                            <button type="button" id="btnStartScan" onclick="startScanner()" class="min-h-10 sm:min-h-0 flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer">
+                            <button type="button" id="btnStartScan" onclick="startScanner()" class="btn-sm flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white transition-all shadow-xs cursor-pointer">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/></svg>
                                 <span>Mulai Scan</span>
                             </button>
@@ -209,7 +209,7 @@
                             <button 
                                 type="submit" 
                                 id="btnManualSubmit" 
-                                class="min-h-10 sm:min-h-0 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95"
+                                class="btn-md w-full inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white transition-all shadow-xs cursor-pointer active:scale-95"
                             >
                                 <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                                 <span>Periksa Data E-Tiket</span>
@@ -300,7 +300,7 @@
                                         Rp {{ number_format($st->gross_amount, 0, ',', '.') }}
                                     </td>
                                     <td class="py-3.5 px-4">
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-wukirsari-sage text-merapiText-primary">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-bold bg-wukirsari-sage text-merapiText-primary">
                                             {{ $st->payment_method ?? ($st->payment_type === 'TRANSFER_BASECAMP' ? 'Transfer Bank' : 'Tunai Loket') }}
                                         </span>
                                     </td>
@@ -312,7 +312,7 @@
                                     </td>
                                     <td class="py-3.5 px-4 text-center whitespace-nowrap">
                                         @if($b)
-                                            <a href="{{ route('ticket.check', ['code' => $b->qr_token ?? $b->booking_code]) }}" target="_blank" class="min-h-10 sm:min-h-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold transition-all">
+                                            <a href="{{ route('ticket.check', ['code' => $b->qr_token ?? $b->booking_code]) }}" target="_blank" class="btn-sm inline-flex items-center gap-1 px-3 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-all">
                                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                                 <span>E-Tiket</span>
                                             </a>
@@ -367,7 +367,7 @@
                     <div class="bg-wukirsari-cream rounded-2xl p-4 border border-wukirsari-border/80 space-y-2.5">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold uppercase tracking-wider text-merapiText-muted">Informasi Pelanggan</span>
-                            <span id="modalTripDate" class="text-xs font-bold text-merapiText-primary bg-white px-2 py-0.5 rounded-md border border-wukirsari-border"></span>
+                            <span id="modalTripDate" class="text-xs font-bold text-merapiText-primary bg-white px-2 py-0.5 rounded-lg border border-wukirsari-border"></span>
                         </div>
                         <div class="grid grid-cols-2 gap-2 text-xs">
                             <div>
@@ -900,7 +900,7 @@
                 <td class="py-3.5 px-4 text-merapiText-primary">${data.package_name}</td>
                 <td class="py-3.5 px-4 font-bold text-emerald-700 whitespace-nowrap">${data.formatted_remaining_paid}</td>
                 <td class="py-3.5 px-4">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-wukirsari-sage text-merapiText-primary">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-bold bg-wukirsari-sage text-merapiText-primary">
                         ${data.payment_method}
                     </span>
                 </td>

@@ -36,7 +36,7 @@
 
                     <!-- Notification Bell with Dropdown -->
                     <div class="relative">
-                        <button type="button" onclick="toggleNotificationDropdown()" class="relative w-10 h-10 sm:w-auto sm:h-auto sm:p-2 rounded-full bg-white/95 hover:bg-white backdrop-blur-md border border-wukirsari-border text-merapiText-primary inline-flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95" title="Notifikasi Sistem">
+                        <button type="button" onclick="toggleNotificationDropdown()" class="btn-icon relative rounded-xl bg-white/95 hover:bg-white backdrop-blur-md border border-wukirsari-border text-merapiText-primary inline-flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95" title="Notifikasi Sistem">
                             <svg class="w-4 h-4 text-merapiText-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                             <span class="absolute -top-1 -right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-700 text-white text-xs font-extrabold shadow-xs tabular-nums">
                                 {{ $unreadNotificationsCount > 0 ? ($unreadNotificationsCount > 9 ? '9+' : $unreadNotificationsCount) : '3' }}
@@ -239,10 +239,10 @@
 
                                 <!-- Chart Type Toggle (Area vs Bar) -->
                                 <div class="inline-flex p-0.5 rounded-xl bg-wukirsari-sage border border-wukirsari-border/70 text-xs">
-                                    <button type="button" onclick="setChartType('line')" id="btnTypeLine" class="btn-icon sm:w-auto sm:h-auto sm:min-w-0 sm:min-h-0 p-1.5 rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center" title="Tampilan Garis Area">
+                                    <button type="button" role="tab" onclick="setChartType('line')" id="btnTypeLine" class="btn-icon sm:w-auto sm:h-auto sm:min-w-0 sm:min-h-0 p-1.5 rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center" title="Tampilan Garis Area">
                                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M4 17h16"/></svg>
                                     </button>
-                                    <button type="button" onclick="setChartType('bar')" id="btnTypeBar" class="btn-icon sm:w-auto sm:h-auto sm:min-w-0 sm:min-h-0 p-1.5 rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer inline-flex items-center justify-center" title="Tampilan Grafik Batang">
+                                    <button type="button" role="tab" onclick="setChartType('bar')" id="btnTypeBar" class="btn-icon sm:w-auto sm:h-auto sm:min-w-0 sm:min-h-0 p-1.5 rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer inline-flex items-center justify-center" title="Tampilan Grafik Batang">
                                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                                     </button>
                                 </div>
@@ -430,7 +430,7 @@
                                     <tr class="hover:bg-wukirsari-cream/70 transition-colors">
                                         <td class="py-3 px-4 text-center">
                                             <div class="flex items-center justify-center gap-1.5">
-                                                <button type="button" data-booking='@json($rbDetail)' onclick="openBookingDetailModal(this)" class="w-10 h-10 sm:w-auto sm:h-auto inline-flex items-center justify-center p-1.5 rounded-lg border border-wukirsari-border bg-white hover:bg-emerald-50 hover:border-emerald-300 text-merapiText-secondary hover:text-emerald-700 shadow-2xs transition-all cursor-pointer" title="Lihat Detail Pesanan">
+                                                <button type="button" data-booking='@json($rbDetail)' onclick="openBookingDetailModal(this)" class="btn-icon inline-flex items-center justify-center rounded-xl border border-wukirsari-border bg-white hover:bg-emerald-50 hover:border-emerald-300 text-merapiText-secondary hover:text-emerald-700 shadow-2xs transition-all cursor-pointer" title="Lihat Detail Pesanan">
                                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                                 </button>
                                             </div>
@@ -442,7 +442,7 @@
                                             <div class="flex items-center gap-1.5 flex-wrap">
                                                 <span>{{ $rb->customer_name }}</span>
                                                 @if(strtolower((string)$rb->arrival_type) === 'pickup')
-                                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200" title="{{ $rb->pickup_address }}">
+                                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200" title="{{ $rb->pickup_address }}">
                                                     <svg class="w-2.5 h-2.5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                                     Pickup
                                                 </span>
@@ -593,7 +593,7 @@
                                         <button type="button" onclick="copyDetailText('detail_customer_phone', this)" class="text-merapiText-muted hover:text-emerald-700 text-xs p-1" title="Salin HP">
                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                         </button>
-                                        <a id="btnQuickWa" href="#" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-700 text-white font-medium text-xs transition">
+                                        <a id="btnQuickWa" href="#" target="_blank" class="btn-sm inline-flex items-center justify-center gap-1.5 min-w-10 sm:min-w-0 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white transition">
                                             <span>WhatsApp</span>
                                         </a>
                                     </div>
@@ -882,15 +882,15 @@
                     const badgeContainer = document.getElementById('detail_status_badge');
                     if (badgeContainer) {
                         if (data.booking_status === 'FULL_PAID') {
-                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Lunas 100%</span>';
+                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Lunas 100%</span>';
                         } else if (data.booking_status === 'DP_PAID') {
-                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">DP Terbayar</span>';
+                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">DP Terbayar</span>';
                         } else if (data.booking_status === 'COMPLETED') {
-                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Trip Selesai</span>';
+                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Trip Selesai</span>';
                         } else if (data.booking_status === 'CANCELLED') {
-                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">Dibatalkan</span>';
+                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">Dibatalkan</span>';
                         } else {
-                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-wukirsari-sage text-merapiText-primary border border-wukirsari-border">Menunggu</span>';
+                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-wukirsari-sage text-merapiText-primary border border-wukirsari-border">Menunggu</span>';
                         }
                     }
 

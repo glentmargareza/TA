@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T13:10:40.396Z",
+  "generatedAt": "2026-12-05T05:44:21.446Z",
   "results": [
     {
       "prefix": "01-home",
@@ -1595,12 +1595,6 @@
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#FCD34D",
-            "count": 2,
-            "sampleSelector": "div.p-4.rounded-2xl"
           },
           {
             "prop": "backgroundColor",
@@ -3730,15 +3724,8 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 2,
+          "count": 1,
           "all": [
-            {
-              "selector": "#btnQuickWa",
-              "width": 85,
-              "height": 24,
-              "size": "85x24",
-              "text": "WhatsApp"
-            },
             {
               "selector": "a.font-semibold.text-emerald-700",
               "width": 103,
@@ -3748,13 +3735,6 @@
             }
           ],
           "samples": [
-            {
-              "selector": "#btnQuickWa",
-              "width": 85,
-              "height": 24,
-              "size": "85x24",
-              "text": "WhatsApp"
-            },
             {
               "selector": "a.font-semibold.text-emerald-700",
               "width": 103,
@@ -4167,39 +4147,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 2,
-          "all": [
-            {
-              "selector": "#quotaPrev",
-              "width": 30,
-              "height": 40,
-              "size": "30x40",
-              "text": "Tanggal Sebelumnya"
-            },
-            {
-              "selector": "#quotaNext",
-              "width": 30,
-              "height": 40,
-              "size": "30x40",
-              "text": "Tanggal Berikutnya"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "#quotaPrev",
-              "width": 30,
-              "height": 40,
-              "size": "30x40",
-              "text": "Tanggal Sebelumnya"
-            },
-            {
-              "selector": "#quotaNext",
-              "width": 30,
-              "height": 40,
-              "size": "30x40",
-              "text": "Tanggal Berikutnya"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4214,12 +4164,6 @@
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#FCD34D",
-            "count": 2,
-            "sampleSelector": "div.p-4.rounded-2xl"
           },
           {
             "prop": "backgroundColor",
@@ -4600,39 +4544,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 2,
-          "all": [
-            {
-              "selector": "#btnChartBar",
-              "width": 40,
-              "height": 24,
-              "size": "40x24",
-              "text": "Bar"
-            },
-            {
-              "selector": "#btnChartLine",
-              "width": 44,
-              "height": 24,
-              "size": "44x24",
-              "text": "Line"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "#btnChartBar",
-              "width": 40,
-              "height": 24,
-              "size": "40x24",
-              "text": "Bar"
-            },
-            {
-              "selector": "#btnChartLine",
-              "width": 44,
-              "height": 24,
-              "size": "44x24",
-              "text": "Line"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [

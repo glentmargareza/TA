@@ -27,14 +27,14 @@
                     <p class="text-xs text-merapiText-secondary mt-0.5" id="quotaSub">Data langsung dari sistem booking. Berkurang otomatis saat ada pesanan.</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="button" id="quotaPrev" class="w-10 h-10 sm:w-8 sm:h-8 rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage inline-flex items-center justify-center cursor-pointer text-merapiText-primary" aria-label="Tanggal Sebelumnya">
+                    <button type="button" id="quotaPrev" class="btn-icon rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage inline-flex items-center justify-center cursor-pointer text-merapiText-primary" aria-label="Tanggal Sebelumnya">
                         <svg class="w-4 h-4 -translate-x-px shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                     </button>
                     <input type="date" id="quotaDate" aria-label="Tanggal Kuota Armada" class="px-3 py-1.5 rounded-xl border border-wukirsari-border text-xs font-bold text-merapiText-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
-                    <button type="button" id="quotaNext" class="w-10 h-10 sm:w-8 sm:h-8 rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage inline-flex items-center justify-center cursor-pointer text-merapiText-primary" aria-label="Tanggal Berikutnya">
+                    <button type="button" id="quotaNext" class="btn-icon rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage inline-flex items-center justify-center cursor-pointer text-merapiText-primary" aria-label="Tanggal Berikutnya">
                         <svg class="w-4 h-4 translate-x-px shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </button>
-                    <button type="button" id="quotaToday" class="px-3 py-1.5 rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-xs font-bold text-merapiText-primary cursor-pointer">Hari Ini</button>
+                    <button type="button" id="quotaToday" class="btn-sm px-3 rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary cursor-pointer inline-flex items-center justify-center">Hari Ini</button>
                 </div>
             </div>
             <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 tabular-nums" id="quotaGrid">
@@ -65,7 +65,7 @@
 
                         <div class="space-y-2 tabular-nums">
                             @forelse($activeDrivers as $index => $d)
-                            <div class="flex items-center justify-between p-3 rounded bg-white border border-wukirsari-border/90 hover:border-emerald-300 hover:shadow-xs transition-all">
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-wukirsari-border/90 hover:border-emerald-300 hover:shadow-xs transition-all">
                                 <div class="flex items-center gap-3 min-w-0">
                                     <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs flex items-center justify-center shrink-0">
                                         {{ $index + 1 }}
@@ -90,7 +90,7 @@
                                         <x-action-button type="edit" icon="pause" as="submit" title="Nonaktifkan driver" aria-label="Nonaktifkan driver" />
                                     </form>
                                     <div class="relative" data-driver-kebab>
-                                        <button type="button" onclick="toggleDriverMenu(this)" aria-label="Menu aksi lainnya untuk {{ $d->full_name }}" aria-haspopup="menu" aria-expanded="false" class="w-10 h-10 sm:w-8 sm:h-8 rounded-xl border border-wukirsari-border bg-white text-merapiText-secondary hover:text-merapiText-primary hover:bg-wukirsari-cream inline-flex items-center justify-center transition cursor-pointer">
+                                        <button type="button" onclick="toggleDriverMenu(this)" aria-label="Menu aksi lainnya untuk {{ $d->full_name }}" aria-haspopup="menu" aria-expanded="false" class="btn-icon rounded-xl border border-wukirsari-border bg-white text-merapiText-secondary hover:text-merapiText-primary hover:bg-wukirsari-cream inline-flex items-center justify-center transition cursor-pointer">
                                             <x-icon name="dots-vertical" class="w-4 h-4 shrink-0" />
                                         </button>
                                         <div role="menu" class="hidden absolute right-0 mt-1.5 w-40 rounded-xl bg-white border border-wukirsari-border shadow-lg py-1 z-30">
@@ -133,7 +133,7 @@
 
                         <div class="space-y-2 tabular-nums">
                             @forelse($inactiveDrivers as $index => $d)
-                            <div class="flex items-center justify-between p-3 rounded bg-white border border-wukirsari-border/90 hover:border-wukirsari-border transition-all">
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-wukirsari-border/90 hover:border-wukirsari-border transition-all">
                                 <div class="flex items-center gap-3 min-w-0">
                                     <span class="w-6 h-6 rounded-full bg-wukirsari-sage text-merapiText-secondary font-extrabold text-xs flex items-center justify-center shrink-0">
                                         {{ $index + 1 }}
@@ -158,7 +158,7 @@
                                         <x-action-button type="toggle" icon="check" as="submit" title="Aktifkan driver" aria-label="Aktifkan driver" />
                                     </form>
                                     <div class="relative" data-driver-kebab>
-                                        <button type="button" onclick="toggleDriverMenu(this)" aria-label="Menu aksi lainnya untuk {{ $d->full_name }}" aria-haspopup="menu" aria-expanded="false" class="w-10 h-10 sm:w-8 sm:h-8 rounded-xl border border-wukirsari-border bg-white text-merapiText-secondary hover:text-merapiText-primary hover:bg-wukirsari-cream inline-flex items-center justify-center transition cursor-pointer">
+                                        <button type="button" onclick="toggleDriverMenu(this)" aria-label="Menu aksi lainnya untuk {{ $d->full_name }}" aria-haspopup="menu" aria-expanded="false" class="btn-icon rounded-xl border border-wukirsari-border bg-white text-merapiText-secondary hover:text-merapiText-primary hover:bg-wukirsari-cream inline-flex items-center justify-center transition cursor-pointer">
                                             <x-icon name="dots-vertical" class="w-4 h-4 shrink-0" />
                                         </button>
                                         <div role="menu" class="hidden absolute right-0 mt-1.5 w-40 rounded-xl bg-white border border-wukirsari-border shadow-lg py-1 z-30">

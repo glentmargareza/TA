@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T13:13:14.063Z",
+  "generatedAt": "2026-12-05T05:47:32.259Z",
   "results": [
     {
       "prefix": "01-home",
@@ -15,7 +15,7 @@
         "primaryNavCount": 1,
         "primaryMainInitial": [
           {
-            "selector": "a.flex-1.inline-flex",
+            "selector": "a.btn-lg.flex-1",
             "text": "Booking Sekarang"
           }
         ],
@@ -25,34 +25,46 @@
           "576px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 9,
-        "rareBtnVariants": [
+        "btnVariantCount": 3,
+        "btnVariants": [
           {
-            "key": "32px|9999px|14px|400",
+            "key": "36px|9999px|14px|600",
+            "count": 12,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 5,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.btn-icon.rounded-full"
+          },
+          {
+            "key": "52px|9999px|16px|600",
             "count": 2,
-            "sample": "button.w-10.h-10"
-          },
-          {
-            "key": "34px|9999px|12px|600",
-            "count": 1,
-            "sample": "a.inline-flex.items-center"
-          },
-          {
-            "key": "38px|9999px|12px|700",
-            "count": 1,
-            "sample": "a.whitespace-nowrap.shrink-0"
-          },
-          {
-            "key": "50px|9999px|14px|700",
-            "count": 1,
-            "sample": "a.flex-1.inline-flex"
-          },
-          {
-            "key": "50px|9999px|14px|600",
-            "count": 1,
-            "sample": "a.flex-1.inline-flex"
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-lg.flex-1"
           }
         ],
+        "chipTabVariantCount": 1,
+        "chipTabVariants": [
+          {
+            "key": "24px|0px|14px|600",
+            "count": 5,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "button.hero-indicator.min-w-[40px]"
+          }
+        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
@@ -106,32 +118,100 @@
           "1280px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 9,
-        "rareBtnVariants": [
+        "btnVariantCount": 6,
+        "btnVariants": [
           {
-            "key": "38px|9999px|12px|700",
-            "count": 1,
-            "sample": "a.whitespace-nowrap.shrink-0"
+            "key": "36px|9999px|14px|600",
+            "count": 6,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "42px|9999px|14px|600",
-            "count": 1,
-            "sample": "a.min-h-[40px].inline-flex"
+            "key": "118px|12px|16px|400",
+            "count": 4,
+            "types": [
+              "button"
+            ],
+            "sample": "button.gallery-thumb.w-full"
           },
           {
-            "key": "36px|9999px|14px|700",
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "52px|9999px|16px|600",
             "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-lg.w-full"
+          },
+          {
+            "key": "34px|9999px|12px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "32px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "chipTabVariantCount": 2,
+        "chipTabVariants": [
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
             "sample": "button.tab-btn.min-h-[40px]"
           },
           {
             "key": "36px|9999px|14px|600",
             "count": 1,
+            "types": [
+              "role=tab"
+            ],
             "sample": "button.tab-btn.min-h-[40px]"
+          }
+        ],
+        "rareBtnVariants": [
+          {
+            "key": "52px|9999px|16px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-lg.w-full"
           },
           {
-            "key": "48px|9999px|14px|700",
+            "key": "34px|9999px|12px|600",
             "count": 1,
-            "sample": "a.w-full.inline-flex"
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "32px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
           }
         ],
         "radiusUsed": [
@@ -194,32 +274,100 @@
           "1280px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 9,
-        "rareBtnVariants": [
+        "btnVariantCount": 6,
+        "btnVariants": [
           {
-            "key": "38px|9999px|12px|700",
-            "count": 1,
-            "sample": "a.whitespace-nowrap.shrink-0"
+            "key": "36px|9999px|14px|600",
+            "count": 6,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "42px|9999px|14px|600",
-            "count": 1,
-            "sample": "a.min-h-[40px].inline-flex"
+            "key": "118px|12px|16px|400",
+            "count": 4,
+            "types": [
+              "button"
+            ],
+            "sample": "button.gallery-thumb.w-full"
           },
           {
-            "key": "36px|9999px|14px|700",
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "52px|9999px|16px|600",
             "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-lg.w-full"
+          },
+          {
+            "key": "34px|9999px|12px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "32px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "chipTabVariantCount": 2,
+        "chipTabVariants": [
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
             "sample": "button.tab-btn.min-h-[40px]"
           },
           {
             "key": "36px|9999px|14px|600",
             "count": 1,
+            "types": [
+              "role=tab"
+            ],
             "sample": "button.tab-btn.min-h-[40px]"
+          }
+        ],
+        "rareBtnVariants": [
+          {
+            "key": "52px|9999px|16px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-lg.w-full"
           },
           {
-            "key": "48px|9999px|14px|700",
+            "key": "34px|9999px|12px|600",
             "count": 1,
-            "sample": "a.w-full.inline-flex"
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "32px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
           }
         ],
         "radiusUsed": [
@@ -284,37 +432,42 @@
           }
         ],
         "maxWidths": [
-          "1280px"
+          "1280px",
+          "1296px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 12,
-        "rareBtnVariants": [
+        "btnVariantCount": 3,
+        "btnVariants": [
           {
-            "key": "32px|8px|16px|400",
-            "count": 2,
+            "key": "40px|9999px|14px|600",
+            "count": 9,
+            "types": [
+              "button",
+              "a"
+            ],
             "sample": "#calPrevBtn"
           },
           {
-            "key": "60px|8px|16px|400",
-            "count": 2,
-            "sample": "button.po.sel"
+            "key": "36px|9999px|14px|600",
+            "count": 5,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "34px|9999px|12px|600",
+            "key": "52px|9999px|16px|600",
             "count": 1,
-            "sample": "a.inline-flex.items-center"
-          },
-          {
-            "key": "38px|9999px|12px|700",
-            "count": 1,
-            "sample": "a.whitespace-nowrap.shrink-0"
-          },
-          {
-            "key": "38px|9999px|14px|600",
-            "count": 1,
-            "sample": "a.min-h-10.inline-flex"
+            "types": [
+              "button"
+            ],
+            "sample": "#submit"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
@@ -340,9 +493,9 @@
           },
           {
             "selector": "#calGrid",
-            "items": 30,
+            "items": 33,
             "cols": 7,
-            "lastRow": 2
+            "lastRow": 5
           }
         ],
         "orphanGridsCount": 2,
@@ -384,37 +537,42 @@
           }
         ],
         "maxWidths": [
-          "1280px"
+          "1280px",
+          "1296px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 12,
-        "rareBtnVariants": [
+        "btnVariantCount": 3,
+        "btnVariants": [
           {
-            "key": "32px|8px|16px|400",
-            "count": 2,
+            "key": "40px|9999px|14px|600",
+            "count": 9,
+            "types": [
+              "button",
+              "a"
+            ],
             "sample": "#calPrevBtn"
           },
           {
-            "key": "60px|8px|16px|400",
-            "count": 2,
-            "sample": "button.po.sel"
+            "key": "36px|9999px|14px|600",
+            "count": 5,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "34px|9999px|12px|600",
+            "key": "52px|9999px|16px|600",
             "count": 1,
-            "sample": "a.inline-flex.items-center"
-          },
-          {
-            "key": "38px|9999px|12px|700",
-            "count": 1,
-            "sample": "a.whitespace-nowrap.shrink-0"
-          },
-          {
-            "key": "38px|9999px|14px|600",
-            "count": 1,
-            "sample": "a.min-h-10.inline-flex"
+            "types": [
+              "button"
+            ],
+            "sample": "#submit"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
@@ -440,9 +598,9 @@
           },
           {
             "selector": "#calGrid",
-            "items": 30,
+            "items": 33,
             "cols": 7,
-            "lastRow": 2
+            "lastRow": 5
           }
         ],
         "orphanGridsCount": 2,
@@ -484,23 +642,44 @@
           "768px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 4,
+        "btnVariantCount": 3,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "52px|9999px|14px|700",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnGenerateBriVa"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
         "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
           "16px",
           "24px",
-          "8px",
-          "4px"
+          "8px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "4px",
-            "count": 2,
-            "sample": "span.text-xs.text-[#00529C]"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [],
@@ -548,29 +727,37 @@
           "384px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
-        "rareBtnVariants": [
+        "btnVariantCount": 3,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 4,
+            "types": [
+              "a"
+            ],
+            "sample": "a.inline-flex.items-center"
+          },
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
           {
             "key": "42px|9999px|14px|600",
             "count": 2,
+            "types": [
+              "button",
+              "a"
+            ],
             "sample": "button.inline-flex.items-center"
-          },
-          {
-            "key": "34px|9999px|12px|600",
-            "count": 1,
-            "sample": "a.inline-flex.items-center"
-          },
-          {
-            "key": "38px|9999px|12px|700",
-            "count": 1,
-            "sample": "a.whitespace-nowrap.shrink-0"
-          },
-          {
-            "key": "40px|9999px|14px|600",
-            "count": 1,
-            "sample": "a.inline-flex.items-center"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
@@ -633,29 +820,44 @@
           "512px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "34px|9999px|12px|600",
-            "count": 1,
-            "sample": "a.inline-flex.items-center"
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
           },
           {
-            "key": "38px|9999px|12px|700",
-            "count": 1,
-            "sample": "a.whitespace-nowrap.shrink-0"
+            "key": "36px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
             "key": "36px|9999px|12px|700",
             "count": 1,
+            "types": [
+              "a"
+            ],
             "sample": "a.min-h-10.inline-flex"
           },
           {
             "key": "30px|9999px|12px|600",
             "count": 1,
+            "types": [
+              "a"
+            ],
             "sample": "a.min-h-10.inline-flex"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
@@ -701,7 +903,7 @@
         "primaryNavCount": 1,
         "primaryMainInitial": [
           {
-            "selector": "button.min-h-10.py-1.5",
+            "selector": "button.btn-sm.px-4",
             "text": "Cari"
           }
         ],
@@ -709,34 +911,37 @@
           "1280px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 6,
-        "rareBtnVariants": [
+        "btnVariantCount": 3,
+        "btnVariants": [
           {
-            "key": "34px|9999px|12px|600",
-            "count": 1,
-            "sample": "a.inline-flex.items-center"
+            "key": "36px|9999px|14px|600",
+            "count": 4,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "38px|9999px|12px|700",
-            "count": 1,
-            "sample": "a.whitespace-nowrap.shrink-0"
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
           },
           {
-            "key": "28px|9999px|12px|700",
+            "key": "44px|9999px|12px|700",
             "count": 1,
-            "sample": "button.min-h-10.py-1.5"
-          },
-          {
-            "key": "34px|9999px|12px|700",
-            "count": 1,
-            "sample": "a.min-h-10.w-full"
-          },
-          {
-            "key": "40px|9999px|12px|700",
-            "count": 1,
-            "sample": "a.px-7.py-3"
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-md.px-7"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
@@ -795,7 +1000,27 @@
           "896px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 3,
+        "btnVariantCount": 2,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
         "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
@@ -851,7 +1076,27 @@
           "896px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 3,
+        "btnVariantCount": 2,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
         "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
@@ -912,29 +1157,37 @@
           "448px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
-        "rareBtnVariants": [
+        "btnVariantCount": 3,
+        "btnVariants": [
           {
-            "key": "34px|9999px|12px|600",
-            "count": 1,
-            "sample": "a.inline-flex.items-center"
+            "key": "40px|9999px|14px|600",
+            "count": 4,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.btn-icon.rounded-full"
           },
           {
-            "key": "38px|9999px|12px|700",
-            "count": 1,
-            "sample": "a.whitespace-nowrap.shrink-0"
+            "key": "36px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "38px|0px|16px|400",
+            "key": "44px|9999px|14px|600",
             "count": 1,
-            "sample": "button.min-w-11.min-h-11"
-          },
-          {
-            "key": "44px|9999px|12px|700",
-            "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "#btnSubmitLogin"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
@@ -990,32 +1243,84 @@
           "448px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 6,
-        "rareBtnVariants": [
+        "btnVariantCount": 5,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 4,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.btn-icon.rounded-full"
+          },
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
           {
             "key": "28px|8px|16px|400",
-            "count": 2,
+            "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "button.w-10.h-10"
           },
           {
-            "key": "34px|9999px|12px|600",
+            "key": "44px|9999px|14px|600",
             "count": 1,
-            "sample": "a.inline-flex.items-center"
-          },
-          {
-            "key": "38px|9999px|12px|700",
-            "count": 1,
-            "sample": "a.whitespace-nowrap.shrink-0"
-          },
-          {
-            "key": "38px|0px|16px|400",
-            "count": 1,
-            "sample": "button.min-w-11.min-h-11"
-          },
-          {
-            "key": "44px|9999px|12px|700",
-            "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "#btnSubmitLogin"
+          },
+          {
+            "key": "40px|8px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-icon.rounded-lg"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "28px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.w-10.h-10"
+          },
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnSubmitLogin"
+          },
+          {
+            "key": "40px|8px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-icon.rounded-lg"
           }
         ],
         "radiusUsed": [
@@ -1073,29 +1378,37 @@
           "448px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
-        "rareBtnVariants": [
+        "btnVariantCount": 3,
+        "btnVariants": [
           {
-            "key": "38px|0px|16px|400",
+            "key": "40px|9999px|14px|600",
+            "count": 5,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.btn-icon.rounded-full"
+          },
+          {
+            "key": "36px|9999px|14px|600",
             "count": 2,
-            "sample": "button.min-w-11.min-h-11"
-          },
-          {
-            "key": "34px|9999px|12px|600",
-            "count": 1,
-            "sample": "a.inline-flex.items-center"
-          },
-          {
-            "key": "38px|9999px|12px|700",
-            "count": 1,
-            "sample": "a.whitespace-nowrap.shrink-0"
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
             "key": "44px|9999px|12px|700",
             "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "button.w-full.py-3.5"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
@@ -1152,31 +1465,85 @@
           "672px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 8,
-        "rareBtnVariants": [
+        "btnVariantCount": 6,
+        "btnVariants": [
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 5,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "#btnAuthUser"
+          },
+          {
+            "key": "26px|9999px|12px|700",
+            "count": 4,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
           {
             "key": "30px|9999px|12px|600",
             "count": 2,
+            "types": [
+              "button",
+              "a"
+            ],
             "sample": "button.min-h-10.inline-flex"
           },
           {
             "key": "40px|12px|14px|600",
             "count": 2,
+            "types": [
+              "button"
+            ],
             "sample": "button.btn-icon.w-10"
-          },
-          {
-            "key": "34px|9999px|12px|700",
-            "count": 1,
-            "sample": "#btnAuthUser"
-          },
-          {
-            "key": "38px|9999px|12px|700",
-            "count": 1,
-            "sample": "a.whitespace-nowrap.shrink-0"
           },
           {
             "key": "30px|9999px|12px|500",
             "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "30px|9999px|12px|600",
+            "count": 2,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-icon.w-10"
+          },
+          {
+            "key": "30px|9999px|12px|500",
+            "count": 1,
+            "types": [
+              "a"
+            ],
             "sample": "a.min-h-10.inline-flex"
           }
         ],
@@ -1239,23 +1606,46 @@
           "576px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 4,
+        "btnVariantCount": 3,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "#btnAuthUser"
+          },
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.btn-md.w-full"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
         "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
-          "4px",
-          "24px",
           "8px",
+          "24px",
           "16px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "4px",
-            "count": 1,
-            "sample": "code.font-display.tabular-nums"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [],
@@ -1295,34 +1685,70 @@
         "primaryMainInitial": [],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 9,
-        "rareBtnVariants": [
+        "btnVariantCount": 3,
+        "btnVariants": [
           {
-            "key": "36px|12px|14px|600",
-            "count": 2,
-            "sample": "#btnMetricRevenue"
-          },
-          {
-            "key": "26px|12px|14px|600",
-            "count": 2,
-            "sample": "#btnTypeLine"
-          },
-          {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "32px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
+            "key": "40px|12px|14px|600",
+            "count": 6,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-icon.relative"
           },
           {
-            "key": "34px|12px|12px|600",
+            "key": "28px|9999px|12px|700",
             "count": 1,
-            "sample": "a.w-full.flex"
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
           }
         ],
+        "chipTabVariantCount": 4,
+        "chipTabVariants": [
+          {
+            "key": "36px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "chip/tab"
+            ],
+            "sample": "#btnMetricRevenue"
+          },
+          {
+            "key": "36px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "chip/tab"
+            ],
+            "sample": "#btnMetricBookings"
+          },
+          {
+            "key": "26px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#btnTypeLine"
+          },
+          {
+            "key": "26px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#btnTypeBar"
+          }
+        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "16px",
           "12px",
@@ -1336,17 +1762,9 @@
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -1389,66 +1807,63 @@
           "190px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 9,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "40px|12px|14px|600",
+            "count": 47,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-icon.w-10"
+          },
+          {
+            "key": "16px|0px|12px|700",
+            "count": 15,
+            "types": [
+              "button"
+            ],
+            "sample": "button.min-h-10.font-display"
+          },
+          {
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "32px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
-          },
-          {
-            "key": "34px|12px|12px|600",
-            "count": 1,
-            "sample": "a.w-full.flex"
-          },
-          {
             "key": "36px|12px|14px|600",
-            "count": 1,
+            "count": 3,
+            "types": [
+              "button",
+              "a"
+            ],
             "sample": "button.btn-sm.flex-1"
-          },
-          {
-            "key": "38px|0px|14px|500",
-            "count": 1,
-            "sample": "a.min-h-10.min-w-10"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "16px",
           "12px",
           "pill/full",
           "8px",
-          "24px",
-          "6px"
+          "24px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "6px",
-            "count": 1,
-            "sample": "a.min-h-10.min-w-10"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -1489,32 +1904,77 @@
           "576px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 14,
-        "rareBtnVariants": [
+        "btnVariantCount": 6,
+        "btnVariants": [
           {
-            "key": "36px|12px|14px|600",
-            "count": 2,
-            "sample": "button.btn-sm.flex-1"
+            "key": "40px|12px|14px|600",
+            "count": 48,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-icon.w-10"
           },
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "16px|0px|12px|700",
+            "count": 15,
+            "types": [
+              "button"
+            ],
+            "sample": "button.min-h-10.font-display"
+          },
+          {
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "32px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
+            "key": "36px|12px|14px|600",
+            "count": 6,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.btn-sm.flex-1"
           },
           {
-            "key": "34px|12px|12px|600",
+            "key": "28px|8px|16px|400",
             "count": 1,
-            "sample": "a.w-full.flex"
+            "types": [
+              "button"
+            ],
+            "sample": "button.w-10.h-10"
           },
           {
-            "key": "38px|0px|14px|500",
+            "key": "28px|8px|12px|400",
             "count": 1,
-            "sample": "a.min-h-10.min-w-10"
+            "types": [
+              "button"
+            ],
+            "sample": "button.w-10.h-10"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "28px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.w-10.h-10"
+          },
+          {
+            "key": "28px|8px|12px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.w-10.h-10"
           }
         ],
         "radiusUsed": [
@@ -1522,33 +1982,18 @@
           "12px",
           "pill/full",
           "8px",
-          "24px",
-          "6px"
+          "24px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "6px",
-            "count": 2,
-            "sample": "a.min-h-10.min-w-10"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -1597,66 +2042,63 @@
           "512px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 10,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "40px|12px|14px|600",
+            "count": 48,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-icon.w-10"
+          },
+          {
+            "key": "16px|0px|12px|700",
+            "count": 15,
+            "types": [
+              "button"
+            ],
+            "sample": "button.min-h-10.font-display"
+          },
+          {
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "32px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
-          },
-          {
-            "key": "34px|12px|12px|600",
-            "count": 1,
-            "sample": "a.w-full.flex"
-          },
-          {
-            "key": "38px|0px|14px|500",
-            "count": 1,
-            "sample": "a.min-h-10.min-w-10"
-          },
-          {
-            "key": "38px|6px|14px|500",
-            "count": 1,
-            "sample": "a.min-h-10.min-w-10"
+            "key": "36px|12px|14px|600",
+            "count": 5,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.btn-sm.flex-1"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "16px",
           "12px",
           "pill/full",
           "8px",
-          "24px",
-          "6px"
+          "24px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "6px",
-            "count": 1,
-            "sample": "a.min-h-10.min-w-10"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -1705,32 +2147,77 @@
           "448px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 11,
-        "rareBtnVariants": [
+        "btnVariantCount": 6,
+        "btnVariants": [
           {
-            "key": "36px|12px|14px|600",
-            "count": 2,
-            "sample": "button.btn-sm.flex-1"
+            "key": "40px|12px|14px|600",
+            "count": 47,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-icon.w-10"
           },
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "16px|0px|12px|700",
+            "count": 15,
+            "types": [
+              "button"
+            ],
+            "sample": "button.min-h-10.font-display"
+          },
+          {
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "32px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
+            "key": "36px|12px|14px|600",
+            "count": 4,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.btn-sm.flex-1"
           },
           {
-            "key": "34px|12px|12px|600",
+            "key": "32px|9999px|16px|400",
             "count": 1,
-            "sample": "a.w-full.flex"
+            "types": [
+              "button"
+            ],
+            "sample": "button.absolute.top-4"
           },
           {
-            "key": "38px|0px|14px|500",
+            "key": "40px|12px|14px|700",
             "count": 1,
-            "sample": "a.min-h-10.min-w-10"
+            "types": [
+              "button"
+            ],
+            "sample": "#btnConfirmSubmit"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "32px|9999px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.absolute.top-4"
+          },
+          {
+            "key": "40px|12px|14px|700",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnConfirmSubmit"
           }
         ],
         "radiusUsed": [
@@ -1738,38 +2225,23 @@
           "12px",
           "pill/full",
           "8px",
-          "24px",
-          "6px"
+          "24px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "6px",
-            "count": 1,
-            "sample": "a.min-h-10.min-w-10"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [
           {
-            "pair": "button.w-full.flex <-> button.min-h-10.font-display",
+            "pair": "button.w-full.h-11 <-> button.min-h-10.font-display",
             "dist": 0
           }
         ],
@@ -1812,32 +2284,93 @@
           "384px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 9,
-        "rareBtnVariants": [
+        "btnVariantCount": 6,
+        "btnVariants": [
           {
-            "key": "32px|12px|12px|700",
-            "count": 2,
-            "sample": "a.min-h-10.inline-flex"
-          },
-          {
-            "key": "36px|12px|12px|700",
-            "count": 2,
-            "sample": "button.inline-flex.items-center"
-          },
-          {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "32px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
+            "key": "36px|12px|14px|600",
+            "count": 3,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "34px|12px|12px|600",
+            "key": "36px|12px|12px|700",
             "count": 1,
-            "sample": "a.w-full.flex"
+            "types": [
+              "button"
+            ],
+            "sample": "button.inline-flex.items-center"
+          },
+          {
+            "key": "24px|0px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.w-10.h-10"
+          },
+          {
+            "key": "44px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnManualSubmit"
+          },
+          {
+            "key": "36px|8px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "36px|12px|12px|700",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.inline-flex.items-center"
+          },
+          {
+            "key": "24px|0px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.w-10.h-10"
+          },
+          {
+            "key": "44px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnManualSubmit"
+          },
+          {
+            "key": "36px|8px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           }
         ],
         "radiusUsed": [
@@ -1845,33 +2378,18 @@
           "12px",
           "pill/full",
           "8px",
-          "24px",
-          "6px"
+          "24px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "6px",
-            "count": 1,
-            "sample": "span.inline-flex.items-center"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -1913,29 +2431,45 @@
           "672px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "34px|12px|12px|600",
-            "count": 2,
-            "sample": "a.w-full.flex"
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "32px|12px|12px|600",
+            "key": "34px|12px|12px|600",
             "count": 1,
-            "sample": "button.w-full.flex"
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
           },
           {
             "key": "48px|12px|14px|900",
             "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "button.w-full.flex"
           },
           {
             "key": "38px|12px|12px|600",
             "count": 1,
+            "types": [
+              "a"
+            ],
             "sample": "a.min-h-10.inline-flex"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "16px",
           "12px",
@@ -1949,17 +2483,9 @@
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -1996,75 +2522,89 @@
       "url": "/admin/armada",
       "viewport": "desktop",
       "structure": {
-        "maxCardDepth": 2,
-        "nestedCardsOver2": [],
-        "nestedCardsCount": 0,
+        "maxCardDepth": 3,
+        "nestedCardsOver2": [
+          {
+            "depth": 3,
+            "selector": "div.flex.items-center",
+            "chain": "div.bg-white.rounded-2xl > div.bg-[#F8FAF9].rounded-3xl > div.flex.items-center"
+          },
+          {
+            "depth": 3,
+            "selector": "div.flex.items-center",
+            "chain": "div.bg-white.rounded-2xl > div.bg-[#F8FAF9].rounded-3xl > div.flex.items-center"
+          },
+          {
+            "depth": 3,
+            "selector": "div.flex.items-center",
+            "chain": "div.bg-white.rounded-2xl > div.bg-[#F8FAF9].rounded-3xl > div.flex.items-center"
+          },
+          {
+            "depth": 3,
+            "selector": "div.flex.items-center",
+            "chain": "div.bg-white.rounded-2xl > div.bg-[#F8FAF9].rounded-3xl > div.flex.items-center"
+          },
+          {
+            "depth": 3,
+            "selector": "div.flex.items-center",
+            "chain": "div.bg-white.rounded-2xl > div.bg-[#F8FAF9].rounded-3xl > div.flex.items-center"
+          }
+        ],
+        "nestedCardsCount": 22,
         "primaryMainInitialCount": 0,
         "primaryMainTotalCount": 0,
         "primaryNavCount": 1,
         "primaryMainInitial": [],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 8,
-        "rareBtnVariants": [
+        "btnVariantCount": 3,
+        "btnVariants": [
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "40px|12px|14px|600",
+            "count": 46,
+            "types": [
+              "button"
+            ],
+            "sample": "#quotaPrev"
+          },
+          {
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "32px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
-          },
-          {
-            "key": "34px|12px|12px|600",
-            "count": 1,
-            "sample": "a.w-full.flex"
-          },
-          {
             "key": "36px|12px|14px|600",
-            "count": 1,
+            "count": 2,
+            "types": [
+              "button"
+            ],
             "sample": "button.btn-sm.inline-flex"
-          },
-          {
-            "key": "30px|12px|12px|700",
-            "count": 1,
-            "sample": "#quotaToday"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "16px",
           "12px",
           "pill/full",
           "8px",
-          "24px",
-          "4px"
+          "24px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "4px",
-            "count": 22,
-            "sample": "div.flex.items-center"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -2105,29 +2645,46 @@
           "448px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 7,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "40px|12px|14px|600",
+            "count": 15,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-icon.w-10"
+          },
+          {
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "32px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
-          },
-          {
-            "key": "34px|12px|12px|600",
-            "count": 1,
-            "sample": "a.w-full.flex"
+            "key": "26px|9999px|12px|700",
+            "count": 5,
+            "types": [
+              "button"
+            ],
+            "sample": "button.min-h-10.inline-flex"
           },
           {
             "key": "32px|12px|12px|700",
             "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "button.min-h-10.inline-flex"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "16px",
           "12px",
@@ -2148,17 +2705,9 @@
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -2194,29 +2743,45 @@
         "primaryMainInitial": [],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 7,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "32px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
+            "key": "40px|12px|14px|600",
+            "count": 8,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-icon.w-10"
           },
           {
-            "key": "34px|12px|12px|600",
-            "count": 1,
-            "sample": "a.w-full.flex"
+            "key": "26px|9999px|12px|700",
+            "count": 4,
+            "types": [
+              "button"
+            ],
+            "sample": "button.min-h-10.inline-flex"
           },
           {
             "key": "36px|12px|14px|600",
             "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "button.btn-sm.inline-flex"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "16px",
           "12px",
@@ -2231,17 +2796,9 @@
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -2282,56 +2839,55 @@
         ],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 6,
-        "rareBtnVariants": [
+        "btnVariantCount": 3,
+        "btnVariants": [
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "40px|12px|14px|600",
+            "count": 24,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-icon.w-10"
+          },
+          {
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "32px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
-          },
-          {
-            "key": "34px|12px|12px|600",
-            "count": 1,
-            "sample": "a.w-full.flex"
+            "key": "36px|12px|14px|600",
+            "count": 3,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "16px",
           "12px",
           "pill/full",
           "8px",
-          "24px",
-          "4px"
+          "24px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "4px",
-            "count": 8,
-            "sample": "span.px-1.5.py-0.2"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -2369,49 +2925,55 @@
         ],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 9,
-        "rareBtnVariants": [
+        "btnVariantCount": 2,
+        "btnVariants": [
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "32px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
-          },
-          {
-            "key": "34px|12px|12px|600",
-            "count": 1,
-            "sample": "a.w-full.flex"
-          },
-          {
-            "key": "36px|12px|12px|700",
-            "count": 1,
-            "sample": "a.inline-flex.items-center"
-          },
-          {
-            "key": "38px|12px|12px|700",
-            "count": 1,
-            "sample": "a.inline-flex.items-center"
+            "key": "36px|12px|14px|600",
+            "count": 5,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           }
         ],
+        "chipTabVariantCount": 2,
+        "chipTabVariants": [
+          {
+            "key": "36px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "36px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          }
+        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "16px",
           "12px",
           "pill/full",
           "8px",
-          "24px",
-          "6px"
+          "24px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "6px",
-            "count": 23,
-            "sample": "span.font-bold.font-display"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [
           {
             "type": "row-height",
@@ -2429,17 +2991,9 @@
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -2480,49 +3034,80 @@
         ],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 11,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "32px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
+            "key": "36px|12px|14px|600",
+            "count": 4,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "34px|12px|12px|600",
-            "count": 1,
-            "sample": "a.w-full.flex"
+            "key": "28px|8px|12px|600",
+            "count": 3,
+            "types": [
+              "button"
+            ],
+            "sample": "#btn-period-daily"
           },
           {
-            "key": "38px|12px|12px|700",
+            "key": "28px|8px|12px|700",
             "count": 1,
-            "sample": "a.inline-flex.items-center"
-          },
-          {
-            "key": "36px|12px|12px|700",
-            "count": 1,
-            "sample": "a.inline-flex.items-center"
+            "types": [
+              "button"
+            ],
+            "sample": "#btn-period-monthly"
           }
         ],
+        "chipTabVariantCount": 3,
+        "chipTabVariants": [
+          {
+            "key": "36px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "role=tab",
+              "chip/tab"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "36px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "36px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "chip/tab"
+            ],
+            "sample": "#btnChartLine"
+          }
+        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "16px",
           "12px",
           "pill/full",
           "8px",
-          "24px",
-          "4px"
+          "24px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "4px",
-            "count": 14,
-            "sample": "span.font-display.tabular-nums"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [
           {
             "type": "row-height",
@@ -2545,17 +3130,9 @@
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -2596,29 +3173,37 @@
         ],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 6,
-        "rareBtnVariants": [
+        "btnVariantCount": 3,
+        "btnVariants": [
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "40px|12px|14px|600",
+            "count": 14,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-icon.w-10"
+          },
+          {
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
-          },
-          {
-            "key": "32px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
-          },
-          {
-            "key": "34px|12px|12px|600",
-            "count": 1,
-            "sample": "a.w-full.flex"
           },
           {
             "key": "36px|8px|12px|700",
             "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "button.py-2.px-4"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "16px",
           "12px",
@@ -2633,17 +3218,9 @@
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -2681,65 +3258,78 @@
           "960px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 14,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "32px|12px|12px|600",
-            "count": 2,
-            "sample": "button.w-full.flex"
-          },
-          {
-            "key": "28px|12px|12px|500",
-            "count": 2,
-            "sample": "a.min-h-10.inline-flex"
-          },
-          {
-            "key": "105px|0px|16px|400",
-            "count": 2,
-            "sample": "div.notification-row.group"
-          },
-          {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "34px|12px|12px|600",
+            "key": "22px|8px|12px|600",
+            "count": 10,
+            "types": [
+              "a"
+            ],
+            "sample": "a.relative.z-10"
+          },
+          {
+            "key": "32px|12px|12px|600",
             "count": 1,
-            "sample": "a.w-full.flex"
+            "types": [
+              "button"
+            ],
+            "sample": "button.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|8px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#tabScrollRightBtn"
           }
         ],
+        "chipTabVariantCount": 2,
+        "chipTabVariants": [
+          {
+            "key": "28px|12px|12px|600",
+            "count": 7,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "28px|12px|12px|600",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "16px",
           "12px",
           "pill/full",
-          "8px",
-          "6px"
+          "8px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "6px",
-            "count": 10,
-            "sample": "a.relative.z-10"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -2774,7 +3364,7 @@
         "primaryNavCount": 0,
         "primaryMainInitial": [
           {
-            "selector": "button.min-h-11.w-full",
+            "selector": "button.btn-md.w-full",
             "text": "Simpan Profil Admin"
           }
         ],
@@ -2782,34 +3372,54 @@
           "1152px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 8,
-        "rareBtnVariants": [
+        "btnVariantCount": 3,
+        "btnVariants": [
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "32px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
+            "key": "44px|12px|14px|600",
+            "count": 3,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-md.w-full"
           },
           {
-            "key": "34px|12px|12px|600",
+            "key": "36px|12px|14px|600",
             "count": 1,
-            "sample": "a.w-full.flex"
-          },
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          }
+        ],
+        "chipTabVariantCount": 2,
+        "chipTabVariants": [
           {
-            "key": "34px|12px|12px|700",
-            "count": 1,
-            "sample": "a.min-h-10.inline-flex"
+            "key": "36px|12px|12px|600",
+            "count": 4,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#tab-btn-usaha"
           },
           {
             "key": "36px|12px|12px|700",
             "count": 1,
+            "types": [
+              "role=tab"
+            ],
             "sample": "#tab-btn-akun"
           }
         ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "16px",
           "12px",
@@ -2823,17 +3433,9 @@
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -2871,7 +3473,7 @@
         "primaryNavCount": 0,
         "primaryMainInitial": [
           {
-            "selector": "button.min-h-11.w-full",
+            "selector": "button.btn-md.w-full",
             "text": "Simpan Identitas Usaha"
           }
         ],
@@ -2879,34 +3481,54 @@
           "1152px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 8,
-        "rareBtnVariants": [
+        "btnVariantCount": 3,
+        "btnVariants": [
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "32px|12px|12px|600",
+            "key": "36px|12px|14px|600",
             "count": 1,
-            "sample": "button.w-full.flex"
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "34px|12px|12px|600",
+            "key": "44px|12px|14px|600",
             "count": 1,
-            "sample": "a.w-full.flex"
-          },
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-md.w-full"
+          }
+        ],
+        "chipTabVariantCount": 2,
+        "chipTabVariants": [
           {
-            "key": "34px|12px|12px|700",
-            "count": 1,
-            "sample": "a.min-h-10.inline-flex"
+            "key": "36px|12px|12px|600",
+            "count": 4,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#tab-btn-akun"
           },
           {
             "key": "36px|12px|12px|700",
             "count": 1,
+            "types": [
+              "role=tab"
+            ],
             "sample": "#tab-btn-usaha"
           }
         ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "16px",
           "12px",
@@ -2920,17 +3542,9 @@
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -2968,34 +3582,54 @@
           "1152px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 8,
-        "rareBtnVariants": [
+        "btnVariantCount": 3,
+        "btnVariants": [
           {
-            "key": "40px|12px|14px|700",
-            "count": 2,
-            "sample": "button.min-h-11.w-full"
-          },
-          {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "32px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
+            "key": "44px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-md.w-full"
           },
           {
-            "key": "34px|12px|12px|600",
+            "key": "36px|12px|14px|600",
             "count": 1,
-            "sample": "a.w-full.flex"
-          },
-          {
-            "key": "34px|12px|12px|700",
-            "count": 1,
-            "sample": "a.min-h-10.inline-flex"
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           }
         ],
+        "chipTabVariantCount": 2,
+        "chipTabVariants": [
+          {
+            "key": "36px|12px|12px|600",
+            "count": 4,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#tab-btn-akun"
+          },
+          {
+            "key": "36px|12px|12px|700",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#tab-btn-beranda"
+          }
+        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "16px",
           "12px",
@@ -3009,17 +3643,9 @@
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -3064,7 +3690,7 @@
         "primaryNavCount": 0,
         "primaryMainInitial": [
           {
-            "selector": "button.min-h-11.w-full",
+            "selector": "button.btn-md.w-full",
             "text": "Simpan Pengaturan Operasional"
           }
         ],
@@ -3072,34 +3698,54 @@
           "1152px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 8,
-        "rareBtnVariants": [
+        "btnVariantCount": 3,
+        "btnVariants": [
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "32px|12px|12px|600",
+            "key": "36px|12px|14px|600",
             "count": 1,
-            "sample": "button.w-full.flex"
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "34px|12px|12px|600",
+            "key": "44px|12px|14px|600",
             "count": 1,
-            "sample": "a.w-full.flex"
-          },
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-md.w-full"
+          }
+        ],
+        "chipTabVariantCount": 2,
+        "chipTabVariants": [
           {
-            "key": "34px|12px|12px|700",
-            "count": 1,
-            "sample": "a.min-h-10.inline-flex"
+            "key": "36px|12px|12px|600",
+            "count": 4,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#tab-btn-akun"
           },
           {
             "key": "36px|12px|12px|700",
             "count": 1,
+            "types": [
+              "role=tab"
+            ],
             "sample": "#tab-btn-operasional"
           }
         ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "16px",
           "12px",
@@ -3113,17 +3759,9 @@
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -3161,7 +3799,7 @@
         "primaryNavCount": 0,
         "primaryMainInitial": [
           {
-            "selector": "button.min-h-11.w-full",
+            "selector": "button.btn-md.w-full",
             "text": "Simpan Konfigurasi Pembayaran"
           }
         ],
@@ -3169,34 +3807,54 @@
           "1152px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 8,
-        "rareBtnVariants": [
+        "btnVariantCount": 3,
+        "btnVariants": [
           {
-            "key": "40px|12px|14px|700",
-            "count": 2,
-            "sample": "button.min-h-11.w-full"
-          },
-          {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "32px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
+            "key": "44px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-md.w-full"
           },
           {
-            "key": "34px|12px|12px|600",
+            "key": "36px|12px|14px|600",
             "count": 1,
-            "sample": "a.w-full.flex"
-          },
-          {
-            "key": "34px|12px|12px|700",
-            "count": 1,
-            "sample": "a.min-h-10.inline-flex"
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           }
         ],
+        "chipTabVariantCount": 2,
+        "chipTabVariants": [
+          {
+            "key": "36px|12px|12px|600",
+            "count": 4,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#tab-btn-akun"
+          },
+          {
+            "key": "36px|12px|12px|700",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#tab-btn-pembayaran"
+          }
+        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "16px",
           "12px",
@@ -3210,17 +3868,9 @@
           {
             "selector": "a.flex.flex-col",
             "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "button.w-full.flex",
-            "detail": "32px vs median 44px (\"Keluar / Logout\")"
-          },
-          {
-            "selector": "a.w-full.flex",
-            "detail": "34px vs median 44px (\"Lihat Beranda Web\")"
           }
         ],
-        "navIssuesCount": 3,
+        "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -3255,7 +3905,7 @@
         "primaryNavCount": 1,
         "primaryMainInitial": [
           {
-            "selector": "a.flex-1.inline-flex",
+            "selector": "a.btn-lg.flex-1",
             "text": "Booking Sekarang"
           }
         ],
@@ -3265,34 +3915,54 @@
           "576px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 9,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "40px|9999px|14px|400",
+            "key": "44px|9999px|14px|600",
+            "count": 11,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 5,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.btn-icon.rounded-full"
+          },
+          {
+            "key": "52px|9999px|16px|600",
             "count": 2,
-            "sample": "button.w-10.h-10"
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-lg.flex-1"
           },
           {
-            "key": "40px|9999px|12px|700",
+            "key": "40px|12px|14px|600",
             "count": 1,
-            "sample": "a.min-h-[40px].inline-flex"
-          },
-          {
-            "key": "40px|12px|16px|400",
-            "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "#btnMobileMenuToggle"
-          },
-          {
-            "key": "42px|9999px|12px|700",
-            "count": 1,
-            "sample": "a.flex-1.inline-flex"
-          },
-          {
-            "key": "42px|9999px|12px|600",
-            "count": 1,
-            "sample": "a.flex-1.inline-flex"
           }
         ],
+        "chipTabVariantCount": 1,
+        "chipTabVariants": [
+          {
+            "key": "40px|0px|12px|600",
+            "count": 5,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "button.hero-indicator.min-w-[40px]"
+          }
+        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
@@ -3343,7 +4013,7 @@
         "primaryNavCount": 1,
         "primaryMainInitial": [
           {
-            "selector": "a.min-h-10.shrink-0",
+            "selector": "a.btn-md.shrink-0",
             "text": "Booking Sekarang"
           }
         ],
@@ -3351,12 +4021,100 @@
           "1280px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 6,
+        "btnVariants": [
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 6,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "52px|12px|16px|400",
+            "count": 4,
+            "types": [
+              "button"
+            ],
+            "sample": "button.gallery-thumb.w-full"
+          },
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "40px|9999px|12px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "chipTabVariantCount": 2,
+        "chipTabVariants": [
+          {
+            "key": "40px|9999px|12px|600",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "button.tab-btn.min-h-[40px]"
+          },
+          {
+            "key": "40px|9999px|12px|600",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "button.tab-btn.min-h-[40px]"
+          }
+        ],
         "rareBtnVariants": [
           {
-            "key": "40px|12px|16px|400",
+            "key": "40px|12px|14px|600",
             "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "40px|9999px|12px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
           }
         ],
         "radiusUsed": [
@@ -3412,7 +4170,7 @@
         "primaryNavCount": 1,
         "primaryMainInitial": [
           {
-            "selector": "a.min-h-10.shrink-0",
+            "selector": "a.btn-md.shrink-0",
             "text": "Booking Sekarang"
           }
         ],
@@ -3420,12 +4178,100 @@
           "1280px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 6,
+        "btnVariants": [
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 6,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "52px|12px|16px|400",
+            "count": 4,
+            "types": [
+              "button"
+            ],
+            "sample": "button.gallery-thumb.w-full"
+          },
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "40px|9999px|12px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "chipTabVariantCount": 2,
+        "chipTabVariants": [
+          {
+            "key": "40px|9999px|12px|600",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "button.tab-btn.min-h-[40px]"
+          },
+          {
+            "key": "40px|9999px|12px|600",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "button.tab-btn.min-h-[40px]"
+          }
+        ],
         "rareBtnVariants": [
           {
-            "key": "40px|12px|16px|400",
+            "key": "40px|12px|14px|600",
             "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "40px|9999px|12px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
           }
         ],
         "radiusUsed": [
@@ -3486,35 +4332,89 @@
           }
         ],
         "maxWidths": [
-          "1280px"
+          "1280px",
+          "351px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 12,
-        "rareBtnVariants": [
+        "btnVariantCount": 6,
+        "btnVariants": [
           {
-            "key": "40px|9999px|12px|700",
-            "count": 2,
-            "sample": "a.min-h-[40px].inline-flex"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 2,
+            "key": "40px|9999px|14px|600",
+            "count": 5,
+            "types": [
+              "button",
+              "a"
+            ],
             "sample": "#calPrevBtn"
           },
           {
-            "key": "60px|8px|16px|400",
-            "count": 2,
-            "sample": "button.po.sel"
+            "key": "44px|9999px|14px|600",
+            "count": 4,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "40px|12px|16px|400",
+            "key": "44px|9999px|20px|600",
+            "count": 4,
+            "types": [
+              "button"
+            ],
+            "sample": "#paxMinus"
+          },
+          {
+            "key": "40px|12px|14px|600",
             "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "#btnMobileMenuToggle"
           },
           {
-            "key": "40px|9999px|12px|600",
+            "key": "52px|9999px|16px|600",
             "count": 1,
-            "sample": "a.min-h-10.inline-flex"
+            "types": [
+              "button"
+            ],
+            "sample": "#submit"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.px-5.py-3"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "52px|9999px|16px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#submit"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.px-5.py-3"
           }
         ],
         "radiusUsed": [
@@ -3536,9 +4436,9 @@
         "orphanGrids": [
           {
             "selector": "#calGrid",
-            "items": 30,
+            "items": 33,
             "cols": 7,
-            "lastRow": 2
+            "lastRow": 5
           }
         ],
         "orphanGridsCount": 1,
@@ -3557,8 +4457,10 @@
           ]
         },
         "stickyLarge": [],
-        "stickyOverlaps": [],
-        "stickyCount": 0
+        "stickyOverlaps": [
+          "Pusat Bantuan"
+        ],
+        "stickyCount": 1
       },
       "h1Mismatch": false
     },
@@ -3581,35 +4483,89 @@
           }
         ],
         "maxWidths": [
-          "1280px"
+          "1280px",
+          "351px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 12,
-        "rareBtnVariants": [
+        "btnVariantCount": 6,
+        "btnVariants": [
           {
-            "key": "40px|9999px|12px|700",
-            "count": 2,
-            "sample": "a.min-h-[40px].inline-flex"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 2,
+            "key": "40px|9999px|14px|600",
+            "count": 5,
+            "types": [
+              "button",
+              "a"
+            ],
             "sample": "#calPrevBtn"
           },
           {
-            "key": "60px|8px|16px|400",
-            "count": 2,
-            "sample": "button.po.sel"
+            "key": "44px|9999px|14px|600",
+            "count": 4,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "40px|12px|16px|400",
+            "key": "44px|9999px|20px|600",
+            "count": 4,
+            "types": [
+              "button"
+            ],
+            "sample": "#paxMinus"
+          },
+          {
+            "key": "40px|12px|14px|600",
             "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "#btnMobileMenuToggle"
           },
           {
-            "key": "40px|9999px|12px|600",
+            "key": "52px|9999px|16px|600",
             "count": 1,
-            "sample": "a.min-h-10.inline-flex"
+            "types": [
+              "button"
+            ],
+            "sample": "#submit"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.px-5.py-3"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "52px|9999px|16px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#submit"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.px-5.py-3"
           }
         ],
         "radiusUsed": [
@@ -3631,9 +4587,9 @@
         "orphanGrids": [
           {
             "selector": "#calGrid",
-            "items": 30,
+            "items": 33,
             "cols": 7,
-            "lastRow": 2
+            "lastRow": 5
           }
         ],
         "orphanGridsCount": 1,
@@ -3652,8 +4608,10 @@
           ]
         },
         "stickyLarge": [],
-        "stickyOverlaps": [],
-        "stickyCount": 0
+        "stickyOverlaps": [
+          "Pusat Bantuan"
+        ],
+        "stickyCount": 1
       },
       "h1Mismatch": false
     },
@@ -3677,22 +4635,51 @@
         ],
         "alignmentIssues": [],
         "btnVariantCount": 4,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "72px|9999px|14px|700",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnGenerateBriVa"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
         "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
           "16px",
           "24px",
-          "8px",
-          "4px"
+          "8px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "4px",
-            "count": 2,
-            "sample": "span.text-xs.text-[#00529C]"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [],
@@ -3746,25 +4733,83 @@
         ],
         "alignmentIssues": [],
         "btnVariantCount": 5,
-        "rareBtnVariants": [
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
           {
             "key": "44px|9999px|12px|600",
             "count": 2,
+            "types": [
+              "button",
+              "a"
+            ],
             "sample": "#btnSaveMobile"
           },
           {
-            "key": "40px|9999px|12px|700",
+            "key": "44px|9999px|14px|600",
             "count": 1,
-            "sample": "a.min-h-[40px].inline-flex"
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "40px|12px|16px|400",
+            "key": "40px|12px|14px|600",
             "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "#btnMobileMenuToggle"
           },
           {
             "key": "44px|9999px|12px|700",
             "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.flex-[1.5].min-h-[44px]"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "44px|9999px|12px|600",
+            "count": 2,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "#btnSaveMobile"
+          },
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "44px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
             "sample": "a.flex-[1.5].min-h-[44px]"
           }
         ],
@@ -3823,8 +4868,85 @@
           "512px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 4,
-        "rareBtnVariants": [],
+        "btnVariantCount": 5,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|9999px|12px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|9999px|12px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
         "radiusUsed": [
           "12px",
           "pill/full",
@@ -3870,7 +4992,7 @@
         "primaryNavCount": 1,
         "primaryMainInitial": [
           {
-            "selector": "button.min-h-10.py-1.5",
+            "selector": "button.btn-sm.px-4",
             "text": "Cari"
           }
         ],
@@ -3878,7 +5000,44 @@
           "1280px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 3,
+        "btnVariantCount": 4,
+        "btnVariants": [
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "44px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-md.px-7"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
         "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
@@ -3933,6 +5092,34 @@
         ],
         "alignmentIssues": [],
         "btnVariantCount": 3,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
         "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
@@ -3989,6 +5176,34 @@
         ],
         "alignmentIssues": [],
         "btnVariantCount": 3,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
         "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
@@ -4049,29 +5264,38 @@
           "448px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
-        "rareBtnVariants": [
+        "btnVariantCount": 3,
+        "btnVariants": [
           {
-            "key": "40px|9999px|12px|700",
-            "count": 1,
-            "sample": "a.min-h-[40px].inline-flex"
+            "key": "40px|9999px|14px|600",
+            "count": 4,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.btn-icon.rounded-full"
           },
           {
-            "key": "40px|12px|16px|400",
+            "key": "44px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
             "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "#btnMobileMenuToggle"
-          },
-          {
-            "key": "44px|0px|16px|400",
-            "count": 1,
-            "sample": "button.min-w-11.min-h-11"
-          },
-          {
-            "key": "44px|9999px|12px|700",
-            "count": 1,
-            "sample": "#btnSubmitLogin"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
@@ -4129,32 +5353,86 @@
           "384px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 6,
-        "rareBtnVariants": [
+        "btnVariantCount": 5,
+        "btnVariants": [
           {
-            "key": "40px|8px|16px|400",
+            "key": "40px|9999px|14px|600",
+            "count": 4,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.btn-icon.rounded-full"
+          },
+          {
+            "key": "44px|9999px|14px|600",
             "count": 2,
-            "sample": "button.w-10.h-10"
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "40px|9999px|12px|700",
+            "key": "40px|12px|14px|600",
             "count": 1,
-            "sample": "a.min-h-[40px].inline-flex"
-          },
-          {
-            "key": "40px|12px|16px|400",
-            "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "#btnMobileMenuToggle"
           },
           {
-            "key": "44px|0px|16px|400",
+            "key": "40px|8px|16px|400",
             "count": 1,
-            "sample": "button.min-w-11.min-h-11"
+            "types": [
+              "button"
+            ],
+            "sample": "button.w-10.h-10"
           },
           {
-            "key": "44px|9999px|12px|700",
+            "key": "40px|8px|14px|600",
             "count": 1,
-            "sample": "#btnSubmitLogin"
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-icon.rounded-lg"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "40px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.w-10.h-10"
+          },
+          {
+            "key": "40px|8px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-icon.rounded-lg"
           }
         ],
         "radiusUsed": [
@@ -4216,29 +5494,45 @@
           "448px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "44px|0px|16px|400",
-            "count": 2,
-            "sample": "button.min-w-11.min-h-11"
+            "key": "40px|9999px|14px|600",
+            "count": 5,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.btn-icon.rounded-full"
           },
           {
-            "key": "40px|9999px|12px|700",
+            "key": "44px|9999px|14px|600",
             "count": 1,
-            "sample": "a.min-h-[40px].inline-flex"
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "40px|12px|16px|400",
+            "key": "40px|12px|14px|600",
             "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "#btnMobileMenuToggle"
           },
           {
             "key": "44px|9999px|12px|700",
             "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "button.w-full.py-3.5"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
@@ -4295,26 +5589,77 @@
           "672px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 7,
-        "rareBtnVariants": [
+        "btnVariantCount": 6,
+        "btnVariants": [
           {
-            "key": "40px|9999px|12px|600",
-            "count": 2,
-            "sample": "button.min-h-10.inline-flex"
+            "key": "44px|9999px|14px|600",
+            "count": 4,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 4,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
           },
           {
             "key": "40px|12px|14px|600",
-            "count": 2,
-            "sample": "button.btn-icon.w-10"
+            "count": 3,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
           },
           {
-            "key": "40px|12px|16px|400",
-            "count": 1,
-            "sample": "#btnMobileMenuToggle"
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "40px|9999px|12px|600",
+            "count": 2,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.min-h-10.inline-flex"
           },
           {
             "key": "40px|9999px|12px|500",
             "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "40px|9999px|12px|600",
+            "count": 2,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|9999px|12px|500",
+            "count": 1,
+            "types": [
+              "a"
+            ],
             "sample": "a.min-h-10.inline-flex"
           }
         ],
@@ -4378,23 +5723,45 @@
           "576px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 4,
+        "btnVariantCount": 3,
+        "btnVariants": [
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
         "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
-          "4px",
-          "24px",
           "8px",
+          "24px",
           "16px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "4px",
-            "count": 1,
-            "sample": "code.font-display.tabular-nums"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [],
@@ -4434,39 +5801,83 @@
         "primaryMainInitial": [],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 10,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "40px|8px|16px|400",
-            "count": 2,
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "44px|12px|14px|600",
-            "count": 2,
-            "sample": "#btnMetricRevenue"
-          },
-          {
-            "key": "40px|12px|14px|600",
-            "count": 2,
-            "sample": "#btnTypeLine"
-          },
-          {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "40px|12px|12px|600",
+            "key": "40px|12px|14px|600",
+            "count": 7,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|8px|16px|400",
             "count": 1,
-            "sample": "button.w-full.flex"
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
           }
         ],
+        "chipTabVariantCount": 4,
+        "chipTabVariants": [
+          {
+            "key": "44px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "chip/tab"
+            ],
+            "sample": "#btnMetricRevenue"
+          },
+          {
+            "key": "44px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "chip/tab"
+            ],
+            "sample": "#btnMetricBookings"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#btnTypeLine"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#btnTypeBar"
+          }
+        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
+          "12px",
           "8px",
-          "pill/full",
           "16px",
-          "12px"
+          "pill/full"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
@@ -4525,39 +5936,76 @@
           "190px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 9,
-        "rareBtnVariants": [
+        "btnVariantCount": 5,
+        "btnVariants": [
           {
-            "key": "40px|8px|16px|400",
-            "count": 2,
+            "key": "40px|12px|14px|600",
+            "count": 49,
+            "types": [
+              "button",
+              "a"
+            ],
             "sample": "#adminMenuOpen"
           },
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "40px|0px|12px|700",
+            "count": 15,
+            "types": [
+              "button"
+            ],
+            "sample": "button.min-h-10.font-display"
+          },
+          {
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "40px|12px|12px|600",
+            "key": "40px|8px|16px|400",
             "count": 1,
-            "sample": "button.w-full.flex"
-          },
-          {
-            "key": "42px|12px|12px|600",
-            "count": 1,
-            "sample": "a.w-full.flex"
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
           },
           {
             "key": "44px|12px|14px|600",
             "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-sm.flex-1"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
+          },
+          {
+            "key": "44px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "button.btn-sm.flex-1"
           }
         ],
         "radiusUsed": [
-          "8px",
-          "pill/full",
-          "16px",
           "12px",
+          "8px",
+          "16px",
+          "pill/full",
           "24px"
         ],
         "nonScaleRadii": [],
@@ -4621,49 +6069,88 @@
           "576px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 12,
-        "rareBtnVariants": [
+        "btnVariantCount": 6,
+        "btnVariants": [
           {
-            "key": "44px|12px|14px|600",
-            "count": 2,
-            "sample": "button.btn-sm.flex-1"
+            "key": "40px|12px|14px|600",
+            "count": 50,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "#adminMenuOpen"
           },
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "40px|0px|12px|700",
+            "count": 15,
+            "types": [
+              "button"
+            ],
+            "sample": "button.min-h-10.font-display"
+          },
+          {
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "40px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
+            "key": "44px|12px|14px|600",
+            "count": 4,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.btn-sm.flex-1"
           },
           {
-            "key": "42px|12px|12px|600",
-            "count": 1,
-            "sample": "a.w-full.flex"
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
           },
           {
-            "key": "40px|12px|14px|500",
+            "key": "40px|8px|12px|400",
             "count": 1,
-            "sample": "a.min-h-10.min-w-10"
+            "types": [
+              "button"
+            ],
+            "sample": "button.w-10.h-10"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 2,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
+          },
+          {
+            "key": "40px|8px|12px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.w-10.h-10"
           }
         ],
         "radiusUsed": [
-          "8px",
-          "pill/full",
-          "16px",
           "12px",
-          "24px",
-          "6px"
+          "8px",
+          "16px",
+          "pill/full",
+          "24px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "6px",
-            "count": 1,
-            "sample": "span.px-2.py-0.5"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [
@@ -4731,34 +6218,68 @@
           "512px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 9,
-        "rareBtnVariants": [
+        "btnVariantCount": 5,
+        "btnVariants": [
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "40px|12px|14px|600",
+            "count": 50,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|0px|12px|700",
+            "count": 15,
+            "types": [
+              "button"
+            ],
+            "sample": "button.min-h-10.font-display"
+          },
+          {
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "40px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
+            "key": "44px|12px|14px|600",
+            "count": 3,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-sm.flex-1"
           },
           {
-            "key": "42px|12px|12px|600",
+            "key": "40px|8px|16px|400",
             "count": 1,
-            "sample": "a.w-full.flex"
-          },
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
           {
-            "key": "40px|12px|14px|500",
+            "key": "40px|8px|16px|400",
             "count": 1,
-            "sample": "a.min-h-10.min-w-10"
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
           }
         ],
         "radiusUsed": [
-          "8px",
-          "pill/full",
-          "16px",
           "12px",
+          "8px",
+          "16px",
+          "pill/full",
           "24px"
         ],
         "nonScaleRadii": [],
@@ -4826,39 +6347,108 @@
           "384px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 11,
-        "rareBtnVariants": [
+        "btnVariantCount": 7,
+        "btnVariants": [
           {
-            "key": "40px|8px|16px|400",
-            "count": 2,
+            "key": "40px|12px|14px|600",
+            "count": 49,
+            "types": [
+              "button",
+              "a"
+            ],
             "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|0px|12px|700",
+            "count": 15,
+            "types": [
+              "button"
+            ],
+            "sample": "button.min-h-10.font-display"
+          },
+          {
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.h-11.min-h-11"
           },
           {
             "key": "44px|12px|14px|600",
             "count": 2,
+            "types": [
+              "button"
+            ],
             "sample": "button.btn-sm.flex-1"
           },
           {
-            "key": "44px|12px|12px|800",
+            "key": "40px|8px|16px|400",
             "count": 1,
-            "sample": "a.h-11.min-h-11"
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
           },
           {
-            "key": "40px|12px|12px|600",
+            "key": "32px|9999px|16px|400",
             "count": 1,
-            "sample": "button.w-full.flex"
+            "types": [
+              "button"
+            ],
+            "sample": "button.absolute.top-4"
           },
           {
-            "key": "42px|12px|12px|600",
+            "key": "52px|12px|12px|700",
             "count": 1,
-            "sample": "a.w-full.flex"
+            "types": [
+              "button"
+            ],
+            "sample": "#btnConfirmSubmit"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "44px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-sm.flex-1"
+          },
+          {
+            "key": "40px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
+          },
+          {
+            "key": "32px|9999px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.absolute.top-4"
+          },
+          {
+            "key": "52px|12px|12px|700",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnConfirmSubmit"
           }
         ],
         "radiusUsed": [
-          "8px",
-          "pill/full",
-          "16px",
           "12px",
+          "8px",
+          "16px",
+          "pill/full",
           "24px"
         ],
         "nonScaleRadii": [],
@@ -4925,49 +6515,119 @@
           "384px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 9,
-        "rareBtnVariants": [
+        "btnVariantCount": 7,
+        "btnVariants": [
           {
-            "key": "40px|8px|16px|400",
-            "count": 2,
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "40px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
+            "key": "44px|12px|14px|600",
+            "count": 4,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "42px|12px|12px|600",
+            "key": "40px|12px|14px|600",
             "count": 1,
-            "sample": "a.w-full.flex"
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
           },
           {
             "key": "52px|12px|12px|700",
             "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "button.inline-flex.items-center"
+          },
+          {
+            "key": "40px|0px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.w-10.h-10"
+          },
+          {
+            "key": "44px|8px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
+          },
+          {
+            "key": "52px|12px|12px|700",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.inline-flex.items-center"
+          },
+          {
+            "key": "40px|0px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.w-10.h-10"
+          },
+          {
+            "key": "44px|8px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           }
         ],
         "radiusUsed": [
-          "8px",
-          "pill/full",
-          "16px",
           "12px",
-          "24px",
-          "6px"
+          "8px",
+          "16px",
+          "pill/full",
+          "24px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "6px",
-            "count": 1,
-            "sample": "span.inline-flex.items-center"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [
@@ -5028,28 +6688,90 @@
         ],
         "alignmentIssues": [],
         "btnVariantCount": 5,
-        "rareBtnVariants": [
+        "btnVariants": [
           {
-            "key": "40px|8px|16px|400",
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.h-11.min-h-11"
+          },
+          {
+            "key": "40px|12px|12px|600",
             "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "#adminMenuOpen"
           },
           {
-            "key": "42px|12px|12px|600",
+            "key": "40px|8px|16px|400",
             "count": 1,
-            "sample": "a.w-full.flex"
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
           },
           {
             "key": "48px|12px|14px|900",
             "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.w-full.flex"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "40px|12px|12px|600",
+            "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
+          },
+          {
+            "key": "48px|12px|14px|900",
+            "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "button.w-full.flex"
           }
         ],
         "radiusUsed": [
+          "12px",
           "8px",
-          "pill/full",
           "16px",
-          "12px"
+          "pill/full"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
@@ -5099,58 +6821,88 @@
       "url": "/admin/armada",
       "viewport": "mobile",
       "structure": {
-        "maxCardDepth": 2,
-        "nestedCardsOver2": [],
-        "nestedCardsCount": 0,
+        "maxCardDepth": 3,
+        "nestedCardsOver2": [
+          {
+            "depth": 3,
+            "selector": "div.flex.items-center",
+            "chain": "div.bg-white.rounded-2xl > div.bg-[#F8FAF9].rounded-3xl > div.flex.items-center"
+          },
+          {
+            "depth": 3,
+            "selector": "div.flex.items-center",
+            "chain": "div.bg-white.rounded-2xl > div.bg-[#F8FAF9].rounded-3xl > div.flex.items-center"
+          },
+          {
+            "depth": 3,
+            "selector": "div.flex.items-center",
+            "chain": "div.bg-white.rounded-2xl > div.bg-[#F8FAF9].rounded-3xl > div.flex.items-center"
+          },
+          {
+            "depth": 3,
+            "selector": "div.flex.items-center",
+            "chain": "div.bg-white.rounded-2xl > div.bg-[#F8FAF9].rounded-3xl > div.flex.items-center"
+          },
+          {
+            "depth": 3,
+            "selector": "div.flex.items-center",
+            "chain": "div.bg-white.rounded-2xl > div.bg-[#F8FAF9].rounded-3xl > div.flex.items-center"
+          }
+        ],
+        "nestedCardsCount": 22,
         "primaryMainInitialCount": 0,
         "primaryMainTotalCount": 0,
         "primaryNavCount": 1,
         "primaryMainInitial": [],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 9,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "40px|8px|16px|400",
-            "count": 2,
+            "key": "40px|12px|14px|600",
+            "count": 47,
+            "types": [
+              "button"
+            ],
             "sample": "#adminMenuOpen"
           },
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "40px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
-          },
-          {
-            "key": "42px|12px|12px|600",
-            "count": 1,
-            "sample": "a.w-full.flex"
-          },
-          {
             "key": "44px|12px|14px|600",
-            "count": 1,
+            "count": 2,
+            "types": [
+              "button"
+            ],
             "sample": "button.btn-sm.inline-flex"
-          }
-        ],
-        "radiusUsed": [
-          "8px",
-          "pill/full",
-          "16px",
-          "12px",
-          "24px",
-          "4px"
-        ],
-        "nonScaleRadii": [
+          },
           {
-            "radius": "4px",
-            "count": 22,
-            "sample": "div.flex.items-center"
+            "key": "40px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "8px",
+          "16px",
+          "pill/full",
+          "24px"
+        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [
@@ -5209,39 +6961,76 @@
           "448px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 8,
-        "rareBtnVariants": [
+        "btnVariantCount": 5,
+        "btnVariants": [
           {
-            "key": "40px|8px|16px|400",
-            "count": 2,
+            "key": "40px|12px|14px|600",
+            "count": 16,
+            "types": [
+              "button",
+              "a"
+            ],
             "sample": "#adminMenuOpen"
           },
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "40px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
+            "key": "40px|9999px|12px|700",
+            "count": 5,
+            "types": [
+              "button"
+            ],
+            "sample": "button.min-h-10.inline-flex"
           },
           {
-            "key": "42px|12px|12px|600",
+            "key": "40px|8px|16px|400",
             "count": 1,
-            "sample": "a.w-full.flex"
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
           },
           {
             "key": "40px|12px|12px|700",
             "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.min-h-10.inline-flex"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
+          },
+          {
+            "key": "40px|12px|12px|700",
+            "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "button.min-h-10.inline-flex"
           }
         ],
         "radiusUsed": [
-          "8px",
-          "pill/full",
-          "16px",
           "12px",
+          "8px",
+          "16px",
+          "pill/full",
           "24px"
         ],
         "nonScaleRadii": [],
@@ -5304,39 +7093,75 @@
         "primaryMainInitial": [],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 8,
-        "rareBtnVariants": [
+        "btnVariantCount": 5,
+        "btnVariants": [
           {
-            "key": "40px|8px|16px|400",
-            "count": 2,
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "40px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
+            "key": "40px|12px|14px|600",
+            "count": 9,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuOpen"
           },
           {
-            "key": "42px|12px|12px|600",
+            "key": "40px|9999px|12px|700",
+            "count": 4,
+            "types": [
+              "button"
+            ],
+            "sample": "button.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|8px|16px|400",
             "count": 1,
-            "sample": "a.w-full.flex"
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
           },
           {
             "key": "44px|12px|14px|600",
             "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-sm.inline-flex"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "40px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
+          },
+          {
+            "key": "44px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "button.btn-sm.inline-flex"
           }
         ],
         "radiusUsed": [
-          "8px",
-          "pill/full",
-          "16px",
           "12px",
+          "8px",
+          "16px",
+          "pill/full",
           "24px"
         ],
         "nonScaleRadii": [],
@@ -5393,44 +7218,54 @@
         "primaryMainInitial": [],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 7,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "40px|8px|16px|400",
-            "count": 2,
+            "key": "40px|12px|14px|600",
+            "count": 25,
+            "types": [
+              "button"
+            ],
             "sample": "#adminMenuOpen"
           },
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "40px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
+            "key": "44px|12px|14px|600",
+            "count": 3,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "42px|12px|12px|600",
+            "key": "40px|8px|16px|400",
             "count": 1,
-            "sample": "a.w-full.flex"
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
-          "8px",
-          "pill/full",
-          "16px",
           "12px",
-          "24px",
-          "4px"
+          "8px",
+          "16px",
+          "pill/full",
+          "24px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "4px",
-            "count": 8,
-            "sample": "span.px-1.5.py-0.2"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [
@@ -5486,49 +7321,72 @@
         ],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 9,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "40px|8px|16px|400",
-            "count": 2,
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "40px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
+            "key": "44px|12px|14px|600",
+            "count": 3,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "42px|12px|12px|600",
-            "count": 1,
-            "sample": "a.w-full.flex"
+            "key": "40px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "#adminMenuOpen"
           },
           {
-            "key": "48px|12px|12px|700",
+            "key": "40px|8px|16px|400",
             "count": 1,
-            "sample": "a.inline-flex.items-center"
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
           }
         ],
+        "chipTabVariantCount": 2,
+        "chipTabVariants": [
+          {
+            "key": "44px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "44px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          }
+        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
-          "8px",
-          "pill/full",
-          "16px",
           "12px",
-          "24px",
-          "6px"
+          "8px",
+          "16px",
+          "pill/full",
+          "24px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "6px",
-            "count": 30,
-            "sample": "span.w-5.h-5"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [
@@ -5587,49 +7445,121 @@
         ],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 12,
-        "rareBtnVariants": [
+        "btnVariantCount": 6,
+        "btnVariants": [
           {
-            "key": "40px|8px|16px|400",
-            "count": 2,
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "40px|12px|12px|600",
-            "count": 1,
-            "sample": "button.w-full.flex"
+            "key": "44px|12px|14px|600",
+            "count": 4,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "42px|12px|12px|600",
-            "count": 1,
-            "sample": "a.w-full.flex"
+            "key": "44px|8px|12px|600",
+            "count": 3,
+            "types": [
+              "button"
+            ],
+            "sample": "#btn-period-daily"
           },
           {
-            "key": "50px|12px|12px|700",
+            "key": "40px|12px|14px|600",
             "count": 1,
-            "sample": "a.inline-flex.items-center"
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
+          },
+          {
+            "key": "44px|8px|12px|700",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btn-period-monthly"
+          }
+        ],
+        "chipTabVariantCount": 3,
+        "chipTabVariants": [
+          {
+            "key": "44px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "role=tab",
+              "chip/tab"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "44px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "44px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "chip/tab"
+            ],
+            "sample": "#btnChartLine"
+          }
+        ],
+        "rareBtnVariants": [
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
+          },
+          {
+            "key": "44px|8px|12px|700",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btn-period-monthly"
           }
         ],
         "radiusUsed": [
-          "8px",
-          "pill/full",
-          "16px",
           "12px",
-          "24px",
-          "6px"
+          "8px",
+          "16px",
+          "pill/full",
+          "24px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "6px",
-            "count": 14,
-            "sample": "span.font-display.tabular-nums"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [
           {
             "type": "row-height",
@@ -5709,39 +7639,50 @@
         ],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 7,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "40px|8px|16px|400",
-            "count": 2,
+            "key": "40px|12px|14px|600",
+            "count": 15,
+            "types": [
+              "button"
+            ],
             "sample": "#adminMenuOpen"
           },
           {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "40px|12px|12px|600",
+            "key": "40px|8px|16px|400",
             "count": 1,
-            "sample": "button.w-full.flex"
-          },
-          {
-            "key": "42px|12px|12px|600",
-            "count": 1,
-            "sample": "a.w-full.flex"
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
           },
           {
             "key": "32px|8px|12px|700",
             "count": 1,
+            "types": [
+              "button"
+            ],
             "sample": "button.py-2.px-4"
           }
         ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
         "radiusUsed": [
-          "8px",
-          "pill/full",
-          "16px",
           "12px",
+          "8px",
+          "16px",
+          "pill/full",
           "24px"
         ],
         "nonScaleRadii": [],
@@ -5816,48 +7757,126 @@
           "960px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 22,
-        "rareBtnVariants": [
+        "btnVariantCount": 7,
+        "btnVariants": [
           {
-            "key": "40px|12px|12px|500",
-            "count": 2,
-            "sample": "a.min-h-10.inline-flex"
-          },
-          {
-            "key": "117px|0px|16px|400",
-            "count": 2,
-            "sample": "div.notification-row.group"
-          },
-          {
-            "key": "151px|0px|16px|400",
-            "count": 2,
-            "sample": "div.notification-row.group"
-          },
-          {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "42px|12px|12px|600",
+            "key": "22px|8px|12px|600",
+            "count": 10,
+            "types": [
+              "a"
+            ],
+            "sample": "a.relative.z-10"
+          },
+          {
+            "key": "40px|8px|12px|600",
+            "count": 9,
+            "types": [
+              "button"
+            ],
+            "sample": "button.mark-read-btn.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
             "count": 1,
-            "sample": "a.w-full.flex"
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
+          },
+          {
+            "key": "40px|12px|12px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|8px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#tabScrollRightBtn"
+          }
+        ],
+        "chipTabVariantCount": 2,
+        "chipTabVariants": [
+          {
+            "key": "40px|12px|12px|600",
+            "count": 7,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|12px|12px|600",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "rareBtnVariants": [
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
+          },
+          {
+            "key": "40px|12px|12px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|8px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#tabScrollRightBtn"
           }
         ],
         "radiusUsed": [
-          "8px",
-          "pill/full",
-          "16px",
           "12px",
-          "6px"
+          "8px",
+          "16px",
+          "pill/full"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "6px",
-            "count": 10,
-            "sample": "a.relative.z-10"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [
@@ -5910,7 +7929,7 @@
         "primaryNavCount": 0,
         "primaryMainInitial": [
           {
-            "selector": "button.min-h-11.w-full",
+            "selector": "button.btn-md.w-full",
             "text": "Simpan Profil Admin"
           }
         ],
@@ -5918,34 +7937,68 @@
           "1152px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 7,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "40px|8px|16px|400",
-            "count": 2,
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|12px|12px|700",
-            "count": 2,
-            "sample": "a.min-h-10.inline-flex"
-          },
-          {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "42px|12px|12px|600",
+            "key": "44px|12px|14px|600",
+            "count": 4,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
             "count": 1,
-            "sample": "a.w-full.flex"
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
           }
         ],
+        "chipTabVariantCount": 2,
+        "chipTabVariants": [
+          {
+            "key": "40px|12px|12px|600",
+            "count": 4,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#tab-btn-usaha"
+          },
+          {
+            "key": "40px|12px|12px|700",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#tab-btn-akun"
+          }
+        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
+          "12px",
           "8px",
-          "pill/full",
           "16px",
-          "12px"
+          "pill/full"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
@@ -5981,7 +8034,7 @@
           },
           {
             "selector": "header.bg-white.border-b",
-            "heightPct": 22
+            "heightPct": 23
           }
         ],
         "stickyOverlaps": [],
@@ -6006,39 +8059,68 @@
           "1152px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 7,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "40px|8px|16px|400",
-            "count": 2,
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|12px|12px|700",
-            "count": 2,
-            "sample": "a.min-h-10.inline-flex"
-          },
-          {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "42px|12px|12px|600",
-            "count": 1,
-            "sample": "a.w-full.flex"
+            "key": "44px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "44px|12px|12px|700",
+            "key": "40px|12px|14px|600",
             "count": 1,
-            "sample": "button.min-h-11.w-full"
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
           }
         ],
+        "chipTabVariantCount": 2,
+        "chipTabVariants": [
+          {
+            "key": "40px|12px|12px|600",
+            "count": 4,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#tab-btn-akun"
+          },
+          {
+            "key": "40px|12px|12px|700",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#tab-btn-usaha"
+          }
+        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
+          "12px",
           "8px",
-          "pill/full",
           "16px",
-          "12px"
+          "pill/full"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
@@ -6071,7 +8153,7 @@
           },
           {
             "selector": "header.bg-white.border-b",
-            "heightPct": 22
+            "heightPct": 23
           }
         ],
         "stickyOverlaps": [],
@@ -6096,39 +8178,68 @@
           "1152px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 7,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "40px|8px|16px|400",
-            "count": 2,
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|12px|12px|700",
-            "count": 2,
-            "sample": "a.min-h-10.inline-flex"
-          },
-          {
-            "key": "44px|12px|12px|700",
-            "count": 2,
-            "sample": "button.min-h-11.w-full"
-          },
-          {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "42px|12px|12px|600",
+            "key": "44px|12px|14px|600",
+            "count": 3,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
             "count": 1,
-            "sample": "a.w-full.flex"
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
           }
         ],
+        "chipTabVariantCount": 2,
+        "chipTabVariants": [
+          {
+            "key": "40px|12px|12px|600",
+            "count": 4,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#tab-btn-akun"
+          },
+          {
+            "key": "40px|12px|12px|700",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#tab-btn-beranda"
+          }
+        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
+          "12px",
           "8px",
-          "pill/full",
           "16px",
-          "12px"
+          "pill/full"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
@@ -6164,7 +8275,7 @@
           },
           {
             "selector": "header.bg-white.border-b",
-            "heightPct": 22
+            "heightPct": 23
           }
         ],
         "stickyOverlaps": [],
@@ -6186,7 +8297,7 @@
         "primaryNavCount": 0,
         "primaryMainInitial": [
           {
-            "selector": "button.min-h-11.w-full",
+            "selector": "button.btn-md.w-full",
             "text": "Simpan Pengaturan Operasional"
           }
         ],
@@ -6194,39 +8305,68 @@
           "1152px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 7,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "40px|8px|16px|400",
-            "count": 2,
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|12px|12px|700",
-            "count": 2,
-            "sample": "a.min-h-10.inline-flex"
-          },
-          {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "42px|12px|12px|600",
-            "count": 1,
-            "sample": "a.w-full.flex"
+            "key": "44px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "44px|12px|12px|700",
+            "key": "40px|12px|14px|600",
             "count": 1,
-            "sample": "button.min-h-11.w-full"
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
           }
         ],
+        "chipTabVariantCount": 2,
+        "chipTabVariants": [
+          {
+            "key": "40px|12px|12px|600",
+            "count": 4,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#tab-btn-akun"
+          },
+          {
+            "key": "40px|12px|12px|700",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#tab-btn-operasional"
+          }
+        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
+          "12px",
           "8px",
-          "pill/full",
           "16px",
-          "12px"
+          "pill/full"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
@@ -6262,7 +8402,7 @@
           },
           {
             "selector": "header.bg-white.border-b",
-            "heightPct": 22
+            "heightPct": 23
           }
         ],
         "stickyOverlaps": [],
@@ -6284,7 +8424,7 @@
         "primaryNavCount": 0,
         "primaryMainInitial": [
           {
-            "selector": "button.min-h-11.w-full",
+            "selector": "button.btn-md.w-full",
             "text": "Simpan Konfigurasi Pembayaran"
           }
         ],
@@ -6292,39 +8432,68 @@
           "1152px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 7,
-        "rareBtnVariants": [
+        "btnVariantCount": 4,
+        "btnVariants": [
           {
-            "key": "40px|8px|16px|400",
-            "count": 2,
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|12px|12px|700",
-            "count": 2,
-            "sample": "a.min-h-10.inline-flex"
-          },
-          {
-            "key": "44px|12px|12px|700",
-            "count": 2,
-            "sample": "button.min-h-11.w-full"
-          },
-          {
-            "key": "44px|12px|12px|800",
-            "count": 1,
+            "key": "44px|12px|12px|600",
+            "count": 13,
+            "types": [
+              "a",
+              "button"
+            ],
             "sample": "a.h-11.min-h-11"
           },
           {
-            "key": "42px|12px|12px|600",
+            "key": "44px|12px|14px|600",
+            "count": 3,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
             "count": 1,
-            "sample": "a.w-full.flex"
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuOpen"
+          },
+          {
+            "key": "40px|8px|16px|400",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#adminMenuClose"
           }
         ],
+        "chipTabVariantCount": 2,
+        "chipTabVariants": [
+          {
+            "key": "40px|12px|12px|600",
+            "count": 4,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#tab-btn-akun"
+          },
+          {
+            "key": "40px|12px|12px|700",
+            "count": 1,
+            "types": [
+              "role=tab"
+            ],
+            "sample": "#tab-btn-pembayaran"
+          }
+        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
+          "12px",
           "8px",
-          "pill/full",
           "16px",
-          "12px"
+          "pill/full"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
@@ -6357,7 +8526,7 @@
           },
           {
             "selector": "header.bg-white.border-b",
-            "heightPct": 22
+            "heightPct": 23
           }
         ],
         "stickyOverlaps": [],

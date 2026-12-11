@@ -1,12 +1,12 @@
 # Laporan Audit UI Otomatis — Jeep Wukirsari
 
-Dihasilkan: 2026-11-29T13:10:40.401Z | Total halaman × viewport: **72**
+Dihasilkan: 2026-12-05T05:44:21.453Z | Total halaman × viewport: **72**
 
 ## Perubahan sejak baseline
 - **Temuan BARU**: 0
-- **Temuan TERSELESAIKAN**: 66
-- **Temuan Tetap**: 152
-- Contoh selesai: `desktop:17-admin-bookings|color|color:#115E59`, `desktop:17-admin-bookings|color|backgroundColor:#CCFBF1`, `desktop:18-admin-bookings-modal-detail|axe:heading-order|.space-y-5.overflow-y-auto.p-6 > div:nth-child(1) > h4`
+- **Temuan TERSELESAIKAN**: 7
+- **Temuan Tetap**: 145
+- Contoh selesai: `desktop:23-admin-armada|color|borderTopColor:#FCD34D`, `mobile:18-admin-bookings-modal-detail|touch|#btnQuickWa`, `mobile:23-admin-armada|touch|#quotaPrev`
 
 ## Ringkasan per Halaman
 | Halaman | VP | HTTP/Net | Ovfl | Img | <12px | Kontras | Axe | Touch | Font | Warna | Char | H1/Lvl | Empty |
@@ -34,7 +34,7 @@ Dihasilkan: 2026-11-29T13:10:40.401Z | Total halaman × viewport: **72**
 | `20-admin-bookings-modal-confirm` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | `21-admin-scanner` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `22-admin-ticket-scan` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `23-admin-armada` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
+| `23-admin-armada` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `24-admin-packages` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `25-admin-schedules` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `26-admin-expenses` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 |
@@ -65,17 +65,17 @@ Dihasilkan: 2026-11-29T13:10:40.401Z | Total halaman × viewport: **72**
 | `15-user-cek-tiket` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `16-admin-dashboard` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
 | `17-admin-bookings` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
-| `18-admin-bookings-modal-detail` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 5 | 0 | 0 | 0 |
+| `18-admin-bookings-modal-detail` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 5 | 0 | 0 | 0 |
 | `19-admin-bookings-modal-assign` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | `20-admin-bookings-modal-confirm` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 4 | 0 | 0 | 0 |
 | `21-admin-scanner` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `22-admin-ticket-scan` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `23-admin-armada` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 3 | 0 | 0 | 0 |
+| `23-admin-armada` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `24-admin-packages` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `25-admin-schedules` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `26-admin-expenses` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 |
 | `27-admin-reports-penjualan` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `28-admin-reports-laba-rugi` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 5 | 0 | 0 | 0 |
+| `28-admin-reports-laba-rugi` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
 | `29-admin-reviews` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 2 | 0 | 0 | 0 |
 | `30-admin-notifications` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | `31-admin-settings-akun` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
@@ -85,12 +85,11 @@ Dihasilkan: 2026-11-29T13:10:40.401Z | Total halaman × viewport: **72**
 | `35-admin-settings-pembayaran` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 
 ## Detail Temuan Non-Nol (Maks. 5 Contoh per Kategori)
-### 7. Target Sentuh Mobile (< 40x40px) (9 temuan sampel/grup)
-- `mobile/18-admin-bookings-modal-detail` `#btnQuickWa` (85x24) "WhatsApp"
+### 7. Target Sentuh Mobile (< 40x40px) (4 temuan sampel/grup)
 - `mobile/18-admin-bookings-modal-detail` `a.font-semibold.text-emerald-700` (103x32) "Buka Rute Basecamp"
 - `mobile/20-admin-bookings-modal-confirm` `button.absolute.top-4` (32x32) "Tutup"
-- `mobile/23-admin-armada` `#quotaPrev` (30x40) "Tanggal Sebelumnya"
-- `mobile/23-admin-armada` `#quotaNext` (30x40) "Tanggal Berikutnya"
+- `mobile/29-admin-reviews` `button.py-2.px-4` (76x32) "Cari"
+- `mobile/33-admin-settings-beranda` `input.rounded.text-rose-700` (13x13) "reset gallery 1"
 ### 9. Warna di Luar Token (Top Pemakaian) (81 temuan sampel/grup)
 - `desktop/01-home` color `#3D6B49` (66x, cth: `svg`)
 - `desktop/01-home` borderTopColor `#DCE6DE` (3x, cth: `div.flex.items-center`)
@@ -111,7 +110,6 @@ Dihasilkan: 2026-11-29T13:10:40.401Z | Total halaman × viewport: **72**
 - `#00529C` [lainnya]: **10x** di 2 halaman — `div.w-11.h-11`, `span.text-xs.text-[#00529C]`, `#tabBtnBri`
 - `#115E59` [lainnya]: **8x** di 4 halaman — `span.px-2.5.py-1`, `div.w-8.h-8`
 - `#DCE6DE` [lainnya]: **6x** di 2 halaman — `div.flex.items-center`
-- `#FCD34D` [lainnya]: **6x** di 4 halaman — `div.p-4.rounded-2xl`, `span.px-2.5.py-0.5`
 - `#3730A3` [lainnya]: **6x** di 2 halaman — `div.w-11.h-11`
 - `#4C0519` [lainnya]: **6x** di 4 halaman — `tr.bg-rose-100/70.font-black`, `h3.font-bold.text-rose-950`
 - `#2563EB` [lainnya]: **4x** di 2 halaman — `div.bg-blue-600`
@@ -132,16 +130,12 @@ Dihasilkan: 2026-11-29T13:10:40.401Z | Total halaman × viewport: **72**
 - `#A5F3FC` [lainnya]: **2x** di 2 halaman — `span.px-2.5.py-1`
 - `#F0FDFA` [lainnya]: **2x** di 2 halaman — `span.px-2.5.py-1`
 - `#99F6E4` [lainnya]: **2x** di 2 halaman — `span.px-2.5.py-1`
+- `#FCD34D` [lainnya]: **2x** di 2 halaman — `span.px-2.5.py-0.5`
 - `#CCFBF1` [lainnya]: **2x** di 2 halaman — `div.w-8.h-8`
 ### c. Axe Semua Halaman (per Rule ID)
 - 0 pelanggaran axe di seluruh halaman.
 ### d. Target Sentuh Mobile < 40x40px (Top 10 Kelompok)
-- `#btnQuickWa`: **1x** (rata-rata 85x24px)
 - `a.font-semibold.text-emerald-700`: **1x** (rata-rata 103x32px)
 - `button.absolute.top-4`: **1x** (rata-rata 32x32px)
-- `#quotaPrev`: **1x** (rata-rata 30x40px)
-- `#quotaNext`: **1x** (rata-rata 30x40px)
-- `#btnChartBar`: **1x** (rata-rata 40x24px)
-- `#btnChartLine`: **1x** (rata-rata 44x24px)
 - `button.py-2.px-4`: **1x** (rata-rata 76x32px)
 - `input.rounded.text-rose-700`: **1x** (rata-rata 13x13px)

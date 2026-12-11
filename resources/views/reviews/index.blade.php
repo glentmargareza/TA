@@ -93,7 +93,7 @@
             <!-- Slot Aksi & CTA Tulis Ulasan -->
             <x-slot:actions>
                 <div class="flex items-center gap-2 ml-auto w-full sm:w-auto justify-between sm:justify-end">
-                    <button type="submit" class="min-h-10 sm:min-h-0 py-1.5 px-3.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <button type="submit" class="btn-sm px-4 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                         <x-icon name="search" class="w-3.5 h-3.5 shrink-0" />
                         <span>Cari</span>
                     </button>
@@ -103,19 +103,19 @@
                     @endphp
                     <a href="{{ route('reviews.index') }}"
                        data-role="clear-filter"
-                       class="min-h-10 sm:min-h-0 py-1.5 px-3 rounded-full border border-wukirsari-border bg-white hover:bg-rose-50 text-merapiText-secondary hover:text-rose-700 text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-2xs {{ $isFiltered ? '' : 'hidden' }}"
+                       class="btn-sm px-4 rounded-full border border-wukirsari-border bg-white hover:bg-rose-50 text-merapiText-secondary hover:text-rose-700 transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-2xs {{ $isFiltered ? '' : 'hidden' }}"
                        title="Reset filter pencarian">
                         <x-icon name="x-mark" class="w-3.5 h-3.5 shrink-0" />
                         <span>Reset</span>
                     </a>
 
                     @auth
-                    <button type="button" onclick="openCreateReviewModal()" class="min-h-10 sm:min-h-0 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold shadow-xs shadow-wukirsari-primary/20 transition-all cursor-pointer whitespace-nowrap">
+                    <button type="button" onclick="openCreateReviewModal()" class="btn-sm w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-xs shadow-wukirsari-primary/20 transition-all cursor-pointer whitespace-nowrap">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                         <span>Tulis Ulasan Saya</span>
                     </button>
                     @else
-                    <a href="{{ route('login', ['redirect' => route('reviews.index', ['action' => 'write'])]) }}" class="min-h-10 sm:min-h-0 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-wukirsari-primary text-wukirsari-primary hover:bg-wukirsari-sage text-xs font-bold transition-all whitespace-nowrap">
+                    <a href="{{ route('login', ['redirect' => route('reviews.index', ['action' => 'write'])]) }}" class="btn-sm w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 rounded-full border border-wukirsari-primary text-wukirsari-primary hover:bg-wukirsari-sage transition-all whitespace-nowrap">
                         <span>Masuk untuk Tulis Ulasan</span>
                     </a>
                     @endauth
@@ -237,7 +237,7 @@
                     Pesan armada jeep Anda sekarang sebelum kuota sesi tour hari ini penuh.
                 </p>
             </div>
-            <a href="{{ route('booking.create') }}" class="px-7 py-3 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold shadow-md shadow-wukirsari-primary/20 transition-all whitespace-nowrap inline-flex items-center gap-2">
+            <a href="{{ route('booking.create') }}" class="btn-md px-7 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold shadow-md shadow-wukirsari-primary/20 transition-all whitespace-nowrap inline-flex items-center gap-2">
                 <span>Booking Jeep Sekarang</span>
                 <x-icon name="arrow-right" class="w-4 h-4 shrink-0" />
             </a>

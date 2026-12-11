@@ -250,7 +250,7 @@
                     <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Foto Sampul Paket Wisata</label>
                     <div class="p-3 bg-wukirsari-cream/80 rounded-2xl border border-wukirsari-border space-y-3">
                         <div class="flex items-center gap-3.5">
-                            <div class="relative w-24 h-20 rounded overflow-hidden bg-slate-200 border border-wukirsari-border/80 shrink-0 shadow-inner flex items-center justify-center">
+                            <div class="relative w-24 h-20 rounded-lg overflow-hidden bg-slate-200 border border-wukirsari-border/80 shrink-0 shadow-inner flex items-center justify-center">
                                 <img id="create_cover_preview" alt="Preview Sampul" class="w-full h-full object-cover hidden">
                                 <div id="create_cover_empty" class="flex flex-col items-center justify-center text-merapiText-muted p-2 text-center">
                                     <svg class="w-6 h-6 mb-1 text-merapiText-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -353,7 +353,7 @@
                     <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Foto Sampul Paket Wisata</label>
                     <div class="p-3 bg-wukirsari-cream/80 rounded-2xl border border-wukirsari-border space-y-3">
                         <div class="flex items-center gap-3.5">
-                            <div class="relative w-24 h-20 rounded overflow-hidden bg-slate-200 border border-wukirsari-border/80 shrink-0 shadow-inner flex items-center justify-center">
+                            <div class="relative w-24 h-20 rounded-lg overflow-hidden bg-slate-200 border border-wukirsari-border/80 shrink-0 shadow-inner flex items-center justify-center">
                                 <img id="edit_cover_preview" alt="Preview Sampul" class="w-full h-full object-cover hidden">
                                 <div id="edit_cover_empty" class="absolute inset-0 flex flex-col items-center justify-center bg-wukirsari-sage text-merapiText-muted p-2 text-center hidden">
                                     <svg class="w-6 h-6 mb-1 text-merapiText-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>

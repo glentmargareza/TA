@@ -174,26 +174,47 @@ async function runStructureAudit(page, isMobile) {
             }
         }
 
-        // 4. Konsistensi tombol
+        // 4. Konsistensi tombol (chip/tab dihitung terpisah, maks 2 gaya; tombol utama maks 4 varian)
         const btnVariantMap = new Map();
-        for (const el of document.querySelectorAll('button, [role="button"], a')) {
+        const chipTabMap = new Map();
+        for (const el of document.querySelectorAll('button, [role="button"], [role="tab"], a')) {
             if (!isVisible(el) || isIgnoredDecorative(el)) continue;
             const st = window.getComputedStyle(el);
             const r = el.getBoundingClientRect();
-            const isBtnLike = el.tagName === 'BUTTON' || el.getAttribute('role') === 'button'
+            const role = el.getAttribute('role') || '';
+            if (role === 'radio' || role === 'gridcell') continue;
+            const cls = typeof el.className === 'string' ? el.className : '';
+            const isChipOrTab = role === 'tab'
+                || el.hasAttribute('aria-selected')
+                || /\bchip-tab\b/.test(cls)
+                || Boolean(el.closest('[role="tablist"]'))
+                || Boolean(el.id && /^btn(Chart|Metric)/.test(el.id));
+            const isBtnLike = el.tagName === 'BUTTON' || role === 'button' || isChipOrTab
                 || (!isTransparentBg(st.backgroundColor))
                 || (parseFloat(st.borderTopWidth) > 0 && !isTransparentBg(st.borderTopColor))
-                || (typeof el.className === 'string' && /\bpx-\d/.test(el.className));
+                || /\bpx-\d/.test(cls);
             if (!isBtnLike) continue;
+            const elemType = isChipOrTab ? (role === 'tab' ? 'role=tab' : 'chip/tab') : el.tagName.toLowerCase();
+            if (isChipOrTab) {
+                const cKey = `${Math.round(r.height)}px|${Math.round(maxRadiusPx(st, r))}px|${st.fontSize}|${st.fontWeight}|${st.backgroundColor}`;
+                const cur = chipTabMap.get(cKey) || { key: `${Math.round(r.height)}px|${Math.round(maxRadiusPx(st, r))}px|${st.fontSize}|${st.fontWeight}`, count: 0, types: [], sample: getSelector(el) };
+                cur.count++;
+                if (!cur.types.includes(elemType)) cur.types.push(elemType);
+                chipTabMap.set(cKey, cur);
+                continue;
+            }
             const key = `${Math.round(r.height)}px|${Math.round(maxRadiusPx(st, r))}px|${st.fontSize}|${st.fontWeight}`;
-            const cur = btnVariantMap.get(key) || { key, count: 0, sample: getSelector(el) };
+            const cur = btnVariantMap.get(key) || { key, count: 0, types: [], sample: getSelector(el) };
             cur.count++;
+            if (!cur.types.includes(elemType)) cur.types.push(elemType);
             btnVariantMap.set(key, cur);
         }
         const btnVariants = Array.from(btnVariantMap.values()).sort((a, b) => b.count - a.count);
+        const chipTabVariants = Array.from(chipTabMap.values()).sort((a, b) => b.count - a.count);
         const rareBtnVariants = btnVariants.length > 4 ? btnVariants.filter((v) => v.count <= 2) : [];
 
         // 5. Skala radius (lg=8, xl=12, 2xl=16, 3xl=24, pill/full>=999 or 50%, none=0)
+        // Pengecualian: elemen dekoratif tanpa teks (progress bar, divider, scrollbar) <= 10px.
         const allowedRadii = [0, 8, 12, 16, 24];
         const radiusUsed = new Set();
         const nonScaleRadii = new Map();
@@ -202,6 +223,8 @@ async function runStructureAudit(page, isMobile) {
             if (el.tagName === 'INPUT' && (el.type === 'checkbox' || el.type === 'radio')) continue;
             const st = window.getComputedStyle(el);
             const r = el.getBoundingClientRect();
+            const hasText = (el.textContent || '').trim().length > 0;
+            if (!hasText && (r.height <= 10 || r.width <= 10)) continue;
             const rad = Math.round(maxRadiusPx(st, r));
             if (rad === 0) continue;
             const isCircleOrPill = rad >= Math.min(r.width, r.height) / 2 - 1 || rad >= 999;
@@ -397,6 +420,9 @@ async function runStructureAudit(page, isMobile) {
             maxWidths: Array.from(maxWidthSet),
             alignmentIssues,
             btnVariantCount: btnVariants.length,
+            btnVariants,
+            chipTabVariantCount: chipTabVariants.length,
+            chipTabVariants,
             rareBtnVariants: rareBtnVariants.slice(0, 5),
             radiusUsed: Array.from(radiusUsed),
             nonScaleRadii: Array.from(nonScaleRadii.values()),
@@ -458,6 +484,7 @@ function getFindingsForBaseline(results) {
         if (s.primaryMainInitialCount > 1) map.set(`${id}|pri2`, s.primaryMainInitialCount);
         for (const a of s.alignmentIssues) map.set(`${id}|align|${a.selector}`, 1);
         if (s.btnVariantCount > 4) map.set(`${id}|btnvar`, s.btnVariantCount);
+        if ((s.chipTabVariantCount || 0) > 2) map.set(`${id}|chiptab`, s.chipTabVariantCount);
         for (const nr of s.nonScaleRadii) map.set(`${id}|rad|${nr.radius}`, nr.count);
         for (const ti of s.tableIssues) map.set(`${id}|tbl|${ti.type}|${ti.selector}`, 1);
         for (const ni of s.navIssues) map.set(`${id}|nav|${ni.selector}`, 1);
@@ -505,6 +532,7 @@ function generateStructureMarkdown(results, baselineResults, isNewBaseline) {
     lines.push(`- **Rata-rata varian tombol/halaman**: ${(allBtnVariants / Math.max(results.length, 1)).toFixed(1)} | **Skala radius**: ${Array.from(radiiSet).join(', ')}`);
     lines.push(`- **Container max-width**: ${Array.from(mwSet).join(', ') || '-'}`);
     lines.push(`- **Ukuran H1 Publik**: ${Array.from(h1ByArea.public).join(', ') || '-'} | **Admin**: ${Array.from(h1ByArea.admin).join(', ') || '-'}`);
+    lines.push(`- **Aturan**: \`chip/tab\` (\`role="tab"\`, \`[aria-selected]\`, \`.chip-tab\`, toggle segmen) dihitung terpisah (maks 2 gaya, lihat \`DESIGN/STYLEGUIDE.md\` 5.1.1); \`[role="radio"]\`/\`[role="gridcell"]\` (kartu opsi/sel kalender) dikecualikan dari tombol aksi; \`5.Rad\` mengecualikan elemen dekoratif tanpa teks \`<= 10px\`.`);
     lines.push('');
 
     // Ringkasan per Halaman (hanya baris yang punya temuan > 0 agar ringkas <= 150 baris)
@@ -517,7 +545,7 @@ function generateStructureMarkdown(results, baselineResults, isNewBaseline) {
             s.nestedCardsCount,
             s.primaryMainInitialCount > 1 ? 1 : 0,
             s.alignmentIssues.length,
-            s.btnVariantCount > 4 ? s.rareBtnVariants.length || 1 : 0,
+            (s.btnVariantCount > 4 ? s.rareBtnVariants.length || 1 : 0) + ((s.chipTabVariantCount || 0) > 2 ? 1 : 0),
             s.nonScaleRadii.length,
             s.tableIssuesCount,
             s.navIssuesCount,

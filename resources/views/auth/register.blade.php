@@ -50,7 +50,7 @@
                     <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Kata Sandi *</label>
                     <div class="relative">
                         <input type="password" name="password" id="registerPassword" required placeholder="Minimal 6 karakter" class="w-full pl-3.5 pr-10 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
-                        <button type="button" onclick="togglePasswordVisibility('registerPassword', this)" class="min-w-11 min-h-11 sm:min-w-0 sm:min-h-0 justify-center absolute inset-y-0 right-0 px-3 sm:pr-3 sm:pl-0 flex items-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" title="Lihat / Sembunyikan Kata Sandi" aria-label="Lihat atau sembunyikan kata sandi" tabindex="-1">
+                        <button type="button" onclick="togglePasswordVisibility('registerPassword', this)" class="btn-icon rounded-full justify-center absolute inset-y-0 right-0 my-auto mr-1 flex items-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" title="Lihat / Sembunyikan Kata Sandi" aria-label="Lihat atau sembunyikan kata sandi" tabindex="-1">
                             <span class="icon-eye flex items-center">
                                 <x-icon name="eye" class="w-4 h-4" />
                             </span>
@@ -65,7 +65,7 @@
                     <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Konfirmasi Kata Sandi *</label>
                     <div class="relative">
                         <input type="password" name="password_confirmation" id="registerPasswordConfirmation" required placeholder="Ulangi kata sandi" class="w-full pl-3.5 pr-10 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
-                        <button type="button" onclick="togglePasswordVisibility('registerPasswordConfirmation', this)" class="min-w-11 min-h-11 sm:min-w-0 sm:min-h-0 justify-center absolute inset-y-0 right-0 px-3 sm:pr-3 sm:pl-0 flex items-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" title="Lihat / Sembunyikan Kata Sandi" aria-label="Lihat atau sembunyikan kata sandi" tabindex="-1">
+                        <button type="button" onclick="togglePasswordVisibility('registerPasswordConfirmation', this)" class="btn-icon rounded-full justify-center absolute inset-y-0 right-0 my-auto mr-1 flex items-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" title="Lihat / Sembunyikan Kata Sandi" aria-label="Lihat atau sembunyikan kata sandi" tabindex="-1">
                             <span class="icon-eye flex items-center">
                                 <x-icon name="eye" class="w-4 h-4" />
                             </span>

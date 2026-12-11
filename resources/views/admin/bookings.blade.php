@@ -352,7 +352,7 @@
                             </div>
                             <p id="detail_created_at" class="text-xs text-merapiText-muted mt-0.5 tabular-nums"></p>
                         </div>
-                        <button type="button" onclick="closeBookingDetailModal()" class="w-10 h-10 sm:w-8 sm:h-8 rounded-lg hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-secondary inline-flex items-center justify-center transition cursor-pointer shrink-0" aria-label="Tutup Modal">
+                        <button type="button" onclick="closeBookingDetailModal()" class="btn-icon rounded-xl hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-secondary inline-flex items-center justify-center transition cursor-pointer shrink-0" aria-label="Tutup Modal">
                             <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                         </button>
                     </div>
@@ -374,7 +374,7 @@
                                         <button type="button" onclick="copyDetailText('detail_customer_phone', this)" class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 hover:bg-wukirsari-sage text-xs transition cursor-pointer" title="Salin HP">
                                             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                         </button>
-                                        <a id="btnQuickWa" href="#" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-700 text-white font-medium text-xs transition">
+                                        <a id="btnQuickWa" href="#" target="_blank" class="btn-sm inline-flex items-center justify-center gap-1.5 min-w-10 sm:min-w-0 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white transition">
                                             <span>WhatsApp</span>
                                         </a>
                                     </div>
@@ -502,7 +502,7 @@
                                 <span>Ubah Jadwal</span>
                             </button>
                         </div>
-                        <button type="button" onclick="closeBookingDetailModal()" class="min-h-10 sm:min-h-0 px-4 py-2 rounded-lg border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary font-medium text-xs transition cursor-pointer">
+                        <button type="button" onclick="closeBookingDetailModal()" class="btn-sm px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary transition cursor-pointer inline-flex items-center justify-center">
                             Tutup
                         </button>
                     </div>
@@ -525,7 +525,7 @@
                                     <p class="text-xs text-merapiText-secondary">Sistem otomatis menugaskan driver secara bergiliran. Pilih manual jika ada permintaan khusus wisatawan.</p>
                                 </div>
                             </div>
-                            <button type="button" onclick="closeAssignModal()" class="w-10 h-10 sm:w-8 sm:h-8 rounded-lg hover:bg-slate-200 text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer shrink-0 transition-colors" aria-label="Tutup Modal">
+                            <button type="button" onclick="closeAssignModal()" class="btn-icon rounded-xl hover:bg-slate-200 text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer shrink-0 transition-colors" aria-label="Tutup Modal">
                                 <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                             </button>
                         </div>
@@ -594,7 +594,7 @@
                                     <p class="text-xs text-merapiText-secondary">Pindahkan sesi tanggal & jam tanpa ribet</p>
                                 </div>
                             </div>
-                            <button type="button" onclick="closeRescheduleModal()" class="w-8 h-8 rounded-lg hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
+                            <button type="button" onclick="closeRescheduleModal()" class="btn-icon rounded-xl hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
                                 <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                             </button>
                         </div>
@@ -606,7 +606,7 @@
                                 <div class="flex items-center justify-between pb-2.5 border-b border-wukirsari-border/60">
                                     <div class="flex items-center gap-2">
                                         <span class="text-xs font-bold text-merapiText-muted uppercase tracking-wider">Booking:</span>
-                                        <span id="reschedule_booking_code" class="font-display tabular-nums tracking-wide font-bold text-merapiText-primary text-xs px-2 py-0.5 bg-white rounded-md border border-wukirsari-border shadow-2xs"></span>
+                                        <span id="reschedule_booking_code" class="font-display tabular-nums tracking-wide font-bold text-merapiText-primary text-xs px-2 py-0.5 bg-white rounded-lg border border-wukirsari-border shadow-2xs"></span>
                                     </div>
                                     <span id="reschedule_pax_badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"></span>
                                 </div>
@@ -698,7 +698,7 @@
 
                         <!-- Modal Footer -->
                         <div class="px-6 py-4 border-t border-wukirsari-border bg-wukirsari-cream flex items-center justify-end gap-2.5">
-                            <button type="button" onclick="closeRescheduleModal()" class="px-4 py-2.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary font-semibold text-xs transition-colors cursor-pointer shadow-2xs">
+                            <button type="button" onclick="closeRescheduleModal()" class="btn-sm px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition-colors cursor-pointer shadow-2xs inline-flex items-center justify-center">
                                 Batal
                             </button>
                             <button type="submit" id="btnSubmitReschedule" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs shadow-xs hover:shadow transition-all cursor-pointer">
@@ -873,15 +873,15 @@
                     const badgeContainer = document.getElementById('detail_status_badge');
                     if (badgeContainer) {
                         if (data.booking_status === 'FULL_PAID') {
-                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Lunas 100%</span>';
+                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Lunas 100%</span>';
                         } else if (data.booking_status === 'DP_PAID') {
-                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">DP Terbayar</span>';
+                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">DP Terbayar</span>';
                         } else if (data.booking_status === 'COMPLETED') {
-                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Trip Selesai</span>';
+                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Trip Selesai</span>';
                         } else if (data.booking_status === 'CANCELLED') {
-                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">Dibatalkan</span>';
+                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">Dibatalkan</span>';
                         } else {
-                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-wukirsari-sage text-merapiText-primary border border-wukirsari-border">Menunggu</span>';
+                            badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-wukirsari-sage text-merapiText-primary border border-wukirsari-border">Menunggu</span>';
                         }
                     }
 

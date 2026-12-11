@@ -69,14 +69,16 @@
             <!-- TAB SWITCHER NAVIGATION (NO PRINT) -->
             <div id="tab-navigation" class="flex items-center gap-2 border-b border-wukirsari-border pb-2 no-print">
                 <a href="{{ route('admin.reports', array_merge(request()->query(), ['tab' => 'penjualan'])) }}"
-                    class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-bold transition-all {{ $activeTab !== 'laba_rugi' ? 'bg-emerald-700 text-white shadow-xs' : 'bg-white text-merapiText-secondary hover:bg-wukirsari-sage border border-wukirsari-border shadow-2xs' }}">
+                    role="tab" aria-selected="{{ $activeTab !== 'laba_rugi' ? 'true' : 'false' }}"
+                    class="btn-sm inline-flex items-center gap-2 px-4 rounded-xl border transition-all {{ $activeTab !== 'laba_rugi' ? 'bg-emerald-700 text-white border-transparent shadow-xs' : 'bg-white text-merapiText-secondary hover:bg-wukirsari-sage border-wukirsari-border shadow-2xs' }}">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                     <span>Rekapitulasi Penjualan & Kas</span>
                 </a>
                 <a href="{{ route('admin.reports', array_merge(request()->query(), ['tab' => 'laba_rugi'])) }}"
-                    class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-bold transition-all {{ $activeTab === 'laba_rugi' ? 'bg-emerald-700 text-white shadow-xs' : 'bg-white text-merapiText-secondary hover:bg-wukirsari-sage border border-wukirsari-border shadow-2xs' }}">
+                    role="tab" aria-selected="{{ $activeTab === 'laba_rugi' ? 'true' : 'false' }}"
+                    class="btn-sm inline-flex items-center gap-2 px-4 rounded-xl border transition-all {{ $activeTab === 'laba_rugi' ? 'bg-emerald-700 text-white border-transparent shadow-xs' : 'bg-white text-merapiText-secondary hover:bg-wukirsari-sage border-wukirsari-border shadow-2xs' }}">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                     </svg>
@@ -362,10 +364,10 @@
                     <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Laba Bersih</span>
                 </div>
                 <div class="inline-flex p-1 bg-wukirsari-sage rounded-xl gap-1">
-                    <button type="button" id="btnChartBar" onclick="setChartType('bar')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer">
+                    <button type="button" id="btnChartBar" onclick="setChartType('bar')" class="btn-sm min-w-10 sm:min-w-0 px-3 rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer">
                         Bar
                     </button>
-                    <button type="button" id="btnChartLine" onclick="setChartType('line')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer">
+                    <button type="button" id="btnChartLine" onclick="setChartType('line')" class="btn-sm min-w-10 sm:min-w-0 px-3 rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer">
                         Line
                     </button>
                 </div>
@@ -693,7 +695,7 @@
             @endphp
             <div class="p-4 space-y-2 hover:bg-wukirsari-cream/80 transition-colors">
                 <div class="flex items-center justify-between">
-                    <span class="font-display tabular-nums tracking-wide font-bold text-xs text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">
+                    <span class="font-display tabular-nums tracking-wide font-bold text-xs text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-100">
                         {{ $pb->booking_code }}
                     </span>
                     <span class="text-xs font-semibold text-merapiText-secondary">
@@ -754,7 +756,7 @@
                     <tr class="hover:bg-wukirsari-cream/80 transition-colors">
                         <td class="py-3 px-4 text-merapiText-muted">{{ $idx + 1 }}</td>
                         <td class="py-3 px-4">
-                            <span class="font-display tabular-nums tracking-wide font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">
+                            <span class="font-display tabular-nums tracking-wide font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-100">
                                 {{ $pb->booking_code }}
                             </span>
                         </td>
@@ -872,10 +874,10 @@
                 <!-- Header Kartu: Kode & Status -->
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5">
-                        <span class="w-5 h-5 rounded-md bg-wukirsari-sage text-merapiText-secondary text-xs font-bold inline-flex items-center justify-center">
+                        <span class="w-5 h-5 rounded-lg bg-wukirsari-sage text-merapiText-secondary text-xs font-bold inline-flex items-center justify-center">
                             {{ $bookings->firstItem() + $idx }}
                         </span>
-                        <span class="font-display tabular-nums tracking-wide font-bold text-xs text-emerald-800 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-100">
+                        <span class="font-display tabular-nums tracking-wide font-bold text-xs text-emerald-800 px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-100">
                             {{ $b->booking_code }}
                         </span>
                     </div>
@@ -969,7 +971,7 @@
 
                         <!-- Kode Booking -->
                         <td class="py-3.5 px-4 whitespace-nowrap">
-                            <span class="font-bold font-display tabular-nums tracking-wide text-xs text-emerald-800 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-100">
+                            <span class="font-bold font-display tabular-nums tracking-wide text-xs text-emerald-800 px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-100">
                                 {{ $b->booking_code }}
                             </span>
                         </td>
@@ -1023,7 +1025,7 @@
                         <!-- Sisa Tagihan -->
                         <td class="py-3.5 px-4 text-right whitespace-nowrap">
                             @if($b->remaining_amount > 0)
-                            <span class="font-bold text-amber-700 text-xs px-2 py-0.5 rounded-md bg-amber-50 border border-amber-100">
+                            <span class="font-bold text-amber-700 text-xs px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-100">
                                 Rp {{ number_format($b->remaining_amount, 0, ',', '.') }}
                             </span>
                             @else

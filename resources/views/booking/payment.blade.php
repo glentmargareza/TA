@@ -224,7 +224,7 @@
                             <div class="flex items-center justify-between text-xs text-merapiText-secondary">
                                 <span class="flex items-center gap-1.5">
                                     <span>Biaya Layanan Admin</span>
-                                    <span class="text-xs text-[#00529C] bg-blue-100 font-bold px-1.5 py-0.5 rounded">BRI VA</span>
+                                    <span class="text-xs text-[#00529C] bg-blue-100 font-bold px-1.5 py-0.5 rounded-lg">BRI VA</span>
                                 </span>
                                 <span class="font-semibold text-merapiText-primary" id="briAdminFeeDisplay">
                                     Rp {{ number_format($briFee['admin_fee'], 0, ',', '.') }}
@@ -444,7 +444,7 @@
                         <div class="flex items-center justify-between text-xs text-merapiText-secondary">
                             <span class="flex items-center gap-1.5">
                                 <span>Biaya Layanan Admin</span>
-                                <span class="text-xs text-sky-800 bg-sky-100 font-bold px-1.5 py-0.5 rounded">DANA (1,5%)</span>
+                                <span class="text-xs text-sky-800 bg-sky-100 font-bold px-1.5 py-0.5 rounded-lg">DANA (1,5%)</span>
                             </span>
                             <span class="font-semibold text-merapiText-primary" id="danaAdminFeeDisplay">
                                 Rp {{ number_format($danaFee['admin_fee'], 0, ',', '.') }}
@@ -468,11 +468,11 @@
                         
                         <div class="pt-3 border-t border-amber-200/60 flex flex-wrap gap-2.5">
                             <button type="button" onclick="switchTab('bri')" 
-                                    class="px-4 py-2 rounded-md bg-[#00529C] text-white text-xs font-semibold hover:bg-[#003f7a] transition-all">
+                                    class="btn-sm rounded-full bg-[#00529C] text-white text-xs font-semibold hover:bg-[#003f7a] transition-all">
                                 ← Gunakan BRI Virtual Account
                             </button>
                             <button type="button" onclick="switchTab('cash')" 
-                                    class="px-4 py-2 rounded-md bg-white border border-wukirsari-border text-merapiText-primary text-xs font-semibold hover:bg-wukirsari-cream transition-all">
+                                    class="btn-sm rounded-full bg-white border border-wukirsari-border text-merapiText-primary text-xs font-semibold hover:bg-wukirsari-cream transition-all">
                                 Pilih Bayar di Loket Kasir →
                             </button>
                         </div>
@@ -493,7 +493,7 @@
                     <div class="p-4 sm:p-5 rounded-lg bg-emerald-50/70 border border-emerald-200/80 space-y-2 tabular-nums">
                         <div class="flex items-center justify-between text-xs text-merapiText-secondary">
                             <span>Kode Booking Anda</span>
-                            <span class="font-display tabular-nums tracking-wide font-extrabold text-xs text-wukirsari-primary bg-white px-2.5 py-0.5 rounded border border-emerald-200 tabular-nums">
+                            <span class="font-display tabular-nums tracking-wide font-extrabold text-xs text-wukirsari-primary bg-white px-2.5 py-0.5 rounded-lg border border-emerald-200 tabular-nums">
                                 {{ $booking->booking_code }}
                             </span>
                         </div>
@@ -684,7 +684,7 @@
                         <div class="flex items-center justify-between text-xs text-merapiText-secondary" id="summaryAdminFeeRow">
                             <span class="flex items-center gap-1">
                                 <span>Biaya Admin</span>
-                                <span id="summaryAdminMethodBadge" class="text-xs font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-800">BRI VA</span>:
+                                <span id="summaryAdminMethodBadge" class="text-xs font-bold px-1.5 py-0.5 rounded-lg bg-blue-100 text-blue-800">BRI VA</span>:
                             </span>
                             <span class="font-semibold text-merapiText-primary" id="summaryAdminFeeVal">
                                 Rp {{ number_format($briFee['admin_fee'], 0, ',', '.') }}
@@ -838,21 +838,21 @@
         if (method === 'bri') {
             if (feeBadge) {
                 feeBadge.textContent = 'BRI VA';
-                feeBadge.className = 'text-xs font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-800';
+                feeBadge.className = 'text-xs font-bold px-1.5 py-0.5 rounded-lg bg-blue-100 text-blue-800';
             }
             feeVal.textContent = 'Rp ' + Number(fee).toLocaleString('id-ID');
             feeVal.className = 'font-semibold text-merapiText-primary';
         } else if (method === 'dana') {
             if (feeBadge) {
                 feeBadge.textContent = 'DANA 1,5%';
-                feeBadge.className = 'text-xs font-bold px-1.5 py-0.5 rounded bg-sky-100 text-sky-800';
+                feeBadge.className = 'text-xs font-bold px-1.5 py-0.5 rounded-lg bg-sky-100 text-sky-800';
             }
             feeVal.textContent = 'Rp ' + Number(fee).toLocaleString('id-ID');
             feeVal.className = 'font-semibold text-merapiText-primary';
         } else {
             if (feeBadge) {
                 feeBadge.textContent = 'Loket';
-                feeBadge.className = 'text-xs font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800';
+                feeBadge.className = 'text-xs font-bold px-1.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800';
             }
             feeVal.textContent = 'Bebas Biaya (Rp 0)';
             feeVal.className = 'font-bold text-emerald-700';

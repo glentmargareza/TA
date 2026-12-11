@@ -205,7 +205,7 @@
                                     <div class="space-y-0.5">
                                         <div class="flex items-center gap-1.5 flex-wrap">
                                             <span class="font-extrabold text-merapiText-primary text-xs sm:text-sm font-display">{{ $expense->name }}</span>
-                                            <span class="px-1.5 py-0.2 rounded bg-wukirsari-sage text-merapiText-secondary text-xs font-display tabular-nums tracking-wide border border-wukirsari-border">
+                                            <span class="px-1.5 py-0.2 rounded-lg bg-wukirsari-sage text-merapiText-secondary text-xs font-display tabular-nums tracking-wide border border-wukirsari-border">
                                                 {{ $expense->expense_number }}
                                             </span>
                                         </div>
@@ -461,7 +461,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <h3 class="text-base sm:text-lg font-bold font-display leading-tight">Edit Data Pengeluaran</h3>
-                            <span id="edit_badge_number" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-display tabular-nums tracking-wide border border-emerald-400/30">EXP-...</span>
+                            <span id="edit_badge_number" class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-display tabular-nums tracking-wide border border-emerald-400/30">EXP-...</span>
                         </div>
                         <p class="text-xs text-emerald-200/90 mt-0.5">Perbarui rincian atau bukti kuitansi pengeluaran.</p>
                     </div>
@@ -585,7 +585,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <h3 class="text-base sm:text-lg font-bold font-display leading-tight">Detail Pengeluaran</h3>
-                            <span id="detail_expense_number" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-display tabular-nums tracking-wide border border-emerald-400/30">EXP-...</span>
+                            <span id="detail_expense_number" class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-display tabular-nums tracking-wide border border-emerald-400/30">EXP-...</span>
                         </div>
                         <p class="text-xs text-emerald-200/90 mt-0.5">Rincian audit dan lampiran nota pembayaran.</p>
                     </div>

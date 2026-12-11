@@ -15,7 +15,7 @@
                 Cek Status Pemesanan Jeep
             </h1>
             <p class="text-merapiText-secondary text-xs sm:text-sm max-w-md mx-auto leading-relaxed">
-                Masukkan kode booking (contoh: <code class="font-display tabular-nums tracking-wide font-bold text-wukirsari-primary bg-wukirsari-sage/50 px-1.5 py-0.5 rounded">WKR-123456</code>) atau nomor WhatsApp pemesan untuk melihat status dan e-tiket Anda.
+                Masukkan kode booking (contoh: <code class="font-display tabular-nums tracking-wide font-bold text-wukirsari-primary bg-wukirsari-sage/50 px-1.5 py-0.5 rounded-lg">WKR-123456</code>) atau nomor WhatsApp pemesan untuk melihat status dan e-tiket Anda.
             </p>
         </div>
 
@@ -130,7 +130,7 @@
                     @endphp
                     <img src="{{ $qrUrl }}"
                          alt="QR Code Tiket {{ $booking->booking_code }}"
-                         class="w-16 h-16 sm:w-18 sm:h-18 rounded-md border border-wukirsari-border bg-white p-1 shrink-0 shadow-2xs object-contain">
+                         class="w-16 h-16 sm:w-18 sm:h-18 rounded-lg border border-wukirsari-border bg-white p-1 shrink-0 shadow-2xs object-contain">
                     <div class="min-w-0 space-y-0.5">
                         <span class="font-bold text-merapiText-primary text-xs sm:text-sm block">QR E-Tiket Resmi</span>
                         <p class="text-merapiText-secondary text-xs sm:text-xs leading-relaxed">

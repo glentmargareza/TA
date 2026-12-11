@@ -84,12 +84,12 @@
 
                 <!-- 2 Modern Action Buttons Responsive Row on Mobile -->
                 <div class="pt-1.5 sm:pt-4 flex flex-row items-center gap-2.5 sm:gap-4 w-full sm:w-auto">
-                    <a href="{{ route('booking.create') }}" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-8 py-3 sm:py-3.5 rounded-full bg-sunrise-gold hover:bg-sunrise-amber text-wukirsari-dark text-xs sm:text-sm font-bold border border-sunrise-amber/40 shadow-xl shadow-black/30 hover:scale-[1.02] active:scale-95 transition-all text-center">
+                    <a href="{{ route('booking.create') }}" class="btn-lg flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 sm:px-8 rounded-full bg-sunrise-gold hover:bg-sunrise-amber text-wukirsari-dark border border-sunrise-amber/40 shadow-xl shadow-black/30 hover:scale-[1.02] active:scale-95 transition-all text-center">
                         <span>Booking Sekarang</span>
                         <x-icon name="arrow-right" class="w-3.5 h-3.5 text-wukirsari-dark shrink-0" />
                     </a>
 
-                    <a href="#paket" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-7 py-3 sm:py-3.5 rounded-full bg-wukirsari-dark/70 hover:bg-wukirsari-dark backdrop-blur-md border border-white/30 hover:border-white/50 text-white text-xs sm:text-sm font-semibold shadow-lg transition-all active:scale-95 text-center">
+                    <a href="#paket" class="btn-lg flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 sm:px-7 rounded-full bg-wukirsari-dark/70 hover:bg-wukirsari-dark backdrop-blur-md border border-white/30 hover:border-white/50 text-white shadow-lg transition-all active:scale-95 text-center">
                         <span>Jelajahi Paket</span>
                     </a>
                 </div>
@@ -99,20 +99,20 @@
             <div class="pt-3.5 sm:pt-6 pb-1 flex items-center justify-start text-white/90 gap-2 border-t border-white/15 w-full max-w-full min-w-0">
                 <div class="flex items-center gap-1.5 sm:gap-3 text-xs tracking-wider select-none z-10 shrink-0" id="heroSlideButtons">
                     <!-- Slide Numbers Pill Dock -->
-                    <div class="relative flex items-center gap-0.5 sm:gap-3 px-1.5 sm:px-3.5 py-0.5 sm:py-1.5 rounded-full bg-[#091D10]/65 backdrop-blur-md border border-emerald-500/25 shadow-md tabular-nums">
-                        <button type="button" onclick="goToHeroSlide(0)" class="hero-indicator min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-bold text-white border-b-2 border-emerald-400 pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">01</button>
-                        <button type="button" onclick="goToHeroSlide(1)" class="hero-indicator min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">02</button>
-                        <button type="button" onclick="goToHeroSlide(2)" class="hero-indicator min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">03</button>
-                        <button type="button" onclick="goToHeroSlide(3)" class="hero-indicator min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">04</button>
-                        <button type="button" onclick="goToHeroSlide(4)" class="hero-indicator min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">05</button>
+                    <div role="tablist" aria-label="Pilih slide hero" class="relative flex items-center gap-0.5 sm:gap-3 px-1.5 sm:px-3.5 py-0.5 sm:py-1.5 rounded-full bg-[#091D10]/65 backdrop-blur-md border border-emerald-500/25 shadow-md tabular-nums">
+                        <button type="button" role="tab" aria-selected="true" onclick="goToHeroSlide(0)" class="hero-indicator min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white border-b-2 border-emerald-400 pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">01</button>
+                        <button type="button" role="tab" aria-selected="false" onclick="goToHeroSlide(1)" class="hero-indicator min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">02</button>
+                        <button type="button" role="tab" aria-selected="false" onclick="goToHeroSlide(2)" class="hero-indicator min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">03</button>
+                        <button type="button" role="tab" aria-selected="false" onclick="goToHeroSlide(3)" class="hero-indicator min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">04</button>
+                        <button type="button" role="tab" aria-selected="false" onclick="goToHeroSlide(4)" class="hero-indicator min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">05</button>
                     </div>
                     
                     <!-- Chevron Arrows Navigation -->
                     <div class="flex items-center gap-1 text-sm text-white/80">
-                        <button type="button" onclick="prevHeroSlide()" aria-label="Slide Sebelumnya" class="w-10 h-10 sm:w-8 sm:h-8 rounded-full bg-[#091D10]/65 hover:bg-wukirsari-primary hover:text-white border border-emerald-500/25 flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-90">
+                        <button type="button" onclick="prevHeroSlide()" aria-label="Slide Sebelumnya" class="btn-icon rounded-full bg-[#091D10]/65 hover:bg-wukirsari-primary hover:text-white border border-emerald-500/25 flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-90">
                             <svg class="w-3.5 h-3.5 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
                         </button>
-                        <button type="button" onclick="nextHeroSlide()" aria-label="Slide Selanjutnya" class="w-10 h-10 sm:w-8 sm:h-8 rounded-full bg-[#091D10]/65 hover:bg-wukirsari-primary hover:text-white border border-emerald-500/25 flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-90">
+                        <button type="button" onclick="nextHeroSlide()" aria-label="Slide Selanjutnya" class="btn-icon rounded-full bg-[#091D10]/65 hover:bg-wukirsari-primary hover:text-white border border-emerald-500/25 flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-90">
                             <svg class="w-3.5 h-3.5 translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                         </button>
                     </div>
@@ -390,10 +390,10 @@
                             </div>
 
                             <div class="grid grid-cols-2 gap-2.5">
-                                <a href="{{ route('packages.show', $pkg->slug) }}" class="min-h-[40px] inline-flex items-center justify-center py-2.5 px-3 rounded-full border border-wukirsari-border text-merapiText-primary hover:border-wukirsari-primary hover:text-wukirsari-primary text-xs font-semibold text-center transition-all">
+                                <a href="{{ route('packages.show', $pkg->slug) }}" class="btn-sm inline-flex items-center justify-center px-3 rounded-full border border-wukirsari-border text-merapiText-primary hover:border-wukirsari-primary hover:text-wukirsari-primary text-center transition-all">
                                     Lihat Detail
                                 </a>
-                                <a href="{{ route('booking.create', ['package' => $pkg->slug]) }}" class="min-h-[40px] inline-flex items-center justify-center py-2.5 px-3 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-semibold text-center transition-all shadow-sm">
+                                <a href="{{ route('booking.create', ['package' => $pkg->slug]) }}" class="btn-sm inline-flex items-center justify-center px-3 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-center transition-all shadow-sm">
                                     Booking Sekarang
                                 </a>
                             </div>

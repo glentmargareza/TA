@@ -8,7 +8,7 @@
         
         <!-- Tombol Kembali -->
         <div>
-            <a href="{{ route('home') }}#paket" class="min-h-[40px] sm:min-h-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-wukirsari-border text-merapiText-primary hover:text-wukirsari-primary hover:border-wukirsari-primary text-xs sm:text-sm font-semibold shadow-xs hover:shadow-md transition-all group">
+            <a href="{{ route('home') }}#paket" class="btn-sm inline-flex items-center gap-2 px-5 rounded-full bg-white border border-wukirsari-border text-merapiText-primary hover:text-wukirsari-primary hover:border-wukirsari-primary shadow-xs hover:shadow-md transition-all group">
                 <x-icon name="arrow-left" class="w-4 h-4 text-wukirsari-primary group-hover:-translate-x-1 transition-transform shrink-0" />
                 <span>Kembali ke Beranda</span>
             </a>
@@ -50,7 +50,7 @@
                             <button type="button" onclick="openPackagePhotosModal('cover')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 hover:bg-white text-merapiText-primary font-bold text-xs shadow-lg backdrop-blur-md border border-wukirsari-border transition-all hover:scale-105 cursor-pointer">
                                 <x-icon name="photo" class="w-4 h-4 text-wukirsari-primary shrink-0" />
                                 <span>Ubah Foto Paket</span>
-                                <span class="px-1.5 py-0.5 rounded-md bg-wukirsari-sage text-wukirsari-primary text-xs font-extrabold uppercase">Admin</span>
+                                <span class="px-1.5 py-0.5 rounded-lg bg-wukirsari-sage text-wukirsari-primary text-xs font-extrabold uppercase">Admin</span>
                             </button>
                         </div>
                         @endif
@@ -67,7 +67,7 @@
                                 <img src="{{ $imgUrl }}" alt="Galeri {{ $package->name }} {{ $index + 1 }}" class="w-full h-full object-cover">
                             </button>
                             @if(auth()->check() && auth()->user()->role === 'admin')
-                            <button type="button" onclick="openPackagePhotosModal('gallery_{{ $index }}')" title="Ganti Foto Galeri {{ $index + 1 }}" class="absolute top-1.5 right-1.5 z-10 w-6 h-6 rounded-md bg-white/95 hover:bg-white text-wukirsari-primary shadow-md inline-flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity border border-wukirsari-border cursor-pointer">
+                            <button type="button" onclick="openPackagePhotosModal('gallery_{{ $index }}')" title="Ganti Foto Galeri {{ $index + 1 }}" class="absolute top-1.5 right-1.5 z-10 w-6 h-6 rounded-lg bg-white/95 hover:bg-white text-wukirsari-primary shadow-md inline-flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity border border-wukirsari-border cursor-pointer">
                                 <x-icon name="pencil" class="w-3.5 h-3.5 shrink-0" />
                             </button>
                             @endif
@@ -181,11 +181,11 @@
                 <div class="pt-2">
                     
                     <!-- Tab Headers -->
-                    <div class="flex items-center gap-2 border-b border-wukirsari-border pb-3 overflow-x-auto whitespace-nowrap" id="tab-nav">
-                        <button type="button" onclick="switchTab('itinerary', this)" class="tab-btn min-h-[40px] sm:min-h-0 px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-wukirsari-primary text-white transition-all shadow-xs tabular-nums">
+                    <div role="tablist" aria-label="Detail paket" class="flex items-center gap-2 border-b border-wukirsari-border pb-3 overflow-x-auto whitespace-nowrap" id="tab-nav">
+                        <button type="button" role="tab" aria-selected="true" onclick="switchTab('itinerary', this)" class="tab-btn min-h-[40px] sm:min-h-0 px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-wukirsari-primary text-white transition-all shadow-xs tabular-nums">
                             Itinerary ({{ count($package->routes_array) }} Destinasi)
                         </button>
-                        <button type="button" onclick="switchTab('ketentuan', this)" class="tab-btn min-h-[40px] sm:min-h-0 px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-merapiText-secondary hover:text-wukirsari-primary hover:bg-wukirsari-sage/50 transition-all">
+                        <button type="button" role="tab" aria-selected="false" onclick="switchTab('ketentuan', this)" class="tab-btn min-h-[40px] sm:min-h-0 px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-merapiText-secondary hover:text-wukirsari-primary hover:bg-wukirsari-sage/50 transition-all">
                             Ketentuan
                         </button>
                     </div>
@@ -309,7 +309,7 @@
                         </div>
                     </div>
 
-                    <a href="{{ route('booking.create', ['package' => $package->slug]) }}" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-sm font-bold shadow-md shadow-wukirsari-primary/20 transition-all active:scale-95">
+                    <a href="{{ route('booking.create', ['package' => $package->slug]) }}" class="btn-lg w-full inline-flex items-center justify-center gap-2 px-6 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-md shadow-wukirsari-primary/20 transition-all active:scale-95">
                         <span>Booking Sekarang</span>
                         <x-icon name="arrow-right" class="w-4 h-4 shrink-0" />
                     </a>
@@ -610,7 +610,7 @@
                             <span class="text-base font-bold text-merapiText-primary font-display">{{ $other->formatted_price }}</span>
                             <span class="text-xs font-medium text-merapiText-secondary">/ jeep</span>
                         </div>
-                        <a href="{{ route('packages.show', $other->slug) }}" class="min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center px-4 py-2 rounded-full border border-wukirsari-border hover:border-wukirsari-primary text-merapiText-primary hover:text-wukirsari-primary text-xs font-semibold transition-all">
+                        <a href="{{ route('packages.show', $other->slug) }}" class="btn-sm inline-flex items-center justify-center px-4 rounded-full border border-wukirsari-border hover:border-wukirsari-primary text-merapiText-primary hover:text-wukirsari-primary transition-all">
                             Detail
                         </a>
                     </div>
@@ -633,7 +633,7 @@
                 <span class="text-xs font-medium text-merapiText-secondary">/ jeep</span>
             </div>
         </div>
-        <a href="{{ route('booking.create', ['package' => $package->slug]) }}" class="min-h-10 sm:min-h-0 shrink-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs sm:text-sm font-bold shadow-md transition-all active:scale-95">
+        <a href="{{ route('booking.create', ['package' => $package->slug]) }}" class="btn-md shrink-0 inline-flex items-center justify-center gap-1.5 px-5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-md transition-all active:scale-95">
             <span>Booking Sekarang</span>
             <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
         </a>
@@ -755,7 +755,7 @@
                         <!-- Preview Thumbnail -->
                         <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900 border border-wukirsari-border shadow-inner">
                             <img id="gallery_preview_{{ $i }}" src="{{ $curThumb }}" alt="Galeri {{ $i + 1 }}" class="w-full h-full object-cover">
-                            <span id="gallery_label_{{ $i }}" class="absolute bottom-2 left-2 bg-black/75 backdrop-blur text-white text-xs font-medium px-2 py-0.5 rounded">
+                            <span id="gallery_label_{{ $i }}" class="absolute bottom-2 left-2 bg-black/75 backdrop-blur text-white text-xs font-medium px-2 py-0.5 rounded-lg">
                                 Foto Saat Ini
                             </span>
                         </div>

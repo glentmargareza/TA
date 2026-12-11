@@ -9,7 +9,7 @@
         
         <!-- Breadcrumb / Tombol Kembali -->
         <div class="flex items-center justify-between flex-wrap gap-4">
-            <a href="{{ route('home') }}#paket" class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-wukirsari-border text-merapiText-secondary hover:text-wukirsari-primary hover:border-wukirsari-primary text-xs sm:text-sm font-semibold shadow-xs transition-all group">
+            <a href="{{ route('home') }}#paket" class="btn-sm inline-flex items-center gap-2 px-4 rounded-full bg-white border border-wukirsari-border text-merapiText-secondary hover:text-wukirsari-primary hover:border-wukirsari-primary shadow-xs transition-all group">
                 <svg class="w-4 h-4 text-wukirsari-primary group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                 </svg>
@@ -33,7 +33,7 @@
                 <span class="text-rose-700 text-base shrink-0">⚠</span>
                 <span>{{ session('error') }}</span>
             </div>
-            <button type="button" onclick="this.parentElement.remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-rose-700 hover:text-rose-950 hover:bg-rose-100 cursor-pointer shrink-0 transition-colors" aria-label="Tutup pesan">
+            <button type="button" onclick="this.parentElement.remove()" class="btn-icon rounded-full inline-flex items-center justify-center text-rose-700 hover:text-rose-950 hover:bg-rose-100 cursor-pointer shrink-0 transition-colors" aria-label="Tutup pesan">
                 <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
             </button>
         </div>
@@ -45,7 +45,7 @@
                 <span class="text-rose-700 text-base shrink-0">⚠</span>
                 <span>{{ $errors->first() }}</span>
             </div>
-            <button type="button" onclick="this.parentElement.remove()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-rose-700 hover:text-rose-950 hover:bg-rose-100 cursor-pointer shrink-0 transition-colors" aria-label="Tutup pesan">
+            <button type="button" onclick="this.parentElement.remove()" class="btn-icon rounded-full inline-flex items-center justify-center text-rose-700 hover:text-rose-950 hover:bg-rose-100 cursor-pointer shrink-0 transition-colors" aria-label="Tutup pesan">
                 <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
             </button>
         </div>
@@ -95,7 +95,7 @@
                                 <p class="text-xs text-merapiText-secondary">Deteksi otomatis ketersediaan jadwal & status bookingan armada jeep.</p>
                             </div>
                         </div>
-                        <button type="button" id="toggleCalBtn" class="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-wukirsari-border hover:border-wukirsari-primary/50 bg-wukirsari-cream hover:bg-wukirsari-sage text-xs font-bold text-merapiText-primary transition-all cursor-pointer">
+                        <button type="button" id="toggleCalBtn" class="btn-sm inline-flex items-center gap-1.5 px-3 rounded-full border border-wukirsari-border hover:border-wukirsari-primary/50 bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary transition-all cursor-pointer">
                             <svg class="w-3.5 h-3.5 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                             <span id="toggleCalText">Tutup Kalender Visual</span>
                         </button>
@@ -108,13 +108,13 @@
                                 <span class="font-bold text-sm sm:text-base text-merapiText-primary font-display" id="calMonthTitle">November 2026</span>
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <button type="button" id="calPrevBtn" class="w-10 h-10 sm:w-8 sm:h-8 rounded-lg bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Sebelumnya">
+                                <button type="button" id="calPrevBtn" class="btn-icon rounded-full bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Sebelumnya">
                                     <svg class="w-4 h-4 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
                                 </button>
-                                <button type="button" id="calTodayBtn" class="min-h-10 sm:min-h-0 px-2.5 py-1.5 rounded-lg bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-xs font-bold text-merapiText-primary transition-all cursor-pointer">
+                                <button type="button" id="calTodayBtn" class="btn-sm px-3 rounded-full bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary transition-all cursor-pointer">
                                     Hari Ini
                                 </button>
-                                <button type="button" id="calNextBtn" class="w-10 h-10 sm:w-8 sm:h-8 rounded-lg bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Berikutnya">
+                                <button type="button" id="calNextBtn" class="btn-icon rounded-full bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Berikutnya">
                                     <svg class="w-4 h-4 translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                                 </button>
                             </div>
@@ -172,9 +172,9 @@
                         <div class="p-4 rounded-lg bg-wukirsari-cream/60 border border-wukirsari-border space-y-3">
                             <label class="block text-xs font-bold text-merapiText-primary">Jumlah Penumpang (Orang)</label>
                             <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-wukirsari-border shadow-2xs">
-                                <button type="button" id="paxMinus" class="btn-icon w-10 h-10 rounded-lg bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center leading-none transition-colors cursor-pointer active:scale-95">−</button>
+                                <button type="button" id="paxMinus" class="btn-icon rounded-full bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center leading-none transition-colors cursor-pointer active:scale-95">−</button>
                                 <output id="pax" class="font-extrabold text-lg text-merapiText-primary font-display tabular-nums">4</output>
-                                <button type="button" id="paxPlus" class="btn-icon w-10 h-10 rounded-lg bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center leading-none transition-colors cursor-pointer active:scale-95">+</button>
+                                <button type="button" id="paxPlus" class="btn-icon rounded-full bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center leading-none transition-colors cursor-pointer active:scale-95">+</button>
                             </div>
                             <span class="block text-xs text-merapiText-secondary">*Maksimal 4 penumpang per armada jeep.</span>
                         </div>
@@ -183,9 +183,9 @@
                         <div class="p-4 rounded-lg bg-wukirsari-cream/60 border border-wukirsari-border space-y-3">
                             <label class="block text-xs font-bold text-merapiText-primary">Jumlah Armada Jeep</label>
                             <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-wukirsari-border shadow-2xs">
-                                <button type="button" id="minus" class="btn-icon w-10 h-10 rounded-lg bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center leading-none transition-colors cursor-pointer active:scale-95">−</button>
+                                <button type="button" id="minus" class="btn-icon rounded-full bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center leading-none transition-colors cursor-pointer active:scale-95">−</button>
                                 <output id="qty" class="font-extrabold text-lg text-wukirsari-primary font-display tabular-nums">1</output>
-                                <button type="button" id="plus" class="btn-icon w-10 h-10 rounded-lg bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center leading-none transition-colors cursor-pointer active:scale-95">+</button>
+                                <button type="button" id="plus" class="btn-icon rounded-full bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center leading-none transition-colors cursor-pointer active:scale-95">+</button>
                             </div>
                             <span class="block text-xs font-bold text-wukirsari-primary tabular-nums" id="jeepHint"></span>
                         </div>
@@ -263,11 +263,11 @@
                     <div class="space-y-2 pt-2">
                         <label class="block text-xs font-bold text-merapiText-primary">Pilihan Skema Pembayaran</label>
                         <div class="grid grid-cols-2 gap-2.5 pay tabular-nums">
-                            <button type="button" class="po sel p-3 rounded-lg border text-left transition-all cursor-pointer" data-p="full">
+                            <button type="button" role="radio" aria-checked="true" class="po sel p-3 rounded-lg border text-left transition-all cursor-pointer" data-p="full">
                                 <strong class="block text-xs font-bold text-merapiText-primary">Lunas (100%)</strong>
                                 <span class="block text-xs text-merapiText-secondary mt-0.5">Langsung beres</span>
                             </button>
-                            <button type="button" class="po p-3 rounded-lg border text-left transition-all cursor-pointer" data-p="dp">
+                            <button type="button" role="radio" aria-checked="false" class="po p-3 rounded-lg border text-left transition-all cursor-pointer" data-p="dp">
                                 <strong class="block text-xs font-bold text-merapiText-primary">Uang Muka (DP 30%)</strong>
                                 <span class="block text-xs text-merapiText-secondary mt-0.5">Sisa di basecamp</span>
                             </button>
@@ -280,7 +280,7 @@
                     </div>
  
                     <!-- Tombol Lanjutkan -->
-                    <button id="submit" type="button" class="w-full py-4 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]">
+                    <button id="submit" type="button" class="btn-lg w-full rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]">
                         <span>Konfirmasi & Terbitkan E-Tiket</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </button>
@@ -419,7 +419,7 @@ const pkgsEl = $('#pkgs');
 function renderPackageCards() {
   if (!pkgsEl || !PACKAGES.length) return;
   pkgsEl.innerHTML = PACKAGES.map(p => `
-    <button type="button" class="pkg ${String(p.id)===String(state.pkg)?'sel':''} p-4 rounded-lg border border-wukirsari-border bg-white text-left transition-all flex flex-col justify-between gap-3 cursor-pointer hover:border-wukirsari-primary/50 relative group" data-id="${p.id}">
+    <button type="button" role="radio" aria-checked="${String(p.id)===String(state.pkg)?'true':'false'}" class="pkg ${String(p.id)===String(state.pkg)?'sel':''} p-4 rounded-lg border border-wukirsari-border bg-white text-left transition-all flex flex-col justify-between gap-3 cursor-pointer hover:border-wukirsari-primary/50 relative group" data-id="${p.id}">
       <div>
         <h3 class="font-bold text-sm text-merapiText-primary font-display group-hover:text-wukirsari-primary transition-colors">${esc(p.name)}</h3>
         <div class="text-xs font-extrabold text-wukirsari-primary font-display mt-0.5 tabular-nums">${rp(p.price)} <span class="text-xs font-normal text-merapiText-muted">/ jeep</span></div>
@@ -635,7 +635,7 @@ function renderInteractiveCalendar() {
     }
 
     html += `
-      <button type="button" class="${btnClass}" data-date="${dStr}" ${isPast ? 'disabled' : ''}>
+      <button type="button" role="gridcell" class="${btnClass}" data-date="${dStr}" ${isPast ? 'disabled' : ''}>
         <span class="text-xs sm:text-xs font-bold leading-none">${day}</span>
         ${indicatorHtml}
       </button>

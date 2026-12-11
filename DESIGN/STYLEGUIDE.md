@@ -67,6 +67,14 @@ export default {
 }
 ```
 
+### Token Status Semantik (Semantic Status Palette)
+Untuk badge status, notifikasi, alert, dan indikator operasional admin:
+- **`success`** (`emerald-*`): Lunas, Aktif, Selesai terverifikasi (`bg-emerald-50`/`100`, `text-emerald-700`/`800`, `border-emerald-200`).
+- **`warning`** (`amber-*`): DP Terbayar, Peringatan, Menunggu Konfirmasi (`bg-amber-50`/`100`, `text-amber-700`/`800`, `border-amber-200`).
+- **`danger`** (`rose-*`): Dibatalkan, Error, Aksi Destruktif (`bg-rose-50`/`100`, `text-rose-700`/`800`, `border-rose-200`).
+- **`info`** (`sky-*`): Informasi, Pembayaran Digital / Bank (`bg-sky-50`/`100`, `text-sky-700`/`800`, `border-sky-200`).
+- **`neutral`** (`slate-*`): Selesai netral, Non-aktif, Metadata sekunder (`bg-slate-50`/`100`/`200`, `text-slate-600`/`700`, `border-slate-200`).
+
 ---
 
 ## 3. Tipografi & Gaya Tulisan (Typography System)
@@ -142,6 +150,14 @@ Skala ukuran tombol resmi (diwujudkan via `.btn-lg`, `.btn-md`, `.btn-sm`, `.btn
 * **White Pill Button (Di Dalam Kotak Hijau)**:
   - Gaya: `bg-white text-[#1E3F20] font-semibold rounded-full py-2.5 px-6 hover:bg-gray-100 shadow-md`
   - Contoh: Tombol *"Tentang Kami ->"*.
+
+#### 5.1.1 Chip & Tab (`chip/tab`)
+Komponen terpisah dari tombol aksi (`button`): mencakup elemen dengan `role="tab"`, `[aria-selected]`, filter chip, dan toggle segmen kecil (mis. `#btnChartBar`, `#btnChartLine`, `#btnMetricRevenue`, `#btnMetricBookings`).
+- **Ukuran**: tinggi `32px–36px` (`min-h-10` di mobile bila berfungsi sebagai target sentuh mandiri), radius `pill` (`rounded-full`) untuk chip/tab filter atau `rounded-lg` untuk toggle segmen, font `12px–14px` dengan `font-semibold`.
+- **Maksimal 2 gaya (Active & Inactive)**:
+  - **Active**: `bg-wukirsari-primary text-white border-wukirsari-primary` (atau `bg-white text-emerald-800 shadow-2xs` di dalam segmen).
+  - **Inactive**: `bg-white text-merapiText-secondary border border-wukirsari-border hover:bg-wukirsari-cream` (atau `text-merapiText-secondary` di dalam segmen).
+- **Aturan Audit**: Dalam `audit:structure`, `chip/tab` dihitung terpisah dari varian tombol (maksimal 2 gaya) agar tidak membebani kuota 4 varian tombol.
 
 ### 5.2 Kartu Paket Wisata (Package Card)
 * **Wadah Kartu**:
