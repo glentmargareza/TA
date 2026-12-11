@@ -390,8 +390,10 @@ class BookingPaymentTest extends TestCase
             'paid_at' => now(),
         ]);
 
+        $admin = \App\Models\User::where('role', 'admin')->first() ?? \App\Models\User::factory()->create(['role' => 'admin']);
+
         // Admin kasir basecamp melakukan pelunasan sisa tagihan secara tunai
-        $response = $this->post(route('admin.settle', $booking->id));
+        $response = $this->actingAs($admin)->post(route('admin.settle', $booking->id));
         $response->assertRedirect();
         $response->assertSessionHas('success');
 
@@ -582,9 +584,68 @@ class BookingPaymentTest extends TestCase
         }
 
         $response = $this->actingAs($customer)->get('/admin');
-        // Harus ditolak dan dialihkan ke login dengan pesan info
-        $response->assertRedirect(route('login'));
-        $response->assertSessionHas('info');
+        // Pengguna login non-admin harus ditolak dengan HTTP 403
+        $response->assertStatus(403);
+    }
+
+    /**
+     * Memverifikasi perlindungan endpoint admin (GET, mutasi POST, dan AJAX JSON) untuk guest, non-admin, dan admin.
+     */
+    public function test_admin_endpoints_enforce_authentication_and_admin_role(): void
+    {
+        $booking = $this->createIsolatedBooking([
+            'payment_mode' => 'DP',
+            'total_amount' => 500000,
+            'paid_amount' => 150000,
+            'remaining_amount' => 350000,
+            'booking_status' => 'DP_PAID',
+        ]);
+
+        $customer = \App\Models\User::where('role', '!=', 'admin')->first() ?? \App\Models\User::factory()->create([
+            'role' => 'user',
+        ]);
+        $admin = \App\Models\User::where('role', 'admin')->first() ?? \App\Models\User::factory()->create([
+            'role' => 'admin',
+        ]);
+
+        // 1. Guest (belum login): web diarahkan ke login, AJAX/JSON mendapat 401 JSON
+        $this->get(route('admin.bookings'))->assertRedirect(route('login'));
+        $this->post(route('admin.settle', $booking->id))->assertRedirect(route('login'));
+        $this->postJson(route('admin.scanner.lookup'), ['token' => $booking->booking_code])
+            ->assertStatus(401)
+            ->assertJson(['status' => 'error']);
+        $this->postJson(route('admin.scanner.settle'), ['booking_id' => $booking->id, 'payment_method' => 'CASH'])
+            ->assertStatus(401)
+            ->assertJson(['status' => 'error']);
+
+        // 2. User biasa (sudah login non-admin): web mendapat 403, AJAX/JSON mendapat 403 JSON
+        $this->actingAs($customer)->get(route('admin.bookings'))->assertStatus(403);
+        $this->actingAs($customer)->post(route('admin.settle', $booking->id))->assertStatus(403);
+        $this->actingAs($customer)->post(route('admin.cancel', $booking->id))->assertStatus(403);
+        $this->actingAs($customer)->postJson(route('admin.scanner.lookup'), ['token' => $booking->booking_code])
+            ->assertStatus(403)
+            ->assertJson(['status' => 'error']);
+        $this->actingAs($customer)->postJson(route('admin.scanner.settle'), ['booking_id' => $booking->id, 'payment_method' => 'CASH'])
+            ->assertStatus(403)
+            ->assertJson(['status' => 'error']);
+
+        // Pastikan status booking tidak berubah oleh percobaan non-admin
+        $booking->refresh();
+        $this->assertEquals('DP_PAID', $booking->booking_status);
+
+        // 3. Admin dapat mengakses endpoint & AJAX dengan normal
+        $this->actingAs($admin)->get(route('admin.bookings'))->assertStatus(200);
+        $this->actingAs($admin)->postJson(route('admin.scanner.lookup'), ['token' => $booking->booking_code])
+            ->assertStatus(200)
+            ->assertJson(['code' => 'DP_PAID']);
+        $this->actingAs($admin)->post(route('admin.cancel', $booking->id))->assertRedirect();
+
+        $booking->refresh();
+        $this->assertEquals('CANCELLED', $booking->booking_status);
+
+        // 4. Halaman login tetap dapat diakses tanpa autentikasi
+        auth()->logout();
+        $this->get(route('login'))->assertStatus(200);
     }
 
     /**
@@ -1076,5 +1137,376 @@ class BookingPaymentTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee($booking->booking_code);
         $response->assertSee('Verifikasi Tiket');
+    }
+
+    /**
+     * Memverifikasi pilihan bayar tunai DP tetap PENDING, belum menerbitkan E-Ticket, dan idempoten saat dikirim ulang.
+     */
+    public function test_cash_dp_remains_pending_without_etiket_and_prevents_duplicate(): void
+    {
+        $booking = $this->createIsolatedBooking([
+            'payment_mode' => 'DP',
+            'total_amount' => 500000,
+            'paid_amount' => 150000,
+            'remaining_amount' => 350000,
+            'lock_expires_at' => now('Asia/Jakarta')->addMinutes(30),
+        ]);
+
+        // 1. Kirim pilihan bayar tunai DP
+        $res1 = $this->post(route('booking.confirm_cash', $booking->booking_code));
+        $res1->assertRedirect(route('booking.payment', $booking->booking_code));
+
+        $booking->refresh();
+        $this->assertEquals('PENDING', $booking->booking_status);
+        $this->assertEquals(0, $booking->assignments()->count());
+
+        $cashPayments = Payment::where('booking_id', $booking->id)->where('payment_type', 'CASH')->get();
+        $this->assertCount(1, $cashPayments);
+        $this->assertEquals('PENDING', $cashPayments->first()->payment_status);
+        $this->assertNull($cashPayments->first()->paid_at);
+
+        // E-Ticket belum boleh diakses
+        $this->get(route('booking.success', $booking->booking_code))
+            ->assertRedirect(route('booking.payment', $booking->booking_code));
+
+        // Halaman payment menampilkan status menunggu konfirmasi loket + kode booking
+        $this->get(route('booking.payment', $booking->booking_code))
+            ->assertStatus(200)
+            ->assertSee('Menunggu Pembayaran di Loket Basecamp')
+            ->assertSee($booking->booking_code);
+
+        // 2. Kirim berulang tidak membuat payment ganda
+        $res2 = $this->post(route('booking.confirm_cash', $booking->booking_code));
+        $res2->assertRedirect(route('booking.payment', $booking->booking_code));
+        $this->assertCount(1, Payment::where('booking_id', $booking->id)->where('payment_type', 'CASH')->get());
+    }
+
+    /**
+     * Memverifikasi pilihan bayar tunai LUNAS tetap PENDING dan belum menerbitkan E-Ticket.
+     */
+    public function test_cash_full_remains_pending_without_etiket(): void
+    {
+        $booking = $this->createIsolatedBooking([
+            'payment_mode' => 'FULL',
+            'total_amount' => 500000,
+            'paid_amount' => 500000,
+            'remaining_amount' => 0,
+            'lock_expires_at' => now('Asia/Jakarta')->addMinutes(30),
+        ]);
+
+        $res = $this->post(route('booking.confirm_cash', $booking->booking_code));
+        $res->assertRedirect(route('booking.payment', $booking->booking_code));
+
+        $booking->refresh();
+        $this->assertEquals('PENDING', $booking->booking_status);
+        $this->assertEquals(0, $booking->assignments()->count());
+
+        $payment = Payment::where('booking_id', $booking->id)->where('payment_type', 'CASH')->first();
+        $this->assertNotNull($payment);
+        $this->assertEquals('PENDING', $payment->payment_status);
+        $this->assertNull($payment->paid_at);
+
+        $this->get(route('booking.success', $booking->booking_code))
+            ->assertRedirect(route('booking.payment', $booking->booking_code));
+    }
+
+    /**
+     * Memverifikasi admin dapat mengonfirmasi tunai DP lalu melunasinya via QR Scanner.
+     */
+    public function test_admin_confirms_cash_dp_then_settles_via_scanner(): void
+    {
+        $admin = \App\Models\User::where('role', 'admin')->first() ?? \App\Models\User::factory()->create(['role' => 'admin']);
+        $booking = $this->createIsolatedBooking([
+            'payment_mode' => 'DP',
+            'total_amount' => 500000,
+            'paid_amount' => 150000,
+            'remaining_amount' => 350000,
+            'lock_expires_at' => now('Asia/Jakarta')->addMinutes(30),
+        ]);
+
+        $this->post(route('booking.confirm_cash', $booking->booking_code));
+
+        // Admin konfirmasi DP di loket
+        $this->actingAs($admin)->post(route('admin.confirm_cash', $booking->id))->assertRedirect();
+
+        $booking->refresh();
+        $this->assertEquals('DP_PAID', $booking->booking_status);
+        $this->assertEquals(150000, (int) round($booking->paid_amount));
+        $this->assertEquals(350000, (int) round($booking->remaining_amount));
+        $this->assertGreaterThanOrEqual(1, $booking->assignments()->count());
+
+        // E-Ticket DP & QR tersedia
+        $this->get(route('booking.success', $booking->booking_code))
+            ->assertStatus(200)
+            ->assertSee($booking->booking_code)
+            ->assertSee('Verifikasi Tiket');
+
+        // Pelunasan melalui QR Scanner admin
+        $lookup = $this->actingAs($admin)->postJson(route('admin.scanner.lookup'), [
+            'token' => route('ticket.show', $booking->booking_code),
+        ]);
+        $lookup->assertStatus(200)->assertJson(['code' => 'DP_PAID']);
+
+        $settle = $this->actingAs($admin)->postJson(route('admin.scanner.settle'), [
+            'booking_id' => $booking->id,
+            'payment_method' => 'CASH',
+        ]);
+        $settle->assertStatus(200)->assertJson(['status' => 'success']);
+
+        $booking->refresh();
+        $this->assertEquals('FULL_PAID', $booking->booking_status);
+        $this->assertEquals(0, (int) round($booking->remaining_amount));
+    }
+
+    /**
+     * Memverifikasi admin dapat mengonfirmasi tunai LUNAS sehingga status FULL_PAID dan E-Ticket tersedia.
+     */
+    public function test_admin_confirms_cash_full_and_issues_full_paid_etiket(): void
+    {
+        $admin = \App\Models\User::where('role', 'admin')->first() ?? \App\Models\User::factory()->create(['role' => 'admin']);
+        $booking = $this->createIsolatedBooking([
+            'payment_mode' => 'FULL',
+            'total_amount' => 500000,
+            'paid_amount' => 500000,
+            'remaining_amount' => 0,
+            'lock_expires_at' => now('Asia/Jakarta')->addMinutes(30),
+        ]);
+
+        $this->post(route('booking.confirm_cash', $booking->booking_code));
+        $this->actingAs($admin)->post(route('admin.confirm_cash', $booking->id))->assertRedirect();
+
+        $booking->refresh();
+        $this->assertEquals('FULL_PAID', $booking->booking_status);
+        $this->assertEquals(0, (int) round($booking->remaining_amount));
+
+        $this->get(route('booking.success', $booking->booking_code))
+            ->assertStatus(200)
+            ->assertSee('Pembayaran Berhasil')
+            ->assertSee($booking->booking_code);
+    }
+
+    /**
+     * Memverifikasi kuota tertahan sebelum batas waktu tunai, dilepas setelah lewat batas waktu, dan online tetap 30 menit.
+     */
+    public function test_cash_quota_lock_expiry_and_online_30min_lock(): void
+    {
+        $slot = ScheduleSlot::where('slot_label', 'not like', '%Sunrise%')->first() ?? ScheduleSlot::first();
+        $package = Package::where('slug', 'not like', '%sunrise%')->where('name', 'not like', '%Sunrise%')->first() ?? Package::first();
+        $tripDate = date('Y-m-d', strtotime('+6 days'));
+
+        $baselineBooked = \App\Services\SlotAvailabilityService::getBookedJeeps($slot->id, $tripDate);
+
+        // 1. Booking baru memakai batas waktu online 30 menit
+        $this->post('/booking', [
+            'package_id' => $package->id,
+            'slot_id' => $slot->id,
+            'trip_date' => $tripDate,
+            'passenger_count' => 4,
+            'jeep_quantity' => 1,
+            'arrival_type' => 'self_drive',
+            'customer_name' => 'Online Lock Tester',
+            'customer_phone' => '081234561111',
+            'payment_mode' => 'FULL',
+        ])->assertRedirect();
+
+        $onlineBooking = Booking::where('customer_phone', '081234561111')->latest()->first();
+        $this->assertNotNull($onlineBooking->lock_expires_at);
+        $diffMinutes = now('Asia/Jakarta')->diffInMinutes($onlineBooking->lock_expires_at, false);
+        $this->assertGreaterThanOrEqual(28, $diffMinutes);
+        $this->assertLessThanOrEqual(31, $diffMinutes);
+
+        // 2. Pilih bayar tunai -> lock_expires_at menjadi 30 menit sebelum jadwal trip dan kuota tetap tertahan
+        $this->post(route('booking.confirm_cash', $onlineBooking->booking_code));
+        $onlineBooking->refresh();
+
+        $expectedCashDeadline = \Illuminate\Support\Carbon::parse($tripDate . ' ' . $slot->start_time, 'Asia/Jakarta')->subMinutes(30);
+        $this->assertEquals($expectedCashDeadline->format('Y-m-d H:i'), $onlineBooking->lock_expires_at->timezone('Asia/Jakarta')->format('Y-m-d H:i'));
+        $this->assertEquals($baselineBooked + 1, \App\Services\SlotAvailabilityService::getBookedJeeps($slot->id, $tripDate));
+
+        // 3. Simulasikan batas waktu tunai terlewati -> kuota dilepas dan status menjadi CANCELLED/EXPIRED
+        $onlineBooking->update(['lock_expires_at' => now('Asia/Jakarta')->subMinute()]);
+        $this->assertEquals($baselineBooked, \App\Services\SlotAvailabilityService::getBookedJeeps($slot->id, $tripDate));
+
+        $statusRes = $this->getJson(route('booking.status', $onlineBooking->booking_code));
+        $statusRes->assertStatus(200)->assertJson(['booking_status' => 'CANCELLED']);
+
+        $onlineBooking->refresh();
+        $this->assertEquals('CANCELLED', $onlineBooking->booking_status);
+        $this->assertEquals('EXPIRED', Payment::where('booking_id', $onlineBooking->id)->first()->payment_status);
+    }
+
+    /**
+     * Memverifikasi perpindahan dari CASH PENDING ke BRI VA dan DANA (Midtrans) menandai CASH EXPIRED dan menyelaraskan lock_expires_at.
+     */
+    public function test_switch_from_cash_pending_to_bri_va_and_dana_syncs_expiry_and_preserves_on_failure(): void
+    {
+        foreach (['bri_va', 'dana'] as $method) {
+            $booking = $this->createIsolatedBooking([
+                'payment_mode' => 'DP',
+                'total_amount' => 500000,
+                'paid_amount' => 150000,
+                'remaining_amount' => 350000,
+                'lock_expires_at' => now('Asia/Jakarta')->addMinutes(30),
+            ]);
+
+            // 1. Pilih tunai terlebih dahulu (CASH PENDING)
+            $this->post(route('booking.confirm_cash', $booking->booking_code));
+            $booking->refresh();
+            $originalCashDeadline = $booking->lock_expires_at->copy();
+
+            $cashPayment = Payment::where('booking_id', $booking->id)->where('payment_type', 'CASH')->first();
+            $this->assertNotNull($cashPayment);
+            $this->assertEquals('PENDING', $cashPayment->payment_status);
+
+            // 2. Jika request Midtrans gagal, CASH PENDING dan lock_expires_at tidak berubah
+            $failingService = new class extends \App\Services\MidtransCoreApiService {
+                protected function executeMidtransCharge(array $payload)
+                {
+                    throw new \RuntimeException('Simulated Midtrans network failure');
+                }
+            };
+            $this->app->instance(\App\Services\MidtransCoreApiService::class, $failingService);
+
+            $failRes = $this->postJson(route('booking.charge', $booking->booking_code), [
+                'payment_method' => $method,
+            ]);
+            $failRes->assertStatus(500);
+
+            $cashPayment->refresh();
+            $booking->refresh();
+            $this->assertEquals('PENDING', $cashPayment->payment_status);
+            $this->assertEquals($originalCashDeadline->format('Y-m-d H:i:s'), $booking->lock_expires_at->format('Y-m-d H:i:s'));
+
+            // 3. Jika request Midtrans sukses, CASH PENDING -> EXPIRED & lock_expires_at = Payment.expires_at
+            $midtransExpiry = now('Asia/Jakarta')->addMinutes(30)->format('Y-m-d H:i:s');
+            $successService = new class($midtransExpiry, $method) extends \App\Services\MidtransCoreApiService {
+                public function __construct(private string $expiry, private string $method)
+                {
+                    parent::__construct();
+                }
+
+                protected function executeMidtransCharge(array $payload)
+                {
+                    return (object) [
+                        'transaction_id' => 'MID-TRX-' . strtoupper($this->method),
+                        'transaction_status' => 'pending',
+                        'expiry_time' => $this->expiry,
+                        'va_numbers' => $this->method === 'bri_va' ? [(object) ['bank' => 'bri', 'va_number' => '1234567890']] : [],
+                        'qr_string' => $this->method === 'dana' ? 'QR-DANA-DUMMY' : null,
+                    ];
+                }
+            };
+            $this->app->instance(\App\Services\MidtransCoreApiService::class, $successService);
+
+            $okRes = $this->postJson(route('booking.charge', $booking->booking_code), [
+                'payment_method' => $method,
+            ]);
+            $okRes->assertStatus(201)->assertJson(['status' => 'success']);
+
+            $cashPayment->refresh();
+            $booking->refresh();
+            $onlinePayment = Payment::where('booking_id', $booking->id)
+                ->where('payment_method', $method)
+                ->where('payment_status', 'PENDING')
+                ->first();
+
+            $this->assertEquals('EXPIRED', $cashPayment->payment_status);
+            $this->assertNotNull($onlinePayment);
+            $this->assertEquals('PENDING', $booking->booking_status);
+            $this->assertEquals($onlinePayment->expires_at->format('Y-m-d H:i:s'), $booking->lock_expires_at->format('Y-m-d H:i:s'));
+        }
+    }
+
+    /**
+     * Memverifikasi validasi input Prioritas 5: kapasitas booking, tanggal, jadwal waktu, dan scanner QR.
+     */
+    public function test_priority_5_input_validations(): void
+    {
+        $package = Package::where('slug', 'not like', '%sunrise%')->first() ?? Package::first();
+        $slot = ScheduleSlot::where('is_active', true)->where('start_time', '!=', '04:30:00')->first() ?? ScheduleSlot::first();
+        $admin = \App\Models\User::where('role', 'admin')->first() ?? \App\Models\User::factory()->create(['role' => 'admin']);
+        $futureDate = now('Asia/Jakarta')->addDays(5)->format('Y-m-d');
+
+        // 1. Validasi kapasitas booking (tolak ekstrem & child > passenger, tetap dukung 5 orang dgn anak = 1 jeep)
+        $this->post(route('booking.store'), [
+            'package_id' => $package->id,
+            'slot_id' => $slot->id,
+            'trip_date' => $futureDate,
+            'passenger_count' => 999,
+            'customer_name' => 'Test Ekstrem',
+            'customer_phone' => '081234567890',
+        ])->assertSessionHasErrors('passenger_count');
+
+        $this->post(route('booking.store'), [
+            'package_id' => $package->id,
+            'slot_id' => $slot->id,
+            'trip_date' => $futureDate,
+            'passenger_count' => 4,
+            'child_count' => 5,
+            'customer_name' => 'Test Anak Berlebih',
+            'customer_phone' => '081234567890',
+        ])->assertSessionHasErrors('child_count');
+
+        $this->post(route('booking.store'), [
+            'package_id' => $package->id,
+            'slot_id' => $slot->id,
+            'trip_date' => $futureDate,
+            'passenger_count' => 4,
+            'jeep_quantity' => 51,
+            'customer_name' => 'Test Jeep Ekstrem',
+            'customer_phone' => '081234567890',
+        ])->assertSessionHasErrors('jeep_quantity');
+
+        // 2. Validasi tanggal pada cek slot, daftar booking, laporan, dan ekspor CSV
+        $this->getJson(route('booking.slot_availability', ['trip_date' => 'invalid-date']))->assertStatus(422);
+        $this->actingAs($admin)->getJson(route('admin.slot-availability', ['date' => '2026-99-99']))->assertStatus(422);
+        $this->actingAs($admin)->get(route('admin.bookings', ['trip_date' => 'bukan-tanggal']))->assertStatus(200);
+        $this->actingAs($admin)->get(route('admin.reports', ['period' => 'daily', 'date' => 'invalid']))->assertStatus(200);
+        $this->actingAs($admin)->get(route('admin.reports', ['period' => 'custom', 'start_date' => 'abc', 'end_date' => 'xyz']))->assertStatus(200);
+        $this->actingAs($admin)->get(route('admin.reports.csv', ['tab' => 'laba_rugi', 'period' => 'daily', 'date' => 'invalid']))->assertStatus(200);
+
+        // 3. Validasi jadwal (format jam & lintas tengah malam)
+        $this->actingAs($admin)->post(route('admin.schedules.store'), [
+            'slot_label' => 'Sesi Invalid',
+            'start_time' => '25:00',
+            'end_time' => 'abc',
+        ])->assertSessionHasErrors(['start_time', 'end_time']);
+
+        $this->actingAs($admin)->post(route('admin.schedules.store'), [
+            'slot_label' => 'Sesi Nol Menit',
+            'start_time' => '08:00',
+            'end_time' => '08:00',
+        ])->assertSessionHasErrors('end_time');
+
+        $this->actingAs($admin)->post(route('admin.schedules.store'), [
+            'slot_label' => 'Sesi Lintas Tengah Malam',
+            'start_time' => '23:00',
+            'end_time' => '01:00',
+        ])->assertSessionHasNoErrors();
+
+        // 4. Validasi scanner QR (panjang & karakter token)
+        $this->actingAs($admin)->postJson(route('admin.scanner.lookup'), [
+            'token' => str_repeat('A', 501),
+        ])->assertStatus(422);
+
+        $this->actingAs($admin)->postJson(route('admin.scanner.lookup'), [
+            'token' => 'INVALID TOKEN WITH SPACE & <script>',
+        ])->assertStatus(422);
+
+        $booking = $this->createIsolatedBooking([
+            'booking_status' => 'DP_PAID',
+            'payment_mode' => 'DP',
+            'total_amount' => 500000,
+            'paid_amount' => 150000,
+            'remaining_amount' => 350000,
+        ]);
+
+        $this->actingAs($admin)->postJson(route('admin.scanner.lookup'), [
+            'token' => $booking->qr_token,
+        ])->assertStatus(200)->assertJson(['status' => 'success', 'code' => 'DP_PAID']);
+
+        $this->actingAs($admin)->postJson(route('admin.scanner.lookup'), [
+            'token' => url('/tiket?code=' . $booking->booking_code),
+        ])->assertStatus(200)->assertJson(['status' => 'success', 'code' => 'DP_PAID']);
     }
 }

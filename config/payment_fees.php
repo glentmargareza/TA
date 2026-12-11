@@ -17,6 +17,8 @@ return [
     |
     */
 
+    'cash_payment_lead_minutes' => (int) env('CASH_PAYMENT_LEAD_MINUTES', 30),
+
     'fees' => [
         'bri_va' => [
             'type'        => 'flat',

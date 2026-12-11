@@ -805,6 +805,19 @@
         }
 
         // 3. Detail Modal Handlers (AJAX)
+        function sanitizeReceiptUrl(url) {
+            if (typeof url !== 'string' || url.trim() === '') return null;
+            try {
+                const parsed = new URL(url, window.location.origin);
+                if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+                    return parsed.href;
+                }
+            } catch (e) {
+                // Invalid URL
+            }
+            return null;
+        }
+
         function openDetailExpenseModal(id) {
             const modal = document.getElementById('modalDetailExpense');
             const card = document.getElementById('modalDetailExpenseCard');
@@ -828,7 +841,10 @@
                         // Receipt container
                         const receiptContainer = document.getElementById('detail_receipt_container');
                         if (receiptContainer) {
-                            if (d.receipt_url) {
+                            receiptContainer.textContent = '';
+                            const safeReceiptUrl = sanitizeReceiptUrl(d.receipt_url);
+
+                            if (safeReceiptUrl) {
                                 if (d.is_receipt_image) {
                                     receiptContainer.innerHTML = `
                                         <div class="relative rounded-2xl overflow-hidden border border-wukirsari-border bg-slate-900 group aspect-[16/10]">
@@ -904,7 +920,8 @@
             const modal = document.getElementById('modalReceiptLightbox');
             const img = document.getElementById('lightboxImage');
             const cap = document.getElementById('lightboxCaption');
-            if (!modal || !img) return;
+            const safeUrl = sanitizeReceiptUrl(url);
+            if (!modal || !img || !safeUrl) return;
 
             img.src = url;
             img.classList.remove('hidden');

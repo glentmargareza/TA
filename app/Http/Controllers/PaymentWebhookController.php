@@ -24,7 +24,7 @@ class PaymentWebhookController extends Controller
         Log::info('Midtrans Webhook Received: ', $payload);
 
         $orderId = $payload['order_id'] ?? null;
-        if (!$orderId) {
+        if (!is_string($orderId) || trim($orderId) === '') {
             return response()->json(['message' => 'Parameter order_id tidak ditemukan.'], 400);
         }
 
@@ -49,25 +49,55 @@ class PaymentWebhookController extends Controller
      */
     public static function syncOrder(string $orderId, ?array $payload = null): array
     {
-        $isWebhook = ($payload !== null && !empty($payload));
+        $isWebhook = ($payload !== null);
         $serverKey = config('services.midtrans.server_key');
 
-        // 1. Verifikasi Signature SHA-512 jika payload webhook disertakan
+        if (!is_string($serverKey) || trim($serverKey) === '') {
+            Log::error("Midtrans Server Key belum dikonfigurasi saat memproses Order {$orderId}");
+            return [
+                'success' => false,
+                'message' => 'Konfigurasi otentikasi payment gateway tidak valid.',
+                'code'    => 500,
+            ];
+        }
+
+        // 1. Verifikasi Signature SHA-512 secara fail-closed untuk setiap notifikasi webhook
         if ($isWebhook) {
+            $payloadOrderId    = $payload['order_id'] ?? null;
             $receivedSignature = $payload['signature_key'] ?? null;
             $statusCode        = $payload['status_code'] ?? null;
             $payloadGross      = $payload['gross_amount'] ?? null;
 
-            if ($receivedSignature && $statusCode && $payloadGross !== null) {
-                $expectedSignature = hash('sha512', $orderId . $statusCode . $payloadGross . $serverKey);
-                if (!hash_equals($expectedSignature, $receivedSignature)) {
-                    Log::warning("Midtrans Webhook Invalid Signature Key for Order {$orderId}");
-                    return [
-                        'success' => false,
-                        'message' => 'Tanda tangan tidak sah.',
-                        'code'    => 401,
-                    ];
-                }
+            if (
+                !is_string($payloadOrderId) ||
+                $payloadOrderId !== $orderId ||
+                !is_string($receivedSignature) ||
+                trim($receivedSignature) === '' ||
+                (!is_string($statusCode) && !is_numeric($statusCode)) ||
+                trim((string) $statusCode) === '' ||
+                (!is_string($payloadGross) && !is_numeric($payloadGross)) ||
+                trim((string) $payloadGross) === ''
+            ) {
+                Log::warning("Midtrans Webhook Missing Mandatory Verification Fields for Order {$orderId}");
+                return [
+                    'success' => false,
+                    'message' => 'Data verifikasi notifikasi tidak lengkap atau tidak valid.',
+                    'code'    => 401,
+                ];
+            }
+
+            $expectedSignature = hash(
+                'sha512',
+                $orderId . (string) $statusCode . (string) $payloadGross . $serverKey
+            );
+
+            if (!hash_equals($expectedSignature, $receivedSignature)) {
+                Log::warning("Midtrans Webhook Invalid Signature Key for Order {$orderId}");
+                return [
+                    'success' => false,
+                    'message' => 'Tanda tangan tidak sah.',
+                    'code'    => 401,
+                ];
             }
         }
 

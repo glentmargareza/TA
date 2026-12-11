@@ -208,7 +208,11 @@
                         <span class="text-xs font-bold uppercase tracking-wider ${cfg.titleColor}">${cfg.title}</span>
                         <span class="text-xs text-merapiText-muted font-medium">Baru saja</span>
                     </div>
+<<<<<<< HEAD
                     <p class="text-xs font-semibold text-merapiText-primary leading-snug break-words">${message}</p>
+=======
+                    <p class="toast-message text-xs font-semibold text-slate-700 leading-snug break-words"></p>
+>>>>>>> origin/anin
                 </div>
                 <button type="button" onclick="dismissToast(this.closest('.toast-card'))" class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-primary hover:bg-wukirsari-sage transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -218,6 +222,11 @@
                 <div class="toast-progress-bar h-full ${cfg.barColor}" style="animation: toastProgressBar ${duration}ms linear forwards;"></div>
             </div>
         `;
+
+        const msgEl = card.querySelector('.toast-message');
+        if (msgEl) {
+            msgEl.textContent = String(message ?? '');
+        }
 
         container.appendChild(card);
 

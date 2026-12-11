@@ -140,10 +140,16 @@ class BookingController extends Controller
     public function checkSlotAvailability(Request $request)
     {
         $date = $request->query('trip_date');
-        $jeeps = max(1, (int) $request->query('jeep_quantity', 1));
+        $jeeps = min(50, max(1, (int) $request->query('jeep_quantity', 1)));
 
-        if (!$date) {
+        if (!is_string($date) || trim($date) === '') {
             return response()->json(['error' => 'Tanggal wajib disertakan'], 422);
+        }
+
+        $date = trim($date);
+        $parsedDate = \DateTime::createFromFormat('Y-m-d', $date);
+        if (!$parsedDate || $parsedDate->format('Y-m-d') !== $date) {
+            return response()->json(['error' => 'Format tanggal tidak valid. Gunakan format YYYY-MM-DD.'], 422);
         }
 
         $result = \App\Services\SlotAvailabilityService::getSlotAvailability($date, $jeeps);
@@ -171,9 +177,9 @@ class BookingController extends Controller
             'package_id' => 'required|exists:packages,id',
             'slot_id' => 'required|exists:schedule_slots,id',
             'trip_date' => 'required|date|after_or_equal:today',
-            'passenger_count' => 'required|integer|min:1',
-            'child_count' => 'nullable|integer|min:0',
-            'jeep_quantity' => 'nullable|integer|min:1',
+            'passenger_count' => 'required|integer|min:1|max:200',
+            'child_count' => 'nullable|integer|min:0|lte:passenger_count',
+            'jeep_quantity' => 'nullable|integer|min:1|max:50',
             'arrival_type' => 'nullable|in:self_drive,pickup',
             'pickup_address' => 'required_if:arrival_type,pickup|nullable|string|max:500',
             'pickup_lat' => ['nullable', 'numeric', 'between:-11.5,6.5', Rule::requiredIf($needsCoords)],
@@ -194,6 +200,9 @@ class BookingController extends Controller
             'package_id.required' => 'Paket wisata wajib dipilih.',
             'passenger_count.required' => 'Jumlah orang wajib diisi.',
             'passenger_count.min' => 'Jumlah peserta minimal 1 orang.',
+            'passenger_count.max' => 'Jumlah peserta maksimal 200 orang per pemesanan.',
+            'child_count.lte' => 'Jumlah anak tidak boleh melebihi total penumpang.',
+            'jeep_quantity.max' => 'Jumlah jeep maksimal 50 unit per pemesanan.',
             'pickup_address.required_if' => 'Nama hotel / alamat penjemputan wajib diisi.',
             'pickup_lat.required' => 'Lokasi penjemputan belum ditentukan. Pilih hotel dari daftar atau bagikan lokasi.',
             'pickup_lng.required' => 'Lokasi penjemputan belum ditentukan. Pilih hotel dari daftar atau bagikan lokasi.',
@@ -577,11 +586,28 @@ class BookingController extends Controller
     }
 
     /**
-     * Konfirmasi opsi bayar tunai langsung di Loket Basecamp
+     * Menghitung batas waktu pembayaran tunai di loket basecamp (default: 30 menit sebelum jadwal trip).
+     */
+    private function calculateCashDeadline(Booking $booking): \Illuminate\Support\Carbon
+    {
+        $booking->loadMissing('slot');
+        $slotStartTime = $booking->slot ? (string) $booking->slot->start_time : '08:00:00';
+        $tripDateStr = $booking->trip_date instanceof \DateTimeInterface
+            ? $booking->trip_date->format('Y-m-d')
+            : \Illuminate\Support\Carbon::parse($booking->trip_date, 'Asia/Jakarta')->format('Y-m-d');
+
+        $leadMinutes = max(0, (int) config('payment_fees.cash_payment_lead_minutes', 30));
+
+        return \Illuminate\Support\Carbon::parse($tripDateStr . ' ' . $slotStartTime, 'Asia/Jakarta')
+            ->subMinutes($leadMinutes);
+    }
+
+    /**
+     * Konfirmasi opsi bayar tunai langsung di Loket Basecamp (menunggu verifikasi kasir)
      */
     public function confirmCash(Request $request, string $code)
     {
-        $booking = Booking::with('package')->where('booking_code', $code)->firstOrFail();
+        $booking = Booking::with(['package', 'slot'])->where('booking_code', $code)->firstOrFail();
 
         // Guard: Jika sedang menunggu verifikasi manual transfer
         if ($booking->booking_status === 'WAITING_CONFIRMATION') {
@@ -594,52 +620,124 @@ class BookingController extends Controller
                 ->with('info', 'Pesanan ini sudah berhasil diverifikasi.');
         }
 
-        $payableAmount = (float) $booking->paid_amount;
-        $stage = $booking->payment_mode === 'DP' ? 'DOWN_PAYMENT' : 'FULL_PAYMENT';
+        if ($booking->booking_status === 'CANCELLED') {
+            return redirect()->route('booking.create')
+                ->with('error', 'Reservasi ini telah dibatalkan.');
+        }
 
-        Payment::create([
-            'booking_id' => $booking->id,
-            'order_id' => 'CASH-' . $booking->booking_code . '-' . strtoupper(Str::random(4)),
-            'transaction_ref' => 'LOKET-CASH-' . date('YmdHis'),
-            'payment_stage' => $stage,
-            'payment_type' => 'cash',
-            'payment_method' => 'Bayar Tunai di Loket Kasir',
-            'base_amount' => $payableAmount,
-            'admin_fee' => 0.00,
-            'gross_amount' => $payableAmount,
-            'payment_status' => 'SETTLED',
-            'paid_at' => now(),
-            'payload_response' => [
-                'cashier_note' => 'Pembayaran tunai di loket basecamp paguyuban',
-                'confirmed_at' => now()->toDateTimeString(),
-            ],
-        ]);
+        $cashDeadline = $this->calculateCashDeadline($booking);
+        $nowWib = now('Asia/Jakarta');
 
-        $booking->booking_status = $booking->payment_mode === 'DP' ? 'DP_PAID' : 'FULL_PAID';
-        $booking->lock_expires_at = null;
-        $booking->save();
+        if ($cashDeadline->lte($nowWib)) {
+            $booking->update(['booking_status' => 'CANCELLED']);
+            $booking->payments()->where('payment_status', 'PENDING')->update(['payment_status' => 'EXPIRED']);
+            $leadMinutes = max(0, (int) config('payment_fees.cash_payment_lead_minutes', 30));
 
-        // Otomatis alokasikan Driver dan Armada Jeep untuk pembayaran kasir loket
-        \App\Services\BookingAssignmentService::autoAssign($booking);
+            return redirect()->route('booking.create')
+                ->with('error', 'Batas waktu pembayaran tunai di loket (' . $leadMinutes . ' menit sebelum jadwal keberangkatan) telah berakhir. Silakan buat reservasi baru.');
+        }
 
-        ActivityLog::create([
-            'user_id' => Auth::id() ?? $booking->user_id,
-            'type' => 'BOOKING_CASH',
-            'title' => 'Reservasi Bayar di Loket Kasir 💵',
-            'message' => "Wisatawan {$booking->customer_name} memilih pembayaran tunai di loket basecamp untuk booking #{$booking->booking_code}.",
-            'icon_type' => 'payment',
-            'link' => route('admin.bookings', ['search' => $booking->booking_code]),
-            'is_read' => false,
-            'metadata' => [
-                'booking_id' => $booking->id,
-                'booking_code' => $booking->booking_code,
-                'customer_name' => $booking->customer_name,
-                'amount' => $payableAmount,
-            ],
-        ]);
+        return DB::transaction(function () use ($booking, $cashDeadline, $nowWib) {
+            /** @var Booking $lockedBooking */
+            $lockedBooking = Booking::with('slot')->where('id', $booking->id)->lockForUpdate()->firstOrFail();
 
-        return redirect()->route('booking.success', $booking->booking_code)
-            ->with('success', 'Pesanan berhasil dikonfirmasi untuk pembayaran tunai di loket kasir basecamp!');
+            if (in_array($lockedBooking->booking_status, ['FULL_PAID', 'DP_PAID'])) {
+                return redirect()->route('booking.success', $lockedBooking->booking_code);
+            }
+
+            if ($lockedBooking->booking_status === 'WAITING_CONFIRMATION') {
+                return redirect()->route('booking.payment', $lockedBooking->booking_code)
+                    ->with('warning', 'Bukti transfer Anda sedang dalam antrean verifikasi Admin Loket.');
+            }
+
+            if ($lockedBooking->booking_status === 'CANCELLED') {
+                return redirect()->route('booking.create')
+                    ->with('error', 'Reservasi ini telah dibatalkan.');
+            }
+
+            // Cegah pembuatan pembayaran CASH PENDING ganda saat form dikirim berulang
+            $existingCash = Payment::where('booking_id', $lockedBooking->id)
+                ->where('payment_type', 'CASH')
+                ->where('payment_status', 'PENDING')
+                ->first();
+
+            if ($existingCash) {
+                if ($lockedBooking->lock_expires_at && $lockedBooking->lock_expires_at->lte($nowWib)) {
+                    $lockedBooking->update(['booking_status' => 'CANCELLED']);
+                    $lockedBooking->payments()->where('payment_status', 'PENDING')->update(['payment_status' => 'EXPIRED']);
+
+                    return redirect()->route('booking.create')
+                        ->with('error', 'Batas waktu pembayaran tunai untuk reservasi ' . $lockedBooking->booking_code . ' telah berakhir. Silakan buat reservasi baru.');
+                }
+
+                return redirect()->route('booking.payment', $lockedBooking->booking_code)
+                    ->with('info', 'Pembayaran tunai di loket sudah tercatat dan menunggu konfirmasi kasir. Tunjukkan kode booking ' . $lockedBooking->booking_code . ' saat tiba di basecamp.');
+            }
+
+            // Jika lock awal pembayaran online sudah lewat sebelum memilih tunai, gagalkan reservasi
+            if ($lockedBooking->lock_expires_at && $lockedBooking->lock_expires_at->lte($nowWib)) {
+                $lockedBooking->update(['booking_status' => 'CANCELLED']);
+                $lockedBooking->payments()->where('payment_status', 'PENDING')->update(['payment_status' => 'EXPIRED']);
+
+                return redirect()->route('booking.create')
+                    ->with('error', 'Batas waktu pembayaran untuk reservasi ' . $lockedBooking->booking_code . ' telah berakhir. Silakan buat reservasi baru.');
+            }
+
+            $payableAmount = (float) $lockedBooking->paid_amount;
+            $stage = $lockedBooking->payment_mode === 'DP' ? 'DOWN_PAYMENT' : 'FULL_PAYMENT';
+
+            // Batalkan transaksi PENDING metode lain jika pelanggan beralih ke bayar tunai di loket
+            Payment::where('booking_id', $lockedBooking->id)
+                ->where('payment_status', 'PENDING')
+                ->where('payment_type', '!=', 'CASH')
+                ->update(['payment_status' => 'EXPIRED']);
+
+            Payment::create([
+                'booking_id' => $lockedBooking->id,
+                'order_id' => 'CASH-' . $lockedBooking->booking_code . '-' . strtoupper(Str::random(4)),
+                'transaction_ref' => 'LOKET-CASH-' . date('YmdHis'),
+                'payment_stage' => $stage,
+                'payment_type' => 'CASH',
+                'payment_method' => 'cash_counter',
+                'base_amount' => $payableAmount,
+                'admin_fee' => 0.00,
+                'gross_amount' => $payableAmount,
+                'payment_status' => 'PENDING',
+                'expires_at' => $cashDeadline,
+                'paid_at' => null,
+                'payload_response' => [
+                    'cashier_note' => 'Menunggu pembayaran tunai di loket kasir basecamp',
+                    'requested_at' => $nowWib->toDateTimeString(),
+                    'expires_at' => $cashDeadline->toDateTimeString(),
+                ],
+            ]);
+
+            // Pertahankan booking_status = PENDING dengan batas waktu khusus bayar tunai
+            $lockedBooking->update([
+                'booking_status' => 'PENDING',
+                'lock_expires_at' => $cashDeadline,
+            ]);
+
+            ActivityLog::create([
+                'user_id' => Auth::id() ?? $lockedBooking->user_id,
+                'type' => 'BOOKING_CASH',
+                'title' => 'Menunggu Bayar Tunai di Loket Kasir 💵',
+                'message' => "Wisatawan {$lockedBooking->customer_name} memilih pembayaran tunai di loket basecamp untuk booking #{$lockedBooking->booking_code}. Menunggu konfirmasi kasir.",
+                'icon_type' => 'payment',
+                'link' => route('admin.bookings', ['search' => $lockedBooking->booking_code]),
+                'is_read' => false,
+                'metadata' => [
+                    'booking_id' => $lockedBooking->id,
+                    'booking_code' => $lockedBooking->booking_code,
+                    'customer_name' => $lockedBooking->customer_name,
+                    'amount' => $payableAmount,
+                    'expires_at' => $cashDeadline->toDateTimeString(),
+                ],
+            ]);
+
+            return redirect()->route('booking.payment', $lockedBooking->booking_code)
+                ->with('success', 'Pilihan bayar tunai di loket berhasil dicatat! Silakan datang paling lambat ' . $cashDeadline->format('d M Y, H:i') . ' WIB dan tunjukkan kode booking ' . $lockedBooking->booking_code . ' ke kasir.');
+        });
     }
 
     public function success(string $code)
