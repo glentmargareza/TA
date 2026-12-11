@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
@@ -32,39 +34,57 @@ class AuthController extends Controller
     /**
      * Proses autentikasi login
      */
-    public function login(Request $request)
-    {
-        $credentials = $request->validate([
-            'email'    => 'required|email',
-            'password' => 'required|string',
-        ]);
 
-        $remember = $request->filled('remember');
+public function login(Request $request)
+{
+    $credentials = $request->validate([
+        'email'    => 'required|email',
+        'password' => 'required|string',
+    ]);
 
-        // Ambil pending booking dari session sebelum session diregenerasi
-        $pendingBookingCode = $request->session()->get('pending_booking_code');
+    $remember = $request->filled('remember');
 
-        if (Auth::attempt($credentials, $remember)) {
-            $request->session()->regenerate();
-            /** @var User $user */
-            $user = Auth::user();
+    // Kunci pembatas berdasarkan email dan IP
+    $key = Str::lower($request->input('email')).'|'.$request->ip();
 
-            if ($user->isAdmin()) {
-                return redirect()->intended(route('admin.dashboard'))
-                    ->with('success', "Selamat datang di Panel Admin Loket, {$user->name}!");
-            }
-
-            // Klaim booking guest otomatis dari session jika ada
-            $this->claimGuestBookingFromSession($user, $pendingBookingCode);
-
-            return redirect()->intended(route('home'))
-                ->with('success', "Halo {$user->name}, berhasil masuk ke akun Anda!");
-        }
-
+    // Maksimal 5 percobaan dalam 60 detik
+    if (RateLimiter::tooManyAttempts($key, 5)) {
         return back()->withErrors([
-            'email' => 'Email atau password yang Anda masukkan tidak cocok dengan data kami.',
+            'email' => 'Terlalu banyak percobaan login. Silakan coba lagi setelah '
+                .RateLimiter::availableIn($key).' detik.',
         ])->onlyInput('email');
     }
+
+    // Ambil pending booking sebelum session diregenerasi
+    $pendingBookingCode = $request->session()->get('pending_booking_code');
+
+    if (Auth::attempt($credentials, $remember)) {
+        // Hapus hitungan percobaan jika login berhasil
+        RateLimiter::clear($key);
+
+        $request->session()->regenerate();
+
+        $user = Auth::user();
+
+        if ($user->isAdmin()) {
+            return redirect()->intended(route('admin.dashboard'))
+                ->with('success', "Selamat datang di Panel Admin Loket, {$user->name}!");
+        }
+
+        $this->claimGuestBookingFromSession($user, $pendingBookingCode);
+
+        return redirect()->intended(route('home'))
+            ->with('success', "Halo {$user->name}, berhasil masuk ke akun Anda!");
+    }
+
+    // Catat percobaan login yang gagal
+    RateLimiter::hit($key, 60);
+
+    return back()->withErrors([
+        'email' => 'Email atau password yang Anda masukkan tidak cocok dengan data kami.',
+    ])->onlyInput('email');
+}
+
 
     /**
      * Tampilkan formulir pendaftaran akun wisatawan baru
