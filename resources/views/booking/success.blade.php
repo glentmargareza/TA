@@ -267,6 +267,8 @@
 <div class="min-h-screen bg-[#F7F7F2] pb-28 sm:pb-16">
     <div class="max-w-xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12">
 
+        <x-stepper :step="3" />
+
         {{-- ===== SUCCESS HEADER ===== --}}
         <div class="text-center mb-6 no-print">
             <div class="checkmark-wrapper mx-auto mb-4">

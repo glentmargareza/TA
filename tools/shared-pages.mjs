@@ -9,6 +9,7 @@ export const AUTH_DIR = path.join(ROOT_DIR, 'tools', '.auth');
 export const VIEWPORTS = [
     { name: 'desktop', width: 1440, height: 900, isMobile: false, hasTouch: false },
     { name: 'mobile', width: 390, height: 844, isMobile: true, hasTouch: true },
+    { name: 'wide', width: 1920, height: 1080, isMobile: false, hasTouch: false },
 ];
 
 export function ensureDir(dir) {

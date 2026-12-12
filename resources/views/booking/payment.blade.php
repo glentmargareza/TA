@@ -14,44 +14,9 @@
 @endphp
 
 <div class="py-10 sm:py-14 bg-wukirsari-cream min-h-screen">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <!-- STEPPER INDIKATOR PROGRES RESERVASI -->
-        <div class="mb-8">
-            <div class="bg-white rounded-2xl border border-wukirsari-border p-4 sm:p-5 shadow-xs max-w-3xl mx-auto">
-                <div class="flex items-center justify-between text-xs sm:text-sm font-medium">
-                    <!-- Step 1: Selesai -->
-                    <div class="flex items-center gap-2 text-wukirsari-primary font-semibold">
-                        <span class="w-7 h-7 rounded-full bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center text-xs font-bold shrink-0">
-                            <svg class="w-4 h-4 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                            </svg>
-                        </span>
-                        <span class="hidden sm:inline">Data Pesanan</span>
-                    </div>
-
-                    <div class="w-8 sm:w-16 h-0.5 bg-wukirsari-primary"></div>
-
-                    <!-- Step 2: Pembayaran (Aktif) -->
-                    <div class="flex items-center gap-2 text-wukirsari-primary font-bold">
-                        <span class="w-7 h-7 rounded-full bg-wukirsari-primary text-white flex items-center justify-center text-xs font-bold shrink-0 shadow-sm shadow-wukirsari-primary/30">
-                            2
-                        </span>
-                        <span>Pembayaran</span>
-                    </div>
-
-                    <div class="w-8 sm:w-16 h-0.5 bg-wukirsari-border"></div>
-
-                    <!-- Step 3: Tiket & Konfirmasi -->
-                    <div class="flex items-center gap-2 text-merapiText-muted">
-                        <span class="w-7 h-7 rounded-full bg-wukirsari-sage text-merapiText-muted flex items-center justify-center text-xs font-bold shrink-0">
-                            3
-                        </span>
-                        <span class="hidden sm:inline">E-Tiket</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <x-stepper :step="2" />
 
         <!-- NOTIFIKASI FLASH & FEEDBACK -->
         @if(session('success'))
@@ -139,7 +104,7 @@
 
                     <!-- TAB 1: BRI VIRTUAL ACCOUNT -->
                     <div id="tabBtnBri" onclick="switchTab('bri')"
-                         class="p-4 sm:p-5 rounded-3xl border-2 transition-all cursor-pointer text-left bg-white border-[#00529C] ring-2 ring-blue-200 shadow-sm flex items-start gap-3.5">
+                         class="p-4 sm:p-5 rounded-3xl border transition-all cursor-pointer text-left bg-white option-card sel relative flex items-start gap-3.5">
                         <div class="w-11 h-11 rounded-lg bg-[#00529C] text-white font-extrabold flex items-center justify-center text-xs tracking-wider shrink-0 shadow-xs">
                             BRI
                         </div>
@@ -151,11 +116,12 @@
                                 Verifikasi otomatis instan
                             </p>
                         </div>
+                        <span class="po-check absolute top-3 right-3 w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center opacity-0 transition-opacity"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
                     </div>
 
                     <!-- TAB 2: DANA -->
                     <div id="tabBtnDana" onclick="switchTab('dana')"
-                         class="p-4 sm:p-5 rounded-3xl border-2 transition-all cursor-pointer text-left bg-white border-wukirsari-border hover:border-wukirsari-border opacity-90 flex items-start gap-3.5">
+                         class="p-4 sm:p-5 rounded-3xl border transition-all cursor-pointer text-left bg-white option-card relative flex items-start gap-3.5">
                         <div class="w-11 h-11 rounded-lg bg-sky-700 text-white font-extrabold flex items-center justify-center text-xs tracking-wider shrink-0 shadow-xs">
                             DANA
                         </div>
@@ -167,11 +133,12 @@
                                 E-Wallet Digital Instan
                             </p>
                         </div>
+                        <span class="po-check absolute top-3 right-3 w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center opacity-0 transition-opacity"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
                     </div>
 
                     <!-- TAB 3: BAYAR TUNAI DI LOKET KASIR -->
                     <div id="tabBtnCash" onclick="switchTab('cash')"
-                         class="p-4 sm:p-5 rounded-3xl border-2 transition-all cursor-pointer text-left bg-white border-wukirsari-border hover:border-wukirsari-border flex items-start gap-3.5 sm:col-span-2">
+                         class="p-4 sm:p-5 rounded-3xl border transition-all cursor-pointer text-left bg-white option-card relative flex items-start gap-3.5 sm:col-span-2">
                         <div class="w-11 h-11 rounded-lg bg-emerald-700 text-white font-extrabold flex items-center justify-center text-xs tracking-wider shrink-0 shadow-xs">
                             CASH
                         </div>
@@ -183,8 +150,42 @@
                                 Tunai saat tiba di basecamp
                             </p>
                         </div>
+                        <span class="po-check absolute top-3 right-3 w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center opacity-0 transition-opacity"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
                     </div>
 
+                </div>
+
+                <!-- LANGKAH PEMBAYARAN (milik metode terpilih) -->
+                <div class="bg-white rounded-3xl border border-wukirsari-border p-6 shadow-xs space-y-4">
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-merapiText-secondary border-b border-wukirsari-border pb-3">
+                        <svg class="w-4 h-4 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>LANGKAH PEMBAYARAN</span>
+                    </div>
+
+                    <ol class="space-y-3 text-xs text-merapiText-secondary" id="paymentStepsList">
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</span>
+                            <span>Klik tombol <strong>Terbitkan Nomor BRI Virtual Account</strong> di bawah.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</span>
+                            <span>Catat atau salin <strong>Nomor BRIVA</strong> yang muncul.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</span>
+                            <span>Buka BRImo / ATM BRI / Internet Banking, pilih menu <strong>BRIVA</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">4</span>
+                            <span>Masukkan nomor BRIVA dan bayar tepat nominal yang tertera.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">5</span>
+                            <span>E-Tiket akan aktif otomatis setelah pembayaran dikonfirmasi sistem.</span>
+                        </li>
+                    </ol>
                 </div>
 
                 <!-- ========================================== -->
@@ -196,55 +197,20 @@
                     <div class="flex items-center justify-between border-b border-wukirsari-border pb-3">
                         <h2 class="text-base font-bold text-merapiText-primary font-display">
                             <span>BRI Virtual Account</span>
-                        </h3>
+                        </h2>
+                    </div>
+
+                    <!-- Info Alert: VA berlaku -->
+                    <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-sky-50 border border-sky-200" role="alert">
+                        <x-icon name="info" class="w-4 h-4 text-sky-700 shrink-0 mt-0.5" />
+                        <p class="text-xs text-sky-900 font-medium leading-relaxed">VA berlaku 30 menit. Status tiket diperbarui otomatis setelah pembayaran diterima.</p>
                     </div>
 
                     <!-- STATE 1: Belum generate VA -->
                     <div id="boxGenerateBri">
-                        <!-- Rincian Pembayaran Otomatis BRI VA -->
-                        <div class="p-4 sm:p-5 rounded-lg bg-wukirsari-sage/40 border border-wukirsari-border space-y-2 mb-5 tabular-nums">
-                            <div class="flex items-center justify-between text-xs text-merapiText-secondary">
-                                <span>Skema Pembayaran</span>
-                                <span class="font-semibold text-wukirsari-primary">
-                                    {{ $booking->payment_mode === 'FULL' ? 'Pembayaran Lunas (100%)' : 'Uang Muka (DP 30%)' }}
-                                </span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs text-merapiText-secondary">
-                                <span>Total Biaya Reservasi</span>
-                                <span class="font-semibold text-merapiText-primary">
-                                    Rp {{ number_format($booking->total_amount, 0, ',', '.') }}
-                                </span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs text-merapiText-secondary">
-                                <span>Nominal Pembayaran ({{ $booking->payment_mode === 'FULL' ? 'Lunas' : 'DP' }})</span>
-                                <span class="font-semibold text-merapiText-primary">
-                                    Rp {{ number_format($booking->paid_amount, 0, ',', '.') }}
-                                </span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs text-merapiText-secondary">
-                                <span class="flex items-center gap-1.5">
-                                    <span>Biaya Layanan Admin</span>
-                                    <span class="text-xs text-[#00529C] bg-blue-100 font-bold px-1.5 py-0.5 rounded-lg">BRI VA</span>
-                                </span>
-                                <span class="font-semibold text-merapiText-primary" id="briAdminFeeDisplay">
-                                    Rp {{ number_format($briFee['admin_fee'], 0, ',', '.') }}
-                                </span>
-                            </div>
-                            <div class="pt-2 border-t border-wukirsari-border flex items-center justify-between">
-                                <span class="text-xs font-bold text-merapiText-primary">Total Pembayaran Akhir</span>
-                                <span class="text-lg font-extrabold text-[#00529C] font-display tabular-nums" id="briTotalFinalDisplay">
-                                    Rp {{ number_format($briFee['total_amount'], 0, ',', '.') }}
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="text-xs text-merapiText-muted leading-relaxed mb-5">
-                            <p>VA berlaku selama 30 menit. Status tiket diperbarui otomatis setelah pembayaran diterima.</p>
-                        </div>
-
                         <button type="button" id="btnGenerateBriVa"
                                 onclick="generateBriVa()"
-                                class="w-full py-4 px-6 rounded-full bg-[#00529C] hover:bg-[#003f7a] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-blue-900/20 transition-all active:scale-98">
+                                class="w-full py-4 px-6 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-wukirsari-primary/25 transition-all active:scale-98">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                             </svg>
@@ -418,44 +384,7 @@
                     <div class="flex items-center justify-between border-b border-wukirsari-border pb-3">
                         <h2 class="text-base font-bold text-merapiText-primary font-display">
                             <span>DANA (E-Wallet Digital)</span>
-                        </h3>
-                    </div>
-
-                    <!-- Rincian Pembayaran Otomatis DANA -->
-                    <div class="p-4 sm:p-5 rounded-lg bg-wukirsari-sage/40 border border-wukirsari-border space-y-2 tabular-nums">
-                        <div class="flex items-center justify-between text-xs text-merapiText-secondary">
-                            <span>Skema Pembayaran</span>
-                            <span class="font-semibold text-wukirsari-primary">
-                                {{ $booking->payment_mode === 'FULL' ? 'Pembayaran Lunas (100%)' : 'Uang Muka (DP 30%)' }}
-                            </span>
-                        </div>
-                        <div class="flex items-center justify-between text-xs text-merapiText-secondary">
-                            <span>Total Biaya Reservasi</span>
-                            <span class="font-semibold text-merapiText-primary">
-                                Rp {{ number_format($booking->total_amount, 0, ',', '.') }}
-                            </span>
-                        </div>
-                        <div class="flex items-center justify-between text-xs text-merapiText-secondary">
-                            <span>Nominal Pembayaran ({{ $booking->payment_mode === 'FULL' ? 'Lunas' : 'DP' }})</span>
-                            <span class="font-semibold text-merapiText-primary">
-                                Rp {{ number_format($booking->paid_amount, 0, ',', '.') }}
-                            </span>
-                        </div>
-                        <div class="flex items-center justify-between text-xs text-merapiText-secondary">
-                            <span class="flex items-center gap-1.5">
-                                <span>Biaya Layanan Admin</span>
-                                <span class="text-xs text-sky-800 bg-sky-100 font-bold px-1.5 py-0.5 rounded-lg">DANA (1,5%)</span>
-                            </span>
-                            <span class="font-semibold text-merapiText-primary" id="danaAdminFeeDisplay">
-                                Rp {{ number_format($danaFee['admin_fee'], 0, ',', '.') }}
-                            </span>
-                        </div>
-                        <div class="pt-2 border-t border-wukirsari-border flex items-center justify-between">
-                            <span class="text-xs font-bold text-merapiText-primary">Total Pembayaran Akhir</span>
-                            <span class="text-lg font-extrabold text-sky-700 font-display tabular-nums" id="danaTotalFinalDisplay">
-                                Rp {{ number_format($danaFee['total_amount'], 0, ',', '.') }}
-                            </span>
-                        </div>
+                        </h2>
                     </div>
 
                     <div class="p-5 rounded-lg bg-amber-50 border border-amber-200/80 space-y-3">
@@ -468,7 +397,7 @@
                         
                         <div class="pt-3 border-t border-amber-200/60 flex flex-wrap gap-2.5">
                             <button type="button" onclick="switchTab('bri')" 
-                                    class="btn-sm rounded-full bg-[#00529C] text-white text-xs font-semibold hover:bg-[#003f7a] transition-all">
+                                    class="btn-sm rounded-full bg-wukirsari-primary text-white text-xs font-semibold hover:bg-wukirsari-hover transition-all">
                                 ← Gunakan BRI Virtual Account
                             </button>
                             <button type="button" onclick="switchTab('cash')" 
@@ -478,18 +407,17 @@
                         </div>
                     </div>
                 </div>
-
                 <!-- ========================================== -->
                 <!-- PANEL METODE 3: BAYAR TUNAI DI LOKET KASIR -->
                 <!-- ========================================== -->
                 <div id="panelCash" class="hidden bg-white rounded-3xl border border-wukirsari-border p-6 sm:p-7 shadow-xs space-y-6">
+
                     <div class="flex items-center justify-between border-b border-wukirsari-border pb-3">
                         <h2 class="text-base font-bold text-merapiText-primary font-display">
                             <span>Bayar Tunai di Loket Kasir Basecamp</span>
                         </h3>
                     </div>
 
-                    <!-- Rincian Pembayaran Kasir -->
                     <div class="p-4 sm:p-5 rounded-lg bg-emerald-50/70 border border-emerald-200/80 space-y-2 tabular-nums">
                         <div class="flex items-center justify-between text-xs text-merapiText-secondary">
                             <span>Kode Booking Anda</span>
@@ -501,24 +429,6 @@
                             <span>Total Biaya Reservasi</span>
                             <span class="font-semibold text-merapiText-primary">
                                 Rp {{ number_format($booking->total_amount, 0, ',', '.') }}
-                            </span>
-                        </div>
-                        <div class="flex items-center justify-between text-xs text-merapiText-secondary">
-                            <span>Nominal Pembayaran ({{ $booking->payment_mode === 'FULL' ? 'Lunas' : 'DP' }})</span>
-                            <span class="font-semibold text-merapiText-primary">
-                                Rp {{ number_format($booking->paid_amount, 0, ',', '.') }}
-                            </span>
-                        </div>
-                        <div class="flex items-center justify-between text-xs text-merapiText-secondary">
-                            <span>Biaya Layanan Admin</span>
-                            <span class="font-bold text-emerald-700 bg-emerald-100 text-xs px-2 py-0.5 rounded-full">
-                                Bebas Biaya (Rp 0)
-                            </span>
-                        </div>
-                        <div class="pt-2 border-t border-emerald-200/70 flex items-center justify-between">
-                            <span class="text-xs font-bold text-merapiText-primary">Total Tagihan Kasir</span>
-                            <span class="font-display font-extrabold text-xl text-emerald-950 tabular-nums">
-                                Rp {{ number_format($booking->paid_amount, 0, ',', '.') }}
                             </span>
                         </div>
                     </div>
@@ -555,7 +465,7 @@
                     @else
                     <form action="{{ route('booking.confirm_cash', $booking->booking_code) }}" method="POST">
                         @csrf
-                        <button type="submit" 
+                        <button type="submit"
                                 class="w-full py-4 px-6 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-wukirsari-primary/25 transition-all active:scale-98">
                             <span>Konfirmasi Bayar Tunai di Loket Basecamp →</span>
                         </button>
