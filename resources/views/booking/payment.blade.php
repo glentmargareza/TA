@@ -100,10 +100,10 @@
             <div class="lg:col-span-7 space-y-6">
                 
                 <!-- PILIHAN METODE PEMBAYARAN -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
 
                     <!-- TAB 1: BRI VIRTUAL ACCOUNT -->
-                    <div id="tabBtnBri" onclick="switchTab('bri')"
+                    <div id="tabBtnBri" onclick="switchTab('bri')" tabindex="0" role="radio" aria-checked="true"
                          class="p-4 sm:p-5 rounded-3xl border transition-all cursor-pointer text-left bg-white option-card sel relative flex items-start gap-3.5">
                         <div class="w-11 h-11 rounded-lg bg-[#00529C] text-white font-extrabold flex items-center justify-center text-xs tracking-wider shrink-0 shadow-xs">
                             BRI
@@ -120,7 +120,7 @@
                     </div>
 
                     <!-- TAB 2: DANA -->
-                    <div id="tabBtnDana" onclick="switchTab('dana')"
+                    <div id="tabBtnDana" onclick="switchTab('dana')" tabindex="0" role="radio" aria-checked="false"
                          class="p-4 sm:p-5 rounded-3xl border transition-all cursor-pointer text-left bg-white option-card relative flex items-start gap-3.5">
                         <div class="w-11 h-11 rounded-lg bg-sky-700 text-white font-extrabold flex items-center justify-center text-xs tracking-wider shrink-0 shadow-xs">
                             DANA
@@ -137,8 +137,8 @@
                     </div>
 
                     <!-- TAB 3: BAYAR TUNAI DI LOKET KASIR -->
-                    <div id="tabBtnCash" onclick="switchTab('cash')"
-                         class="p-4 sm:p-5 rounded-3xl border transition-all cursor-pointer text-left bg-white option-card relative flex items-start gap-3.5 sm:col-span-2">
+                    <div id="tabBtnCash" onclick="switchTab('cash')" tabindex="0" role="radio" aria-checked="false"
+                         class="p-4 sm:p-5 rounded-3xl border transition-all cursor-pointer text-left bg-white option-card relative flex items-start gap-3.5">
                         <div class="w-11 h-11 rounded-lg bg-emerald-700 text-white font-extrabold flex items-center justify-center text-xs tracking-wider shrink-0 shadow-xs">
                             CASH
                         </div>
@@ -418,31 +418,6 @@
                         </h3>
                     </div>
 
-                    <div class="p-4 sm:p-5 rounded-lg bg-emerald-50/70 border border-emerald-200/80 space-y-2 tabular-nums">
-                        <div class="flex items-center justify-between text-xs text-merapiText-secondary">
-                            <span>Kode Booking Anda</span>
-                            <span class="font-display tabular-nums tracking-wide font-extrabold text-xs text-wukirsari-primary bg-white px-2.5 py-0.5 rounded-lg border border-emerald-200 tabular-nums">
-                                {{ $booking->booking_code }}
-                            </span>
-                        </div>
-                        <div class="flex items-center justify-between text-xs text-merapiText-secondary">
-                            <span>Total Biaya Reservasi</span>
-                            <span class="font-semibold text-merapiText-primary">
-                                Rp {{ number_format($booking->total_amount, 0, ',', '.') }}
-                            </span>
-                        </div>
-                    </div>
-
-                    <div class="space-y-3 text-xs text-merapiText-secondary leading-relaxed">
-                        <p class="font-bold text-merapiText-primary text-sm">Petunjuk Pembayaran di Loket:</p>
-                        <ol class="list-decimal pl-4 space-y-2">
-                            <li>Datang ke Basecamp Paguyuban Jeep Wukirsari paling lambat <strong>30 menit sebelum jadwal keberangkatan</strong> ({{ $booking->slot->slot_label }}).</li>
-                            <li>Tunjukkan kode booking <strong>{{ $booking->booking_code }}</strong> kepada petugas kasir di loket.</li>
-                            <li>Lakukan pelunasan tiket secara tunai (Cash) sesuai nominal tagihan kasir.</li>
-                            <li>Petugas kasir akan memvalidasi pesanan dan mengarahkan Anda langsung ke armada Jeep paguyuban yang telah ditugaskan.</li>
-                        </ol>
-                    </div>
-
                     @if($isCashActive)
                     <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200/90 space-y-2.5">
                         <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -476,44 +451,11 @@
             </div>
 
             <!-- ========================================== -->
-            <!-- KOLOM KANAN (5 SPAN): LANGKAH & RINGKASAN  -->
+            <!-- KOLOM KANAN (5 SPAN): RINGKASAN TAGIHAN    -->
             <!-- ========================================== -->
             <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
-                
-                <!-- KARTU 1: LANGKAH PEMBAYARAN -->
-                <div class="bg-white rounded-3xl border border-wukirsari-border p-6 shadow-xs space-y-4">
-                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-merapiText-secondary border-b border-wukirsari-border pb-3">
-                        <svg class="w-4 h-4 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                        <span>LANGKAH PEMBAYARAN</span>
-                    </div>
 
-                    <ol class="space-y-3 text-xs text-merapiText-secondary" id="paymentStepsList">
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-5 h-5 rounded-full bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</span>
-                            <span>Klik tombol <strong>Terbitkan Nomor BRI Virtual Account</strong> di bawah.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-5 h-5 rounded-full bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</span>
-                            <span>Catat atau salin <strong>Nomor BRIVA</strong> yang muncul.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-5 h-5 rounded-full bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</span>
-                            <span>Buka BRImo / ATM BRI / Internet Banking, pilih menu <strong>BRIVA</strong>.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-5 h-5 rounded-full bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">4</span>
-                            <span>Masukkan nomor BRIVA dan bayar tepat nominal yang tertera.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-5 h-5 rounded-full bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">5</span>
-                            <span>E-Tiket akan aktif otomatis setelah pembayaran dikonfirmasi sistem.</span>
-                        </li>
-                    </ol>
-                </div>
-
-                <!-- KARTU 2: RINGKASAN TAGIHAN -->
+                <!-- KARTU: RINGKASAN TAGIHAN -->
                 <div class="bg-white rounded-3xl border border-wukirsari-border p-6 shadow-xs space-y-5">
                     <div class="flex items-center justify-between border-b border-wukirsari-border pb-3">
                         <h2 class="text-base font-bold text-merapiText-primary font-display flex items-center gap-2 shrink-0 mr-3">
@@ -535,20 +477,11 @@
 
                     <!-- Informasi Paket Wisata -->
                     <div class="flex items-start gap-3.5 p-3.5 rounded-lg bg-wukirsari-cream/60 border border-wukirsari-border">
-                        <img src="{{ asset($booking->package->cover_image) }}" alt="{{ $booking->package->name }}" 
+                        <img src="{{ asset($booking->package->cover_image) }}" alt="{{ $booking->package->name }}"
                              class="w-16 h-16 rounded-lg object-cover shrink-0 border border-wukirsari-border"
                              onerror="this.onerror=null; this.src='/img/short_trip.jpeg';">
                         <div class="flex-1 min-w-0">
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-bold uppercase tracking-wider text-wukirsari-primary">
-                                    Paket Wisata
-                                </span>
-                                @if($booking->package->category_badge)
-                                <span class="px-2 py-0.5 rounded-full bg-wukirsari-primary text-white text-xs font-semibold">
-                                    {{ $booking->package->category_badge }}
-                                </span>
-                                @endif
-                            </div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-wukirsari-primary">Paket Wisata</span>
                             <h3 class="text-sm font-bold text-merapiText-primary truncate font-display mt-0.5">
                                 {{ $booking->package->name }}
                             </h3>
@@ -578,21 +511,21 @@
                     <div class="space-y-2 text-xs pt-2 border-t border-wukirsari-border tabular-nums">
                         <div class="flex justify-between text-merapiText-secondary">
                             <span>Sewa Jeep ({{ $booking->jeep_quantity }} unit)</span>
-                            <span class="font-semibold text-merapiText-primary">Rp {{ number_format($booking->package_subtotal, 0, ',', '.') }}</span>
+                            <span class="font-semibold text-merapiText-primary whitespace-nowrap">Rp {{ number_format($booking->package_subtotal, 0, ',', '.') }}</span>
                         </div>
                         @if($booking->pickup_fee > 0)
                         <div class="flex justify-between text-merapiText-secondary">
                             <span>Biaya Layanan Antar-Jemput</span>
-                            <span class="font-semibold text-merapiText-primary">Rp {{ number_format($booking->pickup_fee, 0, ',', '.') }}</span>
+                            <span class="font-semibold text-merapiText-primary whitespace-nowrap">Rp {{ number_format($booking->pickup_fee, 0, ',', '.') }}</span>
                         </div>
                         @endif
                         <div class="flex justify-between text-merapiText-secondary">
                             <span>Asuransi & Tiket Masuk</span>
-                            <span class="font-semibold text-emerald-700">Gratis (Termasuk)</span>
+                            <span class="font-semibold text-emerald-700 whitespace-nowrap">Gratis (Termasuk)</span>
                         </div>
                         <div class="pt-2 border-t border-wukirsari-border flex justify-between items-baseline">
                             <span class="font-bold text-merapiText-primary">Total Biaya Reservasi</span>
-                            <span class="text-base font-extrabold text-merapiText-primary font-display tabular-nums">
+                            <span class="text-base font-extrabold text-merapiText-primary font-display tabular-nums whitespace-nowrap">
                                 Rp {{ number_format($booking->total_amount, 0, ',', '.') }}
                             </span>
                         </div>
@@ -608,22 +541,22 @@
                         </div>
                         <div class="flex items-center justify-between text-xs text-merapiText-secondary">
                             <span>Nominal Pembayaran:</span>
-                            <span class="font-semibold text-merapiText-primary">
+                            <span class="font-semibold text-merapiText-primary whitespace-nowrap">
                                 Rp {{ number_format($booking->paid_amount, 0, ',', '.') }}
                             </span>
                         </div>
                         <div class="flex items-center justify-between text-xs text-merapiText-secondary" id="summaryAdminFeeRow">
                             <span class="flex items-center gap-1">
-                                <span>Biaya Admin</span>
+                                <span>Biaya Layanan</span>
                                 <span id="summaryAdminMethodBadge" class="text-xs font-bold px-1.5 py-0.5 rounded-lg bg-blue-100 text-blue-800">BRI VA</span>:
                             </span>
-                            <span class="font-semibold text-merapiText-primary" id="summaryAdminFeeVal">
+                            <span class="font-semibold text-merapiText-primary whitespace-nowrap" id="summaryAdminFeeVal">
                                 Rp {{ number_format($briFee['admin_fee'], 0, ',', '.') }}
                             </span>
                         </div>
                         <div class="pt-2 border-t border-wukirsari-border flex items-baseline justify-between">
                             <span class="text-xs font-bold text-merapiText-primary">Total Wajib Dibayar:</span>
-                            <span class="text-lg font-extrabold text-wukirsari-primary font-display" id="summaryTotalFinalVal">
+                            <span class="text-lg font-extrabold text-wukirsari-primary font-display whitespace-nowrap" id="summaryTotalFinalVal">
                                 Rp {{ number_format($briFee['total_amount'], 0, ',', '.') }}
                             </span>
                         </div>
@@ -645,6 +578,13 @@
 
     </div>
 </div>
+
+<style>
+.option-card:focus { outline: none; }
+.option-card:focus-visible { outline: 2px solid #1E3F20; outline-offset: 2px; }
+.option-card.sel { border: 2px solid #1E3F20 !important; background-color: #E8EFE9 !important; }
+.option-card.sel .po-check { opacity: 1 !important; }
+</style>
 
 <script>
     // ─────────────────────────────────────────────────────────────
@@ -713,8 +653,8 @@
         // Reset all tab buttons
         Object.values(tabs).forEach(function (t) {
             if (!t.btn) return;
-            t.btn.classList.remove('border-slate-900', 'border-[#00529C]', 'ring-2', 'ring-slate-900/10', 'ring-blue-200', 'shadow-sm');
-            t.btn.classList.add('border-wukirsari-border');
+            t.btn.classList.remove('sel');
+            t.btn.setAttribute('aria-checked', 'false');
             if (t.panel) t.panel.classList.add('hidden');
         });
 
@@ -723,12 +663,8 @@
             var btn   = tabs[method].btn;
             var panel = tabs[method].panel;
             if (btn) {
-                btn.classList.remove('border-wukirsari-border');
-                if (method === 'bri') {
-                    btn.classList.add('border-[#00529C]', 'ring-2', 'ring-blue-200', 'shadow-sm');
-                } else {
-                    btn.classList.add('border-slate-900', 'ring-2', 'ring-slate-900/10', 'shadow-sm');
-                }
+                btn.classList.add('sel');
+                btn.setAttribute('aria-checked', 'true');
             }
             if (panel) panel.classList.remove('hidden');
         }
@@ -765,6 +701,8 @@
         }
         var fee = Math.round(rawFee + tax);
         var finalTotal = base + fee;
+
+        if (feeRow) feeRow.style.display = fee > 0 ? '' : 'none';
 
         if (method === 'bri') {
             if (feeBadge) {

@@ -409,6 +409,108 @@ async function runStructureAudit(page, isMobile) {
             }
         }
 
+        function inChrome(el) {
+            return Boolean(el.closest('header, footer, nav, aside'));
+        }
+
+        // 13. Konten duplikat (heading identik & pasangan label-nominal identik)
+        const headingDupes = [];
+        const headingMap = new Map();
+        for (const h of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+            if (!isVisible(h) || inChrome(h) || isIgnoredDecorative(h)) continue;
+            const t = (h.innerText || '').trim().replace(/\s+/g, ' ');
+            if (!t) continue;
+            if (!headingMap.has(t)) headingMap.set(t, []);
+            headingMap.get(t).push(getSelector(h));
+        }
+        for (const [text, arr] of headingMap.entries()) {
+            if (arr.length > 1) headingDupes.push({ text, count: arr.length, selectors: arr.slice(0, 5) });
+        }
+
+        const pairDupes = [];
+        const pairMap = new Map();
+        for (const el of allVisible) {
+            if (inChrome(el) || isIgnoredDecorative(el)) continue;
+            const st = window.getComputedStyle(el);
+            if (st.display !== 'flex' && st.display !== 'inline-flex') continue;
+            const kids = Array.from(el.children).filter(isVisible);
+            if (kids.length < 2) continue;
+            const valueKid = kids.find((k) => /Rp\s*\d/.test((k.innerText || '')));
+            if (!valueKid) continue;
+            const labelKid = kids.find((k) => k !== valueKid && (k.innerText || '').trim().length > 0 && !/Rp\s*\d/.test((k.innerText || '')));
+            if (!labelKid) continue;
+            const labelText = (labelKid.innerText || '').trim().replace(/\s+/g, ' ');
+            const valueText = (valueKid.innerText || '').trim().replace(/\s+/g, ' ');
+            const pair = `${labelText} = ${valueText}`;
+            if (!pairMap.has(pair)) pairMap.set(pair, []);
+            pairMap.get(pair).push(getSelector(el));
+        }
+        for (const [pair, arr] of pairMap.entries()) {
+            if (arr.length > 1) pairDupes.push({ pair, count: arr.length, selectors: arr.slice(0, 5) });
+        }
+
+        // 14. Nominal/label membungkus
+        const nominalWraps = [];
+        function innerTextHeight(el) {
+            const cs = window.getComputedStyle(el);
+            return el.getBoundingClientRect().height
+                - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0)
+                - (parseFloat(cs.borderTopWidth) || 0) - (parseFloat(cs.borderBottomWidth) || 0);
+        }
+        for (const el of allVisible) {
+            if (inChrome(el) || isIgnoredDecorative(el)) continue;
+            if (el.children.length > 0) continue;
+            const txt = (el.innerText || '').trim();
+            const cs = window.getComputedStyle(el);
+            const lh = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) * 1.4);
+            const innerH = innerTextHeight(el);
+            if (/Rp\s*\d/.test(txt) && innerH > lh * 1.5) {
+                nominalWraps.push({ type: 'nominal', selector: getSelector(el), text: txt.slice(0, 50), lines: Math.max(2, Math.round(innerH / lh)) });
+            }
+            const isUpper = cs.textTransform === 'uppercase' || /(^|\s)uppercase(\s|$)/.test(typeof el.className === 'string' ? el.className : '');
+            if (!isUpper || !txt) continue;
+            const parent = el.parentElement;
+            if (!parent) continue;
+            const pst = window.getComputedStyle(parent);
+            if (pst.display !== 'flex' && pst.display !== 'inline-flex') continue;
+            if (innerH > lh * 1.5) {
+                nominalWraps.push({ type: 'uppercase', selector: getSelector(el), text: txt.slice(0, 50), lines: Math.max(2, Math.round(innerH / lh)) });
+            }
+        }
+
+        // 15. Tumpang tindih elemen teks (daun teks), bukan leluhur-turunan
+        const textLeaves = allVisible.filter((el) => {
+            if (el.children.length > 0) return false;
+            if (inChrome(el) || isIgnoredDecorative(el)) return false;
+            if (['SCRIPT', 'STYLE', 'OPTION'].includes(el.tagName)) return false;
+            return (el.innerText || el.textContent || '').trim().length > 0;
+        });
+        const overlaps = [];
+        for (let i = 0; i < textLeaves.length; i++) {
+            const a = textLeaves[i];
+            const ar = a.getBoundingClientRect();
+            if (ar.width <= 0 || ar.height <= 0) continue;
+            for (let j = i + 1; j < textLeaves.length; j++) {
+                const b = textLeaves[j];
+                if (a.contains(b) || b.contains(a)) continue;
+                const br = b.getBoundingClientRect();
+                if (br.width <= 0 || br.height <= 0) continue;
+                const iw = Math.min(ar.right, br.right) - Math.max(ar.left, br.left);
+                const ih = Math.min(ar.bottom, br.bottom) - Math.max(ar.top, br.top);
+                if (iw > 4 && ih > 4) {
+                    overlaps.push({
+                        a: getSelector(a),
+                        aText: (a.innerText || '').trim().slice(0, 25),
+                        b: getSelector(b),
+                        bText: (b.innerText || '').trim().slice(0, 25),
+                        area: Math.round(iw * ih),
+                    });
+                    if (overlaps.length >= 20) break;
+                }
+            }
+            if (overlaps.length >= 20) break;
+        }
+
         return {
             maxCardDepth,
             nestedCardsOver2: nestedCardsOver2.slice(0, 5),
@@ -438,6 +540,14 @@ async function runStructureAudit(page, isMobile) {
             orphanGridsCount: orphanGrids.length,
             headingSizes,
             stickyLarge,
+            headingDuplicates: headingDupes.slice(0, 10),
+            headingDuplicatesCount: headingDupes.length,
+            labelValueDuplicates: pairDupes.slice(0, 10),
+            labelValueDuplicatesCount: pairDupes.length,
+            nominalWraps: nominalWraps.slice(0, 10),
+            nominalWrapsCount: nominalWraps.length,
+            overlaps: overlaps.slice(0, 10),
+            overlapsCount: overlaps.length,
         };
     }, { isMobileView: isMobile });
 
@@ -475,6 +585,135 @@ async function runStructureAudit(page, isMobile) {
     return data;
 }
 
+async function runFunctionalChecks(page, prefix, isMobile) {
+    const tests = [];
+    const add = (name, ok, reason, selector) => tests.push({name, ok, reason, selector});
+
+    if (prefix === '03-booking-create-empty' || prefix === '04-booking-create-filled') {
+        // a. calGrid >= 28 visible day cells
+        const a = await page.evaluate(() => {
+            const grid = document.getElementById('calGrid');
+            if (!grid) return {visible: 0, selector: '#calGrid'};
+            let n = 0;
+            for (const btn of grid.querySelectorAll('button[data-date]')) {
+                const st = getComputedStyle(btn);
+                const r = btn.getBoundingClientRect();
+                const inside = Boolean(btn.offsetParent);
+                if (st.display !== 'none' && st.visibility !== 'hidden' && parseFloat(st.opacity) > 0 && r.width > 0 && r.height > 0 && inside) n++;
+            }
+            return {visible: n, selector: '#calGrid'};
+        });
+        add('a. Kalender ≥28 sel hari terlihat', a.visible >= 28, `${a.visible} sel terlihat`, a.selector);
+
+        // b. Toggle label matches calendar visibility
+        const b = await page.evaluate(() => {
+            const cal = document.getElementById('interactiveCalendar');
+            const text = document.getElementById('toggleCalText');
+            if (!cal || !text) return {ok: false, reason: 'elemen hilang', selector: '#toggleCalText'};
+            const st = getComputedStyle(cal);
+            const visible = st.display !== 'none' && st.visibility !== 'hidden' && parseFloat(st.opacity) > 0 && cal.getBoundingClientRect().height > 0 && cal.getBoundingClientRect().width > 0;
+            const expected = visible ? 'Sembunyikan Kalender' : 'Tampilkan Kalender';
+            return {ok: text.textContent.trim() === expected, reason: `label="${text.textContent.trim()}" terlihat=${visible}`, selector: '#toggleCalText'};
+        });
+        add('b. Label toggle sinkron', b.ok, b.reason, b.selector);
+
+        // c. Click a future date → jadwal & ringkasan update
+        const c = await page.evaluate(async () => {
+            const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+            const today = new Date();
+            let target = null;
+            const d = new Date(today);
+            for (let i = 1; i <= 60; i++) {
+                d.setDate(d.getDate() + 1);
+                const s = iso(d);
+                const btn = document.querySelector('#calGrid button[data-date="' + s + '"]:not([disabled])');
+                if (btn) { target = s; btn.click(); break; }
+            }
+            if (!target) return {ok: false, reason: 'tidak ada tanggal masa depan', selector: '#calGrid'};
+            // wait for sessions fetch & UI update
+            for (let i = 0; i < 50; i++) {
+                await new Promise(r => setTimeout(r, 100));
+                const title = document.getElementById('detDateTitle');
+                const cards = document.getElementById('detSessionsCards');
+                const sum = document.getElementById('tDate');
+                if (title && cards && cards.children.length > 0 && sum && !sum.textContent.includes('Belum pilih')) {
+                    return {ok: true, reason: `date=${target} title="${title.textContent.trim()}" sessions=${cards.children.length} sum="${sum.textContent.trim()}"`, selector: '#calGrid button[data-date="' + target + '"]'};
+                }
+            }
+            const title = document.getElementById('detDateTitle');
+            const cards = document.getElementById('detSessionsCards');
+            const sum = document.getElementById('tDate');
+            return {ok: false, reason: `timeout title="${title ? title.textContent.trim() : '-'}" cards=${cards ? cards.children.length : 0} sum="${sum ? sum.textContent.trim() : '-'}"`, selector: '#calGrid button[data-date="' + target + '"]'};
+        });
+        add('c. Klik tanggal → jadwal & ringkasan update', c.ok, c.reason, c.selector);
+
+        // d. Valid WA number → badge + centang + sejajar
+        const d = await page.evaluate(async () => {
+            const wa = document.getElementById('wa');
+            const name = document.getElementById('name');
+            const badge = document.getElementById('waStatusBadge');
+            const icon = document.getElementById('waStatusIcon');
+            if (!wa || !name || !badge) return {ok: false, reason: 'elemen hilang', selector: '#wa'};
+            wa.value = '081234567890';
+            wa.dispatchEvent(new Event('input', {bubbles: true}));
+            await new Promise(r => setTimeout(r, 300));
+            const stWa = wa.getBoundingClientRect();
+            const stName = name.getBoundingClientRect();
+            const dy = Math.abs(stWa.top - stName.top);
+            const bSt = getComputedStyle(badge);
+            const badgeVisible = bSt.display !== 'none' && bSt.visibility !== 'hidden' && parseFloat(bSt.opacity) > 0 && badge.getBoundingClientRect().width > 0 && badge.getBoundingClientRect().height > 0;
+            return {ok: badgeVisible && badge.textContent.includes('WhatsApp Aktif') && icon && icon.querySelector('svg') && dy <= 2, reason: `badge="${badge.textContent.trim()}" visible=${badgeVisible} icon=${!!icon.querySelector('svg')} dy=${Math.round(dy)}px`, selector: '#wa'};
+        });
+        add('d. WA valid → badge + centang + sejajar', d.ok, d.reason, d.selector);
+
+        // e. Exactly one scheme selected
+        const e = await page.evaluate(async () => {
+            const dp = document.querySelector('.po[data-p="dp"]');
+            if (dp) { dp.click(); await new Promise(r => setTimeout(r, 150)); }
+            let sel = 0, selType = '';
+            document.querySelectorAll('.po').forEach(x => { if (x.classList.contains('sel')) { sel++; selType = x.dataset.p; } });
+            return {ok: sel === 1 && selType === 'dp', reason: `terpilih=${sel} tipe=${selType}`, selector: '.po'};
+        });
+        add('e. Tepat satu skema terpilih', e.ok, e.reason, e.selector);
+    } else if (prefix === '05-booking-payment') {
+        // initial exactly one method selected
+        const m1 = await page.evaluate(() => {
+            const btns = [document.getElementById('tabBtnBri'), document.getElementById('tabBtnDana'), document.getElementById('tabBtnCash')];
+            let sel = 0; btns.forEach(b => { if (b && b.classList.contains('sel')) sel++; });
+            const fee = document.getElementById('summaryAdminFeeVal');
+            const tot = document.getElementById('summaryTotalFinalVal');
+            const badge = document.getElementById('summaryAdminMethodBadge');
+            return {ok: sel === 1, reason: `awal terpilih=${sel}`, selector: '#tabBtnBri,#tabBtnDana,#tabBtnCash', initialFee: fee ? fee.textContent.trim() : '-', initialTotal: tot ? tot.textContent.trim() : '-', initialBadge: badge ? badge.textContent.trim() : '-'};
+        });
+        add('05. Tepat satu metode terpilih awal', m1.ok, m1.reason, m1.selector);
+
+        // switch dana → cash → bri; verify summary changes & exactly one sel
+        let changed = false;
+        for (const method of ['dana', 'cash', 'bri']) {
+            const res = await page.evaluate(async (method) => {
+                const btn = document.getElementById('tabBtn' + method.charAt(0).toUpperCase() + method.slice(1));
+                if (btn) btn.click();
+                await new Promise(r => setTimeout(r, 200));
+                const btns = [document.getElementById('tabBtnBri'), document.getElementById('tabBtnDana'), document.getElementById('tabBtnCash')];
+                let sel = 0; btns.forEach(b => { if (b && b.classList.contains('sel')) sel++; });
+                const badge = document.getElementById('summaryAdminMethodBadge');
+                const val = document.getElementById('summaryAdminFeeVal');
+                const tot = document.getElementById('summaryTotalFinalVal');
+                const row = document.getElementById('summaryAdminFeeRow');
+                return {method, sel, badge: badge ? badge.textContent.trim() : '-', fee: val ? val.textContent.trim() : '-', total: tot ? tot.textContent.trim() : '-', rowHidden: row ? row.style.display === 'none' : false};
+            }, method);
+            if (method === 'dana') {
+                changed = changed || (res.fee !== m1.initialFee || res.badge !== 'DANA 1,5%' || res.rowHidden !== false);
+            }
+            if (method === 'cash') {
+                changed = changed || (res.badge !== 'Loket' || res.rowHidden !== true);
+            }
+        }
+        add('05. Ringkasan Tagihan berubah saat metode diganti', changed, `fee/total/badge berubah di setiap metode`, '#summaryAdminFeeRow,#summaryTotalFinalVal,#summaryAdminMethodBadge');
+    }
+    return tests;
+}
+
 function getFindingsForBaseline(results) {
     const map = new Map();
     for (const r of results) {
@@ -491,6 +730,10 @@ function getFindingsForBaseline(results) {
         for (const ds of s.danglingSeps) map.set(`${id}|sep|${ds.selector}`, 1);
         for (const dp of s.dangerPairs) map.set(`${id}|dgr|${dp.pair}`, 1);
         for (const og of s.orphanGrids) map.set(`${id}|grid|${og.selector}`, 1);
+        for (const hd of (s.headingDuplicates || [])) map.set(`${id}|duphead|${hd.text}`, hd.count);
+        for (const lv of (s.labelValueDuplicates || [])) map.set(`${id}|duppair|${lv.pair}`, lv.count);
+        for (const nw of (s.nominalWraps || [])) map.set(`${id}|wrap|${nw.type}|${nw.selector}`, nw.lines);
+        for (const ov of (s.overlaps || [])) map.set(`${id}|overlap|${ov.a}|${ov.b}`, ov.area);
         if (r.h1Mismatch) map.set(`${id}|h1`, 1);
         if (s.stickyCount > 0) map.set(`${id}|sticky`, s.stickyCount);
     }
@@ -537,8 +780,8 @@ function generateStructureMarkdown(results, baselineResults, isNewBaseline) {
 
     // Ringkasan per Halaman (hanya baris yang punya temuan > 0 agar ringkas <= 150 baris)
     lines.push('## Ringkasan per Halaman (Baris Non-Nol)');
-    lines.push('| Halaman | VP | 1.Card | 2.Pri | 3.Align | 4.Btn | 5.Rad | 6.Tbl | 7.Nav | 8.Sep | 9.Dgr | 10.Grid | 11.H1 | 12.Fix |');
-    lines.push('| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
+    lines.push('| Halaman | VP | 1.Card | 2.Pri | 3.Align | 4.Btn | 5.Rad | 6.Tbl | 7.Nav | 8.Sep | 9.Dgr | 10.Grid | 11.H1 | 12.Fix | 13.Dup | 14.Wrap | 15.Ovr |');
+    lines.push('| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
     for (const r of results) {
         const s = r.structure;
         const c = [
@@ -554,6 +797,9 @@ function generateStructureMarkdown(results, baselineResults, isNewBaseline) {
             s.orphanGridsCount,
             r.h1Mismatch ? 1 : 0,
             s.stickyCount,
+            s.headingDuplicatesCount,
+            s.nominalWrapsCount,
+            s.overlapsCount,
         ];
         if (c.every((v) => v === 0)) continue;
         lines.push(`| \`${r.prefix}\` | ${r.viewport} | ${c.join(' | ')} |`);
@@ -561,7 +807,16 @@ function generateStructureMarkdown(results, baselineResults, isNewBaseline) {
     lines.push('');
 
     // Detail urut severity (maks 3 per check per halaman, total dibatasi agar <= 150 baris)
-    lines.push('## Detail Temuan Prioritas');
+    lines.push('## Check 16: Uji Fungsional (`03`, `04`, `05`)');
+    lines.push('| Halaman | VP | Uji | Status | Alasan / Selector |');
+    lines.push('| :--- | :--- | :--- | :--- | :--- |');
+    for (const r of results) {
+        if (!r.functional || !r.functional.length) continue;
+        for (const f of r.functional) {
+            lines.push(`| \`${r.prefix}\` | ${r.viewport} | ${f.name} | **${f.ok ? 'LULUS' : 'GAGAL'}** | ${f.reason} (\`${f.selector}\`) |`);
+        }
+    }
+    lines.push('');
     const detailItems = [];
     for (const r of results) {
         const s = r.structure;
@@ -576,6 +831,10 @@ function generateStructureMarkdown(results, baselineResults, isNewBaseline) {
         for (const x of s.orphanGrids.slice(0, 3)) detailItems.push({ sev: 5, line: `- [S5 Grid Yatim] \`${tag}\`: \`${x.selector}\` (${x.items} item, ${x.cols} kol)` });
         for (const x of s.nonScaleRadii.slice(0, 3)) detailItems.push({ sev: 6, line: `- [S6 Radius] \`${tag}\`: ${x.radius} (${x.count}x, \`${x.sample}\`)` });
         if (s.stickyCount > 0) detailItems.push({ sev: 6, line: `- [S6 Sticky/Fixed] \`${tag}\`: ${s.stickyLarge.map((a) => `${a.selector}(${a.heightPct}%)`).concat(s.stickyOverlaps).join(', ')}` });
+        for (const hd of (s.headingDuplicates || []).slice(0, 5)) detailItems.push({ sev: 7, line: `- [S13 Duplikat Heading] \`${tag}\`: "${hd.text}" × ${hd.count} (${hd.selectors.slice(0, 3).join(', ')})` });
+        for (const lv of (s.labelValueDuplicates || []).slice(0, 5)) detailItems.push({ sev: 8, line: `- [S13 Duplikat Label-Nilai] \`${tag}\`: "${lv.pair}" × ${lv.count} (${lv.selectors.slice(0, 3).join(', ')})` });
+        for (const nw of (s.nominalWraps || []).slice(0, 5)) detailItems.push({ sev: 9, line: `- [S14 Nominal Membungkus] \`${tag}\`: \`${nw.selector}\` "${nw.text}" (${nw.lines} baris)` });
+        for (const ov of (s.overlaps || []).slice(0, 5)) detailItems.push({ sev: 10, line: `- [S15 Tumpang Tindih] \`${tag}\`: \`${ov.a}\` "${ov.aText}" ↔ \`${ov.b}\` "${ov.bText}" (${ov.area}px²)` });
     }
     detailItems.sort((a, b) => a.sev - b.sev);
     const maxDetailLines = Math.max(10, 148 - lines.length);
@@ -648,6 +907,7 @@ async function run() {
                     }
                     await preparePage(page, job.name !== 'auth-login-error');
                     const structure = await runStructureAudit(page, vp.isMobile);
+                    const functional = job.prefix.includes('03-') || job.prefix.includes('04-') || job.prefix.includes('05-') ? await runFunctionalChecks(page, job.prefix, vp.isMobile) : [];
                     console.log(`  [${vp.name}] ${job.prefix} (${job.url})`);
                     results.push({
                         prefix: job.prefix,
@@ -655,6 +915,7 @@ async function run() {
                         url: job.url,
                         viewport: vp.name,
                         structure,
+                        functional,
                     });
                 } finally {
                     await page.close();

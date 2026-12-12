@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T14:15:04.282Z",
+  "generatedAt": "2026-12-12T15:11:14.609Z",
   "results": [
     {
       "prefix": "03-booking-create-empty",
@@ -10,10 +10,15 @@
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
-        "primaryMainInitialCount": 0,
-        "primaryMainTotalCount": 1,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 2,
         "primaryNavCount": 1,
-        "primaryMainInitial": [],
+        "primaryMainInitial": [
+          {
+            "selector": "#submit",
+            "text": "Lanjut ke Pembayaran"
+          }
+        ],
         "maxWidths": [
           "1280px",
           "768px"
@@ -23,16 +28,16 @@
         "btnVariants": [
           {
             "key": "40px|9999px|14px|600",
-            "count": 7,
+            "count": 9,
             "types": [
               "button",
               "a"
             ],
-            "sample": "#paxMinus"
+            "sample": "#calPrevBtn"
           },
           {
             "key": "36px|9999px|14px|600",
-            "count": 4,
+            "count": 5,
             "types": [
               "a",
               "button"
@@ -73,9 +78,15 @@
             "items": 5,
             "cols": 3,
             "lastRow": 2
+          },
+          {
+            "selector": "#calGrid",
+            "items": 33,
+            "cols": 7,
+            "lastRow": 5
           }
         ],
-        "orphanGridsCount": 1,
+        "orphanGridsCount": 2,
         "headingSizes": {
           "h1": [
             "36px"
@@ -91,9 +102,501 @@
           ]
         },
         "stickyLarge": [],
+        "headingDuplicates": [],
+        "headingDuplicatesCount": 0,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
+        "overlaps": [],
+        "overlapsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
+      "functional": [
+        {
+          "name": "a. Kalender ≥28 sel hari terlihat",
+          "ok": true,
+          "reason": "31 sel terlihat",
+          "selector": "#calGrid"
+        },
+        {
+          "name": "b. Label toggle sinkron",
+          "ok": true,
+          "reason": "label=\"Sembunyikan Kalender\" terlihat=true",
+          "selector": "#toggleCalText"
+        },
+        {
+          "name": "c. Klik tanggal → jadwal & ringkasan update",
+          "ok": true,
+          "reason": "date=2026-12-13 title=\"Jadwal Tanggal: Minggu, 13 Desember 2026\" sessions=4 sum=\"Minggu, 13 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-13\"]"
+        },
+        {
+          "name": "d. WA valid → badge + centang + sejajar",
+          "ok": true,
+          "reason": "badge=\"WhatsApp Aktif\" visible=true icon=true dy=0px",
+          "selector": "#wa"
+        },
+        {
+          "name": "e. Tepat satu skema terpilih",
+          "ok": true,
+          "reason": "terpilih=1 tipe=dp",
+          "selector": ".po"
+        }
+      ],
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "04-booking-create-filled",
+      "name": "booking-create-filled",
+      "url": "/booking",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 2,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "#submit",
+            "text": "Lanjut ke Pembayaran"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "768px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 3,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 9,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "#calPrevBtn"
+          },
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 5,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "52px|9999px|16px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#submit"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [
+          {
+            "selector": "#pkgs",
+            "items": 5,
+            "cols": 3,
+            "lastRow": 2
+          },
+          {
+            "selector": "#calGrid",
+            "items": 33,
+            "cols": 7,
+            "lastRow": 5
+          }
+        ],
+        "orphanGridsCount": 2,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "18px",
+            "14px"
+          ],
+          "h3": [
+            "16px",
+            "14px",
+            "18px"
+          ]
+        },
+        "stickyLarge": [],
+        "headingDuplicates": [],
+        "headingDuplicatesCount": 0,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "functional": [
+        {
+          "name": "a. Kalender ≥28 sel hari terlihat",
+          "ok": true,
+          "reason": "31 sel terlihat",
+          "selector": "#calGrid"
+        },
+        {
+          "name": "b. Label toggle sinkron",
+          "ok": true,
+          "reason": "label=\"Sembunyikan Kalender\" terlihat=true",
+          "selector": "#toggleCalText"
+        },
+        {
+          "name": "c. Klik tanggal → jadwal & ringkasan update",
+          "ok": true,
+          "reason": "date=2026-12-13 title=\"Jadwal Tanggal: Minggu, 13 Desember 2026\" sessions=4 sum=\"Minggu, 13 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-13\"]"
+        },
+        {
+          "name": "d. WA valid → badge + centang + sejajar",
+          "ok": true,
+          "reason": "badge=\"WhatsApp Aktif\" visible=true icon=true dy=0px",
+          "selector": "#wa"
+        },
+        {
+          "name": "e. Tepat satu skema terpilih",
+          "ok": true,
+          "reason": "terpilih=1 tipe=dp",
+          "selector": ".po"
+        }
+      ],
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "05-booking-payment",
+      "name": "booking-payment",
+      "url": "/booking/WKR-DM101/payment",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "1280px",
+          "768px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 3,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "52px|9999px|14px|700",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnGenerateBriVa"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "16px",
+            "14px"
+          ],
+          "h3": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "headingDuplicates": [],
+        "headingDuplicatesCount": 0,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "functional": [
+        {
+          "name": "05. Tepat satu metode terpilih awal",
+          "ok": true,
+          "reason": "awal terpilih=1",
+          "selector": "#tabBtnBri,#tabBtnDana,#tabBtnCash"
+        },
+        {
+          "name": "05. Ringkasan Tagihan berubah saat metode diganti",
+          "ok": true,
+          "reason": "fee/total/badge berubah di setiap metode",
+          "selector": "#summaryAdminFeeRow,#summaryTotalFinalVal,#summaryAdminMethodBadge"
+        }
+      ],
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "06-booking-success",
+      "name": "booking-success",
+      "url": "/booking/WKR-DM112/success",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "1280px",
+          "576px",
+          "768px",
+          "384px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 3,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 4,
+            "types": [
+              "a"
+            ],
+            "sample": "a.inline-flex.items-center"
+          },
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "42px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.inline-flex.items-center"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [
+          {
+            "selector": "div.grid.grid-cols-1",
+            "items": 7,
+            "cols": 2,
+            "lastRow": 1
+          }
+        ],
+        "orphanGridsCount": 1,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "24px",
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "headingDuplicates": [],
+        "headingDuplicatesCount": 0,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "functional": [],
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "07-ticket-show-public",
+      "name": "ticket-show-public",
+      "url": "/tiket/WKR-DM112",
+      "viewport": "desktop",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "a.min-h-10.inline-flex",
+            "text": "Buka E-Tiket Lengkap"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "512px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 4,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "36px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "30px|9999px|12px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "headingDuplicates": [],
+        "headingDuplicatesCount": 0,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "functional": [],
       "h1Mismatch": false
     },
     {
@@ -106,7 +609,7 @@
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
         "primaryMainInitialCount": 1,
-        "primaryMainTotalCount": 2,
+        "primaryMainTotalCount": 3,
         "primaryNavCount": 1,
         "primaryMainInitial": [
           {
@@ -122,16 +625,17 @@
         "btnVariantCount": 6,
         "btnVariants": [
           {
-            "key": "44px|9999px|20px|600",
-            "count": 4,
+            "key": "40px|9999px|14px|600",
+            "count": 5,
             "types": [
-              "button"
+              "button",
+              "a"
             ],
-            "sample": "#paxMinus"
+            "sample": "#calPrevBtn"
           },
           {
             "key": "44px|9999px|14px|600",
-            "count": 3,
+            "count": 4,
             "types": [
               "a",
               "button"
@@ -139,12 +643,12 @@
             "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "40px|9999px|14px|600",
-            "count": 3,
+            "key": "44px|9999px|20px|600",
+            "count": 4,
             "types": [
-              "a"
+              "button"
             ],
-            "sample": "a.btn-icon.rounded-full"
+            "sample": "#paxMinus"
           },
           {
             "key": "40px|12px|14px|600",
@@ -215,8 +719,15 @@
         "danglingSepsCount": 0,
         "dangerPairs": [],
         "dangerPairsCount": 0,
-        "orphanGrids": [],
-        "orphanGridsCount": 0,
+        "orphanGrids": [
+          {
+            "selector": "#calGrid",
+            "items": 33,
+            "cols": 7,
+            "lastRow": 5
+          }
+        ],
+        "orphanGridsCount": 1,
         "headingSizes": {
           "h1": [
             "28px"
@@ -231,16 +742,274 @@
           ]
         },
         "stickyLarge": [],
+        "headingDuplicates": [],
+        "headingDuplicatesCount": 0,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
+        "overlaps": [
+          {
+            "a": "span",
+            "aText": "2 - 2.5 jam",
+            "b": "span.block.text-xs",
+            "bText": "TOTAL TAGIHAN",
+            "area": 554
+          }
+        ],
+        "overlapsCount": 1,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
+      "functional": [
+        {
+          "name": "a. Kalender ≥28 sel hari terlihat",
+          "ok": true,
+          "reason": "31 sel terlihat",
+          "selector": "#calGrid"
+        },
+        {
+          "name": "b. Label toggle sinkron",
+          "ok": true,
+          "reason": "label=\"Sembunyikan Kalender\" terlihat=true",
+          "selector": "#toggleCalText"
+        },
+        {
+          "name": "c. Klik tanggal → jadwal & ringkasan update",
+          "ok": true,
+          "reason": "date=2026-12-13 title=\"Jadwal Tanggal: Minggu, 13 Desember 2026\" sessions=4 sum=\"Minggu, 13 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-13\"]"
+        },
+        {
+          "name": "d. WA valid → badge + centang + sejajar",
+          "ok": true,
+          "reason": "badge=\"WhatsApp Aktif\" visible=true icon=true dy=0px",
+          "selector": "#wa"
+        },
+        {
+          "name": "e. Tepat satu skema terpilih",
+          "ok": true,
+          "reason": "terpilih=1 tipe=dp",
+          "selector": ".po"
+        }
+      ],
       "h1Mismatch": false
     },
     {
-      "prefix": "03-booking-create-empty",
-      "name": "booking-create-empty",
+      "prefix": "04-booking-create-filled",
+      "name": "booking-create-filled",
       "url": "/booking",
-      "viewport": "wide",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 3,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "a.px-5.py-3",
+            "text": "Rincian Pembayaran"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "768px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 6,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 5,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "#calPrevBtn"
+          },
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 4,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "44px|9999px|20px|600",
+            "count": 4,
+            "types": [
+              "button"
+            ],
+            "sample": "#paxMinus"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "52px|9999px|16px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#submit"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.px-5.py-3"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "52px|9999px|16px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#submit"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.px-5.py-3"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [
+          {
+            "selector": "#calGrid",
+            "items": 33,
+            "cols": 7,
+            "lastRow": 5
+          }
+        ],
+        "orphanGridsCount": 1,
+        "headingSizes": {
+          "h1": [
+            "28px"
+          ],
+          "h2": [
+            "16px",
+            "12px"
+          ],
+          "h3": [
+            "16px",
+            "12px"
+          ]
+        },
+        "stickyLarge": [],
+        "headingDuplicates": [],
+        "headingDuplicatesCount": 0,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
+        "overlaps": [
+          {
+            "a": "p.text-[13px].text-merapiText-secondary",
+            "aText": "Belum termasuk biaya laya",
+            "b": "span.block.text-xs",
+            "bText": "TOTAL TAGIHAN",
+            "area": 994
+          },
+          {
+            "a": "p.text-[13px].text-merapiText-secondary",
+            "aText": "Belum termasuk biaya laya",
+            "b": "#mTotal",
+            "bText": "Rp 1.100.000",
+            "area": 2097
+          },
+          {
+            "a": "p.text-[13px].text-merapiText-secondary",
+            "aText": "Belum termasuk biaya laya",
+            "b": "a.px-5.py-3",
+            "bText": "Rincian Pembayaran",
+            "area": 5201
+          }
+        ],
+        "overlapsCount": 3,
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "functional": [
+        {
+          "name": "a. Kalender ≥28 sel hari terlihat",
+          "ok": true,
+          "reason": "31 sel terlihat",
+          "selector": "#calGrid"
+        },
+        {
+          "name": "b. Label toggle sinkron",
+          "ok": true,
+          "reason": "label=\"Sembunyikan Kalender\" terlihat=true",
+          "selector": "#toggleCalText"
+        },
+        {
+          "name": "c. Klik tanggal → jadwal & ringkasan update",
+          "ok": true,
+          "reason": "date=2026-12-13 title=\"Jadwal Tanggal: Minggu, 13 Desember 2026\" sessions=4 sum=\"Minggu, 13 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-13\"]"
+        },
+        {
+          "name": "d. WA valid → badge + centang + sejajar",
+          "ok": true,
+          "reason": "badge=\"WhatsApp Aktif\" visible=true icon=true dy=0px",
+          "selector": "#wa"
+        },
+        {
+          "name": "e. Tepat satu skema terpilih",
+          "ok": true,
+          "reason": "terpilih=1 tipe=dp",
+          "selector": ".po"
+        }
+      ],
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "05-booking-payment",
+      "name": "booking-payment",
+      "url": "/booking/WKR-DM101/payment",
+      "viewport": "mobile",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -254,20 +1023,428 @@
           "768px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 3,
+        "btnVariantCount": 4,
         "btnVariants": [
           {
             "key": "40px|9999px|14px|600",
-            "count": 7,
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "72px|9999px|14px|700",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnGenerateBriVa"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "28px"
+          ],
+          "h2": [
+            "16px",
+            "12px"
+          ],
+          "h3": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "headingDuplicates": [],
+        "headingDuplicatesCount": 0,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "functional": [
+        {
+          "name": "05. Tepat satu metode terpilih awal",
+          "ok": true,
+          "reason": "awal terpilih=1",
+          "selector": "#tabBtnBri,#tabBtnDana,#tabBtnCash"
+        },
+        {
+          "name": "05. Ringkasan Tagihan berubah saat metode diganti",
+          "ok": true,
+          "reason": "fee/total/badge berubah di setiap metode",
+          "selector": "#summaryAdminFeeRow,#summaryTotalFinalVal,#summaryAdminMethodBadge"
+        }
+      ],
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "06-booking-success",
+      "name": "booking-success",
+      "url": "/booking/WKR-DM112/success",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "a.flex-[1.5].min-h-[44px]",
+            "text": "WhatsApp"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "576px",
+          "768px",
+          "384px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 5,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "44px|9999px|12px|600",
+            "count": 2,
             "types": [
               "button",
               "a"
             ],
-            "sample": "#paxMinus"
+            "sample": "#btnSaveMobile"
+          },
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "44px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.flex-[1.5].min-h-[44px]"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "44px|9999px|12px|600",
+            "count": 2,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "#btnSaveMobile"
+          },
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "44px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.flex-[1.5].min-h-[44px]"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "28px"
+          ],
+          "h2": [
+            "20px",
+            "12px"
+          ]
+        },
+        "stickyLarge": [],
+        "headingDuplicates": [],
+        "headingDuplicatesCount": 0,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "functional": [],
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "07-ticket-show-public",
+      "name": "ticket-show-public",
+      "url": "/tiket/WKR-DM112",
+      "viewport": "mobile",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "a.min-h-10.inline-flex",
+            "text": "Buka E-Tiket Lengkap"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "512px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 5,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|9999px|12px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "44px|9999px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "40px|9999px|12px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "28px"
+          ],
+          "h2": [
+            "12px"
+          ]
+        },
+        "stickyLarge": [],
+        "headingDuplicates": [],
+        "headingDuplicatesCount": 0,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "functional": [],
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "03-booking-create-empty",
+      "name": "booking-create-empty",
+      "url": "/booking",
+      "viewport": "wide",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 2,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "#submit",
+            "text": "Lanjut ke Pembayaran"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "768px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 3,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 9,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "#calPrevBtn"
           },
           {
             "key": "36px|9999px|14px|600",
-            "count": 4,
+            "count": 5,
             "types": [
               "a",
               "button"
@@ -308,9 +1485,15 @@
             "items": 5,
             "cols": 3,
             "lastRow": 2
+          },
+          {
+            "selector": "#calGrid",
+            "items": 33,
+            "cols": 7,
+            "lastRow": 5
           }
         ],
-        "orphanGridsCount": 1,
+        "orphanGridsCount": 2,
         "headingSizes": {
           "h1": [
             "36px"
@@ -326,9 +1509,501 @@
           ]
         },
         "stickyLarge": [],
+        "headingDuplicates": [],
+        "headingDuplicatesCount": 0,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
+        "overlaps": [],
+        "overlapsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
+      "functional": [
+        {
+          "name": "a. Kalender ≥28 sel hari terlihat",
+          "ok": true,
+          "reason": "31 sel terlihat",
+          "selector": "#calGrid"
+        },
+        {
+          "name": "b. Label toggle sinkron",
+          "ok": true,
+          "reason": "label=\"Sembunyikan Kalender\" terlihat=true",
+          "selector": "#toggleCalText"
+        },
+        {
+          "name": "c. Klik tanggal → jadwal & ringkasan update",
+          "ok": true,
+          "reason": "date=2026-12-13 title=\"Jadwal Tanggal: Minggu, 13 Desember 2026\" sessions=4 sum=\"Minggu, 13 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-13\"]"
+        },
+        {
+          "name": "d. WA valid → badge + centang + sejajar",
+          "ok": true,
+          "reason": "badge=\"WhatsApp Aktif\" visible=true icon=true dy=0px",
+          "selector": "#wa"
+        },
+        {
+          "name": "e. Tepat satu skema terpilih",
+          "ok": true,
+          "reason": "terpilih=1 tipe=dp",
+          "selector": ".po"
+        }
+      ],
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "04-booking-create-filled",
+      "name": "booking-create-filled",
+      "url": "/booking",
+      "viewport": "wide",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 2,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "#submit",
+            "text": "Lanjut ke Pembayaran"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "768px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 3,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 9,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "#calPrevBtn"
+          },
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 5,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "52px|9999px|16px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#submit"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [
+          {
+            "selector": "#pkgs",
+            "items": 5,
+            "cols": 3,
+            "lastRow": 2
+          },
+          {
+            "selector": "#calGrid",
+            "items": 33,
+            "cols": 7,
+            "lastRow": 5
+          }
+        ],
+        "orphanGridsCount": 2,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "18px",
+            "14px"
+          ],
+          "h3": [
+            "16px",
+            "14px",
+            "18px"
+          ]
+        },
+        "stickyLarge": [],
+        "headingDuplicates": [],
+        "headingDuplicatesCount": 0,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "functional": [
+        {
+          "name": "a. Kalender ≥28 sel hari terlihat",
+          "ok": true,
+          "reason": "31 sel terlihat",
+          "selector": "#calGrid"
+        },
+        {
+          "name": "b. Label toggle sinkron",
+          "ok": true,
+          "reason": "label=\"Sembunyikan Kalender\" terlihat=true",
+          "selector": "#toggleCalText"
+        },
+        {
+          "name": "c. Klik tanggal → jadwal & ringkasan update",
+          "ok": true,
+          "reason": "date=2026-12-13 title=\"Jadwal Tanggal: Minggu, 13 Desember 2026\" sessions=4 sum=\"Minggu, 13 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-13\"]"
+        },
+        {
+          "name": "d. WA valid → badge + centang + sejajar",
+          "ok": true,
+          "reason": "badge=\"WhatsApp Aktif\" visible=true icon=true dy=0px",
+          "selector": "#wa"
+        },
+        {
+          "name": "e. Tepat satu skema terpilih",
+          "ok": true,
+          "reason": "terpilih=1 tipe=dp",
+          "selector": ".po"
+        }
+      ],
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "05-booking-payment",
+      "name": "booking-payment",
+      "url": "/booking/WKR-DM101/payment",
+      "viewport": "wide",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "1280px",
+          "768px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 3,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "52px|9999px|14px|700",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnGenerateBriVa"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "16px",
+            "14px"
+          ],
+          "h3": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "headingDuplicates": [],
+        "headingDuplicatesCount": 0,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "functional": [
+        {
+          "name": "05. Tepat satu metode terpilih awal",
+          "ok": true,
+          "reason": "awal terpilih=1",
+          "selector": "#tabBtnBri,#tabBtnDana,#tabBtnCash"
+        },
+        {
+          "name": "05. Ringkasan Tagihan berubah saat metode diganti",
+          "ok": true,
+          "reason": "fee/total/badge berubah di setiap metode",
+          "selector": "#summaryAdminFeeRow,#summaryTotalFinalVal,#summaryAdminMethodBadge"
+        }
+      ],
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "06-booking-success",
+      "name": "booking-success",
+      "url": "/booking/WKR-DM112/success",
+      "viewport": "wide",
+      "structure": {
+        "maxCardDepth": 2,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "1280px",
+          "576px",
+          "768px",
+          "384px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 3,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 4,
+            "types": [
+              "a"
+            ],
+            "sample": "a.inline-flex.items-center"
+          },
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "42px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.inline-flex.items-center"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [
+          {
+            "selector": "div.grid.grid-cols-1",
+            "items": 7,
+            "cols": 2,
+            "lastRow": 1
+          }
+        ],
+        "orphanGridsCount": 1,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "24px",
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "headingDuplicates": [],
+        "headingDuplicatesCount": 0,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "functional": [],
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "07-ticket-show-public",
+      "name": "ticket-show-public",
+      "url": "/tiket/WKR-DM112",
+      "viewport": "wide",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "a.min-h-10.inline-flex",
+            "text": "Buka E-Tiket Lengkap"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "512px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 4,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 3,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-icon.rounded-full"
+          },
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "36px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          },
+          {
+            "key": "30px|9999px|12px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.inline-flex"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "headingDuplicates": [],
+        "headingDuplicatesCount": 0,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "functional": [],
       "h1Mismatch": false
     }
   ]

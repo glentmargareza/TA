@@ -4,7 +4,7 @@
  
 @section('content')
 
-<div class="bg-wukirsari-cream min-h-screen pt-6 pb-28 sm:py-12 lg:pb-12">
+<div class="bg-wukirsari-cream min-h-screen pt-6 sm:pt-12 lg:pb-12 pb-40 sm:pb-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
         
         <!-- Breadcrumb / Tombol Kembali -->
@@ -105,11 +105,43 @@
 
                     <!-- Kalender Visual Interaktif -->
                     <div id="interactiveCalendar" class="p-3.5 sm:p-5 rounded-lg bg-wukirsari-cream/90 border border-wukirsari-border space-y-3 transition-all">
- 
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-sm sm:text-base text-merapiText-primary font-display" id="calMonthTitle">November 2026</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" id="calPrevBtn" class="btn-icon rounded-full bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Sebelumnya">
+                                    <svg class="w-4 h-4 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                                </button>
+                                <button type="button" id="calTodayBtn" class="btn-sm px-3 rounded-full bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary transition-all cursor-pointer">
+                                    Hari Ini
+                                </button>
+                                <button type="button" id="calNextBtn" class="btn-icon rounded-full bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Berikutnya">
+                                    <svg class="w-4 h-4 translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Baris Nama Hari -->
+                        <div class="grid grid-cols-7 gap-1 text-center text-xs sm:text-xs font-bold text-merapiText-muted pb-1 border-b border-wukirsari-border/60">
+                            <div class="text-rose-700">Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div class="text-emerald-700">Sab</div>
+                        </div>
+
+                        <!-- Grid Tanggal Bulanan -->
+                        <div class="grid grid-cols-7 gap-0.5 sm:gap-1.5 tabular-nums" id="calGrid">
+                            <!-- Dihasilkan dinamis oleh JavaScript -->
+                        </div>
+
+                        <div class="pt-2 border-t border-wukirsari-border/60 flex flex-wrap items-center justify-between text-xs text-xs text-merapiText-secondary gap-2">
+                            <span></span>
+                            <span class="text-xs text-merapiText-muted">Klik tanggal pada kalender untuk memilih trip</span>
+                        </div>
+                    </div>
+
                     <!-- Penyimpan tanggal (disembunyikan; tanggal dipilih lewat kalender visual) -->
                     <input id="date" type="hidden" value="{{ $defaultDate ?? '' }}">
 
-                    <div class="border-t border-wukirsari-border my-4"></div>
+                    <div id="calSeparator" class="border-t border-wukirsari-border my-4"></div>
 
                     <!-- Panel Jadwal Tanggal Terpilih -->
                     <div id="dateDetectionBox" class="space-y-3.5 transition-all tabular-nums">
@@ -175,15 +207,20 @@
                     </div>
  
                     <!-- Customer Contact Info -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="space-y-1.5">
-                            <label for="name" class="block text-xs font-bold text-merapiText-primary">Nama Lengkap Pemesan *</label>
-                            <input id="name" value="{{ old('customer_name', auth()->user()->name ?? '') }}" class="w-full px-4 py-3 rounded-lg border border-wukirsari-border bg-white text-merapiText-primary text-sm focus:outline-none focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" placeholder="Contoh: Budi Santoso" autocomplete="name">
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                        <div class="space-y-1.5 flex flex-col justify-start min-w-0">
+                            <div class="h-8 flex items-center">
+                                <label for="name" class="block text-xs font-bold text-merapiText-primary truncate">Nama Lengkap Pemesan *</label>
+                            </div>
+                            <input id="name" value="{{ old('customer_name', auth()->user()->name ?? '') }}" class="w-full min-w-0 px-4 py-3 rounded-lg border border-wukirsari-border bg-white text-merapiText-primary text-sm focus:outline-none focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" placeholder="Contoh: Budi Santoso" autocomplete="name">
                         </div>
-                        <div class="space-y-1.5" id="waGroup">
-                            <label for="wa" class="block text-xs font-bold text-merapiText-primary">Nomor WhatsApp Aktif *</label>
-                            <div class="relative">
-                                <input id="wa" value="{{ old('customer_phone', auth()->user()->phone ?? '') }}" class="w-full pl-4 pr-11 py-3 rounded-lg border border-wukirsari-border bg-white text-merapiText-primary text-sm tabular-nums focus:outline-none focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" inputmode="tel" placeholder="Contoh: 081234567890" autocomplete="tel">
+                        <div class="space-y-1.5 flex flex-col justify-start min-w-0" id="waGroup">
+                            <div class="h-8 flex items-center justify-between gap-2">
+                                <label for="wa" class="block text-xs font-bold text-merapiText-primary truncate">Nomor WhatsApp Aktif *</label>
+                                <span id="waStatusBadge" class="hidden text-xs font-bold px-2 py-0.5 rounded-full transition-all whitespace-nowrap"></span>
+                            </div>
+                            <div class="relative min-w-0">
+                                <input id="wa" value="{{ old('customer_phone', auth()->user()->phone ?? '') }}" class="w-full min-w-0 pl-4 pr-11 py-3 rounded-lg border border-wukirsari-border bg-white text-merapiText-primary text-sm tabular-nums focus:outline-none focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" inputmode="tel" placeholder="Contoh: 081234567890" autocomplete="tel">
                                 <div id="waStatusIcon" class="absolute right-3.5 top-1/2 -translate-y-1/2 flex items-center justify-center transition-all pointer-events-none"></div>
                             </div>
                             <span id="waFeedback" class="hidden text-[13px] text-merapiText-secondary font-medium transition-colors">Nomor aktif</span>
@@ -223,28 +260,30 @@
                     </div>
  
                     <!-- Total Amount -->
-                    <div class="pt-4 border-t border-wukirsari-border flex justify-between items-center tabular-nums">
-                        <span class="text-[13px] text-merapiText-secondary uppercase tracking-wider">Total Biaya Reservasi</span>
-                        <strong class="text-2xl sm:text-3xl font-extrabold text-wukirsari-primary font-display tabular-nums" id="vTotal">Rp 0</strong>
-                        <p class="text-[13px] text-merapiText-secondary">Belum termasuk biaya layanan metode pembayaran. Total akhir ditampilkan di langkah pembayaran.</p>
+                    <div class="pt-4 border-t border-wukirsari-border space-y-2 tabular-nums">
+                        <div class="flex justify-between items-center gap-2 text-merapiText-secondary">
+                            <span class="text-[14px] font-normal text-merapiText-secondary tracking-normal whitespace-nowrap">Total Biaya Reservasi</span>
+                            <strong class="text-base sm:text-2xl font-extrabold text-wukirsari-primary font-display tabular-nums whitespace-nowrap" id="vTotal">Rp 0</strong>
+                        </div>
+                        <p class="text-[13px] text-merapiText-secondary w-full">Belum termasuk biaya layanan metode pembayaran. Total akhir ditampilkan di langkah pembayaran.</p>
                     </div>
 
-                    <!-- Nominal Pembayaran (light row, no background) -->
-                    <div class="pt-2 border-t border-wukirsari-border/70 flex items-baseline justify-between tabular-nums">
+                    <!-- Nominal Pembayaran (hanya tampil jika DP, disembunyikan jika Lunas) -->
+                    <div id="rowNominalPembayaran" class="pt-2 border-t border-wukirsari-border/70 flex items-baseline justify-between tabular-nums">
                         <span class="text-xs font-bold text-merapiText-primary">Nominal pembayaran</span>
-                        <strong class="text-2xl sm:text-3xl font-extrabold text-wukirsari-primary font-display tabular-nums" id="vDue">Rp 0</strong>
+                        <strong class="text-sm font-bold text-merapiText-primary font-display tabular-nums whitespace-nowrap" id="vDue">Rp 0</strong>
                     </div>
 
                     <!-- Skema Pembayaran -->
                     <div class="space-y-2 pt-2">
                         <label class="block text-xs font-bold text-merapiText-primary">Pilihan Skema Pembayaran</label>
                         <div class="grid grid-cols-2 gap-2.5 pay tabular-nums">
-                            <button type="button" role="radio" aria-checked="true" class="po sel p-3 rounded-lg border text-left transition-all cursor-pointer option-card relative" data-p="full">
+                            <button type="button" role="radio" aria-checked="true" class="po sel p-3 pr-8 rounded-lg border text-left transition-all cursor-pointer option-card relative" data-p="full">
                                 <strong class="block text-xs font-bold text-merapiText-primary">Lunas (100%)</strong>
                                 <span class="block text-xs text-merapiText-secondary mt-0.5">Langsung beres</span>
                                 <span class="po-check absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center opacity-0 transition-opacity"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
                             </button>
-                            <button type="button" role="radio" aria-checked="false" class="po p-3 rounded-lg border text-left transition-all cursor-pointer option-card relative" data-p="dp">
+                            <button type="button" role="radio" aria-checked="false" class="po p-3 pr-8 rounded-lg border text-left transition-all cursor-pointer option-card relative" data-p="dp">
                                 <strong class="block text-xs font-bold text-merapiText-primary">Uang Muka (DP 30%)</strong>
                                 <span class="block text-xs text-merapiText-secondary mt-0.5">Sisa di basecamp</span>
                                 <span class="po-check absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center opacity-0 transition-opacity"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
@@ -326,14 +365,12 @@
 .option-card:hover {
     border-color: #265029;
 }
-.option-card.sel,
-.option-card[aria-checked="true"] {
+.option-card.sel {
     border-color: #1E3F20 !important;
     background-color: #E8EFE9 !important;
     border-width: 2px !important;
 }
 .option-card.sel .po-check,
-.option-card[aria-checked="true"] .po-check,
 .option-card.sel .check-icon {
     opacity: 1 !important;
 }
@@ -558,11 +595,14 @@ const toggleCalText = $('#toggleCalText');
 if (toggleCalBtn && interactiveCal) {
   toggleCalBtn.onclick = () => {
     isCalOpen = !isCalOpen;
+    const sep = $('#calSeparator');
     if (isCalOpen) {
       interactiveCal.classList.remove('hidden');
+      if (sep) sep.classList.remove('hidden');
       toggleCalText.textContent = 'Sembunyikan Kalender';
     } else {
       interactiveCal.classList.add('hidden');
+      if (sep) sep.classList.add('hidden');
       toggleCalText.textContent = 'Tampilkan Kalender';
     }
   };
@@ -967,7 +1007,11 @@ $('#minus').onclick = () => {
 /* ====== SKEMA PEMBAYARAN ====== */
 document.querySelectorAll('.po').forEach(b => b.onclick = () => {
   state.pay = b.dataset.p;
-  document.querySelectorAll('.po').forEach(x => x.classList.toggle('sel', x === b));
+  document.querySelectorAll('.po').forEach(x => {
+    const on = x === b;
+    x.classList.toggle('sel', on);
+    x.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
   update();
 });
  
@@ -993,6 +1037,15 @@ function update(){
   $('#vTotal').textContent = rp(total);
   $('#mTotal').textContent = rp(total);
   $('#vDue').textContent = rp(due);
+
+  const rowNominal = $('#rowNominalPembayaran');
+  if (rowNominal) {
+    if (state.pay === 'dp') {
+      rowNominal.classList.remove('hidden');
+    } else {
+      rowNominal.classList.add('hidden');
+    }
+  }
 
 }
  
@@ -1115,25 +1168,24 @@ function updateWhatsAppUI() {
     return;
   }
   
-  if (res.status === 'valid') {
-    badge.className = 'inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 transition-all';
-    badge.innerHTML = '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>' + res.reason + '</span>';
-    badge.textContent = res.reason;
-    icon.innerHTML = `<svg class="w-5 h-5 text-emerald-700" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>`;
-    waInput.classList.remove('border-rose-400', 'ring-rose-400/15', 'err');
-    waInput.classList.add('border-emerald-500', 'ring-2', 'ring-emerald-500/15');
-    feedback.className = 'hidden';
-    feedback.textContent = '';
-  } else if (res.status === 'typing') {
-    badge.className = 'text-xs text-xs font-semibold px-2 py-0.5 rounded-full bg-wukirsari-sage text-merapiText-secondary border border-wukirsari-border transition-all';
-    badge.textContent = res.reason;
+    if (res.status === 'valid') {
+      badge.className = 'inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 transition-all whitespace-nowrap';
+      badge.innerHTML = '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>' + res.reason + '</span>';
+      icon.innerHTML = `<svg class="w-5 h-5 text-emerald-700" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>`;
+      waInput.classList.remove('border-rose-400', 'ring-rose-400/15', 'err');
+      waInput.classList.add('border-emerald-500', 'ring-2', 'ring-emerald-500/15');
+      feedback.className = 'block text-[13px] text-merapiText-secondary font-medium transition-colors';
+      feedback.textContent = 'Nomor aktif';
+    } else if (res.status === 'typing') {
+      badge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-wukirsari-sage text-merapiText-secondary border border-wukirsari-border transition-all whitespace-nowrap';
+      badge.textContent = res.reason;
     icon.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>`;
     waInput.classList.remove('border-emerald-500', 'ring-emerald-500/15', 'border-rose-400', 'ring-rose-400/15', 'err');
     feedback.className = 'hidden';
     feedback.textContent = '';
-  } else {
-    badge.className = 'text-xs text-xs font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 transition-all';
-    badge.textContent = res.reason;
+    } else {
+      badge.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 transition-all whitespace-nowrap';
+      badge.textContent = res.reason;
     icon.innerHTML = `<svg class="w-4 h-4 text-rose-700" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>`;
     waInput.classList.remove('border-emerald-500', 'ring-emerald-500/15');
     waInput.classList.add('border-rose-400', 'ring-2', 'ring-rose-400/15');
@@ -1203,7 +1255,11 @@ if ($('#notes')) {
   $('#notesCount').textContent = $('#notes').value.length;
 }
 if (state.pay) {
-  document.querySelectorAll('.po').forEach(x => x.classList.toggle('sel', x.dataset.p === state.pay));
+  document.querySelectorAll('.po').forEach(x => {
+    const on = x.dataset.p === state.pay;
+    x.classList.toggle('sel', on);
+    x.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
 }
  
 renderInteractiveCalendar();
