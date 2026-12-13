@@ -114,13 +114,13 @@
 
                 <x-slot:head>
                     <tr>
-                        <th class="py-4 px-4 w-12 text-center">No</th>
-                        <th class="py-4 px-4 text-center whitespace-nowrap">Aksi</th>
-                        <th class="py-4 px-4 min-w-[260px]">Paket Wisata</th>
-                        <th class="py-4 px-4 min-w-[140px] whitespace-nowrap">Tarif / Jeep</th>
-                        <th class="py-4 px-4 min-w-[150px] whitespace-nowrap">Durasi & Destinasi</th>
-                        <th class="py-4 px-5 min-w-[280px]">Rute Kunjungan</th>
-                        <th class="py-4 px-4 text-center whitespace-nowrap">Status</th>
+                        <th class="py-3.5 px-3 w-10 text-center">No</th>
+                        <th class="py-3.5 px-3 text-center whitespace-nowrap">Aksi</th>
+                        <th class="py-3.5 px-3 min-w-[190px]">Paket Wisata</th>
+                        <th class="py-3.5 px-3 whitespace-nowrap">Tarif / Jeep</th>
+                        <th class="py-3.5 px-3 whitespace-nowrap">Durasi & Destinasi</th>
+                        <th class="py-3.5 px-3 min-w-[200px]">Rute Kunjungan</th>
+                        <th class="py-3.5 px-3 text-center whitespace-nowrap">Status</th>
                     </tr>
                 </x-slot:head>
                             @forelse($packages as $idx => $pkg)

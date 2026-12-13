@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T14:14:02.488Z",
+  "generatedAt": "2026-12-13T15:50:01.507Z",
   "results": [
     {
       "prefix": "01-home",
@@ -134,6 +134,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -325,6 +329,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [
           "Lihat Paket Lainnya di Be"
         ],
@@ -519,6 +527,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [
           "Lihat Paket Lainnya di Be"
         ],
@@ -648,6 +660,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -806,6 +822,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -846,57 +866,46 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-1EZFFA/payment",
+      "url": "/booking/WKR-DM101/payment",
       "viewport": "desktop",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
         "primaryMainInitialCount": 0,
-        "primaryMainTotalCount": 2,
+        "primaryMainTotalCount": 1,
         "primaryNavCount": 1,
         "primaryMainInitial": [],
         "maxWidths": [
           "1280px",
-          "768px",
-          "448px"
+          "768px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 4,
+        "btnVariantCount": 3,
         "btnVariants": [
           {
             "key": "40px|9999px|14px|600",
-            "count": 10,
+            "count": 3,
             "types": [
-              "button",
               "a"
             ],
-            "sample": "button.btn-icon.rounded-full"
+            "sample": "a.btn-icon.rounded-full"
           },
           {
             "key": "36px|9999px|14px|600",
-            "count": 5,
+            "count": 2,
             "types": [
-              "a",
-              "button"
+              "a"
             ],
             "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "52px|9999px|16px|600",
+            "key": "52px|9999px|14px|700",
             "count": 1,
             "types": [
               "button"
             ],
-            "sample": "#submit"
-          },
-          {
-            "key": "40px|8px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.btn-icon.rounded-lg"
+            "sample": "#btnGenerateBriVa"
           }
         ],
         "chipTabVariantCount": 0,
@@ -918,33 +927,18 @@
         "danglingSepsCount": 0,
         "dangerPairs": [],
         "dangerPairsCount": 0,
-        "orphanGrids": [
-          {
-            "selector": "#pkgs",
-            "items": 5,
-            "cols": 3,
-            "lastRow": 2
-          },
-          {
-            "selector": "#calGrid",
-            "items": 33,
-            "cols": 7,
-            "lastRow": 5
-          }
-        ],
-        "orphanGridsCount": 2,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
         "headingSizes": {
           "h1": [
             "36px"
           ],
           "h2": [
-            "18px",
+            "16px",
             "14px"
           ],
           "h3": [
-            "16px",
-            "14px",
-            "18px"
+            "14px"
           ]
         },
         "stickyLarge": [],
@@ -968,14 +962,18 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
       "functional": [
         {
           "name": "05. Tepat satu metode terpilih awal",
-          "ok": false,
-          "reason": "awal terpilih=0",
+          "ok": true,
+          "reason": "awal terpilih=1",
           "selector": "#tabBtnBri,#tabBtnDana,#tabBtnCash"
         },
         {
@@ -1099,6 +1097,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -1204,6 +1206,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -1318,6 +1324,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -1415,6 +1425,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -1512,6 +1526,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -1619,6 +1637,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -1775,6 +1797,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -1882,6 +1908,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -2106,6 +2136,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -2222,6 +2256,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -2372,6 +2410,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -2535,6 +2577,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -2718,74 +2764,74 @@
         "nominalWrapsCount": 0,
         "overlaps": [
           {
-            "a": "th.py-3.px-4",
+            "a": "th.py-3.px-2.5",
             "aText": "PEMESAN",
             "b": "h2.text-xs.font-bold",
             "bText": "TRIP & ARMADA",
-            "area": 1238
+            "area": 1012
           },
           {
-            "a": "th.py-3.px-4",
+            "a": "th.py-3.px-2.5",
             "aText": "PAKET & TRIP",
             "b": "h2.text-xs.font-bold",
             "bText": "TRIP & ARMADA",
-            "area": 2686
+            "area": 2139
           },
           {
-            "a": "th.py-3.px-4",
+            "a": "th.py-3.px-2.5",
             "aText": "ARMADA/PAX",
             "b": "h2.text-xs.font-bold",
             "bText": "TRIP & ARMADA",
-            "area": 1927
+            "area": 1488
           },
           {
-            "a": "th.py-3.px-4",
+            "a": "th.py-3.px-2.5",
             "aText": "STATUS & SISA",
             "b": "h2.text-xs.font-bold",
             "bText": "TRIP & ARMADA",
-            "area": 2032
+            "area": 1578
           },
           {
-            "a": "th.py-3.px-4",
+            "a": "th.py-3.px-2.5",
             "aText": "PENUGASAN DRIVER",
             "b": "h2.text-xs.font-bold",
             "bText": "TRIP & ARMADA",
-            "area": 533
+            "area": 884
+          },
+          {
+            "a": "span.text-merapiText-secondary.text-xs",
+            "aText": "08567777777",
+            "b": "span.text-merapiText-muted.font-medium",
+            "bText": "Paket Wisata",
+            "area": 260
+          },
+          {
+            "a": "span.text-merapiText-muted.text-xs",
+            "aText": "-",
+            "b": "#detail_package_name",
+            "bText": "Short Trip",
+            "area": 78
           },
           {
             "a": "span.text-merapiText-secondary.text-xs",
             "aText": "085601599140",
             "b": "span.text-merapiText-muted.font-medium",
-            "bText": "Armada & Kapasitas",
-            "area": 677
+            "bText": "Armada Jeep Ditugaskan",
+            "area": 312
+          },
+          {
+            "a": "span.font-semibold.text-merapiText-primary",
+            "aText": "Short Trip",
+            "b": "span.text-merapiText-muted.font-medium",
+            "bText": "Armada Jeep Ditugaskan",
+            "area": 626
           },
           {
             "a": "span.text-merapiText-secondary.text-xs",
-            "aText": "13/12/2026 • 13:30 WIB",
+            "aText": "13/12/2026 • 08:00 WIB",
             "b": "span.text-merapiText-muted.font-medium",
-            "bText": "Armada & Kapasitas",
-            "area": 513
-          },
-          {
-            "a": "span.font-medium.text-merapiText-primary",
-            "aText": "1 Jeep (4 Org)",
-            "b": "#detail_armada_pax",
-            "bText": "1 Unit Jeep • 4 Orang Pen",
-            "area": 74
-          },
-          {
-            "a": "span.inline-flex.items-center",
-            "aText": "DIBATALKAN",
-            "b": "#detail_armada_pax",
-            "bText": "1 Unit Jeep • 4 Orang Pen",
-            "area": 760
-          },
-          {
-            "a": "span.text-merapiText-muted.text-xs",
-            "aText": "-",
-            "b": "#detail_armada_pax",
-            "bText": "1 Unit Jeep • 4 Orang Pen",
-            "area": 22
+            "bText": "Armada Jeep Ditugaskan",
+            "area": 348
           }
         ],
         "overlapsCount": 20,
@@ -2801,6 +2847,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -2951,21 +3001,21 @@
             "aText": "Short Trip",
             "b": "h2.font-bold.text-merapiText-primary",
             "bText": "Atur / Ganti Driver Paguy",
-            "area": 747
+            "area": 761
           },
           {
             "a": "span.font-semibold.text-merapiText-primary",
             "aText": "Short Trip",
             "b": "p.text-xs.text-merapiText-secondary",
             "bText": "Sistem otomatis menugaska",
-            "area": 1427
+            "area": 1454
           },
           {
             "a": "span.text-merapiText-secondary.text-xs",
             "aText": "14/12/2026 • 08:00 WIB",
             "b": "p.text-xs.text-merapiText-secondary",
             "bText": "Sistem otomatis menugaska",
-            "area": 2174
+            "area": 2215
           },
           {
             "a": "span.font-medium.text-merapiText-primary",
@@ -2979,31 +3029,45 @@
             "aText": "DIBATALKAN",
             "b": "p.text-xs.text-merapiText-secondary",
             "bText": "Sistem otomatis menugaska",
-            "area": 1447
+            "area": 1900
           },
           {
             "a": "span.font-semibold.text-merapiText-primary",
             "aText": "Short Trip",
             "b": "#assign_request_text",
             "bText": "Tidak ada catatan atau pe",
-            "area": 612
+            "area": 623
           },
           {
             "a": "span.text-merapiText-secondary.text-xs",
             "aText": "07/12/2026 • 04:30 WIB",
             "b": "span.text-xs.text-merapiText-muted",
             "bText": "*Jika pemesan me-request ",
-            "area": 612
+            "area": 623
+          },
+          {
+            "a": "span.truncate",
+            "aText": "Kadaluarsa belum dibayar",
+            "b": "span.text-xs.text-merapiText-muted",
+            "bText": "*Jika pemesan me-request ",
+            "area": 25
           },
           {
             "a": "span.font-semibold.text-merapiText-primary",
             "aText": "Medium Trip (B)",
             "b": "button.btn-sm.px-4",
             "bText": "Batal",
-            "area": 98
+            "area": 71
+          },
+          {
+            "a": "span.truncate",
+            "aText": "Gunardi",
+            "b": "button.btn-sm.px-5",
+            "bText": "Simpan & Tetapkan Driver",
+            "area": 34
           }
         ],
-        "overlapsCount": 8,
+        "overlapsCount": 10,
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
@@ -3016,6 +3080,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -3179,6 +3247,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -3194,10 +3266,15 @@
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
-        "primaryMainInitialCount": 0,
-        "primaryMainTotalCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
         "primaryNavCount": 1,
-        "primaryMainInitial": [],
+        "primaryMainInitial": [
+          {
+            "selector": "#btnManualSubmit",
+            "text": "Periksa Data E-Tiket"
+          }
+        ],
         "maxWidths": [
           "384px"
         ],
@@ -3374,6 +3451,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -3557,6 +3638,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -3702,6 +3787,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -3852,6 +3941,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -3993,6 +4086,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -4125,6 +4222,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -4220,15 +4321,25 @@
           {
             "type": "row-height",
             "selector": "tr.transition-colors",
-            "detail": "78px vs median 62px"
+            "detail": "89px vs median 74px"
           },
           {
             "type": "row-height",
             "selector": "tr.transition-colors",
-            "detail": "78px vs median 62px"
+            "detail": "89px vs median 74px"
+          },
+          {
+            "type": "row-height",
+            "selector": "tr.transition-colors",
+            "detail": "89px vs median 74px"
+          },
+          {
+            "type": "row-height",
+            "selector": "tr.transition-colors",
+            "detail": "89px vs median 74px"
           }
         ],
-        "tableIssuesCount": 2,
+        "tableIssuesCount": 4,
         "navIssues": [
           {
             "selector": "a.flex.flex-col",
@@ -4275,6 +4386,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -4451,61 +4566,61 @@
         "nominalWraps": [
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 550.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 451.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 99.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 450.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 369.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 81.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 1.300.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 1.066.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 234.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 650.000",
             "lines": 2
           }
@@ -4525,6 +4640,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -4646,6 +4765,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -4871,6 +4994,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -4896,10 +5023,11 @@
           }
         ],
         "maxWidths": [
-          "1152px"
+          "1152px",
+          "768px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 4,
+        "btnVariantCount": 5,
         "btnVariants": [
           {
             "key": "44px|12px|12px|600",
@@ -4917,6 +5045,14 @@
               "button"
             ],
             "sample": "button.btn-md.w-full"
+          },
+          {
+            "key": "40px|8px|14px|600",
+            "count": 3,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-icon.w-10"
           },
           {
             "key": "36px|12px|12px|400",
@@ -4954,7 +5090,24 @@
             "sample": "#tab-btn-akun"
           }
         ],
-        "rareBtnVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "36px|12px|12px|400",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.flex.items-center"
+          },
+          {
+            "key": "36px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          }
+        ],
         "radiusUsed": [
           "16px",
           "12px",
@@ -5013,6 +5166,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -5038,7 +5195,8 @@
           }
         ],
         "maxWidths": [
-          "1152px"
+          "1152px",
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 4,
@@ -5152,6 +5310,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -5172,7 +5334,8 @@
         "primaryNavCount": 0,
         "primaryMainInitial": [],
         "maxWidths": [
-          "1152px"
+          "1152px",
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 4,
@@ -5296,6 +5459,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -5321,7 +5488,8 @@
           }
         ],
         "maxWidths": [
-          "1152px"
+          "1152px",
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 4,
@@ -5438,6 +5606,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -5463,7 +5635,8 @@
           }
         ],
         "maxWidths": [
-          "1152px"
+          "1152px",
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 4,
@@ -5577,6 +5750,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -5724,6 +5901,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -5940,6 +6121,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -6135,6 +6320,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -6312,6 +6501,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -6534,6 +6727,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -6574,7 +6771,7 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-1EZFFA/payment",
+      "url": "/booking/WKR-DM101/payment",
       "viewport": "mobile",
       "structure": {
         "maxCardDepth": 2,
@@ -6678,6 +6875,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -6849,6 +7050,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -6962,6 +7167,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -7078,6 +7287,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -7183,6 +7396,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -7288,6 +7505,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -7396,6 +7617,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -7564,6 +7789,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [
           "Beranda",
           "Paket Wisata",
@@ -7683,6 +7912,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -7928,6 +8161,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -8035,6 +8272,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -8149,6 +8390,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [
           "Lihat detail WKR-BZ529J"
         ],
@@ -8256,6 +8501,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [
           "WKR-DM124"
         ],
@@ -8485,6 +8734,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [
           "WKR-DM124"
         ],
@@ -8667,6 +8920,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [
           "WKR-DM124"
         ],
@@ -8774,6 +9031,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [
           "WKR-DM124"
         ],
@@ -8792,7 +9053,7 @@
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
         "primaryMainInitialCount": 0,
-        "primaryMainTotalCount": 0,
+        "primaryMainTotalCount": 1,
         "primaryNavCount": 1,
         "primaryMainInitial": [],
         "maxWidths": [
@@ -8935,6 +9196,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -9054,6 +9319,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -9178,6 +9447,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -9298,6 +9571,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [
           "Buka Detail & Kelola Foto",
           "Edit Paket Wisata",
@@ -9405,6 +9682,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -9498,6 +9779,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [
           "Lihat Rincian Pengeluaran",
           "Edit Data Pengeluaran",
@@ -9621,6 +9906,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -9831,7 +10120,7 @@
             "lines": 2
           }
         ],
-        "nominalWrapsCount": 28,
+        "nominalWrapsCount": 27,
         "overlaps": [],
         "overlapsCount": 0,
         "mobileOverflowContainers": [],
@@ -9846,6 +10135,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -9946,6 +10239,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -10143,6 +10440,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -10168,10 +10469,11 @@
           }
         ],
         "maxWidths": [
-          "1152px"
+          "1152px",
+          "768px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 2,
+        "btnVariantCount": 3,
         "btnVariants": [
           {
             "key": "44px|12px|14px|600",
@@ -10181,6 +10483,14 @@
               "button"
             ],
             "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "40px|8px|14px|600",
+            "count": 3,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-icon.w-10"
           },
           {
             "key": "40px|12px|14px|600",
@@ -10214,7 +10524,8 @@
         "radiusUsed": [
           "12px",
           "pill/full",
-          "16px"
+          "16px",
+          "8px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
@@ -10264,6 +10575,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -10284,7 +10599,8 @@
         "primaryNavCount": 0,
         "primaryMainInitial": [],
         "maxWidths": [
-          "1152px"
+          "1152px",
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 2,
@@ -10377,6 +10693,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -10397,7 +10717,8 @@
         "primaryNavCount": 0,
         "primaryMainInitial": [],
         "maxWidths": [
-          "1152px"
+          "1152px",
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 2,
@@ -10494,6 +10815,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -10519,7 +10844,8 @@
           }
         ],
         "maxWidths": [
-          "1152px"
+          "1152px",
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 2,
@@ -10616,6 +10942,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -10641,7 +10971,8 @@
           }
         ],
         "maxWidths": [
-          "1152px"
+          "1152px",
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 2,
@@ -10735,6 +11066,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -10874,6 +11209,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -11065,6 +11404,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -11257,6 +11600,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -11384,6 +11731,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -11542,6 +11893,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -11582,7 +11937,7 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-1EZFFA/payment",
+      "url": "/booking/WKR-DM101/payment",
       "viewport": "wide",
       "structure": {
         "maxCardDepth": 2,
@@ -11678,6 +12033,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -11809,6 +12168,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -11914,6 +12277,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -12028,6 +12395,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -12125,6 +12496,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -12222,6 +12597,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -12329,6 +12708,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -12485,6 +12868,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -12592,6 +12979,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -12816,6 +13207,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [
           "Buka E-Tiket"
         ],
@@ -12934,6 +13329,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -13084,6 +13483,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -13247,6 +13650,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -13430,25 +13837,25 @@
         "nominalWrapsCount": 0,
         "overlaps": [
           {
-            "a": "th.py-3.px-4",
+            "a": "th.py-3.px-2.5",
             "aText": "PAKET & TRIP",
             "b": "h2.text-xs.font-bold",
             "bText": "TRIP & ARMADA",
-            "area": 985
+            "area": 1000
           },
           {
-            "a": "th.py-3.px-4",
+            "a": "th.py-3.px-2.5",
             "aText": "ARMADA/PAX",
             "b": "h2.text-xs.font-bold",
             "bText": "TRIP & ARMADA",
-            "area": 788
+            "area": 779
           },
           {
-            "a": "th.py-3.px-4",
+            "a": "th.py-3.px-2.5",
             "aText": "STATUS & SISA",
             "b": "h2.text-xs.font-bold",
             "bText": "TRIP & ARMADA",
-            "area": 593
+            "area": 588
           },
           {
             "a": "span.text-merapiText-secondary.text-xs",
@@ -13462,7 +13869,7 @@
             "aText": "DIBATALKAN",
             "b": "#detail_package_name",
             "bText": "Short Trip",
-            "area": 576
+            "area": 517
           },
           {
             "a": "span.font-semibold.text-merapiText-primary",
@@ -13476,7 +13883,7 @@
             "aText": "DIBATALKAN",
             "b": "#detail_slot_label",
             "bText": "13:30 - 16:00 WIB",
-            "area": 1140
+            "area": 1130
           },
           {
             "a": "span.text-merapiText-secondary.text-xs",
@@ -13490,14 +13897,14 @@
             "aText": "DIBATALKAN",
             "b": "#detail_jeep_name",
             "bText": "Belum Ditugaskan",
-            "area": 1045
+            "area": 1006
           },
           {
             "a": "span.font-semibold.text-merapiText-primary",
             "aText": "Short Trip",
             "b": "span.font-bold.text-merapiText-primary",
             "bText": "Datang Sendiri ke Basecam",
-            "area": 1692
+            "area": 1775
           }
         ],
         "overlapsCount": 20,
@@ -13513,6 +13920,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -13663,14 +14074,14 @@
             "aText": "13/12/2026 • 08:00 WIB",
             "b": "h2.font-bold.text-merapiText-primary",
             "bText": "Atur / Ganti Driver Paguy",
-            "area": 598
+            "area": 640
           },
           {
             "a": "span.font-semibold.text-merapiText-primary",
             "aText": "Short Trip",
             "b": "p.text-xs.text-merapiText-secondary",
             "bText": "Sistem otomatis menugaska",
-            "area": 2126
+            "area": 2274
           },
           {
             "a": "span.font-medium.text-merapiText-primary",
@@ -13684,49 +14095,49 @@
             "aText": "DIBATALKAN",
             "b": "p.text-xs.text-merapiText-secondary",
             "bText": "Sistem otomatis menugaska",
-            "area": 417
+            "area": 463
           },
           {
             "a": "span.font-semibold.text-merapiText-primary",
             "aText": "Short Trip",
             "b": "span.text-xs.text-merapiText-muted",
             "bText": "Kode Booking & Pemesan",
-            "area": 702
+            "area": 744
           },
           {
             "a": "span.text-merapiText-secondary.text-xs",
             "aText": "14/12/2026 • 08:00 WIB",
             "b": "span.text-xs.text-merapiText-muted",
             "bText": "Kode Booking & Pemesan",
-            "area": 1482
+            "area": 1570
           },
           {
             "a": "span.text-merapiText-secondary.text-xs",
             "aText": "14/12/2026 • 08:00 WIB",
             "b": "#assign_booking_title",
             "bText": "#WKR-DM122 - Ilham Ramadh",
-            "area": 1014
+            "area": 1074
           },
           {
             "a": "span.font-medium.text-merapiText-primary",
             "aText": "1 Jeep (4 Org)",
             "b": "span.text-xs.text-merapiText-muted",
             "bText": "Kode Booking & Pemesan",
-            "area": 58
+            "area": 92
           },
           {
             "a": "span.inline-flex.items-center",
             "aText": "DIBATALKAN",
             "b": "span.px-2.5.py-1",
             "bText": "Paguyuban Wukirsari",
-            "area": 792
+            "area": 848
           },
           {
             "a": "span.text-merapiText-secondary.text-xs",
             "aText": "11/12/2026 • 13:30 WIB",
             "b": "span",
             "bText": "Catatan / Request Khusus ",
-            "area": 2138
+            "area": 2282
           }
         ],
         "overlapsCount": 20,
@@ -13742,6 +14153,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -13905,6 +14320,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -13920,10 +14339,15 @@
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
-        "primaryMainInitialCount": 0,
-        "primaryMainTotalCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
         "primaryNavCount": 1,
-        "primaryMainInitial": [],
+        "primaryMainInitial": [
+          {
+            "selector": "#btnManualSubmit",
+            "text": "Periksa Data E-Tiket"
+          }
+        ],
         "maxWidths": [
           "384px"
         ],
@@ -14100,6 +14524,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -14283,6 +14711,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -14428,6 +14860,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -14583,6 +15019,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -14724,6 +15164,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -14843,6 +15287,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -14982,6 +15430,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -15158,61 +15610,61 @@
         "nominalWraps": [
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 550.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 451.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 99.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 450.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 369.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 81.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 1.300.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 1.066.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 234.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 650.000",
             "lines": 2
           }
@@ -15232,6 +15684,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -15353,6 +15809,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -15578,6 +16038,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -15603,10 +16067,11 @@
           }
         ],
         "maxWidths": [
-          "1152px"
+          "1152px",
+          "768px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 4,
+        "btnVariantCount": 5,
         "btnVariants": [
           {
             "key": "44px|12px|12px|600",
@@ -15624,6 +16089,14 @@
               "button"
             ],
             "sample": "button.btn-md.w-full"
+          },
+          {
+            "key": "40px|8px|14px|600",
+            "count": 3,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-icon.w-10"
           },
           {
             "key": "36px|12px|12px|400",
@@ -15661,7 +16134,24 @@
             "sample": "#tab-btn-akun"
           }
         ],
-        "rareBtnVariants": [],
+        "rareBtnVariants": [
+          {
+            "key": "36px|12px|12px|400",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.flex.items-center"
+          },
+          {
+            "key": "36px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          }
+        ],
         "radiusUsed": [
           "16px",
           "12px",
@@ -15720,6 +16210,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -15745,7 +16239,8 @@
           }
         ],
         "maxWidths": [
-          "1152px"
+          "1152px",
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 4,
@@ -15859,6 +16354,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -15879,7 +16378,8 @@
         "primaryNavCount": 0,
         "primaryMainInitial": [],
         "maxWidths": [
-          "1152px"
+          "1152px",
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 4,
@@ -16003,6 +16503,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -16028,7 +16532,8 @@
           }
         ],
         "maxWidths": [
-          "1152px"
+          "1152px",
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 4,
@@ -16145,6 +16650,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -16170,7 +16679,8 @@
           }
         ],
         "maxWidths": [
-          "1152px"
+          "1152px",
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 4,
@@ -16284,6 +16794,10 @@
         "emojiTextCount": 0,
         "dashboardMobileOutOfBounds": [],
         "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },

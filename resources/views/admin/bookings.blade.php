@@ -187,13 +187,13 @@
 
                 <x-slot:head>
                     <tr>
-                        <th class="py-3 px-4">Kode Booking</th>
-                        <th class="py-3 px-4">Pemesan</th>
-                        <th class="py-3 px-4">Paket &amp; Trip</th>
-                        <th class="py-3 px-4">Armada/Pax</th>
-                        <th class="py-3 px-4">Status &amp; Sisa</th>
-                        <th class="py-3 px-4">Penugasan Driver</th>
-                        <th class="py-3 px-4 text-right whitespace-nowrap w-[184px]">Aksi Loket</th>
+                        <th class="py-3 px-2.5">Kode Booking</th>
+                        <th class="py-3 px-2.5">Pemesan</th>
+                        <th class="py-3 px-2.5">Paket &amp; Trip</th>
+                        <th class="py-3 px-2.5">Armada/Pax</th>
+                        <th class="py-3 px-2.5">Status &amp; Sisa</th>
+                        <th class="py-3 px-2.5">Penugasan Driver</th>
+                        <th class="py-3 px-2.5 text-right whitespace-nowrap w-[184px]">Aksi Loket</th>
                     </tr>
                 </x-slot:head>
                             @forelse($bookings as $b)
@@ -262,12 +262,12 @@
                                 ];
                             @endphp
                             <tr class="hover:bg-wukirsari-cream/70 transition-colors">
-                                <td class="py-3 px-4 whitespace-nowrap">
+                                <td class="py-3 px-2.5 whitespace-nowrap">
                                     <button type="button" data-booking="{{ json_encode($detailData) }}" onclick="openBookingDetailModal(this)" class="min-h-10 sm:min-h-0 font-display tabular-nums tracking-wide font-bold text-merapiText-primary hover:text-emerald-700 hover:underline inline-flex items-center cursor-pointer text-left" title="Lihat detail booking {{ $b->booking_code }}" aria-label="Lihat detail booking {{ $b->booking_code }}">
                                         <span>{{ $b->booking_code }}</span>
                                     </button>
                                 </td>
-                                <td class="py-3 px-4 max-w-[180px]">
+                                <td class="py-3 px-2.5 max-w-[165px]">
                                     <div class="flex items-center gap-1.5 min-w-0">
                                         <span class="font-bold text-merapiText-primary truncate" title="{{ $b->customer_name }}">{{ $b->customer_name }}</span>
                                         @if(strtolower((string)$b->arrival_type) === 'pickup')
@@ -279,14 +279,14 @@
                                     </div>
                                     <span class="text-merapiText-secondary text-xs block truncate" title="{{ $b->customer_phone }}">{{ $b->customer_phone }}</span>
                                 </td>
-                                <td class="py-3 px-4 max-w-[190px]">
+                                <td class="py-3 px-2.5 max-w-[175px]">
                                     <span class="font-semibold text-merapiText-primary block truncate" title="{{ $b->package?->name ?? 'Paket' }}">{{ $b->package?->name ?? 'Paket' }}</span>
                                     <span class="text-merapiText-secondary text-xs block mt-0.5 truncate">{{ $b->trip_date ? $b->trip_date->translatedFormat('d/m/Y') : '-' }} &bull; {{ $b->slot ? substr((string)$b->slot->start_time, 0, 5) : '09:00' }} WIB</span>
                                 </td>
-                                <td class="py-3 px-4">
+                                <td class="py-3 px-2.5">
                                     <span class="font-medium text-merapiText-primary">{{ $b->jeep_quantity }} Jeep ({{ $b->passenger_count }} Org)</span>
                                 </td>
-                                <td class="py-3 px-4">
+                                <td class="py-3 px-2.5">
                                     @if($b->booking_status === 'FULL_PAID')
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
                                         LUNAS
@@ -320,7 +320,7 @@
                                     </span>
                                     @endif
                                 </td>
-                                <td class="py-3 px-4">
+                                <td class="py-3 px-2.5">
                                     @if($assign)
                                     <div class="space-y-0.5">
                                         <span class="font-bold text-merapiText-primary text-xs flex items-center gap-1.5 truncate max-w-[190px]" title="{{ $assign->driver?->full_name ?? 'Auto Paguyuban' }}">
@@ -360,7 +360,7 @@
                                     </div>
                                     @endif
                                 </td>
-                                <td class="py-3 px-4 text-right whitespace-nowrap w-[264px]">
+                                <td class="py-3 px-2.5 text-right whitespace-nowrap w-[264px]">
                                     <x-admin.action-group>
                                         @php
                                             $pendingCash = $b->payments->where('payment_type', 'CASH')->where('payment_status', 'PENDING')->first();

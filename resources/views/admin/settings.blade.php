@@ -76,10 +76,11 @@
                         </span>
                     </div>
 
-                    <form action="{{ route('admin.settings.profile') }}" method="POST" class="p-4 sm:p-6 space-y-4 sm:space-y-5">
+                    <form action="{{ route('admin.settings.profile') }}" method="POST" class="p-4 sm:p-6">
                         @csrf
                         @method('PUT')
 
+                        <div class="max-w-3xl space-y-4 sm:space-y-5">
                         <div class="flex items-center gap-3.5 pb-4 border-b border-wukirsari-border">
                             <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-wukirsari-primary to-wukirsari-dark text-white flex items-center justify-center font-black text-base sm:text-lg font-display shadow-xs shrink-0">
                                 {{ strtoupper(substr($user->name ?? 'A', 0, 2)) }}
@@ -96,8 +97,9 @@
                                 <input aria-label="name" type="text" name="name" value="{{ old('name', $user->name) }}" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Username / ID Login</label>
-                                <input aria-label="Input 1" type="text" value="admin_loket" disabled class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-wukirsari-sage text-xs sm:text-sm text-merapiText-secondary font-semibold cursor-not-allowed">
+                                <label for="admin_username_readonly" class="block text-xs font-bold text-merapiText-primary mb-1.5">Username / ID Login</label>
+                                <input id="admin_username_readonly" aria-label="Username / ID Login" type="text" value="admin_loket" readonly aria-readonly="true" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-wukirsari-sage text-xs sm:text-sm text-merapiText-secondary font-semibold cursor-not-allowed">
+                                <p class="text-xs text-merapiText-secondary mt-1">Username tidak dapat diubah.</p>
                             </div>
                         </div>
 
@@ -118,6 +120,7 @@
                                 <span>Simpan Profil Admin</span>
                             </button>
                         </div>
+                        </div>
                     </form>
                 </div>
 
@@ -135,42 +138,62 @@
                         </div>
                     </div>
 
-                    <form action="{{ route('admin.settings.profile') }}" method="POST" class="p-4 sm:p-6 space-y-3.5 sm:space-y-4">
+                    <form action="{{ route('admin.settings.profile') }}" method="POST" class="p-4 sm:p-6">
                         @csrf
                         @method('PUT')
                         <input type="hidden" name="name" value="{{ $user->name }}">
                         <input type="hidden" name="email" value="{{ $user->email }}">
 
+                        <div class="max-w-3xl space-y-3.5 sm:space-y-4">
                         <div>
                             <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Password Saat Ini <span class="text-rose-700">*</span></label>
-                            <input aria-label="current password" type="password" name="current_password" required placeholder="Masukkan password saat ini untuk verifikasi" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <div class="relative">
+                                <input aria-label="current password" type="password" name="current_password" required placeholder="Masukkan password saat ini untuk verifikasi" class="w-full pl-3.5 pr-12 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <button type="button" onclick="toggleSettingsPassword(this)" aria-label="Tampilkan kata sandi" class="btn-icon w-10 h-10 absolute right-1 top-1/2 -translate-y-1/2 inline-flex items-center justify-center rounded-lg text-merapiText-secondary hover:text-merapiText-primary hover:bg-wukirsari-sage/60 transition-colors cursor-pointer">
+                                    <span data-eye-show><x-icon name="eye" class="w-4 h-4" /></span>
+                                    <span data-eye-hide class="hidden"><x-icon name="eye-slash" class="w-4 h-4" /></span>
+                                </button>
+                            </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                             <div>
                                 <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Password Baru (Min. 6 Karakter) <span class="text-rose-700">*</span></label>
-                                <input aria-label="new password" type="password" name="new_password" required placeholder="Password baru" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <div class="relative">
+                                    <input aria-label="new password" type="password" name="new_password" required placeholder="Password baru" class="w-full pl-3.5 pr-12 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <button type="button" onclick="toggleSettingsPassword(this)" aria-label="Tampilkan kata sandi" class="btn-icon w-10 h-10 absolute right-1 top-1/2 -translate-y-1/2 inline-flex items-center justify-center rounded-lg text-merapiText-secondary hover:text-merapiText-primary hover:bg-wukirsari-sage/60 transition-colors cursor-pointer">
+                                        <span data-eye-show><x-icon name="eye" class="w-4 h-4" /></span>
+                                        <span data-eye-hide class="hidden"><x-icon name="eye-slash" class="w-4 h-4" /></span>
+                                    </button>
+                                </div>
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Konfirmasi Password Baru <span class="text-rose-700">*</span></label>
-                                <input aria-label="new password confirmation" type="password" name="new_password_confirmation" required placeholder="Ulangi password baru" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <div class="relative">
+                                    <input aria-label="new password confirmation" type="password" name="new_password_confirmation" required placeholder="Ulangi password baru" class="w-full pl-3.5 pr-12 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <button type="button" onclick="toggleSettingsPassword(this)" aria-label="Tampilkan kata sandi" class="btn-icon w-10 h-10 absolute right-1 top-1/2 -translate-y-1/2 inline-flex items-center justify-center rounded-lg text-merapiText-secondary hover:text-merapiText-primary hover:bg-wukirsari-sage/60 transition-colors cursor-pointer">
+                                        <span data-eye-show><x-icon name="eye" class="w-4 h-4" /></span>
+                                        <span data-eye-hide class="hidden"><x-icon name="eye-slash" class="w-4 h-4" /></span>
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
                         <div class="flex justify-end pt-1">
-                            <button type="submit" class="btn-md w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white shadow-xs transition-all cursor-pointer">
+                            <button type="submit" class="btn-md w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 rounded-xl border border-wukirsari-primary bg-white hover:bg-wukirsari-sage active:scale-95 text-wukirsari-primary shadow-2xs transition-all cursor-pointer">
                                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                                 <span>Perbarui Kata Sandi</span>
                             </button>
+                        </div>
                         </div>
                     </form>
                 </div>
 
                 <!-- Card 3: Keluar Sesi -->
-                <div class="bg-rose-50/60 rounded-2xl border border-rose-200/70 p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                <div class="bg-white rounded-2xl border border-rose-200 p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                     <div>
-                        <h3 class="font-bold text-rose-950 text-xs sm:text-sm">Keluar Sesi Administrator</h3>
-                        <p class="text-xs sm:text-xs text-rose-700 mt-0.5">Akhiri sesi login saat ini dan amankan akun loket Anda.</p>
+                        <h3 class="font-bold text-merapiText-primary text-xs sm:text-sm">Keluar Sesi Administrator</h3>
+                        <p class="text-xs sm:text-xs text-merapiText-secondary mt-0.5">Akhiri sesi login saat ini dan amankan akun loket Anda.</p>
                     </div>
                     <form action="{{ route('logout') }}" method="POST"
                           data-confirm-title="Keluar Sesi Administrator"
@@ -180,7 +203,7 @@
                           data-confirm-cancel="Batal"
                           class="w-full sm:w-auto">
                         @csrf
-                        <button type="submit" class="btn-md w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white shadow-xs transition-all cursor-pointer">
+                        <button type="submit" class="btn-md w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 rounded-xl border border-rose-700 bg-white hover:bg-rose-50 active:scale-95 text-rose-700 transition-all cursor-pointer">
                             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
                             <span>Keluar / Logout</span>
                         </button>
@@ -206,8 +229,9 @@
                         </div>
                     </div>
 
-                    <form action="{{ route('admin.settings.basecamp') }}" method="POST" class="p-4 sm:p-6 space-y-3.5 sm:space-y-4">
+                    <form action="{{ route('admin.settings.basecamp') }}" method="POST" class="p-4 sm:p-6">
                         @csrf
+                        <div class="max-w-3xl space-y-3.5 sm:space-y-4">
 
                         <div>
                             <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Nama Resmi Usaha / Paguyuban <span class="text-rose-700">*</span></label>
@@ -252,6 +276,7 @@
                                 <span>Simpan Identitas Usaha</span>
                             </button>
                         </div>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -277,7 +302,8 @@
                             </span>
                         </div>
 
-                        <div class="p-4 sm:p-6 space-y-3.5 sm:space-y-4">
+                        <div class="p-4 sm:p-6">
+                            <div class="max-w-3xl space-y-3.5 sm:space-y-4">
                             <!-- Live Cinematic Preview Box (Responsive Height) -->
                             <div class="relative w-full h-44 sm:h-64 rounded-2xl overflow-hidden bg-slate-900 border border-wukirsari-border shadow-inner">
                                 <img id="preview_hero_bg" 
@@ -322,6 +348,7 @@
                                     </label>
                                 </div>
                                 @endif
+                            </div>
                             </div>
                         </div>
                     </div>
@@ -406,7 +433,7 @@
                         </div>
 
                         <div class="p-4 sm:p-6 space-y-4 sm:space-y-5">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+                            <div class="max-w-3xl grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
                                 <div>
                                     <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Judul Galeri Beranda</label>
                                     <input aria-label="gallery title" type="text" name="gallery_title" value="{{ old('gallery_title', $basecamp['gallery_title'] ?? 'Jelajahi Momen Indah Bersama Kami') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
@@ -493,8 +520,9 @@
                         </div>
                     </div>
 
-                    <form action="{{ route('admin.settings.basecamp') }}" method="POST" class="p-4 sm:p-6 space-y-4 sm:space-y-5">
+                    <form action="{{ route('admin.settings.basecamp') }}" method="POST" class="p-4 sm:p-6">
                         @csrf
+                        <div class="max-w-3xl space-y-4 sm:space-y-5">
                         
                         <!-- Standar Kapasitas Jeep (Mobile Stack) -->
                         <div class="p-3.5 sm:p-4 rounded-xl bg-emerald-50 border border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 items-start">
@@ -542,6 +570,7 @@
                                 <span>Simpan Pengaturan Operasional</span>
                             </button>
                         </div>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -569,8 +598,9 @@
                         </span>
                     </div>
 
-                    <form action="{{ route('admin.settings.basecamp') }}" method="POST" class="p-4 sm:p-6 space-y-3.5 sm:space-y-4">
+                    <form action="{{ route('admin.settings.basecamp') }}" method="POST" class="p-4 sm:p-6">
                         @csrf
+                        <div class="max-w-3xl space-y-3.5 sm:space-y-4">
 
                         <div>
                             <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Kanal Payment Gateway Aktif</label>
@@ -614,6 +644,7 @@
                                 <span>Simpan Konfigurasi Pembayaran</span>
                             </button>
                         </div>
+                        </div>
                     </form>
                 </div>
 
@@ -631,9 +662,11 @@
                         </div>
                     </div>
 
-                    <form action="{{ route('admin.settings.basecamp') }}" method="POST" class="p-4 sm:p-6 space-y-3 sm:space-y-4">
+                    <form action="{{ route('admin.settings.basecamp') }}" method="POST" class="p-4 sm:p-6">
                         @csrf
                         <input type="hidden" name="is_notification_form" value="1">
+
+                        <div class="max-w-3xl space-y-3 sm:space-y-4">
 
                         <div class="space-y-2.5 sm:space-y-3">
                             <!-- 1. Booking Baru -->
@@ -699,6 +732,7 @@
                                 <span>Simpan Pengaturan Notifikasi</span>
                             </button>
                         </div>
+                        </div>
                     </form>
                 </div>
 
@@ -709,6 +743,18 @@
 
     <!-- SCRIPT TAB NAVIGATION & IMAGE PREVIEWS -->
     <script>
+        function toggleSettingsPassword(btn) {
+            const input = btn?.parentElement?.querySelector('input');
+            if (!input) return;
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            btn.setAttribute('aria-label', isHidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+            const eyeShow = btn.querySelector('[data-eye-show]');
+            const eyeHide = btn.querySelector('[data-eye-hide]');
+            if (eyeShow) eyeShow.classList.toggle('hidden', isHidden);
+            if (eyeHide) eyeHide.classList.toggle('hidden', !isHidden);
+        }
+
         // Tab Navigation Function
         function switchSettingsTab(tabName) {
             // Hide all tab contents

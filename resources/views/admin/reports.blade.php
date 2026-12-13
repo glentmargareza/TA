@@ -397,15 +397,15 @@
 
         <div class="relative">
             <div class="overflow-x-auto" data-scroll="table">
-                <table class="w-full text-left text-xs print-table min-w-[550px]">
+                <table class="w-full text-left text-xs print-table min-w-[550px] md:min-w-0">
                     <style>
                         .print-table tbody td:first-child:not([colspan]) { position: sticky; left: 0; z-index: 10; background: #ffffff; }
                     </style>
                     <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
                         <tr>
-                            <th class="py-3 px-4 sm:px-6 sticky left-0 z-10 bg-wukirsari-cream">Uraian / Akun Laba Rugi</th>
-                            <th class="py-3 px-4 sm:px-6 text-right whitespace-nowrap w-48">Jumlah (Rp)</th>
-                            <th class="py-3 px-4 sm:px-6 text-right whitespace-nowrap w-28">Porsi (%)</th>
+                            <th class="py-3 px-3 sm:px-5 sticky left-0 z-10 bg-wukirsari-cream">Uraian / Akun Laba Rugi</th>
+                            <th class="py-3 px-3 sm:px-5 text-right whitespace-nowrap w-44 tabular-nums">Jumlah (Rp)</th>
+                            <th class="py-3 px-3 sm:px-5 text-right whitespace-nowrap w-24 tabular-nums">Porsi (%)</th>
                         </tr>
                     </thead>
                 <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
@@ -629,40 +629,40 @@
 
         <div class="relative">
             <div class="overflow-x-auto" data-scroll="table">
-                <table class="w-full text-left text-xs min-w-[650px]">
+                <table class="w-full text-left text-xs min-w-[650px] xl:min-w-0">
                     <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
                         <tr>
-                            <th class="py-3 px-4 sm:px-6 sticky left-0 z-10 bg-wukirsari-cream">Paket Wisata</th>
-                        <th class="py-3 px-4 text-center">Pesanan</th>
-                        <th class="py-3 px-4 text-center">Unit Jeep</th>
-                        <th class="py-3 px-4 text-right">Pendapatan</th>
-                        <th class="py-3 px-4 text-right">Beban Operasional</th>
-                        <th class="py-3 px-4 text-right">Laba Bersih</th>
-                        <th class="py-3 px-4 sm:px-6 text-right">Margin (%)</th>
+                            <th class="py-3 px-3 sm:px-4 sticky left-0 z-10 bg-wukirsari-cream">Paket Wisata</th>
+                        <th class="py-3 px-3 text-center whitespace-nowrap">Pesanan</th>
+                        <th class="py-3 px-3 text-center whitespace-nowrap">Unit Jeep</th>
+                        <th class="py-3 px-3 text-right whitespace-nowrap">Pendapatan</th>
+                        <th class="py-3 px-3 text-right whitespace-nowrap">Beban Operasional</th>
+                        <th class="py-3 px-3 text-right whitespace-nowrap">Laba Bersih</th>
+                        <th class="py-3 px-3 sm:px-4 text-right whitespace-nowrap">Margin (%)</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
                     @forelse($packageBreakdown as $pb)
                     <tr class="hover:bg-wukirsari-cream/80 transition-colors">
-                        <td class="py-3 px-4 sm:px-6 font-bold text-merapiText-primary sticky left-0 z-10 bg-white">
+                        <td class="py-3 px-3 sm:px-4 font-bold text-merapiText-primary sticky left-0 z-10 bg-white">
                             {{ $pb['name'] }}
                         </td>
-                        <td class="py-3 px-4 text-center font-semibold">
+                        <td class="py-3 px-3 text-center font-semibold tabular-nums">
                             {{ $pb['orders'] }}
                         </td>
-                        <td class="py-3 px-4 text-center font-semibold text-merapiText-secondary">
+                        <td class="py-3 px-3 text-center font-semibold text-merapiText-secondary whitespace-nowrap tabular-nums">
                             {{ $pb['jeeps'] }} Unit
                         </td>
-                        <td class="py-3 px-4 text-right font-bold text-merapiText-primary">
+                        <td class="py-3 px-3 text-right font-bold text-merapiText-primary whitespace-nowrap tabular-nums">
                             Rp {{ number_format($pb['revenue'], 0, ',', '.') }}
                         </td>
-                        <td class="py-3 px-4 text-right font-semibold text-rose-700">
+                        <td class="py-3 px-3 text-right font-semibold text-rose-700 whitespace-nowrap tabular-nums">
                             Rp {{ number_format($pb['total_cost'], 0, ',', '.') }}
                         </td>
-                        <td class="py-3 px-4 text-right font-bold text-emerald-800">
+                        <td class="py-3 px-3 text-right font-bold text-emerald-800 whitespace-nowrap tabular-nums">
                             Rp {{ number_format($pb['net_profit'], 0, ',', '.') }}
                         </td>
-                        <td class="py-3 px-4 sm:px-6 text-right font-bold text-emerald-700">
+                        <td class="py-3 px-3 sm:px-4 text-right font-bold text-emerald-700 whitespace-nowrap tabular-nums">
                             {{ $pb['margin'] }}%
                         </td>
                     </tr>
@@ -676,7 +676,7 @@
                 </tbody>
             </table>
             </div>
-            <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white via-white/80 to-transparent sm:hidden"></div>
+            <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white via-white/80 to-transparent xl:hidden"></div>
         </div>
     </div>
 
@@ -738,72 +738,74 @@
         </div>
 
         <!-- Tampilan Desktop (Tabel) -->
-        <div class="hidden md:block overflow-x-auto">
-            <table class="w-full text-left text-xs min-w-[700px]">
-                <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
-                    <tr>
-                        <th class="py-3 px-4">No</th>
-                        <th class="py-3 px-4">Kode Booking</th>
-                        <th class="py-3 px-4">Tanggal Trip</th>
-                        <th class="py-3 px-4">Pelanggan</th>
-                        <th class="py-3 px-4">Paket Wisata</th>
-                        <th class="py-3 px-4 text-right">Pendapatan</th>
-                        <th class="py-3 px-4 text-right">Pengeluaran</th>
-                        <th class="py-3 px-4 text-right">Laba Bersih</th>
-                        <th class="py-3 px-4 text-center">Status</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
-                    @forelse($pnlBookings as $idx => $pb)
-                    @php
-                    $bRev = (float)($pb->package_subtotal + $pb->pickup_fee);
-                    $bCogs = round($pb->package_subtotal * 0.75 + $pb->pickup_fee * 0.60);
-                    $bOpex = round($bRev * 0.07);
-                    $bExp = $bCogs + $bOpex;
-                    $bNet = $bRev - $bExp;
-                    @endphp
-                    <tr class="hover:bg-wukirsari-cream/80 transition-colors">
-                        <td class="py-3 px-4 text-merapiText-muted">{{ $idx + 1 }}</td>
-                        <td class="py-3 px-4">
-                            <span class="font-display tabular-nums tracking-wide font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-100">
-                                {{ $pb->booking_code }}
-                            </span>
-                        </td>
-                        <td class="py-3 px-4 font-semibold text-merapiText-primary">
-                            {{ date('d/m/Y', strtotime($pb->trip_date)) }}
-                        </td>
-                        <td class="py-3 px-4">
-                            <span class="font-bold text-merapiText-primary block">{{ $pb->customer_name }}</span>
-                            <span class="text-xs text-merapiText-secondary">{{ $pb->customer_phone }}</span>
-                        </td>
-                        <td class="py-3 px-4">
-                            <span class="font-semibold text-merapiText-primary">{{ $pb->package->name ?? 'Paket Jeep' }}</span>
-                            <span class="text-xs text-merapiText-secondary block">{{ $pb->jeep_quantity }} Jeep</span>
-                        </td>
-                        <td class="py-3 px-4 text-right font-bold text-merapiText-primary">
-                            Rp {{ number_format($bRev, 0, ',', '.') }}
-                        </td>
-                        <td class="py-3 px-4 text-right font-semibold text-rose-700">
-                            Rp {{ number_format($bExp, 0, ',', '.') }}
-                        </td>
-                        <td class="py-3 px-4 text-right font-bold text-emerald-800">
-                            Rp {{ number_format($bNet, 0, ',', '.') }}
-                        </td>
-                        <td class="py-3 px-4 text-center">
-                            <span class="px-2 py-0.5 rounded-full text-xs font-bold {{ $pb->booking_status === 'FULL_PAID' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
-                                {{ $pb->booking_status === 'FULL_PAID' ? 'LUNAS' : 'DP' }}
-                            </span>
-                        </td>
-                    </tr>
-                    @empty
-                    <tr>
-                        <td colspan="9" class="py-8 text-center text-merapiText-muted">
-                            Tidak ada data transaksi pada periode ini.
-                        </td>
-                    </tr>
-                    @endforelse
-                </tbody>
-            </table>
+        <div class="relative hidden md:block">
+            <div class="overflow-x-auto" data-scroll="table">
+                <table class="w-full text-left text-xs min-w-[700px] xl:min-w-0">
+                    <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
+                        <tr>
+                            <th class="py-3 px-2.5 w-10 text-center sticky left-0 z-10 bg-wukirsari-cream">No</th>
+                            <th class="py-3 px-3 whitespace-nowrap">Kode Booking</th>
+                            <th class="py-3 px-3 whitespace-nowrap">Tanggal Trip</th>
+                            <th class="py-3 px-3">Pelanggan</th>
+                            <th class="py-3 px-3">Paket Wisata</th>
+                            <th class="py-3 px-3 text-right whitespace-nowrap">Pendapatan</th>
+                            <th class="py-3 px-3 text-right whitespace-nowrap">Pengeluaran</th>
+                            <th class="py-3 px-3 text-right whitespace-nowrap">Laba Bersih</th>
+                            <th class="py-3 px-3 text-center whitespace-nowrap">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
+                        @forelse($pnlBookings as $idx => $pb)
+                        @php
+                        $bRev = (float)($pb->package_subtotal + $pb->pickup_fee);
+                        $bCogs = round($pb->package_subtotal * 0.75 + $pb->pickup_fee * 0.60);
+                        $bOpex = round($bRev * 0.07);
+                        $bExp = $bCogs + $bOpex;
+                        $bNet = $bRev - $bExp;
+                        @endphp
+                        <tr class="hover:bg-wukirsari-cream/80 transition-colors">
+                            <td class="py-3 px-2.5 text-center text-merapiText-muted sticky left-0 z-10 bg-white tabular-nums">{{ $idx + 1 }}</td>
+                            <td class="py-3 px-3 whitespace-nowrap">
+                                <span class="font-display tabular-nums tracking-wide font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-100">
+                                    {{ $pb->booking_code }}
+                                </span>
+                            </td>
+                            <td class="py-3 px-3 font-semibold text-merapiText-primary whitespace-nowrap tabular-nums">
+                                {{ date('d/m/Y', strtotime($pb->trip_date)) }}
+                            </td>
+                            <td class="py-3 px-3">
+                                <span class="font-bold text-merapiText-primary block">{{ $pb->customer_name }}</span>
+                                <span class="text-xs text-merapiText-secondary font-display tabular-nums">{{ $pb->customer_phone }}</span>
+                            </td>
+                            <td class="py-3 px-3">
+                                <span class="font-semibold text-merapiText-primary leading-snug block">{{ $pb->package->name ?? 'Paket Jeep' }} - {{ $pb->jeep_quantity }} jeep</span>
+                            </td>
+                            <td class="py-3 px-3 text-right font-bold text-merapiText-primary whitespace-nowrap tabular-nums">
+                                Rp {{ number_format($bRev, 0, ',', '.') }}
+                            </td>
+                            <td class="py-3 px-3 text-right font-semibold text-rose-700 whitespace-nowrap tabular-nums">
+                                Rp {{ number_format($bExp, 0, ',', '.') }}
+                            </td>
+                            <td class="py-3 px-3 text-right font-bold text-emerald-800 whitespace-nowrap tabular-nums">
+                                Rp {{ number_format($bNet, 0, ',', '.') }}
+                            </td>
+                            <td class="py-3 px-3 text-center whitespace-nowrap">
+                                <span class="px-2 py-0.5 rounded-full text-xs font-bold {{ $pb->booking_status === 'FULL_PAID' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
+                                    {{ $pb->booking_status === 'FULL_PAID' ? 'LUNAS' : 'DP' }}
+                                </span>
+                            </td>
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="9" class="py-8 text-center text-merapiText-muted">
+                                Tidak ada data transaksi pada periode ini.
+                            </td>
+                        </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+            <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white via-white/80 to-transparent xl:hidden"></div>
         </div>
     </div>
 
@@ -951,153 +953,148 @@
             @endforelse
         </div>
 
-        <!-- 2. TAMPILAN DESKTOP & CETAK (TABEL LENGKAP 10 KOLOM) -->
-        <div class="hidden md:block overflow-x-auto">
-            <table class="w-full text-left text-xs text-merapiText-primary print-table min-w-[760px]">
-                <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
-                    <tr>
-                        <th class="py-3 px-3.5 w-12 text-center">No</th>
-                        <th class="py-3 px-4 whitespace-nowrap min-w-[130px]">Kode Booking</th>
-                        <th class="py-3 px-4 whitespace-nowrap min-w-[110px]">Tanggal Trip</th>
-                        <th class="py-3 px-4 min-w-[170px]">Pelanggan</th>
-                        <th class="py-3 px-4 min-w-[170px]">Paket & Sesi</th>
-                        <th class="py-3 px-3 text-center whitespace-nowrap">Jeep</th>
-                        <th class="py-3 px-4 text-right whitespace-nowrap">Tagihan Total</th>
-                        <th class="py-3 px-4 text-right whitespace-nowrap">Sudah Dibayar</th>
-                        <th class="py-3 px-4 text-right whitespace-nowrap">Sisa Tagihan</th>
-                        <th class="py-3 px-4 text-center whitespace-nowrap">Status</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-wukirsari-border">
-                    @forelse($bookings as $idx => $b)
-                    <tr class="hover:bg-wukirsari-cream/80 transition-colors">
-                        <!-- No -->
-                        <td class="py-3.5 px-3.5 text-center">
-                            <span class="w-7 h-7 rounded-xl bg-wukirsari-sage text-merapiText-primary font-bold text-xs inline-flex items-center justify-center">
-                                {{ $bookings->firstItem() + $idx }}
-                            </span>
-                        </td>
-
-                        <!-- Kode Booking -->
-                        <td class="py-3.5 px-4 whitespace-nowrap">
-                            <span class="font-bold font-display tabular-nums tracking-wide text-xs text-emerald-800 px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-100">
-                                {{ $b->booking_code }}
-                            </span>
-                        </td>
-
-                        <!-- Tanggal Trip -->
-                        <td class="py-3.5 px-4 whitespace-nowrap">
-                            <span class="font-semibold text-merapiText-primary text-xs">
-                                {{ $b->trip_date ? $b->trip_date->format('d/m/Y') : '-' }}
-                            </span>
-                        </td>
-
-                        <!-- Pelanggan -->
-                        <td class="py-3.5 px-4">
-                            <div class="space-y-0.5">
-                                <span class="font-bold text-merapiText-primary text-xs block leading-tight">{{ $b->customer_name }}</span>
-                                <span class="text-xs text-merapiText-secondary font-display tabular-nums tracking-wide block">{{ $b->customer_phone }}</span>
-                            </div>
-                        </td>
-
-                        <!-- Paket & Sesi -->
-                        <td class="py-3.5 px-4">
-                            <div class="space-y-0.5">
-                                <span class="font-semibold text-merapiText-primary text-xs block leading-tight">{{ $b->package->name ?? '-' }}</span>
-                                <span class="text-xs text-merapiText-secondary block">
-                                    {{ $b->slot->slot_label ?? '-' }}
+        <!-- 2. TAMPILAN DESKTOP & CETAK (TABEL LENGKAP 9 KOLOM) -->
+        <div class="relative hidden md:block">
+            <div class="overflow-x-auto" data-scroll="table">
+                <table class="w-full text-left text-xs text-merapiText-primary print-table min-w-[760px] xl:min-w-0">
+                    <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
+                        <tr>
+                            <th class="py-3 px-2.5 w-10 text-center sticky left-0 z-10 bg-wukirsari-cream">No</th>
+                            <th class="py-3 px-3 whitespace-nowrap">Kode Booking</th>
+                            <th class="py-3 px-3 whitespace-nowrap">Tanggal Trip</th>
+                            <th class="py-3 px-3">Pelanggan</th>
+                            <th class="py-3 px-3">Paket & Sesi</th>
+                            <th class="py-3 px-3 text-right whitespace-nowrap">Tagihan Total</th>
+                            <th class="py-3 px-3 text-right whitespace-nowrap">Sudah Dibayar</th>
+                            <th class="py-3 px-3 text-right whitespace-nowrap">Sisa Tagihan</th>
+                            <th class="py-3 px-3 text-center whitespace-nowrap">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-wukirsari-border">
+                        @forelse($bookings as $idx => $b)
+                        <tr class="hover:bg-wukirsari-cream/80 transition-colors">
+                            <!-- No -->
+                            <td class="py-3 px-2.5 text-center sticky left-0 z-10 bg-white">
+                                <span class="w-7 h-7 rounded-xl bg-wukirsari-sage text-merapiText-primary font-bold text-xs inline-flex items-center justify-center tabular-nums">
+                                    {{ $bookings->firstItem() + $idx }}
                                 </span>
-                            </div>
-                        </td>
+                            </td>
 
-                        <!-- Jeep -->
-                        <td class="py-3.5 px-3 text-center whitespace-nowrap">
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-wukirsari-sage font-bold text-merapiText-primary text-xs">
-                                {{ $b->jeep_quantity }} <span class="font-normal text-xs text-merapiText-secondary uppercase">Unit</span>
-                            </span>
-                        </td>
+                            <!-- Kode Booking -->
+                            <td class="py-3 px-3 whitespace-nowrap">
+                                <span class="font-bold font-display tabular-nums tracking-wide text-xs text-emerald-800 px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-100">
+                                    {{ $b->booking_code }}
+                                </span>
+                            </td>
 
-                        <!-- Tagihan Total -->
-                        <td class="py-3.5 px-4 text-right whitespace-nowrap">
-                            <span class="font-bold text-merapiText-primary text-xs">
-                                Rp {{ number_format($b->total_amount, 0, ',', '.') }}
-                            </span>
-                        </td>
+                            <!-- Tanggal Trip -->
+                            <td class="py-3 px-3 whitespace-nowrap">
+                                <span class="font-semibold text-merapiText-primary text-xs tabular-nums">
+                                    {{ $b->trip_date ? $b->trip_date->format('d/m/Y') : '-' }}
+                                </span>
+                            </td>
 
-                        <!-- Sudah Dibayar -->
-                        <td class="py-3.5 px-4 text-right whitespace-nowrap">
-                            <span class="font-bold text-emerald-700 text-xs">
-                                Rp {{ number_format($b->paid_amount, 0, ',', '.') }}
-                            </span>
-                        </td>
+                            <!-- Pelanggan -->
+                            <td class="py-3 px-3">
+                                <div class="space-y-0.5">
+                                    <span class="font-bold text-merapiText-primary text-xs block leading-tight">{{ $b->customer_name }}</span>
+                                    <span class="text-xs text-merapiText-secondary font-display tabular-nums tracking-wide block">{{ $b->customer_phone }}</span>
+                                </div>
+                            </td>
 
-                        <!-- Sisa Tagihan -->
-                        <td class="py-3.5 px-4 text-right whitespace-nowrap">
-                            @if($b->remaining_amount > 0)
-                            <span class="font-bold text-amber-700 text-xs px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-100">
-                                Rp {{ number_format($b->remaining_amount, 0, ',', '.') }}
-                            </span>
-                            @else
-                            <span class="font-semibold text-merapiText-muted text-xs">
-                                Rp 0
-                            </span>
-                            @endif
-                        </td>
+                            <!-- Paket & Sesi (termasuk jumlah jeep, boleh membungkus 2 baris) -->
+                            <td class="py-3 px-3">
+                                <div class="space-y-0.5 leading-snug">
+                                    <span class="font-semibold text-merapiText-primary text-xs block leading-tight">{{ $b->package->name ?? '-' }} - {{ $b->jeep_quantity }} jeep</span>
+                                    <span class="text-xs text-merapiText-secondary block">
+                                        {{ $b->slot->slot_label ?? '-' }}
+                                    </span>
+                                </div>
+                            </td>
 
-                        <!-- Status -->
-                        <td class="py-3.5 px-4 text-center whitespace-nowrap">
-                            @if($b->booking_status === 'FULL_PAID')
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                                LUNAS
-                            </span>
-                            @elseif($b->booking_status === 'DP_PAID')
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
-                                DP LOKET
-                            </span>
-                            @elseif($b->booking_status === 'CANCELLED')
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">
-                                BATAL
-                            </span>
-                            @elseif($b->booking_status === 'COMPLETED')
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800 border border-teal-200">
-                                SELESAI
-                            </span>
-                            @else
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-wukirsari-sage text-merapiText-primary border border-wukirsari-border">
-                                {{ $b->booking_status }}
-                            </span>
-                            @endif
-                        </td>
-                    </tr>
-                    @empty
-                    <tr>
-                        <td colspan="10" class="py-12 text-center text-merapiText-muted">
-                            <div class="max-w-sm mx-auto space-y-2">
-                                <p class="font-bold text-merapiText-primary text-sm">Tidak ada data transaksi</p>
-                                <p class="text-xs text-merapiText-secondary">Tidak ditemukan transaksi penjualan yang sesuai dengan filter.</p>
-                            </div>
-                        </td>
-                    </tr>
-                    @endforelse
-                </tbody>
-                <tfoot class="bg-wukirsari-cream/90 font-bold text-merapiText-primary border-t-2 border-wukirsari-border">
-                    <tr>
-                        <td colspan="6" class="py-3.5 px-4 text-right uppercase tracking-wider text-xs font-bold text-merapiText-secondary">
-                            Subtotal Halaman Ini:
-                        </td>
-                        <td class="py-3.5 px-4 text-right font-bold text-merapiText-primary text-xs">
-                            Rp {{ number_format($bookings->sum('total_amount'), 0, ',', '.') }}
-                        </td>
-                        <td class="py-3.5 px-4 text-right font-bold text-emerald-800 text-xs">
-                            Rp {{ number_format($bookings->sum('paid_amount'), 0, ',', '.') }}
-                        </td>
-                        <td class="py-3.5 px-4 text-right font-bold text-amber-800 text-xs">
-                            Rp {{ number_format($bookings->sum('remaining_amount'), 0, ',', '.') }}
-                        </td>
-                        <td></td>
-                    </tr>
-                </tfoot>
-            </table>
+                            <!-- Tagihan Total -->
+                            <td class="py-3 px-3 text-right whitespace-nowrap tabular-nums">
+                                <span class="font-bold text-merapiText-primary text-xs">
+                                    Rp {{ number_format($b->total_amount, 0, ',', '.') }}
+                                </span>
+                            </td>
+
+                            <!-- Sudah Dibayar -->
+                            <td class="py-3 px-3 text-right whitespace-nowrap tabular-nums">
+                                <span class="font-bold text-emerald-700 text-xs">
+                                    Rp {{ number_format($b->paid_amount, 0, ',', '.') }}
+                                </span>
+                            </td>
+
+                            <!-- Sisa Tagihan -->
+                            <td class="py-3 px-3 text-right whitespace-nowrap tabular-nums">
+                                @if($b->remaining_amount > 0)
+                                <span class="font-bold text-amber-700 text-xs px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-100">
+                                    Rp {{ number_format($b->remaining_amount, 0, ',', '.') }}
+                                </span>
+                                @else
+                                <span class="font-semibold text-merapiText-muted text-xs">
+                                    Rp 0
+                                </span>
+                                @endif
+                            </td>
+
+                            <!-- Status -->
+                            <td class="py-3 px-3 text-center whitespace-nowrap">
+                                @if($b->booking_status === 'FULL_PAID')
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                    LUNAS
+                                </span>
+                                @elseif($b->booking_status === 'DP_PAID')
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                                    DP LOKET
+                                </span>
+                                @elseif($b->booking_status === 'CANCELLED')
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">
+                                    BATAL
+                                </span>
+                                @elseif($b->booking_status === 'COMPLETED')
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800 border border-teal-200">
+                                    SELESAI
+                                </span>
+                                @else
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-wukirsari-sage text-merapiText-primary border border-wukirsari-border">
+                                    {{ $b->booking_status }}
+                                </span>
+                                @endif
+                            </td>
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="9" class="py-12 text-center text-merapiText-muted">
+                                <div class="max-w-sm mx-auto space-y-2">
+                                    <p class="font-bold text-merapiText-primary text-sm">Tidak ada data transaksi</p>
+                                    <p class="text-xs text-merapiText-secondary">Tidak ditemukan transaksi penjualan yang sesuai dengan filter.</p>
+                                </div>
+                            </td>
+                        </tr>
+                        @endforelse
+                    </tbody>
+                    <tfoot class="bg-wukirsari-cream/90 font-bold text-merapiText-primary border-t-2 border-wukirsari-border">
+                        <tr>
+                            <td colspan="5" class="py-3.5 px-3 text-right uppercase tracking-wider text-xs font-bold text-merapiText-secondary">
+                                Subtotal Halaman Ini:
+                            </td>
+                            <td class="py-3.5 px-3 text-right font-bold text-merapiText-primary text-xs whitespace-nowrap tabular-nums">
+                                Rp {{ number_format($bookings->sum('total_amount'), 0, ',', '.') }}
+                            </td>
+                            <td class="py-3.5 px-3 text-right font-bold text-emerald-800 text-xs whitespace-nowrap tabular-nums">
+                                Rp {{ number_format($bookings->sum('paid_amount'), 0, ',', '.') }}
+                            </td>
+                            <td class="py-3.5 px-3 text-right font-bold text-amber-800 text-xs whitespace-nowrap tabular-nums">
+                                Rp {{ number_format($bookings->sum('remaining_amount'), 0, ',', '.') }}
+                            </td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white via-white/80 to-transparent xl:hidden"></div>
         </div>
 
         @if($bookings->hasPages())

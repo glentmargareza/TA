@@ -1,25 +1,25 @@
 @if ($paginator->hasPages())
-    <nav role="navigation" aria-label="{{ __('Pagination Navigation') }}">
+    <nav role="navigation" aria-label="Navigasi Halaman">
 
         <div class="flex gap-2 items-center justify-between sm:hidden">
 
             @if ($paginator->onFirstPage())
                 <span class="min-h-10 min-w-10 inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-merapiText-muted bg-white border border-wukirsari-border cursor-not-allowed leading-5 rounded-xl">
-                    {!! __('pagination.previous') !!}
+                    Sebelumnya
                 </span>
             @else
                 <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="min-h-10 min-w-10 inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-merapiText-primary bg-white border border-wukirsari-border leading-5 rounded-xl hover:text-wukirsari-primary hover:bg-wukirsari-cream focus:outline-none focus:ring ring-wukirsari-primary/30 transition ease-in-out duration-150">
-                    {!! __('pagination.previous') !!}
+                    Sebelumnya
                 </a>
             @endif
 
             @if ($paginator->hasMorePages())
                 <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="min-h-10 min-w-10 inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-merapiText-primary bg-white border border-wukirsari-border leading-5 rounded-xl hover:text-wukirsari-primary hover:bg-wukirsari-cream focus:outline-none focus:ring ring-wukirsari-primary/30 transition ease-in-out duration-150">
-                    {!! __('pagination.next') !!}
+                    Berikutnya
                 </a>
             @else
                 <span class="min-h-10 min-w-10 inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-merapiText-muted bg-white border border-wukirsari-border cursor-not-allowed leading-5 rounded-xl">
-                    {!! __('pagination.next') !!}
+                    Berikutnya
                 </span>
             @endif
 
@@ -29,17 +29,15 @@
 
             <div>
                 <p class="text-sm text-merapiText-secondary leading-5">
-                    {!! __('Showing') !!}
+                    Menampilkan
                     @if ($paginator->firstItem())
-                        <span class="font-medium text-merapiText-primary">{{ $paginator->firstItem() }}</span>
-                        {!! __('to') !!}
-                        <span class="font-medium text-merapiText-primary">{{ $paginator->lastItem() }}</span>
+                        <span class="font-medium text-merapiText-primary">{{ $paginator->firstItem() }}</span>-<span class="font-medium text-merapiText-primary">{{ $paginator->lastItem() }}</span>
                     @else
                         {{ $paginator->count() }}
                     @endif
-                    {!! __('of') !!}
+                    dari
                     <span class="font-medium text-merapiText-primary">{{ $paginator->total() }}</span>
-                    {!! __('results') !!}
+                    hasil
                 </p>
             </div>
 
@@ -48,7 +46,7 @@
 
                     {{-- Previous Page Link --}}
                     @if ($paginator->onFirstPage())
-                        <span aria-disabled="true" aria-label="{{ __('pagination.previous') }}">
+                        <span aria-disabled="true" aria-label="Sebelumnya">
                             <span class="min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 sm:h-9 inline-flex items-center justify-center px-2.5 text-sm font-semibold text-merapiText-muted bg-white border border-wukirsari-border cursor-not-allowed rounded-l-lg leading-5" aria-hidden="true">
                                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
@@ -56,7 +54,7 @@
                             </span>
                         </span>
                     @else
-                        <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 sm:h-9 inline-flex items-center justify-center px-2.5 text-sm font-semibold text-merapiText-secondary bg-white border border-wukirsari-border rounded-l-lg leading-5 hover:text-wukirsari-primary hover:bg-wukirsari-cream focus:outline-none focus:ring ring-wukirsari-primary/30 transition ease-in-out duration-150" aria-label="{{ __('pagination.previous') }}">
+                        <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 sm:h-9 inline-flex items-center justify-center px-2.5 text-sm font-semibold text-merapiText-secondary bg-white border border-wukirsari-border rounded-l-lg leading-5 hover:text-wukirsari-primary hover:bg-wukirsari-cream focus:outline-none focus:ring ring-wukirsari-primary/30 transition ease-in-out duration-150" aria-label="Sebelumnya">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
                             </svg>
@@ -80,7 +78,7 @@
                                         <span class="min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 sm:h-9 inline-flex items-center justify-center px-3.5 -ml-px text-sm font-semibold text-white bg-wukirsari-primary border border-wukirsari-primary cursor-default leading-5">{{ $page }}</span>
                                     </span>
                                 @else
-                                    <a href="{{ $url }}" class="min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 sm:h-9 inline-flex items-center justify-center px-3.5 -ml-px text-sm font-semibold text-merapiText-secondary bg-white border border-wukirsari-border leading-5 hover:text-wukirsari-primary hover:bg-wukirsari-cream focus:outline-none focus:ring ring-wukirsari-primary/30 transition ease-in-out duration-150" aria-label="{{ __('Go to page :page', ['page' => $page]) }}">
+                                    <a href="{{ $url }}" class="min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 sm:h-9 inline-flex items-center justify-center px-3.5 -ml-px text-sm font-semibold text-merapiText-secondary bg-white border border-wukirsari-border leading-5 hover:text-wukirsari-primary hover:bg-wukirsari-cream focus:outline-none focus:ring ring-wukirsari-primary/30 transition ease-in-out duration-150" aria-label="Ke halaman {{ $page }}">
                                         {{ $page }}
                                     </a>
                                 @endif
@@ -90,13 +88,13 @@
 
                     {{-- Next Page Link --}}
                     @if ($paginator->hasMorePages())
-                        <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 sm:h-9 inline-flex items-center justify-center px-2.5 text-sm font-semibold text-merapiText-secondary bg-white border border-wukirsari-border rounded-xl leading-5 hover:text-wukirsari-primary hover:bg-wukirsari-cream focus:outline-none focus:ring ring-wukirsari-primary/30 transition ease-in-out duration-150" aria-label="{{ __('pagination.next') }}">
+                        <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 sm:h-9 inline-flex items-center justify-center px-2.5 text-sm font-semibold text-merapiText-secondary bg-white border border-wukirsari-border rounded-xl leading-5 hover:text-wukirsari-primary hover:bg-wukirsari-cream focus:outline-none focus:ring ring-wukirsari-primary/30 transition ease-in-out duration-150" aria-label="Berikutnya">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
                             </svg>
                         </a>
                     @else
-                        <span aria-disabled="true" aria-label="{{ __('pagination.next') }}">
+                        <span aria-disabled="true" aria-label="Berikutnya">
                             <span class="min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 sm:h-9 inline-flex items-center justify-center px-2.5 text-sm font-semibold text-merapiText-muted bg-white border border-wukirsari-border cursor-not-allowed rounded-xl leading-5" aria-hidden="true">
                                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />

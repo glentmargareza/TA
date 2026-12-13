@@ -692,7 +692,7 @@
 
             <!-- Modal Footer -->
             <div class="p-4 bg-wukirsari-cream border-t border-wukirsari-border flex justify-end">
-                <button type="button" onclick="closeDetailExpenseModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs transition cursor-pointer">
+                <button type="button" onclick="closeDetailExpenseModal()" class="btn-md px-5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition cursor-pointer">
                     Tutup
                 </button>
             </div>

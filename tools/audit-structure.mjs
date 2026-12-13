@@ -578,6 +578,57 @@ async function runStructureAudit(page, isMobile, prefix = '') {
             }
         }
 
+        // 22. Admin desktop & wide: tabel tidak boleh terpotong (data-scroll tidak mengecualikan)
+        const adminTableClipFindings = [];
+        if (!isMobileView && pagePrefix.includes('-admin-')) {
+            for (const tbl of document.querySelectorAll('table')) {
+                if (!isVisible(tbl) || isIgnoredDecorative(tbl)) continue;
+                const container = tbl.closest('[data-scroll="table"], .overflow-x-auto, .overflow-auto, .overflow-x-scroll') || tbl.parentElement;
+                if (container && container.clientWidth > 0 && container.scrollWidth > container.clientWidth + 1) {
+                    adminTableClipFindings.push({
+                        selector: getSelector(container),
+                        diffPx: Math.round(container.scrollWidth - container.clientWidth),
+                        kind: 'container-overflow',
+                    });
+                } else if (container && container.clientWidth > 0 && tbl.scrollWidth > container.clientWidth + 1) {
+                    adminTableClipFindings.push({
+                        selector: getSelector(tbl),
+                        diffPx: Math.round(tbl.scrollWidth - container.clientWidth),
+                        kind: 'table-overflow',
+                    });
+                }
+                for (const cell of tbl.querySelectorAll('th, td')) {
+                    if (!isVisible(cell)) continue;
+                    const cst = window.getComputedStyle(cell);
+                    if (cst.overflowX === 'hidden' && cst.textOverflow !== 'ellipsis' && cell.clientWidth > 0 && cell.scrollWidth > cell.clientWidth + 2) {
+                        adminTableClipFindings.push({
+                            selector: getSelector(cell),
+                            diffPx: Math.round(cell.scrollWidth - cell.clientWidth),
+                            kind: 'cell-clipped',
+                        });
+                    }
+                }
+            }
+        }
+
+        // 23. Teks UI berbahasa Inggris bawaan Laravel di semua halaman
+        const englishUiFindings = [];
+        const englishUiRe = /\b(Showing|results|Previous|Next|Go to page|Toggle|Whoops|Server Error)\b/;
+        for (const el of allVisible) {
+            if (isIgnoredDecorative(el)) continue;
+            if (['SCRIPT', 'STYLE', 'OPTION', 'NOSCRIPT'].includes(el.tagName)) continue;
+            const aria = (el.getAttribute('aria-label') || '').trim();
+            if (aria && englishUiRe.test(aria)) {
+                englishUiFindings.push({ selector: getSelector(el), text: `aria-label: ${aria.slice(0, 60)}` });
+            }
+            if (el.children.length > 0) continue;
+            const txt = (el.innerText || el.textContent || '').trim();
+            if (!txt) continue;
+            if (englishUiRe.test(txt)) {
+                englishUiFindings.push({ selector: getSelector(el), text: txt.slice(0, 60) });
+            }
+        }
+
         return {
             maxCardDepth,
             nestedCardsOver2: nestedCardsOver2.slice(0, 5),
@@ -623,6 +674,10 @@ async function runStructureAudit(page, isMobile, prefix = '') {
             emojiTextCount: emojiTextFindings.length,
             dashboardMobileOutOfBounds: dashboardMobileOutOfBounds.slice(0, 15),
             dashboardMobileOutOfBoundsCount: dashboardMobileOutOfBounds.length,
+            adminTableClipFindings: adminTableClipFindings.slice(0, 15),
+            adminTableClipCount: adminTableClipFindings.length,
+            englishUiFindings: englishUiFindings.slice(0, 15),
+            englishUiCount: englishUiFindings.length,
         };
     }, { isMobileView: isMobile, pagePrefix: prefix });
 
@@ -955,6 +1010,18 @@ function generateStructureMarkdown(results, baselineResults, isNewBaseline, chec
     lines.push(`- **Check 20 (Emoji/piktograf terender)**: ${c20Rows.length} halaman×vp (${c20Rows.slice(0, 5).map((r) => `\`${r.viewport}/${r.prefix}\`: ${r.structure.emojiTextCount}`).join(', ') || '0'})`);
     const c21Row = results.find((r) => r.viewport === 'mobile' && r.prefix === '16-admin-dashboard');
     lines.push(`- **Check 21 (Dashboard mobile kontrol keluar viewport)**: ${c21Row ? (c21Row.structure.dashboardMobileOutOfBoundsCount || 0) : 'TIDAK DIUJI'}`);
+    const c22Rows = results.filter((r) => (r.viewport === 'desktop' || r.viewport === 'wide') && (r.structure.adminTableClipCount || 0) > 0);
+    const c22Details = c22Rows.slice(0, 5).map((r) => {
+        const first = r.structure.adminTableClipFindings[0];
+        return `\`${r.viewport}/${r.prefix}\` ${first.selector} (+${first.diffPx}px)`;
+    }).join(', ');
+    lines.push(`- **Check 22 (Admin desktop/wide tabel terpotong)**: ${c22Rows.length} halaman×vp${c22Details ? ` (${c22Details})` : ''}`);
+    const c23Rows = results.filter((r) => (r.structure.englishUiCount || 0) > 0);
+    const c23Details = c23Rows.slice(0, 5).map((r) => {
+        const first = r.structure.englishUiFindings[0];
+        return `\`${r.viewport}/${r.prefix}\`: "${first.text}"`;
+    }).join(', ');
+    lines.push(`- **Check 23 (Teks UI Inggris bawaan Laravel)**: ${c23Rows.length} halaman×vp${c23Details ? ` (${c23Details})` : ''}`);
     lines.push('');
     return lines.join('\n');
 }
