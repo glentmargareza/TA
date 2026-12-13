@@ -13,7 +13,8 @@
         <main class="p-3.5 sm:p-6 md:p-8 space-y-4 sm:space-y-6 flex-1 max-w-6xl w-full mx-auto">
 
             <!-- NAVIGASI TAB UTAMA (SWIPEABLE HORIZONTAL DI MOBILE) -->
-            <div class="bg-white p-1 sm:p-1.5 rounded-2xl border border-wukirsari-border/90 shadow-2xs flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth">
+            <div class="relative">
+                <div data-scroll="tabs" class="bg-white p-1 sm:p-1.5 rounded-2xl border border-wukirsari-border/90 shadow-2xs flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth pr-6">
                 
                 <!-- Tab 1: Akun & Keamanan -->
                 <button type="button" onclick="switchSettingsTab('akun')" id="tab-btn-akun" 
@@ -49,6 +50,8 @@
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
                     <span>Pembayaran & Notifikasi</span>
                 </button>
+                </div>
+                <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white via-white/80 to-transparent rounded-r-2xl md:hidden"></div>
             </div>
 
             <!-- ========================================== -->
@@ -431,8 +434,9 @@
                                         </span>
                                     </div>
 
-                                    <div class="relative w-full h-36 sm:h-32 rounded-lg overflow-hidden">
-                                        <img id="preview_gallery_{{ $i }}" src="{{ $currentImg }}" alt="Galeri {{ $i }}" class="w-full h-full object-cover">
+                                    <div class="relative w-full h-36 sm:h-32 rounded-lg overflow-hidden bg-wukirsari-sage flex items-center justify-center">
+                                        <x-icon name="photo" class="w-8 h-8 text-merapiText-muted" />
+                                        <img id="preview_gallery_{{ $i }}" src="{{ $currentImg }}" alt="Galeri {{ $i }}" class="absolute inset-0 w-full h-full object-cover" onerror="this.classList.add('hidden')">
                                     </div>
 
                                     <div class="space-y-1.5">
@@ -450,8 +454,8 @@
 
                                     @if($isCustom)
                                     <div class="pt-0.5">
-                                        <label class="inline-flex items-center gap-1 text-xs text-rose-700 font-semibold cursor-pointer">
-                                            <input aria-label="reset gallery {{ $i }}" type="checkbox" name="reset_gallery_{{ $i }}" value="1" data-gallery-index="{{ $i }}" onchange="toggleResetGallery(this)" class="rounded text-rose-700 focus:ring-rose-500">
+                                        <label class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 text-xs text-rose-700 font-semibold cursor-pointer">
+                                            <input aria-label="reset gallery {{ $i }}" type="checkbox" name="reset_gallery_{{ $i }}" value="1" data-gallery-index="{{ $i }}" onchange="toggleResetGallery(this)" class="min-w-10 min-h-10 sm:min-w-0 sm:min-h-0 rounded text-rose-700 focus:ring-rose-500">
                                             <span>Kembalikan default</span>
                                         </label>
                                     </div>

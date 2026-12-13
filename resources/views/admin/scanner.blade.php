@@ -264,7 +264,35 @@
                     </span>
                 </div>
 
-                <div class="overflow-x-auto">
+                <!-- Mobile Cards (< 640px) -->
+                <div class="sm:hidden divide-y divide-wukirsari-border">
+                    @forelse($recentSettlements as $st)
+                        @php $b = $st->booking; @endphp
+                        <div class="p-4 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-display tabular-nums tracking-wide font-bold text-sm text-merapiText-primary whitespace-nowrap">{{ $b?->booking_code ?? '-' }}</span>
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 shrink-0">LUNAS</span>
+                            </div>
+                            <div class="text-xs text-merapiText-secondary space-y-1">
+                                <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Pelanggan:</span><span class="font-semibold text-merapiText-primary text-right">{{ $b?->customer_name ?? 'Pelanggan Loket' }}</span></div>
+                                <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Paket:</span><span class="text-merapiText-primary text-right">{{ $b?->package?->name ?? 'Paket Trip Jeep' }}</span></div>
+                                <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Pelunasan:</span><span class="font-bold text-emerald-700 tabular-nums">Rp {{ number_format($st->gross_amount, 0, ',', '.') }}</span></div>
+                            </div>
+                            @if($b)
+                            <div class="flex justify-end pt-1">
+                                <a href="{{ route('ticket.check', ['code' => $b->qr_token ?? $b->booking_code]) }}" target="_blank" class="btn-sm inline-flex items-center gap-1 px-3 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-all">
+                                    <x-icon name="eye" class="w-3.5 h-3.5" />
+                                    <span>E-Tiket</span>
+                                </a>
+                            </div>
+                            @endif
+                        </div>
+                    @empty
+                        <div class="py-8 px-4 text-center text-merapiText-muted text-xs">Belum ada riwayat pelunasan di loket untuk sesi saat ini.</div>
+                    @endforelse
+                </div>
+
+                <div class="hidden sm:block overflow-x-auto">
                     <table class="w-full text-left text-xs text-merapiText-secondary">
                         <thead class="bg-wukirsari-cream text-xs font-bold uppercase tracking-wider text-merapiText-secondary border-b border-wukirsari-border">
                             <tr>

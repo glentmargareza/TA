@@ -21,10 +21,11 @@
             class="p-3.5 sm:p-4 mb-4 sm:mb-6">
 
             <!-- Filter Bintang (Radio Pills) -->
-            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 w-full md:w-auto text-xs no-scrollbar">
+            <div class="relative w-full md:w-auto min-w-0">
+                <div data-scroll="tabs" class="relative flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 pr-6 w-full md:w-auto text-xs no-scrollbar">
                 <span class="text-xs font-bold text-merapiText-muted uppercase tracking-wider mr-1 shrink-0">Bintang:</span>
                 
-                <label class="cursor-pointer shrink-0">
+                <label class="relative cursor-pointer shrink-0">
                     <input type="radio" name="rating" value="" class="sr-only peer" {{ empty($rating) ? 'checked' : '' }}>
                     <span class="px-3 py-1.5 rounded-xl text-xs font-semibold inline-block transition-all bg-wukirsari-sage text-merapiText-secondary hover:bg-slate-200 peer-checked:bg-wukirsari-primary peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold">
                         Semua
@@ -32,7 +33,7 @@
                 </label>
 
                 @for($s = 5; $s >= 1; $s--)
-                <label class="cursor-pointer shrink-0">
+                <label class="relative cursor-pointer shrink-0">
                     <input type="radio" name="rating" value="{{ $s }}" class="sr-only peer" {{ (string)$rating === (string)$s ? 'checked' : '' }}>
                     <span class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold leading-none transition-all bg-wukirsari-sage text-merapiText-secondary hover:bg-slate-200 peer-checked:bg-emerald-700 peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold tabular-nums">
                         <x-icon name="star" class="w-3.5 h-3.5 text-amber-700 peer-checked:text-amber-300 shrink-0 -translate-y-[0.5px]" />
@@ -40,10 +41,12 @@
                     </span>
                 </label>
                 @endfor
+                </div>
+                <div class="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-white via-white/80 to-transparent md:hidden"></div>
             </div>
 
             <!-- Input Search -->
-            <div class="flex-1 sm:w-64 md:ml-auto">
+            <div class="flex-1 min-w-0 sm:w-64 md:ml-auto">
                 <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama, kota, ulasan..." class="w-full px-3.5 py-2 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-wukirsari-cream shadow-2xs">
             </div>
 
@@ -58,19 +61,57 @@
                 </div>
             </div>
 
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs min-w-[680px]">
-                    <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs text-xs border-b border-wukirsari-border select-none">
-                        <tr>
-                            <th class="py-3 px-4 text-center whitespace-nowrap">Aksi</th>
-                            <th class="py-3 px-4">Wisatawan</th>
-                            <th class="py-3 px-4">Paket Wisata</th>
-                            <th class="py-3 px-4">Rating</th>
-                            <th class="py-3 px-4">Komentar / Pengalaman</th>
-                            <th class="py-3 px-4">Waktu</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
+            <x-admin.table table-class="w-full text-left text-xs min-w-[680px]">
+                <x-slot:mobile>
+                    @forelse($reviews as $rev)
+                    <div class="p-4 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="font-bold text-sm text-merapiText-primary min-w-0">{{ $rev->user->name ?? 'Wisatawan' }}</div>
+                            <span class="inline-flex items-center justify-center gap-1 text-amber-700 font-bold leading-none bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200 text-xs tabular-nums shrink-0">
+                                <x-icon name="star" class="w-3.5 h-3.5 text-amber-700 shrink-0" />
+                                <span>{{ $rev->rating }}.0</span>
+                            </span>
+                        </div>
+                        <div class="space-y-1 text-xs text-merapiText-secondary">
+                            <div class="flex items-baseline justify-between gap-2">
+                                <span class="text-merapiText-muted shrink-0">Paket:</span>
+                                <span class="text-merapiText-primary font-medium text-right">{{ $rev->package->name ?? 'Tour Jeep Merapi' }}</span>
+                            </div>
+                            <div class="flex items-baseline justify-between gap-2">
+                                <span class="text-merapiText-muted shrink-0">Waktu:</span>
+                                <span class="text-merapiText-primary tabular-nums">{{ $rev->created_at->format('d/m/Y H:i') }}</span>
+                            </div>
+                            <p class="text-merapiText-secondary italic pt-1 break-words">"{{ $rev->comment }}"</p>
+                        </div>
+                        <div class="flex items-center justify-end pt-1">
+                            <x-admin.action-group>
+                                <x-action-button type="edit" onclick="handleAdminEditReview(this)" data-id="{{ $rev->id }}" data-rating="{{ $rev->rating }}" data-city="{{ $rev->city }}" data-comment="{{ $rev->comment }}" title="Edit Ulasan" />
+                                <form action="{{ route('reviews.destroy', $rev->id) }}" method="POST" class="inline ml-2"
+                                      data-confirm-title="Hapus Ulasan"
+                                      data-confirm-message="Apakah Anda yakin ingin menghapus ulasan dari <strong class='text-merapiText-primary font-bold'>{{ $rev->reviewer_name }}</strong> secara permanen?"
+                                      data-confirm-type="danger" data-confirm-text="Ya, Hapus Ulasan" data-confirm-cancel="Batal">
+                                    @csrf
+                                    @method('DELETE')
+                                    <x-action-button type="delete" as="submit" title="Hapus Ulasan" />
+                                </form>
+                            </x-admin.action-group>
+                        </div>
+                    </div>
+                    @empty
+                    <div class="py-10 px-4 text-center text-xs text-merapiText-muted">Tidak Ada Ulasan yang Sesuai.</div>
+                    @endforelse
+                </x-slot:mobile>
+
+                <x-slot:head>
+                    <tr>
+                        <th class="py-3 px-4 text-center whitespace-nowrap">Aksi</th>
+                        <th class="py-3 px-4">Wisatawan</th>
+                        <th class="py-3 px-4">Paket Wisata</th>
+                        <th class="py-3 px-4">Rating</th>
+                        <th class="py-3 px-4">Komentar / Pengalaman</th>
+                        <th class="py-3 px-4">Waktu</th>
+                    </tr>
+                </x-slot:head>
                         @forelse($reviews as $rev)
                         <tr class="hover:bg-wukirsari-cream/70 transition-colors">
                             <td class="py-3.5 px-4 text-right whitespace-nowrap">
@@ -136,16 +177,13 @@
                             </td>
                         </tr>
                         @endforelse
-                    </tbody>
-                </table>
-            </div>
 
             @if($reviews->hasPages())
-            <div class="p-4 border-t border-wukirsari-border bg-wukirsari-cream/60">
+            <x-slot:footer>
                 {{ $reviews->links() }}
-            </div>
+            </x-slot:footer>
             @endif
-        </div>
+        </x-admin.table>
 
     </main>
 

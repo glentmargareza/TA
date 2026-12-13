@@ -162,14 +162,15 @@ class DemoDataSeeder extends Seeder
             if (in_array($item['status'], ['DP_PAID', 'FULL_PAID', 'COMPLETED']) && $readyJeeps->isNotEmpty() && $activeDrivers->isNotEmpty()) {
                 $jeep = $readyJeeps[$idx % $readyJeeps->count()];
                 $driver = $activeDrivers[$idx % $activeDrivers->count()];
-                BookingAssignment::updateOrCreate(
-                    ['booking_id' => $booking->id],
-                    [
-                        'jeep_id' => $jeep->id,
-                        'driver_id' => $driver->id,
+                $existingAssignment = BookingAssignment::where('booking_id', $booking->id)->first();
+                if (!$existingAssignment) {
+                    BookingAssignment::create([
+                        'booking_id'  => $booking->id,
+                        'jeep_id'     => $jeep->id,
+                        'driver_id'   => $driver->id,
                         'assigned_at' => $createdAt,
-                    ]
-                );
+                    ]);
+                }
             }
         }
 

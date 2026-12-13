@@ -395,15 +395,19 @@
             </span>
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs print-table min-w-[550px]">
-                <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
-                    <tr>
-                        <th class="py-3 px-4 sm:px-6">Uraian / Akun Laba Rugi</th>
-                        <th class="py-3 px-4 sm:px-6 text-right whitespace-nowrap w-48">Jumlah (Rp)</th>
-                        <th class="py-3 px-4 sm:px-6 text-right whitespace-nowrap w-28">Porsi (%)</th>
-                    </tr>
-                </thead>
+        <div class="relative">
+            <div class="overflow-x-auto" data-scroll="table">
+                <table class="w-full text-left text-xs print-table min-w-[550px]">
+                    <style>
+                        .print-table tbody td:first-child:not([colspan]) { position: sticky; left: 0; z-index: 10; background: #ffffff; }
+                    </style>
+                    <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
+                        <tr>
+                            <th class="py-3 px-4 sm:px-6 sticky left-0 z-10 bg-wukirsari-cream">Uraian / Akun Laba Rugi</th>
+                            <th class="py-3 px-4 sm:px-6 text-right whitespace-nowrap w-48">Jumlah (Rp)</th>
+                            <th class="py-3 px-4 sm:px-6 text-right whitespace-nowrap w-28">Porsi (%)</th>
+                        </tr>
+                    </thead>
                 <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
                     <!-- I. PENDAPATAN USAHA -->
                     <tr class="bg-wukirsari-cream/70 font-bold text-merapiText-primary">
@@ -589,6 +593,8 @@
                     </tr>
                 </tbody>
             </table>
+            </div>
+            <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white via-white/80 to-transparent sm:hidden"></div>
         </div>
 
         <!-- RINGKASAN STRUKTUR BIAYA & ALOKASI PENDAPATAN (NO PRINT) -->
@@ -621,11 +627,12 @@
             <p class="text-xs text-merapiText-secondary mt-0.5">Analisis pendapatan sewa paket, beban operasional, dan kontribusi laba bersih.</p>
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs min-w-[650px]">
-                <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
-                    <tr>
-                        <th class="py-3 px-4 sm:px-6">Paket Wisata</th>
+        <div class="relative">
+            <div class="overflow-x-auto" data-scroll="table">
+                <table class="w-full text-left text-xs min-w-[650px]">
+                    <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
+                        <tr>
+                            <th class="py-3 px-4 sm:px-6 sticky left-0 z-10 bg-wukirsari-cream">Paket Wisata</th>
                         <th class="py-3 px-4 text-center">Pesanan</th>
                         <th class="py-3 px-4 text-center">Unit Jeep</th>
                         <th class="py-3 px-4 text-right">Pendapatan</th>
@@ -637,7 +644,7 @@
                 <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
                     @forelse($packageBreakdown as $pb)
                     <tr class="hover:bg-wukirsari-cream/80 transition-colors">
-                        <td class="py-3 px-4 sm:px-6 font-bold text-merapiText-primary">
+                        <td class="py-3 px-4 sm:px-6 font-bold text-merapiText-primary sticky left-0 z-10 bg-white">
                             {{ $pb['name'] }}
                         </td>
                         <td class="py-3 px-4 text-center font-semibold">
@@ -668,6 +675,8 @@
                     @endforelse
                 </tbody>
             </table>
+            </div>
+            <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white via-white/80 to-transparent sm:hidden"></div>
         </div>
     </div>
 

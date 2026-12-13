@@ -65,6 +65,7 @@
             <!-- FILTER KATEGORI (SCROLL HORIZONTAL DENGAN FADE & PANAH NAVIGASI) -->
             <div class="relative rounded-2xl bg-slate-200/75 p-1">
                 <nav id="notificationTabsNav"
+                     data-scroll="tabs"
                      role="tablist"
                      aria-label="Filter kategori notifikasi"
                      class="flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth pr-8 sm:pr-10">
@@ -148,7 +149,7 @@
                                     'icon'  => 'cog',
                                 ];
 
-                                $cleanTitle = trim((string) preg_replace('/[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\x{FE00}-\x{FE0F}]/u', '', $act->title ?? ''));
+                                $cleanTitle = \App\Models\ActivityLog::cleanTitle($act->title ?? '');
                                 if ($cleanTitle === '') {
                                     $cleanTitle = $style['label'];
                                 }
@@ -202,7 +203,7 @@
                                             </h2>
 
                                             <span class="text-xs text-merapiText-secondary tabular-nums whitespace-nowrap">
-                                                {{ $act->created_at->format('H:i') }} WIB &middot; {{ $act->created_at->diffForHumans() }}
+                                                {{ $act->created_at->format('H:i') }} WIB &middot; {{ \App\Models\ActivityLog::relativeTime($act->created_at) }}
                                             </span>
                                         </div>
 

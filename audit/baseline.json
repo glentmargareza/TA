@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T05:44:21.446Z",
+  "generatedAt": "2026-12-13T12:21:05.144Z",
   "results": [
     {
       "prefix": "01-home",
@@ -310,7 +310,7 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-DM101/payment",
+      "url": "/booking/WKR-J6UK2L/payment",
       "role": "Publik (Guest)",
       "state": "Halaman pembayaran reservasi",
       "viewport": "desktop",
@@ -341,26 +341,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "backgroundColor",
-            "color": "#00529C",
-            "count": 2,
-            "sampleSelector": "div.w-11.h-11"
-          },
-          {
-            "prop": "color",
-            "color": "#00529C",
-            "count": 2,
-            "sampleSelector": "span.text-xs.text-[#00529C]"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#00529C",
-            "count": 1,
-            "sampleSelector": "#tabBtnBri"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1119,19 +1100,19 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 36,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 12,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 12,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -1202,19 +1183,19 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 36,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 12,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 12,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -1291,19 +1272,19 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 36,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 12,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 12,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -1374,19 +1355,19 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 36,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 12,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 12,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -1427,7 +1408,9 @@
       "state": "QR Scanner e-tiket loket",
       "viewport": "desktop",
       "httpStatus": 200,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Permissions policy violation: camera is not allowed in this document."
+      ],
       "failedRequests": [],
       "dom": {
         "overflow": {
@@ -1493,7 +1476,7 @@
     {
       "prefix": "22-admin-ticket-scan",
       "name": "admin-ticket-scan",
-      "url": "/admin/scan/WKR-DM107",
+      "url": "/admin/scan/WKR-DM109",
       "role": "Admin",
       "state": "Verifikasi tiket loket (status DP_PAID)",
       "viewport": "desktop",
@@ -1595,6 +1578,12 @@
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
+          },
+          {
+            "prop": "borderTopColor",
+            "color": "#FCD34D",
+            "count": 2,
+            "sampleSelector": "div.p-4.rounded-2xl"
           },
           {
             "prop": "backgroundColor",
@@ -2847,7 +2836,7 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-DM101/payment",
+      "url": "/booking/WKR-J6UK2L/payment",
       "role": "Publik (Guest)",
       "state": "Halaman pembayaran reservasi",
       "viewport": "mobile",
@@ -2882,20 +2871,14 @@
           {
             "prop": "backgroundColor",
             "color": "#00529C",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "div.w-11.h-11"
           },
           {
             "prop": "color",
-            "color": "#00529C",
-            "count": 2,
-            "sampleSelector": "span.text-xs.text-[#00529C]"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#00529C",
+            "color": "#0C4A6E",
             "count": 1,
-            "sampleSelector": "#tabBtnBri"
+            "sampleSelector": "p.text-xs.text-sky-900"
           }
         ],
         "forbiddenChars": {
@@ -3565,12 +3548,6 @@
         },
         "nonTokenColors": [
           {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          },
-          {
             "prop": "backgroundColor",
             "color": "#F87171",
             "count": 1,
@@ -3656,26 +3633,20 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 36,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 12,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 12,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
           }
         ],
         "forbiddenChars": {
@@ -3724,25 +3695,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.font-semibold.text-emerald-700",
-              "width": 103,
-              "height": 32,
-              "size": "103x32",
-              "text": "Buka Rute Basecamp"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.font-semibold.text-emerald-700",
-              "width": 103,
-              "height": 32,
-              "size": "103x32",
-              "text": "Buka Rute Basecamp"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -3755,26 +3710,20 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 36,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 12,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 12,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
           },
           {
             "prop": "color",
@@ -3844,26 +3793,20 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 36,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 12,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 12,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
           }
         ],
         "forbiddenChars": {
@@ -3912,25 +3855,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "button.absolute.top-4",
-              "width": 32,
-              "height": 32,
-              "size": "32x32",
-              "text": "Tutup"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "button.absolute.top-4",
-              "width": 32,
-              "height": 32,
-              "size": "32x32",
-              "text": "Tutup"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -3943,26 +3870,20 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 36,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 12,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 12,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
           }
         ],
         "forbiddenChars": {
@@ -3996,7 +3917,9 @@
       "state": "QR Scanner e-tiket loket",
       "viewport": "mobile",
       "httpStatus": 200,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Permissions policy violation: camera is not allowed in this document."
+      ],
       "failedRequests": [],
       "dom": {
         "overflow": {
@@ -4023,12 +3946,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          },
           {
             "prop": "backgroundColor",
             "color": "#020617",
@@ -4062,7 +3979,7 @@
     {
       "prefix": "22-admin-ticket-scan",
       "name": "admin-ticket-scan",
-      "url": "/admin/scan/WKR-DM107",
+      "url": "/admin/scan/WKR-DM109",
       "role": "Admin",
       "state": "Verifikasi tiket loket (status DP_PAID)",
       "viewport": "mobile",
@@ -4093,14 +4010,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4160,10 +4070,10 @@
         },
         "nonTokenColors": [
           {
-            "prop": "color",
-            "color": "#FB7185",
+            "prop": "borderTopColor",
+            "color": "#FCD34D",
             "count": 2,
-            "sampleSelector": "svg"
+            "sampleSelector": "div.p-4.rounded-2xl"
           },
           {
             "prop": "backgroundColor",
@@ -4229,14 +4139,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4294,14 +4197,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4340,6 +4236,2426 @@
           "hasOverflow": false,
           "docWidth": 390,
           "winWidth": 390,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#3730A3",
+            "count": 3,
+            "sampleSelector": "div.w-11.h-11"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#E0E7FF",
+            "count": 1,
+            "sampleSelector": "div.w-11.h-11"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "27-admin-reports-penjualan",
+      "name": "admin-reports-penjualan",
+      "url": "/admin/laporan",
+      "role": "Admin",
+      "state": "Laporan Penjualan (Tab default)",
+      "viewport": "mobile",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 390,
+          "winWidth": 390,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "28-admin-reports-laba-rugi",
+      "name": "admin-reports-laba-rugi",
+      "url": "/admin/laporan?tab=laba_rugi",
+      "role": "Admin",
+      "state": "Laporan Laba Rugi (Tab laba_rugi)",
+      "viewport": "mobile",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 390,
+          "winWidth": 390,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#4C0519",
+            "count": 2,
+            "sampleSelector": "tr.bg-rose-100/70.font-black"
+          },
+          {
+            "prop": "color",
+            "color": "#022C22",
+            "count": 2,
+            "sampleSelector": "tr.bg-gradient-to-r.from-emerald-100"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#2563EB",
+            "count": 2,
+            "sampleSelector": "div.bg-blue-600"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#9333EA",
+            "count": 2,
+            "sampleSelector": "div.bg-purple-600"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "29-admin-reviews",
+      "name": "admin-reviews",
+      "url": "/admin/ulasan",
+      "role": "Admin",
+      "state": "Manajemen ulasan wisatawan",
+      "viewport": "mobile",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 390,
+          "winWidth": 390,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "30-admin-notifications",
+      "name": "admin-notifications",
+      "url": "/admin/notifikasi",
+      "role": "Admin",
+      "state": "Notifikasi & log aktivitas",
+      "viewport": "mobile",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 390,
+          "winWidth": 390,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#4338CA",
+            "count": 6,
+            "sampleSelector": "div.w-9.h-9"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#EEF2FF",
+            "count": 2,
+            "sampleSelector": "div.w-9.h-9"
+          },
+          {
+            "prop": "borderTopColor",
+            "color": "#C7D2FE",
+            "count": 2,
+            "sampleSelector": "div.w-9.h-9"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "31-admin-settings-akun",
+      "name": "admin-settings-akun",
+      "url": "/admin/pengaturan",
+      "role": "Admin",
+      "state": "Pengaturan (Tab Profil & Keamanan)",
+      "viewport": "mobile",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 390,
+          "winWidth": 390,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#4C0519",
+            "count": 1,
+            "sampleSelector": "h3.font-bold.text-rose-950"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "32-admin-settings-usaha",
+      "name": "admin-settings-usaha",
+      "url": "/admin/pengaturan",
+      "role": "Admin",
+      "state": "Pengaturan (Tab Identitas Usaha)",
+      "viewport": "mobile",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 390,
+          "winWidth": 390,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "33-admin-settings-beranda",
+      "name": "admin-settings-beranda",
+      "url": "/admin/pengaturan",
+      "role": "Admin",
+      "state": "Pengaturan (Tab Tampilan Beranda)",
+      "viewport": "mobile",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 390,
+          "winWidth": 390,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "34-admin-settings-operasional",
+      "name": "admin-settings-operasional",
+      "url": "/admin/pengaturan",
+      "role": "Admin",
+      "state": "Pengaturan (Tab Operasional Trip)",
+      "viewport": "mobile",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 390,
+          "winWidth": 390,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "35-admin-settings-pembayaran",
+      "name": "admin-settings-pembayaran",
+      "url": "/admin/pengaturan",
+      "role": "Admin",
+      "state": "Pengaturan (Tab Pembayaran)",
+      "viewport": "mobile",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 390,
+          "winWidth": 390,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#115E59",
+            "count": 3,
+            "sampleSelector": "div.w-8.h-8"
+          },
+          {
+            "prop": "borderTopColor",
+            "color": "#FCD34D",
+            "count": 1,
+            "sampleSelector": "span.px-2.5.py-0.5"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#CCFBF1",
+            "count": 1,
+            "sampleSelector": "div.w-8.h-8"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "01-home",
+      "name": "home",
+      "url": "/",
+      "role": "Publik (Guest)",
+      "state": "Halaman beranda utama",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit",
+            "Caveat"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#3D6B49",
+            "count": 66,
+            "sampleSelector": "svg"
+          },
+          {
+            "prop": "borderTopColor",
+            "color": "#DCE6DE",
+            "count": 3,
+            "sampleSelector": "div.flex.items-center"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "02-package-detail",
+      "name": "package-detail",
+      "url": "/packages/short-trip",
+      "role": "Publik (Guest)",
+      "state": "Detail paket wisata (Tab Itinerary)",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit",
+            "Playfair Display"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "02-package-detail-ketentuan",
+      "name": "package-detail-ketentuan",
+      "url": "/packages/short-trip",
+      "role": "Publik (Guest)",
+      "state": "Detail paket wisata (Tab Ketentuan aktif)",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit",
+            "Playfair Display"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "03-booking-create-empty",
+      "name": "booking-create-empty",
+      "url": "/booking",
+      "role": "Publik (Guest)",
+      "state": "Form booking kosong",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "04-booking-create-filled",
+      "name": "booking-create-filled",
+      "url": "/booking",
+      "role": "Publik (Guest)",
+      "state": "Form booking terisi sebagian",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "05-booking-payment",
+      "name": "booking-payment",
+      "url": "/booking/WKR-J6UK2L/payment",
+      "role": "Publik (Guest)",
+      "state": "Halaman pembayaran reservasi",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "backgroundColor",
+            "color": "#00529C",
+            "count": 1,
+            "sampleSelector": "div.w-11.h-11"
+          },
+          {
+            "prop": "color",
+            "color": "#0C4A6E",
+            "count": 1,
+            "sampleSelector": "p.text-xs.text-sky-900"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "06-booking-success",
+      "name": "booking-success",
+      "url": "/booking/WKR-DM112/success",
+      "role": "Publik (Guest)",
+      "state": "E-tiket boarding pass & QR Code",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#022C22",
+            "count": 3,
+            "sampleSelector": "div.font-bold.text-emerald-950"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "07-ticket-show-public",
+      "name": "ticket-show-public",
+      "url": "/tiket/WKR-DM112",
+      "role": "Publik (Guest)",
+      "state": "Verifikasi QR e-tiket publik",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "08-reviews-index",
+      "name": "reviews-index",
+      "url": "/ulasan",
+      "role": "Publik (Guest)",
+      "state": "Daftar ulasan wisatawan",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "09-legal-terms",
+      "name": "legal-terms",
+      "url": "/syarat-ketentuan",
+      "role": "Publik (Guest)",
+      "state": "Syarat & Ketentuan",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#022C22",
+            "count": 2,
+            "sampleSelector": "section.p-5.rounded-2xl"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "10-legal-privacy",
+      "name": "legal-privacy",
+      "url": "/kebijakan-privasi",
+      "role": "Publik (Guest)",
+      "state": "Kebijakan Privasi",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#022C22",
+            "count": 2,
+            "sampleSelector": "section.p-5.rounded-2xl"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "11-auth-login",
+      "name": "auth-login",
+      "url": "/login",
+      "role": "Tamu",
+      "state": "Halaman login normal",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "12-auth-login-error",
+      "name": "auth-login-error",
+      "url": "/login",
+      "role": "Tamu",
+      "state": "Error validasi form login",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "borderTopColor",
+            "color": "#FDA4AF",
+            "count": 1,
+            "sampleSelector": "div.pointer-events-auto.bg-white"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "13-auth-register",
+      "name": "auth-register",
+      "url": "/register",
+      "role": "Tamu",
+      "state": "Halaman registrasi akun wisatawan",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "14-user-profile",
+      "name": "user-profile",
+      "url": "/profile",
+      "role": "Wisatawan (User)",
+      "state": "Profil & riwayat booking",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "15-user-cek-tiket",
+      "name": "user-cek-tiket",
+      "url": "/cek-tiket?code=WKR-DM112",
+      "role": "Wisatawan (User)",
+      "state": "Hasil pencarian tiket mandiri",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "16-admin-dashboard",
+      "name": "admin-dashboard",
+      "url": "/admin",
+      "role": "Admin",
+      "state": "Dashboard & Omzet",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#FB7185",
+            "count": 2,
+            "sampleSelector": "svg"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#F87171",
+            "count": 1,
+            "sampleSelector": "span.w-2.5.h-2.5"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#EBF7EE",
+            "count": 1,
+            "sampleSelector": "div.mt-2.5.p-2.5"
+          },
+          {
+            "prop": "borderTopColor",
+            "color": "#D1EED7",
+            "count": 1,
+            "sampleSelector": "div.mt-2.5.p-2.5"
+          },
+          {
+            "prop": "color",
+            "color": "#022C22",
+            "count": 1,
+            "sampleSelector": "span.block.text-xs"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "17-admin-bookings",
+      "name": "admin-bookings",
+      "url": "/admin/bookings",
+      "role": "Admin",
+      "state": "Daftar manajemen booking",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#4338CA",
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#EEF2FF",
+            "count": 4,
+            "sampleSelector": "button.btn-icon.w-10"
+          },
+          {
+            "prop": "borderTopColor",
+            "color": "#C7D2FE",
+            "count": 4,
+            "sampleSelector": "button.btn-icon.w-10"
+          },
+          {
+            "prop": "color",
+            "color": "#FB7185",
+            "count": 2,
+            "sampleSelector": "svg"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "18-admin-bookings-modal-detail",
+      "name": "admin-bookings-modal-detail",
+      "url": "/admin/bookings",
+      "role": "Admin",
+      "state": "Modal detail booking terbuka",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#4338CA",
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#EEF2FF",
+            "count": 4,
+            "sampleSelector": "button.btn-icon.w-10"
+          },
+          {
+            "prop": "borderTopColor",
+            "color": "#C7D2FE",
+            "count": 4,
+            "sampleSelector": "button.btn-icon.w-10"
+          },
+          {
+            "prop": "color",
+            "color": "#FB7185",
+            "count": 2,
+            "sampleSelector": "svg"
+          },
+          {
+            "prop": "color",
+            "color": "#022C22",
+            "count": 2,
+            "sampleSelector": "#detail_remaining_box"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "19-admin-bookings-modal-assign",
+      "name": "admin-bookings-modal-assign",
+      "url": "/admin/bookings",
+      "role": "Admin",
+      "state": "Modal penugasan driver & jeep terbuka",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#4338CA",
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#EEF2FF",
+            "count": 4,
+            "sampleSelector": "button.btn-icon.w-10"
+          },
+          {
+            "prop": "borderTopColor",
+            "color": "#C7D2FE",
+            "count": 4,
+            "sampleSelector": "button.btn-icon.w-10"
+          },
+          {
+            "prop": "color",
+            "color": "#FB7185",
+            "count": 2,
+            "sampleSelector": "svg"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "20-admin-bookings-modal-confirm",
+      "name": "admin-bookings-modal-confirm",
+      "url": "/admin/bookings",
+      "role": "Admin",
+      "state": "Modal konfirmasi batal/hapus terbuka",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#4338CA",
+            "count": 12,
+            "sampleSelector": "button.btn-icon.w-10"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#EEF2FF",
+            "count": 4,
+            "sampleSelector": "button.btn-icon.w-10"
+          },
+          {
+            "prop": "borderTopColor",
+            "color": "#C7D2FE",
+            "count": 4,
+            "sampleSelector": "button.btn-icon.w-10"
+          },
+          {
+            "prop": "color",
+            "color": "#FB7185",
+            "count": 2,
+            "sampleSelector": "svg"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "21-admin-scanner",
+      "name": "admin-scanner",
+      "url": "/admin/scanner",
+      "role": "Admin",
+      "state": "QR Scanner e-tiket loket",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [
+        "Permissions policy violation: camera is not allowed in this document."
+      ],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#FB7185",
+            "count": 2,
+            "sampleSelector": "svg"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#020617",
+            "count": 1,
+            "sampleSelector": "div.mt-4.relative"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "22-admin-ticket-scan",
+      "name": "admin-ticket-scan",
+      "url": "/admin/scan/WKR-DM109",
+      "role": "Admin",
+      "state": "Verifikasi tiket loket (status DP_PAID)",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#FB7185",
+            "count": 2,
+            "sampleSelector": "svg"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "23-admin-armada",
+      "name": "admin-armada",
+      "url": "/admin/armada",
+      "role": "Admin",
+      "state": "Monitoring armada Jeep & driver",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#FB7185",
+            "count": 2,
+            "sampleSelector": "svg"
+          },
+          {
+            "prop": "borderTopColor",
+            "color": "#FCD34D",
+            "count": 2,
+            "sampleSelector": "div.p-4.rounded-2xl"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#F8FAF9",
+            "count": 1,
+            "sampleSelector": "div.bg-[#F8FAF9].rounded-3xl"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "24-admin-packages",
+      "name": "admin-packages",
+      "url": "/admin/paket",
+      "role": "Admin",
+      "state": "Kelola paket wisata",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#FB7185",
+            "count": 2,
+            "sampleSelector": "svg"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "25-admin-schedules",
+      "name": "admin-schedules",
+      "url": "/admin/jadwal",
+      "role": "Admin",
+      "state": "Kelola jadwal sesi",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
+          "elements": []
+        },
+        "brokenImages": [],
+        "smallText": {
+          "count": 0,
+          "samples": []
+        },
+        "smallTouchTargets": {
+          "count": 0,
+          "all": [],
+          "samples": []
+        },
+        "fonts": {
+          "used": [
+            "Plus Jakarta Sans",
+            "Outfit"
+          ],
+          "nonToken": []
+        },
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#FB7185",
+            "count": 2,
+            "sampleSelector": "svg"
+          }
+        ],
+        "forbiddenChars": {
+          "count": 0,
+          "samples": []
+        },
+        "headings": {
+          "h1Count": 1,
+          "jumps": []
+        },
+        "emptyElements": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "axe": {
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
+        "otherCount": 0,
+        "otherByRule": {},
+        "otherByRuleSamples": {},
+        "otherTop": []
+      }
+    },
+    {
+      "prefix": "26-admin-expenses",
+      "name": "admin-expenses",
+      "url": "/admin/pengeluaran",
+      "role": "Admin",
+      "state": "Manajemen pengeluaran operasional",
+      "viewport": "wide",
+      "httpStatus": 200,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "dom": {
+        "overflow": {
+          "hasOverflow": false,
+          "docWidth": 1920,
+          "winWidth": 1920,
           "elements": []
         },
         "brokenImages": [],
@@ -4462,15 +6778,15 @@
       "url": "/admin/laporan",
       "role": "Admin",
       "state": "Laporan Penjualan (Tab default)",
-      "viewport": "mobile",
+      "viewport": "wide",
       "httpStatus": 200,
       "consoleErrors": [],
       "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
-          "docWidth": 390,
-          "winWidth": 390,
+          "docWidth": 1920,
+          "winWidth": 1920,
           "elements": []
         },
         "brokenImages": [],
@@ -4527,15 +6843,15 @@
       "url": "/admin/laporan?tab=laba_rugi",
       "role": "Admin",
       "state": "Laporan Laba Rugi (Tab laba_rugi)",
-      "viewport": "mobile",
+      "viewport": "wide",
       "httpStatus": 200,
       "consoleErrors": [],
       "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
-          "docWidth": 390,
-          "winWidth": 390,
+          "docWidth": 1920,
+          "winWidth": 1920,
           "elements": []
         },
         "brokenImages": [],
@@ -4616,15 +6932,15 @@
       "url": "/admin/ulasan",
       "role": "Admin",
       "state": "Manajemen ulasan wisatawan",
-      "viewport": "mobile",
+      "viewport": "wide",
       "httpStatus": 200,
       "consoleErrors": [],
       "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
-          "docWidth": 397,
-          "winWidth": 397,
+          "docWidth": 1920,
+          "winWidth": 1920,
           "elements": []
         },
         "brokenImages": [],
@@ -4633,25 +6949,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "button.py-2.px-4",
-              "width": 76,
-              "height": 32,
-              "size": "76x32",
-              "text": "Cari"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "button.py-2.px-4",
-              "width": 76,
-              "height": 32,
-              "size": "76x32",
-              "text": "Cari"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4703,15 +7003,15 @@
       "url": "/admin/notifikasi",
       "role": "Admin",
       "state": "Notifikasi & log aktivitas",
-      "viewport": "mobile",
+      "viewport": "wide",
       "httpStatus": 200,
       "consoleErrors": [],
       "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
-          "docWidth": 390,
-          "winWidth": 390,
+          "docWidth": 1920,
+          "winWidth": 1920,
           "elements": []
         },
         "brokenImages": [],
@@ -4786,15 +7086,15 @@
       "url": "/admin/pengaturan",
       "role": "Admin",
       "state": "Pengaturan (Tab Profil & Keamanan)",
-      "viewport": "mobile",
+      "viewport": "wide",
       "httpStatus": 200,
       "consoleErrors": [],
       "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
-          "docWidth": 390,
-          "winWidth": 390,
+          "docWidth": 1920,
+          "winWidth": 1920,
           "elements": []
         },
         "brokenImages": [],
@@ -4857,15 +7157,15 @@
       "url": "/admin/pengaturan",
       "role": "Admin",
       "state": "Pengaturan (Tab Identitas Usaha)",
-      "viewport": "mobile",
+      "viewport": "wide",
       "httpStatus": 200,
       "consoleErrors": [],
       "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
-          "docWidth": 390,
-          "winWidth": 390,
+          "docWidth": 1920,
+          "winWidth": 1920,
           "elements": []
         },
         "brokenImages": [],
@@ -4922,15 +7222,15 @@
       "url": "/admin/pengaturan",
       "role": "Admin",
       "state": "Pengaturan (Tab Tampilan Beranda)",
-      "viewport": "mobile",
+      "viewport": "wide",
       "httpStatus": 200,
       "consoleErrors": [],
       "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
-          "docWidth": 390,
-          "winWidth": 390,
+          "docWidth": 1920,
+          "winWidth": 1920,
           "elements": []
         },
         "brokenImages": [],
@@ -4939,25 +7239,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "input.rounded.text-rose-700",
-              "width": 13,
-              "height": 13,
-              "size": "13x13",
-              "text": "reset gallery 1"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "input.rounded.text-rose-700",
-              "width": 13,
-              "height": 13,
-              "size": "13x13",
-              "text": "reset gallery 1"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -5003,15 +7287,15 @@
       "url": "/admin/pengaturan",
       "role": "Admin",
       "state": "Pengaturan (Tab Operasional Trip)",
-      "viewport": "mobile",
+      "viewport": "wide",
       "httpStatus": 200,
       "consoleErrors": [],
       "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
-          "docWidth": 390,
-          "winWidth": 390,
+          "docWidth": 1920,
+          "winWidth": 1920,
           "elements": []
         },
         "brokenImages": [],
@@ -5068,15 +7352,15 @@
       "url": "/admin/pengaturan",
       "role": "Admin",
       "state": "Pengaturan (Tab Pembayaran)",
-      "viewport": "mobile",
+      "viewport": "wide",
       "httpStatus": 200,
       "consoleErrors": [],
       "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
-          "docWidth": 390,
-          "winWidth": 390,
+          "docWidth": 1920,
+          "winWidth": 1920,
           "elements": []
         },
         "brokenImages": [],

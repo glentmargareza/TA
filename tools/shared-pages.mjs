@@ -117,21 +117,21 @@ export function getJobs(targets) {
         {
             num: '18', name: 'admin-bookings-modal-detail', prefix: '18-admin-bookings-modal-detail', auth: 'admin', url: '/admin/bookings', role: 'Admin', state: 'Modal detail booking terbuka', viewportOnly: true,
             beforeCapture: async (p) => {
-                const btn = p.locator('button[onclick*="openBookingDetailModal"]').first();
+                const btn = p.locator('button[onclick*="openBookingDetailModal"]:visible').first();
                 if (await btn.count()) await btn.click();
             },
         },
         {
             num: '19', name: 'admin-bookings-modal-assign', prefix: '19-admin-bookings-modal-assign', auth: 'admin', url: '/admin/bookings', role: 'Admin', state: 'Modal penugasan driver & jeep terbuka', viewportOnly: true,
             beforeCapture: async (p) => {
-                const btn = p.locator('button[onclick*="openAssignModal"]').first();
+                const btn = p.locator('button[onclick*="openAssignModal"]:visible').first();
                 if (await btn.count()) await btn.click();
             },
         },
         {
             num: '20', name: 'admin-bookings-modal-confirm', prefix: '20-admin-bookings-modal-confirm', auth: 'admin', url: '/admin/bookings', role: 'Admin', state: 'Modal konfirmasi batal/hapus terbuka', viewportOnly: true,
             beforeCapture: async (p) => {
-                const btn = p.locator('button[title="Batalkan booking"]').first();
+                const btn = p.locator('button[title="Batalkan booking"]:visible').first();
                 if (await btn.count()) await btn.click();
             },
         },

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T04:56:34.779Z",
+  "generatedAt": "2026-12-13T12:21:05.043Z",
   "results": [
     {
       "prefix": "01-home",
@@ -10,12 +10,7 @@
       "viewport": "desktop",
       "httpStatus": 200,
       "consoleErrors": [],
-      "failedRequests": [
-        {
-          "url": "https://example.com/gallery_test_1.jpg",
-          "reason": "net::ERR_BLOCKED_BY_ORB"
-        }
-      ],
+      "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
@@ -245,94 +240,9 @@
         }
       },
       "axe": {
-        "colorContrastCount": 9,
-        "colorContrastAll": [
-          {
-            "selector": "div[data-slot-id=\"1\"] > .items-start.gap-2.justify-between > .gap-2.items-center.flex > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "fg": "#757b76",
-            "bg": "#fcfcfa",
-            "ratio": "4.21",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"1\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "fg": "#97a098",
-            "bg": "#fcfcfa",
-            "ratio": "2.62",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"1\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .text-merapiText-muted",
-            "fg": "#9da69f",
-            "bg": "#fcfcfa",
-            "ratio": "2.43",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.43 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"2\"] > .items-start.gap-2.justify-between > .gap-2.items-center.flex > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "fg": "#757b76",
-            "bg": "#fcfcfa",
-            "ratio": "4.21",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"2\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "fg": "#97a098",
-            "bg": "#fcfcfa",
-            "ratio": "2.62",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"2\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .text-merapiText-muted",
-            "fg": "#9da69f",
-            "bg": "#fcfcfa",
-            "ratio": "2.43",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.43 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"3\"] > .items-start.gap-2.justify-between > .gap-2.items-center.flex > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "fg": "#757b76",
-            "bg": "#fcfcfa",
-            "ratio": "4.21",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"3\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "fg": "#97a098",
-            "bg": "#fcfcfa",
-            "ratio": "2.62",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"3\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .text-merapiText-muted",
-            "fg": "#9da69f",
-            "bg": "#fcfcfa",
-            "ratio": "2.43",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.43 (foreground colo"
-          }
-        ],
-        "colorContrastTop": [
-          {
-            "selector": "div[data-slot-id=\"1\"] > .items-start.gap-2.justify-between > .gap-2.items-center.flex > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"1\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"1\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .text-merapiText-muted",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.43 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"2\"] > .items-start.gap-2.justify-between > .gap-2.items-center.flex > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"2\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          }
-        ],
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
         "otherCount": 0,
         "otherByRule": {},
         "otherByRuleSamples": {},
@@ -388,66 +298,9 @@
         }
       },
       "axe": {
-        "colorContrastCount": 5,
-        "colorContrastAll": [
-          {
-            "selector": ".opacity-60 > .items-start.gap-2.justify-between > .gap-2.flex.items-center > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "fg": "#757b76",
-            "bg": "#fcfcfa",
-            "ratio": "4.21",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "fg": "#97a098",
-            "bg": "#fcfcfa",
-            "ratio": "2.62",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary > .text-emerald-700",
-            "fg": "#68ae9a",
-            "bg": "#fcfcfa",
-            "ratio": "2.52",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.52 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .gap-2.justify-between.text-xs > .text-emerald-700",
-            "fg": "#68ae9a",
-            "bg": "#fcfcfa",
-            "ratio": "2.52",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.52 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .text-merapiText-muted.text-xs",
-            "fg": "#9da69f",
-            "bg": "#fcfcfa",
-            "ratio": "2.43",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.43 (foreground colo"
-          }
-        ],
-        "colorContrastTop": [
-          {
-            "selector": ".opacity-60 > .items-start.gap-2.justify-between > .gap-2.flex.items-center > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary > .text-emerald-700",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.52 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .gap-2.justify-between.text-xs > .text-emerald-700",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.52 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .text-merapiText-muted.text-xs",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.43 (foreground colo"
-          }
-        ],
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
         "otherCount": 0,
         "otherByRule": {},
         "otherByRuleSamples": {},
@@ -457,7 +310,7 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-YQPX2Q/payment",
+      "url": "/booking/WKR-J6UK2L/payment",
       "role": "Publik (Guest)",
       "state": "Halaman pembayaran reservasi",
       "viewport": "desktop",
@@ -484,21 +337,11 @@
         "fonts": {
           "used": [
             "Plus Jakarta Sans",
-            "Outfit",
-            "ui-monospace"
+            "Outfit"
           ],
-          "nonToken": [
-            "ui-monospace"
-          ]
+          "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "backgroundColor",
-            "color": "#00529C",
-            "count": 1,
-            "sampleSelector": "div.w-11.h-11"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1197,25 +1040,8 @@
           }
         ],
         "forbiddenChars": {
-          "count": 4,
-          "samples": [
-            {
-              "selector": "span.block.text-xs",
-              "snippet": "Menunggu Bayar Tunai di Loket Kasir 💵"
-            },
-            {
-              "selector": "span.block.text-xs",
-              "snippet": "Pemeriksaan Security Headers 👤"
-            },
-            {
-              "selector": "span.block.text-xs",
-              "snippet": "Audit Dependensi Dijalankan 👤"
-            },
-            {
-              "selector": "span.block.text-xs",
-              "snippet": "Penambahan Armada & Driver 👤"
-            }
-          ]
+          "count": 0,
+          "samples": []
         },
         "headings": {
           "h1Count": 1,
@@ -1274,25 +1100,19 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 27,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 9,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 9,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#115E59",
-            "count": 3,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -1300,18 +1120,6 @@
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#F0FDFA",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#5EEAD4",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
           }
         ],
         "forbiddenChars": {
@@ -1375,25 +1183,19 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 27,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 9,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 9,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#115E59",
-            "count": 3,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -1407,18 +1209,6 @@
             "color": "#022C22",
             "count": 2,
             "sampleSelector": "#detail_remaining_box"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#F0FDFA",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#5EEAD4",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
           }
         ],
         "forbiddenChars": {
@@ -1482,25 +1272,19 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 27,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 9,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 9,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#115E59",
-            "count": 3,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -1508,18 +1292,6 @@
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#F0FDFA",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#5EEAD4",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
           }
         ],
         "forbiddenChars": {
@@ -1583,25 +1355,19 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 27,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 9,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 9,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#115E59",
-            "count": 3,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -1609,18 +1375,6 @@
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#F0FDFA",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#5EEAD4",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
           }
         ],
         "forbiddenChars": {
@@ -1722,7 +1476,7 @@
     {
       "prefix": "22-admin-ticket-scan",
       "name": "admin-ticket-scan",
-      "url": "/admin/scan/WKR-DM107",
+      "url": "/admin/scan/WKR-DM109",
       "role": "Admin",
       "state": "Verifikasi tiket loket (status DP_PAID)",
       "viewport": "desktop",
@@ -1820,16 +1574,16 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#FCD34D",
-            "count": 3,
-            "sampleSelector": "div.p-4.rounded-2xl"
-          },
-          {
             "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
+          },
+          {
+            "prop": "borderTopColor",
+            "color": "#FCD34D",
+            "count": 2,
+            "sampleSelector": "div.p-4.rounded-2xl"
           },
           {
             "prop": "backgroundColor",
@@ -2439,12 +2193,7 @@
       "viewport": "desktop",
       "httpStatus": 200,
       "consoleErrors": [],
-      "failedRequests": [
-        {
-          "url": "https://example.com/gallery_test_1.jpg",
-          "reason": "net::ERR_BLOCKED_BY_ORB"
-        }
-      ],
+      "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
@@ -2452,12 +2201,7 @@
           "winWidth": 1440,
           "elements": []
         },
-        "brokenImages": [
-          {
-            "src": "https://example.com/gallery_test_1.jpg",
-            "alt": "Galeri 1"
-          }
-        ],
+        "brokenImages": [],
         "smallText": {
           "count": 0,
           "samples": []
@@ -2520,12 +2264,7 @@
       "viewport": "desktop",
       "httpStatus": 200,
       "consoleErrors": [],
-      "failedRequests": [
-        {
-          "url": "https://example.com/gallery_test_1.jpg",
-          "reason": "net::ERR_BLOCKED_BY_ORB"
-        }
-      ],
+      "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
@@ -2533,12 +2272,7 @@
           "winWidth": 1440,
           "elements": []
         },
-        "brokenImages": [
-          {
-            "src": "https://example.com/gallery_test_1.jpg",
-            "alt": "Galeri 1"
-          }
-        ],
+        "brokenImages": [],
         "smallText": {
           "count": 0,
           "samples": []
@@ -2595,12 +2329,7 @@
       "viewport": "desktop",
       "httpStatus": 200,
       "consoleErrors": [],
-      "failedRequests": [
-        {
-          "url": "https://example.com/gallery_test_1.jpg",
-          "reason": "net::ERR_BLOCKED_BY_ORB"
-        }
-      ],
+      "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
@@ -2608,12 +2337,7 @@
           "winWidth": 1440,
           "elements": []
         },
-        "brokenImages": [
-          {
-            "src": "https://example.com/gallery_test_1.jpg",
-            "alt": "Galeri 1"
-          }
-        ],
+        "brokenImages": [],
         "smallText": {
           "count": 0,
           "samples": []
@@ -2670,12 +2394,7 @@
       "viewport": "desktop",
       "httpStatus": 200,
       "consoleErrors": [],
-      "failedRequests": [
-        {
-          "url": "https://example.com/gallery_test_1.jpg",
-          "reason": "net::ERR_BLOCKED_BY_ORB"
-        }
-      ],
+      "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
@@ -2683,12 +2402,7 @@
           "winWidth": 1440,
           "elements": []
         },
-        "brokenImages": [
-          {
-            "src": "https://example.com/gallery_test_1.jpg",
-            "alt": "Galeri 1"
-          }
-        ],
+        "brokenImages": [],
         "smallText": {
           "count": 0,
           "samples": []
@@ -2745,12 +2459,7 @@
       "viewport": "desktop",
       "httpStatus": 200,
       "consoleErrors": [],
-      "failedRequests": [
-        {
-          "url": "https://example.com/gallery_test_1.jpg",
-          "reason": "net::ERR_BLOCKED_BY_ORB"
-        }
-      ],
+      "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
@@ -2758,12 +2467,7 @@
           "winWidth": 1440,
           "elements": []
         },
-        "brokenImages": [
-          {
-            "src": "https://example.com/gallery_test_1.jpg",
-            "alt": "Galeri 1"
-          }
-        ],
+        "brokenImages": [],
         "smallText": {
           "count": 0,
           "samples": []
@@ -2838,12 +2542,7 @@
       "viewport": "mobile",
       "httpStatus": 200,
       "consoleErrors": [],
-      "failedRequests": [
-        {
-          "url": "https://example.com/gallery_test_1.jpg",
-          "reason": "net::ERR_BLOCKED_BY_ORB"
-        }
-      ],
+      "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
@@ -3067,94 +2766,9 @@
         }
       },
       "axe": {
-        "colorContrastCount": 9,
-        "colorContrastAll": [
-          {
-            "selector": "div[data-slot-id=\"1\"] > .items-start.gap-2.justify-between > .gap-2.items-center.flex > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "fg": "#757b76",
-            "bg": "#fcfcfa",
-            "ratio": "4.21",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"1\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "fg": "#97a098",
-            "bg": "#fcfcfa",
-            "ratio": "2.62",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"1\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .text-merapiText-muted",
-            "fg": "#9da69f",
-            "bg": "#fcfcfa",
-            "ratio": "2.43",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.43 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"2\"] > .items-start.gap-2.justify-between > .gap-2.items-center.flex > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "fg": "#757b76",
-            "bg": "#fcfcfa",
-            "ratio": "4.21",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"2\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "fg": "#97a098",
-            "bg": "#fcfcfa",
-            "ratio": "2.62",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"2\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .text-merapiText-muted",
-            "fg": "#9da69f",
-            "bg": "#fcfcfa",
-            "ratio": "2.43",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.43 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"3\"] > .items-start.gap-2.justify-between > .gap-2.items-center.flex > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "fg": "#757b76",
-            "bg": "#fcfcfa",
-            "ratio": "4.21",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"3\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "fg": "#97a098",
-            "bg": "#fcfcfa",
-            "ratio": "2.62",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"3\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .text-merapiText-muted",
-            "fg": "#9da69f",
-            "bg": "#fcfcfa",
-            "ratio": "2.43",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.43 (foreground colo"
-          }
-        ],
-        "colorContrastTop": [
-          {
-            "selector": "div[data-slot-id=\"1\"] > .items-start.gap-2.justify-between > .gap-2.items-center.flex > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"1\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"1\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .text-merapiText-muted",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.43 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"2\"] > .items-start.gap-2.justify-between > .gap-2.items-center.flex > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"2\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          }
-        ],
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
         "otherCount": 0,
         "otherByRule": {},
         "otherByRuleSamples": {},
@@ -3210,66 +2824,9 @@
         }
       },
       "axe": {
-        "colorContrastCount": 5,
-        "colorContrastAll": [
-          {
-            "selector": ".opacity-60 > .items-start.gap-2.justify-between > .gap-2.flex.items-center > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "fg": "#757b76",
-            "bg": "#fcfcfa",
-            "ratio": "4.21",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "fg": "#97a098",
-            "bg": "#fcfcfa",
-            "ratio": "2.62",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary > .text-emerald-700",
-            "fg": "#68ae9a",
-            "bg": "#fcfcfa",
-            "ratio": "2.52",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.52 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .gap-2.justify-between.text-xs > .text-emerald-700",
-            "fg": "#68ae9a",
-            "bg": "#fcfcfa",
-            "ratio": "2.52",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.52 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .text-merapiText-muted.text-xs",
-            "fg": "#9da69f",
-            "bg": "#fcfcfa",
-            "ratio": "2.43",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.43 (foreground colo"
-          }
-        ],
-        "colorContrastTop": [
-          {
-            "selector": ".opacity-60 > .items-start.gap-2.justify-between > .gap-2.flex.items-center > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary > .text-emerald-700",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.52 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .gap-2.justify-between.text-xs > .text-emerald-700",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.52 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .text-merapiText-muted.text-xs",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.43 (foreground colo"
-          }
-        ],
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
         "otherCount": 0,
         "otherByRule": {},
         "otherByRuleSamples": {},
@@ -3279,7 +2836,7 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-YQPX2Q/payment",
+      "url": "/booking/WKR-J6UK2L/payment",
       "role": "Publik (Guest)",
       "state": "Halaman pembayaran reservasi",
       "viewport": "mobile",
@@ -3306,12 +2863,9 @@
         "fonts": {
           "used": [
             "Plus Jakarta Sans",
-            "Outfit",
-            "ui-monospace"
+            "Outfit"
           ],
-          "nonToken": [
-            "ui-monospace"
-          ]
+          "nonToken": []
         },
         "nonTokenColors": [
           {
@@ -3319,6 +2873,12 @@
             "color": "#00529C",
             "count": 1,
             "sampleSelector": "div.w-11.h-11"
+          },
+          {
+            "prop": "color",
+            "color": "#0C4A6E",
+            "count": 1,
+            "sampleSelector": "p.text-xs.text-sky-900"
           }
         ],
         "forbiddenChars": {
@@ -3975,25 +3535,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4003,12 +3547,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          },
           {
             "prop": "backgroundColor",
             "color": "#F87171",
@@ -4035,25 +3573,8 @@
           }
         ],
         "forbiddenChars": {
-          "count": 4,
-          "samples": [
-            {
-              "selector": "span.block.text-xs",
-              "snippet": "Menunggu Bayar Tunai di Loket Kasir 💵"
-            },
-            {
-              "selector": "span.block.text-xs",
-              "snippet": "Pemeriksaan Security Headers 👤"
-            },
-            {
-              "selector": "span.block.text-xs",
-              "snippet": "Audit Dependensi Dijalankan 👤"
-            },
-            {
-              "selector": "span.block.text-xs",
-              "snippet": "Penambahan Armada & Driver 👤"
-            }
-          ]
+          "count": 0,
+          "samples": []
         },
         "headings": {
           "h1Count": 1,
@@ -4097,25 +3618,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4128,43 +3633,19 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 27,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 9,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 9,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#115E59",
-            "count": 3,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#F0FDFA",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#5EEAD4",
-            "count": 1,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           }
         ],
@@ -4214,39 +3695,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 2,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            },
-            {
-              "selector": "a.font-semibold.text-emerald-700",
-              "width": 103,
-              "height": 32,
-              "size": "103x32",
-              "text": "Buka Rute Basecamp"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            },
-            {
-              "selector": "a.font-semibold.text-emerald-700",
-              "width": 103,
-              "height": 32,
-              "size": "103x32",
-              "text": "Buka Rute Basecamp"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4259,50 +3710,26 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 27,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 9,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 9,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#115E59",
-            "count": 3,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
           },
           {
             "prop": "color",
             "color": "#022C22",
             "count": 2,
             "sampleSelector": "#detail_remaining_box"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#F0FDFA",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#5EEAD4",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
           }
         ],
         "forbiddenChars": {
@@ -4351,25 +3778,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4382,43 +3793,19 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 27,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 9,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 9,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#115E59",
-            "count": 3,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#F0FDFA",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#5EEAD4",
-            "count": 1,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           }
         ],
@@ -4468,39 +3855,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 2,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            },
-            {
-              "selector": "button.absolute.top-4",
-              "width": 32,
-              "height": 32,
-              "size": "32x32",
-              "text": "Tutup"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            },
-            {
-              "selector": "button.absolute.top-4",
-              "width": 32,
-              "height": 32,
-              "size": "32x32",
-              "text": "Tutup"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4513,43 +3870,19 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 27,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 9,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 9,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#115E59",
-            "count": 3,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#F0FDFA",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#5EEAD4",
-            "count": 1,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           }
         ],
@@ -4601,25 +3934,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4629,12 +3946,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          },
           {
             "prop": "backgroundColor",
             "color": "#020617",
@@ -4668,7 +3979,7 @@
     {
       "prefix": "22-admin-ticket-scan",
       "name": "admin-ticket-scan",
-      "url": "/admin/scan/WKR-DM107",
+      "url": "/admin/scan/WKR-DM109",
       "role": "Admin",
       "state": "Verifikasi tiket loket (status DP_PAID)",
       "viewport": "mobile",
@@ -4688,25 +3999,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4715,14 +4010,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4769,25 +4057,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4800,14 +4072,8 @@
           {
             "prop": "borderTopColor",
             "color": "#FCD34D",
-            "count": 3,
-            "sampleSelector": "div.p-4.rounded-2xl"
-          },
-          {
-            "prop": "color",
-            "color": "#FB7185",
             "count": 2,
-            "sampleSelector": "svg"
+            "sampleSelector": "div.p-4.rounded-2xl"
           },
           {
             "prop": "backgroundColor",
@@ -4862,25 +4128,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4889,14 +4139,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4943,25 +4186,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -4970,14 +4197,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5024,25 +4244,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -5059,70 +4263,10 @@
             "sampleSelector": "div.w-11.h-11"
           },
           {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          },
-          {
             "prop": "backgroundColor",
             "color": "#E0E7FF",
             "count": 1,
             "sampleSelector": "div.w-11.h-11"
-          },
-          {
-            "prop": "color",
-            "color": "#9A3412",
-            "count": 1,
-            "sampleSelector": "span.px-2.5.py-1"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#FFF7ED",
-            "count": 1,
-            "sampleSelector": "span.px-2.5.py-1"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#FED7AA",
-            "count": 1,
-            "sampleSelector": "span.px-2.5.py-1"
-          },
-          {
-            "prop": "color",
-            "color": "#155E75",
-            "count": 1,
-            "sampleSelector": "span.px-2.5.py-1"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#ECFEFF",
-            "count": 1,
-            "sampleSelector": "span.px-2.5.py-1"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#A5F3FC",
-            "count": 1,
-            "sampleSelector": "span.px-2.5.py-1"
-          },
-          {
-            "prop": "color",
-            "color": "#115E59",
-            "count": 1,
-            "sampleSelector": "span.px-2.5.py-1"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#F0FDFA",
-            "count": 1,
-            "sampleSelector": "span.px-2.5.py-1"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#99F6E4",
-            "count": 1,
-            "sampleSelector": "span.px-2.5.py-1"
           }
         ],
         "forbiddenChars": {
@@ -5171,25 +4315,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -5198,14 +4326,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5252,25 +4373,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -5280,12 +4385,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          },
           {
             "prop": "color",
             "color": "#4C0519",
@@ -5347,8 +4446,8 @@
       "dom": {
         "overflow": {
           "hasOverflow": false,
-          "docWidth": 397,
-          "winWidth": 397,
+          "docWidth": 390,
+          "winWidth": 390,
           "elements": []
         },
         "brokenImages": [],
@@ -5357,39 +4456,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 2,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            },
-            {
-              "selector": "button.py-2.px-4",
-              "width": 76,
-              "height": 32,
-              "size": "76x32",
-              "text": "Cari"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            },
-            {
-              "selector": "button.py-2.px-4",
-              "width": 76,
-              "height": 32,
-              "size": "76x32",
-              "text": "Cari"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -5398,20 +4467,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#FDE047",
-            "count": 2,
-            "sampleSelector": "svg"
-          },
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5458,25 +4514,9 @@
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -5491,12 +4531,6 @@
             "color": "#4338CA",
             "count": 6,
             "sampleSelector": "div.w-9.h-9"
-          },
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
           },
           {
             "prop": "backgroundColor",
@@ -5543,12 +4577,7 @@
       "viewport": "mobile",
       "httpStatus": 200,
       "consoleErrors": [],
-      "failedRequests": [
-        {
-          "url": "https://example.com/gallery_test_1.jpg",
-          "reason": "net::ERR_BLOCKED_BY_ORB"
-        }
-      ],
+      "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
@@ -5556,36 +4585,15 @@
           "winWidth": 390,
           "elements": []
         },
-        "brokenImages": [
-          {
-            "src": "https://example.com/gallery_test_1.jpg",
-            "alt": "Galeri 1"
-          }
-        ],
+        "brokenImages": [],
         "smallText": {
           "count": 0,
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -5595,12 +4603,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          },
           {
             "prop": "color",
             "color": "#4C0519",
@@ -5640,12 +4642,7 @@
       "viewport": "mobile",
       "httpStatus": 200,
       "consoleErrors": [],
-      "failedRequests": [
-        {
-          "url": "https://example.com/gallery_test_1.jpg",
-          "reason": "net::ERR_BLOCKED_BY_ORB"
-        }
-      ],
+      "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
@@ -5653,36 +4650,15 @@
           "winWidth": 390,
           "elements": []
         },
-        "brokenImages": [
-          {
-            "src": "https://example.com/gallery_test_1.jpg",
-            "alt": "Galeri 1"
-          }
-        ],
+        "brokenImages": [],
         "smallText": {
           "count": 0,
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -5691,14 +4667,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5731,12 +4700,7 @@
       "viewport": "mobile",
       "httpStatus": 200,
       "consoleErrors": [],
-      "failedRequests": [
-        {
-          "url": "https://example.com/gallery_test_1.jpg",
-          "reason": "net::ERR_BLOCKED_BY_ORB"
-        }
-      ],
+      "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
@@ -5744,50 +4708,15 @@
           "winWidth": 390,
           "elements": []
         },
-        "brokenImages": [
-          {
-            "src": "https://example.com/gallery_test_1.jpg",
-            "alt": "Galeri 1"
-          }
-        ],
+        "brokenImages": [],
         "smallText": {
           "count": 0,
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 2,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            },
-            {
-              "selector": "input.rounded.text-rose-700",
-              "width": 13,
-              "height": 13,
-              "size": "13x13",
-              "text": "reset gallery 1"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            },
-            {
-              "selector": "input.rounded.text-rose-700",
-              "width": 13,
-              "height": 13,
-              "size": "13x13",
-              "text": "reset gallery 1"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -5796,14 +4725,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5836,12 +4758,7 @@
       "viewport": "mobile",
       "httpStatus": 200,
       "consoleErrors": [],
-      "failedRequests": [
-        {
-          "url": "https://example.com/gallery_test_1.jpg",
-          "reason": "net::ERR_BLOCKED_BY_ORB"
-        }
-      ],
+      "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
@@ -5849,36 +4766,15 @@
           "winWidth": 390,
           "elements": []
         },
-        "brokenImages": [
-          {
-            "src": "https://example.com/gallery_test_1.jpg",
-            "alt": "Galeri 1"
-          }
-        ],
+        "brokenImages": [],
         "smallText": {
           "count": 0,
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -5887,14 +4783,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5927,12 +4816,7 @@
       "viewport": "mobile",
       "httpStatus": 200,
       "consoleErrors": [],
-      "failedRequests": [
-        {
-          "url": "https://example.com/gallery_test_1.jpg",
-          "reason": "net::ERR_BLOCKED_BY_ORB"
-        }
-      ],
+      "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
@@ -5940,36 +4824,15 @@
           "winWidth": 390,
           "elements": []
         },
-        "brokenImages": [
-          {
-            "src": "https://example.com/gallery_test_1.jpg",
-            "alt": "Galeri 1"
-          }
-        ],
+        "brokenImages": [],
         "smallText": {
           "count": 0,
           "samples": []
         },
         "smallTouchTargets": {
-          "count": 1,
-          "all": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ],
-          "samples": [
-            {
-              "selector": "a.flex.items-center",
-              "width": 247,
-              "height": 36,
-              "size": "247x36",
-              "text": "Manajemen Keamanan"
-            }
-          ]
+          "count": 0,
+          "all": [],
+          "samples": []
         },
         "fonts": {
           "used": [
@@ -5984,12 +4847,6 @@
             "color": "#115E59",
             "count": 3,
             "sampleSelector": "div.w-8.h-8"
-          },
-          {
-            "prop": "color",
-            "color": "#FB7185",
-            "count": 2,
-            "sampleSelector": "svg"
           },
           {
             "prop": "borderTopColor",
@@ -6036,12 +4893,7 @@
       "viewport": "wide",
       "httpStatus": 200,
       "consoleErrors": [],
-      "failedRequests": [
-        {
-          "url": "https://example.com/gallery_test_1.jpg",
-          "reason": "net::ERR_BLOCKED_BY_ORB"
-        }
-      ],
+      "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
@@ -6271,94 +5123,9 @@
         }
       },
       "axe": {
-        "colorContrastCount": 9,
-        "colorContrastAll": [
-          {
-            "selector": "div[data-slot-id=\"1\"] > .items-start.gap-2.justify-between > .gap-2.items-center.flex > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "fg": "#757b76",
-            "bg": "#fcfcfa",
-            "ratio": "4.21",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"1\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "fg": "#97a098",
-            "bg": "#fcfcfa",
-            "ratio": "2.62",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"1\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .text-merapiText-muted",
-            "fg": "#9da69f",
-            "bg": "#fcfcfa",
-            "ratio": "2.43",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.43 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"2\"] > .items-start.gap-2.justify-between > .gap-2.items-center.flex > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "fg": "#757b76",
-            "bg": "#fcfcfa",
-            "ratio": "4.21",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"2\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "fg": "#97a098",
-            "bg": "#fcfcfa",
-            "ratio": "2.62",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"2\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .text-merapiText-muted",
-            "fg": "#9da69f",
-            "bg": "#fcfcfa",
-            "ratio": "2.43",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.43 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"3\"] > .items-start.gap-2.justify-between > .gap-2.items-center.flex > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "fg": "#757b76",
-            "bg": "#fcfcfa",
-            "ratio": "4.21",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"3\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "fg": "#97a098",
-            "bg": "#fcfcfa",
-            "ratio": "2.62",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"3\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .text-merapiText-muted",
-            "fg": "#9da69f",
-            "bg": "#fcfcfa",
-            "ratio": "2.43",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.43 (foreground colo"
-          }
-        ],
-        "colorContrastTop": [
-          {
-            "selector": "div[data-slot-id=\"1\"] > .items-start.gap-2.justify-between > .gap-2.items-center.flex > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"1\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"1\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .text-merapiText-muted",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.43 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"2\"] > .items-start.gap-2.justify-between > .gap-2.items-center.flex > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": "div[data-slot-id=\"2\"] > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          }
-        ],
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
         "otherCount": 0,
         "otherByRule": {},
         "otherByRuleSamples": {},
@@ -6414,66 +5181,9 @@
         }
       },
       "axe": {
-        "colorContrastCount": 5,
-        "colorContrastAll": [
-          {
-            "selector": ".opacity-60 > .items-start.gap-2.justify-between > .gap-2.flex.items-center > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "fg": "#757b76",
-            "bg": "#fcfcfa",
-            "ratio": "4.21",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "fg": "#97a098",
-            "bg": "#fcfcfa",
-            "ratio": "2.62",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary > .text-emerald-700",
-            "fg": "#68ae9a",
-            "bg": "#fcfcfa",
-            "ratio": "2.52",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.52 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .gap-2.justify-between.text-xs > .text-emerald-700",
-            "fg": "#68ae9a",
-            "bg": "#fcfcfa",
-            "ratio": "2.52",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.52 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .text-merapiText-muted.text-xs",
-            "fg": "#9da69f",
-            "bg": "#fcfcfa",
-            "ratio": "2.43",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.43 (foreground colo"
-          }
-        ],
-        "colorContrastTop": [
-          {
-            "selector": ".opacity-60 > .items-start.gap-2.justify-between > .gap-2.flex.items-center > .sm\\:text-sm.font-display.text-merapiText-primary",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .gap-2.justify-between.text-xs > .font-medium.text-merapiText-secondary > .text-emerald-700",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.52 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .gap-2.justify-between.text-xs > .text-emerald-700",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.52 (foreground colo"
-          },
-          {
-            "selector": ".opacity-60 > div:nth-child(2) > .text-merapiText-muted.text-xs",
-            "summary": "Fix any of the following: Element has insufficient color contrast of 2.43 (foreground colo"
-          }
-        ],
+        "colorContrastCount": 0,
+        "colorContrastAll": [],
+        "colorContrastTop": [],
         "otherCount": 0,
         "otherByRule": {},
         "otherByRuleSamples": {},
@@ -6483,7 +5193,7 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-YQPX2Q/payment",
+      "url": "/booking/WKR-J6UK2L/payment",
       "role": "Publik (Guest)",
       "state": "Halaman pembayaran reservasi",
       "viewport": "wide",
@@ -6510,12 +5220,9 @@
         "fonts": {
           "used": [
             "Plus Jakarta Sans",
-            "Outfit",
-            "ui-monospace"
+            "Outfit"
           ],
-          "nonToken": [
-            "ui-monospace"
-          ]
+          "nonToken": []
         },
         "nonTokenColors": [
           {
@@ -6523,6 +5230,12 @@
             "color": "#00529C",
             "count": 1,
             "sampleSelector": "div.w-11.h-11"
+          },
+          {
+            "prop": "color",
+            "color": "#0C4A6E",
+            "count": 1,
+            "sampleSelector": "p.text-xs.text-sky-900"
           }
         ],
         "forbiddenChars": {
@@ -7223,25 +5936,8 @@
           }
         ],
         "forbiddenChars": {
-          "count": 4,
-          "samples": [
-            {
-              "selector": "span.block.text-xs",
-              "snippet": "Menunggu Bayar Tunai di Loket Kasir 💵"
-            },
-            {
-              "selector": "span.block.text-xs",
-              "snippet": "Pemeriksaan Security Headers 👤"
-            },
-            {
-              "selector": "span.block.text-xs",
-              "snippet": "Audit Dependensi Dijalankan 👤"
-            },
-            {
-              "selector": "span.block.text-xs",
-              "snippet": "Penambahan Armada & Driver 👤"
-            }
-          ]
+          "count": 0,
+          "samples": []
         },
         "headings": {
           "h1Count": 1,
@@ -7300,25 +5996,19 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 27,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 9,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 9,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#115E59",
-            "count": 3,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -7326,18 +6016,6 @@
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#F0FDFA",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#5EEAD4",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
           }
         ],
         "forbiddenChars": {
@@ -7401,19 +6079,19 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 24,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 8,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 8,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -7490,19 +6168,19 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 24,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 8,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 8,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -7573,19 +6251,19 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 24,
+            "count": 12,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 8,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 8,
+            "count": 4,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -7694,7 +6372,7 @@
     {
       "prefix": "22-admin-ticket-scan",
       "name": "admin-ticket-scan",
-      "url": "/admin/scan/WKR-DM107",
+      "url": "/admin/scan/WKR-DM109",
       "role": "Admin",
       "state": "Verifikasi tiket loket (status DP_PAID)",
       "viewport": "wide",
@@ -7792,16 +6470,16 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#FCD34D",
-            "count": 3,
-            "sampleSelector": "div.p-4.rounded-2xl"
-          },
-          {
             "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
+          },
+          {
+            "prop": "borderTopColor",
+            "color": "#FCD34D",
+            "count": 2,
+            "sampleSelector": "div.p-4.rounded-2xl"
           },
           {
             "prop": "backgroundColor",
@@ -8411,12 +7089,7 @@
       "viewport": "wide",
       "httpStatus": 200,
       "consoleErrors": [],
-      "failedRequests": [
-        {
-          "url": "https://example.com/gallery_test_1.jpg",
-          "reason": "net::ERR_BLOCKED_BY_ORB"
-        }
-      ],
+      "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
@@ -8424,12 +7097,7 @@
           "winWidth": 1920,
           "elements": []
         },
-        "brokenImages": [
-          {
-            "src": "https://example.com/gallery_test_1.jpg",
-            "alt": "Galeri 1"
-          }
-        ],
+        "brokenImages": [],
         "smallText": {
           "count": 0,
           "samples": []
@@ -8492,12 +7160,7 @@
       "viewport": "wide",
       "httpStatus": 200,
       "consoleErrors": [],
-      "failedRequests": [
-        {
-          "url": "https://example.com/gallery_test_1.jpg",
-          "reason": "net::ERR_BLOCKED_BY_ORB"
-        }
-      ],
+      "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
@@ -8505,12 +7168,7 @@
           "winWidth": 1920,
           "elements": []
         },
-        "brokenImages": [
-          {
-            "src": "https://example.com/gallery_test_1.jpg",
-            "alt": "Galeri 1"
-          }
-        ],
+        "brokenImages": [],
         "smallText": {
           "count": 0,
           "samples": []
@@ -8567,12 +7225,7 @@
       "viewport": "wide",
       "httpStatus": 200,
       "consoleErrors": [],
-      "failedRequests": [
-        {
-          "url": "https://example.com/gallery_test_1.jpg",
-          "reason": "net::ERR_BLOCKED_BY_ORB"
-        }
-      ],
+      "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
@@ -8580,12 +7233,7 @@
           "winWidth": 1920,
           "elements": []
         },
-        "brokenImages": [
-          {
-            "src": "https://example.com/gallery_test_1.jpg",
-            "alt": "Galeri 1"
-          }
-        ],
+        "brokenImages": [],
         "smallText": {
           "count": 0,
           "samples": []
@@ -8642,12 +7290,7 @@
       "viewport": "wide",
       "httpStatus": 200,
       "consoleErrors": [],
-      "failedRequests": [
-        {
-          "url": "https://example.com/gallery_test_1.jpg",
-          "reason": "net::ERR_BLOCKED_BY_ORB"
-        }
-      ],
+      "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
@@ -8655,12 +7298,7 @@
           "winWidth": 1920,
           "elements": []
         },
-        "brokenImages": [
-          {
-            "src": "https://example.com/gallery_test_1.jpg",
-            "alt": "Galeri 1"
-          }
-        ],
+        "brokenImages": [],
         "smallText": {
           "count": 0,
           "samples": []
@@ -8717,12 +7355,7 @@
       "viewport": "wide",
       "httpStatus": 200,
       "consoleErrors": [],
-      "failedRequests": [
-        {
-          "url": "https://example.com/gallery_test_1.jpg",
-          "reason": "net::ERR_BLOCKED_BY_ORB"
-        }
-      ],
+      "failedRequests": [],
       "dom": {
         "overflow": {
           "hasOverflow": false,
@@ -8730,12 +7363,7 @@
           "winWidth": 1920,
           "elements": []
         },
-        "brokenImages": [
-          {
-            "src": "https://example.com/gallery_test_1.jpg",
-            "alt": "Galeri 1"
-          }
-        ],
+        "brokenImages": [],
         "smallText": {
           "count": 0,
           "samples": []

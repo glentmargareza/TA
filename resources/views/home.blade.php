@@ -348,7 +348,8 @@
             </div>
 
             <!-- Loop Paket dari Model Package Database (Carousel di mobile <=640px, Grid 3+2 terpusat di desktop) -->
-            <div class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:flex-wrap sm:justify-center sm:gap-6 lg:gap-8 items-stretch">
+            <div class="relative">
+                <div data-scroll="carousel" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:flex-wrap sm:justify-center sm:gap-6 lg:gap-8 items-stretch">
                 @foreach($packages as $pkg)
                 <div class="w-[85vw] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4rem)/3)] shrink-0 sm:shrink snap-center bg-white rounded-3xl overflow-hidden border border-wukirsari-border shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col group">
                     <div class="relative aspect-[16/10] overflow-hidden bg-wukirsari-sage">
@@ -401,6 +402,8 @@
                     </div>
                 </div>
                 @endforeach
+                </div>
+                <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#F7F7F2] via-[#F7F7F2]/80 to-transparent sm:hidden"></div>
             </div>
         </div>
     </section>
@@ -861,6 +864,8 @@
                     @endif
                 </div>
                 @endforeach
+                </div>
+                <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#F7F7F2] via-[#F7F7F2]/80 to-transparent sm:hidden"></div>
             </div>
         </div>
     </section>

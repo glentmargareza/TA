@@ -22,7 +22,6 @@
         nav,
         #mobileMenuBackdrop,
         #mobileNavDrawer,
-        #stickyActionBar,
         #flashToastContainer,
         #global-toast-container,
         .no-print {
@@ -61,10 +60,6 @@
 
         .ticket-header-bg {
             background-color: #1E3F20 !important;
-        }
-
-        .sticky-bar {
-            display: none !important;
         }
     }
 
@@ -163,19 +158,8 @@
         align-items: flex-start;
         gap: 10px;
     }
-    .sticky-bar {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 50;
-        padding: 12px 16px;
-        background: white;
-        border-top: 1px solid #E2EAE3;
-        box-shadow: 0 -4px 24px rgba(30, 63, 32, 0.08);
-    }
 
-    /* Animasi Centang Sukses */
+    /* Animasi Centang Sukses (dipicu setelah halaman siap tampil) */
     .checkmark-wrapper {
         display: inline-flex;
         align-items: center;
@@ -186,10 +170,12 @@
         box-shadow:
             0 0 0 0 rgba(30, 63, 32, 0),
             0 4px 20px rgba(30, 63, 32, 0.18);
-        animation: checkmarkWrapperReveal 0.3s ease-out forwards,
-                   checkmarkGlowPulse 0.6s ease-out 0.95s forwards;
         opacity: 0;
         transform: scale(0.7);
+    }
+    .checkmark-wrapper.is-animated {
+        animation: checkmarkWrapperReveal 0.35s ease-out forwards,
+                   checkmarkGlowPulse 0.6s ease-out 0.95s forwards;
     }
     @keyframes checkmarkWrapperReveal {
         0%   { opacity: 0; transform: scale(0.7); }
@@ -210,6 +196,8 @@
     .checkmark-circle-fill {
         fill: #1E3F20;
         opacity: 0;
+    }
+    .checkmark-wrapper.is-animated .checkmark-circle-fill {
         animation: checkmarkFillFade 0.25s ease-out 0.08s forwards;
     }
     @keyframes checkmarkFillFade {
@@ -224,6 +212,8 @@
         stroke-linejoin: round;
         stroke-dasharray: 157;
         stroke-dashoffset: 157;
+    }
+    .checkmark-wrapper.is-animated .checkmark-circle-stroke {
         animation: checkmarkCircleDraw 0.7s cubic-bezier(0.6, 0, 0.35, 1) forwards;
     }
     @keyframes checkmarkCircleDraw {
@@ -238,6 +228,8 @@
         stroke-linejoin: round;
         stroke-dasharray: 38;
         stroke-dashoffset: 38;
+    }
+    .checkmark-wrapper.is-animated .checkmark-check {
         animation: checkmarkCheckDraw 0.4s cubic-bezier(0.3, 0, 0.1, 1.4) 0.52s forwards;
     }
     @keyframes checkmarkCheckDraw {
@@ -252,8 +244,10 @@
         stroke-linecap: round;
         stroke-dasharray: 50 110;
         stroke-dashoffset: -160;
-        animation: checkmarkShimmer 0.55s ease-in-out 1.0s forwards;
         opacity: 0;
+    }
+    .checkmark-wrapper.is-animated .checkmark-shimmer {
+        animation: checkmarkShimmer 0.55s ease-in-out 1.0s forwards;
     }
     @keyframes checkmarkShimmer {
         0%   { stroke-dashoffset: -160; opacity: 0; }
@@ -261,13 +255,44 @@
         80%  { opacity: 0.6; }
         100% { stroke-dashoffset: 0; opacity: 0; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+        .checkmark-wrapper,
+        .checkmark-wrapper.is-animated {
+            animation: none;
+            opacity: 1;
+            transform: none;
+        }
+        .checkmark-circle-fill,
+        .checkmark-wrapper.is-animated .checkmark-circle-fill {
+            animation: none;
+            opacity: 1;
+        }
+        .checkmark-circle-stroke,
+        .checkmark-wrapper.is-animated .checkmark-circle-stroke {
+            animation: none;
+            stroke-dashoffset: 0;
+        }
+        .checkmark-check,
+        .checkmark-wrapper.is-animated .checkmark-check {
+            animation: none;
+            stroke-dashoffset: 0;
+        }
+        .checkmark-shimmer,
+        .checkmark-wrapper.is-animated .checkmark-shimmer {
+            animation: none;
+            opacity: 0;
+        }
+    }
 </style>
 
 {{-- Main Page Wrapper --}}
-<div class="min-h-screen bg-[#F7F7F2] pb-28 sm:pb-16">
-    <div class="max-w-xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12">
+<div class="min-h-screen bg-[#F7F7F2] pb-10 sm:pb-16">
+    <div class="max-w-xl mx-auto px-4 sm:px-6 pt-2 sm:pt-12">
 
-        <x-stepper :step="3" />
+        <div class="hidden sm:block">
+            <x-stepper :step="3" />
+        </div>
 
         {{-- ===== SUCCESS HEADER ===== --}}
         <div class="text-center mb-6 no-print">
@@ -288,6 +313,16 @@
                 @endif
             </h1>
         </div>
+
+        @php
+            $csRaw = \App\Services\BasecampService::getSettings()['cs_phone'] ?? '6281234567890';
+            $csPhoneClean = preg_replace('/[^0-9]/', '', $csRaw);
+            if (str_starts_with($csPhoneClean, '0')) {
+                $csPhoneClean = '62' . substr($csPhoneClean, 1);
+            }
+            $waMsg  = "Halo Admin Jeep Wukirsari, saya telah memesan tiket online.\nKode Booking: *{$booking->booking_code}*\nNama: {$booking->customer_name}\nTanggal: {$booking->trip_date->format('d/m/Y')}\nPaket: {$booking->package->name}";
+            $waLink = "https://wa.me/" . ($csPhoneClean ?: '6281234567890') . "?text=" . urlencode($waMsg);
+        @endphp
 
         {{-- ===== E-TICKET CARD ===== --}}
         <div id="printArea">
@@ -323,6 +358,63 @@
             </div>
 
             {{-- ----- PERFORASI LINE 1 ----- --}}
+            <div class="perfo-line mx-0 my-0">
+                <div class="perfo-notch-left"></div>
+                <div class="perfo-notch-right"></div>
+            </div>
+
+            {{-- ----- QR CODE SECTION (Pindah ke atas, sebelum Informasi Pemesanan) ----- --}}
+            <div class="px-5 sm:px-7 py-5 sm:py-6 text-center">
+                {{-- QR Code Container --}}
+                <div class="inline-flex justify-center mb-3">
+                    <div class="sm:w-60 sm:h-60 w-[70vw] max-w-[260px] h-[70vw] max-h-[260px] bg-white border border-[#E2EAE3] rounded-2xl flex items-center justify-center p-4 shadow-sm">
+                        @php
+                            $qrData = route('ticket.show', $booking->booking_code);
+                            $qrUrl  = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' . urlencode($qrData) . '&color=1E3F20&bgcolor=FFFFFF&margin=4&format=png';
+                        @endphp
+                        <img src="{{ $qrUrl }}"
+                             crossorigin="anonymous"
+                             alt="QR Code Tiket {{ $booking->booking_code }}"
+                             class="w-full h-full object-contain rounded-lg"
+                             onerror="this.style.display='none'; document.getElementById('qrFallback').style.display='flex'">
+                        <div id="qrFallback" class="hidden w-full h-full items-center justify-center">
+                            <svg class="w-10 h-10 text-[#1E3F20]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-[#526054]">Tunjukkan QR ini kepada petugas di basecamp.</p>
+            </div>
+
+            {{-- ===== ACTION BUTTONS (Mobile, in flow) ===== --}}
+            <div class="sm:hidden px-5 pb-5 no-print no-export">
+                <div class="flex flex-col gap-2.5">
+                    <button type="button"
+                            onclick="downloadTicketPNG()"
+                            class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-[#1E3F20] hover:bg-[#265029] active:bg-[#142B16] text-white text-sm font-semibold transition-colors shadow-sm focus:outline-none cursor-pointer">
+                        <svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        <span>Simpan E-Ticket (PNG)</span>
+                    </button>
+
+                    <a href="{{ $waLink }}" target="_blank" rel="noopener noreferrer" class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full border border-[#E2EAE3] bg-white hover:bg-[#F7F7F2] active:bg-[#E8EFE9] text-[#1E3F20] text-sm font-semibold transition-colors shadow-sm">
+                        <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm4.98 14.07c-.21.59-1.21 1.14-1.66 1.21-.45.07-.99.1-1.6-.1-.37-.11-.84-.27-1.44-.53-2.52-1.09-4.17-3.6-4.3-3.77-.13-.17-1.06-1.41-1.06-2.69 0-1.28.67-1.91.9-2.17.24-.26.52-.32.69-.32l.5.01c.16.01.37-.06.58.44l.75 1.84c.07.17.11.36.02.58l-.27.52-.38.49c-.13.16-.27.33-.12.65.16.32.69 1.14 1.49 1.84.72.63 1.42.95 1.72 1.06.3.11.47.09.64-.05.17-.14.73-.85.93-1.14.2-.29.4-.24.67-.14l1.9.9c.3.14.5.21.57.33.07.11.07.65-.14 1.24z"/>
+                        </svg>
+                        <span>Konfirmasi ke WhatsApp CS</span>
+                    </a>
+
+                    <div class="text-center pt-1">
+                        <a href="{{ route('home') }}" class="inline-flex items-center justify-center min-h-[44px] px-4 text-sm font-semibold text-[#1E3F20] hover:text-[#265029] transition-colors">
+                            Kembali ke Beranda
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            {{-- ----- PERFORASI LINE 1B ----- --}}
             <div class="perfo-line mx-0 my-0">
                 <div class="perfo-notch-left"></div>
                 <div class="perfo-notch-right"></div>
@@ -372,29 +464,37 @@
                         </div>
                     </div>
 
+                    {{-- Sesi --}}
+                    <div class="info-row-item">
+                        <div class="min-w-0">
+                            <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Sesi</span>
+                            <span class="font-bold text-[#19231A] text-sm mt-0.5 block">{{ $booking->slot?->slot_label ?? '-' }}</span>
+                        </div>
+                    </div>
+
                     {{-- Jumlah Peserta --}}
-                    <div class="info-row-item">
-                        <div class="min-w-0">
-                            <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Jumlah Peserta</span>
-                            <span class="font-bold text-[#19231A] text-sm mt-0.5 block tabular-nums">{{ $booking->passenger_count }} Orang</span>
+                    <div class="grid grid-cols-2 gap-4 sm:contents">
+                        <div class="info-row-item">
+                            <div class="min-w-0">
+                                <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Jumlah Peserta</span>
+                                <span class="font-bold text-[#19231A] text-sm mt-0.5 block tabular-nums">{{ $booking->passenger_count }} Orang</span>
+                            </div>
                         </div>
-                    </div>
 
-                    {{-- Jumlah Jeep --}}
-                    <div class="info-row-item">
-                        <div class="min-w-0">
-                            <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Jumlah Jeep</span>
-                            <span class="font-bold text-[#19231A] text-sm mt-0.5 block tabular-nums">{{ $booking->jeep_quantity }} Jeep</span>
+                        {{-- Jumlah Jeep --}}
+                        <div class="info-row-item">
+                            <div class="min-w-0">
+                                <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Jumlah Jeep</span>
+                                <span class="font-bold text-[#19231A] text-sm mt-0.5 block tabular-nums">{{ $booking->jeep_quantity }} Jeep</span>
+                            </div>
                         </div>
-                    </div>
 
-                    {{-- Jenis Kedatangan --}}
-                    <div class="info-row-item">
-                        <div class="min-w-0">
-                            <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Kedatangan</span>
-                            <span class="font-bold text-[#19231A] text-sm mt-0.5 block">
-                                {{ $booking->arrival_type === 'self_drive' ? 'Datang Sendiri' : 'Jemputan Shuttle' }}
-                            </span>
+                        {{-- Menuju Basecamp --}}
+                        <div class="col-span-2 sm:col-span-1 info-row-item">
+                            <div class="min-w-0">
+                                <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Menuju Basecamp</span>
+                                <span class="font-bold text-[#19231A] text-sm mt-0.5 block">Datang sendiri</span>
+                            </div>
                         </div>
                     </div>
 
@@ -435,20 +535,20 @@
                     {{-- Total Tagihan --}}
                     <div class="flex items-center justify-between py-1.5 border-b border-[#E2EAE3]">
                         <span class="text-[#526054]">Total Tagihan</span>
-                        <span class="font-semibold text-[#19231A]">Rp{{ number_format($booking->total_amount, 0, ',', '.') }}</span>
+                        <span class="font-semibold text-[#19231A]">Rp {{ number_format($booking->total_amount, 0, ',', '.') }}</span>
                     </div>
 
                     @if($booking->payment_mode === 'DP' && $dpPayment)
                     {{-- DP row --}}
                     <div class="flex items-center justify-between py-1.5 border-b border-[#E2EAE3]">
                         <span class="text-[#526054]">DP Dibayarkan</span>
-                        <span class="font-semibold text-[#19231A]">Rp{{ number_format($dpPayment->gross_amount, 0, ',', '.') }}</span>
+                        <span class="font-semibold text-[#19231A]">Rp {{ number_format($dpPayment->gross_amount, 0, ',', '.') }}</span>
                     </div>
                     @if($lunaPayment)
                     {{-- Pelunasan row --}}
                     <div class="flex items-center justify-between py-1.5 border-b border-[#E2EAE3]">
                         <span class="text-[#526054]">Pelunasan</span>
-                        <span class="font-semibold text-[#19231A]">Rp{{ number_format($lunaPayment->gross_amount, 0, ',', '.') }}</span>
+                        <span class="font-semibold text-[#19231A]">Rp {{ number_format($lunaPayment->gross_amount, 0, ',', '.') }}</span>
                     </div>
                     @endif
                     @endif
@@ -457,14 +557,14 @@
                     {{-- Sisa bayar --}}
                     <div class="flex items-center justify-between py-1.5 border-b border-[#E2EAE3]">
                         <span class="text-amber-700 font-medium">Sisa Bayar di Loket</span>
-                        <span class="font-semibold text-amber-800">Rp{{ number_format($booking->remaining_amount, 0, ',', '.') }}</span>
+                        <span class="font-semibold text-amber-800">Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }}</span>
                     </div>
                     @endif
 
                     {{-- Total Dibayar --}}
                     <div class="flex items-center justify-between pt-2.5">
                         <span class="font-bold text-[#19231A]">Total Dibayar</span>
-                        <span class="font-extrabold text-[#1E3F20] text-base">Rp{{ number_format($booking->paid_amount, 0, ',', '.') }}</span>
+                        <span class="font-extrabold text-[#1E3F20] text-base">Rp {{ number_format($booking->paid_amount, 0, ',', '.') }}</span>
                     </div>
                 </div>
             </div>
@@ -475,49 +575,12 @@
                 <div class="perfo-notch-right"></div>
             </div>
 
-            {{-- ----- QR CODE SECTION (Menyatu di dalam kartu) ----- --}}
-            <div class="px-5 sm:px-7 py-5 sm:py-6 text-center">
-                {{-- QR Code (Horizontal Center: Mobile ~160x160px, Desktop ~144x144px) --}}
-                <div class="inline-flex justify-center mb-3">
-                    <div class="w-[160px] h-[160px] sm:w-[144px] sm:h-[144px] bg-white border border-[#E2EAE3] rounded-2xl flex items-center justify-center p-2.5 shadow-xs">
-                        @php
-                            $qrData = route('ticket.show', $booking->booking_code);
-                            $qrUrl  = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' . urlencode($qrData) . '&color=1E3F20&bgcolor=FFFFFF&margin=4&format=png';
-                        @endphp
-                        <img src="{{ $qrUrl }}"
-                             crossorigin="anonymous"
-                             alt="QR Code Tiket {{ $booking->booking_code }}"
-                             class="w-full h-full object-contain rounded-lg"
-                             onerror="this.style.display='none'; document.getElementById('qrFallback').style.display='flex'">
-                        <div id="qrFallback" class="hidden w-full h-full items-center justify-center">
-                            <svg class="w-10 h-10 text-[#1E3F20]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- Tulisan Verifikasi Tiket & Keterangan (Rata Tengah) --}}
-                <div class="max-w-sm mx-auto space-y-1">
-                    <span class="font-bold text-[#19231A] text-sm sm:text-base leading-snug block">
-                        Verifikasi Tiket
-                    </span>
-                    <p class="text-xs sm:text-sm text-[#526054] leading-relaxed">
-                        @if($booking->booking_status === 'DP_PAID')
-                            Tunjukkan QR ini saat tiba di basecamp. Petugas akan memproses pelunasan sisa tagihan.
-                        @else
-                            Tunjukkan QR E-Ticket ini saat tiba di basecamp untuk verifikasi booking.
-                        @endif
-                    </p>
-                </div>
-            </div>
-
             {{-- ----- BASECAMP LOCATION CARD ----- --}}
             <div class="px-5 sm:px-7 pb-5">
                 <div class="flex items-center justify-between p-3.5 rounded-2xl bg-[#F7F7F2] border border-[#E2EAE3]">
                     <div class="min-w-0">
                         <span class="font-bold text-[#19231A] text-xs block">Basecamp Jeep Wukirsari</span>
-                        <span class="text-xs text-[#526054] block truncate">Kapanewon Cangkringan, Sleman, D.I. Yogyakarta</span>
+                        <span class="text-xs text-[#526054] block">Kapanewon Cangkringan, Sleman, D.I. Yogyakarta</span>
                     </div>
                     <a href="https://maps.app.goo.gl/hCfpPScNLVMCRwcj7"
                        target="_blank"
@@ -535,84 +598,61 @@
         </div>{{-- end printArea --}}
 
         {{-- ===== ACTION BUTTONS (Desktop) ===== --}}
-        @php
-            $csRaw = \App\Services\BasecampService::getSettings()['cs_phone'] ?? '6281234567890';
-            $csPhoneClean = preg_replace('/[^0-9]/', '', $csRaw);
-            if (str_starts_with($csPhoneClean, '0')) {
-                $csPhoneClean = '62' . substr($csPhoneClean, 1);
-            }
-            $waMsg  = "Halo Admin Jeep Wukirsari, saya telah memesan tiket online.\nKode Booking: *{$booking->booking_code}*\nNama: {$booking->customer_name}\nTanggal: {$booking->trip_date->format('d/m/Y')}\nPaket: {$booking->package->name}";
-            $waLink = "https://wa.me/" . ($csPhoneClean ?: '6281234567890') . "?text=" . urlencode($waMsg);
-        @endphp
-
         <div class="hidden sm:flex items-center justify-center gap-3 mt-6 flex-wrap no-print">
-            {{-- Simpan E-Ticket Langsung PNG --}}
+            {{-- Simpan E-Ticket PNG (Primary) --}}
             <button type="button"
                     onclick="downloadTicketPNG()"
-                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#E2EAE3] bg-white text-[#19231A] text-sm font-semibold hover:bg-[#F7F7F2] transition-colors shadow-sm focus:outline-none cursor-pointer">
-                <svg class="w-4 h-4 text-[#1E3F20]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full md:px-7 md:py-3 bg-[#1E3F20] hover:bg-[#265029] text-white text-sm md:text-base font-semibold transition-colors shadow-sm focus:outline-none cursor-pointer">
+                <svg class="w-4 h-4 md:w-5 md:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                 </svg>
                 <span>Simpan E-Ticket (PNG)</span>
             </button>
 
-            {{-- WhatsApp --}}
-            <a href="{{ $waLink }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1E3F20] hover:bg-[#265029] text-white text-sm font-semibold transition-colors shadow-sm">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            {{-- WhatsApp (Secondary) --}}
+            <a href="{{ $waLink }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-2.5 md:px-7 md:py-3 rounded-full border border-[#E2EAE3] bg-white hover:bg-[#F7F7F2] text-[#1E3F20] text-sm md:text-base font-semibold transition-colors shadow-sm">
+                <svg class="w-4 h-4 md:w-5 md:h-5 fill-current" viewBox="0 0 24 24">
                     <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm4.98 14.07c-.21.59-1.21 1.14-1.66 1.21-.45.07-.99.1-1.6-.1-.37-.11-.84-.27-1.44-.53-2.52-1.09-4.17-3.6-4.3-3.77-.13-.17-1.06-1.41-1.06-2.69 0-1.28.67-1.91.9-2.17.24-.26.52-.32.69-.32l.5.01c.16.01.37-.06.58.44l.75 1.84c.07.17.11.36.02.58l-.27.52-.38.49c-.13.16-.27.33-.12.65.16.32.69 1.14 1.49 1.84.72.63 1.42.95 1.72 1.06.3.11.47.09.64-.05.17-.14.73-.85.93-1.14.2-.29.4-.24.67-.14l1.9.9c.3.14.5.21.57.33.07.11.07.65-.14 1.24z"/>
                 </svg>
                 <span>Konfirmasi ke WhatsApp CS</span>
             </a>
+        </div>
 
-            {{-- Kembali Beranda --}}
-            <a href="{{ route('home') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#E2EAE3] bg-white text-[#19231A] text-sm font-semibold hover:bg-[#F7F7F2] transition-colors shadow-sm">
-                <svg class="w-4 h-4 text-[#526054]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-                </svg>
-                <span>Kembali ke Beranda</span>
+        {{-- Kembali Beranda (Text Link Centered Below) --}}
+        <div class="hidden sm:block text-center mt-4 no-print">
+            <a href="{{ route('home') }}" class="text-sm font-semibold text-[#1E3F20] hover:text-[#265029] transition-colors">
+                Kembali ke Beranda
             </a>
         </div>
 
     </div>{{-- end max-w-xl --}}
 </div>{{-- end min-h-screen --}}
 
-{{-- ===== STICKY BOTTOM BAR (Mobile) ===== --}}
-<div class="sticky-bar sm:hidden no-print" id="stickyActionBar">
-    <div class="flex items-center gap-2">
-        {{-- Tombol Simpan E-Ticket Langsung PNG --}}
-        <button type="button"
-                id="btnSaveMobile"
-                onclick="downloadTicketPNG()"
-                class="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full border border-[#E2EAE3] bg-white text-[#19231A] text-xs font-semibold hover:bg-[#F7F7F2] active:bg-[#E8EFE9] transition-colors shadow-xs">
-            <svg class="w-4 h-4 text-[#1E3F20] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-            </svg>
-            <span>Simpan</span>
-        </button>
-
-        {{-- WhatsApp --}}
-        <a href="{{ $waLink }}" target="_blank" rel="noopener noreferrer" class="flex-[1.5] min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full bg-[#1E3F20] hover:bg-[#265029] active:bg-[#142B16] text-white text-xs font-bold transition-colors shadow-xs">
-            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24">
-                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm4.98 14.07c-.21.59-1.21 1.14-1.66 1.21-.45.07-.99.1-1.6-.1-.37-.11-.84-.27-1.44-.53-2.52-1.09-4.17-3.6-4.3-3.77-.13-.17-1.06-1.41-1.06-2.69 0-1.28.67-1.91.9-2.17.24-.26.52-.32.69-.32l.5.01c.16.01.37-.06.58.44l.75 1.84c.07.17.11.36.02.58l-.27.52-.38.49c-.13.16-.27.33-.12.65.16.32.69 1.14 1.49 1.84.72.63 1.42.95 1.72 1.06.3.11.47.09.64-.05.17-.14.73-.85.93-1.14.2-.29.4-.24.67-.14l1.9.9c.3.14.5.21.57.33.07.11.07.65-.14 1.24z"/>
-            </svg>
-            <span class="truncate">WhatsApp</span>
-        </a>
-
-        {{-- Beranda --}}
-        <a href="{{ route('home') }}" class="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1 py-2.5 px-3 rounded-full border border-[#E2EAE3] bg-white text-[#19231A] text-xs font-semibold hover:bg-[#F7F7F2] active:bg-[#E8EFE9] transition-colors shadow-xs">
-            <svg class="w-3.5 h-3.5 text-[#526054] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-            </svg>
-            <span>Beranda</span>
-        </a>
-    </div>
-</div>
-
 {{-- Library html2canvas via CDN untuk unduh PNG --}}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 {{-- Inline script — penanganan unduh tiket PNG --}}
 <script>
+    /**
+     * Picu animasi centang setelah DOM siap & frame pertama ter-render
+     */
+    (function () {
+        function triggerCheckmark() {
+            var el = document.querySelector('.checkmark-wrapper');
+            if (!el) return;
+            requestAnimationFrame(function () {
+                setTimeout(function () {
+                    el.classList.add('is-animated');
+                }, 120);
+            });
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', triggerCheckmark);
+        } else {
+            triggerCheckmark();
+        }
+    })();
+
     /**
      * downloadTicketPNG() - Tangkap kartu e-ticket utuh dan unduh sebagai file PNG
      */

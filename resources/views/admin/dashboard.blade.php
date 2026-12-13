@@ -4,38 +4,39 @@
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     </x-slot:head>
         
-        <!-- TOP SCENIC HEADER BANNER (Matching Mockup with Bright Scenic Landscape) -->
-        <div class="relative bg-wukirsari-sage border-b border-wukirsari-border shadow-xs z-30">
-            <!-- Background Image with Soft Fade -->
+        <!-- TOP SCENIC HEADER BANNER -->
+        <div class="relative bg-wukirsari-dark border-b border-wukirsari-border shadow-xs z-30">
+            <!-- Background Image -->
             <div class="absolute inset-0 pointer-events-none overflow-hidden">
-                <img src="{{ $heroBg ?? asset('img/beranda.jpeg') }}" alt="Merapi" class="w-full h-full object-cover object-right opacity-45 mix-blend-multiply">
+                <img src="{{ $heroBg ?? asset('img/beranda.jpeg') }}" alt="Merapi" class="w-full h-full object-cover object-right opacity-65">
             </div>
-            <!-- Soft White/Cream to Transparent Gradient so left texts are crisp -->
-            <div class="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-transparent pointer-events-none"></div>
+            <!-- Strong Dark Gradient Overlay (Left & Bottom) for White Text Readability -->
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0F2411]/95 via-[#142B16]/80 to-[#142B16]/45 pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0F2411]/85 via-transparent to-transparent pointer-events-none"></div>
 
-            <div class="relative z-10 px-4 sm:px-8 py-5 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="relative z-10 px-4 sm:px-8 py-5 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <!-- Left: Title & Subtitle -->
-                <div>
-                    <h1 class="text-2xl sm:text-[30px] font-extrabold text-merapiText-primary tracking-tight">Dashboard</h1>
-                    <p class="text-merapiText-secondary text-xs sm:text-sm mt-1 font-medium">Selamat datang, Admin! Berikut informasi terbaru hari ini.</p>
+                <div class="min-w-0">
+                    <h1 class="text-2xl sm:text-[30px] font-extrabold text-white tracking-tight">Dashboard</h1>
+                    <p class="text-emerald-100/90 text-xs sm:text-sm mt-1 font-medium">Selamat datang, Admin! Berikut informasi terbaru hari ini.</p>
                 </div>
 
-                <!-- Right: Header Quick Controls (Date, Notifications, Avatar) -->
+                <!-- Right: Header Quick Controls (Date, Notifications) -->
                 <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-                    <!-- Tombol Cepat Kunjungi Beranda -->
-                    <a href="{{ route('home') }}" target="_self" class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 bg-emerald-800 hover:bg-emerald-900 active:scale-95 text-white px-3.5 py-1.5 rounded-full text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer" title="Buka website Beranda wisatawan">
+                    <!-- Tombol Cepat Kunjungi Beranda (Desktop; Mobile sudah ada di topbar) -->
+                    <a href="{{ route('home') }}" target="_self" class="hidden md:inline-flex min-h-10 sm:min-h-0 items-center gap-2 bg-emerald-800 hover:bg-emerald-900 active:scale-95 text-white px-3.5 py-1.5 rounded-full text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer border border-white/15" title="Buka website Beranda wisatawan">
                         <svg class="w-3.5 h-3.5 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                         <span>Lihat Beranda</span>
                     </a>
 
                     <!-- Live Clock Pill (Jam, Menit, Detik) -->
-                    <div class="flex items-center gap-2 bg-white/95 backdrop-blur-md border border-wukirsari-border text-merapiText-primary px-3.5 py-1.5 rounded-full text-xs font-bold shadow-xs tracking-wide tabular-nums">
+                    <div class="inline-flex items-center gap-2 bg-white/95 backdrop-blur-md border border-wukirsari-border text-merapiText-primary px-3.5 py-1.5 rounded-full text-xs font-bold shadow-xs tracking-wide tabular-nums">
                         <svg class="w-4 h-4 text-emerald-700 animate-pulse shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         <span id="adminLiveClock" class="tabular-nums">{{ now()->timezone('Asia/Jakarta')->format('H:i:s') }} WIB</span>
                     </div>
 
-                    <!-- Notification Bell with Dropdown -->
-                    <div class="relative">
+                    <!-- Notification Bell with Dropdown (Desktop; Mobile sudah ada di topbar) -->
+                    <div class="relative hidden md:block">
                         <button type="button" onclick="toggleNotificationDropdown()" class="btn-icon relative rounded-xl bg-white/95 hover:bg-white backdrop-blur-md border border-wukirsari-border text-merapiText-primary inline-flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95" title="Notifikasi Sistem">
                             <svg class="w-4 h-4 text-merapiText-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                             <span class="absolute -top-1 -right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-700 text-white text-xs font-extrabold shadow-xs tabular-nums">
@@ -84,8 +85,8 @@
                                     </div>
                                     <div class="flex-1 min-w-0">
                                         <div class="flex items-center justify-between gap-1">
-                                            <span class="text-xs font-bold text-merapiText-primary truncate">{{ $notif->title }}</span>
-                                            <span class="text-xs text-merapiText-muted shrink-0">{{ $notif->created_at->diffForHumans(null, true, true) }}</span>
+                                            <span class="text-xs font-bold text-merapiText-primary truncate">{{ \App\Models\ActivityLog::cleanTitle($notif->title) }}</span>
+                                            <span class="text-xs text-merapiText-muted shrink-0">{{ \App\Models\ActivityLog::relativeTime($notif->created_at) }}</span>
                                         </div>
                                         <p class="text-xs text-merapiText-secondary line-clamp-2 mt-0.5">{{ $notif->message }}</p>
                                     </div>
@@ -107,106 +108,39 @@
         </div>
 
         <!-- MAIN DASHBOARD CONTENT -->
-        <main class="p-6 sm:p-8 space-y-7 flex-1">
+        <main class="p-4 sm:p-8 space-y-6 sm:space-y-7 flex-1 min-w-0">
             
-            <!-- ROW 1: 4 METRIC CARDS (Persis Gambar Referensi Atas - Data Dinamis Riil) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                
-                <!-- 1. Total Booking Hari Ini -->
-                <div class="bg-white p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs hover:shadow-md transition-all relative overflow-hidden flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            
-                            @if($todayPercentChange >= 0)
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200/60 tabular-nums">
-                                &uarr; +{{ $todayPercentChange }}%
-                            </span>
-                            @else
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200/60 tabular-nums">
-                                &darr; {{ $todayPercentChange }}%
-                            </span>
-                            @endif
-                        </div>
-                        <span class="text-xs font-semibold text-merapiText-secondary block">Total Booking Hari Ini</span>
-                        <span class="text-2xl sm:text-3xl font-extrabold text-merapiText-primary block mt-1 tracking-tight tabular-nums">
-                            {{ $todayBookingsCount }}
-                        </span>
-                    </div>
-                    <div class="mt-4 pt-2 border-t border-wukirsari-border flex items-center justify-between">
-                        <span class="text-xs text-merapiText-muted tabular-nums">Dibanding kemarin: {{ $yesterdayBookingsCount }}</span>
-                        <!-- Subtle wave decoration -->
-                        <svg class="w-16 h-5 {{ $todayPercentChange >= 0 ? 'text-emerald-700/50' : 'text-rose-400/60' }}" viewBox="0 0 80 20" fill="none">
-                            <path d="{{ $todayPercentChange >= 0 ? 'M0 15 C 20 18, 40 5, 80 8' : 'M0 6 C 30 10, 50 16, 80 18' }}" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- 2. Booking Mendatang -->
-                <div class="bg-white p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs hover:shadow-md transition-all relative overflow-hidden flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                           
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200/60 tabular-nums">
-                                &uarr; +{{ $upcomingPercentage }}%
-                            </span>
-                        </div>
-                        <span class="text-xs font-semibold text-merapiText-secondary block">Booking Mendatang</span>
-                        <span class="text-2xl sm:text-3xl font-extrabold text-merapiText-primary block mt-1 tracking-tight tabular-nums">
-                            {{ $upcomingBookingsCount }}
-                        </span>
-                    </div>
-                    <div class="mt-4 pt-2 border-t border-wukirsari-border flex items-center justify-between">
-                        <span class="text-xs text-merapiText-muted tabular-nums">Untuk 7 hari ke depan</span>
-                        <svg class="w-16 h-5 text-emerald-700/50" viewBox="0 0 80 20" fill="none">
-                            <path d="M0 16 C 30 18, 50 8, 80 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- 3. Booking Selesai -->
-                <div class="bg-white p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs hover:shadow-md transition-all relative overflow-hidden flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                           
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200/60 tabular-nums">
-                                &uarr; +{{ $completedPercentage }}%
-                            </span>
-                        </div>
-                        <span class="text-xs font-semibold text-merapiText-secondary block">Booking Selesai</span>
-                        <span class="text-2xl sm:text-3xl font-extrabold text-merapiText-primary block mt-1 tracking-tight tabular-nums">
-                            {{ $completedBookingsCount }}
-                        </span>
-                    </div>
-                    <div class="mt-4 pt-2 border-t border-wukirsari-border flex items-center justify-between">
-                        <span class="text-xs text-merapiText-muted">Total sejak awal bulan</span>
-                        <svg class="w-16 h-5 text-emerald-700/50" viewBox="0 0 80 20" fill="none">
-                            <path d="M0 18 C 25 15, 45 10, 80 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- 4. Booking Dibatalkan -->
-                <div class="bg-white p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs hover:shadow-md transition-all relative overflow-hidden flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                           
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200/60 tabular-nums">
-                                &darr; -{{ $cancelPercentage }}%
-                            </span>
-                        </div>
-                        <span class="text-xs font-semibold text-merapiText-secondary block">Booking Dibatalkan</span>
-                        <span class="text-2xl sm:text-3xl font-extrabold text-merapiText-primary block mt-1 tracking-tight tabular-nums">
-                            {{ $cancelledBookingsCount }}
-                        </span>
-                    </div>
-                    <div class="mt-4 pt-2 border-t border-wukirsari-border flex items-center justify-between">
-                        <span class="text-xs text-merapiText-muted">Total bulan ini</span>
-                        <svg class="w-16 h-5 text-rose-400/60" viewBox="0 0 80 20" fill="none">
-                            <path d="M0 6 C 30 10, 50 16, 80 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-                        </svg>
-                    </div>
-                </div>
-
+            <!-- ROW 1: 4 METRIC CARDS (2 kolom di mobile, 4 kolom di desktop) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+                <x-stat-card
+                    label="Total Booking Hari Ini"
+                    :value="$todayBookingsCount"
+                    :subtext="'Kemarin: ' . $yesterdayBookingsCount"
+                    :delta="$todayPercentChange"
+                    :sparkline="$todayPercentChange >= 0 ? 'up' : 'down'"
+                />
+                <x-stat-card
+                    label="Booking Mendatang"
+                    :value="$upcomingBookingsCount"
+                    subtext="7 hari ke depan"
+                    :delta="$upcomingPercentage"
+                    sparkline="up"
+                />
+                <x-stat-card
+                    label="Booking Selesai"
+                    :value="$completedBookingsCount"
+                    subtext="Sejak awal bulan"
+                    :delta="$completedPercentage"
+                    sparkline="up"
+                />
+                <x-stat-card
+                    label="Booking Dibatalkan"
+                    :value="$cancelledBookingsCount"
+                    subtext="Total bulan ini"
+                    :delta="-$cancelPercentage"
+                    :lower-is-better="true"
+                    sparkline="down"
+                />
             </div>
 
             <!-- ROW 2: 3 ANALYTICS CARDS (Persis Gambar Referensi Tengah) -->
@@ -225,34 +159,36 @@
                                 </div>
                             </div>
                             
-                            <!-- Controls: Metric Switcher, Chart Type, & Period Filter -->
-                            <div class="flex items-center gap-2 flex-wrap">
+                            <!-- Controls: Baris 1 = Metric Switcher (full width di mobile), Baris 2 = Period & Toggle -->
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-2 w-full sm:w-auto">
                                 <!-- Metric Tab Switcher -->
-                                <div class="inline-flex p-0.5 rounded-xl bg-wukirsari-sage border border-wukirsari-border/70 text-xs">
-                                    <button type="button" onclick="setChartMetric('revenue')" id="btnMetricRevenue" class="btn-sm px-2.5 rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer inline-flex items-center">
+                                <div class="grid grid-cols-2 sm:inline-flex w-full sm:w-auto p-0.5 rounded-xl bg-wukirsari-sage border border-wukirsari-border/70 text-xs">
+                                    <button type="button" onclick="setChartMetric('revenue')" id="btnMetricRevenue" class="btn-sm w-full sm:w-auto px-3 rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center">
                                         Omzet (Rp)
                                     </button>
-                                    <button type="button" onclick="setChartMetric('bookings')" id="btnMetricBookings" class="btn-sm px-2.5 rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer inline-flex items-center">
+                                    <button type="button" onclick="setChartMetric('bookings')" id="btnMetricBookings" class="btn-sm w-full sm:w-auto px-3 rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer inline-flex items-center justify-center">
                                         Booking
                                     </button>
                                 </div>
 
-                                <!-- Chart Type Toggle (Area vs Bar) -->
-                                <div class="inline-flex p-0.5 rounded-xl bg-wukirsari-sage border border-wukirsari-border/70 text-xs">
-                                    <button type="button" role="tab" onclick="setChartType('line')" id="btnTypeLine" class="btn-icon sm:w-auto sm:h-auto sm:min-w-0 sm:min-h-0 p-1.5 rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center" title="Tampilan Garis Area">
-                                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M4 17h16"/></svg>
-                                    </button>
-                                    <button type="button" role="tab" onclick="setChartType('bar')" id="btnTypeBar" class="btn-icon sm:w-auto sm:h-auto sm:min-w-0 sm:min-h-0 p-1.5 rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer inline-flex items-center justify-center" title="Tampilan Grafik Batang">
-                                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                                    </button>
-                                </div>
+                                <div class="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto">
+                                    <!-- Period Dropdown -->
+                                    <select id="chartPeriodSelect" aria-label="Periode grafik tren" onchange="changeChartPeriod(this.value)" class="flex-1 sm:flex-none text-xs font-semibold text-merapiText-primary bg-white border border-wukirsari-border rounded-xl px-3 py-1.5 shadow-2xs cursor-pointer focus:outline-none focus:ring-1 focus:ring-emerald-500">
+                                        <option value="7">7 Hari</option>
+                                        <option value="14">14 Hari</option>
+                                        <option value="30">30 Hari</option>
+                                    </select>
 
-                                <!-- Period Dropdown -->
-                                <select id="chartPeriodSelect" onchange="changeChartPeriod(this.value)" class="text-xs font-semibold text-merapiText-primary bg-white border border-wukirsari-border rounded-xl px-2.5 py-1 shadow-2xs cursor-pointer focus:outline-none focus:ring-1 focus:ring-emerald-500">
-                                    <option value="7">7 Hari</option>
-                                    <option value="14">14 Hari</option>
-                                    <option value="30">30 Hari</option>
-                                </select>
+                                    <!-- Chart Type Toggle (Area vs Bar) -->
+                                    <div class="inline-flex p-0.5 rounded-xl bg-wukirsari-sage border border-wukirsari-border/70 text-xs shrink-0">
+                                        <button type="button" role="tab" aria-label="Grafik garis" onclick="setChartType('line')" id="btnTypeLine" class="btn-icon rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center" title="Tampilan Garis Area">
+                                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M4 17h16"/></svg>
+                                        </button>
+                                        <button type="button" role="tab" aria-label="Grafik batang" onclick="setChartType('bar')" id="btnTypeBar" class="btn-icon rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer inline-flex items-center justify-center" title="Tampilan Grafik Batang">
+                                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -354,7 +290,7 @@
                         <div class="mt-2.5 p-2.5 rounded-xl bg-[#EBF7EE] border border-[#D1EED7] flex items-center gap-2.5">
                             
                             <div class="min-w-0 flex-1">
-                                <span class="block text-xs font-bold text-emerald-950 leading-tight">Total Armada: {{ $totalJeepsCount }} Jeep ({{ $readyJeepsCount }} Unit Aktif)</span>
+                                <span class="block text-xs font-bold text-emerald-950 leading-tight">Total Armada: {{ $totalJeepsCount }} Jeep ({{ $readyJeepsCount + $onTripJeepsCount }} Unit Aktif)</span>
                                 
                             </div>
                         </div>
@@ -367,34 +303,95 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 
                 <!-- Left: Daftar Booking Terbaru (lg:col-span-8) -->
-                <div class="lg:col-span-8 bg-white rounded-2xl border border-wukirsari-border/80 shadow-xs overflow-hidden flex flex-col justify-between">
-                    <div>
-                        <!-- Header -->
-                        <div class="p-5 border-b border-wukirsari-border flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                
-                                <h2 class="text-sm font-bold text-merapiText-primary">Daftar Booking Terbaru</h2>
-                            </div>
+                <div class="lg:col-span-8 min-w-0">
+                    <x-admin.table title="Daftar Booking Terbaru" table-class="w-full text-left text-xs min-w-[640px]">
+                        <x-slot:headerActions>
                             <a href="{{ route('admin.bookings') }}" class="min-h-10 sm:min-h-0 text-xs font-semibold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1">
                                 <span>Lihat Semua</span>
                                 <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                             </a>
-                        </div>
+                        </x-slot:headerActions>
 
-                        <!-- Table -->
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs min-w-[640px]">
-                                <thead class="bg-wukirsari-cream/80 text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
-                                    <tr>
-                                        <th class="py-3 px-4 text-center whitespace-nowrap">Aksi</th>
-                                        <th class="py-3 px-4">Kode Booking</th>
-                                        <th class="py-3 px-4">Nama Pemesan</th>
-                                        <th class="py-3 px-4">Paket Wisata</th>
-                                        <th class="py-3 px-4">Tanggal</th>
-                                        <th class="py-3 px-4">Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-wukirsari-border">
+                        <x-slot:mobile>
+                            @forelse($recentBookings as $rb)
+                            @php
+                                $rbCardDetail = [
+                                    'id' => $rb->id,
+                                    'booking_code' => $rb->booking_code,
+                                    'customer_name' => $rb->customer_name,
+                                    'customer_phone' => $rb->customer_phone,
+                                    'customer_email' => $rb->customer_email ?? '-',
+                                    'package_name' => $rb->package?->name ?? 'Paket Jeep',
+                                    'trip_date' => $rb->trip_date ? $rb->trip_date->translatedFormat('d F Y') : '-',
+                                    'slot_label' => ($rb->slot?->start_time ?? '09:00') . ' - ' . ($rb->slot?->end_time ?? '11:00') . ' WIB',
+                                    'jeep_quantity' => $rb->jeep_quantity,
+                                    'passenger_count' => $rb->passenger_count,
+                                    'is_pickup' => strtolower((string)$rb->arrival_type) === 'pickup',
+                                    'arrival_type' => strtolower((string)$rb->arrival_type) === 'pickup' ? 'Jemput di Hotel / Alamat' : 'Datang Sendiri ke Basecamp',
+                                    'pickup_zone' => $rb->pickupZone?->name ?? ($rb->pickup_distance_km ? 'Antar-Jemput (' . number_format($rb->pickup_distance_km, 1) . ' km)' : 'Layanan Antar-Jemput'),
+                                    'pickup_address' => $rb->pickup_address ?? '-',
+                                    'payment_mode' => $rb->payment_mode === 'DP' ? 'Uang Muka (DP 30%)' : 'Pembayaran Penuh (100%)',
+                                    'payment_channel' => $rb->payment_channel,
+                                    'package_subtotal' => number_format($rb->package_subtotal, 0, ',', '.'),
+                                    'pickup_fee' => number_format($rb->pickup_fee, 0, ',', '.'),
+                                    'maps_link' => ($rb->pickup_address && $rb->pickup_address !== '-') ? 'https://www.google.com/maps/search/?api=1&query=' . urlencode($rb->pickup_address) : null,
+                                    'total_amount' => number_format($rb->total_amount, 0, ',', '.'),
+                                    'paid_amount' => number_format($rb->paid_amount, 0, ',', '.'),
+                                    'remaining_amount' => number_format($rb->remaining_amount, 0, ',', '.'),
+                                    'booking_status' => $rb->booking_status,
+                                    'created_at' => $rb->created_at ? $rb->created_at->translatedFormat('d M Y, H:i') . ' WIB' : '-',
+                                    'jeep_name' => $rb->assignments->first()?->jeep?->model_name ?? 'Belum Ditugaskan',
+                                    'driver_name' => $rb->assignments->first()?->driver?->full_name ?? 'Dialokasikan Otomatis',
+                                    'customer_notes' => $rb->customer_notes ?? '',
+                                ];
+                                $statusMap = [
+                                    'FULL_PAID' => ['Dikonfirmasi', 'bg-emerald-100 text-emerald-800'],
+                                    'DP_PAID' => ['Dikonfirmasi (DP)', 'bg-emerald-100 text-emerald-800'],
+                                    'WAITING_CONFIRMATION' => ['Menunggu Verifikasi', 'bg-blue-100 text-blue-800'],
+                                    'COMPLETED' => ['Selesai', 'bg-emerald-100 text-emerald-800'],
+                                    'CANCELLED' => ['Dibatalkan', 'bg-rose-100 text-rose-800'],
+                                ];
+                                [$statusLabel, $statusClass] = $statusMap[$rb->booking_status] ?? ['Menunggu Pembayaran', 'bg-amber-100 text-amber-900'];
+                            @endphp
+                            <div class="p-4 space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-display tabular-nums tracking-wide font-bold text-sm text-merapiText-primary whitespace-nowrap">{{ $rb->booking_code }}</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 {{ $statusClass }}">{{ $statusLabel }}</span>
+                                </div>
+                                <div class="flex items-center gap-1.5 flex-wrap text-sm font-semibold text-merapiText-primary">
+                                    <span>{{ $rb->customer_name }}</span>
+                                    @if(strtolower((string)$rb->arrival_type) === 'pickup')
+                                    <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">Pickup</span>
+                                    @endif
+                                </div>
+                                <div class="flex items-end justify-between gap-2 pt-0.5">
+                                    <div class="text-xs text-merapiText-secondary space-y-0.5 min-w-0">
+                                        <div class="font-medium text-merapiText-primary">Paket: {{ $rb->package?->name ?? 'Paket' }}</div>
+                                        <div class="tabular-nums">Tanggal: {{ $rb->trip_date ? $rb->trip_date->translatedFormat('d M Y') : '-' }} &bull; {{ $rb->slot?->start_time ?? '09.00' }}</div>
+                                    </div>
+                                    <button type="button" data-booking='@json($rbCardDetail)' onclick="openBookingDetailModal(this)" class="btn-icon shrink-0 inline-flex items-center justify-center rounded-xl border border-wukirsari-border bg-white hover:bg-emerald-50 hover:border-emerald-300 text-merapiText-secondary hover:text-emerald-700 shadow-2xs transition-all cursor-pointer" title="Lihat Detail Pesanan" aria-label="Lihat detail {{ $rb->booking_code }}">
+                                        <x-icon name="eye" class="w-4 h-4" />
+                                    </button>
+                                </div>
+                            </div>
+                            @empty
+                            <div class="py-10 px-4 text-center text-merapiText-muted">
+                                <p class="text-xs font-semibold text-merapiText-secondary">Belum ada booking terbaru</p>
+                                <p class="text-xs text-merapiText-muted mt-0.5">Semua reservasi booking yang masuk akan ditampilkan di sini.</p>
+                            </div>
+                            @endforelse
+                        </x-slot:mobile>
+
+                        <x-slot:head>
+                            <tr>
+                                <th class="py-3 px-4 text-center whitespace-nowrap">Aksi</th>
+                                <th class="py-3 px-4">Kode Booking</th>
+                                <th class="py-3 px-4">Nama Pemesan</th>
+                                <th class="py-3 px-4">Paket Wisata</th>
+                                <th class="py-3 px-4">Tanggal</th>
+                                <th class="py-3 px-4">Status</th>
+                            </tr>
+                        </x-slot:head>
                                     @forelse($recentBookings as $rb)
                                     @php
                                         $rbDetail = [
@@ -496,10 +493,7 @@
                                         </td>
                                     </tr>
                                     @endforelse
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+                    </x-admin.table>
                 </div>
 
                 <!-- Right: Aktivitas Terbaru Timeline (lg:col-span-4) -->
@@ -518,25 +512,32 @@
                         </div>
 
                         <!-- Connected Vertical Timeline (Matching Reference) -->
-                        <div class="relative {{ $recentActivities->isNotEmpty() ? 'pl-6 space-y-5 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200' : '' }}">
+                        <div class="space-y-4">
                             @forelse($recentActivities->take(4) as $act)
                             @php
-                                $dotColor = 'bg-[#10B981]';
-                                if ($act->type === 'BOOKING_NEW') $dotColor = 'bg-[#10B981]';
-                                elseif ($act->type === 'PAYMENT_SUCCESS') $dotColor = 'bg-[#3B82F6]';
-                                elseif ($act->type === 'BOOKING_CANCELLED') $dotColor = 'bg-[#F59E0B]';
-                                elseif ($act->type === 'SCHEDULE_FULL') $dotColor = 'bg-[#10B981]';
+                                $actIconMap = [
+                                    'BOOKING_NEW'       => ['icon' => 'calendar', 'badge' => 'bg-emerald-100 text-emerald-800'],
+                                    'PAYMENT_SUCCESS'   => ['icon' => 'cash',     'badge' => 'bg-sky-100 text-sky-800'],
+                                    'BOOKING_CANCELLED' => ['icon' => 'x-mark',   'badge' => 'bg-rose-100 text-rose-800'],
+                                    'SCHEDULE_FULL'     => ['icon' => 'clock',    'badge' => 'bg-amber-100 text-amber-800'],
+                                    'AUTO_ASSIGN'       => ['icon' => 'car',      'badge' => 'bg-emerald-100 text-emerald-800'],
+                                    'NOTIFICATION_WA'   => ['icon' => 'whatsapp', 'badge' => 'bg-emerald-100 text-emerald-800'],
+                                ];
+                                $actMeta = $actIconMap[$act->type] ?? ['icon' => 'bell', 'badge' => 'bg-wukirsari-sage text-wukirsari-primary'];
+                                $actCleanTitle = \App\Models\ActivityLog::cleanTitle($act->title);
                             @endphp
-                            <div class="relative flex items-start justify-between gap-3">
-                                <!-- Timeline Node Dot -->
-                                <span class="absolute -left-[1.8rem] top-1 w-2.5 h-2.5 rounded-full {{ $dotColor }}"></span>
-                                
-                                <div class="min-w-0 flex-1">
-                                    <span class="block text-xs font-bold text-merapiText-primary leading-snug">{{ $act->title }}</span>
-                                    <p class="text-xs text-merapiText-secondary truncate mt-0.5">{{ $act->message }}</p>
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                                    <span class="w-7 h-7 rounded-lg {{ $actMeta['badge'] }} flex items-center justify-center shrink-0 mt-0.5">
+                                        <x-icon :name="$actMeta['icon']" class="w-3.5 h-3.5" />
+                                    </span>
+                                    <div class="min-w-0 flex-1">
+                                        <span class="block text-xs font-bold text-merapiText-primary leading-snug">{{ $actCleanTitle }}</span>
+                                        <p class="text-xs text-merapiText-secondary line-clamp-2 mt-0.5">{{ $act->message }}</p>
+                                    </div>
                                 </div>
-                                <span class="text-xs text-merapiText-muted shrink-0 font-medium">
-                                    {{ $act->created_at->diffForHumans(null, true, true) }}
+                                <span class="text-xs text-merapiText-muted shrink-0 font-medium whitespace-nowrap">
+                                    {{ \App\Models\ActivityLog::relativeTime($act->created_at) }}
                                 </span>
                             </div>
                             @empty
@@ -1003,7 +1004,8 @@
                             };
 
                         const isRevenue = currentMetric === 'revenue';
-                        const labels = dataPeriod.days;
+                        const isMobileChart = window.innerWidth < 640;
+                        const labels = (dataPeriod.days || []).map(l => String(l).replace(/\s+\d{4}$/, '').trim());
                         const values = isRevenue ? dataPeriod.revenue : dataPeriod.bookings;
 
                         // Create gradient fill for smooth line/area
@@ -1080,11 +1082,12 @@
                                     x: {
                                         grid: { display: false },
                                         ticks: {
-                                            font: { size: 10 },
-                                            color: '#64748b',
-                                            maxRotation: currentPeriod === '30' ? 45 : 0,
-                                            autoSkip: currentPeriod === '30',
-                                            maxTicksLimit: currentPeriod === '30' ? 12 : 14
+                                            font: { size: isMobileChart ? 11 : 10 },
+                                            color: '#526054',
+                                            maxRotation: isMobileChart ? 0 : (currentPeriod === '30' ? 45 : 0),
+                                            minRotation: 0,
+                                            autoSkip: true,
+                                            maxTicksLimit: isMobileChart ? 5 : (currentPeriod === '30' ? 12 : 14)
                                         }
                                     },
                                     y: {
@@ -1092,8 +1095,9 @@
                                         beginAtZero: true,
                                         grid: { color: '#f1f5f9' },
                                         ticks: {
-                                            font: { size: 10 },
-                                            color: '#64748b',
+                                            font: { size: isMobileChart ? 11 : 10 },
+                                            color: '#526054',
+                                            maxTicksLimit: isMobileChart ? 5 : 7,
                                             callback: function(val) {
                                                 if (isRevenue) {
                                                     if (val >= 1000000) return 'Rp ' + (val / 1000000) + 'jt';
@@ -1101,7 +1105,7 @@
                                                     if (val === 0) return 'Rp 0';
                                                     return val;
                                                 }
-                                                return Number.isInteger(val) ? (val + ' sesi') : '';
+                                                return Number.isInteger(val) ? (isMobileChart ? val : (val + ' sesi')) : '';
                                             }
                                         }
                                     }
@@ -1117,12 +1121,12 @@
                         const subtitle = document.getElementById('chartSubtitle');
 
                         if (metric === 'revenue') {
-                            btnRev.className = "px-2.5 py-1 rounded-lg bg-white text-emerald-800 shadow-2xs font-bold transition-all cursor-pointer";
-                            btnBkg.className = "px-2.5 py-1 rounded-lg text-merapiText-secondary hover:text-merapiText-primary font-semibold transition-all cursor-pointer";
+                            btnRev.className = "btn-sm w-full sm:w-auto px-3 rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center";
+                            btnBkg.className = "btn-sm w-full sm:w-auto px-3 rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer inline-flex items-center justify-center";
                             if (subtitle) subtitle.textContent = "Statistik omzet penjualan harian";
                         } else {
-                            btnBkg.className = "px-2.5 py-1 rounded-lg bg-white text-blue-700 shadow-2xs font-bold transition-all cursor-pointer";
-                            btnRev.className = "px-2.5 py-1 rounded-lg text-merapiText-secondary hover:text-merapiText-primary font-semibold transition-all cursor-pointer";
+                            btnBkg.className = "btn-sm w-full sm:w-auto px-3 rounded-xl bg-white text-blue-700 shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center";
+                            btnRev.className = "btn-sm w-full sm:w-auto px-3 rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer inline-flex items-center justify-center";
                             if (subtitle) subtitle.textContent = "Statistik volume booking harian";
                         }
                         buildOmzetChart();
@@ -1134,11 +1138,11 @@
                         const btnBar = document.getElementById('btnTypeBar');
 
                         if (type === 'line') {
-                            btnLine.className = "p-1.5 rounded-lg bg-white text-emerald-800 shadow-2xs font-bold transition-all cursor-pointer";
-                            btnBar.className = "p-1.5 rounded-lg text-merapiText-secondary hover:text-merapiText-primary font-semibold transition-all cursor-pointer";
+                            btnLine.className = "btn-icon rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center";
+                            btnBar.className = "btn-icon rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer inline-flex items-center justify-center";
                         } else {
-                            btnBar.className = "p-1.5 rounded-lg bg-white text-emerald-800 shadow-2xs font-bold transition-all cursor-pointer";
-                            btnLine.className = "p-1.5 rounded-lg text-merapiText-secondary hover:text-merapiText-primary font-semibold transition-all cursor-pointer";
+                            btnBar.className = "btn-icon rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center";
+                            btnLine.className = "btn-icon rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer inline-flex items-center justify-center";
                         }
                         buildOmzetChart();
                     };

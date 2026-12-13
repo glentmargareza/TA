@@ -1,14 +1,42 @@
 @props([
     'title' => null,
     'subtitle' => null,
+    'columns' => null,      // ['title' => fn($row), 'status' => fn($row), 'fields' => [['label' => '...', 'value' => fn($row)]], 'actions' => fn($row)]
+    'rows' => null,         // iterable untuk mode kartu mobile otomatis
+    'mobileCards' => null,  // array alternatif: [['title' => '...', 'status' => '...', 'fields' => [...], 'actions' => '...']]
+    'horizontalScroll' => false, // true untuk tabel keuangan yang tetap tabel geser horizontal di mobile
+    'tableClass' => 'w-full text-left text-xs min-w-[680px] tabular-nums',
+    'emptyText' => 'Belum ada data.',
 ])
+
+@php
+    $hasMobileMode = ($columns && $rows !== null) || $mobileCards !== null || isset($mobile);
+    $resolvedCards = [];
+    if ($mobileCards !== null) {
+        $resolvedCards = $mobileCards;
+    } elseif ($columns && $rows !== null) {
+        foreach ($rows as $row) {
+            $fields = [];
+            foreach (($columns['fields'] ?? []) as $f) {
+                $val = is_callable($f['value'] ?? null) ? ($f['value'])($row) : ($row->{$f['key'] ?? ''} ?? '-');
+                $fields[] = ['label' => $f['label'] ?? '', 'value' => $val];
+            }
+            $resolvedCards[] = [
+                'title'   => is_callable($columns['title'] ?? null) ? ($columns['title'])($row) : ($row->{$columns['titleKey'] ?? 'id'} ?? ''),
+                'status'  => is_callable($columns['status'] ?? null) ? ($columns['status'])($row) : '',
+                'fields'  => $fields,
+                'actions' => is_callable($columns['actions'] ?? null) ? ($columns['actions'])($row) : '',
+            ];
+        }
+    }
+@endphp
 
 <div {{ $attributes->merge(['class' => 'bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden']) }}>
     @if($title || isset($headerActions))
-    <div class="p-4 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
+    <div class="p-4 sm:p-5 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-wukirsari-cream/50">
         <div>
             @if($title)
-            <h3 class="text-base font-extrabold text-merapiText-primary font-display tracking-tight">{{ $title }}</h3>
+            <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display tracking-tight">{{ $title }}</h2>
             @endif
             @if($subtitle)
             <p class="text-xs text-merapiText-secondary mt-0.5">{{ $subtitle }}</p>
@@ -22,17 +50,79 @@
     </div>
     @endif
 
-    <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs min-w-[680px] tabular-nums">
+    @if($hasMobileMode)
+    <!-- Mode Kartu Mobile (< 640px) -->
+    <div class="sm:hidden divide-y divide-wukirsari-border">
+        @if(isset($mobile))
+            {{ $mobile }}
+        @else
+            @forelse($resolvedCards as $card)
+            <div class="p-4 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                    <div class="font-bold text-sm text-merapiText-primary min-w-0">{!! $card['title'] !!}</div>
+                    @if(!empty($card['status']))
+                    <div class="shrink-0">{!! $card['status'] !!}</div>
+                    @endif
+                </div>
+                @if(!empty($card['fields']))
+                <div class="space-y-1 text-xs text-merapiText-secondary">
+                    @foreach($card['fields'] as $field)
+                    <div class="flex items-baseline justify-between gap-2">
+                        @if(!empty($field['label']))
+                        <span class="text-merapiText-muted shrink-0">{{ $field['label'] }}:</span>
+                        @endif
+                        <span class="text-merapiText-primary font-medium text-right min-w-0 break-words">{!! $field['value'] !!}</span>
+                    </div>
+                    @endforeach
+                </div>
+                @endif
+                @if(!empty($card['actions']))
+                <div class="flex items-center justify-end pt-1">
+                    {!! $card['actions'] !!}
+                </div>
+                @endif
+            </div>
+            @empty
+            <div class="py-10 px-4 text-center text-xs text-merapiText-muted">{{ $emptyText }}</div>
+            @endforelse
+        @endif
+    </div>
+    @endif
+
+    <!-- Tabel Desktop (atau Tabel Geser Horizontal untuk Laporan Keuangan) -->
+    <div class="{{ $hasMobileMode ? 'hidden sm:block overflow-x-auto' : ($horizontalScroll ? 'relative' : 'overflow-x-auto') }}">
+        @if($horizontalScroll)
+        <div class="overflow-x-auto" data-scroll="table">
+            <table class="{{ $tableClass }}">
+                @if(isset($head))
+                <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border select-none">
+                    {{ $head }}
+                </thead>
+                @endif
+                <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
+                    {{ $slot }}
+                </tbody>
+                @if(isset($foot))
+                <tfoot>{{ $foot }}</tfoot>
+                @endif
+            </table>
+        </div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white via-white/75 to-transparent sm:hidden"></div>
+        @else
+        <table class="{{ $tableClass }}">
             @if(isset($head))
-            <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs text-xs border-b border-wukirsari-border select-none">
+            <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border select-none">
                 {{ $head }}
             </thead>
             @endif
             <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
                 {{ $slot }}
             </tbody>
+            @if(isset($foot))
+            <tfoot>{{ $foot }}</tfoot>
+            @endif
         </table>
+        @endif
     </div>
 
     @if(isset($footer))

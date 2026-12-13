@@ -143,22 +143,73 @@
             </x-admin.filter-card>
 
             <!-- C. TABEL DATA PENGELUARAN -->
-            <div class="bg-white rounded-2xl border border-wukirsari-border/90 shadow-2xs overflow-hidden table-custom-container" data-table-container="true">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs border-collapse">
-                        <thead>
-                            <tr class="bg-wukirsari-cream/80 text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border/90">
-                                <th class="py-3.5 px-4 w-12 text-center">No</th>
-                                <th class="py-3.5 px-4 whitespace-nowrap">Tanggal</th>
-                                <th class="py-3.5 px-4">Nama Pengeluaran</th>
-                                <th class="py-3.5 px-4">Kategori</th>
-                                <th class="py-3.5 px-4 text-right whitespace-nowrap">Nominal</th>
-                                <th class="py-3.5 px-4">Keterangan</th>
-                                <th class="py-3.5 px-4 text-center">Bukti</th>
-                                <th class="py-3.5 px-4 text-center whitespace-nowrap w-28">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
+            <x-admin.table class="table-custom-container" data-table-container="true" table-class="w-full text-left text-xs border-collapse">
+                <x-slot:mobile>
+                    @forelse($expenses as $expense)
+                    @php
+                        $editDataM = [
+                            'id' => $expense->id,
+                            'expense_number' => $expense->expense_number,
+                            'name' => $expense->name,
+                            'category' => $expense->category,
+                            'amount' => $expense->amount,
+                            'date' => $expense->date ? $expense->date->format('Y-m-d') : '',
+                            'description' => $expense->description,
+                            'receipt_url' => $expense->receipt_url,
+                            'receipt_original_name' => $expense->receipt_original_name,
+                        ];
+                    @endphp
+                    <div class="p-4 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="font-extrabold text-sm text-merapiText-primary font-display min-w-0">{{ $expense->name }}</div>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border shrink-0 bg-wukirsari-sage text-merapiText-primary border-wukirsari-border">{{ $expense->category }}</span>
+                        </div>
+                        <div class="space-y-1 text-xs text-merapiText-secondary">
+                            <div class="flex items-baseline justify-between gap-2">
+                                <span class="text-merapiText-muted shrink-0">Nominal:</span>
+                                <span class="font-black text-sm text-merapiText-primary font-display tabular-nums">{{ $expense->formatted_amount }}</span>
+                            </div>
+                            <div class="flex items-baseline justify-between gap-2">
+                                <span class="text-merapiText-muted shrink-0">Tanggal:</span>
+                                <span class="text-merapiText-primary tabular-nums">{{ $expense->date->translatedFormat('d M Y') }}</span>
+                            </div>
+                            <div class="flex items-baseline justify-between gap-2">
+                                <span class="text-merapiText-muted shrink-0">Nomor:</span>
+                                <span class="font-display tabular-nums text-merapiText-primary">{{ $expense->expense_number }}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-end pt-1">
+                            <x-admin.action-group>
+                                <x-action-button type="view" data-id="{{ $expense->id }}" onclick="openDetailExpenseModal(this.dataset.id)" title="Lihat Rincian Pengeluaran" />
+                                <x-action-button type="edit" title="Edit Data Pengeluaran" :data-expense="json_encode($editDataM)" onclick="openEditExpenseModal(this)" />
+                                <form action="{{ route('admin.expenses.destroy', $expense->id) }}" method="POST" class="inline ml-2"
+                                      data-confirm-title="Hapus Data Pengeluaran"
+                                      data-confirm-message="Apakah Anda yakin ingin menghapus catatan pengeluaran <strong class='text-merapiText-primary font-bold'>{{ $expense->name }}</strong>?"
+                                      data-confirm-type="danger" data-confirm-text="Ya, Hapus Pengeluaran" data-confirm-cancel="Batal">
+                                    @csrf
+                                    @method('DELETE')
+                                    <x-action-button type="delete" as="submit" title="Hapus Pengeluaran" />
+                                </form>
+                            </x-admin.action-group>
+                        </div>
+                    </div>
+                    @empty
+                    <div class="py-10 px-4 text-center text-xs text-merapiText-muted">Belum Ada Data Pengeluaran.</div>
+                    @endforelse
+                </x-slot:mobile>
+
+                <x-slot:head>
+                    <tr>
+                        <th class="py-3.5 px-4 w-12 text-center">No</th>
+                        <th class="py-3.5 px-4 whitespace-nowrap">Tanggal</th>
+                        <th class="py-3.5 px-4">Nama Pengeluaran</th>
+                        <th class="py-3.5 px-4">Kategori</th>
+                        <th class="py-3.5 px-4 text-right whitespace-nowrap">Nominal</th>
+                        <th class="py-3.5 px-4">Keterangan</th>
+                        <th class="py-3.5 px-4 text-center">Bukti</th>
+                        <th class="py-3.5 px-4 text-center whitespace-nowrap w-28">Aksi</th>
+                    </tr>
+                </x-slot:head>
                             @forelse($expenses as $index => $expense)
                             @php
                                 $badgeStyle = 'bg-wukirsari-sage text-merapiText-primary border-wukirsari-border';
@@ -330,17 +381,14 @@
                                 </td>
                             </tr>
                             @endforelse
-                        </tbody>
-                    </table>
-                </div>
 
                 <!-- Pagination Footer -->
                 @if($expenses->hasPages())
-                <div class="p-4 border-t border-wukirsari-border/80 bg-wukirsari-cream/50">
+                <x-slot:footer>
                     {{ $expenses->links() }}
-                </div>
+                </x-slot:footer>
                 @endif
-            </div>
+            </x-admin.table>
 
         </main>
     </div>

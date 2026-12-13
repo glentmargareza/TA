@@ -4,7 +4,7 @@
     <div id="globalCustomConfirmCard" class="relative bg-white rounded-3xl max-w-sm sm:max-w-md w-full p-6 sm:p-7 shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0 text-center">
         
         <!-- Close Button (X) -->
-        <button type="button" onclick="closeConfirmModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup">
+        <button type="button" onclick="closeConfirmModal()" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
 

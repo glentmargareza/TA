@@ -110,16 +110,16 @@
                 <div class="border-t border-[#E2EAE3] pt-3 mt-1 space-y-2 tabular-nums">
                     <div class="flex items-center justify-between text-xs">
                         <span class="text-merapiText-muted">Total Tagihan</span>
-                        <span class="font-semibold text-[#19231A]">Rp{{ number_format($booking->total_amount, 0, ',', '.') }}</span>
+                        <span class="font-semibold text-[#19231A]">Rp {{ number_format($booking->total_amount, 0, ',', '.') }}</span>
                     </div>
                     <div class="flex items-center justify-between text-xs">
                         <span class="text-merapiText-muted">Sudah Dibayar</span>
-                        <span class="font-semibold text-emerald-700">Rp{{ number_format($booking->paid_amount, 0, ',', '.') }}</span>
+                        <span class="font-semibold text-emerald-700">Rp {{ number_format($booking->paid_amount, 0, ',', '.') }}</span>
                     </div>
                     @if($booking->remaining_amount > 0)
                     <div class="flex items-center justify-between text-xs border-t border-[#E2EAE3] pt-2">
                         <span class="font-bold text-[#19231A]">Sisa Bayar di Loket</span>
-                        <span class="font-black text-amber-700">Rp{{ number_format($booking->remaining_amount, 0, ',', '.') }}</span>
+                        <span class="font-black text-amber-700">Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }}</span>
                     </div>
                     @endif
                 </div>
@@ -132,7 +132,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
                 <p class="text-xs text-emerald-800 font-medium">
-                    Tiket sah dan sudah lunas. Tunjukkan QR ini kepada petugas di basecamp.
+                    Tiket sah dan sudah lunas. Buka E-Tiket Lengkap untuk menampilkan QR dan tunjukkan kepada petugas di basecamp.
                 </p>
             </div>
             @elseif($booking->booking_status === 'DP_PAID')
@@ -141,7 +141,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
                 <p class="text-xs text-amber-800 font-medium tabular-nums">
-                    Harap lunasi sisa tagihan sebesar <strong>Rp{{ number_format($booking->remaining_amount, 0, ',', '.') }}</strong> di loket kasir basecamp sebelum berangkat.
+                    Harap lunasi sisa tagihan sebesar <strong>Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }}</strong> di loket kasir basecamp sebelum berangkat.
                 </p>
             </div>
             @endif
@@ -151,7 +151,7 @@
         <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-[#E2EAE3] mb-4">
             <div class="min-w-0">
                 <span class="font-bold text-[#19231A] text-xs block">Basecamp Jeep Wukirsari</span>
-                <span class="text-xs text-[#526054] block truncate">Kapanewon Cangkringan, Sleman, D.I. Yogyakarta</span>
+                <span class="text-xs text-[#526054] block break-words">Kapanewon Cangkringan, Sleman, D.I. Yogyakarta</span>
             </div>
             <a href="https://maps.app.goo.gl/hCfpPScNLVMCRwcj7"
                target="_blank" rel="noopener noreferrer"
@@ -178,6 +178,7 @@
 
         @endif{{-- end if booking --}}
 
+        @if(auth()->check() && auth()->user()->role === 'admin')
         {{-- ===== LINK PETUGAS BASECAMP (tidak mencolok, di bagian bawah) ===== --}}
         <div class="border-t border-[#E2EAE3] pt-4 text-center">
             <p class="text-xs text-merapiText-muted mb-1.5">Petugas Basecamp?</p>
@@ -189,6 +190,7 @@
                 Verifikasi & Proses Pelunasan
             </a>
         </div>
+        @endif
 
     </div>
 </div>

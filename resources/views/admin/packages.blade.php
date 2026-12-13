@@ -39,20 +39,90 @@
                     
                 </div>
 
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs text-merapiText-primary min-w-[680px]">
-                        <thead class="bg-wukirsari-cream border-b border-wukirsari-border text-merapiText-secondary font-bold uppercase text-xs tracking-wider select-none">
-                            <tr>
-                                <th class="py-4 px-4 w-12 text-center">No</th>
-                                <th class="py-4 px-4 text-center whitespace-nowrap">Aksi</th>
-                                <th class="py-4 px-4 min-w-[260px]">Paket Wisata</th>
-                                <th class="py-4 px-4 min-w-[140px] whitespace-nowrap">Tarif / Jeep</th>
-                                <th class="py-4 px-4 min-w-[150px] whitespace-nowrap">Durasi & Destinasi</th>
-                                <th class="py-4 px-5 min-w-[280px]">Rute Kunjungan</th>
-                                <th class="py-4 px-4 text-center whitespace-nowrap">Status</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-wukirsari-border">
+            <x-admin.table table-class="w-full text-left text-xs text-merapiText-primary min-w-[680px]">
+                <x-slot:mobile>
+                    @forelse($packages as $pkg)
+                        @php
+                            $pkgRoutes = is_array($pkg->routes_list) ? $pkg->routes_list : [];
+                            $pkgRoutesRawText = implode(', ', $pkgRoutes);
+                        @endphp
+                        <div class="p-4 space-y-2.5 {{ !$pkg->is_active ? 'bg-wukirsari-cream/50' : '' }}">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="font-extrabold text-sm text-merapiText-primary font-display min-w-0">{{ $pkg->name }}</div>
+                                <form action="{{ route('admin.packages.toggle', $pkg->id) }}" method="POST" class="shrink-0"
+                                      data-confirm-title="{{ $pkg->is_active ? 'Nonaktifkan Paket' : 'Aktifkan Paket' }}"
+                                      data-confirm-message="Ubah status paket wisata <strong class='text-merapiText-primary font-bold'>{{ $pkg->name }}</strong> menjadi <strong class='{{ $pkg->is_active ? 'text-amber-700' : 'text-emerald-700' }} font-bold'>{{ $pkg->is_active ? 'DRAFT (NONAKTIF)' : 'AKTIF' }}</strong>?"
+                                      data-confirm-type="{{ $pkg->is_active ? 'warning' : 'success' }}"
+                                      data-confirm-text="{{ $pkg->is_active ? 'Ya, Nonaktifkan' : 'Ya, Aktifkan' }}"
+                                      data-confirm-cancel="Batal">
+                                    @csrf
+                                    <button type="submit" class="min-h-10 sm:min-h-0 inline-flex items-center px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shadow-2xs {{ $pkg->is_active ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-wukirsari-sage text-merapiText-secondary border border-wukirsari-border' }}">
+                                        {{ $pkg->is_active ? 'Aktif' : 'Draft' }}
+                                    </button>
+                                </form>
+                            </div>
+                            <div class="space-y-1 text-xs text-merapiText-secondary">
+                                <div class="flex items-baseline justify-between gap-2">
+                                    <span class="text-merapiText-muted shrink-0">Tarif / Jeep:</span>
+                                    <span class="font-bold text-merapiText-primary tabular-nums">Rp {{ number_format($pkg->price_per_jeep, 0, ',', '.') }}</span>
+                                </div>
+                                <div class="flex items-baseline justify-between gap-2">
+                                    <span class="text-merapiText-muted shrink-0">Durasi:</span>
+                                    <span class="text-merapiText-primary font-medium">{{ $pkg->duration_text ?: ($pkg->duration_minutes . ' Menit') }}</span>
+                                </div>
+                                @if(count($pkgRoutes))
+                                <div class="flex items-baseline justify-between gap-2">
+                                    <span class="text-merapiText-muted shrink-0">Destinasi:</span>
+                                    <span class="text-merapiText-primary text-right min-w-0 break-words">{{ count($pkgRoutes) }} Destinasi</span>
+                                </div>
+                                @endif
+                            </div>
+                            <div class="flex items-center justify-end pt-1">
+                                <x-admin.action-group>
+                                    <x-action-button type="photo" as="a" href="{{ route('packages.show', $pkg->slug) }}" target="_blank" title="Buka Detail & Kelola Foto Paket" />
+                                    <x-action-button
+                                        type="edit"
+                                        title="Edit Paket Wisata"
+                                        data-id="{{ $pkg->id }}"
+                                        data-name="{{ $pkg->name }}"
+                                        data-slug="{{ $pkg->slug }}"
+                                        data-price="{{ $pkg->price_per_jeep }}"
+                                        data-duration="{{ $pkg->duration_minutes }}"
+                                        data-duration-text="{{ $pkg->duration_text }}"
+                                        data-category-badge="{{ $pkg->category_badge }}"
+                                        data-cover-image="{{ $pkg->cover_image }}"
+                                        data-description="{{ $pkg->description }}"
+                                        data-routes="{{ $pkgRoutesRawText }}"
+                                        onclick="handleEditPackageClick(this)" />
+                                    <form action="{{ route('admin.packages.destroy', $pkg->id) }}" method="POST" class="inline ml-2"
+                                          data-confirm-title="Hapus Paket Wisata"
+                                          data-confirm-message="Apakah Anda yakin ingin menghapus paket <strong class='text-merapiText-primary font-bold'>{{ $pkg->name }}</strong>? Paket tidak akan dapat dipesan lagi oleh wisatawan."
+                                          data-confirm-type="danger"
+                                          data-confirm-text="Ya, Hapus Paket"
+                                          data-confirm-cancel="Batal">
+                                        @csrf
+                                        @method('DELETE')
+                                        <x-action-button type="delete" as="submit" title="Hapus Paket" />
+                                    </form>
+                                </x-admin.action-group>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="py-10 px-4 text-center text-xs text-merapiText-muted">Belum ada paket wisata terdaftar.</div>
+                    @endforelse
+                </x-slot:mobile>
+
+                <x-slot:head>
+                    <tr>
+                        <th class="py-4 px-4 w-12 text-center">No</th>
+                        <th class="py-4 px-4 text-center whitespace-nowrap">Aksi</th>
+                        <th class="py-4 px-4 min-w-[260px]">Paket Wisata</th>
+                        <th class="py-4 px-4 min-w-[140px] whitespace-nowrap">Tarif / Jeep</th>
+                        <th class="py-4 px-4 min-w-[150px] whitespace-nowrap">Durasi & Destinasi</th>
+                        <th class="py-4 px-5 min-w-[280px]">Rute Kunjungan</th>
+                        <th class="py-4 px-4 text-center whitespace-nowrap">Status</th>
+                    </tr>
+                </x-slot:head>
                             @forelse($packages as $idx => $pkg)
                                 @php
                                     $routes = is_array($pkg->routes_list) ? $pkg->routes_list : [];
@@ -193,10 +263,7 @@
                                     </td>
                                 </tr>
                             @endforelse
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+            </x-admin.table>
         </main>
     </div>
 

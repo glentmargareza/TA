@@ -20,9 +20,9 @@ const STRUCTURE_JSON = path.join(AUDIT_DIR, 'structure.json');
 const STRUCTURE_BASELINE_JSON = path.join(AUDIT_DIR, 'structure-baseline.json');
 const STRUCTURE_MD = path.join(AUDIT_DIR, 'STRUCTURE.md');
 
-async function runStructureAudit(page, isMobile) {
+async function runStructureAudit(page, isMobile, prefix = '') {
     // Scroll to bottom first? No, measure initial viewport first, then scroll to bottom for sticky overlap check.
-    const data = await page.evaluate(({ isMobileView }) => {
+    const data = await page.evaluate(({ isMobileView, pagePrefix }) => {
         function getSelector(el) {
             if (!el || el.nodeType !== 1) return '';
             if (el.id) return `#${el.id}`;
@@ -511,6 +511,73 @@ async function runStructureAudit(page, isMobile) {
             if (overlaps.length >= 20) break;
         }
 
+        // 19. Mobile overflow-x containers (overflow-x: auto|scroll|hidden with scrollWidth > clientWidth)
+        // Mengecualikan wadah berlabel data-scroll="tabs" | "carousel" | "table"
+        const mobileOverflowContainers = [];
+        const dataScrollByType = { tabs: 0, carousel: 0, table: 0 };
+        let dataScrollExcludedCount = 0;
+        if (isMobileView) {
+            for (const el of allVisible) {
+                if (isIgnoredDecorative(el)) continue;
+                const st = window.getComputedStyle(el);
+                if (!['auto', 'scroll', 'hidden'].includes(st.overflowX)) continue;
+                if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2) {
+                    const ds = el.getAttribute('data-scroll');
+                    if (ds === 'tabs' || ds === 'carousel' || ds === 'table') {
+                        dataScrollExcludedCount++;
+                        dataScrollByType[ds]++;
+                        continue;
+                    }
+                    const tbl = el.matches('table') ? el : el.querySelector('table');
+                    let tableCols = null;
+                    if (tbl && isVisible(tbl)) {
+                        const ths = tbl.querySelectorAll('thead th').length;
+                        tableCols = ths || (tbl.querySelector('tbody tr')?.children.length || 0);
+                    }
+                    mobileOverflowContainers.push({
+                        selector: getSelector(el),
+                        overflowX: st.overflowX,
+                        scrollWidth: Math.round(el.scrollWidth),
+                        clientWidth: Math.round(el.clientWidth),
+                        tableCols,
+                    });
+                }
+            }
+        }
+
+        // 20. Emoji / simbol piktograf (Extended_Pictographic) pada teks terender
+        const emojiTextFindings = [];
+        const emojiRe = /\p{Extended_Pictographic}/u;
+        for (const el of allVisible) {
+            if (isIgnoredDecorative(el)) continue;
+            if (el.closest('[data-allow-emoji]')) continue;
+            if (el.children.length > 0) continue;
+            if (['SCRIPT', 'STYLE', 'OPTION', 'NOSCRIPT'].includes(el.tagName)) continue;
+            const txt = (el.innerText || el.textContent || '').trim();
+            if (!txt) continue;
+            if (emojiRe.test(txt)) {
+                emojiTextFindings.push({ selector: getSelector(el), text: txt.slice(0, 60) });
+            }
+        }
+
+        // 21. Halaman 16 (dashboard) mobile: kontrol tidak boleh melewati tepi viewport
+        const dashboardMobileOutOfBounds = [];
+        if (isMobileView && pagePrefix === '16-admin-dashboard') {
+            for (const el of document.querySelectorAll('button, a, input, select, textarea, [role="button"], [role="tab"]')) {
+                if (!isVisible(el) || isIgnoredDecorative(el)) continue;
+                if (el.closest('#adminSidebar.-translate-x-full')) continue;
+                const r = el.getBoundingClientRect();
+                if (r.left < -1 || r.right > window.innerWidth + 1) {
+                    dashboardMobileOutOfBounds.push({
+                        selector: getSelector(el),
+                        left: Math.round(r.left),
+                        right: Math.round(r.right),
+                        viewportWidth: window.innerWidth,
+                    });
+                }
+            }
+        }
+
         return {
             maxCardDepth,
             nestedCardsOver2: nestedCardsOver2.slice(0, 5),
@@ -548,8 +615,16 @@ async function runStructureAudit(page, isMobile) {
             nominalWrapsCount: nominalWraps.length,
             overlaps: overlaps.slice(0, 10),
             overlapsCount: overlaps.length,
+            mobileOverflowContainers: mobileOverflowContainers.slice(0, 15),
+            mobileOverflowCount: mobileOverflowContainers.length,
+            dataScrollExcludedCount,
+            dataScrollByType,
+            emojiTextFindings: emojiTextFindings.slice(0, 15),
+            emojiTextCount: emojiTextFindings.length,
+            dashboardMobileOutOfBounds: dashboardMobileOutOfBounds.slice(0, 15),
+            dashboardMobileOutOfBoundsCount: dashboardMobileOutOfBounds.length,
         };
-    }, { isMobileView: isMobile });
+    }, { isMobileView: isMobile, pagePrefix: prefix });
 
     // Check 12b: sticky/fixed overlapping buttons/links at bottom of page
     const stickyOverlaps = await page.evaluate(() => {
@@ -740,7 +815,7 @@ function getFindingsForBaseline(results) {
     return map;
 }
 
-function generateStructureMarkdown(results, baselineResults, isNewBaseline) {
+function generateStructureMarkdown(results, baselineResults, isNewBaseline, check17Results = [], check18Results = []) {
     const lines = [];
     lines.push('# Laporan Audit Struktur UI — Jeep Wukirsari');
     lines.push('');
@@ -845,6 +920,42 @@ function generateStructureMarkdown(results, baselineResults, isNewBaseline) {
         lines.push(`- ...dan ${detailItems.length - maxDetailLines} temuan detail lainnya (lihat \`audit/structure.json\`).`);
     }
     lines.push('');
+
+    lines.push('## Check 17: Fixed/Sticky vs Kotak QR (Halaman 06, Mobile)');
+    lines.push('| Viewport | Status | Keterangan |');
+    lines.push('| :--- | :--- | :--- |');
+    if (!check17Results.length) {
+        lines.push('| - | **TIDAK DIUJI** | Halaman 06 tidak termasuk target audit. |');
+    } else {
+        for (const c of check17Results) {
+            lines.push(`| ${c.viewport} | **${c.ok ? 'LULUS' : 'GAGAL'}** | ${c.reason} (\`${c.selector}\`) |`);
+        }
+    }
+    lines.push('');
+
+    lines.push('## Check 18: Animasi Centang & prefers-reduced-motion (Halaman 06)');
+    lines.push('| Reduced Motion | Status | Keterangan |');
+    lines.push('| :--- | :--- | :--- |');
+    if (!check18Results.length) {
+        lines.push('| - | **TIDAK DIUJI** | Halaman 06 tidak tersedia. |');
+    } else {
+        for (const c of check18Results) {
+            lines.push(`| \`${c.reducedMotion}\` | **${c.ok ? 'LULUS' : 'GAGAL'}** | ${c.reason} (\`${c.selector}\`) |`);
+        }
+    }
+    lines.push('');
+    lines.push('## Check 19-21: Mobile Overflow, Emoji Terender, Kontrol Dashboard');
+    const c19Rows = results.filter((r) => r.viewport === 'mobile' && (r.structure.mobileOverflowCount || 0) > 0);
+    const totalDataScrollExcl = results.reduce((acc, r) => acc + (r.structure.dataScrollExcludedCount || 0), 0);
+    const dsTabs = results.reduce((acc, r) => acc + (r.structure.dataScrollByType?.tabs || 0), 0);
+    const dsCarousel = results.reduce((acc, r) => acc + (r.structure.dataScrollByType?.carousel || 0), 0);
+    const dsTable = results.reduce((acc, r) => acc + (r.structure.dataScrollByType?.table || 0), 0);
+    lines.push(`- **Check 19 (Mobile overflow-x)**: ${c19Rows.length} halaman (${c19Rows.map((r) => `\`${r.prefix}\` (${r.structure.mobileOverflowCount})`).join(', ') || '0'}) | Pengecualian \`data-scroll\`: **${totalDataScrollExcl}** (tabs: ${dsTabs}, carousel: ${dsCarousel}, table: ${dsTable})`);
+    const c20Rows = results.filter((r) => (r.structure.emojiTextCount || 0) > 0);
+    lines.push(`- **Check 20 (Emoji/piktograf terender)**: ${c20Rows.length} halaman×vp (${c20Rows.slice(0, 5).map((r) => `\`${r.viewport}/${r.prefix}\`: ${r.structure.emojiTextCount}`).join(', ') || '0'})`);
+    const c21Row = results.find((r) => r.viewport === 'mobile' && r.prefix === '16-admin-dashboard');
+    lines.push(`- **Check 21 (Dashboard mobile kontrol keluar viewport)**: ${c21Row ? (c21Row.structure.dashboardMobileOutOfBoundsCount || 0) : 'TIDAK DIUJI'}`);
+    lines.push('');
     return lines.join('\n');
 }
 
@@ -906,7 +1017,7 @@ async function run() {
                         await job.beforeCapture(page);
                     }
                     await preparePage(page, job.name !== 'auth-login-error');
-                    const structure = await runStructureAudit(page, vp.isMobile);
+                    const structure = await runStructureAudit(page, vp.isMobile, job.prefix);
                     const functional = job.prefix.includes('03-') || job.prefix.includes('04-') || job.prefix.includes('05-') ? await runFunctionalChecks(page, job.prefix, vp.isMobile) : [];
                     console.log(`  [${vp.name}] ${job.prefix} (${job.url})`);
                     results.push({
@@ -924,7 +1035,125 @@ async function run() {
             for (const ctx of Object.values(contexts)) await ctx.close();
         }
 
-        // Check H1 size consistency per area (public vs admin+auth-form; home Hero excluded)
+        // Check 17: halaman 06 (mobile 360x640 & 390x844) — tidak ada elemen fixed/sticky
+        // yang kotaknya beririsan dengan kotak QR setelah halaman digulir sampai QR terlihat.
+        const check17Results = [];
+        const successJob = jobs.find((j) => j.prefix === '06-booking-success');
+        if (successJob && successJob.auth === 'guest') {
+            for (const vp of [
+                { name: 'mobile-360', width: 360, height: 640, isMobile: true, hasTouch: true },
+                { name: 'mobile-390', width: 390, height: 844, isMobile: true, hasTouch: true },
+            ]) {
+                const ctx = await browser.newContext({
+                    viewport: { width: vp.width, height: vp.height },
+                    isMobile: vp.isMobile,
+                    hasTouch: vp.hasTouch,
+                    reducedMotion: 'reduce',
+                });
+                const page = await ctx.newPage();
+                try {
+                    await page.goto(`${BASE_URL}${successJob.url}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+                    await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => { });
+                    await page.waitForTimeout(200);
+                    await preparePage(page, false);
+                    const res = await page.evaluate(async () => {
+                        const qrImg = document.querySelector('img[alt^="QR Code Tiket"]');
+                        const qr = qrImg ? (qrImg.closest('.rounded-2xl') || qrImg) : document.getElementById('qrFallback');
+                        if (!qr) return { ok: false, reason: 'kotak QR tidak ditemukan', selector: 'img[alt^="QR Code Tiket"]' };
+
+                        qr.scrollIntoView({ block: 'center', inline: 'center' });
+                        await new Promise((resolve) => setTimeout(resolve, 200));
+
+                        const qrRect = qr.getBoundingClientRect();
+                        if (qrRect.width <= 0 || qrRect.height <= 0) {
+                            return { ok: false, reason: 'kotak QR tidak terlihat setelah digulir', selector: 'img[alt^="QR Code Tiket"]' };
+                        }
+
+                        const fixedEls = Array.from(document.querySelectorAll('body *')).filter((el) => {
+                            const st = window.getComputedStyle(el);
+                            if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity) === 0) return false;
+                            return st.position === 'fixed' || st.position === 'sticky';
+                        }).map((el) => ({ el, r: el.getBoundingClientRect() }))
+                          .filter((x) => x.r.width > 0 && x.r.height > 0);
+
+                        const overlaps = [];
+                        for (const f of fixedEls) {
+                            if (f.el.contains(qr) || qr.contains(f.el)) continue;
+                            const ix = Math.max(0, Math.min(qrRect.right, f.r.right) - Math.max(qrRect.left, f.r.left));
+                            const iy = Math.max(0, Math.min(qrRect.bottom, f.r.bottom) - Math.max(qrRect.top, f.r.top));
+                            if (ix > 0 && iy > 0) {
+                                const id = f.el.id ? `#${f.el.id}` : f.el.tagName.toLowerCase();
+                                overlaps.push(`${id} (${Math.round(ix * iy)}px²)`);
+                            }
+                        }
+
+                        return {
+                            ok: overlaps.length === 0,
+                            reason: overlaps.length === 0
+                                ? 'tidak ada elemen fixed/sticky beririsan dengan kotak QR'
+                                : `beririsan dengan: ${overlaps.slice(0, 3).join(', ')}`,
+                            selector: 'img[alt^="QR Code Tiket"]',
+                        };
+                    });
+                    check17Results.push({ viewport: vp.name, ...res });
+                    console.log(`  [Check 17 ${vp.name}] ${res.ok ? 'LULUS' : 'GAGAL'} — ${res.reason}`);
+                } finally {
+                    await page.close();
+                    await ctx.close();
+                }
+            }
+        }
+
+        // Check 18: halaman 06 (booking success) — animasi centang responsif terhadap prefers-reduced-motion
+        const check18Results = [];
+        if (successJob && successJob.auth === 'guest') {
+            const desktopVp = { name: 'desktop', width: 1440, height: 900, isMobile: false, hasTouch: false };
+            
+            for (const motionPref of ['no-preference', 'reduce']) {
+                const ctx = await browser.newContext({
+                    viewport: { width: desktopVp.width, height: desktopVp.height },
+                    isMobile: desktopVp.isMobile,
+                    hasTouch: desktopVp.hasTouch,
+                    reducedMotion: motionPref,
+                });
+                const page = await ctx.newPage();
+                try {
+                    await page.goto(`${BASE_URL}${successJob.url}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+                    await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => { });
+                    await page.waitForTimeout(200);
+
+                    const res = await page.evaluate((motionPref) => {
+                        const wrapper = document.querySelector('.checkmark-wrapper');
+                        if (!wrapper) return { ok: false, reason: 'elemen .checkmark-wrapper tidak ditemukan', selector: '.checkmark-wrapper' };
+                        
+                        const st = window.getComputedStyle(wrapper);
+                        const animName = st.animationName;
+                        const hasAnim = animName && animName !== 'none';
+                        
+                        if (motionPref === 'no-preference') {
+                            return {
+                                ok: hasAnim,
+                                reason: hasAnim ? `animationName="${animName}" aktif` : 'animationName=none (animasi tidak aktif)',
+                                selector: '.checkmark-wrapper',
+                            };
+                        } else {
+                            return {
+                                ok: !hasAnim,
+                                reason: !hasAnim ? 'animationName=none (animasi dimatikan)' : `animationName="${animName}" (animasi tetap jalan, seharusnya dimatikan)`,
+                                selector: '.checkmark-wrapper',
+                            };
+                        }
+                    }, motionPref);
+                    
+                    check18Results.push({ reducedMotion: motionPref, ...res });
+                    console.log(`  [Check 18 ${motionPref}] ${res.ok ? 'LULUS' : 'GAGAL'} — ${res.reason}`);
+                } finally {
+                    await page.close();
+                    await ctx.close();
+                }
+            }
+        }
+
         const getArea = (r) => (r.prefix.includes('admin') || r.prefix.includes('auth-')) ? 'admin' : 'public';
         for (const vpName of VIEWPORTS.map((v) => v.name)) {
             for (const area of ['public', 'admin']) {
@@ -951,7 +1180,7 @@ async function run() {
         if (args.updateBaseline) {
             fs.writeFileSync(STRUCTURE_BASELINE_JSON, JSON.stringify({ generatedAt: new Date().toISOString(), results }, null, 2), 'utf8');
         }
-        const md = generateStructureMarkdown(results, baselineResults, args.updateBaseline);
+        const md = generateStructureMarkdown(results, baselineResults, args.updateBaseline, check17Results, check18Results);
         fs.writeFileSync(STRUCTURE_MD, md, 'utf8');
         console.log(`\nAudit struktur selesai! Output: audit/structure.json, audit/STRUCTURE.md (${md.split('\n').length} baris)${args.updateBaseline ? ', audit/structure-baseline.json (updated)' : ''}`);
     } finally {

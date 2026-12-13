@@ -510,7 +510,7 @@
                         </div>
                         <div class="p-2.5 rounded-lg bg-wukirsari-cream border border-wukirsari-border">
                             <span class="text-merapiText-muted block text-xs">Sesi Waktu:</span>
-                            <span class="font-bold text-merapiText-primary truncate block">
+                            <span class="font-bold text-merapiText-primary block break-words">
                                 {{ $booking->slot->slot_label }}
                             </span>
                         </div>

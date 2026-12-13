@@ -109,3 +109,13 @@
         }
     }
 </style>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('[data-scroll="tabs"]').forEach(function (nav) {
+            var active = nav.querySelector('[aria-selected="true"], [data-active-tab="true"], input:checked + span, .bg-wukirsari-primary, .bg-emerald-700, .bg-amber-600');
+            if (active && typeof active.scrollIntoView === 'function') {
+                active.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' });
+            }
+        });
+    });
+</script>

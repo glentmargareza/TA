@@ -10,7 +10,7 @@
             <span class="font-black text-sm tracking-widest font-display">JEEP WUKIRSARI</span>
         </div>
     </div>
-    <div class="flex items-center gap-1.5">
+    <div class="flex items-center gap-2 pr-1">
         <a href="{{ route('home') }}" aria-label="Lihat Website Beranda" class="btn-icon rounded-xl text-emerald-200 hover:text-white hover:bg-white/10 transition inline-flex items-center justify-center" title="Lihat Website Beranda">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
         </a>
@@ -20,7 +20,9 @@
         <a href="{{ route('admin.notifications') }}" aria-label="Notifikasi Sistem" class="btn-icon relative rounded-xl text-emerald-200 hover:text-white hover:bg-white/10 transition inline-flex items-center justify-center" title="Notifikasi Sistem">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
             @if($topbarUnreadCount > 0)
-            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+            <span class="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-600 text-white text-xs font-extrabold leading-none shadow-xs tabular-nums">
+                {{ $topbarUnreadCount > 9 ? '9+' : $topbarUnreadCount }}
+            </span>
             @endif
         </a>
     </div>
@@ -32,9 +34,9 @@
 
 <!-- Sidebar Admin: drawer di HP, sidebar tetap di desktop -->
 <aside id="adminSidebar"
-       class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] h-[100dvh] -translate-x-full transition-transform duration-300 ease-out overflow-y-auto overflow-x-hidden
-              md:sticky md:top-0 md:h-screen md:w-64 md:max-w-none md:translate-x-0 md:shrink-0 md:overflow-y-auto
-              bg-gradient-to-b from-wukirsari-primary via-wukirsari-dark to-wukirsari-dark text-white p-5 flex flex-col justify-between shadow-2xl border-r border-wukirsari-hover/80 select-none">
+       class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] h-[100dvh] -translate-x-full invisible shadow-none transition-transform duration-300 ease-out overflow-y-auto overflow-x-hidden
+              md:sticky md:top-0 md:h-screen md:w-64 md:max-w-none md:translate-x-0 md:visible md:shadow-2xl md:shrink-0 md:overflow-y-auto
+              bg-gradient-to-b from-wukirsari-primary via-wukirsari-dark to-wukirsari-dark text-white p-5 flex flex-col justify-between border-r border-wukirsari-hover/80 select-none">
 
     <!-- Tombol tutup (hanya di HP) -->
     <button id="adminMenuClose" type="button" aria-label="Tutup menu"
@@ -215,6 +217,10 @@
     function setOpen(open) {
         sidebar.classList.toggle('-translate-x-full', !open);
         sidebar.classList.toggle('translate-x-0', open);
+        sidebar.classList.toggle('invisible', !open);
+        sidebar.classList.toggle('visible', open);
+        sidebar.classList.toggle('shadow-none', !open);
+        sidebar.classList.toggle('shadow-2xl', open);
         overlay.classList.toggle('opacity-0', !open);
         overlay.classList.toggle('pointer-events-none', !open);
         overlay.classList.toggle('opacity-100', open);

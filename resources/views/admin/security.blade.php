@@ -88,7 +88,8 @@
         </div>
 
         <!-- NAVIGASI TAB MANAJEMEN KEAMANAN -->
-        <div class="bg-white p-1 sm:p-1.5 rounded-2xl border border-slate-200/90 shadow-2xs flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth">
+        <div class="relative">
+            <div data-scroll="tabs" class="bg-white p-1 sm:p-1.5 rounded-2xl border border-slate-200/90 shadow-2xs flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth pr-6">
             <button type="button" onclick="switchSecurityTab('backup')" id="tab-btn-backup"
                     class="security-tab-btn inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
                 <x-icon name="shield-check" class="w-4 h-4 shrink-0" />
@@ -112,6 +113,8 @@
                 <x-icon name="eye" class="w-4 h-4 shrink-0" />
                 <span>Security Scan</span>
             </button>
+            </div>
+            <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white via-white/80 to-transparent rounded-r-2xl md:hidden"></div>
         </div>
 
         <!-- TAB 1: BACKUP DATABASE -->

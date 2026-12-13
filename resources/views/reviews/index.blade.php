@@ -8,7 +8,7 @@
 
         <!-- Header Banner & Summary Stats -->
         <div class="bg-gradient-to-r from-wukirsari-dark via-wukirsari-primary to-wukirsari-hover text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden">
-            <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-white/5 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute right-0 bottom-0 w-40 h-40 bg-white/5 rounded-full blur-2xl pointer-events-none"></div>
 
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-8 space-y-3">
@@ -52,7 +52,8 @@
             class="rounded-3xl border-wukirsari-border bg-white shadow-xs p-4 sm:p-5 mb-0">
 
             <!-- Filter Bintang (Radio Pills) -->
-            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 w-full sm:w-auto text-xs no-scrollbar">
+            <div class="relative w-full sm:w-auto">
+                <div data-scroll="tabs" class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 pr-6 w-full sm:w-auto text-xs no-scrollbar">
                 <span class="text-xs font-bold text-merapiText-muted uppercase tracking-wider mr-1 shrink-0">Filter:</span>
                 
                 <label class="cursor-pointer shrink-0">
@@ -71,6 +72,8 @@
                     </span>
                 </label>
                 @endfor
+                </div>
+                <div class="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-white via-white/80 to-transparent sm:hidden"></div>
             </div>
 
             <!-- Dropdown Pilih Paket -->

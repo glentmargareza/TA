@@ -58,21 +58,144 @@
             </x-admin.filter-card>
 
             <!-- TABEL DATA LENGKAP BOOKING -->
-            <div class="bg-white rounded-2xl border border-wukirsari-border/80 shadow-xs overflow-hidden table-custom-container" data-table-container="true">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs min-w-[820px]">
-                        <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
-                            <tr>
-                                <th class="py-3 px-4">Kode Booking</th>
-                                <th class="py-3 px-4">Pemesan</th>
-                                <th class="py-3 px-4">Paket & Trip</th>
-                                <th class="py-3 px-4">Armada/Pax</th>
-                                <th class="py-3 px-4">Status & Sisa</th>
-                                <th class="py-3 px-4">Penugasan Driver</th>
-                                <th class="py-3 px-4 text-right whitespace-nowrap w-[184px]">Aksi Loket</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-wukirsari-border">
+            <x-admin.table class="table-custom-container" data-table-container="true" table-class="w-full text-left text-xs min-w-[820px]">
+                <x-slot:mobile>
+                    @forelse($bookings as $b)
+                    @php
+                        $assignM = $b->assignments->first();
+                        $assignDataM = [
+                            'id' => $b->id,
+                            'booking_code' => $b->booking_code,
+                            'customer_name' => $b->customer_name,
+                            'customer_notes' => $b->customer_notes ?? '',
+                            'jeep_id' => $assignM ? $assignM->jeep_id : null,
+                            'driver_id' => $assignM ? $assignM->driver_id : null,
+                        ];
+                        $detailDataM = [
+                            'id' => $b->id,
+                            'booking_code' => $b->booking_code,
+                            'customer_name' => $b->customer_name,
+                            'customer_phone' => $b->customer_phone,
+                            'customer_email' => $b->customer_email ?? '-',
+                            'package_name' => $b->package?->name ?? 'Paket Jeep',
+                            'trip_date' => $b->trip_date ? $b->trip_date->translatedFormat('d F Y') : '-',
+                            'slot_label' => ($b->slot?->start_time ?? '09:00') . ' - ' . ($b->slot?->end_time ?? '11:00') . ' WIB',
+                            'jeep_quantity' => $b->jeep_quantity,
+                            'passenger_count' => $b->passenger_count,
+                            'is_pickup' => strtolower((string)$b->arrival_type) === 'pickup',
+                            'arrival_type' => strtolower((string)$b->arrival_type) === 'pickup' ? 'Jemput di Hotel / Alamat' : 'Datang Sendiri ke Basecamp',
+                            'pickup_zone' => $b->pickupZone?->name ?? ($b->pickup_distance_km ? 'Antar-Jemput (' . number_format($b->pickup_distance_km, 1) . ' km)' : 'Layanan Antar-Jemput'),
+                            'pickup_address' => $b->pickup_address ?? '-',
+                            'payment_mode' => $b->payment_mode === 'DP' ? 'Uang Muka (DP 30%)' : 'Pembayaran Penuh (100%)',
+                            'payment_channel' => $b->payment_channel,
+                            'package_subtotal' => number_format($b->package_subtotal, 0, ',', '.'),
+                            'pickup_fee' => number_format($b->pickup_fee, 0, ',', '.'),
+                            'maps_link' => ($b->pickup_address && $b->pickup_address !== '-') ? 'https://www.google.com/maps/search/?api=1&query=' . urlencode($b->pickup_address) : null,
+                            'total_amount' => number_format($b->total_amount, 0, ',', '.'),
+                            'paid_amount' => number_format($b->paid_amount, 0, ',', '.'),
+                            'remaining_amount' => number_format($b->remaining_amount, 0, ',', '.'),
+                            'booking_status' => $b->booking_status,
+                            'created_at' => $b->created_at ? $b->created_at->translatedFormat('d M Y, H:i') . ' WIB' : '-',
+                            'jeep_name' => $assignM?->jeep?->model_name ?? 'Belum Ditugaskan',
+                            'driver_name' => $assignM?->driver?->full_name ?? 'Dialokasikan Otomatis',
+                            'customer_notes' => $b->customer_notes ?? '',
+                        ];
+                        $pendingCashM = $b->payments->where('payment_type', 'CASH')->where('payment_status', 'PENDING')->first();
+                        $cleanSlotTimeM = $b->slot ? substr((string)$b->slot->start_time, 0, 5) : '09:00';
+                        $cleanSlotNameM = $b->slot ? trim(preg_replace('/[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\x{FE00}-\x{FE0F}]/u', '', (string)$b->slot->slot_label)) : 'Sesi';
+                        $rescheduleDataM = [
+                            'id' => $b->id,
+                            'booking_code' => $b->booking_code,
+                            'customer_name' => $b->customer_name,
+                            'trip_date' => $b->trip_date ? $b->trip_date->format('Y-m-d') : '',
+                            'trip_date_label' => $b->trip_date ? $b->trip_date->translatedFormat('d F Y') : '-',
+                            'slot_id' => $b->slot_id,
+                            'slot_time' => $cleanSlotTimeM,
+                            'slot_name' => $cleanSlotNameM,
+                            'slot_label' => $cleanSlotTimeM . ' • ' . $cleanSlotNameM,
+                        ];
+                        $bStatusMap = [
+                            'FULL_PAID' => ['LUNAS', 'bg-emerald-100 text-emerald-800'],
+                            'DP_PAID' => ['DP TERBAYAR', 'bg-amber-100 text-amber-800'],
+                            'WAITING_CONFIRMATION' => ['VERIFIKASI', 'bg-blue-100 text-blue-800'],
+                            'COMPLETED' => ['SELESAI', 'bg-wukirsari-sage text-merapiText-primary'],
+                            'CANCELLED' => ['DIBATALKAN', 'bg-rose-100 text-rose-800'],
+                        ];
+                        [$bStatText, $bStatCls] = $bStatusMap[$b->booking_status] ?? ['MENUNGGU', 'bg-amber-100 text-amber-900'];
+                    @endphp
+                    <div class="p-4 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <button type="button" data-booking="{{ json_encode($detailDataM) }}" onclick="openBookingDetailModal(this)" class="min-h-10 sm:min-h-0 inline-flex items-center font-display tabular-nums tracking-wide font-bold text-sm text-merapiText-primary hover:text-emerald-700 text-left whitespace-nowrap cursor-pointer">
+                                {{ $b->booking_code }}
+                            </button>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 {{ $bStatCls }}">{{ $bStatText }}</span>
+                        </div>
+                        <div class="space-y-1 text-xs text-merapiText-secondary">
+                            <div class="flex items-baseline justify-between gap-2">
+                                <span class="text-merapiText-muted shrink-0">Pemesan:</span>
+                                <span class="font-semibold text-merapiText-primary text-right min-w-0 break-words">{{ $b->customer_name }} ({{ $b->customer_phone }})</span>
+                            </div>
+                            <div class="flex items-baseline justify-between gap-2">
+                                <span class="text-merapiText-muted shrink-0">Paket &amp; Trip:</span>
+                                <span class="text-merapiText-primary text-right min-w-0 break-words">{{ $b->package?->name ?? 'Paket' }} &bull; {{ $b->trip_date ? $b->trip_date->translatedFormat('d/m/Y') : '-' }} {{ $cleanSlotTimeM }}</span>
+                            </div>
+                            <div class="flex items-baseline justify-between gap-2">
+                                <span class="text-merapiText-muted shrink-0">Armada/Driver:</span>
+                                <span class="text-merapiText-primary text-right min-w-0 break-words">{{ $b->jeep_quantity }} Jeep ({{ $b->passenger_count }} Org) &bull; {{ $assignM?->driver?->full_name ?? 'Belum ada' }}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-end pt-1">
+                            <x-admin.action-group>
+                                @if($b->booking_status === 'PENDING' && $pendingCashM)
+                                <form action="{{ route('admin.confirm_cash', $b->id) }}" method="POST" class="inline"
+                                      data-confirm-title="Konfirmasi Pembayaran Kasir"
+                                      data-confirm-message="Konfirmasi penerimaan pembayaran kasir <strong class='text-emerald-700 font-bold'>Rp {{ number_format($pendingCashM->gross_amount, 0, ',', '.') }}</strong> untuk booking <strong class='font-bold text-emerald-800'>#{{ $b->booking_code }}</strong>?"
+                                      data-confirm-type="success" data-confirm-text="Ya, Terima Kasir" data-confirm-cancel="Batal">
+                                    @csrf
+                                    <x-action-button type="cash" as="submit" title="Terima Pembayaran Kasir" />
+                                </form>
+                                @elseif($b->booking_status === 'DP_PAID')
+                                <form action="{{ route('admin.settle', $b->id) }}" method="POST" class="inline"
+                                      data-confirm-title="Konfirmasi Pelunasan Loket"
+                                      data-confirm-message="Terima pelunasan sisa tagihan untuk booking <strong class='font-bold text-emerald-800'>#{{ $b->booking_code }}</strong> sebesar <strong class='text-emerald-700 font-bold'>Rp {{ number_format($b->remaining_amount ?? 0, 0, ',', '.') }}</strong>?"
+                                      data-confirm-type="success" data-confirm-text="Ya, Terima Pelunasan" data-confirm-cancel="Batal">
+                                    @csrf
+                                    <x-action-button type="settle" as="submit" title="Terima Pelunasan Kasir Loket" />
+                                </form>
+                                @endif
+                                @if($b->booking_status !== 'CANCELLED')
+                                <x-action-button type="assign" :data-assign="json_encode($assignDataM)" onclick="openAssignModal(this)" title="Atur Driver" />
+                                <x-action-button type="calendar" :data-reschedule="json_encode($rescheduleDataM)" onclick="openRescheduleModal(this)" title="Ganti Jadwal" />
+                                @endif
+                                <x-action-button type="view" :data-booking="json_encode($detailDataM)" onclick="openBookingDetailModal(this)" title="Lihat detail" />
+                                @if($b->booking_status !== 'CANCELLED' && $b->booking_status !== 'COMPLETED')
+                                <form action="{{ route('admin.cancel', $b->id) }}" method="POST" class="inline ml-2"
+                                      data-confirm-title="Batalkan Booking"
+                                      data-confirm-message="Apakah Anda yakin ingin membatalkan booking <strong class='font-bold text-rose-700'>#{{ $b->booking_code }}</strong>?"
+                                      data-confirm-type="danger" data-confirm-text="Ya, Batalkan Booking" data-confirm-cancel="Kembali">
+                                    @csrf
+                                    <x-action-button type="cancel" as="submit" title="Batalkan booking" />
+                                </form>
+                                @endif
+                            </x-admin.action-group>
+                        </div>
+                    </div>
+                    @empty
+                    <div class="py-10 px-4 text-center text-xs text-merapiText-muted">Tidak ada transaksi ditemukan.</div>
+                    @endforelse
+                </x-slot:mobile>
+
+                <x-slot:head>
+                    <tr>
+                        <th class="py-3 px-4">Kode Booking</th>
+                        <th class="py-3 px-4">Pemesan</th>
+                        <th class="py-3 px-4">Paket &amp; Trip</th>
+                        <th class="py-3 px-4">Armada/Pax</th>
+                        <th class="py-3 px-4">Status &amp; Sisa</th>
+                        <th class="py-3 px-4">Penugasan Driver</th>
+                        <th class="py-3 px-4 text-right whitespace-nowrap w-[184px]">Aksi Loket</th>
+                    </tr>
+                </x-slot:head>
                             @forelse($bookings as $b)
                             @php
                                 $assign = $b->assignments->first();
@@ -324,16 +447,13 @@
                                 </td>
                             </tr>
                             @endforelse
-                        </tbody>
-                    </table>
-                </div>
 
                 @if($bookings instanceof \Illuminate\Pagination\LengthAwarePaginator && $bookings->hasPages())
-                <div class="p-4 border-t border-wukirsari-border bg-wukirsari-cream/50">
+                <x-slot:footer>
                     {{ $bookings->links() }}
-                </div>
+                </x-slot:footer>
                 @endif
-            </div>
+            </x-admin.table>
 
             <!-- MODAL DETAIL LENGKAP INFORMASI PEMESAN (CLEAN MINIMALIST SHEET) -->
             <div id="modalBookingDetail" onclick="if(event.target === this) closeBookingDetailModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 hidden transition-opacity duration-200">
@@ -440,7 +560,7 @@
                             <div id="detail_basecamp_container" class="hidden p-3.5 bg-wukirsari-cream rounded-xl border border-wukirsari-border text-xs space-y-1">
                                 <div class="flex items-center justify-between">
                                     <span class="font-bold text-merapiText-primary">Datang Sendiri ke Basecamp Paguyuban</span>
-                                    <a href="https://maps.google.com/?q=Basecamp+Jeep+Wukirsari+Adventure+Cangkringan+Sleman" target="_blank" rel="noopener noreferrer" class="font-semibold text-emerald-700 hover:text-emerald-900 text-xs hover:underline">
+                                    <a href="https://maps.google.com/?q=Basecamp+Jeep+Wukirsari+Adventure+Cangkringan+Sleman" target="_blank" rel="noopener noreferrer" class="min-h-10 sm:min-h-0 inline-flex items-center font-semibold text-emerald-700 hover:text-emerald-900 text-xs hover:underline">
                                         <span class="inline-flex items-center gap-1">Buka Rute Basecamp <x-icon name="arrow-right" class="w-3 h-3 shrink-0" /></span>
                                     </a>
                                 </div>

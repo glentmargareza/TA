@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T04:56:39.665Z",
+  "generatedAt": "2026-12-13T14:14:02.488Z",
   "results": [
     {
       "prefix": "01-home",
@@ -122,6 +122,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -301,6 +313,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [
           "Lihat Paket Lainnya di Be"
         ],
@@ -483,6 +507,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [
           "Lihat Paket Lainnya di Be"
         ],
@@ -500,14 +536,18 @@
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
-        "primaryMainInitialCount": 0,
+        "primaryMainInitialCount": 1,
         "primaryMainTotalCount": 2,
         "primaryNavCount": 1,
-        "primaryMainInitial": [],
+        "primaryMainInitial": [
+          {
+            "selector": "#submit",
+            "text": "Lanjut ke Pembayaran"
+          }
+        ],
         "maxWidths": [
           "1280px",
-          "768px",
-          "1296px"
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 3,
@@ -596,6 +636,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -615,7 +667,7 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-14 title=\"Jadwal Tanggal: Senin, 14 Desember 2026\" sessions=4 sum=\"Senin, 14 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "reason": "date=2026-12-14 title=\"Jadwal Tanggal: Senin, 14 Desember 2026\" sessions=4 sum=\"Senin, 14 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
           "selector": "#calGrid button[data-date=\"2026-12-14\"]"
         },
         {
@@ -653,8 +705,7 @@
         ],
         "maxWidths": [
           "1280px",
-          "768px",
-          "1296px"
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 3,
@@ -743,6 +794,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -762,7 +825,7 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-14 title=\"Jadwal Tanggal: Senin, 14 Desember 2026\" sessions=4 sum=\"Senin, 14 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "reason": "date=2026-12-14 title=\"Jadwal Tanggal: Senin, 14 Desember 2026\" sessions=4 sum=\"Senin, 14 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
           "selector": "#calGrid button[data-date=\"2026-12-14\"]"
         },
         {
@@ -783,38 +846,57 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-YQPX2Q/payment",
+      "url": "/booking/WKR-1EZFFA/payment",
       "viewport": "desktop",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
         "primaryMainInitialCount": 0,
-        "primaryMainTotalCount": 0,
+        "primaryMainTotalCount": 2,
         "primaryNavCount": 1,
         "primaryMainInitial": [],
         "maxWidths": [
           "1280px",
-          "768px"
+          "768px",
+          "448px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 2,
+        "btnVariantCount": 4,
         "btnVariants": [
           {
             "key": "40px|9999px|14px|600",
-            "count": 3,
+            "count": 10,
             "types": [
+              "button",
               "a"
             ],
-            "sample": "a.btn-icon.rounded-full"
+            "sample": "button.btn-icon.rounded-full"
           },
           {
             "key": "36px|9999px|14px|600",
-            "count": 2,
+            "count": 5,
             "types": [
-              "a"
+              "a",
+              "button"
             ],
             "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "52px|9999px|16px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#submit"
+          },
+          {
+            "key": "40px|8px|14px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "button.btn-icon.rounded-lg"
           }
         ],
         "chipTabVariantCount": 0,
@@ -825,16 +907,9 @@
           "pill/full",
           "16px",
           "24px",
-          "8px",
-          "4px"
+          "8px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "4px",
-            "count": 1,
-            "sample": "span.font-mono.font-extrabold"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [],
@@ -843,18 +918,33 @@
         "danglingSepsCount": 0,
         "dangerPairs": [],
         "dangerPairsCount": 0,
-        "orphanGrids": [],
-        "orphanGridsCount": 0,
+        "orphanGrids": [
+          {
+            "selector": "#pkgs",
+            "items": 5,
+            "cols": 3,
+            "lastRow": 2
+          },
+          {
+            "selector": "#calGrid",
+            "items": 33,
+            "cols": 7,
+            "lastRow": 5
+          }
+        ],
+        "orphanGridsCount": 2,
         "headingSizes": {
           "h1": [
             "36px"
           ],
           "h2": [
-            "16px",
+            "18px",
             "14px"
           ],
           "h3": [
-            "14px"
+            "16px",
+            "14px",
+            "18px"
           ]
         },
         "stickyLarge": [],
@@ -866,14 +956,26 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
       "functional": [
         {
           "name": "05. Tepat satu metode terpilih awal",
-          "ok": true,
-          "reason": "awal terpilih=1",
+          "ok": false,
+          "reason": "awal terpilih=0",
           "selector": "#tabBtnBri,#tabBtnDana,#tabBtnCash"
         },
         {
@@ -902,18 +1004,18 @@
           "1280px",
           "576px",
           "768px",
-          "384px"
+          "260px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 3,
+        "btnVariantCount": 4,
         "btnVariants": [
           {
             "key": "40px|9999px|14px|600",
-            "count": 4,
+            "count": 3,
             "types": [
               "a"
             ],
-            "sample": "a.inline-flex.items-center"
+            "sample": "a.btn-icon.rounded-full"
           },
           {
             "key": "36px|9999px|14px|600",
@@ -924,13 +1026,20 @@
             "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "42px|9999px|14px|600",
-            "count": 2,
+            "key": "48px|9999px|16px|600",
+            "count": 1,
             "types": [
-              "button",
-              "a"
+              "button"
             ],
             "sample": "button.inline-flex.items-center"
+          },
+          {
+            "key": "50px|9999px|16px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.inline-flex.items-center"
           }
         ],
         "chipTabVariantCount": 0,
@@ -954,7 +1063,7 @@
         "orphanGrids": [
           {
             "selector": "div.grid.grid-cols-1",
-            "items": 7,
+            "items": 5,
             "cols": 2,
             "lastRow": 1
           }
@@ -978,6 +1087,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -1007,7 +1128,7 @@
           "512px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 4,
+        "btnVariantCount": 3,
         "btnVariants": [
           {
             "key": "40px|9999px|14px|600",
@@ -1027,14 +1148,6 @@
           },
           {
             "key": "36px|9999px|12px|700",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.min-h-10.inline-flex"
-          },
-          {
-            "key": "30px|9999px|12px|600",
             "count": 1,
             "types": [
               "a"
@@ -1079,6 +1192,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -1181,6 +1306,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -1266,6 +1403,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -1351,6 +1500,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -1446,6 +1607,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -1590,6 +1763,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -1685,6 +1870,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -1876,7 +2073,7 @@
           },
           {
             "a": "span.text-xs.text-xs",
-            "aText": "1 minggu yang lalu",
+            "aText": "2 minggu yang lalu",
             "b": "p.text-xs.text-merapiText-secondary",
             "bText": "\"Pengalaman yang luar bia",
             "area": 1141
@@ -1897,6 +2094,18 @@
           }
         ],
         "overlapsCount": 6,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -1994,13 +2203,25 @@
         "overlaps": [
           {
             "a": "span",
-            "aText": "14 Des 2026",
+            "aText": "15 Des 2026",
             "b": "span.text-merapiText-secondary.font-medium",
             "bText": "(Sunrise Tour (04:30 WIB)",
             "area": 1467
           }
         ],
         "overlapsCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -2050,12 +2271,12 @@
             "sample": "a.flex.items-center"
           },
           {
-            "key": "28px|9999px|12px|700",
+            "key": "30px|9999px|12px|700",
             "count": 1,
             "types": [
               "a"
             ],
-            "sample": "a.min-h-10.inline-flex"
+            "sample": "a.hidden.min-h-10"
           }
         ],
         "chipTabVariantCount": 4,
@@ -2077,7 +2298,7 @@
             "sample": "#btnMetricBookings"
           },
           {
-            "key": "26px|12px|14px|600",
+            "key": "40px|12px|14px|600",
             "count": 1,
             "types": [
               "role=tab"
@@ -2085,7 +2306,7 @@
             "sample": "#btnTypeLine"
           },
           {
-            "key": "26px|12px|14px|600",
+            "key": "40px|12px|14px|600",
             "count": 1,
             "types": [
               "role=tab"
@@ -2098,7 +2319,8 @@
           "16px",
           "12px",
           "pill/full",
-          "8px"
+          "8px",
+          "24px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
@@ -2125,7 +2347,8 @@
             "30px"
           ],
           "h2": [
-            "14px"
+            "14px",
+            "16px"
           ]
         },
         "stickyLarge": [],
@@ -2137,6 +2360,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -2169,7 +2404,7 @@
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 40,
+            "count": 19,
             "types": [
               "button"
             ],
@@ -2288,6 +2523,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -2321,7 +2568,7 @@
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 41,
+            "count": 20,
             "types": [
               "button"
             ],
@@ -2514,7 +2761,7 @@
           },
           {
             "a": "span.text-merapiText-secondary.text-xs",
-            "aText": "13/12/2026 • 08:00 WIB",
+            "aText": "13/12/2026 • 13:30 WIB",
             "b": "span.text-merapiText-muted.font-medium",
             "bText": "Armada & Kapasitas",
             "area": 513
@@ -2542,6 +2789,18 @@
           }
         ],
         "overlapsCount": 20,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -2557,15 +2816,10 @@
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
-        "primaryMainInitialCount": 1,
+        "primaryMainInitialCount": 0,
         "primaryMainTotalCount": 1,
         "primaryNavCount": 0,
-        "primaryMainInitial": [
-          {
-            "selector": "button.btn-sm.flex-1",
-            "text": "Filter"
-          }
-        ],
+        "primaryMainInitial": [],
         "maxWidths": [
           "190px",
           "512px"
@@ -2575,7 +2829,7 @@
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 41,
+            "count": 20,
             "types": [
               "button"
             ],
@@ -2693,77 +2947,75 @@
         "nominalWrapsCount": 0,
         "overlaps": [
           {
-            "a": "th.py-3.px-4",
-            "aText": "PEMESAN",
+            "a": "span.font-semibold.text-merapiText-primary",
+            "aText": "Short Trip",
             "b": "h2.font-bold.text-merapiText-primary",
             "bText": "Atur / Ganti Driver Paguy",
-            "area": 156
-          },
-          {
-            "a": "th.py-3.px-4",
-            "aText": "PEMESAN",
-            "b": "p.text-xs.text-merapiText-secondary",
-            "bText": "Sistem otomatis menugaska",
-            "area": 232
-          },
-          {
-            "a": "th.py-3.px-4",
-            "aText": "PAKET & TRIP",
-            "b": "h2.font-bold.text-merapiText-primary",
-            "bText": "Atur / Ganti Driver Paguy",
-            "area": 3610
-          },
-          {
-            "a": "th.py-3.px-4",
-            "aText": "PAKET & TRIP",
-            "b": "p.text-xs.text-merapiText-secondary",
-            "bText": "Sistem otomatis menugaska",
-            "area": 5373
-          },
-          {
-            "a": "th.py-3.px-4",
-            "aText": "ARMADA/PAX",
-            "b": "h2.font-bold.text-merapiText-primary",
-            "bText": "Atur / Ganti Driver Paguy",
-            "area": 2589
-          },
-          {
-            "a": "th.py-3.px-4",
-            "aText": "ARMADA/PAX",
-            "b": "p.text-xs.text-merapiText-secondary",
-            "bText": "Sistem otomatis menugaska",
-            "area": 3853
-          },
-          {
-            "a": "th.py-3.px-4",
-            "aText": "STATUS & SISA",
-            "b": "h2.font-bold.text-merapiText-primary",
-            "bText": "Atur / Ganti Driver Paguy",
-            "area": 1899
-          },
-          {
-            "a": "th.py-3.px-4",
-            "aText": "STATUS & SISA",
-            "b": "p.text-xs.text-merapiText-secondary",
-            "bText": "Sistem otomatis menugaska",
-            "area": 2827
+            "area": 747
           },
           {
             "a": "span.font-semibold.text-merapiText-primary",
             "aText": "Short Trip",
-            "b": "#assign_booking_title",
-            "bText": "#WKR-YQPX2Q - asdasd",
-            "area": 684
+            "b": "p.text-xs.text-merapiText-secondary",
+            "bText": "Sistem otomatis menugaska",
+            "area": 1427
+          },
+          {
+            "a": "span.text-merapiText-secondary.text-xs",
+            "aText": "14/12/2026 • 08:00 WIB",
+            "b": "p.text-xs.text-merapiText-secondary",
+            "bText": "Sistem otomatis menugaska",
+            "area": 2174
+          },
+          {
+            "a": "span.font-medium.text-merapiText-primary",
+            "aText": "1 Jeep (4 Org)",
+            "b": "p.text-xs.text-merapiText-secondary",
+            "bText": "Sistem otomatis menugaska",
+            "area": 1176
+          },
+          {
+            "a": "span.inline-flex.items-center",
+            "aText": "DIBATALKAN",
+            "b": "p.text-xs.text-merapiText-secondary",
+            "bText": "Sistem otomatis menugaska",
+            "area": 1447
           },
           {
             "a": "span.font-semibold.text-merapiText-primary",
             "aText": "Short Trip",
             "b": "#assign_request_text",
             "bText": "Tidak ada catatan atau pe",
-            "area": 1970
+            "area": 612
+          },
+          {
+            "a": "span.text-merapiText-secondary.text-xs",
+            "aText": "07/12/2026 • 04:30 WIB",
+            "b": "span.text-xs.text-merapiText-muted",
+            "bText": "*Jika pemesan me-request ",
+            "area": 612
+          },
+          {
+            "a": "span.font-semibold.text-merapiText-primary",
+            "aText": "Medium Trip (B)",
+            "b": "button.btn-sm.px-4",
+            "bText": "Batal",
+            "area": 98
           }
         ],
-        "overlapsCount": 18,
+        "overlapsCount": 8,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -2789,15 +3041,14 @@
           }
         ],
         "maxWidths": [
-          "190px",
-          "448px"
+          "190px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 8,
+        "btnVariantCount": 6,
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 40,
+            "count": 19,
             "types": [
               "button"
             ],
@@ -2822,7 +3073,7 @@
           },
           {
             "key": "36px|12px|14px|600",
-            "count": 3,
+            "count": 2,
             "types": [
               "button",
               "a"
@@ -2844,27 +3095,20 @@
               "a"
             ],
             "sample": "a.flex.items-center"
-          },
-          {
-            "key": "32px|9999px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.absolute.top-4"
-          },
-          {
-            "key": "40px|12px|14px|700",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnConfirmSubmit"
           }
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
         "rareBtnVariants": [
+          {
+            "key": "36px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.btn-sm.flex-1"
+          },
           {
             "key": "36px|0px|14px|600",
             "count": 2,
@@ -2880,22 +3124,6 @@
               "a"
             ],
             "sample": "a.flex.items-center"
-          },
-          {
-            "key": "32px|9999px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.absolute.top-4"
-          },
-          {
-            "key": "40px|12px|14px|700",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnConfirmSubmit"
           }
         ],
         "radiusUsed": [
@@ -2928,98 +3156,31 @@
         "headingSizes": {
           "h1": [
             "30px"
-          ],
-          "h2": [
-            "20px"
           ]
         },
-        "stickyLarge": [
-          {
-            "selector": "#globalCustomConfirmModal",
-            "heightPct": 100
-          }
-        ],
+        "stickyLarge": [],
         "headingDuplicates": [],
         "headingDuplicatesCount": 0,
         "labelValueDuplicates": [],
         "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
-        "overlaps": [
-          {
-            "a": "span.text-merapiText-secondary.text-xs",
-            "aText": "13/12/2026 • 08:00 WIB",
-            "b": "#confirmModalTitle",
-            "bText": "Batalkan Booking",
-            "area": 1988
-          },
-          {
-            "a": "span.font-medium.text-merapiText-primary",
-            "aText": "1 Jeep (4 Org)",
-            "b": "#confirmModalTitle",
-            "bText": "Batalkan Booking",
-            "area": 706
-          },
-          {
-            "a": "span.inline-flex.items-center",
-            "aText": "DIBATALKAN",
-            "b": "#confirmModalTitle",
-            "bText": "Batalkan Booking",
-            "area": 1140
-          },
-          {
-            "a": "span.font-semibold.text-merapiText-primary",
-            "aText": "Short Trip",
-            "b": "strong.font-bold.text-rose-700",
-            "bText": "#WKR-YQPX2Q",
-            "area": 1632
-          },
-          {
-            "a": "span.text-merapiText-secondary.text-xs",
-            "aText": "31/12/2026 • 08:00 WIB",
-            "b": "strong.font-bold.text-rose-700",
-            "bText": "#WKR-YQPX2Q",
-            "area": 510
-          },
-          {
-            "a": "span.font-medium.text-merapiText-primary",
-            "aText": "1 Jeep (4 Org)",
-            "b": "strong.font-bold.text-rose-700",
-            "bText": "#WKR-YQPX2Q",
-            "area": 1098
-          },
-          {
-            "a": "span.font-medium.text-merapiText-primary",
-            "aText": "1 Jeep (4 Org)",
-            "b": "strong.text-merapiText-primary",
-            "bText": "asdasd",
-            "area": 664
-          },
-          {
-            "a": "span.inline-flex.items-center",
-            "aText": "MENUNGGU BAYAR",
-            "b": "strong.font-bold.text-rose-700",
-            "bText": "#WKR-YQPX2Q",
-            "area": 2280
-          },
-          {
-            "a": "span.font-semibold.text-merapiText-primary",
-            "aText": "Short Trip",
-            "b": "#btnConfirmCancel",
-            "bText": "Kembali",
-            "area": 1615
-          },
-          {
-            "a": "span.text-merapiText-secondary.text-xs",
-            "aText": "13/12/2026 • 08:00 WIB",
-            "b": "#btnConfirmCancel",
-            "bText": "Kembali",
-            "area": 1988
-          }
-        ],
-        "overlapsCount": 14,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
-        "stickyCount": 1
+        "stickyCount": 0
       },
       "functional": [],
       "h1Mismatch": false
@@ -3201,6 +3362,18 @@
         "nominalWrapsCount": 1,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -3210,7 +3383,7 @@
     {
       "prefix": "22-admin-ticket-scan",
       "name": "admin-ticket-scan",
-      "url": "/admin/scan/WKR-DM107",
+      "url": "/admin/scan/WKR-DM109",
       "viewport": "desktop",
       "structure": {
         "maxCardDepth": 1,
@@ -3353,10 +3526,37 @@
         "headingDuplicatesCount": 0,
         "labelValueDuplicates": [],
         "labelValueDuplicatesCount": 0,
-        "nominalWraps": [],
-        "nominalWrapsCount": 0,
-        "overlaps": [],
-        "overlapsCount": 0,
+        "nominalWraps": [
+          {
+            "type": "nominal",
+            "selector": "strong",
+            "text": "Rp 910.000",
+            "lines": 2
+          }
+        ],
+        "nominalWrapsCount": 1,
+        "overlaps": [
+          {
+            "a": "strong",
+            "aText": "Rp 390.000",
+            "b": "strong",
+            "bText": "Rp 910.000",
+            "area": 1068
+          }
+        ],
+        "overlapsCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -3490,6 +3690,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -3502,7 +3714,7 @@
       "url": "/admin/paket",
       "viewport": "desktop",
       "structure": {
-        "maxCardDepth": 1,
+        "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
         "primaryMainInitialCount": 0,
@@ -3628,6 +3840,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -3640,7 +3864,7 @@
       "url": "/admin/jadwal",
       "viewport": "desktop",
       "structure": {
-        "maxCardDepth": 1,
+        "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
         "primaryMainInitialCount": 0,
@@ -3757,6 +3981,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -3877,6 +4113,18 @@
         "nominalWrapsCount": 2,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -3978,14 +4226,9 @@
             "type": "row-height",
             "selector": "tr.transition-colors",
             "detail": "78px vs median 62px"
-          },
-          {
-            "type": "row-height",
-            "selector": "tr.transition-colors",
-            "detail": "79px vs median 62px"
           }
         ],
-        "tableIssuesCount": 3,
+        "tableIssuesCount": 2,
         "navIssues": [
           {
             "selector": "a.flex.flex-col",
@@ -4020,6 +4263,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -4197,6 +4452,24 @@
           {
             "type": "nominal",
             "selector": "td.py-3.px-4",
+            "text": "Rp 550.000",
+            "lines": 2
+          },
+          {
+            "type": "nominal",
+            "selector": "td.py-3.px-4",
+            "text": "Rp 451.000",
+            "lines": 2
+          },
+          {
+            "type": "nominal",
+            "selector": "td.py-3.px-4",
+            "text": "Rp 99.000",
+            "lines": 2
+          },
+          {
+            "type": "nominal",
+            "selector": "td.py-3.px-4",
             "text": "Rp 450.000",
             "lines": 2
           },
@@ -4235,29 +4508,23 @@
             "selector": "td.py-3.px-4",
             "text": "Rp 650.000",
             "lines": 2
-          },
-          {
-            "type": "nominal",
-            "selector": "td.py-3.px-4",
-            "text": "Rp 533.000",
-            "lines": 2
-          },
-          {
-            "type": "nominal",
-            "selector": "td.py-3.px-4",
-            "text": "Rp 117.000",
-            "lines": 2
-          },
-          {
-            "type": "nominal",
-            "selector": "td.py-3.px-4",
-            "text": "Rp 550.000",
-            "lines": 2
           }
         ],
-        "nominalWrapsCount": 45,
+        "nominalWrapsCount": 48,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -4270,7 +4537,7 @@
       "url": "/admin/ulasan",
       "viewport": "desktop",
       "structure": {
-        "maxCardDepth": 1,
+        "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
         "primaryMainInitialCount": 1,
@@ -4278,7 +4545,7 @@
         "primaryNavCount": 0,
         "primaryMainInitial": [
           {
-            "selector": "button.py-2.px-4",
+            "selector": "button.btn-sm.px-4",
             "text": "Cari"
           }
         ],
@@ -4312,12 +4579,12 @@
             "sample": "a.flex.items-center"
           },
           {
-            "key": "36px|8px|12px|700",
+            "key": "36px|8px|14px|600",
             "count": 1,
             "types": [
               "button"
             ],
-            "sample": "button.py-2.px-4"
+            "sample": "button.btn-sm.px-4"
           }
         ],
         "chipTabVariantCount": 0,
@@ -4367,6 +4634,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -4390,7 +4669,7 @@
           "960px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 7,
         "btnVariants": [
           {
             "key": "44px|12px|12px|600",
@@ -4403,7 +4682,7 @@
           },
           {
             "key": "22px|8px|12px|600",
-            "count": 11,
+            "count": 12,
             "types": [
               "a"
             ],
@@ -4432,6 +4711,22 @@
               "button"
             ],
             "sample": "#tabScrollRightBtn"
+          },
+          {
+            "key": "36px|0px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.min-w-10"
+          },
+          {
+            "key": "36px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.min-w-10"
           }
         ],
         "chipTabVariantCount": 2,
@@ -4477,6 +4772,22 @@
               "button"
             ],
             "sample": "#tabScrollRightBtn"
+          },
+          {
+            "key": "36px|0px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.min-w-10"
+          },
+          {
+            "key": "36px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.min-w-10"
           }
         ],
         "radiusUsed": [
@@ -4516,6 +4827,14 @@
         "stickyLarge": [],
         "headingDuplicates": [
           {
+            "text": "Menunggu Bayar Tunai di Loket Kasir",
+            "count": 2,
+            "selectors": [
+              "h2.notification-title.text-sm",
+              "h2.notification-title.text-sm"
+            ]
+          },
+          {
             "text": "Penambahan Armada & Driver",
             "count": 2,
             "selectors": [
@@ -4525,22 +4844,33 @@
           },
           {
             "text": "Alokasi Otomatis Driver & Armada",
-            "count": 4,
+            "count": 3,
             "selectors": [
-              "h2.notification-title.text-sm",
               "h2.notification-title.text-sm",
               "h2.notification-title.text-sm",
               "h2.notification-title.text-sm"
             ]
           }
         ],
-        "headingDuplicatesCount": 2,
+        "headingDuplicatesCount": 3,
         "labelValueDuplicates": [],
         "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -4671,6 +5001,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -4798,6 +5140,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -4930,6 +5284,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -5060,6 +5426,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -5187,6 +5565,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -5322,6 +5712,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 1,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 1,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -5526,6 +5928,18 @@
           }
         ],
         "overlapsCount": 3,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -5709,6 +6123,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -5735,8 +6161,7 @@
         ],
         "maxWidths": [
           "1280px",
-          "768px",
-          "351px"
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 6,
@@ -5875,10 +6300,20 @@
           }
         ],
         "overlapsCount": 1,
-        "stickyOverlaps": [
-          "Pusat Bantuan"
-        ],
-        "stickyCount": 1
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
+        "stickyOverlaps": [],
+        "stickyCount": 0
       },
       "functional": [
         {
@@ -5896,7 +6331,7 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-14 title=\"Jadwal Tanggal: Senin, 14 Desember 2026\" sessions=4 sum=\"Senin, 14 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "reason": "date=2026-12-14 title=\"Jadwal Tanggal: Senin, 14 Desember 2026\" sessions=4 sum=\"Senin, 14 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
           "selector": "#calGrid button[data-date=\"2026-12-14\"]"
         },
         {
@@ -5934,8 +6369,7 @@
         ],
         "maxWidths": [
           "1280px",
-          "768px",
-          "351px"
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 6,
@@ -6066,39 +6500,42 @@
         "nominalWrapsCount": 0,
         "overlaps": [
           {
-            "a": "span.text-[14px].font-normal",
-            "aText": "Total Biaya Reservasi",
+            "a": "p.text-[13px].text-merapiText-secondary",
+            "aText": "Belum termasuk biaya laya",
             "b": "span.block.text-xs",
             "bText": "TOTAL TAGIHAN",
-            "area": 1057
-          },
-          {
-            "a": "#vTotal",
-            "aText": "Rp 1.100.000",
-            "b": "a.px-5.py-3",
-            "bText": "Rincian Pembayaran",
-            "area": 1067
+            "area": 994
           },
           {
             "a": "p.text-[13px].text-merapiText-secondary",
             "aText": "Belum termasuk biaya laya",
             "b": "#mTotal",
             "bText": "Rp 1.100.000",
-            "area": 1815
+            "area": 2097
           },
           {
             "a": "p.text-[13px].text-merapiText-secondary",
             "aText": "Belum termasuk biaya laya",
             "b": "a.px-5.py-3",
             "bText": "Rincian Pembayaran",
-            "area": 2946
+            "area": 5201
           }
         ],
-        "overlapsCount": 4,
-        "stickyOverlaps": [
-          "Pusat Bantuan"
-        ],
-        "stickyCount": 1
+        "overlapsCount": 3,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
+        "stickyOverlaps": [],
+        "stickyCount": 0
       },
       "functional": [
         {
@@ -6116,7 +6553,7 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-14 title=\"Jadwal Tanggal: Senin, 14 Desember 2026\" sessions=4 sum=\"Senin, 14 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "reason": "date=2026-12-14 title=\"Jadwal Tanggal: Senin, 14 Desember 2026\" sessions=4 sum=\"Senin, 14 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
           "selector": "#calGrid button[data-date=\"2026-12-14\"]"
         },
         {
@@ -6137,14 +6574,14 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-YQPX2Q/payment",
+      "url": "/booking/WKR-1EZFFA/payment",
       "viewport": "mobile",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
         "primaryMainInitialCount": 0,
-        "primaryMainTotalCount": 0,
+        "primaryMainTotalCount": 1,
         "primaryNavCount": 1,
         "primaryMainInitial": [],
         "maxWidths": [
@@ -6152,7 +6589,7 @@
           "768px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 3,
+        "btnVariantCount": 4,
         "btnVariants": [
           {
             "key": "40px|9999px|14px|600",
@@ -6177,6 +6614,14 @@
               "button"
             ],
             "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "72px|9999px|14px|700",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnGenerateBriVa"
           }
         ],
         "chipTabVariantCount": 0,
@@ -6187,16 +6632,9 @@
           "pill/full",
           "16px",
           "24px",
-          "8px",
-          "4px"
+          "8px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "4px",
-            "count": 1,
-            "sample": "span.font-mono.font-extrabold"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [],
@@ -6228,6 +6666,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -6261,15 +6711,14 @@
         "primaryNavCount": 1,
         "primaryMainInitial": [
           {
-            "selector": "a.flex-[1.5].min-h-[44px]",
-            "text": "WhatsApp"
+            "selector": "button.w-full.min-h-[48px]",
+            "text": "Simpan E-Ticket (PNG)"
           }
         ],
         "maxWidths": [
           "1280px",
           "576px",
-          "768px",
-          "384px"
+          "260px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 5,
@@ -6283,13 +6732,13 @@
             "sample": "a.btn-icon.rounded-full"
           },
           {
-            "key": "44px|9999px|12px|600",
+            "key": "48px|9999px|14px|600",
             "count": 2,
             "types": [
               "button",
               "a"
             ],
-            "sample": "#btnSaveMobile"
+            "sample": "button.w-full.min-h-[48px]"
           },
           {
             "key": "44px|9999px|14px|600",
@@ -6308,25 +6757,25 @@
             "sample": "#btnMobileMenuToggle"
           },
           {
-            "key": "44px|9999px|12px|700",
+            "key": "44px|0px|14px|600",
             "count": 1,
             "types": [
               "a"
             ],
-            "sample": "a.flex-[1.5].min-h-[44px]"
+            "sample": "a.inline-flex.items-center"
           }
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
         "rareBtnVariants": [
           {
-            "key": "44px|9999px|12px|600",
+            "key": "48px|9999px|14px|600",
             "count": 2,
             "types": [
               "button",
               "a"
             ],
-            "sample": "#btnSaveMobile"
+            "sample": "button.w-full.min-h-[48px]"
           },
           {
             "key": "44px|9999px|14px|600",
@@ -6345,19 +6794,19 @@
             "sample": "#btnMobileMenuToggle"
           },
           {
-            "key": "44px|9999px|12px|700",
+            "key": "44px|0px|14px|600",
             "count": 1,
             "types": [
               "a"
             ],
-            "sample": "a.flex-[1.5].min-h-[44px]"
+            "sample": "a.inline-flex.items-center"
           }
         ],
         "radiusUsed": [
           "12px",
           "pill/full",
-          "16px",
-          "24px"
+          "24px",
+          "16px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
@@ -6388,6 +6837,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -6417,7 +6878,7 @@
           "512px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 4,
         "btnVariants": [
           {
             "key": "40px|9999px|14px|600",
@@ -6450,52 +6911,11 @@
               "a"
             ],
             "sample": "a.min-h-10.inline-flex"
-          },
-          {
-            "key": "40px|9999px|12px|600",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.min-h-10.inline-flex"
           }
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
-        "rareBtnVariants": [
-          {
-            "key": "44px|9999px|14px|600",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.btn-sm.inline-flex"
-          },
-          {
-            "key": "40px|12px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnMobileMenuToggle"
-          },
-          {
-            "key": "40px|9999px|12px|700",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.min-h-10.inline-flex"
-          },
-          {
-            "key": "40px|9999px|12px|600",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.min-h-10.inline-flex"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
@@ -6530,6 +6950,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -6634,6 +7066,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 1,
+        "dataScrollByType": {
+          "tabs": 1,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -6727,6 +7171,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -6820,6 +7276,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -6916,6 +7384,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -7072,6 +7552,18 @@
           }
         ],
         "overlapsCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [
           "Beranda",
           "Paket Wisata",
@@ -7179,6 +7671,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -7377,7 +7881,7 @@
           },
           {
             "a": "span.text-xs.text-xs",
-            "aText": "1 minggu yang lalu",
+            "aText": "2 minggu yang lalu",
             "b": "p.text-xs.text-merapiText-secondary",
             "bText": "\"Pengalaman yang luar bia",
             "area": 1644
@@ -7412,6 +7916,18 @@
           }
         ],
         "overlapsCount": 12,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -7507,6 +8023,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -7528,48 +8056,15 @@
         "primaryMainInitial": [],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 1,
         "btnVariants": [
           {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
-          },
-          {
             "key": "40px|12px|14px|600",
-            "count": 7,
+            "count": 6,
             "types": [
               "button"
             ],
             "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          },
-          {
-            "key": "40px|9999px|12px|700",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.min-h-10.inline-flex"
           }
         ],
         "chipTabVariantCount": 4,
@@ -7607,52 +8102,18 @@
             "sample": "#btnTypeBar"
           }
         ],
-        "rareBtnVariants": [
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          },
-          {
-            "key": "40px|9999px|12px|700",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.min-h-10.inline-flex"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
-          "8px",
+          "pill/full",
           "16px",
-          "pill/full"
+          "8px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -7667,12 +8128,7 @@
             "14px"
           ]
         },
-        "stickyLarge": [
-          {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          }
-        ],
+        "stickyLarge": [],
         "headingDuplicates": [],
         "headingDuplicatesCount": 0,
         "labelValueDuplicates": [],
@@ -7681,7 +8137,21 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
-        "stickyOverlaps": [],
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
+        "stickyOverlaps": [
+          "Lihat detail WKR-BZ529J"
+        ],
         "stickyCount": 1
       },
       "functional": [],
@@ -7705,15 +8175,13 @@
             "text": "Filter"
           }
         ],
-        "maxWidths": [
-          "190px"
-        ],
+        "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 6,
+        "btnVariantCount": 3,
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 42,
+            "count": 21,
             "types": [
               "button",
               "a"
@@ -7721,37 +8189,12 @@
             "sample": "#adminMenuOpen"
           },
           {
-            "key": "40px|0px|12px|700",
+            "key": "40px|0px|14px|700",
             "count": 15,
             "types": [
               "button"
             ],
-            "sample": "button.min-h-10.font-display"
-          },
-          {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
+            "sample": "button.min-h-10.inline-flex"
           },
           {
             "key": "44px|12px|14px|600",
@@ -7764,53 +8207,18 @@
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
-        "rareBtnVariants": [
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          },
-          {
-            "key": "44px|12px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.btn-sm.flex-1"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
-          "8px",
-          "16px",
           "pill/full",
-          "24px"
+          "24px",
+          "16px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -7824,10 +8232,6 @@
         },
         "stickyLarge": [
           {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          },
-          {
             "selector": "header.bg-white.border-b",
             "heightPct": 17
           }
@@ -7840,10 +8244,22 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [
-          "WKR-J1TUBR"
+          "WKR-DM124"
         ],
-        "stickyCount": 3
+        "stickyCount": 2
       },
       "functional": [],
       "h1Mismatch": false
@@ -7867,15 +8283,14 @@
           }
         ],
         "maxWidths": [
-          "190px",
           "576px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 7,
+        "btnVariantCount": 5,
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 43,
+            "count": 22,
             "types": [
               "button",
               "a"
@@ -7883,21 +8298,12 @@
             "sample": "#adminMenuOpen"
           },
           {
-            "key": "40px|0px|12px|700",
+            "key": "40px|0px|14px|700",
             "count": 15,
             "types": [
               "button"
             ],
-            "sample": "button.min-h-10.font-display"
-          },
-          {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
+            "sample": "button.min-h-10.inline-flex"
           },
           {
             "key": "44px|12px|14px|600",
@@ -7910,19 +8316,11 @@
           },
           {
             "key": "40px|8px|16px|400",
-            "count": 2,
+            "count": 1,
             "types": [
               "button"
             ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
+            "sample": "button.w-10.h-10"
           },
           {
             "key": "40px|8px|12px|400",
@@ -7938,19 +8336,11 @@
         "rareBtnVariants": [
           {
             "key": "40px|8px|16px|400",
-            "count": 2,
+            "count": 1,
             "types": [
               "button"
             ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
+            "sample": "button.w-10.h-10"
           },
           {
             "key": "40px|8px|12px|400",
@@ -7963,25 +8353,16 @@
         ],
         "radiusUsed": [
           "12px",
-          "8px",
-          "16px",
           "pill/full",
-          "24px"
+          "24px",
+          "16px",
+          "8px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -7997,10 +8378,6 @@
           ]
         },
         "stickyLarge": [
-          {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          },
           {
             "selector": "header.bg-white.border-b",
             "heightPct": 17
@@ -8028,15 +8405,15 @@
             "a": "label.block.text-xs",
             "aText": "CARI BOOKING / NAMA",
             "b": "#detail_customer_name",
-            "bText": "asdfsaf",
+            "bText": "buid",
             "area": 937
           },
           {
             "a": "label.block.text-xs",
             "aText": "TANGGAL TRIP",
             "b": "#detail_customer_phone",
-            "bText": "085601599140",
-            "area": 907
+            "bText": "08567777777",
+            "area": 846
           },
           {
             "a": "label.block.text-xs",
@@ -8049,8 +8426,8 @@
             "a": "label.block.text-xs",
             "aText": "STATUS PEMBAYARAN",
             "b": "#detail_slot_label",
-            "bText": "13:30 - 16:00 WIB",
-            "area": 1091
+            "bText": "13:30:00 - 16:00:00 WIB",
+            "area": 1439
           },
           {
             "a": "span",
@@ -8060,46 +8437,58 @@
             "area": 123
           },
           {
-            "a": "th.py-3.px-4",
-            "aText": "KODE BOOKING",
+            "a": "button.min-h-10.inline-flex",
+            "aText": "WKR-IIU0CO",
             "b": "h2.text-xs.font-bold",
             "bText": "LOKASI KEDATANGAN",
-            "area": 1496
+            "area": 1294
           },
           {
-            "a": "th.py-3.px-4",
-            "aText": "PEMESAN",
+            "a": "span.px-2.5.py-0.5",
+            "aText": "DIBATALKAN",
             "b": "h2.text-xs.font-bold",
             "bText": "LOKASI KEDATANGAN",
-            "area": 2046
+            "area": 1027
           },
           {
-            "a": "th.py-3.px-4",
-            "aText": "PAKET & TRIP",
-            "b": "h2.text-xs.font-bold",
-            "bText": "LOKASI KEDATANGAN",
-            "area": 1386
-          },
-          {
-            "a": "span",
-            "aText": "WKR-BZ529J",
+            "a": "span.text-merapiText-muted.shrink-0",
+            "aText": "Pemesan:",
             "b": "span.font-bold.text-merapiText-primary",
             "bText": "Datang Sendiri ke Basecam",
-            "area": 679
+            "area": 495
           },
           {
-            "a": "span.font-bold.text-merapiText-primary",
-            "aText": "asdfsaf",
+            "a": "span.text-merapiText-muted.shrink-0",
+            "aText": "Paket & Trip:",
             "b": "span.font-bold.text-merapiText-primary",
             "bText": "Datang Sendiri ke Basecam",
-            "area": 704
+            "area": 609
+          },
+          {
+            "a": "span.text-merapiText-primary.text-right",
+            "aText": "Short Trip • 13/12/2026 1",
+            "b": "span.font-bold.text-merapiText-primary",
+            "bText": "Datang Sendiri ke Basecam",
+            "area": 463
           }
         ],
         "overlapsCount": 20,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [
-          "WKR-J1TUBR"
+          "WKR-DM124"
         ],
-        "stickyCount": 4
+        "stickyCount": 3
       },
       "functional": [],
       "h1Mismatch": false
@@ -8113,25 +8502,19 @@
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
-        "primaryMainInitialCount": 1,
+        "primaryMainInitialCount": 0,
         "primaryMainTotalCount": 1,
         "primaryNavCount": 0,
-        "primaryMainInitial": [
-          {
-            "selector": "button.btn-sm.flex-1",
-            "text": "Filter"
-          }
-        ],
+        "primaryMainInitial": [],
         "maxWidths": [
-          "190px",
           "512px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 6,
+        "btnVariantCount": 3,
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 43,
+            "count": 22,
             "types": [
               "button",
               "a"
@@ -8139,21 +8522,12 @@
             "sample": "#adminMenuOpen"
           },
           {
-            "key": "40px|0px|12px|700",
+            "key": "40px|0px|14px|700",
             "count": 15,
             "types": [
               "button"
             ],
-            "sample": "button.min-h-10.font-display"
-          },
-          {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
+            "sample": "button.min-h-10.inline-flex"
           },
           {
             "key": "44px|12px|14px|600",
@@ -8162,65 +8536,22 @@
               "button"
             ],
             "sample": "button.btn-sm.flex-1"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
           }
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
-        "rareBtnVariants": [
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
-          "8px",
-          "16px",
           "pill/full",
-          "24px"
+          "24px",
+          "16px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -8236,10 +8567,6 @@
           ]
         },
         "stickyLarge": [
-          {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          },
           {
             "selector": "header.bg-white.border-b",
             "heightPct": 17
@@ -8257,41 +8584,93 @@
         "nominalWrapsCount": 0,
         "overlaps": [
           {
-            "a": "label.block.text-xs",
-            "aText": "CARI BOOKING / NAMA",
+            "a": "button.min-h-10.inline-flex",
+            "aText": "WKR-DM123",
+            "b": "h2.font-bold.text-merapiText-primary",
+            "bText": "Atur / Ganti Driver Paguy",
+            "area": 451
+          },
+          {
+            "a": "button.min-h-10.inline-flex",
+            "aText": "WKR-DM123",
             "b": "p.text-xs.text-merapiText-secondary",
             "bText": "Sistem otomatis menugaska",
-            "area": 3904
+            "area": 1670
           },
           {
-            "a": "label.block.text-xs",
-            "aText": "STATUS PEMBAYARAN",
+            "a": "span.px-2.5.py-0.5",
+            "aText": "DIBATALKAN",
+            "b": "h2.font-bold.text-merapiText-primary",
+            "bText": "Atur / Ganti Driver Paguy",
+            "area": 434
+          },
+          {
+            "a": "span.px-2.5.py-0.5",
+            "aText": "DIBATALKAN",
+            "b": "p.text-xs.text-merapiText-secondary",
+            "bText": "Sistem otomatis menugaska",
+            "area": 587
+          },
+          {
+            "a": "span.text-merapiText-muted.shrink-0",
+            "aText": "Pemesan:",
+            "b": "p.text-xs.text-merapiText-secondary",
+            "bText": "Sistem otomatis menugaska",
+            "area": 133
+          },
+          {
+            "a": "span.font-semibold.text-merapiText-primary",
+            "aText": "Citra Kirana (08123400112",
+            "b": "p.text-xs.text-merapiText-secondary",
+            "bText": "Sistem otomatis menugaska",
+            "area": 764
+          },
+          {
+            "a": "button.min-h-10.inline-flex",
+            "aText": "WKR-DM122",
+            "b": "span",
+            "bText": "Catatan / Request Khusus ",
+            "area": 768
+          },
+          {
+            "a": "button.min-h-10.inline-flex",
+            "aText": "WKR-DM122",
             "b": "#assign_request_text",
             "bText": "Tidak ada catatan atau pe",
-            "area": 4512
+            "area": 442
           },
           {
-            "a": "th.py-3.px-4",
-            "aText": "PENUGASAN DRIVER",
-            "b": "span.text-xs.text-merapiText-muted",
-            "bText": "*Jika pemesan me-request ",
-            "area": 624
+            "a": "span.px-2.5.py-0.5",
+            "aText": "SELESAI",
+            "b": "span",
+            "bText": "Catatan / Request Khusus ",
+            "area": 27
           },
           {
-            "a": "th.py-3.px-4",
-            "aText": "AKSI LOKET",
-            "b": "span.text-xs.text-merapiText-muted",
-            "bText": "*Jika pemesan me-request ",
-            "area": 2302
+            "a": "span.text-merapiText-muted.shrink-0",
+            "aText": "Pemesan:",
+            "b": "#assign_request_text",
+            "bText": "Tidak ada catatan atau pe",
+            "area": 549
           }
         ],
-        "overlapsCount": 4,
+        "overlapsCount": 19,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [
-          "Atur / Pilih Driver Paguy",
-          "Ganti Jadwal / Reschedule",
-          "Lihat detail lengkap peme"
+          "WKR-DM124"
         ],
-        "stickyCount": 6
+        "stickyCount": 3
       },
       "functional": [],
       "h1Mismatch": false
@@ -8314,16 +8693,13 @@
             "text": "Filter"
           }
         ],
-        "maxWidths": [
-          "190px",
-          "384px"
-        ],
+        "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 8,
+        "btnVariantCount": 3,
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 42,
+            "count": 21,
             "types": [
               "button",
               "a"
@@ -8331,128 +8707,36 @@
             "sample": "#adminMenuOpen"
           },
           {
-            "key": "40px|0px|12px|700",
+            "key": "40px|0px|14px|700",
             "count": 15,
             "types": [
               "button"
             ],
-            "sample": "button.min-h-10.font-display"
-          },
-          {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
+            "sample": "button.min-h-10.inline-flex"
           },
           {
             "key": "44px|12px|14px|600",
-            "count": 2,
+            "count": 1,
             "types": [
               "button"
             ],
             "sample": "button.btn-sm.flex-1"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          },
-          {
-            "key": "32px|9999px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.absolute.top-4"
-          },
-          {
-            "key": "52px|12px|12px|700",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnConfirmSubmit"
           }
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
-        "rareBtnVariants": [
-          {
-            "key": "44px|12px|14px|600",
-            "count": 2,
-            "types": [
-              "button"
-            ],
-            "sample": "button.btn-sm.flex-1"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          },
-          {
-            "key": "32px|9999px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.absolute.top-4"
-          },
-          {
-            "key": "52px|12px|12px|700",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnConfirmSubmit"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
-          "8px",
-          "16px",
           "pill/full",
-          "24px"
+          "24px",
+          "16px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -8462,23 +8746,12 @@
         "headingSizes": {
           "h1": [
             "24px"
-          ],
-          "h2": [
-            "18px"
           ]
         },
         "stickyLarge": [
           {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          },
-          {
             "selector": "header.bg-white.border-b",
             "heightPct": 17
-          },
-          {
-            "selector": "#globalCustomConfirmModal",
-            "heightPct": 100
           }
         ],
         "headingDuplicates": [],
@@ -8487,43 +8760,24 @@
         "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
-        "overlaps": [
-          {
-            "a": "label.block.text-xs",
-            "aText": "PAKET WISATA",
-            "b": "#confirmModalTitle",
-            "bText": "Batalkan Booking",
-            "area": 1925
-          },
-          {
-            "a": "label.block.text-xs",
-            "aText": "STATUS PEMBAYARAN",
-            "b": "strong.font-bold.text-rose-700",
-            "bText": "#WKR-YQPX2Q",
-            "area": 611
-          },
-          {
-            "a": "label.block.text-xs",
-            "aText": "STATUS PEMBAYARAN",
-            "b": "strong.text-merapiText-primary",
-            "bText": "asdasd",
-            "area": 265
-          },
-          {
-            "a": "span",
-            "aText": "Filter",
-            "b": "#btnConfirmSubmit",
-            "bText": "Ya, Batalkan Booking",
-            "area": 337
-          }
-        ],
-        "overlapsCount": 4,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [
-          "Atur / Pilih Driver Paguy",
-          "Ganti Jadwal / Reschedule",
-          "Lihat detail lengkap peme"
+          "WKR-DM124"
         ],
-        "stickyCount": 6
+        "stickyCount": 2
       },
       "functional": [],
       "h1Mismatch": false
@@ -8545,17 +8799,8 @@
           "384px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 8,
+        "btnVariantCount": 5,
         "btnVariants": [
-          {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
-          },
           {
             "key": "44px|12px|14px|600",
             "count": 4,
@@ -8572,22 +8817,6 @@
               "button"
             ],
             "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
           },
           {
             "key": "52px|12px|12px|700",
@@ -8626,22 +8855,6 @@
             "sample": "#adminMenuOpen"
           },
           {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          },
-          {
             "key": "52px|12px|12px|700",
             "count": 1,
             "types": [
@@ -8656,29 +8869,28 @@
               "button"
             ],
             "sample": "button.w-10.h-10"
+          },
+          {
+            "key": "44px|8px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
           }
         ],
         "radiusUsed": [
           "12px",
-          "8px",
-          "16px",
           "pill/full",
-          "24px"
+          "24px",
+          "8px",
+          "16px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -8699,10 +8911,6 @@
         },
         "stickyLarge": [
           {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          },
-          {
             "selector": "header.bg-white.border-b",
             "heightPct": 22
           }
@@ -8711,19 +8919,24 @@
         "headingDuplicatesCount": 0,
         "labelValueDuplicates": [],
         "labelValueDuplicatesCount": 0,
-        "nominalWraps": [
-          {
-            "type": "nominal",
-            "selector": "td.py-3.5.px-4",
-            "text": "Rp 630.000",
-            "lines": 3
-          }
-        ],
-        "nominalWrapsCount": 1,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
-        "stickyCount": 2
+        "stickyCount": 1
       },
       "functional": [],
       "h1Mismatch": false
@@ -8731,7 +8944,7 @@
     {
       "prefix": "22-admin-ticket-scan",
       "name": "admin-ticket-scan",
-      "url": "/admin/scan/WKR-DM107",
+      "url": "/admin/scan/WKR-DM109",
       "viewport": "mobile",
       "structure": {
         "maxCardDepth": 1,
@@ -8745,17 +8958,8 @@
           "672px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 6,
+        "btnVariantCount": 3,
         "btnVariants": [
-          {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
-          },
           {
             "key": "40px|12px|12px|600",
             "count": 2,
@@ -8771,22 +8975,6 @@
               "button"
             ],
             "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
           },
           {
             "key": "48px|12px|14px|900",
@@ -8799,68 +8987,17 @@
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
-        "rareBtnVariants": [
-          {
-            "key": "40px|12px|12px|600",
-            "count": 2,
-            "types": [
-              "a"
-            ],
-            "sample": "a.min-h-10.inline-flex"
-          },
-          {
-            "key": "40px|12px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          },
-          {
-            "key": "48px|12px|14px|900",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.w-full.flex"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
-          "8px",
-          "16px",
-          "pill/full"
+          "pill/full",
+          "16px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -8880,10 +9017,6 @@
         },
         "stickyLarge": [
           {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          },
-          {
             "selector": "header.bg-white.border-b",
             "heightPct": 18
           }
@@ -8896,15 +9029,33 @@
           {
             "type": "nominal",
             "selector": "span.text-xs.text-merapiText-muted",
-            "text": "(Termasuk admin Rp4.000)",
+            "text": "(Termasuk admin Rp 4.000)",
+            "lines": 2
+          },
+          {
+            "type": "nominal",
+            "selector": "strong",
+            "text": "Rp 390.000",
             "lines": 2
           }
         ],
-        "nominalWrapsCount": 1,
+        "nominalWrapsCount": 2,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
-        "stickyCount": 2
+        "stickyCount": 1
       },
       "functional": [],
       "h1Mismatch": false
@@ -8950,7 +9101,7 @@
         "primaryMainInitial": [],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 2,
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
@@ -8961,88 +9112,29 @@
             "sample": "#adminMenuOpen"
           },
           {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
-          },
-          {
             "key": "44px|12px|14px|600",
             "count": 2,
             "types": [
               "button"
             ],
             "sample": "button.btn-sm.inline-flex"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
           }
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
-        "rareBtnVariants": [
-          {
-            "key": "44px|12px|14px|600",
-            "count": 2,
-            "types": [
-              "button"
-            ],
-            "sample": "button.btn-sm.inline-flex"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
-          "8px",
-          "16px",
           "pill/full",
-          "24px"
+          "24px",
+          "8px",
+          "16px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -9062,10 +9154,6 @@
         },
         "stickyLarge": [
           {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          },
-          {
             "selector": "header.bg-white.border-b",
             "heightPct": 19
           }
@@ -9078,8 +9166,20 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
-        "stickyCount": 2
+        "stickyCount": 1
       },
       "functional": [],
       "h1Mismatch": false
@@ -9090,18 +9190,16 @@
       "url": "/admin/paket",
       "viewport": "mobile",
       "structure": {
-        "maxCardDepth": 1,
+        "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
         "primaryMainInitialCount": 0,
         "primaryMainTotalCount": 0,
         "primaryNavCount": 1,
         "primaryMainInitial": [],
-        "maxWidths": [
-          "448px"
-        ],
+        "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 6,
+        "btnVariantCount": 3,
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
@@ -9113,37 +9211,12 @@
             "sample": "#adminMenuOpen"
           },
           {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
-          },
-          {
             "key": "40px|9999px|12px|700",
             "count": 5,
             "types": [
               "button"
             ],
             "sample": "button.min-h-10.inline-flex"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
           },
           {
             "key": "40px|12px|12px|700",
@@ -9156,59 +9229,18 @@
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
-        "rareBtnVariants": [
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          },
-          {
-            "key": "40px|12px|12px|700",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.min-h-10.inline-flex"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
-          "8px",
-          "16px",
           "pill/full",
-          "24px"
+          "24px",
+          "16px"
         ],
         "nonScaleRadii": [],
-        "tableIssues": [
-          {
-            "type": "row-height",
-            "selector": "tr.transition-colors",
-            "detail": "251px vs median 187px"
-          }
-        ],
-        "tableIssuesCount": 1,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -9225,24 +9257,53 @@
         },
         "stickyLarge": [
           {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          },
-          {
             "selector": "header.bg-white.border-b",
             "heightPct": 18
           }
         ],
         "headingDuplicates": [],
         "headingDuplicatesCount": 0,
-        "labelValueDuplicates": [],
-        "labelValueDuplicatesCount": 0,
+        "labelValueDuplicates": [
+          {
+            "pair": "Tarif / Jeep: = Rp 550.000",
+            "count": 2,
+            "selectors": [
+              "div.flex.items-baseline",
+              "div.flex.items-baseline"
+            ]
+          },
+          {
+            "pair": "Tarif / Jeep: = Rp 650.000",
+            "count": 2,
+            "selectors": [
+              "div.flex.items-baseline",
+              "div.flex.items-baseline"
+            ]
+          }
+        ],
+        "labelValueDuplicatesCount": 2,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
-        "stickyOverlaps": [],
-        "stickyCount": 2
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
+        "stickyOverlaps": [
+          "Buka Detail & Kelola Foto",
+          "Edit Paket Wisata",
+          "Hapus Paket"
+        ],
+        "stickyCount": 4
       },
       "functional": [],
       "h1Mismatch": false
@@ -9253,7 +9314,7 @@
       "url": "/admin/jadwal",
       "viewport": "mobile",
       "structure": {
-        "maxCardDepth": 1,
+        "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
         "primaryMainInitialCount": 0,
@@ -9262,17 +9323,8 @@
         "primaryMainInitial": [],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 6,
+        "btnVariantCount": 3,
         "btnVariants": [
-          {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
-          },
           {
             "key": "40px|12px|14px|600",
             "count": 9,
@@ -9290,22 +9342,6 @@
             "sample": "button.min-h-10.inline-flex"
           },
           {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          },
-          {
             "key": "44px|12px|14px|600",
             "count": 1,
             "types": [
@@ -9316,53 +9352,19 @@
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
-        "rareBtnVariants": [
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          },
-          {
-            "key": "44px|12px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.btn-sm.inline-flex"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
-          "8px",
-          "16px",
           "pill/full",
-          "24px"
+          "24px",
+          "8px",
+          "16px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -9379,10 +9381,6 @@
         },
         "stickyLarge": [
           {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          },
-          {
             "selector": "header.bg-white.border-b",
             "heightPct": 23
           }
@@ -9395,8 +9393,20 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
-        "stickyCount": 2
+        "stickyCount": 1
       },
       "functional": [],
       "h1Mismatch": false
@@ -9416,7 +9426,7 @@
         "primaryMainInitial": [],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 2,
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
@@ -9427,15 +9437,6 @@
             "sample": "#adminMenuOpen"
           },
           {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
-          },
-          {
             "key": "44px|12px|14px|600",
             "count": 3,
             "types": [
@@ -9443,65 +9444,23 @@
               "button"
             ],
             "sample": "a.btn-sm.inline-flex"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
           }
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
-        "rareBtnVariants": [
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
-          "8px",
-          "16px",
           "pill/full",
-          "24px"
+          "24px",
+          "8px",
+          "16px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -9515,10 +9474,6 @@
         },
         "stickyLarge": [
           {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          },
-          {
             "selector": "header.bg-white.border-b",
             "heightPct": 29
           }
@@ -9531,8 +9486,24 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
-        "stickyOverlaps": [],
-        "stickyCount": 2
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
+        "stickyOverlaps": [
+          "Lihat Rincian Pengeluaran",
+          "Edit Data Pengeluaran",
+          "Hapus Pengeluaran"
+        ],
+        "stickyCount": 4
       },
       "functional": [],
       "h1Mismatch": false
@@ -9557,17 +9528,8 @@
         ],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 2,
         "btnVariants": [
-          {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
-          },
           {
             "key": "44px|12px|14px|600",
             "count": 3,
@@ -9585,22 +9547,6 @@
               "a"
             ],
             "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
           }
         ],
         "chipTabVariantCount": 2,
@@ -9622,54 +9568,19 @@
             "sample": "a.btn-sm.inline-flex"
           }
         ],
-        "rareBtnVariants": [
-          {
-            "key": "40px|12px|14px|600",
-            "count": 2,
-            "types": [
-              "button",
-              "a"
-            ],
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
-          "8px",
-          "16px",
           "pill/full",
-          "24px"
+          "24px",
+          "16px",
+          "8px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -9686,10 +9597,6 @@
         },
         "stickyLarge": [
           {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          },
-          {
             "selector": "header.bg-white.border-b",
             "heightPct": 19
           }
@@ -9702,8 +9609,20 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
-        "stickyCount": 2
+        "stickyCount": 1
       },
       "functional": [],
       "h1Mismatch": false
@@ -9728,17 +9647,8 @@
         ],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 7,
+        "btnVariantCount": 4,
         "btnVariants": [
-          {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
-          },
           {
             "key": "44px|12px|14px|600",
             "count": 4,
@@ -9763,22 +9673,6 @@
               "button"
             ],
             "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
           },
           {
             "key": "44px|8px|12px|700",
@@ -9817,46 +9711,13 @@
             "sample": "#btnChartLine"
           }
         ],
-        "rareBtnVariants": [
-          {
-            "key": "40px|12px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          },
-          {
-            "key": "44px|8px|12px|700",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btn-period-monthly"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
-          "8px",
-          "16px",
           "pill/full",
-          "24px"
+          "24px",
+          "8px",
+          "16px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [
@@ -9882,17 +9743,8 @@
           }
         ],
         "tableIssuesCount": 4,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -9909,10 +9761,6 @@
         },
         "stickyLarge": [
           {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          },
-          {
             "selector": "header.bg-white.border-b",
             "heightPct": 19
           }
@@ -9925,7 +9773,7 @@
           {
             "type": "nominal",
             "selector": "td.py-2.5.px-4",
-            "text": "Rp 11.050.000",
+            "text": "Rp 11.600.000",
             "lines": 2
           },
           {
@@ -9961,7 +9809,7 @@
           {
             "type": "nominal",
             "selector": "td.py-3.px-4",
-            "text": "Rp 8.860.000",
+            "text": "Rp 9.410.000",
             "lines": 2
           },
           {
@@ -9973,21 +9821,33 @@
           {
             "type": "nominal",
             "selector": "td.py-2.5.px-4",
-            "text": "(Rp 68.806)",
+            "text": "(Rp 72.684)",
             "lines": 2
           },
           {
             "type": "nominal",
             "selector": "td.py-2.5.px-4",
-            "text": "(Rp 68.806)",
+            "text": "(Rp 72.684)",
             "lines": 2
           }
         ],
         "nominalWrapsCount": 28,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 2,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 2
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
-        "stickyCount": 2
+        "stickyCount": 1
       },
       "functional": [],
       "h1Mismatch": false
@@ -9998,7 +9858,7 @@
       "url": "/admin/ulasan",
       "viewport": "mobile",
       "structure": {
-        "maxCardDepth": 1,
+        "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
         "primaryMainInitialCount": 1,
@@ -10006,13 +9866,13 @@
         "primaryNavCount": 0,
         "primaryMainInitial": [
           {
-            "selector": "button.py-2.px-4",
+            "selector": "button.btn-sm.px-4",
             "text": "Cari"
           }
         ],
         "maxWidths": [],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 2,
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
@@ -10023,104 +9883,29 @@
             "sample": "#adminMenuOpen"
           },
           {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
-          },
-          {
-            "key": "40px|8px|16px|400",
+            "key": "44px|8px|14px|600",
             "count": 1,
             "types": [
               "button"
             ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          },
-          {
-            "key": "32px|8px|12px|700",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.py-2.px-4"
+            "sample": "button.btn-sm.px-4"
           }
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
-        "rareBtnVariants": [
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          },
-          {
-            "key": "32px|8px|12px|700",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.py-2.px-4"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
-          "8px",
-          "16px",
           "pill/full",
-          "24px"
+          "24px",
+          "8px",
+          "16px"
         ],
         "nonScaleRadii": [],
-        "tableIssues": [
-          {
-            "type": "row-height",
-            "selector": "tr.transition-colors",
-            "detail": "141px vs median 221px"
-          },
-          {
-            "type": "row-height",
-            "selector": "tr.transition-colors",
-            "detail": "141px vs median 221px"
-          },
-          {
-            "type": "row-height",
-            "selector": "tr.transition-colors",
-            "detail": "269px vs median 221px"
-          }
-        ],
-        "tableIssuesCount": 3,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -10137,12 +9922,8 @@
         },
         "stickyLarge": [
           {
-            "selector": "#adminSidebar",
-            "heightPct": 98
-          },
-          {
             "selector": "header.bg-white.border-b",
-            "heightPct": 15
+            "heightPct": 16
           }
         ],
         "headingDuplicates": [],
@@ -10153,8 +9934,20 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 1,
+        "dataScrollByType": {
+          "tabs": 1,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
-        "stickyCount": 2
+        "stickyCount": 1
       },
       "functional": [],
       "h1Mismatch": false
@@ -10176,17 +9969,8 @@
           "960px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 8,
+        "btnVariantCount": 5,
         "btnVariants": [
-          {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
-          },
           {
             "key": "40px|8px|12px|600",
             "count": 12,
@@ -10197,7 +9981,7 @@
           },
           {
             "key": "22px|8px|12px|600",
-            "count": 11,
+            "count": 12,
             "types": [
               "a"
             ],
@@ -10205,27 +9989,12 @@
           },
           {
             "key": "40px|12px|14px|600",
-            "count": 1,
+            "count": 2,
             "types": [
-              "button"
-            ],
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
+              "button",
               "a"
             ],
-            "sample": "a.flex.items-center"
+            "sample": "#adminMenuOpen"
           },
           {
             "key": "40px|12px|12px|600",
@@ -10266,27 +10035,12 @@
         "rareBtnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 1,
+            "count": 2,
             "types": [
-              "button"
-            ],
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
+              "button",
               "a"
             ],
-            "sample": "a.flex.items-center"
+            "sample": "#adminMenuOpen"
           },
           {
             "key": "40px|12px|12px|600",
@@ -10307,24 +10061,15 @@
         ],
         "radiusUsed": [
           "12px",
-          "8px",
+          "pill/full",
           "16px",
-          "pill/full"
+          "8px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -10341,15 +10086,19 @@
         },
         "stickyLarge": [
           {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          },
-          {
             "selector": "header.bg-white.border-b",
             "heightPct": 18
           }
         ],
         "headingDuplicates": [
+          {
+            "text": "Menunggu Bayar Tunai di Loket Kasir",
+            "count": 2,
+            "selectors": [
+              "h2.notification-title.text-sm",
+              "h2.notification-title.text-sm"
+            ]
+          },
           {
             "text": "Penambahan Armada & Driver",
             "count": 2,
@@ -10360,16 +10109,15 @@
           },
           {
             "text": "Alokasi Otomatis Driver & Armada",
-            "count": 4,
+            "count": 3,
             "selectors": [
-              "h2.notification-title.text-sm",
               "h2.notification-title.text-sm",
               "h2.notification-title.text-sm",
               "h2.notification-title.text-sm"
             ]
           }
         ],
-        "headingDuplicatesCount": 2,
+        "headingDuplicatesCount": 3,
         "labelValueDuplicates": [],
         "labelValueDuplicatesCount": 0,
         "nominalWraps": [
@@ -10383,8 +10131,20 @@
         "nominalWrapsCount": 1,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 1,
+        "dataScrollByType": {
+          "tabs": 1,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
-        "stickyCount": 2
+        "stickyCount": 1
       },
       "functional": [],
       "h1Mismatch": false
@@ -10411,17 +10171,8 @@
           "1152px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 2,
         "btnVariants": [
-          {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
-          },
           {
             "key": "44px|12px|14px|600",
             "count": 4,
@@ -10438,22 +10189,6 @@
               "button"
             ],
             "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
           }
         ],
         "chipTabVariantCount": 2,
@@ -10475,52 +10210,17 @@
             "sample": "#tab-btn-akun"
           }
         ],
-        "rareBtnVariants": [
-          {
-            "key": "40px|12px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
-          "8px",
-          "16px",
-          "pill/full"
+          "pill/full",
+          "16px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -10540,10 +10240,6 @@
         },
         "stickyLarge": [
           {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          },
-          {
             "selector": "header.bg-white.border-b",
             "heightPct": 23
           }
@@ -10556,8 +10252,20 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 1,
+        "dataScrollByType": {
+          "tabs": 1,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
-        "stickyCount": 2
+        "stickyCount": 1
       },
       "functional": [],
       "h1Mismatch": false
@@ -10579,17 +10287,8 @@
           "1152px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 2,
         "btnVariants": [
-          {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
-          },
           {
             "key": "44px|12px|14px|600",
             "count": 2,
@@ -10606,22 +10305,6 @@
               "button"
             ],
             "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
           }
         ],
         "chipTabVariantCount": 2,
@@ -10643,61 +10326,17 @@
             "sample": "#tab-btn-usaha"
           }
         ],
-        "rareBtnVariants": [
-          {
-            "key": "44px|12px|14px|600",
-            "count": 2,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.btn-sm.inline-flex"
-          },
-          {
-            "key": "40px|12px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
-          "8px",
-          "16px",
-          "pill/full"
+          "pill/full",
+          "16px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -10714,10 +10353,6 @@
         },
         "stickyLarge": [
           {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          },
-          {
             "selector": "header.bg-white.border-b",
             "heightPct": 23
           }
@@ -10730,8 +10365,20 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 1,
+        "dataScrollByType": {
+          "tabs": 1,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
-        "stickyCount": 2
+        "stickyCount": 1
       },
       "functional": [],
       "h1Mismatch": false
@@ -10753,17 +10400,8 @@
           "1152px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 2,
         "btnVariants": [
-          {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
-          },
           {
             "key": "44px|12px|14px|600",
             "count": 3,
@@ -10780,22 +10418,6 @@
               "button"
             ],
             "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
           }
         ],
         "chipTabVariantCount": 2,
@@ -10817,52 +10439,18 @@
             "sample": "#tab-btn-beranda"
           }
         ],
-        "rareBtnVariants": [
-          {
-            "key": "40px|12px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
-          "8px",
+          "pill/full",
           "16px",
-          "pill/full"
+          "8px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -10882,10 +10470,6 @@
         },
         "stickyLarge": [
           {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          },
-          {
             "selector": "header.bg-white.border-b",
             "heightPct": 23
           }
@@ -10898,8 +10482,20 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 1,
+        "dataScrollByType": {
+          "tabs": 1,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
-        "stickyCount": 2
+        "stickyCount": 1
       },
       "functional": [],
       "h1Mismatch": false
@@ -10926,17 +10522,8 @@
           "1152px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 2,
         "btnVariants": [
-          {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
-          },
           {
             "key": "44px|12px|14px|600",
             "count": 2,
@@ -10953,22 +10540,6 @@
               "button"
             ],
             "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
           }
         ],
         "chipTabVariantCount": 2,
@@ -10990,61 +10561,18 @@
             "sample": "#tab-btn-operasional"
           }
         ],
-        "rareBtnVariants": [
-          {
-            "key": "44px|12px|14px|600",
-            "count": 2,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.btn-sm.inline-flex"
-          },
-          {
-            "key": "40px|12px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
-          "8px",
+          "pill/full",
           "16px",
-          "pill/full"
+          "8px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -11064,10 +10592,6 @@
         },
         "stickyLarge": [
           {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          },
-          {
             "selector": "header.bg-white.border-b",
             "heightPct": 23
           }
@@ -11080,8 +10604,20 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 1,
+        "dataScrollByType": {
+          "tabs": 1,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
-        "stickyCount": 2
+        "stickyCount": 1
       },
       "functional": [],
       "h1Mismatch": false
@@ -11108,17 +10644,8 @@
           "1152px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 2,
         "btnVariants": [
-          {
-            "key": "44px|12px|12px|600",
-            "count": 13,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.h-11.min-h-11"
-          },
           {
             "key": "44px|12px|14px|600",
             "count": 3,
@@ -11135,22 +10662,6 @@
               "button"
             ],
             "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
           }
         ],
         "chipTabVariantCount": 2,
@@ -11172,52 +10683,18 @@
             "sample": "#tab-btn-pembayaran"
           }
         ],
-        "rareBtnVariants": [
-          {
-            "key": "40px|12px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "40px|8px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuClose"
-          },
-          {
-            "key": "36px|12px|12px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.flex.items-center"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
-          "8px",
+          "pill/full",
           "16px",
-          "pill/full"
+          "8px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
-        "navIssues": [
-          {
-            "selector": "a.flex.flex-col",
-            "detail": "113px vs median 44px (\"JEEP WUKIRSARI\")"
-          },
-          {
-            "selector": "a.flex.items-center",
-            "detail": "36px vs median 44px (\"Manajemen Keamanan\")"
-          }
-        ],
-        "navIssuesCount": 2,
+        "navIssues": [],
+        "navIssuesCount": 0,
         "danglingSeps": [],
         "danglingSepsCount": 0,
         "dangerPairs": [],
@@ -11234,10 +10711,6 @@
         },
         "stickyLarge": [
           {
-            "selector": "#adminSidebar",
-            "heightPct": 100
-          },
-          {
             "selector": "header.bg-white.border-b",
             "heightPct": 23
           }
@@ -11250,8 +10723,20 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 1,
+        "dataScrollByType": {
+          "tabs": 1,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
-        "stickyCount": 2
+        "stickyCount": 1
       },
       "functional": [],
       "h1Mismatch": false
@@ -11377,6 +10862,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -11556,6 +11053,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -11736,6 +11245,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -11751,14 +11272,18 @@
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
-        "primaryMainInitialCount": 0,
+        "primaryMainInitialCount": 1,
         "primaryMainTotalCount": 2,
         "primaryNavCount": 1,
-        "primaryMainInitial": [],
+        "primaryMainInitial": [
+          {
+            "selector": "#submit",
+            "text": "Lanjut ke Pembayaran"
+          }
+        ],
         "maxWidths": [
           "1280px",
-          "768px",
-          "1728px"
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 3,
@@ -11847,6 +11372,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -11866,7 +11403,7 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-14 title=\"Jadwal Tanggal: Senin, 14 Desember 2026\" sessions=4 sum=\"Senin, 14 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "reason": "date=2026-12-14 title=\"Jadwal Tanggal: Senin, 14 Desember 2026\" sessions=4 sum=\"Senin, 14 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
           "selector": "#calGrid button[data-date=\"2026-12-14\"]"
         },
         {
@@ -11904,8 +11441,7 @@
         ],
         "maxWidths": [
           "1280px",
-          "768px",
-          "1728px"
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 3,
@@ -11994,6 +11530,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -12013,7 +11561,7 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-14 title=\"Jadwal Tanggal: Senin, 14 Desember 2026\" sessions=4 sum=\"Senin, 14 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "reason": "date=2026-12-14 title=\"Jadwal Tanggal: Senin, 14 Desember 2026\" sessions=4 sum=\"Senin, 14 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
           "selector": "#calGrid button[data-date=\"2026-12-14\"]"
         },
         {
@@ -12034,14 +11582,14 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-YQPX2Q/payment",
+      "url": "/booking/WKR-1EZFFA/payment",
       "viewport": "wide",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
         "primaryMainInitialCount": 0,
-        "primaryMainTotalCount": 0,
+        "primaryMainTotalCount": 1,
         "primaryNavCount": 1,
         "primaryMainInitial": [],
         "maxWidths": [
@@ -12049,7 +11597,7 @@
           "768px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 2,
+        "btnVariantCount": 3,
         "btnVariants": [
           {
             "key": "40px|9999px|14px|600",
@@ -12066,6 +11614,14 @@
               "a"
             ],
             "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "52px|9999px|14px|700",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnGenerateBriVa"
           }
         ],
         "chipTabVariantCount": 0,
@@ -12076,16 +11632,9 @@
           "pill/full",
           "16px",
           "24px",
-          "8px",
-          "4px"
+          "8px"
         ],
-        "nonScaleRadii": [
-          {
-            "radius": "4px",
-            "count": 1,
-            "sample": "span.font-mono.font-extrabold"
-          }
-        ],
+        "nonScaleRadii": [],
         "tableIssues": [],
         "tableIssuesCount": 0,
         "navIssues": [],
@@ -12117,6 +11666,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -12153,18 +11714,18 @@
           "1280px",
           "576px",
           "768px",
-          "384px"
+          "260px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 3,
+        "btnVariantCount": 4,
         "btnVariants": [
           {
             "key": "40px|9999px|14px|600",
-            "count": 4,
+            "count": 3,
             "types": [
               "a"
             ],
-            "sample": "a.inline-flex.items-center"
+            "sample": "a.btn-icon.rounded-full"
           },
           {
             "key": "36px|9999px|14px|600",
@@ -12175,13 +11736,20 @@
             "sample": "a.btn-sm.inline-flex"
           },
           {
-            "key": "42px|9999px|14px|600",
-            "count": 2,
+            "key": "48px|9999px|16px|600",
+            "count": 1,
             "types": [
-              "button",
-              "a"
+              "button"
             ],
             "sample": "button.inline-flex.items-center"
+          },
+          {
+            "key": "50px|9999px|16px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.inline-flex.items-center"
           }
         ],
         "chipTabVariantCount": 0,
@@ -12205,7 +11773,7 @@
         "orphanGrids": [
           {
             "selector": "div.grid.grid-cols-1",
-            "items": 7,
+            "items": 5,
             "cols": 2,
             "lastRow": 1
           }
@@ -12229,6 +11797,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -12258,7 +11838,7 @@
           "512px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 4,
+        "btnVariantCount": 3,
         "btnVariants": [
           {
             "key": "40px|9999px|14px|600",
@@ -12278,14 +11858,6 @@
           },
           {
             "key": "36px|9999px|12px|700",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.min-h-10.inline-flex"
-          },
-          {
-            "key": "30px|9999px|12px|600",
             "count": 1,
             "types": [
               "a"
@@ -12330,6 +11902,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -12432,6 +12016,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -12517,6 +12113,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -12602,6 +12210,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -12697,6 +12317,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -12841,6 +12473,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -12936,6 +12580,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -13127,7 +12783,7 @@
           },
           {
             "a": "span.text-xs.text-xs",
-            "aText": "1 minggu yang lalu",
+            "aText": "2 minggu yang lalu",
             "b": "p.text-xs.text-merapiText-secondary",
             "bText": "\"Pengalaman yang luar bia",
             "area": 1141
@@ -13148,6 +12804,18 @@
           }
         ],
         "overlapsCount": 6,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [
           "Buka E-Tiket"
         ],
@@ -13247,13 +12915,25 @@
         "overlaps": [
           {
             "a": "span",
-            "aText": "14 Des 2026",
+            "aText": "15 Des 2026",
             "b": "span.text-merapiText-secondary.font-medium",
             "bText": "(Sunrise Tour (04:30 WIB)",
             "area": 1467
           }
         ],
         "overlapsCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -13303,12 +12983,12 @@
             "sample": "a.flex.items-center"
           },
           {
-            "key": "28px|9999px|12px|700",
+            "key": "30px|9999px|12px|700",
             "count": 1,
             "types": [
               "a"
             ],
-            "sample": "a.min-h-10.inline-flex"
+            "sample": "a.hidden.min-h-10"
           }
         ],
         "chipTabVariantCount": 4,
@@ -13330,7 +13010,7 @@
             "sample": "#btnMetricBookings"
           },
           {
-            "key": "26px|12px|14px|600",
+            "key": "40px|12px|14px|600",
             "count": 1,
             "types": [
               "role=tab"
@@ -13338,7 +13018,7 @@
             "sample": "#btnTypeLine"
           },
           {
-            "key": "26px|12px|14px|600",
+            "key": "40px|12px|14px|600",
             "count": 1,
             "types": [
               "role=tab"
@@ -13351,7 +13031,8 @@
           "16px",
           "12px",
           "pill/full",
-          "8px"
+          "8px",
+          "24px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
@@ -13378,7 +13059,8 @@
             "30px"
           ],
           "h2": [
-            "14px"
+            "14px",
+            "16px"
           ]
         },
         "stickyLarge": [],
@@ -13390,6 +13072,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -13422,7 +13116,7 @@
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 36,
+            "count": 19,
             "types": [
               "button"
             ],
@@ -13541,6 +13235,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -13574,7 +13280,7 @@
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 37,
+            "count": 20,
             "types": [
               "button"
             ],
@@ -13728,21 +13434,21 @@
             "aText": "PAKET & TRIP",
             "b": "h2.text-xs.font-bold",
             "bText": "TRIP & ARMADA",
-            "area": 868
+            "area": 985
           },
           {
             "a": "th.py-3.px-4",
             "aText": "ARMADA/PAX",
             "b": "h2.text-xs.font-bold",
             "bText": "TRIP & ARMADA",
-            "area": 756
+            "area": 788
           },
           {
             "a": "th.py-3.px-4",
             "aText": "STATUS & SISA",
             "b": "h2.text-xs.font-bold",
             "bText": "TRIP & ARMADA",
-            "area": 743
+            "area": 593
           },
           {
             "a": "span.text-merapiText-secondary.text-xs",
@@ -13756,7 +13462,7 @@
             "aText": "DIBATALKAN",
             "b": "#detail_package_name",
             "bText": "Short Trip",
-            "area": 177
+            "area": 576
           },
           {
             "a": "span.font-semibold.text-merapiText-primary",
@@ -13770,11 +13476,11 @@
             "aText": "DIBATALKAN",
             "b": "#detail_slot_label",
             "bText": "13:30 - 16:00 WIB",
-            "area": 790
+            "area": 1140
           },
           {
             "a": "span.text-merapiText-secondary.text-xs",
-            "aText": "31/12/2026 • 08:00 WIB",
+            "aText": "13/12/2026 • 08:00 WIB",
             "b": "span.text-merapiText-muted.font-medium",
             "bText": "Armada Jeep Ditugaskan",
             "area": 1982
@@ -13784,17 +13490,29 @@
             "aText": "DIBATALKAN",
             "b": "#detail_jeep_name",
             "bText": "Belum Ditugaskan",
-            "area": 694
+            "area": 1045
           },
           {
             "a": "span.font-semibold.text-merapiText-primary",
             "aText": "Short Trip",
             "b": "span.font-bold.text-merapiText-primary",
             "bText": "Datang Sendiri ke Basecam",
-            "area": 1458
+            "area": 1692
           }
         ],
         "overlapsCount": 20,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -13810,15 +13528,10 @@
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
-        "primaryMainInitialCount": 1,
+        "primaryMainInitialCount": 0,
         "primaryMainTotalCount": 1,
         "primaryNavCount": 0,
-        "primaryMainInitial": [
-          {
-            "selector": "button.btn-sm.flex-1",
-            "text": "Filter"
-          }
-        ],
+        "primaryMainInitial": [],
         "maxWidths": [
           "190px",
           "512px"
@@ -13828,7 +13541,7 @@
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 37,
+            "count": 20,
             "types": [
               "button"
             ],
@@ -13947,17 +13660,17 @@
         "overlaps": [
           {
             "a": "span.text-merapiText-secondary.text-xs",
-            "aText": "13/12/2026 • 13:30 WIB",
+            "aText": "13/12/2026 • 08:00 WIB",
             "b": "h2.font-bold.text-merapiText-primary",
             "bText": "Atur / Ganti Driver Paguy",
-            "area": 481
+            "area": 598
           },
           {
             "a": "span.font-semibold.text-merapiText-primary",
             "aText": "Short Trip",
             "b": "p.text-xs.text-merapiText-secondary",
             "bText": "Sistem otomatis menugaska",
-            "area": 1710
+            "area": 2126
           },
           {
             "a": "span.font-medium.text-merapiText-primary",
@@ -13971,52 +13684,64 @@
             "aText": "DIBATALKAN",
             "b": "p.text-xs.text-merapiText-secondary",
             "bText": "Sistem otomatis menugaska",
-            "area": 733
+            "area": 417
           },
           {
             "a": "span.font-semibold.text-merapiText-primary",
             "aText": "Short Trip",
             "b": "span.text-xs.text-merapiText-muted",
             "bText": "Kode Booking & Pemesan",
-            "area": 585
+            "area": 702
           },
           {
             "a": "span.text-merapiText-secondary.text-xs",
-            "aText": "31/12/2026 • 08:00 WIB",
+            "aText": "14/12/2026 • 08:00 WIB",
             "b": "span.text-xs.text-merapiText-muted",
             "bText": "Kode Booking & Pemesan",
-            "area": 1235
+            "area": 1482
           },
           {
             "a": "span.text-merapiText-secondary.text-xs",
-            "aText": "31/12/2026 • 08:00 WIB",
+            "aText": "14/12/2026 • 08:00 WIB",
             "b": "#assign_booking_title",
-            "bText": "#WKR-J1TUBR - asdasd",
-            "area": 845
+            "bText": "#WKR-DM122 - Ilham Ramadh",
+            "area": 1014
+          },
+          {
+            "a": "span.font-medium.text-merapiText-primary",
+            "aText": "1 Jeep (4 Org)",
+            "b": "span.text-xs.text-merapiText-muted",
+            "bText": "Kode Booking & Pemesan",
+            "area": 58
           },
           {
             "a": "span.inline-flex.items-center",
             "aText": "DIBATALKAN",
             "b": "span.px-2.5.py-1",
             "bText": "Paguyuban Wukirsari",
-            "area": 1093
+            "area": 792
           },
           {
             "a": "span.text-merapiText-secondary.text-xs",
-            "aText": "13/12/2026 • 08:00 WIB",
+            "aText": "11/12/2026 • 13:30 WIB",
             "b": "span",
             "bText": "Catatan / Request Khusus ",
-            "area": 1736
-          },
-          {
-            "a": "span.font-medium.text-merapiText-primary",
-            "aText": "1 Jeep (4 Org)",
-            "b": "span",
-            "bText": "Catatan / Request Khusus ",
-            "area": 423
+            "area": 2138
           }
         ],
-        "overlapsCount": 18,
+        "overlapsCount": 20,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 1
       },
@@ -14042,15 +13767,14 @@
           }
         ],
         "maxWidths": [
-          "190px",
-          "448px"
+          "190px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 8,
+        "btnVariantCount": 6,
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 36,
+            "count": 19,
             "types": [
               "button"
             ],
@@ -14075,7 +13799,7 @@
           },
           {
             "key": "36px|12px|14px|600",
-            "count": 3,
+            "count": 2,
             "types": [
               "button",
               "a"
@@ -14097,27 +13821,20 @@
               "a"
             ],
             "sample": "a.flex.items-center"
-          },
-          {
-            "key": "32px|9999px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.absolute.top-4"
-          },
-          {
-            "key": "40px|12px|14px|700",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnConfirmSubmit"
           }
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
         "rareBtnVariants": [
+          {
+            "key": "36px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "button.btn-sm.flex-1"
+          },
           {
             "key": "36px|0px|14px|600",
             "count": 2,
@@ -14133,22 +13850,6 @@
               "a"
             ],
             "sample": "a.flex.items-center"
-          },
-          {
-            "key": "32px|9999px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.absolute.top-4"
-          },
-          {
-            "key": "40px|12px|14px|700",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnConfirmSubmit"
           }
         ],
         "radiusUsed": [
@@ -14181,56 +13882,31 @@
         "headingSizes": {
           "h1": [
             "30px"
-          ],
-          "h2": [
-            "20px"
           ]
         },
-        "stickyLarge": [
-          {
-            "selector": "#globalCustomConfirmModal",
-            "heightPct": 100
-          }
-        ],
+        "stickyLarge": [],
         "headingDuplicates": [],
         "headingDuplicatesCount": 0,
         "labelValueDuplicates": [],
         "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
-        "overlaps": [
-          {
-            "a": "span.font-semibold.text-merapiText-primary",
-            "aText": "Short Trip",
-            "b": "#confirmModalTitle",
-            "bText": "Batalkan Booking",
-            "area": 1199
-          },
-          {
-            "a": "span.text-merapiText-secondary.text-xs",
-            "aText": "13/12/2026 • 08:00 WIB",
-            "b": "strong.font-bold.text-rose-700",
-            "bText": "#WKR-J1TUBR",
-            "area": 1129
-          },
-          {
-            "a": "span.inline-flex.items-center",
-            "aText": "DIBATALKAN",
-            "b": "strong.font-bold.text-rose-700",
-            "bText": "#WKR-J1TUBR",
-            "area": 485
-          },
-          {
-            "a": "strong.font-bold.text-rose-700",
-            "aText": "#WKR-J1TUBR",
-            "b": "strong.text-merapiText-primary",
-            "bText": "asdasd",
-            "area": 890
-          }
-        ],
-        "overlapsCount": 4,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
-        "stickyCount": 1
+        "stickyCount": 0
       },
       "functional": [],
       "h1Mismatch": false
@@ -14412,6 +14088,18 @@
         "nominalWrapsCount": 1,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -14421,7 +14109,7 @@
     {
       "prefix": "22-admin-ticket-scan",
       "name": "admin-ticket-scan",
-      "url": "/admin/scan/WKR-DM107",
+      "url": "/admin/scan/WKR-DM109",
       "viewport": "wide",
       "structure": {
         "maxCardDepth": 1,
@@ -14564,10 +14252,37 @@
         "headingDuplicatesCount": 0,
         "labelValueDuplicates": [],
         "labelValueDuplicatesCount": 0,
-        "nominalWraps": [],
-        "nominalWrapsCount": 0,
-        "overlaps": [],
-        "overlapsCount": 0,
+        "nominalWraps": [
+          {
+            "type": "nominal",
+            "selector": "strong",
+            "text": "Rp 910.000",
+            "lines": 2
+          }
+        ],
+        "nominalWrapsCount": 1,
+        "overlaps": [
+          {
+            "a": "strong",
+            "aText": "Rp 390.000",
+            "b": "strong",
+            "bText": "Rp 910.000",
+            "area": 1068
+          }
+        ],
+        "overlapsCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -14701,6 +14416,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -14713,7 +14440,7 @@
       "url": "/admin/paket",
       "viewport": "wide",
       "structure": {
-        "maxCardDepth": 1,
+        "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
         "primaryMainInitialCount": 0,
@@ -14844,6 +14571,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -14856,7 +14595,7 @@
       "url": "/admin/jadwal",
       "viewport": "wide",
       "structure": {
-        "maxCardDepth": 1,
+        "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
         "primaryMainInitialCount": 0,
@@ -14973,6 +14712,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -15080,6 +14831,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -15207,6 +14970,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -15384,6 +15159,24 @@
           {
             "type": "nominal",
             "selector": "td.py-3.px-4",
+            "text": "Rp 550.000",
+            "lines": 2
+          },
+          {
+            "type": "nominal",
+            "selector": "td.py-3.px-4",
+            "text": "Rp 451.000",
+            "lines": 2
+          },
+          {
+            "type": "nominal",
+            "selector": "td.py-3.px-4",
+            "text": "Rp 99.000",
+            "lines": 2
+          },
+          {
+            "type": "nominal",
+            "selector": "td.py-3.px-4",
             "text": "Rp 450.000",
             "lines": 2
           },
@@ -15422,29 +15215,23 @@
             "selector": "td.py-3.px-4",
             "text": "Rp 650.000",
             "lines": 2
-          },
-          {
-            "type": "nominal",
-            "selector": "td.py-3.px-4",
-            "text": "Rp 533.000",
-            "lines": 2
-          },
-          {
-            "type": "nominal",
-            "selector": "td.py-3.px-4",
-            "text": "Rp 117.000",
-            "lines": 2
-          },
-          {
-            "type": "nominal",
-            "selector": "td.py-3.px-4",
-            "text": "Rp 550.000",
-            "lines": 2
           }
         ],
-        "nominalWrapsCount": 45,
+        "nominalWrapsCount": 48,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -15457,7 +15244,7 @@
       "url": "/admin/ulasan",
       "viewport": "wide",
       "structure": {
-        "maxCardDepth": 1,
+        "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
         "primaryMainInitialCount": 1,
@@ -15465,7 +15252,7 @@
         "primaryNavCount": 0,
         "primaryMainInitial": [
           {
-            "selector": "button.py-2.px-4",
+            "selector": "button.btn-sm.px-4",
             "text": "Cari"
           }
         ],
@@ -15499,12 +15286,12 @@
             "sample": "a.flex.items-center"
           },
           {
-            "key": "36px|8px|12px|700",
+            "key": "36px|8px|14px|600",
             "count": 1,
             "types": [
               "button"
             ],
-            "sample": "button.py-2.px-4"
+            "sample": "button.btn-sm.px-4"
           }
         ],
         "chipTabVariantCount": 0,
@@ -15554,6 +15341,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -15577,7 +15376,7 @@
           "960px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 7,
         "btnVariants": [
           {
             "key": "44px|12px|12px|600",
@@ -15619,6 +15418,22 @@
               "button"
             ],
             "sample": "#tabScrollRightBtn"
+          },
+          {
+            "key": "36px|0px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.min-w-10"
+          },
+          {
+            "key": "36px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.min-w-10"
           }
         ],
         "chipTabVariantCount": 2,
@@ -15664,6 +15479,22 @@
               "button"
             ],
             "sample": "#tabScrollRightBtn"
+          },
+          {
+            "key": "36px|0px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.min-w-10"
+          },
+          {
+            "key": "36px|12px|14px|600",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.min-h-10.min-w-10"
           }
         ],
         "radiusUsed": [
@@ -15703,6 +15534,14 @@
         "stickyLarge": [],
         "headingDuplicates": [
           {
+            "text": "Menunggu Bayar Tunai di Loket Kasir",
+            "count": 2,
+            "selectors": [
+              "h2.notification-title.text-sm",
+              "h2.notification-title.text-sm"
+            ]
+          },
+          {
             "text": "Penambahan Armada & Driver",
             "count": 2,
             "selectors": [
@@ -15712,22 +15551,33 @@
           },
           {
             "text": "Alokasi Otomatis Driver & Armada",
-            "count": 4,
+            "count": 3,
             "selectors": [
-              "h2.notification-title.text-sm",
               "h2.notification-title.text-sm",
               "h2.notification-title.text-sm",
               "h2.notification-title.text-sm"
             ]
           }
         ],
-        "headingDuplicatesCount": 2,
+        "headingDuplicatesCount": 3,
         "labelValueDuplicates": [],
         "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -15858,6 +15708,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -15985,6 +15847,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -16117,6 +15991,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -16247,6 +16133,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },
@@ -16374,6 +16272,18 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
         "stickyOverlaps": [],
         "stickyCount": 0
       },

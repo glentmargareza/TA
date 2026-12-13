@@ -33,19 +33,77 @@
                 </div>
             </div>
 
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs text-merapiText-primary min-w-[640px]">
-                    <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border select-none">
-                        <tr>
-                            <th class="py-3.5 px-4 w-12 text-center">No</th>
-                            <th class="py-3.5 px-4 text-center whitespace-nowrap">Aksi</th>
-                            <th class="py-3.5 px-5 min-w-[220px]">Nama Sesi</th>
-                            <th class="py-3.5 px-5 min-w-[180px] whitespace-nowrap">Rentang Waktu (WIB)</th>
-                            <th class="py-3.5 px-5 text-center min-w-[130px] whitespace-nowrap">Total Reservasi</th>
-                            <th class="py-3.5 px-5 text-center whitespace-nowrap">Status Operasional</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-wukirsari-border">
+            <x-admin.table table-class="w-full text-left text-xs text-merapiText-primary min-w-[640px]">
+                <x-slot:mobile>
+                    @forelse($slots as $slot)
+                        @php
+                            $startTimeFormatted = date('H:i', strtotime($slot->start_time));
+                            $endTimeFormatted = date('H:i', strtotime($slot->end_time));
+                        @endphp
+                        <div class="p-4 space-y-2.5 {{ !$slot->is_active ? 'bg-wukirsari-cream/50' : '' }}">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="font-bold text-sm text-merapiText-primary min-w-0">{{ $slot->slot_label }}</div>
+                                <form action="{{ route('admin.schedules.toggle', $slot->id) }}" method="POST" class="shrink-0"
+                                      data-confirm-title="{{ $slot->is_active ? 'Tutup Sesi Jadwal' : 'Buka Sesi Jadwal' }}"
+                                      data-confirm-message="Ubah status operasional sesi keberangkatan <strong class='text-merapiText-primary font-bold'>{{ $slot->slot_label }}</strong> menjadi <strong class='{{ $slot->is_active ? 'text-amber-700' : 'text-emerald-700' }} font-bold'>{{ $slot->is_active ? 'TUTUP (LIBUR)' : 'BUKA (AKTIF)' }}</strong>?"
+                                      data-confirm-type="{{ $slot->is_active ? 'warning' : 'success' }}"
+                                      data-confirm-text="{{ $slot->is_active ? 'Ya, Tutup Sesi' : 'Ya, Buka Sesi' }}"
+                                      data-confirm-cancel="Batal">
+                                    @csrf
+                                    <button type="submit" class="min-h-10 sm:min-h-0 inline-flex items-center px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shadow-2xs {{ $slot->is_active ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-wukirsari-sage text-merapiText-secondary border border-wukirsari-border' }}">
+                                        {{ $slot->is_active ? 'Aktif' : 'Tutup' }}
+                                    </button>
+                                </form>
+                            </div>
+                            <div class="space-y-1 text-xs text-merapiText-secondary">
+                                <div class="flex items-baseline justify-between gap-2">
+                                    <span class="text-merapiText-muted shrink-0">Rentang Waktu:</span>
+                                    <span class="font-bold text-merapiText-primary font-display tabular-nums">{{ $startTimeFormatted }} &ndash; {{ $endTimeFormatted }} WIB</span>
+                                </div>
+                                <div class="flex items-baseline justify-between gap-2">
+                                    <span class="text-merapiText-muted shrink-0">Total Reservasi:</span>
+                                    <span class="text-merapiText-primary font-semibold tabular-nums">{{ $slot->bookings_count ?? 0 }} Tiket</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-end pt-1">
+                                <x-admin.action-group>
+                                    <x-action-button
+                                        type="edit"
+                                        title="Edit Sesi Jadwal"
+                                        data-id="{{ $slot->id }}"
+                                        data-label="{{ $slot->slot_label }}"
+                                        data-start="{{ $startTimeFormatted }}"
+                                        data-end="{{ $endTimeFormatted }}"
+                                        data-max="{{ $slot->max_jeeps }}"
+                                        onclick="handleEditScheduleClick(this)" />
+                                    <form action="{{ route('admin.schedules.destroy', $slot->id) }}" method="POST" class="inline-block ml-2"
+                                          data-confirm-title="Hapus Sesi Jadwal"
+                                          data-confirm-message="Apakah Anda yakin ingin menghapus sesi jadwal <strong class='text-merapiText-primary font-bold'>{{ $slot->slot_label }}</strong>? Tindakan ini akan menghapus slot waktu keberangkatan."
+                                          data-confirm-type="danger"
+                                          data-confirm-text="Ya, Hapus Sesi"
+                                          data-confirm-cancel="Batal">
+                                        @csrf
+                                        @method('DELETE')
+                                        <x-action-button type="delete" as="submit" title="Hapus Sesi" />
+                                    </form>
+                                </x-admin.action-group>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="py-10 px-4 text-center text-xs text-merapiText-muted">Belum ada sesi keberangkatan dibuat.</div>
+                    @endforelse
+                </x-slot:mobile>
+
+                <x-slot:head>
+                    <tr>
+                        <th class="py-3.5 px-4 w-12 text-center">No</th>
+                        <th class="py-3.5 px-4 text-center whitespace-nowrap">Aksi</th>
+                        <th class="py-3.5 px-5 min-w-[220px]">Nama Sesi</th>
+                        <th class="py-3.5 px-5 min-w-[180px] whitespace-nowrap">Rentang Waktu (WIB)</th>
+                        <th class="py-3.5 px-5 text-center min-w-[130px] whitespace-nowrap">Total Reservasi</th>
+                        <th class="py-3.5 px-5 text-center whitespace-nowrap">Status Operasional</th>
+                    </tr>
+                </x-slot:head>
                         @forelse($slots as $idx => $slot)
                             @php
                                 $startTimeFormatted = date('H:i', strtotime($slot->start_time));
@@ -134,10 +192,7 @@
                                 </td>
                             </tr>
                         @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
+            </x-admin.table>
     </main>
 
     <!-- MODAL: Tambah Sesi Baru -->

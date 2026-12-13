@@ -32,7 +32,7 @@
         @if(session('error'))
         <div class="p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-3xl text-xs sm:text-sm font-semibold shadow-xs flex items-center justify-between gap-3">
             <div class="flex items-center gap-2">
-                <span class="text-rose-700 text-base shrink-0">⚠</span>
+                <x-icon name="info" class="w-4 h-4 text-rose-700 shrink-0" />
                 <span>{{ session('error') }}</span>
             </div>
             <button type="button" onclick="this.parentElement.remove()" class="btn-icon rounded-full inline-flex items-center justify-center text-rose-700 hover:text-rose-950 hover:bg-rose-100 cursor-pointer shrink-0 transition-colors" aria-label="Tutup pesan">
@@ -44,7 +44,7 @@
         @if($errors->any())
         <div class="p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-3xl text-xs sm:text-sm font-semibold shadow-xs flex items-center justify-between gap-3">
             <div class="flex items-center gap-2">
-                <span class="text-rose-700 text-base shrink-0">⚠</span>
+                <x-icon name="info" class="w-4 h-4 text-rose-700 shrink-0" />
                 <span>{{ $errors->first() }}</span>
             </div>
             <button type="button" onclick="this.parentElement.remove()" class="btn-icon rounded-full inline-flex items-center justify-center text-rose-700 hover:text-rose-950 hover:bg-rose-100 cursor-pointer shrink-0 transition-colors" aria-label="Tutup pesan">
@@ -759,9 +759,9 @@ function renderDateDetectionPanel(data) {
     let cardBorder;
 
     if (passed || isMismatched) {
-      cardBorder = 'border-wukirsari-border bg-wukirsari-cream/60 opacity-60 cursor-not-allowed';
+      cardBorder = 'border-wukirsari-border bg-wukirsari-sage/60 text-merapiText-secondary cursor-not-allowed';
     } else if (isFull) {
-      cardBorder = 'border-rose-200 bg-rose-50/60 opacity-70 cursor-not-allowed';
+      cardBorder = 'border-rose-200 bg-rose-50 text-merapiText-primary cursor-not-allowed';
     } else if (isSelected) {
       cardBorder = 'border-wukirsari-primary bg-wukirsari-sage cursor-pointer option-card sel';
     } else {
@@ -925,7 +925,7 @@ function renderSessionOptions(){
       ? 'Sesi Sunrise (04:30 WIB) untuk tanggal ini tidak dapat dipilih (sudah lewat atau kuota habis). Silakan pilih tanggal berikutnya.'
       : 'Semua sesi jadwal reguler untuk tanggal ini sudah lewat atau penuh. Silakan pilih tanggal berikutnya.';
   } else {
-    hint.textContent = isSunrisePkg ? '✓ Paket Sunrise Tour khusus beroperasi pada sesi Sunrise (04:30 WIB).' : '';
+    hint.textContent = isSunrisePkg ? 'Paket Sunrise Tour khusus beroperasi pada sesi Sunrise (04:30 WIB).' : '';
   }
 }
 

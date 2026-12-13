@@ -56,6 +56,49 @@ class ActivityLog extends Model
     }
 
     /**
+     * Bersihkan judul aktivitas dari emoji dan simbol piktograf (Extended_Pictographic)
+     */
+    public static function cleanTitle(?string $title): string
+    {
+        $cleaned = preg_replace('/[\p{Extended_Pictographic}\x{FE00}-\x{FE0F}\x{200D}]+/u', '', (string) $title);
+        return trim((string) preg_replace('/\s+/u', ' ', (string) $cleaned));
+    }
+
+    /**
+     * Format waktu relatif seragam berbahasa Indonesia (mis. "5 menit lalu", "3 jam lalu")
+     */
+    public static function relativeTime($date): string
+    {
+        if (!$date) {
+            return '';
+        }
+
+        $dt = $date instanceof \Carbon\CarbonInterface ? $date : \Carbon\Carbon::parse($date);
+        $diff = max(0, (int) $dt->diffInSeconds(now()));
+
+        if ($diff < 60) {
+            return 'baru saja';
+        }
+        if ($diff < 3600) {
+            return floor($diff / 60) . ' menit lalu';
+        }
+        if ($diff < 86400) {
+            return floor($diff / 3600) . ' jam lalu';
+        }
+        if ($diff < 604800) {
+            return floor($diff / 86400) . ' hari lalu';
+        }
+        if ($diff < 2592000) {
+            return floor($diff / 604800) . ' minggu lalu';
+        }
+        if ($diff < 31536000) {
+            return floor($diff / 2592000) . ' bulan lalu';
+        }
+
+        return floor($diff / 31536000) . ' tahun lalu';
+    }
+
+    /**
      * Catat notifikasi: Ada booking baru
      */
     public static function logBookingNew(Booking $booking): self
