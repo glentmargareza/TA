@@ -64,20 +64,32 @@ class PaymentController extends Controller
                 'data' => $paymentData,
             ], 201);
         } catch (ValidationException $e) {
+            Log::error("PaymentController Charge Validation Error [Booking {$code}]: " . $e->getMessage(), ['errors' => $e->errors()]);
             return response()->json([
                 'status' => 'validation_error',
-                'message' => $e->getMessage(),
-                'errors' => $e->errors(),
+                'message' => $this->friendlyChargeErrorMessage(),
             ], 422);
         } catch (\Exception $e) {
-            Log::error("PaymentController Charge Exception [Booking {$code}]: " . $e->getMessage());
+            Log::error("PaymentController Charge Exception [Booking {$code}]: " . $e->getMessage(), ['exception' => $e]);
             return response()->json([
                 'status' => 'error',
-                'message' => $e->getMessage(),
+                'message' => $this->friendlyChargeErrorMessage(),
             ], 500);
         } finally {
             $lock->release();
         }
+    }
+
+    /**
+     * Pesan ramah tanpa detail teknis untuk pelanggan saat pembayaran gagal.
+     */
+    private function friendlyChargeErrorMessage(): string
+    {
+        $phone = trim((string) (\App\Services\BasecampService::getSettings()['cs_phone'] ?? ''));
+
+        return $phone !== ''
+            ? "Pembayaran belum bisa diproses. Silakan coba lagi, pilih metode lain, atau hubungi basecamp di {$phone}."
+            : 'Pembayaran belum bisa diproses. Silakan coba lagi, pilih metode lain, atau hubungi basecamp.';
     }
 
     /**

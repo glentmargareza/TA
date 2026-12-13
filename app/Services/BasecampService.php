@@ -33,7 +33,7 @@ class BasecampService
             'basecamp_address'     => self::DEFAULT_ADDRESS,
             'basecamp_lat'         => self::DEFAULT_LAT,
             'basecamp_lng'         => self::DEFAULT_LNG,
-            'cs_phone'             => '+62 812-3456-7890',
+            'cs_phone'             => '+62 812-2867-7843',
             'operational_hours'    => '06:00 - 18:00 WIB',
             'dp_percentage'        => 30,
             'max_pax_per_jeep'     => 4,

@@ -187,7 +187,7 @@ class BookingController extends Controller
             'pickup_manual' => 'nullable|boolean',
             'notes' => 'nullable|string|max:500',
             'customer_name' => 'required|string|max:100',
-            'customer_phone' => ['required', 'string', 'max:25', 'regex:/^(\+?62|0)8[1-9][0-9]{6,11}$/'],
+            'customer_phone' => ['required', 'string', 'max:25', 'regex:/^(?:08[1-9][0-9]{7,11}|628[1-9][0-9]{6,10}|\+628[1-9][0-9]{6,10})$/'],
             'customer_email' => 'nullable|email|max:100',
             'payment_mode' => 'required|in:FULL,DP',
         ], [

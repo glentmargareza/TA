@@ -11,6 +11,10 @@
     $danaFee = \App\Services\PaymentFeeService::calculate('dana', $payableAmount);
     $cashFee = \App\Services\PaymentFeeService::calculate('cash', $payableAmount);
     $frontendFeeRates = \App\Services\PaymentFeeService::getFrontendRates();
+    $csPhone = trim((string) (\App\Services\BasecampService::getSettings()['cs_phone'] ?? ''));
+    $paymentErrorMsg = $csPhone !== ''
+        ? "Pembayaran belum bisa diproses. Silakan coba lagi, pilih metode lain, atau hubungi basecamp di {$csPhone}."
+        : 'Pembayaran belum bisa diproses. Silakan coba lagi, pilih metode lain, atau hubungi basecamp.';
 @endphp
 
 <div class="py-10 sm:py-14 bg-wukirsari-cream min-h-screen">
@@ -208,6 +212,11 @@
 
                     <!-- STATE 1: Belum generate VA -->
                     <div id="boxGenerateBri">
+                        <div id="paymentErrorAlert" class="hidden">
+                            <x-alert type="danger" :dismissible="false">
+                                <span id="paymentErrorMessage"></span>
+                            </x-alert>
+                        </div>
                         <button type="button" id="btnGenerateBriVa"
                                 onclick="generateBriVa()"
                                 class="w-full py-4 px-6 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-wukirsari-primary/25 transition-all active:scale-98">
@@ -598,6 +607,7 @@
     var CSRF_TOKEN        = '{{ csrf_token() }}';
     var BASE_PAY_AMOUNT   = {{ (int) round($booking->paid_amount) }};
     var FEE_RATES         = @json($frontendFeeRates);
+    var PAYMENT_ERROR_MESSAGE = @json($paymentErrorMsg);
 
     var _briPollInterval  = null;
     var _briCountdownInterval = null;
@@ -861,13 +871,54 @@
     }
 
     // ─────────────────────────────────────────────────────────────
+    // ERROR ALERT DISPLAY
+    // ─────────────────────────────────────────────────────────────
+    function showPaymentError(message) {
+        var alertBox = document.getElementById('paymentErrorAlert');
+        var alertMsg = document.getElementById('paymentErrorMessage');
+        if (!alertBox || !alertMsg) {
+            var panelBri = document.getElementById('panelBri');
+            if (!panelBri) return;
+            var alertHtml = '<div id="paymentErrorAlert" class="mb-6 p-4 rounded-2xl border bg-rose-50 border-rose-300 text-rose-900 text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 shadow-xs" role="alert">'
+                + '<div class="flex items-center gap-3">'
+                + '<svg class="w-5 h-5 text-rose-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">'
+                + '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/>'
+                + '</svg>'
+                + '<span id="paymentErrorMessage"></span>'
+                + '</div>'
+                + '</div>';
+            panelBri.insertAdjacentHTML('afterbegin', alertHtml);
+            alertBox = document.getElementById('paymentErrorAlert');
+            alertMsg = document.getElementById('paymentErrorMessage');
+        }
+        if (alertMsg) alertMsg.textContent = message;
+        if (alertBox) alertBox.classList.remove('hidden');
+        alertBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function hidePaymentError() {
+        var alertBox = document.getElementById('paymentErrorAlert');
+        var alertMsg = document.getElementById('paymentErrorMessage');
+        if (alertMsg) alertMsg.textContent = '';
+        if (alertBox) alertBox.classList.add('hidden');
+    }
+
+    // ─────────────────────────────────────────────────────────────
     // GENERATE BRIVA (POST /booking/{code}/charge)
     // ─────────────────────────────────────────────────────────────
+    var _briProcessing = false;
+    
     function generateBriVa() {
+        if (_briProcessing) return;
+        
         var btn  = document.getElementById('btnGenerateBriVa');
         var text = document.getElementById('btnGenerateBriText');
+        var origText = 'Terbitkan Nomor BRI Virtual Account';
+        
         if (btn) btn.disabled = true;
         if (text) text.textContent = 'Memproses...';
+        _briProcessing = true;
+        hidePaymentError();
 
         fetch(CHARGE_URL, {
             method: 'POST',
@@ -885,17 +936,20 @@
             } else if (res.data.status === 'already_paid') {
                 window.location.href = res.data.redirect_url || SUCCESS_URL;
             } else {
-                var msg = (res.data.message) || 'Gagal membuat BRIVA. Coba lagi.';
-                alert(msg);
+                var msg = res.data.message || PAYMENT_ERROR_MESSAGE;
+                showPaymentError(msg);
                 if (btn) btn.disabled = false;
-                if (text) text.textContent = 'Terbitkan Nomor BRI Virtual Account';
+                if (text) text.textContent = origText;
             }
         })
         .catch(function (err) {
             console.error('generateBriVa error:', err);
-            alert('Terjadi kesalahan jaringan. Pastikan koneksi internet Anda stabil dan coba lagi.');
+            showPaymentError(PAYMENT_ERROR_MESSAGE);
             if (btn) btn.disabled = false;
-            if (text) text.textContent = 'Terbitkan Nomor BRI Virtual Account';
+            if (text) text.textContent = origText;
+        })
+        .finally(function () {
+            _briProcessing = false;
         });
     }
 

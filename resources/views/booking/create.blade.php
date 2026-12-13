@@ -220,10 +220,14 @@
                                 <span id="waStatusBadge" class="hidden text-xs font-bold px-2 py-0.5 rounded-full transition-all whitespace-nowrap"></span>
                             </div>
                             <div class="relative min-w-0">
-                                <input id="wa" value="{{ old('customer_phone', auth()->user()->phone ?? '') }}" class="w-full min-w-0 pl-4 pr-11 py-3 rounded-lg border border-wukirsari-border bg-white text-merapiText-primary text-sm tabular-nums focus:outline-none focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" inputmode="tel" placeholder="Contoh: 081234567890" autocomplete="tel">
+                                <input id="wa" name="customer_phone_display" value="{{ old('customer_phone', auth()->user()->phone ?? '') }}" type="tel" inputmode="numeric" autocomplete="tel" class="w-full min-w-0 pl-4 pr-11 py-3 rounded-lg border {{ $errors->has('customer_phone') ? 'border-rose-600' : 'border-wukirsari-border' }} bg-white text-merapiText-primary text-sm tabular-nums focus:outline-none focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" placeholder="Contoh: 081234567890">
                                 <div id="waStatusIcon" class="absolute right-3.5 top-1/2 -translate-y-1/2 flex items-center justify-center transition-all pointer-events-none"></div>
                             </div>
-                            <span id="waFeedback" class="hidden text-[13px] text-merapiText-secondary font-medium transition-colors">Nomor aktif</span>
+                            @error('customer_phone')
+                                <span id="waFeedback" class="block text-[13px] text-rose-700 font-medium transition-colors">{{ $message }}</span>
+                            @else
+                                <span id="waFeedback" class="hidden text-[13px] text-merapiText-secondary font-medium transition-colors">Nomor aktif</span>
+                            @enderror
                         </div>
                     </div>
  
@@ -1077,36 +1081,42 @@ function checkWhatsAppNumber(raw) {
   if (!raw || !raw.trim()) {
     return { status: 'empty' };
   }
-  
-  let cleaned = raw.trim().replace(/[\s\-\.]/g, '');
+
+  // Sanitasi: hanya digit dan satu '+' di awal yang diizinkan
+  let s = raw.trim().replace(/[^\d+]/g, '');
+  if (s.includes('+') && !s.startsWith('+')) s = s.replace(/\+/g, '');
+  if (s.startsWith('+')) s = '+' + s.slice(1).replace(/\+/g, '');
+
+  // Normalisasi ke format lokal 08…
+  let cleaned = s;
   if (cleaned.startsWith('+62')) {
     cleaned = '0' + cleaned.substring(3);
   } else if (cleaned.startsWith('62')) {
     cleaned = '0' + cleaned.substring(2);
   }
-  
+
   const digits = cleaned.replace(/\D/g, '');
-  
-  // Deteksi Telepon Rumah / PSTN (bukan seluler WhatsApp)
+
   const pstn = ['021', '022', '024', '031', '0274', '0271', '0281', '0251', '0267', '0282', '0291'];
   for (let p of pstn) {
     if (digits.startsWith(p)) {
       return {
         status: 'invalid',
         reason: 'Telepon Rumah (Bukan WA)',
-        detail: 'Nomor telepon rumah/kantor tidak dapat menerima WhatsApp e-tiket.'
+        detail: 'Nomor tidak valid. Contoh: 081234567890'
       };
     }
   }
-  
+
   if (!digits.startsWith('08')) {
     return {
       status: 'invalid',
       reason: 'Bukan Nomor Seluler',
-      detail: 'Gunakan nomor seluler diawali 08xx atau +628xx.'
+      detail: 'Nomor tidak valid. Contoh: 081234567890'
     };
   }
-  
+
+  // Operator check dipertahankan untuk feedback awalnya, panjang 10-14 total (termasuk 62)
   const prefix4 = digits.substring(0, 4);
   let opName = null;
   for (let op of INDO_OPERATORS) {
@@ -1115,39 +1125,42 @@ function checkWhatsAppNumber(raw) {
       break;
     }
   }
-  
+
   if (!opName) {
     return {
       status: 'invalid',
       reason: 'Prefix Tidak Dikenal',
-      detail: 'Prefix operator seluler belum terdaftar di Indonesia.'
+      detail: 'Nomor tidak valid. Contoh: 081234567890'
     };
   }
-  
-  if (digits.length < 10) {
+
+  if (digits.length < 10 || digits.length > 14) {
     return {
-      status: 'typing',
-      reason: `Format Nomor (${digits.length}/10-13 digit)`,
-      detail: `Lengkapi nomor WhatsApp Anda (${digits.length} digit). Minimal 10 digit.`
+      status: digits.length < 10 ? 'typing' : 'invalid',
+      reason: digits.length < 10 ? `Format Nomor (${digits.length}/10-14 digit)` : 'Nomor Terlalu Panjang',
+      detail: digits.length < 10 ? `Nomor tidak valid. Contoh: 081234567890` : 'Nomor tidak valid. Contoh: 081234567890'
     };
   }
-  
-  if (digits.length > 13) {
-    return {
-      status: 'invalid',
-      reason: 'Nomor Terlalu Panjang',
-      detail: `Nomor melebihi batas maksimal seluler Indonesia (${digits.length} digit).`
-    };
-  }
-  
+
   const intlNumber = '62' + digits.substring(1);
   return {
     status: 'valid',
     localNumber: digits,
     intlNumber: intlNumber,
-    reason: 'WhatsApp Aktif',
-    detail: '*Nomor WhatsApp terverifikasi. E-tiket siap dikirim ke nomor ini.'
+    reason: 'Format nomor valid',
+    detail: 'Nomor valid'
   };
+}
+
+function sanitizeWAInput(waEl) {
+  if (!waEl) return;
+  // Simpan posisi kursor sebisa mungkin; tulis ulang hanya digit + (satu + di awal)
+  const cur = waEl.selectionStart || waEl.value.length;
+  let s = waEl.value.replace(/[^\d+]/g, '');
+  if (s.includes('+') && !s.startsWith('+')) s = s.replace(/\+/g, '');
+  if (s.startsWith('+')) s = '+' + s.slice(1).replace(/\+/g, '');
+  if (s !== waEl.value) waEl.value = s;
+  try { if (cur > 0) waEl.setSelectionRange(Math.min(cur, waEl.value.length), Math.min(cur, waEl.value.length)); } catch(e) {}
 }
 
 function updateWhatsAppUI() {
@@ -1161,41 +1174,53 @@ function updateWhatsAppUI() {
   
   if (res.status === 'empty') {
     badge.className = 'hidden';
+    badge.textContent = '';
     icon.innerHTML = '';
-    waInput.classList.remove('border-emerald-500', 'ring-2', 'ring-emerald-500/15', 'border-rose-400', 'ring-rose-400/15');
+    waInput.classList.remove('border-emerald-500', 'ring-2', 'ring-emerald-500/15', 'border-rose-400', 'ring-rose-400/15', 'border-rose-600');
     feedback.className = 'hidden';
     feedback.textContent = '';
     return;
   }
-  
+
     if (res.status === 'valid') {
       badge.className = 'inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 transition-all whitespace-nowrap';
-      badge.innerHTML = '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>' + res.reason + '</span>';
+      badge.innerHTML = '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Format nomor valid</span>';
       icon.innerHTML = `<svg class="w-5 h-5 text-emerald-700" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>`;
-      waInput.classList.remove('border-rose-400', 'ring-rose-400/15', 'err');
+      waInput.classList.remove('border-rose-400', 'ring-rose-400/15', 'err', 'border-rose-600');
       waInput.classList.add('border-emerald-500', 'ring-2', 'ring-emerald-500/15');
       feedback.className = 'block text-[13px] text-merapiText-secondary font-medium transition-colors';
-      feedback.textContent = 'Nomor aktif';
+      feedback.textContent = 'Nomor valid';
     } else if (res.status === 'typing') {
-      badge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-wukirsari-sage text-merapiText-secondary border border-wukirsari-border transition-all whitespace-nowrap';
-      badge.textContent = res.reason;
-    icon.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>`;
-    waInput.classList.remove('border-emerald-500', 'ring-emerald-500/15', 'border-rose-400', 'ring-rose-400/15', 'err');
-    feedback.className = 'hidden';
-    feedback.textContent = '';
+      badge.className = 'hidden';
+      badge.textContent = '';
+      icon.innerHTML = '';
+      waInput.classList.remove('border-emerald-500', 'ring-emerald-500/15', 'ring-2');
+      waInput.classList.add('border-rose-600');
+      feedback.className = 'block text-[13px] text-rose-700 font-medium transition-colors';
+      feedback.textContent = 'Nomor tidak valid. Contoh: 081234567890';
     } else {
-      badge.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 transition-all whitespace-nowrap';
-      badge.textContent = res.reason;
-    icon.innerHTML = `<svg class="w-4 h-4 text-rose-700" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>`;
-    waInput.classList.remove('border-emerald-500', 'ring-emerald-500/15');
-    waInput.classList.add('border-rose-400', 'ring-2', 'ring-rose-400/15');
-    feedback.className = 'block text-xs text-rose-700 font-medium transition-colors mt-1';
-    feedback.textContent = res.detail;
+      badge.className = 'hidden';
+      badge.textContent = '';
+      icon.innerHTML = '';
+      waInput.classList.remove('border-emerald-500', 'ring-emerald-500/15', 'ring-2');
+      waInput.classList.add('border-rose-600');
+      feedback.className = 'block text-[13px] text-rose-700 font-medium transition-colors';
+      feedback.textContent = 'Nomor tidak valid. Contoh: 081234567890';
   }
 }
 
-$('#wa').addEventListener('input', updateWhatsAppUI);
-$('#wa').addEventListener('blur', updateWhatsAppUI);
+$('#wa').addEventListener('input', e => {
+  sanitizeWAInput(e.currentTarget);
+  updateWhatsAppUI();
+});
+$('#wa').addEventListener('paste', () => setTimeout(() => {
+  sanitizeWAInput($('#wa'));
+  updateWhatsAppUI();
+}, 0));
+$('#wa').addEventListener('blur', () => {
+  sanitizeWAInput($('#wa'));
+  updateWhatsAppUI();
+});
 
 /* ====== SUBMIT FORM ====== */
 $('#submit').onclick = () => {
