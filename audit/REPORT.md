@@ -1,13 +1,13 @@
 # Laporan Audit UI Otomatis — Jeep Wukirsari
 
-Dihasilkan: 2026-12-13T16:01:11.397Z | Total halaman × viewport: **108**
+Dihasilkan: 2026-12-13T16:59:50.884Z | Total halaman × viewport: **108**
 
 ## Perubahan sejak baseline
-- **Temuan BARU**: 3
-- **Temuan TERSELESAIKAN**: 3
-- **Temuan Tetap**: 180
-- Contoh baru: `desktop:05-booking-payment|req|http://127.0.0.1:8000/booking/slot-availability?trip_date=2026-12-14&jeep_quantity=2`, `desktop:05-booking-payment|color|backgroundColor:#00529C`, `desktop:05-booking-payment|color|color:#0C4A6E`
-- Contoh selesai: `desktop:31-admin-settings-akun|color|color:#4C0519`, `mobile:31-admin-settings-akun|color|color:#4C0519`, `wide:31-admin-settings-akun|color|color:#4C0519`
+- **Temuan BARU**: 2
+- **Temuan TERSELESAIKAN**: 1
+- **Temuan Tetap**: 182
+- Contoh baru: `mobile:01-home|touch|button.hero-indicator.text-white/50`, `mobile:01-home|touch|button.hero-indicator.font-bold`
+- Contoh selesai: `desktop:05-booking-payment|req|http://127.0.0.1:8000/booking/slot-availability?trip_date=2026-12-14&jeep_quantity=2`
 
 ## Ringkasan per Halaman
 | Halaman | VP | HTTP/Net | Ovfl | Img | <12px | Kontras | Axe | Touch | Font | Warna | Char | H1/Lvl | Empty |
@@ -17,7 +17,7 @@ Dihasilkan: 2026-12-13T16:01:11.397Z | Total halaman × viewport: **108**
 | `02-package-detail-ketentuan` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `03-booking-create-empty` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `04-booking-create-filled` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `05-booking-payment` | desktop | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| `05-booking-payment` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `06-booking-success` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `07-ticket-show-public` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `08-reviews-index` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -48,7 +48,7 @@ Dihasilkan: 2026-12-13T16:01:11.397Z | Total halaman × viewport: **108**
 | `33-admin-settings-beranda` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `34-admin-settings-operasional` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `35-admin-settings-pembayaran` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
-| `01-home` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `01-home` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 1 | 0 | 0 | 0 |
 | `02-package-detail` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `02-package-detail-ketentuan` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `03-booking-create-empty` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -122,11 +122,16 @@ Dihasilkan: 2026-12-13T16:01:11.397Z | Total halaman × viewport: **108**
 | `35-admin-settings-pembayaran` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 
 ## Detail Temuan Non-Nol (Maks. 5 Contoh per Kategori)
-### 1. Error HTTP / Console / Request Gagal (4 temuan sampel/grup)
-- `desktop/05-booking-payment` failed: http://127.0.0.1:8000/booking/slot-availability?trip_date=2026-12-14&jeep_quantity=2 (net::ERR_ABORTED)
+### 1. Error HTTP / Console / Request Gagal (3 temuan sampel/grup)
 - `desktop/21-admin-scanner` console: Permissions policy violation: camera is not allowed in this document.
 - `mobile/21-admin-scanner` console: Permissions policy violation: camera is not allowed in this document.
 - `wide/21-admin-scanner` console: Permissions policy violation: camera is not allowed in this document.
+### 7. Target Sentuh Mobile (< 40x40px) (5 temuan sampel/grup)
+- `mobile/01-home` `button.hero-indicator.text-white/50` (14x20) "01"
+- `mobile/01-home` `button.hero-indicator.font-bold` (17x20) "02"
+- `mobile/01-home` `button.hero-indicator.text-white/50` (17x20) "03"
+- `mobile/01-home` `button.hero-indicator.text-white/50` (18x20) "04"
+- `mobile/01-home` `button.hero-indicator.text-white/50` (17x20) "05"
 ### 9. Warna di Luar Token (Top Pemakaian) (108 temuan sampel/grup)
 - `desktop/01-home` color `#3D6B49` (66x, cth: `svg`)
 - `desktop/01-home` borderTopColor `#DCE6DE` (3x, cth: `div.flex.items-center`)
@@ -148,7 +153,7 @@ Dihasilkan: 2026-12-13T16:01:11.397Z | Total halaman × viewport: **108**
 - `#DCE6DE` [lainnya]: **9x** di 3 halaman — `div.flex.items-center`
 - `#FCD34D` [lainnya]: **9x** di 6 halaman — `div.p-4.rounded-2xl`, `span.px-2.5.py-0.5`
 - `#3730A3` [lainnya]: **9x** di 3 halaman — `div.w-11.h-11`
-- `#4C0519` [lainnya]: **6x** di 3 halaman — `tr.bg-rose-100/70.font-black`
+- `#4C0519` [lainnya]: **6x** di 3 halaman — `tr.bg-rose-100.font-black`
 - `#2563EB` [lainnya]: **6x** di 3 halaman — `div.bg-blue-600`
 - `#9333EA` [lainnya]: **6x** di 3 halaman — `div.bg-purple-600`
 - `#FDE047` [semantik status]: **4x** di 2 halaman — `svg`
@@ -173,4 +178,5 @@ Dihasilkan: 2026-12-13T16:01:11.397Z | Total halaman × viewport: **108**
 ### c. Axe Semua Halaman (per Rule ID)
 - 0 pelanggaran axe di seluruh halaman.
 ### d. Target Sentuh Mobile < 40x40px (Top 10 Kelompok)
-- 0 target sentuh < 40x40px.
+- `button.hero-indicator.text-white/50`: **4x** (rata-rata 17x20px)
+- `button.hero-indicator.font-bold`: **1x** (rata-rata 17x20px)

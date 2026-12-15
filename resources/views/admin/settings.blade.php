@@ -286,133 +286,136 @@
             <!-- ========================================== -->
             <div id="tab-content-beranda" class="settings-tab-content space-y-4 sm:space-y-6 hidden">
                 
-                <!-- Form Banner & Slider Beranda -->
+                <!-- Form Banner Beranda (Slide 01 - 05) -->
                 <form action="{{ route('admin.settings.basecamp') }}" method="POST" enctype="multipart/form-data" class="space-y-4 sm:space-y-6">
                     @csrf
 
-                    <!-- Background Utama Beranda (Slide 01) -->
                     <div class="bg-white rounded-2xl border border-wukirsari-border/90 shadow-2xs overflow-hidden">
                         <div class="p-4 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-wukirsari-cream/50">
                             <div>
-                                <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Background Utama Beranda (Slide 01)</h2>
-                                <p class="text-xs sm:text-xs text-merapiText-secondary">Foto utama yang pertama kali dilihat wisatawan saat membuka website.</p>
+                                <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Banner Beranda</h2>
+                                <p class="text-xs sm:text-xs text-merapiText-secondary">Foto utama beranda (Slide 01) dan slide foto destinasi tambahan (02 &ndash; 05).</p>
                             </div>
                             <span class="px-2.5 py-0.5 sm:py-1 rounded-full text-xs font-bold self-start sm:self-auto {{ !empty($basecamp['hero_background']) ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-emerald-50 text-emerald-800 border border-emerald-200' }}">
                                 {{ !empty($basecamp['hero_background']) ? 'Foto Kustom Aktif' : 'Foto Default' }}
                             </span>
                         </div>
 
-                        <div class="p-4 sm:p-6">
+                        <div class="p-4 sm:p-6 space-y-6">
+                            <!-- Slide 01: Background Utama Beranda -->
                             <div class="max-w-3xl space-y-3.5 sm:space-y-4">
-                            <!-- Live Cinematic Preview Box (Responsive Height) -->
-                            <div class="relative w-full h-44 sm:h-64 rounded-2xl overflow-hidden bg-slate-900 border border-wukirsari-border shadow-inner">
-                                <img id="preview_hero_bg" 
-                                     src="{{ !empty($basecamp['hero_background']) ? (str_starts_with($basecamp['hero_background'], 'http') ? $basecamp['hero_background'] : asset($basecamp['hero_background'])) : asset('img/beranda.jpeg') }}" 
-                                     alt="Preview Background Beranda" 
-                                     class="w-full h-full object-cover object-center filter brightness-90 transition-all duration-300">
-                                
-                                <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-transparent flex flex-col justify-end p-4 sm:p-6 text-white pointer-events-none">
-                                    <span class="text-xs text-xs font-bold uppercase tracking-wider text-emerald-400">Pratinjau Tampilan Beranda</span>
-                                    <h3 class="text-sm sm:text-xl font-extrabold font-display leading-snug drop-shadow-md max-w-xl line-clamp-2">
-                                        {{ $basecamp['hero_headline'] ?? 'Jelajahi Keindahan Alam Merapi Bersama Jeep Wukirsari' }}
-                                    </h3>
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-xs sm:text-sm font-bold text-merapiText-primary">Slide 01 &mdash; Background Utama Beranda</h3>
                                 </div>
-                            </div>
 
-                            <!-- Upload Controls (Mobile Friendly) -->
-                            <div class="flex flex-col sm:flex-row sm:items-center gap-2 pt-1">
-                                <label for="input_hero_bg_file" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition shadow-2xs">
-                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                                    <span>Upload dari Perangkat (HP/PC)</span>
-                                </label>
-                                <input aria-label="hero background file" type="file" id="input_hero_bg_file" name="hero_background_file" accept="image/png, image/jpeg, image/jpg, image/webp" class="hidden" onchange="previewHeroBgFile(this)">
-                                
-                                <button type="button" id="btn_reset_bg_file" onclick="cancelHeroBgFile()" class="hidden px-3.5 py-2 text-xs text-rose-700 hover:bg-rose-50 border border-rose-200 rounded-xl font-medium transition cursor-pointer self-start sm:self-auto">
-                                    Batal File
-                                </button>
-                            </div>
-                            <p id="label_hero_bg_filename" class="text-xs text-merapiText-secondary">Format didukung: JPG, PNG, WEBP (Maksimal 5 MB)</p>
-
-                            <!-- Optional Online URL -->
-                            <div class="pt-3 border-t border-wukirsari-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-3">
-                                <div class="flex-1 w-full">
-                                    <label class="block text-xs font-semibold text-merapiText-secondary mb-1">Atau gunakan URL Gambar Online (Opsional):</label>
-                                    <input aria-label="hero background" type="url" name="hero_background" id="input_hero_bg_url" value="{{ old('hero_background', $basecamp['hero_background'] ?? '') }}" placeholder="https://images.unsplash.com/..." oninput="previewHeroBgUrl(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                                </div>
-                                
-                                @if(!empty($basecamp['hero_background']))
-                                <div class="shrink-0 pt-0.5 sm:pt-4">
-                                    <label class="inline-flex items-center gap-1.5 text-xs text-rose-700 hover:text-rose-700 font-bold cursor-pointer">
-                                        <input aria-label="reset hero background" type="checkbox" name="reset_hero_background" value="1" onchange="toggleResetDefaultBg(this)" class="rounded text-rose-700 focus:ring-rose-500">
-                                        <span>Reset ke Foto Default</span>
-                                    </label>
-                                </div>
-                                @endif
-                            </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Slide Foto Destinasi Tambahan (02 - 05) -->
-                    <div class="bg-white rounded-2xl border border-wukirsari-border/90 shadow-2xs overflow-hidden">
-                        <div class="p-4 sm:p-6 border-b border-wukirsari-border bg-wukirsari-cream/50">
-                            <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Slide Foto Destinasi Tambahan (02 &ndash; 05)</h2>
-                            <p class="text-xs sm:text-xs text-merapiText-secondary">Foto yang berganti otomatis saat slider beranda berjalan.</p>
-                        </div>
-
-                        <div class="p-4 sm:p-6">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
-                                @php
-                                    $slidesConfig = [
-                                        1 => ['num' => '02', 'default_loc' => 'Spot Sunrise', 'default_img' => 'img/sunrise_trip.jpeg'],
-                                        2 => ['num' => '03', 'default_loc' => 'Jalur Offroad', 'default_img' => 'img/long_trip.jpeg'],
-                                        3 => ['num' => '04', 'default_loc' => 'Museum Kampung Hilang', 'default_img' => 'img/medium_trip_a.jpeg'],
-                                        4 => ['num' => '05', 'default_loc' => 'Manuver Air', 'default_img' => 'img/manuver_air.png'],
-                                    ];
-                                @endphp
-
-                                @foreach($slidesConfig as $idx => $cfg)
-                                    @php
-                                        $slideVal = $basecamp["hero_slide_{$idx}"] ?? null;
-                                        $slideSrc = !empty($slideVal) ? (str_starts_with($slideVal, 'http') ? $slideVal : asset($slideVal)) : asset($cfg['default_img']);
-                                    @endphp
-                                    <div class="p-3.5 rounded-xl border border-wukirsari-border bg-wukirsari-cream/60 space-y-2.5">
-                                        <div class="flex items-center justify-between">
-                                            <span class="px-2 py-0.5 rounded-lg bg-emerald-800 text-white font-extrabold text-xs text-xs">Slide {{ $cfg['num'] }}</span>
-                                            <span class="text-xs sm:text-xs font-semibold text-merapiText-secondary">{{ $cfg['default_loc'] }}</span>
-                                        </div>
-
-                                        <div class="flex items-center gap-3">
-                                            <div class="relative w-20 h-16 rounded-lg overflow-hidden shrink-0">
-                                                <img id="preview_slide_{{ $idx }}" src="{{ $slideSrc }}" alt="Slide {{ $cfg['num'] }}" class="w-full h-full object-cover">
-                                            </div>
-                                            <div class="flex-1 min-w-0 space-y-1.5">
-                                                <label for="input_slide_{{ $idx }}_file" class="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white rounded-lg text-xs font-bold cursor-pointer transition">
-                                                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                                                    <span>Ganti Foto</span>
-                                                </label>
-                                                <input aria-label="hero slide {{ $idx }} file" type="file" id="input_slide_{{ $idx }}_file" name="hero_slide_{{ $idx }}_file" accept="image/png, image/jpeg, image/jpg, image/webp" class="hidden" data-slide-index="{{ $idx }}" onchange="previewExtraSlideFile(this)">
-                                                <p id="label_slide_{{ $idx }}_name" class="text-xs text-merapiText-secondary truncate">Pilih foto dari device</p>
-                                            </div>
-                                        </div>
-
-                                        <div>
-                                            <input aria-label="hero slide {{ $idx }}" type="url" name="hero_slide_{{ $idx }}" id="input_slide_{{ $idx }}_url" value="{{ old("hero_slide_{$idx}", $slideVal ?? '') }}" placeholder="Atau URL Online: https://..." data-slide-index="{{ $idx }}" oninput="previewExtraSlideUrl(this)" class="w-full px-3 py-1.5 rounded-lg border border-wukirsari-border bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                                        </div>
-
-                                        @if(!empty($slideVal))
-                                        <div class="pt-0.5">
-                                            <label class="inline-flex items-center gap-1 text-xs text-rose-700 hover:text-rose-700 font-semibold cursor-pointer">
-                                                <input aria-label="reset hero slide {{ $idx }}" type="checkbox" name="reset_hero_slide_{{ $idx }}" value="1" class="rounded text-rose-700 focus:ring-rose-500">
-                                                <span>Kembalikan default</span>
-                                            </label>
-                                        </div>
-                                        @endif
+                                <!-- Live Cinematic Preview Box (Responsive Height) -->
+                                <div class="relative w-full h-44 sm:h-64 rounded-2xl overflow-hidden bg-slate-900 border border-wukirsari-border shadow-inner">
+                                    <img id="preview_hero_bg" 
+                                         src="{{ !empty($basecamp['hero_background']) ? (str_starts_with($basecamp['hero_background'], 'http') ? $basecamp['hero_background'] : asset($basecamp['hero_background'])) : asset('img/beranda.jpeg') }}" 
+                                         alt="Preview Background Beranda" 
+                                         class="w-full h-full object-cover object-center filter brightness-90 transition-all duration-300">
+                                    
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-4 sm:p-6 text-white pointer-events-none">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-white">PRATINJAU TAMPILAN BERANDA</span>
+                                        <h3 class="text-sm sm:text-xl font-extrabold font-display leading-snug drop-shadow-md max-w-xl line-clamp-2 text-white">
+                                            {{ $basecamp['hero_headline'] ?? 'Jelajahi Keindahan Alam Merapi Bersama Jeep Wukirsari' }}
+                                        </h3>
                                     </div>
-                                @endforeach
+                                </div>
+
+                                <!-- Upload Controls (Mobile Friendly) -->
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-2 pt-1">
+                                    <label for="input_hero_bg_file" class="btn-md w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 rounded-xl border border-wukirsari-primary bg-white hover:bg-wukirsari-sage active:scale-95 text-wukirsari-primary cursor-pointer transition shadow-2xs">
+                                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                                        <span>Upload dari Perangkat (HP/PC)</span>
+                                    </label>
+                                    <input aria-label="hero background file" type="file" id="input_hero_bg_file" name="hero_background_file" accept="image/png, image/jpeg, image/jpg, image/webp" class="hidden" onchange="previewHeroBgFile(this)">
+                                    
+                                    <button type="button" id="btn_reset_bg_file" onclick="cancelHeroBgFile()" class="hidden btn-sm px-3.5 text-rose-700 hover:bg-rose-50 border border-rose-200 rounded-xl transition cursor-pointer self-start sm:self-auto">
+                                        Batal File
+                                    </button>
+                                </div>
+                                <p id="label_hero_bg_filename" class="text-xs text-merapiText-secondary">Format didukung: JPG, PNG, WEBP (Maksimal 5 MB)</p>
+
+                                <!-- Optional Online URL -->
+                                <div class="pt-3 border-t border-wukirsari-border space-y-2.5">
+                                    <div>
+                                        <label for="input_hero_bg_url" class="block text-xs font-semibold text-merapiText-secondary mb-1">URL gambar online (opsional)</label>
+                                        <input aria-label="URL gambar online (opsional)" type="url" name="hero_background" id="input_hero_bg_url" value="{{ old('hero_background', $basecamp['hero_background'] ?? '') }}" placeholder="https://images.unsplash.com/..." oninput="previewHeroBgUrl(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    </div>
+                                    
+                                    @if(!empty($basecamp['hero_background']))
+                                    <div>
+                                        <label class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 text-xs text-merapiText-secondary font-medium cursor-pointer">
+                                            <input aria-label="Kembalikan ke foto default saat disimpan" type="checkbox" name="reset_hero_background" value="1" onchange="toggleResetDefaultBg(this)" class="min-w-10 min-h-10 sm:min-w-0 sm:min-h-0 sm:w-4 sm:h-4 rounded border-wukirsari-border accent-wukirsari-primary focus:ring-wukirsari-primary cursor-pointer">
+                                            <span>Kembalikan ke foto default saat disimpan</span>
+                                        </label>
+                                    </div>
+                                    @endif
+                                </div>
                             </div>
 
-                            <div class="pt-4 mt-4 border-t border-wukirsari-border flex justify-end">
+                            <!-- Slide 02 - 05: Slide Foto Destinasi Tambahan -->
+                            <div class="pt-5 border-t border-wukirsari-border space-y-3.5">
+                                <div>
+                                    <h3 class="text-xs sm:text-sm font-bold text-merapiText-primary">Slide Foto Destinasi Tambahan (02 &ndash; 05)</h3>
+                                    <p class="text-xs text-merapiText-secondary">Foto yang berganti otomatis saat slider beranda berjalan.</p>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+                                    @php
+                                        $slidesConfig = [
+                                            1 => ['num' => '02', 'default_loc' => 'Spot Sunrise', 'default_img' => 'img/sunrise_trip.jpeg'],
+                                            2 => ['num' => '03', 'default_loc' => 'Jalur Offroad', 'default_img' => 'img/long_trip.jpeg'],
+                                            3 => ['num' => '04', 'default_loc' => 'Museum Kampung Hilang', 'default_img' => 'img/medium_trip_a.jpeg'],
+                                            4 => ['num' => '05', 'default_loc' => 'Manuver Air', 'default_img' => 'img/manuver_air.png'],
+                                        ];
+                                    @endphp
+
+                                    @foreach($slidesConfig as $idx => $cfg)
+                                        @php
+                                            $slideVal = $basecamp["hero_slide_{$idx}"] ?? null;
+                                            $slideSrc = !empty($slideVal) ? (str_starts_with($slideVal, 'http') ? $slideVal : asset($slideVal)) : asset($cfg['default_img']);
+                                        @endphp
+                                        <div class="p-3.5 rounded-xl border border-wukirsari-border bg-wukirsari-cream/60 space-y-2.5">
+                                            <div class="flex items-center justify-between">
+                                                <span class="px-2 py-0.5 rounded-lg bg-emerald-800 text-white font-extrabold text-xs">Slide {{ $cfg['num'] }}</span>
+                                                <span class="text-xs font-semibold text-merapiText-secondary">{{ $cfg['default_loc'] }}</span>
+                                            </div>
+
+                                            <div class="flex items-center gap-3">
+                                                <div class="relative w-20 h-16 rounded-lg overflow-hidden shrink-0">
+                                                    <img id="preview_slide_{{ $idx }}" src="{{ $slideSrc }}" alt="Slide {{ $cfg['num'] }}" class="w-full h-full object-cover">
+                                                </div>
+                                                <div class="flex-1 min-w-0 space-y-1.5">
+                                                    <label for="input_slide_{{ $idx }}_file" class="btn-sm inline-flex items-center justify-center gap-1.5 px-3 rounded-xl border border-wukirsari-primary bg-white hover:bg-wukirsari-sage active:scale-95 text-wukirsari-primary cursor-pointer transition">
+                                                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                                                        <span>Ganti Foto</span>
+                                                    </label>
+                                                    <input aria-label="hero slide {{ $idx }} file" type="file" id="input_slide_{{ $idx }}_file" name="hero_slide_{{ $idx }}_file" accept="image/png, image/jpeg, image/jpg, image/webp" class="hidden" data-slide-index="{{ $idx }}" onchange="previewExtraSlideFile(this)">
+                                                    <p id="label_slide_{{ $idx }}_name" class="text-xs text-merapiText-secondary truncate">Pilih foto dari perangkat</p>
+                                                </div>
+                                            </div>
+
+                                            <div>
+                                                <label for="input_slide_{{ $idx }}_url" class="block text-xs font-semibold text-merapiText-secondary mb-1">URL gambar online (opsional)</label>
+                                                <input aria-label="URL gambar online (opsional)" type="url" name="hero_slide_{{ $idx }}" id="input_slide_{{ $idx }}_url" value="{{ old("hero_slide_{$idx}", $slideVal ?? '') }}" placeholder="https://..." data-slide-index="{{ $idx }}" oninput="previewExtraSlideUrl(this)" class="w-full px-3 py-1.5 rounded-lg border border-wukirsari-border bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                            </div>
+
+                                            @if(!empty($slideVal))
+                                            <div class="pt-0.5">
+                                                <label class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 text-xs text-merapiText-secondary font-medium cursor-pointer">
+                                                    <input aria-label="Kembalikan ke foto default saat disimpan" type="checkbox" name="reset_hero_slide_{{ $idx }}" value="1" class="min-w-10 min-h-10 sm:min-w-0 sm:min-h-0 sm:w-4 sm:h-4 rounded border-wukirsari-border accent-wukirsari-primary focus:ring-wukirsari-primary cursor-pointer">
+                                                    <span>Kembalikan ke foto default saat disimpan</span>
+                                                </label>
+                                            </div>
+                                            @endif
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-wukirsari-border flex justify-end">
                                 <button type="submit" class="btn-md w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover active:scale-95 text-white shadow-xs hover:shadow transition-all cursor-pointer">
                                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                                     <span>Simpan Perubahan Banner Beranda</span>
@@ -435,17 +438,17 @@
                         <div class="p-4 sm:p-6 space-y-4 sm:space-y-5">
                             <div class="max-w-3xl grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
                                 <div>
-                                    <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Judul Galeri Beranda</label>
-                                    <input aria-label="gallery title" type="text" name="gallery_title" value="{{ old('gallery_title', $basecamp['gallery_title'] ?? 'Jelajahi Momen Indah Bersama Kami') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <label for="input_gallery_title" class="block text-xs font-bold text-merapiText-primary mb-1.5">Judul Galeri Beranda</label>
+                                    <input id="input_gallery_title" aria-label="Judul Galeri Beranda" type="text" name="gallery_title" value="{{ old('gallery_title', $basecamp['gallery_title'] ?? 'Jelajahi Momen Indah Bersama Kami') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Subjudul / Deskripsi Galeri</label>
-                                    <input aria-label="gallery subtitle" type="text" name="gallery_subtitle" value="{{ old('gallery_subtitle', $basecamp['gallery_subtitle'] ?? 'Kumpulan foto perjalanan seru di berbagai rute wisata.') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <label for="input_gallery_subtitle" class="block text-xs font-bold text-merapiText-primary mb-1.5">Subjudul / Deskripsi Galeri</label>
+                                    <input id="input_gallery_subtitle" aria-label="Subjudul / Deskripsi Galeri" type="text" name="gallery_subtitle" value="{{ old('gallery_subtitle', $basecamp['gallery_subtitle'] ?? 'Kumpulan foto perjalanan seru di berbagai rute wisata.') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
                                 </div>
                             </div>
 
-                            <!-- Grid 5 Foto Galeri (Responsive) -->
-                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 pt-2">
+                            <!-- Grid 5 Foto Galeri (3 kolom di baris 1, 2 kartu terpusat di baris 2, ukuran seragam) -->
+                            <div class="flex flex-wrap justify-center gap-4 pt-2">
                                 @for($i = 1; $i <= 5; $i++)
                                 @php
                                     $defaultImg = asset("img/{$i}.jpeg");
@@ -453,7 +456,7 @@
                                     $isCustom = !empty($basecamp["gallery_image_{$i}"]);
                                     $captionVal = $basecamp["gallery_caption_{$i}"] ?? "Momen Petualangan {$i}";
                                 @endphp
-                                <div class="p-3 sm:p-3.5 rounded-xl border border-wukirsari-border bg-wukirsari-cream/60 space-y-2.5">
+                                <div class="w-full sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)] flex flex-col p-3.5 rounded-xl border border-wukirsari-border bg-wukirsari-cream/60 space-y-2.5">
                                     <div class="flex items-center justify-between">
                                         <span class="px-2 py-0.5 rounded-lg bg-emerald-800 text-white font-extrabold text-xs">Foto 0{{ $i }}</span>
                                         <span class="text-xs font-bold {{ $isCustom ? 'text-amber-700' : 'text-merapiText-muted' }}">
@@ -467,7 +470,7 @@
                                     </div>
 
                                     <div class="space-y-1.5">
-                                        <label for="input_gallery_{{ $i }}_file" class="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white rounded-lg text-xs font-bold cursor-pointer transition w-full justify-center">
+                                        <label for="input_gallery_{{ $i }}_file" class="btn-sm inline-flex items-center justify-center gap-1.5 px-3 rounded-xl border border-wukirsari-primary bg-white hover:bg-wukirsari-sage active:scale-95 text-wukirsari-primary cursor-pointer transition w-full">
                                             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                                             <span>Upload Foto</span>
                                         </label>
@@ -476,14 +479,15 @@
                                     </div>
 
                                     <div>
-                                        <input aria-label="gallery caption {{ $i }}" type="text" name="gallery_caption_{{ $i }}" value="{{ old("gallery_caption_{$i}", $captionVal) }}" placeholder="Keterangan foto..." class="w-full px-2.5 py-1.5 rounded-lg border border-wukirsari-border bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                        <label for="input_gallery_caption_{{ $i }}" class="block text-xs font-semibold text-merapiText-secondary mb-1">Keterangan foto</label>
+                                        <input id="input_gallery_caption_{{ $i }}" aria-label="Keterangan foto" type="text" name="gallery_caption_{{ $i }}" value="{{ old("gallery_caption_{$i}", $captionVal) }}" placeholder="Keterangan foto..." class="w-full px-2.5 py-1.5 rounded-lg border border-wukirsari-border bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
                                     </div>
 
                                     @if($isCustom)
-                                    <div class="pt-0.5">
-                                        <label class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 text-xs text-rose-700 font-semibold cursor-pointer">
-                                            <input aria-label="reset gallery {{ $i }}" type="checkbox" name="reset_gallery_{{ $i }}" value="1" data-gallery-index="{{ $i }}" onchange="toggleResetGallery(this)" class="min-w-10 min-h-10 sm:min-w-0 sm:min-h-0 rounded text-rose-700 focus:ring-rose-500">
-                                            <span>Kembalikan default</span>
+                                    <div class="pt-0.5 mt-auto">
+                                        <label class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 text-xs text-merapiText-secondary font-medium cursor-pointer">
+                                            <input aria-label="Kembalikan ke foto default saat disimpan" type="checkbox" name="reset_gallery_{{ $i }}" value="1" data-gallery-index="{{ $i }}" onchange="toggleResetGallery(this)" class="min-w-10 min-h-10 sm:min-w-0 sm:min-h-0 sm:w-4 sm:h-4 rounded border-wukirsari-border accent-wukirsari-primary focus:ring-wukirsari-primary cursor-pointer">
+                                            <span>Kembalikan ke foto default saat disimpan</span>
                                         </label>
                                     </div>
                                     @endif

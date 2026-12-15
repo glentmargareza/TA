@@ -268,81 +268,70 @@
             <!-- TAB 2: LAPORAN LABA RUGI (P&L STATEMENT)   -->
             <!-- ========================================== -->
 
-            <!-- 4 KARTU METRIK LABA RUGI (SESUAI REQUEST USER) -->
+            <!-- 4 KARTU METRIK LABA RUGI -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5 tabular-nums">
                 <!-- 1. Card Total Pendapatan -->
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-bold text-merapiText-secondary uppercase tracking-wider">Total Pendapatan</span>
-                    </div>
-                    <div class="mt-3">
-                        <span class="text-xl sm:text-2xl font-black text-merapiText-primary tracking-tight block">
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex flex-col h-full">
+                    <span class="text-xs font-bold text-merapiText-secondary uppercase tracking-wider truncate block">Total Pendapatan</span>
+                    <div class="mt-2.5">
+                        <span class="text-xl sm:text-2xl font-black text-merapiText-primary tracking-tight block whitespace-nowrap tabular-nums">
                             Rp {{ number_format($grossIncome, 0, ',', '.') }}
                         </span>
-                        <p class="text-xs font-semibold text-merapiText-secondary mt-1 flex items-center gap-1.5 flex-wrap">
-                            <span class="text-emerald-700 font-bold">Paket: Rp {{ number_format($incomePackage, 0, ',', '.') }}</span>
-                            @if($incomePickup > 0)
-                            <span>&bull; Shuttle: Rp {{ number_format($incomePickup, 0, ',', '.') }}</span>
-                            @endif
-                        </p>
+                    </div>
+                    <div class="mt-2 space-y-0.5 text-xs font-semibold">
+                        <span class="block text-emerald-700 font-bold truncate">Paket: Rp {{ number_format($incomePackage, 0, ',', '.') }}</span>
+                        <span class="block text-merapiText-secondary truncate">Shuttle: Rp {{ number_format($incomePickup, 0, ',', '.') }}</span>
                     </div>
                 </div>
 
                 <!-- 2. Card Total Pengeluaran -->
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-bold text-merapiText-secondary uppercase tracking-wider">Total Pengeluaran</span>
-                    </div>
-                    <div class="mt-3">
-                        <span class="text-xl sm:text-2xl font-black text-rose-700 tracking-tight block">
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex flex-col h-full">
+                    <span class="text-xs font-bold text-merapiText-secondary uppercase tracking-wider truncate block">Total Pengeluaran</span>
+                    <div class="mt-2.5">
+                        <span class="text-xl sm:text-2xl font-black text-rose-700 tracking-tight block whitespace-nowrap tabular-nums">
                             Rp {{ number_format($totalExpenses, 0, ',', '.') }}
                         </span>
-                        <p class="text-xs font-semibold text-merapiText-secondary mt-1 flex items-center gap-1.5 flex-wrap">
-                            <span class="text-rose-700 font-bold">Operasional: Rp {{ number_format($totalOperationalExpenses ?? $totalExpenses, 0, ',', '.') }}</span>
-                            @if(!empty($paymentGatewayFee) && $paymentGatewayFee > 0)
-                            <span>&bull; Gateway: Rp {{ number_format($paymentGatewayFee, 0, ',', '.') }}</span>
-                            @endif
-                        </p>
+                    </div>
+                    <div class="mt-2 space-y-0.5 text-xs font-semibold">
+                        <span class="block text-rose-700 font-bold truncate">Operasional: Rp {{ number_format($totalOperationalExpenses ?? $totalExpenses, 0, ',', '.') }}</span>
+                        <span class="block text-merapiText-secondary truncate">Gateway: Rp {{ number_format($paymentGatewayFee ?? 0, 0, ',', '.') }}</span>
                     </div>
                 </div>
 
                 <!-- 3. Card Laba Bersih -->
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-bold text-merapiText-secondary uppercase tracking-wider">Laba Bersih</span>
-                    </div>
-                    <div class="mt-3">
-                        <span class="text-xl sm:text-2xl font-black text-emerald-800 tracking-tight block">
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex flex-col h-full">
+                    <span class="text-xs font-bold text-merapiText-secondary uppercase tracking-wider truncate block">Laba Bersih</span>
+                    <div class="mt-2.5">
+                        <span class="text-xl sm:text-2xl font-black text-emerald-800 tracking-tight block whitespace-nowrap tabular-nums">
                             Rp {{ number_format($netProfit, 0, ',', '.') }}
                         </span>
-                        <div class="flex items-center gap-1.5 mt-1 flex-wrap">
-                            <span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    </div>
+                    <div class="mt-2 space-y-0.5 text-xs font-semibold">
+                        <div>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200">
                                 Margin {{ $netMargin }}%
                             </span>
-                            <span class="text-xs font-semibold text-merapiText-secondary">
-                                Rp {{ number_format($avgProfitPerJeep, 0, ',', '.') }}/Jeep
-                            </span>
                         </div>
+                        <span class="block text-merapiText-secondary truncate">Rp {{ number_format($avgProfitPerJeep, 0, ',', '.') }}/Jeep</span>
                     </div>
                 </div>
 
                 <!-- 4. Card Jumlah Booking Berhasil -->
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-bold text-merapiText-secondary uppercase tracking-wider">Jumlah Booking Berhasil</span>
-                    </div>
-                    <div class="mt-3">
-                        <span class="text-xl sm:text-2xl font-black text-merapiText-primary tracking-tight block">
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex flex-col h-full">
+                    <span class="text-xs font-bold text-merapiText-secondary uppercase tracking-wider truncate block">Jumlah Booking Berhasil</span>
+                    <div class="mt-2.5">
+                        <span class="text-xl sm:text-2xl font-black text-merapiText-primary tracking-tight block whitespace-nowrap tabular-nums">
                             {{ $pnlOrdersCount }} <span class="text-xs font-normal text-merapiText-muted">Order</span>
                         </span>
-                        <p class="text-xs font-semibold text-blue-700 mt-1 flex items-center gap-1">
-                            <span>{{ $pnlJeepsCount }} Unit Jeep Operasional</span>
-                        </p>
+                    </div>
+                    <div class="mt-2 space-y-0.5 text-xs font-semibold">
+                        <span class="block text-blue-700 font-bold truncate">{{ $pnlJeepsCount }} Unit Jeep Operasional</span>
+                        <span class="block text-merapiText-secondary truncate">Status Lunas, DP &amp; Selesai</span>
                     </div>
                 </div>
             </div>
 
-    <!-- GRAFIK PENDAPATAN DAN PENGELUARAN (SESUAI REQUEST USER) -->
+    <!-- GRAFIK PENDAPATAN DAN PENGELUARAN -->
     <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs no-print space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-wukirsari-border">
             <div>
@@ -351,7 +340,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
                     </svg>
                     <span>Grafik Pendapatan vs Pengeluaran</span>
-                </h3>
+                </h2>
                 <p class="text-xs text-merapiText-secondary mt-0.5">
                     Visualisasi tren perbandingan arus omzet dan beban pengeluaran ({{ $periodLabel }})
                 </p>
@@ -375,7 +364,7 @@
         </div>
 
         <!-- Canvas Container -->
-        <div class="relative h-64 sm:h-80 md:h-96 w-full">
+        <div class="relative h-[280px] w-full">
             <canvas id="chartPnlCanvas"></canvas>
         </div>
     </div>
@@ -399,195 +388,195 @@
             <div class="overflow-x-auto" data-scroll="table">
                 <table class="w-full text-left text-xs print-table min-w-[550px] md:min-w-0">
                     <style>
-                        .print-table tbody td:first-child:not([colspan]) { position: sticky; left: 0; z-index: 10; background: #ffffff; }
+                        .print-table tbody td:first-child:not([colspan]) { position: sticky; left: 0; z-index: 10; background-color: inherit; }
                     </style>
                     <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
                         <tr>
                             <th class="py-3 px-3 sm:px-5 sticky left-0 z-10 bg-wukirsari-cream">Uraian / Akun Laba Rugi</th>
-                            <th class="py-3 px-3 sm:px-5 text-right whitespace-nowrap w-44 tabular-nums">Jumlah (Rp)</th>
+                            <th class="py-3 px-3 sm:px-5 text-right whitespace-nowrap w-[160px] min-w-[160px] tabular-nums">Jumlah (Rp)</th>
                             <th class="py-3 px-3 sm:px-5 text-right whitespace-nowrap w-24 tabular-nums">Porsi (%)</th>
                         </tr>
                     </thead>
                 <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
                     <!-- I. PENDAPATAN USAHA -->
-                    <tr class="bg-wukirsari-cream/70 font-bold text-merapiText-primary">
-                        <td class="py-3 px-4 sm:px-6 uppercase tracking-wide text-xs" colspan="3">
+                    <tr class="bg-wukirsari-cream font-bold text-merapiText-primary">
+                        <td class="py-3 px-3 sm:px-5 uppercase tracking-wide text-xs" colspan="3">
                             I. Pendapatan Usaha (Gross Revenue)
                         </td>
                     </tr>
-                    <tr>
-                        <td class="py-2.5 px-4 sm:px-6 pl-8 sm:pl-10">
+                    <tr class="bg-white hover:bg-wukirsari-cream transition-colors">
+                        <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Pendapatan Sewa Paket Tour Jeep Wisata
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right font-semibold text-merapiText-primary">
+                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary whitespace-nowrap tabular-nums w-[160px]">
                             Rp {{ number_format($incomePackage, 0, ',', '.') }}
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right text-merapiText-secondary">
+                        <td class="py-2.5 px-3 sm:px-5 text-right text-merapiText-secondary whitespace-nowrap tabular-nums">
                             {{ $grossIncome > 0 ? round(($incomePackage / $grossIncome) * 100, 1) : 0 }}%
                         </td>
                     </tr>
-                    <tr>
-                        <td class="py-2.5 px-4 sm:px-6 pl-8 sm:pl-10">
+                    <tr class="bg-white hover:bg-wukirsari-cream transition-colors">
+                        <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Pendapatan Layanan Antar-Jemput (Shuttle)
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right font-semibold text-merapiText-primary">
+                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary whitespace-nowrap tabular-nums w-[160px]">
                             Rp {{ number_format($incomePickup, 0, ',', '.') }}
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right text-merapiText-secondary">
+                        <td class="py-2.5 px-3 sm:px-5 text-right text-merapiText-secondary whitespace-nowrap tabular-nums">
                             {{ $grossIncome > 0 ? round(($incomePickup / $grossIncome) * 100, 1) : 0 }}%
                         </td>
                     </tr>
-                    <tr class="bg-emerald-50/60 font-bold text-emerald-900 border-t border-b border-emerald-100">
-                        <td class="py-2.5 px-4 sm:px-6 pl-8 sm:pl-10 font-bold">
+                    <tr class="bg-emerald-50 font-bold text-emerald-900 border-t border-b border-emerald-200">
+                        <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9 font-bold">
                             Total Pendapatan Usaha (Omzet)
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right text-emerald-800 font-extrabold">
+                        <td class="py-2.5 px-3 sm:px-5 text-right text-emerald-800 font-extrabold whitespace-nowrap tabular-nums w-[160px]">
                             Rp {{ number_format($grossIncome, 0, ',', '.') }}
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right text-emerald-800 font-bold">
+                        <td class="py-2.5 px-3 sm:px-5 text-right text-emerald-800 font-bold whitespace-nowrap tabular-nums">
                             100,0%
                         </td>
                     </tr>
 
                     <!-- II. BEBAN POKOK OPERASIONAL (HPP) -->
-                    <tr class="bg-wukirsari-cream/70 font-bold text-merapiText-primary">
-                        <td class="py-3 px-4 sm:px-6 uppercase tracking-wide text-xs" colspan="3">
+                    <tr class="bg-wukirsari-cream font-bold text-merapiText-primary">
+                        <td class="py-3 px-3 sm:px-5 uppercase tracking-wide text-xs" colspan="3">
                             II. Beban Pokok Operasional Trip & Armada (HPP)
                         </td>
                     </tr>
-                    <tr>
-                        <td class="py-2.5 px-4 sm:px-6 pl-8 sm:pl-10">
+                    <tr class="bg-white hover:bg-wukirsari-cream transition-colors">
+                        <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Bagi Hasil & Honor Driver Paguyuban (45% Paket)
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right font-semibold text-merapiText-primary">
+                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary whitespace-nowrap tabular-nums w-[160px]">
                             (Rp {{ number_format($driverCost, 0, ',', '.') }})
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right text-merapiText-secondary">
+                        <td class="py-2.5 px-3 sm:px-5 text-right text-merapiText-secondary whitespace-nowrap tabular-nums">
                             {{ $grossIncome > 0 ? round(($driverCost / $grossIncome) * 100, 1) : 0 }}%
                         </td>
                     </tr>
-                    <tr>
-                        <td class="py-2.5 px-4 sm:px-6 pl-8 sm:pl-10">
+                    <tr class="bg-white hover:bg-wukirsari-cream transition-colors">
+                        <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Biaya Bahan Bakar (BBM) & Perawatan Mesin Jeep (20% Paket)
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right font-semibold text-merapiText-primary">
+                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary whitespace-nowrap tabular-nums w-[160px]">
                             (Rp {{ number_format($fuelMaintenanceCost, 0, ',', '.') }})
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right text-merapiText-secondary">
+                        <td class="py-2.5 px-3 sm:px-5 text-right text-merapiText-secondary whitespace-nowrap tabular-nums">
                             {{ $grossIncome > 0 ? round(($fuelMaintenanceCost / $grossIncome) * 100, 1) : 0 }}%
                         </td>
                     </tr>
-                    <tr>
-                        <td class="py-2.5 px-4 sm:px-6 pl-8 sm:pl-10">
+                    <tr class="bg-white hover:bg-wukirsari-cream transition-colors">
+                        <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Retribusi Objek Wisata & Tiket TPR Destinasi Merapi (10% Paket)
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right font-semibold text-merapiText-primary">
+                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary whitespace-nowrap tabular-nums w-[160px]">
                             (Rp {{ number_format($retributionCost, 0, ',', '.') }})
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right text-merapiText-secondary">
+                        <td class="py-2.5 px-3 sm:px-5 text-right text-merapiText-secondary whitespace-nowrap tabular-nums">
                             {{ $grossIncome > 0 ? round(($retributionCost / $grossIncome) * 100, 1) : 0 }}%
                         </td>
                     </tr>
                     @if($incomePickup > 0)
-                    <tr>
-                        <td class="py-2.5 px-4 sm:px-6 pl-8 sm:pl-10">
+                    <tr class="bg-white hover:bg-wukirsari-cream transition-colors">
+                        <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Biaya Operasional Bahan Bakar Shuttle Antar-Jemput (60%)
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right font-semibold text-merapiText-primary">
+                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary whitespace-nowrap tabular-nums w-[160px]">
                             (Rp {{ number_format($pickupCost, 0, ',', '.') }})
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right text-merapiText-secondary">
+                        <td class="py-2.5 px-3 sm:px-5 text-right text-merapiText-secondary whitespace-nowrap tabular-nums">
                             {{ $grossIncome > 0 ? round(($pickupCost / $grossIncome) * 100, 1) : 0 }}%
                         </td>
                     </tr>
                     @endif
-                    <tr class="bg-rose-50/50 font-bold text-rose-900 border-t border-b border-rose-100">
-                        <td class="py-2.5 px-4 sm:px-6 pl-8 sm:pl-10">
+                    <tr class="bg-rose-50 font-bold text-rose-900 border-t border-b border-rose-200">
+                        <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Subtotal Beban Pokok Operasional (HPP)
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right text-rose-800 font-extrabold">
+                        <td class="py-2.5 px-3 sm:px-5 text-right text-rose-800 font-extrabold whitespace-nowrap tabular-nums w-[160px]">
                             (Rp {{ number_format($totalCogs, 0, ',', '.') }})
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right text-rose-800 font-bold">
+                        <td class="py-2.5 px-3 sm:px-5 text-right text-rose-800 font-bold whitespace-nowrap tabular-nums">
                             {{ $grossIncome > 0 ? round(($totalCogs / $grossIncome) * 100, 1) : 0 }}%
                         </td>
                     </tr>
 
                     <!-- III. LABA KOTOR -->
-                    <tr class="bg-wukirsari-sage/80 font-black text-merapiText-primary border-t border-b border-wukirsari-border">
-                        <td class="py-3 px-4 sm:px-6 uppercase tracking-wide text-xs">
+                    <tr class="bg-wukirsari-sage font-black text-merapiText-primary border-t border-b border-wukirsari-border">
+                        <td class="py-3 px-3 sm:px-5 uppercase tracking-wide text-xs">
                             III. Laba Kotor Operasional (Gross Profit)
                         </td>
-                        <td class="py-3 px-4 sm:px-6 text-right text-merapiText-primary font-extrabold text-sm">
+                        <td class="py-3 px-3 sm:px-5 text-right text-merapiText-primary font-extrabold text-sm whitespace-nowrap tabular-nums w-[160px]">
                             Rp {{ number_format($grossProfit, 0, ',', '.') }}
                         </td>
-                        <td class="py-3 px-4 sm:px-6 text-right text-merapiText-primary font-bold">
+                        <td class="py-3 px-3 sm:px-5 text-right text-merapiText-primary font-bold whitespace-nowrap tabular-nums">
                             {{ $grossMargin }}%
                         </td>
                     </tr>
 
                     <!-- IV. BEBAN OPERASIONAL BASECAMP & ADMINISTRASI -->
-                    <tr class="bg-wukirsari-cream/70 font-bold text-merapiText-primary">
-                        <td class="py-3 px-4 sm:px-6 uppercase tracking-wide text-xs" colspan="3">
+                    <tr class="bg-wukirsari-cream font-bold text-merapiText-primary">
+                        <td class="py-3 px-3 sm:px-5 uppercase tracking-wide text-xs" colspan="3">
                             IV. Beban Umum & Operasional Basecamp (OPEX)
                         </td>
                     </tr>
-                    <tr>
-                        <td class="py-2.5 px-4 sm:px-6 pl-8 sm:pl-10">
+                    <tr class="bg-white hover:bg-wukirsari-cream transition-colors">
+                        <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Operasional Basecamp, Fasilitas Tamu, Listrik & Air Mineral (5%)
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right font-semibold text-merapiText-primary">
+                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary whitespace-nowrap tabular-nums w-[160px]">
                             (Rp {{ number_format($basecampCost, 0, ',', '.') }})
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right text-merapiText-secondary">
+                        <td class="py-2.5 px-3 sm:px-5 text-right text-merapiText-secondary whitespace-nowrap tabular-nums">
                             5,0%
                         </td>
                     </tr>
-                    <tr>
-                        <td class="py-2.5 px-4 sm:px-6 pl-8 sm:pl-10">
+                    <tr class="bg-white hover:bg-wukirsari-cream transition-colors">
+                        <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Administrasi Kasir, Sistem & Payment Gateway Fee (2%)
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right font-semibold text-merapiText-primary">
+                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary whitespace-nowrap tabular-nums w-[160px]">
                             (Rp {{ number_format($adminSystemCost, 0, ',', '.') }})
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right text-merapiText-secondary">
+                        <td class="py-2.5 px-3 sm:px-5 text-right text-merapiText-secondary whitespace-nowrap tabular-nums">
                             2,0%
                         </td>
                     </tr>
-                    <tr class="bg-amber-50/50 font-bold text-amber-900 border-t border-b border-amber-100">
-                        <td class="py-2.5 px-4 sm:px-6 pl-8 sm:pl-10">
+                    <tr class="bg-amber-50 font-bold text-amber-900 border-t border-b border-amber-200">
+                        <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Subtotal Beban Umum & Operasional Basecamp
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right text-amber-800 font-extrabold">
+                        <td class="py-2.5 px-3 sm:px-5 text-right text-amber-800 font-extrabold whitespace-nowrap tabular-nums w-[160px]">
                             (Rp {{ number_format($totalOpex, 0, ',', '.') }})
                         </td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right text-amber-800 font-bold">
+                        <td class="py-2.5 px-3 sm:px-5 text-right text-amber-800 font-bold whitespace-nowrap tabular-nums">
                             7,0%
                         </td>
                     </tr>
 
                     <!-- V. TOTAL SELURUH BEBAN PENGELUARAN -->
-                    <tr class="bg-rose-100/70 font-black text-rose-950 border-t border-b border-rose-300">
-                        <td class="py-3 px-4 sm:px-6 uppercase tracking-wide text-xs">
+                    <tr class="bg-rose-100 font-black text-rose-950 border-t border-b border-rose-300">
+                        <td class="py-3 px-3 sm:px-5 uppercase tracking-wide text-xs">
                             V. Total Pengeluaran (HPP + OPEX)
                         </td>
-                        <td class="py-3 px-4 sm:px-6 text-right text-rose-900 font-black text-sm">
+                        <td class="py-3 px-3 sm:px-5 text-right text-rose-900 font-black text-sm whitespace-nowrap tabular-nums w-[160px]">
                             (Rp {{ number_format($totalExpenses, 0, ',', '.') }})
                         </td>
-                        <td class="py-3 px-4 sm:px-6 text-right text-rose-900 font-bold">
+                        <td class="py-3 px-3 sm:px-5 text-right text-rose-900 font-bold whitespace-nowrap tabular-nums">
                             {{ $grossIncome > 0 ? round(($totalExpenses / $grossIncome) * 100, 1) : 0 }}%
                         </td>
                     </tr>
 
                     <!-- VI. LABA BERSIH PAGUYUBAN -->
-                    <tr class="bg-gradient-to-r from-emerald-100 to-emerald-50 text-emerald-950 font-black border-t-2 border-b-2 border-emerald-500">
-                        <td class="py-3.5 px-4 sm:px-6 uppercase tracking-wide text-xs sm:text-sm">
+                    <tr class="bg-emerald-100 text-emerald-950 font-black border-t-2 border-b-2 border-emerald-500">
+                        <td class="py-3.5 px-3 sm:px-5 uppercase tracking-wide text-xs sm:text-sm">
                             VI. Laba Bersih Paguyuban (Net Profit)
                         </td>
-                        <td class="py-3.5 px-4 sm:px-6 text-right text-emerald-900 font-black text-sm sm:text-base">
+                        <td class="py-3.5 px-3 sm:px-5 text-right text-emerald-900 font-black text-sm sm:text-base whitespace-nowrap tabular-nums w-[160px]">
                             Rp {{ number_format($netProfit, 0, ',', '.') }}
                         </td>
-                        <td class="py-3.5 px-4 sm:px-6 text-right text-emerald-900 font-black text-xs sm:text-sm">
+                        <td class="py-3.5 px-3 sm:px-5 text-right text-emerald-900 font-black text-xs sm:text-sm whitespace-nowrap tabular-nums">
                             {{ $netMargin }}%
                         </td>
                     </tr>
@@ -1144,6 +1133,8 @@
             }
 
             const isBar = currentChartType === 'bar';
+            const allValues = [...(data.revenue || []), ...(data.expense || []), ...(data.netProfit || [])].map(v => Number(v || 0));
+            const hasNegative = allValues.some(v => v < 0);
 
             pnlChart = new Chart(canvas, {
                 type: currentChartType,
@@ -1155,7 +1146,9 @@
                             backgroundColor: isBar ? 'rgba(16, 185, 129, 0.85)' : 'rgba(16, 185, 129, 0.15)',
                             borderColor: '#10B981',
                             borderWidth: isBar ? 0 : 2.5,
-                            borderRadius: isBar ? 6 : 0,
+                            borderRadius: isBar ? 3 : 0,
+                            pointRadius: isBar ? 0 : 3,
+                            pointHoverRadius: isBar ? 0 : 5,
                             fill: !isBar,
                             tension: 0.35,
                         },
@@ -1165,7 +1158,9 @@
                             backgroundColor: isBar ? 'rgba(244, 63, 94, 0.85)' : 'rgba(244, 63, 94, 0.15)',
                             borderColor: '#F43F5E',
                             borderWidth: isBar ? 0 : 2.5,
-                            borderRadius: isBar ? 6 : 0,
+                            borderRadius: isBar ? 3 : 0,
+                            pointRadius: isBar ? 0 : 3,
+                            pointHoverRadius: isBar ? 0 : 5,
                             fill: !isBar,
                             tension: 0.35,
                         },
@@ -1175,7 +1170,9 @@
                             backgroundColor: isBar ? 'rgba(59, 130, 246, 0.85)' : 'rgba(59, 130, 246, 0.10)',
                             borderColor: '#3B82F6',
                             borderWidth: isBar ? 0 : 2.5,
-                            borderRadius: isBar ? 6 : 0,
+                            borderRadius: isBar ? 3 : 0,
+                            pointRadius: isBar ? 0 : 3,
+                            pointHoverRadius: isBar ? 0 : 5,
                             fill: false,
                             tension: 0.35,
                             type: isBar ? 'bar' : 'line',
@@ -1191,18 +1188,7 @@
                     },
                     plugins: {
                         legend: {
-                            display: true,
-                            position: 'top',
-                            labels: {
-                                boxWidth: 12,
-                                boxHeight: 12,
-                                usePointStyle: true,
-                                font: {
-                                    family: 'Plus Jakarta Sans',
-                                    size: 11,
-                                    weight: '600'
-                                }
-                            }
+                            display: false
                         },
                         tooltip: {
                             backgroundColor: 'rgba(15, 23, 42, 0.95)',
@@ -1219,8 +1205,9 @@
                             cornerRadius: 10,
                             callbacks: {
                                 label: function(context) {
-                                    const val = context.parsed.y || 0;
-                                    return ' ' + context.dataset.label + ': Rp ' + val.toLocaleString('id-ID');
+                                    const val = Number(context.parsed.y ?? 0);
+                                    const prefix = val < 0 ? '-Rp ' : 'Rp ';
+                                    return ' ' + context.dataset.label + ': ' + prefix + Math.abs(Math.round(val)).toLocaleString('id-ID');
                                 }
                             }
                         }
@@ -1244,6 +1231,7 @@
                         },
                         y: {
                             beginAtZero: true,
+                            min: hasNegative ? undefined : 0,
                             grid: {
                                 color: '#F1F5F9'
                             },
@@ -1254,12 +1242,14 @@
                                 },
                                 color: '#64748B',
                                 callback: function(value) {
-                                    if (value >= 1000000) {
-                                        return 'Rp ' + (value / 1000000).toFixed(1) + ' jt';
-                                    } else if (value >= 1000) {
-                                        return 'Rp ' + (value / 1000).toFixed(0) + ' rb';
+                                    const absVal = Math.abs(value);
+                                    const sign = value < 0 ? '-' : '';
+                                    if (absVal >= 1000000) {
+                                        return sign + 'Rp ' + (absVal / 1000000).toFixed(1) + ' jt';
+                                    } else if (absVal >= 1000) {
+                                        return sign + 'Rp ' + (absVal / 1000).toFixed(0) + ' rb';
                                     }
-                                    return 'Rp ' + value;
+                                    return sign + 'Rp ' + absVal;
                                 }
                             }
                         }
@@ -1273,11 +1263,11 @@
             const btnBar = document.getElementById('btnChartBar');
             const btnLine = document.getElementById('btnChartLine');
             if (type === 'bar') {
-                if (btnBar) btnBar.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer';
-                if (btnLine) btnLine.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer';
+                if (btnBar) btnBar.className = 'btn-sm min-w-10 sm:min-w-0 px-3 rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer';
+                if (btnLine) btnLine.className = 'btn-sm min-w-10 sm:min-w-0 px-3 rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer';
             } else {
-                if (btnLine) btnLine.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer';
-                if (btnBar) btnBar.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer';
+                if (btnLine) btnLine.className = 'btn-sm min-w-10 sm:min-w-0 px-3 rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer';
+                if (btnBar) btnBar.className = 'btn-sm min-w-10 sm:min-w-0 px-3 rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer';
             }
             initPnlChart();
         }

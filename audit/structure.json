@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T15:50:01.507Z",
+  "generatedAt": "2026-12-13T16:43:34.905Z",
   "results": [
     {
       "prefix": "01-home",
@@ -4518,17 +4518,17 @@
         "tableIssues": [
           {
             "type": "row-height",
-            "selector": "tr.bg-wukirsari-sage/80.font-black",
+            "selector": "tr.bg-wukirsari-sage.font-black",
             "detail": "45px vs median 37px"
           },
           {
             "type": "row-height",
-            "selector": "tr.bg-rose-100/70.font-black",
+            "selector": "tr.bg-rose-100.font-black",
             "detail": "45px vs median 37px"
           },
           {
             "type": "row-height",
-            "selector": "tr.bg-gradient-to-r.from-emerald-100",
+            "selector": "tr.bg-emerald-100.text-emerald-950",
             "detail": "53px vs median 37px"
           }
         ],
@@ -5418,15 +5418,8 @@
         "danglingSepsCount": 0,
         "dangerPairs": [],
         "dangerPairsCount": 0,
-        "orphanGrids": [
-          {
-            "selector": "div.grid.grid-cols-1",
-            "items": 5,
-            "cols": 3,
-            "lastRow": 2
-          }
-        ],
-        "orphanGridsCount": 1,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
         "headingSizes": {
           "h1": [
             "30px"
@@ -5435,6 +5428,7 @@
             "16px"
           ],
           "h3": [
+            "14px",
             "20px"
           ]
         },
@@ -10012,23 +10006,23 @@
         "tableIssues": [
           {
             "type": "row-height",
-            "selector": "tr.bg-wukirsari-cream/70.font-bold",
-            "detail": "41px vs median 53px"
+            "selector": "tr.bg-white.transition-colors",
+            "detail": "37px vs median 49px"
           },
           {
             "type": "row-height",
-            "selector": "tr.bg-emerald-50/60.font-bold",
-            "detail": "37px vs median 53px"
+            "selector": "tr.bg-white.transition-colors",
+            "detail": "37px vs median 49px"
           },
           {
             "type": "row-height",
-            "selector": "tr.bg-wukirsari-cream/70.font-bold",
-            "detail": "41px vs median 53px"
+            "selector": "tr.bg-emerald-50.font-bold",
+            "detail": "37px vs median 49px"
           },
           {
             "type": "row-height",
-            "selector": "tr.bg-wukirsari-cream/70.font-bold",
-            "detail": "41px vs median 53px"
+            "selector": "tr.bg-rose-50.font-bold",
+            "detail": "37px vs median 49px"
           }
         ],
         "tableIssuesCount": 4,
@@ -10061,66 +10055,66 @@
         "nominalWraps": [
           {
             "type": "nominal",
-            "selector": "td.py-2.5.px-4",
-            "text": "Rp 11.600.000",
-            "lines": 2
-          },
-          {
-            "type": "nominal",
-            "selector": "td.py-2.5.px-4",
-            "text": "Rp 0",
-            "lines": 2
-          },
-          {
-            "type": "nominal",
-            "selector": "td.py-2.5.px-4",
+            "selector": "td.py-2.5.px-3",
             "text": "(Rp 620.000)",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-2.5.px-4",
+            "selector": "td.py-2.5.px-3",
             "text": "(Rp 450.000)",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-2.5.px-4",
+            "selector": "td.py-2.5.px-3",
             "text": "(Rp 275.000)",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-2.5.px-4",
-            "text": "(Rp 2.190.000)",
-            "lines": 2
-          },
-          {
-            "type": "nominal",
-            "selector": "td.py-3.px-4",
+            "selector": "td.py-3.px-3",
             "text": "Rp 9.410.000",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-2.5.px-4",
+            "selector": "td.py-2.5.px-3",
             "text": "(Rp 2.190.000)",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-2.5.px-4",
+            "selector": "td.py-2.5.px-3",
             "text": "(Rp 72.684)",
             "lines": 2
           },
           {
             "type": "nominal",
-            "selector": "td.py-2.5.px-4",
+            "selector": "td.py-2.5.px-3",
             "text": "(Rp 72.684)",
+            "lines": 2
+          },
+          {
+            "type": "nominal",
+            "selector": "span",
+            "text": "Total Omzet: Rp 11.600.000",
+            "lines": 2
+          },
+          {
+            "type": "nominal",
+            "selector": "td.py-3.px-3",
+            "text": "Rp 1.800.000",
+            "lines": 2
+          },
+          {
+            "type": "nominal",
+            "selector": "td.py-3.px-3",
+            "text": "Rp 1.476.000",
             "lines": 2
           }
         ],
-        "nominalWrapsCount": 27,
+        "nominalWrapsCount": 23,
         "overlaps": [],
         "overlapsCount": 0,
         "mobileOverflowContainers": [],
@@ -10786,6 +10780,7 @@
             "14px"
           ],
           "h3": [
+            "12px",
             "14px"
           ]
         },
@@ -15562,17 +15557,17 @@
         "tableIssues": [
           {
             "type": "row-height",
-            "selector": "tr.bg-wukirsari-sage/80.font-black",
+            "selector": "tr.bg-wukirsari-sage.font-black",
             "detail": "45px vs median 37px"
           },
           {
             "type": "row-height",
-            "selector": "tr.bg-rose-100/70.font-black",
+            "selector": "tr.bg-rose-100.font-black",
             "detail": "45px vs median 37px"
           },
           {
             "type": "row-height",
-            "selector": "tr.bg-gradient-to-r.from-emerald-100",
+            "selector": "tr.bg-emerald-100.text-emerald-950",
             "detail": "53px vs median 37px"
           }
         ],
@@ -16462,15 +16457,8 @@
         "danglingSepsCount": 0,
         "dangerPairs": [],
         "dangerPairsCount": 0,
-        "orphanGrids": [
-          {
-            "selector": "div.grid.grid-cols-1",
-            "items": 5,
-            "cols": 3,
-            "lastRow": 2
-          }
-        ],
-        "orphanGridsCount": 1,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
         "headingSizes": {
           "h1": [
             "30px"
@@ -16479,6 +16467,7 @@
             "16px"
           ],
           "h3": [
+            "14px",
             "20px"
           ]
         },
