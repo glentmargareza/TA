@@ -1,18 +1,17 @@
 # Laporan Audit UI Otomatis — Jeep Wukirsari
 
-Dihasilkan: 2026-12-17T05:17:03.678Z | Total halaman × viewport: **108**
+Dihasilkan: 2026-12-17T06:29:07.422Z | Total halaman × viewport: **108**
 
 ## Perubahan sejak baseline
-- **Temuan BARU**: 18
+- **Temuan BARU**: 0
 - **Temuan TERSELESAIKAN**: 7
 - **Temuan Tetap**: 176
-- Contoh baru: `desktop:01-home|req|https://example.com/gallery_test_1.jpg`, `desktop:31-admin-settings-akun|req|https://example.com/gallery_test_1.jpg`, `desktop:32-admin-settings-usaha|req|https://example.com/gallery_test_1.jpg`
 - Contoh selesai: `desktop:05-booking-payment|req|http://127.0.0.1:8000/booking/slot-availability?trip_date=2026-12-14&jeep_quantity=2`, `desktop:21-admin-scanner|color|backgroundColor:#020617`, `desktop:23-admin-armada|color|borderTopColor:#FCD34D`
 
 ## Ringkasan per Halaman
 | Halaman | VP | HTTP/Net | Ovfl | Img | <12px | Kontras | Axe | Touch | Font | Warna | Char | H1/Lvl | Empty |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `01-home` | desktop | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| `01-home` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `02-package-detail` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `02-package-detail-ketentuan` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `03-booking-create-empty` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -43,12 +42,12 @@ Dihasilkan: 2026-12-17T05:17:03.678Z | Total halaman × viewport: **108**
 | `28-admin-reports-laba-rugi` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
 | `29-admin-reviews` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `30-admin-notifications` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
-| `31-admin-settings-akun` | desktop | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `32-admin-settings-usaha` | desktop | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `33-admin-settings-beranda` | desktop | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `34-admin-settings-operasional` | desktop | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `35-admin-settings-pembayaran` | desktop | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
-| `01-home` | mobile | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `31-admin-settings-akun` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `32-admin-settings-usaha` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `33-admin-settings-beranda` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `34-admin-settings-operasional` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `35-admin-settings-pembayaran` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
+| `01-home` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `02-package-detail` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `02-package-detail-ketentuan` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `03-booking-create-empty` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -79,12 +78,12 @@ Dihasilkan: 2026-12-17T05:17:03.678Z | Total halaman × viewport: **108**
 | `28-admin-reports-laba-rugi` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | `29-admin-reviews` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `30-admin-notifications` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
-| `31-admin-settings-akun` | mobile | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `32-admin-settings-usaha` | mobile | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `33-admin-settings-beranda` | mobile | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `34-admin-settings-operasional` | mobile | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `35-admin-settings-pembayaran` | mobile | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
-| `01-home` | wide | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| `31-admin-settings-akun` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `32-admin-settings-usaha` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `33-admin-settings-beranda` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `34-admin-settings-operasional` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `35-admin-settings-pembayaran` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
+| `01-home` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `02-package-detail` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `02-package-detail-ketentuan` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `03-booking-create-empty` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -115,19 +114,17 @@ Dihasilkan: 2026-12-17T05:17:03.678Z | Total halaman × viewport: **108**
 | `28-admin-reports-laba-rugi` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
 | `29-admin-reviews` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `30-admin-notifications` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
-| `31-admin-settings-akun` | wide | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `32-admin-settings-usaha` | wide | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `33-admin-settings-beranda` | wide | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `34-admin-settings-operasional` | wide | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `35-admin-settings-pembayaran` | wide | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
+| `31-admin-settings-akun` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `32-admin-settings-usaha` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `33-admin-settings-beranda` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `34-admin-settings-operasional` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `35-admin-settings-pembayaran` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 
 ## Detail Temuan Non-Nol (Maks. 5 Contoh per Kategori)
-### 1. Error HTTP / Console / Request Gagal (21 temuan sampel/grup)
-- `desktop/01-home` failed: https://example.com/gallery_test_1.jpg (net::ERR_BLOCKED_BY_ORB)
+### 1. Error HTTP / Console / Request Gagal (3 temuan sampel/grup)
 - `desktop/21-admin-scanner` console: Permissions policy violation: camera is not allowed in this document.
-- `desktop/31-admin-settings-akun` failed: https://example.com/gallery_test_1.jpg (net::ERR_BLOCKED_BY_ORB)
-- `desktop/32-admin-settings-usaha` failed: https://example.com/gallery_test_1.jpg (net::ERR_BLOCKED_BY_ORB)
-- `desktop/33-admin-settings-beranda` failed: https://example.com/gallery_test_1.jpg (net::ERR_BLOCKED_BY_ORB)
+- `mobile/21-admin-scanner` console: Permissions policy violation: camera is not allowed in this document.
+- `wide/21-admin-scanner` console: Permissions policy violation: camera is not allowed in this document.
 ### 9. Warna di Luar Token (Top Pemakaian) (104 temuan sampel/grup)
 - `desktop/01-home` color `#3D6B49` (66x, cth: `svg`)
 - `desktop/01-home` borderTopColor `#DCE6DE` (3x, cth: `div.flex.items-center`)

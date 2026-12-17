@@ -13,6 +13,7 @@ use App\Models\ScheduleSlot;
 use App\Models\Review;
 use App\Models\ActivityLog;
 use App\Models\Expense;
+use App\Services\BasecampService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -147,7 +148,7 @@ class AdminController extends Controller
         $notifications = ActivityLog::orderBy('id', 'desc')->take(10)->get();
 
         // Foto Background Beranda untuk Scenic Header Banner
-        $settingsFile = storage_path('app/basecamp_settings.json');
+        $settingsFile = BasecampService::settingsFilePath();
         $heroBg = null;
         if (file_exists($settingsFile)) {
             $basecampSettings = json_decode(file_get_contents($settingsFile), true);
@@ -2267,7 +2268,7 @@ class AdminController extends Controller
             abort(403);
         }
 
-        $settingsFile = storage_path('app/basecamp_settings.json');
+        $settingsFile = BasecampService::settingsFilePath();
         $basecamp = [
             'name' => 'Paguyuban Jeep Wukirsari Adventure',
             'basecamp_address' => 'Jl. Bebeng - Cangkringan, Wukirsari, Kapanewon Cangkringan, Kabupaten Sleman, D.I. Yogyakarta 55583',
@@ -2446,7 +2447,7 @@ class AdminController extends Controller
             'gallery_caption_5' => 'nullable|string|max:100',
         ]);
 
-        $settingsFile = storage_path('app/basecamp_settings.json');
+        $settingsFile = BasecampService::settingsFilePath();
         $existing = [];
         if (file_exists($settingsFile)) {
             $existing = json_decode(file_get_contents($settingsFile), true) ?: [];

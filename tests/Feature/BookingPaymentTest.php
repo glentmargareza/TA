@@ -968,8 +968,8 @@ class BookingPaymentTest extends TestCase
         $response->assertRedirect();
         $response->assertSessionHas('success');
 
-        // Pastikan tersimpan di file basecamp_settings.json
-        $settingsFile = storage_path('app/basecamp_settings.json');
+        // Pastikan tersimpan di file konfigurasi dinamis (terisolasi per tes)
+        $settingsFile = \App\Services\BasecampService::settingsFilePath();
         $this->assertFileExists($settingsFile);
         $saved = json_decode(file_get_contents($settingsFile), true);
         $this->assertEquals('Momen Seru Jeep Merapi 2026', $saved['gallery_title']);
@@ -1031,10 +1031,13 @@ class BookingPaymentTest extends TestCase
 
         $response = $this->get(route('booking.payment', $booking->booking_code));
         $response->assertStatus(200);
-        $response->assertSee('Biaya Layanan Admin');
+        $response->assertSee('Ringkasan Tagihan');
+        $response->assertSee('Biaya Layanan');
+        $response->assertSee('BRI VA');
         $response->assertSee('4.000'); // Biaya admin BRI VA
         $response->assertSee('554.000'); // Total akhir dengan admin fee
-        $response->assertSee('DANA (1,5%)');
+        $response->assertSee('DANA');
+        $response->assertSee('DANA 1,5%');
     }
 
     /**
@@ -1136,7 +1139,8 @@ class BookingPaymentTest extends TestCase
         $response = $this->get(route('booking.success', $booking->booking_code));
         $response->assertStatus(200);
         $response->assertSee($booking->booking_code);
-        $response->assertSee('Verifikasi Tiket');
+        $response->assertSee('QR Code Tiket ' . $booking->booking_code);
+        $response->assertSee('Tunjukkan QR ini kepada petugas di basecamp.');
     }
 
     /**
@@ -1239,7 +1243,8 @@ class BookingPaymentTest extends TestCase
         $this->get(route('booking.success', $booking->booking_code))
             ->assertStatus(200)
             ->assertSee($booking->booking_code)
-            ->assertSee('Verifikasi Tiket');
+            ->assertSee('QR Code Tiket ' . $booking->booking_code)
+            ->assertSee('Tunjukkan QR ini kepada petugas di basecamp.');
 
         // Pelunasan melalui QR Scanner admin
         $lookup = $this->actingAs($admin)->postJson(route('admin.scanner.lookup'), [

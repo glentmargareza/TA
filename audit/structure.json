@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T05:23:05.347Z",
+  "generatedAt": "2026-12-17T06:35:14.042Z",
   "results": [
     {
       "prefix": "01-home",
@@ -6343,8 +6343,7 @@
         ],
         "maxWidths": [
           "1280px",
-          "768px",
-          "351px"
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 6,
@@ -6499,10 +6498,8 @@
         "adminTableClipCount": 0,
         "englishUiFindings": [],
         "englishUiCount": 0,
-        "stickyOverlaps": [
-          "Pusat Bantuan"
-        ],
-        "stickyCount": 1
+        "stickyOverlaps": [],
+        "stickyCount": 0
       },
       "functional": [
         {
@@ -6520,7 +6517,7 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-18 title=\"Jadwal Tanggal: Jumat, 18 Desember 2026\" sessions=4 sum=\"Jumat, 18 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "reason": "date=2026-12-18 title=\"Jadwal Tanggal: Jumat, 18 Desember 2026\" sessions=4 sum=\"Jumat, 18 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
           "selector": "#calGrid button[data-date=\"2026-12-18\"]"
         },
         {
@@ -6558,8 +6555,7 @@
         ],
         "maxWidths": [
           "1280px",
-          "768px",
-          "351px"
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 6,
@@ -6690,35 +6686,28 @@
         "nominalWrapsCount": 0,
         "overlaps": [
           {
-            "a": "span.text-[14px].font-normal",
-            "aText": "Total Biaya Reservasi",
+            "a": "p.text-[13px].text-merapiText-secondary",
+            "aText": "Belum termasuk biaya laya",
             "b": "span.block.text-xs",
             "bText": "TOTAL TAGIHAN",
-            "area": 1057
-          },
-          {
-            "a": "#vTotal",
-            "aText": "Rp 1.100.000",
-            "b": "a.px-5.py-3",
-            "bText": "Rincian Pembayaran",
-            "area": 1067
+            "area": 994
           },
           {
             "a": "p.text-[13px].text-merapiText-secondary",
             "aText": "Belum termasuk biaya laya",
             "b": "#mTotal",
             "bText": "Rp 1.100.000",
-            "area": 1815
+            "area": 2097
           },
           {
             "a": "p.text-[13px].text-merapiText-secondary",
             "aText": "Belum termasuk biaya laya",
             "b": "a.px-5.py-3",
             "bText": "Rincian Pembayaran",
-            "area": 2946
+            "area": 5201
           }
         ],
-        "overlapsCount": 4,
+        "overlapsCount": 3,
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
@@ -6735,10 +6724,8 @@
         "adminTableClipCount": 0,
         "englishUiFindings": [],
         "englishUiCount": 0,
-        "stickyOverlaps": [
-          "Pusat Bantuan"
-        ],
-        "stickyCount": 1
+        "stickyOverlaps": [],
+        "stickyCount": 0
       },
       "functional": [
         {
@@ -6756,7 +6743,7 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-18 title=\"Jadwal Tanggal: Jumat, 18 Desember 2026\" sessions=4 sum=\"Jumat, 18 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "reason": "date=2026-12-18 title=\"Jadwal Tanggal: Jumat, 18 Desember 2026\" sessions=4 sum=\"Jumat, 18 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
           "selector": "#calGrid button[data-date=\"2026-12-18\"]"
         },
         {
@@ -8384,23 +8371,8 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "p.text-xs.text-merapiText-secondary",
-            "overflowX": "hidden",
-            "scrollWidth": 205,
-            "clientWidth": 198,
-            "tableCols": null
-          },
-          {
-            "selector": "p.text-xs.text-merapiText-secondary",
-            "overflowX": "hidden",
-            "scrollWidth": 205,
-            "clientWidth": 198,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 2,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
@@ -11652,14 +11624,18 @@
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
-        "primaryMainInitialCount": 0,
+        "primaryMainInitialCount": 1,
         "primaryMainTotalCount": 2,
         "primaryNavCount": 1,
-        "primaryMainInitial": [],
+        "primaryMainInitial": [
+          {
+            "selector": "#submit",
+            "text": "Lanjut ke Pembayaran"
+          }
+        ],
         "maxWidths": [
           "1280px",
-          "768px",
-          "1728px"
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 3,
@@ -11783,7 +11759,7 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-18 title=\"Jadwal Tanggal: Jumat, 18 Desember 2026\" sessions=4 sum=\"Jumat, 18 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "reason": "date=2026-12-18 title=\"Jadwal Tanggal: Jumat, 18 Desember 2026\" sessions=4 sum=\"Jumat, 18 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
           "selector": "#calGrid button[data-date=\"2026-12-18\"]"
         },
         {
@@ -11821,8 +11797,7 @@
         ],
         "maxWidths": [
           "1280px",
-          "768px",
-          "1728px"
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 3,
@@ -11946,7 +11921,7 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-18 title=\"Jadwal Tanggal: Jumat, 18 Desember 2026\" sessions=4 sum=\"Jumat, 18 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "reason": "date=2026-12-18 title=\"Jadwal Tanggal: Jumat, 18 Desember 2026\" sessions=4 sum=\"Jumat, 18 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
           "selector": "#calGrid button[data-date=\"2026-12-18\"]"
         },
         {

@@ -2,10 +2,12 @@
 
 namespace App\Services;
 
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
 
 class BasecampService
 {
+    private static ?string $customSettingsPath = null;
     // Koordinat dasar resmi Basecamp Paguyuban Jeep Wukirsari Adventure
     // Titik: Bedoyo / Sidorejo, Wukirsari, Cangkringan, Sleman, D.I. Yogyakarta 55583
     public const DEFAULT_NAME    = 'Basecamp Jeep Wukirsari';
@@ -16,10 +18,32 @@ class BasecampService
     public const FEE_PER_JEEP    = 50000;   // Biaya tambahan per unit jeep jika jarak > FREE_KM
 
     /**
-     * Path file penyimpanan konfigurasi dinamis basecamp
+     * Atur path kustom sementara untuk file konfigurasi basecamp (dipakai untuk isolasi tes).
+     */
+    public static function useSettingsFilePath(?string $path): void
+    {
+        self::$customSettingsPath = $path;
+        if (function_exists('app') && app()->bound('config')) {
+            Config::set('app.basecamp_settings_path', $path);
+        }
+    }
+
+    /**
+     * Path file penyimpanan konfigurasi dinamis basecamp.
      */
     public static function settingsFilePath(): string
     {
+        if (is_string(self::$customSettingsPath) && self::$customSettingsPath !== '') {
+            return self::$customSettingsPath;
+        }
+
+        if (function_exists('app') && app()->bound('config')) {
+            $configured = config('app.basecamp_settings_path');
+            if (is_string($configured) && $configured !== '') {
+                return $configured;
+            }
+        }
+
         return storage_path('app/basecamp_settings.json');
     }
 

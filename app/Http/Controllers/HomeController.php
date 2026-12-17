@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Package;
 use App\Models\Review;
+use App\Services\BasecampService;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -19,7 +20,7 @@ class HomeController extends Controller
         $totalReviewsCount = Review::where('is_approved', true)->count();
         $avgRating = Review::where('is_approved', true)->avg('rating') ?: 5.0;
 
-        $settingsFile = storage_path('app/basecamp_settings.json');
+        $settingsFile = BasecampService::settingsFilePath();
         $homeSettings = [
             'name' => 'Jeep Wukirsari',
             'cs_phone' => '+62 812-3456-7890',
