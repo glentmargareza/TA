@@ -206,4 +206,58 @@ class UserProfileBookingClaimTest extends TestCase
         $response->assertRedirect(route('profile'));
         $response->assertSessionHas('error');
     }
+
+    public function test_profile_booking_actions_follow_booking_status()
+    {
+        $user = User::create([
+            'name' => 'Siti Status',
+            'email' => 'siti_status@example.com',
+            'phone' => '081234567899',
+            'role' => 'user',
+            'password' => Hash::make('password123'),
+        ]);
+
+        $pendingBooking = $this->createTestBooking([
+            'booking_code' => 'WKR-PEND001',
+            'customer_email' => $user->email,
+            'customer_phone' => $user->phone,
+            'booking_status' => 'PENDING',
+            'paid_amount' => 0,
+            'remaining_amount' => 450000,
+        ]);
+
+        $fullPaidBooking = $this->createTestBooking([
+            'booking_code' => 'WKR-PAID002',
+            'customer_email' => $user->email,
+            'customer_phone' => $user->phone,
+            'booking_status' => 'FULL_PAID',
+            'paid_amount' => 450000,
+            'remaining_amount' => 0,
+        ]);
+
+        $cancelledBooking = $this->createTestBooking([
+            'booking_code' => 'WKR-CANC003',
+            'customer_email' => $user->email,
+            'customer_phone' => $user->phone,
+            'booking_status' => 'CANCELLED',
+            'paid_amount' => 0,
+            'remaining_amount' => 450000,
+        ]);
+
+        $response = $this->actingAs($user)->get(route('profile'));
+        $response->assertStatus(200);
+
+        // Pending payment: tampilkan link ke halaman pembayaran, sembunyikan link e-tiket
+        $response->assertSee(route('booking.payment', $pendingBooking->booking_code), false);
+        $response->assertSee('Lanjutkan Pembayaran', false);
+        $response->assertDontSee(route('booking.success', $pendingBooking->booking_code), false);
+
+        // Full paid: tampilkan link e-tiket
+        $response->assertSee(route('booking.success', $fullPaidBooking->booking_code), false);
+        $response->assertSee('Buka E-Tiket', false);
+
+        // Cancelled: tanpa link e-tiket, tampilkan tombol "Pesan Lagi"
+        $response->assertDontSee(route('booking.success', $cancelledBooking->booking_code), false);
+        $response->assertSee('Pesan Lagi', false);
+    }
 }

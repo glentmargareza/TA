@@ -29,7 +29,8 @@
             @endif
 
             @if($errors->any())
-            <div class="p-3.5 bg-rose-50 border border-rose-200 text-rose-800 rounded-lg text-xs">
+            <div class="p-3.5 bg-rose-50 border border-rose-200 text-rose-800 rounded-lg text-xs flex flex-col gap-1 h-auto" role="alert">
+                <span class="font-bold">Gagal Masuk</span>
                 <span>{{ $errors->first() }}</span>
             </div>
             @endif

@@ -51,8 +51,8 @@
                         <x-icon :name="$config['icon']" class="w-5 h-5 shrink-0" />
                     </div>
 
-                    <div class="flex-1 min-w-0 pt-0.5">
-                        <div class="flex items-center justify-between gap-2 mb-1">
+                    <div class="flex-1 min-w-0 h-auto pt-0.5 flex flex-col gap-1">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="text-xs font-bold uppercase tracking-wider {{ $config['titleColor'] }}">{{ $config['title'] }}</span>
                             <span class="text-xs text-merapiText-muted font-medium">Baru saja</span>
                         </div>
@@ -87,8 +87,8 @@
                     <x-icon :name="$flashTypes['error']['icon']" class="w-5 h-5 shrink-0" />
                 </div>
 
-                <div class="flex-1 min-w-0 pt-0.5">
-                    <div class="flex items-center justify-between gap-2 mb-1">
+                <div class="flex-1 min-w-0 h-auto pt-0.5 flex flex-col gap-1">
+                    <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-bold uppercase tracking-wider {{ $flashTypes['error']['titleColor'] }}">Gagal Validasi</span>
                         <span class="text-xs text-merapiText-muted font-medium">Baru saja</span>
                     </div>

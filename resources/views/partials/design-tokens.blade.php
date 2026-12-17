@@ -100,6 +100,10 @@
         font-size: 14px;
         font-weight: 600;
     }
+    .money {
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
     @media (max-width: 639px) {
         input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not(.sr-only),
         select,

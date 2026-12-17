@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T06:29:07.322Z",
+  "generatedAt": "2026-12-17T11:36:24.240Z",
   "results": [
     {
       "prefix": "01-home",
@@ -781,14 +781,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#FDA4AF",
-            "count": 1,
-            "sampleSelector": "div.pointer-events-auto.bg-white"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1113,7 +1106,7 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 6,
+            "count": 3,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -1125,13 +1118,13 @@
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           }
         ],
@@ -1196,7 +1189,7 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 6,
+            "count": 3,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -1206,22 +1199,22 @@
             "sampleSelector": "svg"
           },
           {
+            "prop": "color",
+            "color": "#022C22",
+            "count": 2,
+            "sampleSelector": "#detail_remaining_box"
+          },
+          {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#022C22",
-            "count": 2,
-            "sampleSelector": "#detail_remaining_box"
           }
         ],
         "forbiddenChars": {
@@ -1285,7 +1278,7 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 6,
+            "count": 3,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -1297,13 +1290,13 @@
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           }
         ],
@@ -1368,7 +1361,7 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 6,
+            "count": 3,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -1380,13 +1373,13 @@
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           }
         ],
@@ -1520,6 +1513,12 @@
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
+          },
+          {
+            "prop": "color",
+            "color": "#451A03",
+            "count": 2,
+            "sampleSelector": "strong.font-bold.text-amber-950"
           }
         ],
         "forbiddenChars": {
@@ -3302,14 +3301,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#FDA4AF",
-            "count": 1,
-            "sampleSelector": "div.pointer-events-auto.bg-white"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3628,19 +3620,19 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 6,
+            "count": 3,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           }
         ],
@@ -3705,19 +3697,7 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 6,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#EEF2FF",
-            "count": 2,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#C7D2FE",
-            "count": 2,
+            "count": 3,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -3725,6 +3705,18 @@
             "color": "#022C22",
             "count": 2,
             "sampleSelector": "#detail_remaining_box"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#EEF2FF",
+            "count": 1,
+            "sampleSelector": "button.btn-icon.w-10"
+          },
+          {
+            "prop": "borderTopColor",
+            "color": "#C7D2FE",
+            "count": 1,
+            "sampleSelector": "button.btn-icon.w-10"
           }
         ],
         "forbiddenChars": {
@@ -3788,19 +3780,19 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 6,
+            "count": 3,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           }
         ],
@@ -3865,19 +3857,19 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 6,
+            "count": 3,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           }
         ],
@@ -3998,7 +3990,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [],
+        "nonTokenColors": [
+          {
+            "prop": "color",
+            "color": "#451A03",
+            "count": 2,
+            "sampleSelector": "strong.font-bold.text-amber-950"
+          }
+        ],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5639,14 +5638,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#FDA4AF",
-            "count": 1,
-            "sampleSelector": "div.pointer-events-auto.bg-white"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5971,7 +5963,7 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 6,
+            "count": 3,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -5983,13 +5975,13 @@
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           }
         ],
@@ -6054,7 +6046,7 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 6,
+            "count": 3,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -6064,22 +6056,22 @@
             "sampleSelector": "svg"
           },
           {
+            "prop": "color",
+            "color": "#022C22",
+            "count": 2,
+            "sampleSelector": "#detail_remaining_box"
+          },
+          {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
-            "color": "#022C22",
-            "count": 2,
-            "sampleSelector": "#detail_remaining_box"
           }
         ],
         "forbiddenChars": {
@@ -6143,7 +6135,7 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 6,
+            "count": 3,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -6155,13 +6147,13 @@
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           }
         ],
@@ -6226,7 +6218,7 @@
           {
             "prop": "color",
             "color": "#4338CA",
-            "count": 6,
+            "count": 3,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
@@ -6238,13 +6230,13 @@
           {
             "prop": "backgroundColor",
             "color": "#EEF2FF",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           },
           {
             "prop": "borderTopColor",
             "color": "#C7D2FE",
-            "count": 2,
+            "count": 1,
             "sampleSelector": "button.btn-icon.w-10"
           }
         ],
@@ -6378,6 +6370,12 @@
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
+          },
+          {
+            "prop": "color",
+            "color": "#451A03",
+            "count": 2,
+            "sampleSelector": "strong.font-bold.text-amber-950"
           }
         ],
         "forbiddenChars": {

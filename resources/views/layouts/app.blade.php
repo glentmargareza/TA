@@ -533,64 +533,7 @@
     @endif
 
 
-    <!-- FLASH TOAST NOTIFICATIONS (Success / Error / Info) -->
-    <div id="globalToastContainer" class="fixed top-20 right-4 sm:right-6 z-[60] flex flex-col gap-2.5 max-w-sm sm:max-w-md w-full pointer-events-none transition-all">
-        @if(session('success'))
-        <div class="pointer-events-auto bg-white border border-emerald-200 shadow-xl rounded-3xl p-4 flex items-start gap-3 transform transition-all duration-300 translate-y-0 opacity-100" role="alert">
-            <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-            </div>
-            <div class="flex-1 min-w-0 pt-0.5">
-                <p class="text-xs font-bold text-merapiText-primary font-display">Berhasil!</p>
-                <p class="text-xs text-merapiText-secondary mt-0.5 leading-relaxed">{{ session('success') }}</p>
-            </div>
-            <button type="button" onclick="this.closest('[role=alert]').remove()" class="btn-icon rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
-        </div>
-        @endif
-
-        @if(session('error'))
-        <div class="pointer-events-auto bg-white border border-rose-200 shadow-xl rounded-3xl p-4 flex items-start gap-3 transform transition-all duration-300 translate-y-0 opacity-100" role="alert">
-            <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4 fill-none shrink-0" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </div>
-            <div class="flex-1 min-w-0 pt-0.5">
-                <p class="text-xs font-bold text-merapiText-primary font-display">Perhatian</p>
-                <p class="text-xs text-merapiText-secondary mt-0.5 leading-relaxed">{{ session('error') }}</p>
-            </div>
-            <button type="button" onclick="this.closest('[role=alert]').remove()" class="btn-icon rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
-        </div>
-        @endif
-
-        @if(session('info'))
-        <div class="pointer-events-auto bg-white border border-sky-200 shadow-xl rounded-3xl p-4 flex items-start gap-3 transform transition-all duration-300 translate-y-0 opacity-100" role="alert">
-            <div class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4 fill-none shrink-0" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </div>
-            <div class="flex-1 min-w-0 pt-0.5">
-                <p class="text-xs font-bold text-merapiText-primary font-display">Informasi</p>
-                <p class="text-xs text-merapiText-secondary mt-0.5 leading-relaxed">{{ session('info') }}</p>
-            </div>
-            <button type="button" onclick="this.closest('[role=alert]').remove()" class="btn-icon rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
-        </div>
-        @endif
-
-        @if($errors->any())
-        <div class="pointer-events-auto bg-white border border-rose-300 shadow-xl rounded-3xl p-4 flex items-start gap-3 transform transition-all duration-300 translate-y-0 opacity-100" role="alert">
-            <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4 fill-none shrink-0" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-            </div>
-            <div class="flex-1 min-w-0 pt-0.5">
-                <p class="text-xs font-bold text-merapiText-primary font-display">Terjadi Kesalahan Pengisian</p>
-                <ul class="text-xs text-rose-700 mt-1 space-y-0.5 list-disc list-inside">
-                    @foreach($errors->all() as $err)
-                    <li>{{ $err }}</li>
-                    @endforeach
-                </ul>
-            </div>
-            <button type="button" onclick="this.closest('[role=alert]').remove()" class="btn-icon rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage shrink-0 cursor-pointer transition-colors" aria-label="Tutup notifikasi"><x-icon name="x-mark" class="w-4 h-4 shrink-0" /></button>
-        </div>
-        @endif
-    </div>
+        <!-- FLASH TOAST NOTIFICATIONS ditangani terpusat oleh <x-toast /> -->
 
     <!-- MODAL EDIT ULASAN WISATAWAN -->
     <div id="editReviewModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">

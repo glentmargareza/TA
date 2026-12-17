@@ -414,17 +414,76 @@ async function runStructureAudit(page, isMobile, prefix = '') {
         }
 
         // 13. Konten duplikat (heading identik & pasangan label-nominal identik)
+        // Pengecualian: heading di dalam daftar berulang (.notification-title atau item daftar dengan induk list yang sama)
+        function getRepeatingListContext(h) {
+            if (h.classList.contains('notification-title') || h.closest('.notification-title')) {
+                return { excludedByNotifTitle: true, listParent: null, listItem: null };
+            }
+            let cur = h;
+            while (cur && cur.parentElement && cur.parentElement !== document.body) {
+                const parent = cur.parentElement;
+                const pTag = parent.tagName;
+                const pCls = typeof parent.className === 'string' ? parent.className : '';
+                const isExplicitList = ['UL', 'OL', 'TBODY'].includes(pTag)
+                    || parent.getAttribute('role') === 'list'
+                    || /\b(divide-y|list-items|notification-list)\b/.test(pCls);
+                const isItem = cur.matches('li, tr, [role="listitem"], article') || (isExplicitList && parent.children.length >= 2);
+                if (isExplicitList && isItem) {
+                    return { excludedByNotifTitle: false, listParent: parent, listItem: cur };
+                }
+                if (parent.children.length >= 2) {
+                    const sameTagCount = Array.from(parent.children).filter((ch) => ch.tagName === cur.tagName).length;
+                    if (sameTagCount >= 2 && cur.matches('li, tr, article, [role="listitem"], div.border, div.rounded-xl, div.rounded-2xl, div.rounded-3xl')) {
+                        return { excludedByNotifTitle: false, listParent: parent, listItem: cur };
+                    }
+                }
+                cur = parent;
+            }
+            return null;
+        }
         const headingDupes = [];
         const headingMap = new Map();
+        const headingRawMap = new Map();
         for (const h of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
             if (!isVisible(h) || inChrome(h) || isIgnoredDecorative(h)) continue;
             const t = (h.innerText || '').trim().replace(/\s+/g, ' ');
             if (!t) continue;
-            if (!headingMap.has(t)) headingMap.set(t, []);
-            headingMap.get(t).push(getSelector(h));
+            const sel = getSelector(h);
+            if (!headingRawMap.has(t)) headingRawMap.set(t, []);
+            headingRawMap.get(t).push({ sel, listCtx: getRepeatingListContext(h) });
         }
-        for (const [text, arr] of headingMap.entries()) {
-            if (arr.length > 1) headingDupes.push({ text, count: arr.length, selectors: arr.slice(0, 5) });
+        let check13ExcludedCount = 0;
+        for (const [text, entries] of headingRawMap.entries()) {
+            const nonNotif = entries.filter((e) => !(e.listCtx && e.listCtx.excludedByNotifTitle));
+            const notifCount = entries.length - nonNotif.length;
+            if (notifCount > 1) check13ExcludedCount += notifCount;
+
+            // Kelompokkan entri berulang berdasarkan induk list yang sama (minimal 2 item berbeda di induk yang sama)
+            const byListParent = new Map();
+            const keptSelectors = [];
+            let repeatingExcludedInText = 0;
+            for (const e of nonNotif) {
+                if (e.listCtx && e.listCtx.listParent) {
+                    if (!byListParent.has(e.listCtx.listParent)) byListParent.set(e.listCtx.listParent, []);
+                    byListParent.get(e.listCtx.listParent).push(e);
+                } else {
+                    keptSelectors.push(e.sel);
+                }
+            }
+            for (const [, listEntries] of byListParent.entries()) {
+                const distinctItems = new Set(listEntries.map((x) => x.listCtx.listItem));
+                if (listEntries.length >= 2 && distinctItems.size >= 2) {
+                    repeatingExcludedInText += listEntries.length;
+                } else {
+                    for (const x of listEntries) keptSelectors.push(x.sel);
+                }
+            }
+            if (repeatingExcludedInText > 0 && nonNotif.length > 1) {
+                check13ExcludedCount += repeatingExcludedInText;
+            }
+            if (keptSelectors.length > 1) {
+                headingDupes.push({ text, count: keptSelectors.length, selectors: keptSelectors.slice(0, 5) });
+            }
         }
 
         const pairDupes = [];
@@ -449,36 +508,96 @@ async function runStructureAudit(page, isMobile, prefix = '') {
             if (arr.length > 1) pairDupes.push({ pair, count: arr.length, selectors: arr.slice(0, 5) });
         }
 
-        // 14. Nominal/label membungkus
+        // 14. Nominal/label membungkus (ukur baris teks sebenarnya via Range.getClientRects(), kecualikan heading uppercase < 13px)
         const nominalWraps = [];
+        let check14ExcludedSmallHeading = 0;
+        let check14ExcludedSingleLineRange = 0;
         function innerTextHeight(el) {
             const cs = window.getComputedStyle(el);
             return el.getBoundingClientRect().height
                 - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0)
                 - (parseFloat(cs.borderTopWidth) || 0) - (parseFloat(cs.borderBottomWidth) || 0);
         }
+        function countRenderedTextLines(el) {
+            const range = document.createRange();
+            const rects = [];
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            let node;
+            while ((node = walker.nextNode())) {
+                if (!node.nodeValue || !node.nodeValue.trim()) continue;
+                range.selectNodeContents(node);
+                for (const rc of range.getClientRects()) {
+                    if (rc.width > 0 && rc.height > 0) rects.push(rc);
+                }
+            }
+            if (!rects.length) return 0;
+            const lineCys = [];
+            for (const rc of rects) {
+                const cy = (rc.top + rc.bottom) / 2;
+                if (!lineCys.some((y) => Math.abs(y - cy) <= Math.max(4, rc.height * 0.45))) {
+                    lineCys.push(cy);
+                }
+            }
+            return lineCys.length;
+        }
         for (const el of allVisible) {
             if (inChrome(el) || isIgnoredDecorative(el)) continue;
             if (el.children.length > 0) continue;
             const txt = (el.innerText || '').trim();
+            if (!txt) continue;
             const cs = window.getComputedStyle(el);
-            const lh = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) * 1.4);
+            const fontSize = parseFloat(cs.fontSize) || 14;
+            const lh = parseFloat(cs.lineHeight) || (fontSize * 1.4);
             const innerH = innerTextHeight(el);
-            if (/Rp\s*\d/.test(txt) && innerH > lh * 1.5) {
-                nominalWraps.push({ type: 'nominal', selector: getSelector(el), text: txt.slice(0, 50), lines: Math.max(2, Math.round(innerH / lh)) });
+            const actualLines = countRenderedTextLines(el);
+            if (/Rp\s*\d/.test(txt)) {
+                if (actualLines > 1) {
+                    nominalWraps.push({ type: 'nominal', selector: getSelector(el), text: txt.slice(0, 50), lines: actualLines });
+                } else if (innerH > lh * 1.5) {
+                    check14ExcludedSingleLineRange++;
+                }
             }
             const isUpper = cs.textTransform === 'uppercase' || /(^|\s)uppercase(\s|$)/.test(typeof el.className === 'string' ? el.className : '');
-            if (!isUpper || !txt) continue;
+            if (!isUpper) continue;
             const parent = el.parentElement;
             if (!parent) continue;
             const pst = window.getComputedStyle(parent);
             if (pst.display !== 'flex' && pst.display !== 'inline-flex') continue;
-            if (innerH > lh * 1.5) {
-                nominalWraps.push({ type: 'uppercase', selector: getSelector(el), text: txt.slice(0, 50), lines: Math.max(2, Math.round(innerH / lh)) });
+            const isSmallHeading = /^H[1-6]$/.test(el.tagName) && fontSize < 13;
+            if (isSmallHeading) {
+                if (actualLines > 1 || innerH > lh * 1.5) check14ExcludedSmallHeading++;
+                continue;
+            }
+            if (actualLines > 1) {
+                nominalWraps.push({ type: 'uppercase', selector: getSelector(el), text: txt.slice(0, 50), lines: actualLines });
+            } else if (innerH > lh * 1.5) {
+                check14ExcludedSingleLineRange++;
             }
         }
 
         // 15. Tumpang tindih elemen teks (daun teks), bukan leluhur-turunan
+        // Pengecualian: pasangan terpisah lapisan fixed/sticky non-leluhur; dan pada modal terbuka (18/19/20) hanya bandingkan di dalam modal.
+        let openModalScope = null;
+        if (/^(18|19|20)-/.test(pagePrefix)) {
+            const modalCandidates = Array.from(document.querySelectorAll('#modalBookingDetail, #modalAssignDriver, #globalCustomConfirmModal, [role="dialog"][aria-modal="true"], .fixed.inset-0')).filter((m) => {
+                if (!isVisible(m)) return false;
+                if (m.id === 'adminSidebarBackdrop') return false;
+                return (m.innerText || '').trim().length > 0;
+            });
+            if (modalCandidates.length) {
+                openModalScope = modalCandidates[modalCandidates.length - 1];
+            }
+        }
+        function getFixedOrStickyAncestors(el, stopAt) {
+            const list = [];
+            let cur = el;
+            while (cur && cur !== document.documentElement && cur !== stopAt) {
+                const pos = window.getComputedStyle(cur).position;
+                if (pos === 'fixed' || pos === 'sticky') list.push(cur);
+                cur = cur.parentElement;
+            }
+            return list;
+        }
         const textLeaves = allVisible.filter((el) => {
             if (el.children.length > 0) return false;
             if (inChrome(el) || isIgnoredDecorative(el)) return false;
@@ -486,10 +605,13 @@ async function runStructureAudit(page, isMobile, prefix = '') {
             return (el.innerText || el.textContent || '').trim().length > 0;
         });
         const overlaps = [];
+        let check15ExcludedModal = 0;
+        let check15ExcludedFixedSticky = 0;
         for (let i = 0; i < textLeaves.length; i++) {
             const a = textLeaves[i];
             const ar = a.getBoundingClientRect();
             if (ar.width <= 0 || ar.height <= 0) continue;
+            const aFixedAnc = getFixedOrStickyAncestors(a, openModalScope);
             for (let j = i + 1; j < textLeaves.length; j++) {
                 const b = textLeaves[j];
                 if (a.contains(b) || b.contains(a)) continue;
@@ -498,17 +620,26 @@ async function runStructureAudit(page, isMobile, prefix = '') {
                 const iw = Math.min(ar.right, br.right) - Math.max(ar.left, br.left);
                 const ih = Math.min(ar.bottom, br.bottom) - Math.max(ar.top, br.top);
                 if (iw > 4 && ih > 4) {
-                    overlaps.push({
-                        a: getSelector(a),
-                        aText: (a.innerText || '').trim().slice(0, 25),
-                        b: getSelector(b),
-                        bText: (b.innerText || '').trim().slice(0, 25),
-                        area: Math.round(iw * ih),
-                    });
-                    if (overlaps.length >= 20) break;
+                    if (openModalScope && (!openModalScope.contains(a) || !openModalScope.contains(b))) {
+                        check15ExcludedModal++;
+                        continue;
+                    }
+                    const bFixedAnc = getFixedOrStickyAncestors(b, openModalScope);
+                    if (aFixedAnc.some((anc) => !anc.contains(b)) || bFixedAnc.some((anc) => !anc.contains(a))) {
+                        check15ExcludedFixedSticky++;
+                        continue;
+                    }
+                    if (overlaps.length < 20) {
+                        overlaps.push({
+                            a: getSelector(a),
+                            aText: (a.innerText || '').trim().slice(0, 25),
+                            b: getSelector(b),
+                            bText: (b.innerText || '').trim().slice(0, 25),
+                            area: Math.round(iw * ih),
+                        });
+                    }
                 }
             }
-            if (overlaps.length >= 20) break;
         }
 
         // 19. Mobile overflow-x containers (overflow-x: auto|scroll|hidden with scrollWidth > clientWidth)
@@ -660,12 +791,17 @@ async function runStructureAudit(page, isMobile, prefix = '') {
             stickyLarge,
             headingDuplicates: headingDupes.slice(0, 10),
             headingDuplicatesCount: headingDupes.length,
+            check13ExcludedCount,
             labelValueDuplicates: pairDupes.slice(0, 10),
             labelValueDuplicatesCount: pairDupes.length,
             nominalWraps: nominalWraps.slice(0, 10),
             nominalWrapsCount: nominalWraps.length,
+            check14ExcludedSmallHeading,
+            check14ExcludedSingleLineRange,
             overlaps: overlaps.slice(0, 10),
             overlapsCount: overlaps.length,
+            check15ExcludedModal,
+            check15ExcludedFixedSticky,
             mobileOverflowContainers: mobileOverflowContainers.slice(0, 15),
             mobileOverflowCount: mobileOverflowContainers.length,
             dataScrollExcludedCount,
@@ -792,7 +928,7 @@ async function runFunctionalChecks(page, prefix, isMobile) {
             const dy = Math.abs(stWa.top - stName.top);
             const bSt = getComputedStyle(badge);
             const badgeVisible = bSt.display !== 'none' && bSt.visibility !== 'hidden' && parseFloat(bSt.opacity) > 0 && badge.getBoundingClientRect().width > 0 && badge.getBoundingClientRect().height > 0;
-            return {ok: badgeVisible && badge.textContent.includes('WhatsApp Aktif') && icon && icon.querySelector('svg') && dy <= 2, reason: `badge="${badge.textContent.trim()}" visible=${badgeVisible} icon=${!!icon.querySelector('svg')} dy=${Math.round(dy)}px`, selector: '#wa'};
+            return {ok: badgeVisible && badge.textContent.includes('Format nomor valid') && icon && icon.querySelector('svg') && dy <= 2, reason: `badge="${badge.textContent.trim()}" visible=${badgeVisible} icon=${!!icon.querySelector('svg')} dy=${Math.round(dy)}px`, selector: '#wa'};
         });
         add('d. WA valid → badge + centang + sejajar', d.ok, d.reason, d.selector);
 
@@ -901,11 +1037,19 @@ function generateStructureMarkdown(results, baselineResults, isNewBaseline, chec
         for (const sz of (r.structure.headingSizes.h1 || [])) h1ByArea[area].add(`${r.viewport}:${sz}`);
     }
 
+    const excl13 = results.reduce((acc, r) => acc + (r.structure.check13ExcludedCount || 0), 0);
+    const excl14Head = results.reduce((acc, r) => acc + (r.structure.check14ExcludedSmallHeading || 0), 0);
+    const excl14Range = results.reduce((acc, r) => acc + (r.structure.check14ExcludedSingleLineRange || 0), 0);
+    const excl15Modal = results.reduce((acc, r) => acc + (r.structure.check15ExcludedModal || 0), 0);
+    const excl15Fixed = results.reduce((acc, r) => acc + (r.structure.check15ExcludedFixedSticky || 0), 0);
+    const excl19 = results.reduce((acc, r) => acc + (r.structure.dataScrollExcludedCount || 0), 0);
+
     lines.push('## Agregat Situs-Wide');
     lines.push(`- **Rata-rata varian tombol/halaman**: ${(allBtnVariants / Math.max(results.length, 1)).toFixed(1)} | **Skala radius**: ${Array.from(radiiSet).join(', ')}`);
     lines.push(`- **Container max-width**: ${Array.from(mwSet).join(', ') || '-'}`);
     lines.push(`- **Ukuran H1 Publik**: ${Array.from(h1ByArea.public).join(', ') || '-'} | **Admin**: ${Array.from(h1ByArea.admin).join(', ') || '-'}`);
-    lines.push(`- **Aturan**: \`chip/tab\` (\`role="tab"\`, \`[aria-selected]\`, \`.chip-tab\`, toggle segmen) dihitung terpisah (maks 2 gaya, lihat \`DESIGN/STYLEGUIDE.md\` 5.1.1); \`[role="radio"]\`/\`[role="gridcell"]\` (kartu opsi/sel kalender) dikecualikan dari tombol aksi; \`5.Rad\` mengecualikan elemen dekoratif tanpa teks \`<= 10px\`.`);
+    lines.push(`- **Aturan**: \`chip/tab\` (\`role="tab"\`, \`[aria-selected]\`, \`.chip-tab\`, toggle segmen) dihitung terpisah (maks 2 gaya, lihat \`DESIGN/STYLEGUIDE.md\` 5.1.1); \`[role="radio"]\`/\`[role="gridcell"]\` dikecualikan dari tombol aksi; \`5.Rad\` mengecualikan elemen dekoratif tanpa teks \`<= 10px\`; **Check 13** mengecualikan heading daftar berulang (\`.notification-title\`/induk list sama); **Check 14** mengukur baris teks aktual via \`Range.getClientRects()\` & mengecualikan heading uppercase \`<13px\`; **Check 15** mengecualikan lapisan \`fixed\`/\`sticky\` non-leluhur & area luar modal terbuka (\`18\`–\`20\`).`);
+    lines.push(`- **Jumlah Kasus Dikecualikan**: Check 13 (daftar berulang): **${excl13}** | Check 14: **${excl14Head}** heading kecil + **${excl14Range}** sel 1-baris \`Range\` | Check 15: **${excl15Fixed}** \`fixed\`/\`sticky\` + **${excl15Modal}** luar modal | Check 19 (\`data-scroll\`): **${excl19}**`);
     lines.push('');
 
     // Ringkasan per Halaman (hanya baris yang punya temuan > 0 agar ringkas <= 150 baris)

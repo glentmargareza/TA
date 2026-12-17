@@ -87,10 +87,10 @@
                 </div>
                 <div class="space-y-0.5">
                     <span class="text-xs text-xs font-semibold text-merapiText-muted uppercase tracking-wider block">Jadwal Tour</span>
-                    <div class="font-bold text-merapiText-primary text-xs sm:text-sm tabular-nums">
-                        <span>{{ \Carbon\Carbon::parse($booking->trip_date)->translatedFormat('d M Y') }}</span>
+                    <div class="font-bold text-merapiText-primary text-xs sm:text-sm tabular-nums flex flex-col sm:flex-row sm:flex-wrap sm:items-baseline gap-0.5 sm:gap-x-2">
+                        <span class="whitespace-nowrap">{{ \Carbon\Carbon::parse($booking->trip_date)->translatedFormat('d M Y') }}</span>
                         @if($booking->slot)
-                        <span class="text-merapiText-secondary font-medium block sm:inline sm:ml-1">({{ $booking->slot->slot_label }})</span>
+                        <span class="text-merapiText-secondary font-medium whitespace-nowrap">({{ $booking->slot->slot_label }})</span>
                         @endif
                     </div>
                 </div>

@@ -25,6 +25,7 @@
             <x-stat-card 
                 label="Bulan Ini ({{ Carbon\Carbon::now()->translatedFormat('F Y') }})" 
                 value="Rp {{ number_format($totalThisMonth, 0, ',', '.') }}" 
+                valueClass="text-lg sm:text-xl money"
                 subtext="Biaya operasional bulan berjalan" 
                 variant="emerald" 
                 icon="cash"
@@ -34,6 +35,7 @@
             <x-stat-card 
                 label="Hari Ini ({{ Carbon\Carbon::now()->translatedFormat('d M') }})" 
                 value="Rp {{ number_format($totalToday, 0, ',', '.') }}" 
+                valueClass="text-lg sm:text-xl money"
                 subtext="Pengeluaran hari ini" 
                 variant="sky" 
                 icon="clock"
@@ -43,6 +45,7 @@
             <x-stat-card 
                 label="Total Transaksi" 
                 value="{{ number_format($totalTransactions) }} Nota" 
+                valueClass="text-lg sm:text-xl money"
                 subtext="Audit & bukti tersimpan" 
                 variant="indigo" 
                 icon="chart-bar"
@@ -52,6 +55,7 @@
             <x-stat-card 
                 label="Pengeluaran Terbesar" 
                 value="{{ $largestExpense ? $largestExpense->formatted_amount : 'Rp 0' }}" 
+                valueClass="text-lg sm:text-xl money"
                 subtext="{{ $largestExpense ? Str::limit($largestExpense->name, 24) : 'Belum ada data' }}" 
                 variant="amber" 
                 icon="cash"
@@ -124,7 +128,7 @@
                 <x-slot:actions>
                     <div class="col-span-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-wukirsari-border filter-actions-bar">
                         <div class="text-xs text-merapiText-secondary">
-                            Menampilkan hasil filter: <strong class="text-merapiText-primary">{{ $expenses->total() }}</strong> transaksi (Total: <strong class="text-emerald-800">Rp {{ number_format($filteredTotal, 0, ',', '.') }}</strong>)
+                            Menampilkan hasil filter: <strong class="text-merapiText-primary">{{ $expenses->total() }}</strong> transaksi (Total: <strong class="text-emerald-800 money">Rp {{ number_format($filteredTotal, 0, ',', '.') }}</strong>)
                         </div>
                         <div class="flex items-center gap-2">
                             @if($search || ($category && $category !== 'ALL') || $period !== 'all' || $startDate || $endDate)
@@ -167,7 +171,7 @@
                         <div class="space-y-1 text-xs text-merapiText-secondary">
                             <div class="flex items-baseline justify-between gap-2">
                                 <span class="text-merapiText-muted shrink-0">Nominal:</span>
-                                <span class="font-black text-sm text-merapiText-primary font-display tabular-nums">{{ $expense->formatted_amount }}</span>
+                                <span class="font-black text-sm text-merapiText-primary font-display money">{{ $expense->formatted_amount }}</span>
                             </div>
                             <div class="flex items-baseline justify-between gap-2">
                                 <span class="text-merapiText-muted shrink-0">Tanggal:</span>
@@ -275,7 +279,7 @@
 
                                 <!-- Nominal -->
                                 <td class="py-3.5 px-4 text-right whitespace-nowrap">
-                                    <span class="font-black text-sm text-merapiText-primary font-display block">
+                                    <span class="font-black text-sm text-merapiText-primary font-display block money">
                                         {{ $expense->formatted_amount }}
                                     </span>
                                 </td>

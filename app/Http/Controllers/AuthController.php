@@ -180,7 +180,14 @@ public function login(Request $request)
             ->latest()
             ->get();
 
-        return view('auth.profile', compact('user', 'myBookings', 'myReviews'));
+        $reviewedPackageIds = $myReviews->pluck('package_id')
+            ->filter()
+            ->map(fn ($id) => (int) $id)
+            ->unique()
+            ->values()
+            ->all();
+
+        return view('auth.profile', compact('user', 'myBookings', 'myReviews', 'reviewedPackageIds'));
     }
 
     /**

@@ -298,7 +298,7 @@
                             <div class="text-xs text-merapiText-secondary space-y-1">
                                 <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Pelanggan:</span><span class="font-semibold text-merapiText-primary text-right">{{ $b?->customer_name ?? 'Pelanggan Loket' }}</span></div>
                                 <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Paket:</span><span class="text-merapiText-primary text-right">{{ $b?->package?->name ?? 'Paket Trip Jeep' }}</span></div>
-                                <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Pelunasan:</span><span class="font-bold text-emerald-700 tabular-nums">Rp {{ number_format($st->gross_amount, 0, ',', '.') }}</span></div>
+                                <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Pelunasan:</span><span class="font-bold text-emerald-700 money">Rp {{ number_format($st->gross_amount, 0, ',', '.') }}</span></div>
                             </div>
                             @if($b)
                             <div class="flex justify-end pt-1">
@@ -346,7 +346,7 @@
                                     <td class="py-3.5 px-4 text-merapiText-primary">
                                         {{ $b?->package?->name ?? 'Paket Trip Jeep' }}
                                     </td>
-                                    <td class="py-3.5 px-4 font-bold text-emerald-700 whitespace-nowrap">
+                                    <td class="py-3.5 px-4 font-bold text-emerald-700 money">
                                         Rp {{ number_format($st->gross_amount, 0, ',', '.') }}
                                     </td>
                                     <td class="py-3.5 px-4">

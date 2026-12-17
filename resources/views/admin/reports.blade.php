@@ -408,7 +408,7 @@
                         <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Pendapatan Sewa Paket Tour Jeep Wisata
                         </td>
-                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary whitespace-nowrap tabular-nums w-[160px]">
+                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary money w-[160px]">
                             Rp {{ number_format($incomePackage, 0, ',', '.') }}
                         </td>
                         <td class="py-2.5 px-3 sm:px-5 text-right text-merapiText-secondary whitespace-nowrap tabular-nums">
@@ -419,7 +419,7 @@
                         <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Pendapatan Layanan Antar-Jemput (Shuttle)
                         </td>
-                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary whitespace-nowrap tabular-nums w-[160px]">
+                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary money w-[160px]">
                             Rp {{ number_format($incomePickup, 0, ',', '.') }}
                         </td>
                         <td class="py-2.5 px-3 sm:px-5 text-right text-merapiText-secondary whitespace-nowrap tabular-nums">
@@ -430,7 +430,7 @@
                         <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9 font-bold">
                             Total Pendapatan Usaha (Omzet)
                         </td>
-                        <td class="py-2.5 px-3 sm:px-5 text-right text-emerald-800 font-extrabold whitespace-nowrap tabular-nums w-[160px]">
+                        <td class="py-2.5 px-3 sm:px-5 text-right text-emerald-800 font-extrabold money w-[160px]">
                             Rp {{ number_format($grossIncome, 0, ',', '.') }}
                         </td>
                         <td class="py-2.5 px-3 sm:px-5 text-right text-emerald-800 font-bold whitespace-nowrap tabular-nums">
@@ -448,7 +448,7 @@
                         <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Bagi Hasil & Honor Driver Paguyuban (45% Paket)
                         </td>
-                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary whitespace-nowrap tabular-nums w-[160px]">
+                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary money w-[160px]">
                             (Rp {{ number_format($driverCost, 0, ',', '.') }})
                         </td>
                         <td class="py-2.5 px-3 sm:px-5 text-right text-merapiText-secondary whitespace-nowrap tabular-nums">
@@ -459,7 +459,7 @@
                         <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Biaya Bahan Bakar (BBM) & Perawatan Mesin Jeep (20% Paket)
                         </td>
-                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary whitespace-nowrap tabular-nums w-[160px]">
+                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary money w-[160px]">
                             (Rp {{ number_format($fuelMaintenanceCost, 0, ',', '.') }})
                         </td>
                         <td class="py-2.5 px-3 sm:px-5 text-right text-merapiText-secondary whitespace-nowrap tabular-nums">
@@ -470,7 +470,7 @@
                         <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Retribusi Objek Wisata & Tiket TPR Destinasi Merapi (10% Paket)
                         </td>
-                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary whitespace-nowrap tabular-nums w-[160px]">
+                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary money w-[160px]">
                             (Rp {{ number_format($retributionCost, 0, ',', '.') }})
                         </td>
                         <td class="py-2.5 px-3 sm:px-5 text-right text-merapiText-secondary whitespace-nowrap tabular-nums">
@@ -482,7 +482,7 @@
                         <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Biaya Operasional Bahan Bakar Shuttle Antar-Jemput (60%)
                         </td>
-                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary whitespace-nowrap tabular-nums w-[160px]">
+                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary money w-[160px]">
                             (Rp {{ number_format($pickupCost, 0, ',', '.') }})
                         </td>
                         <td class="py-2.5 px-3 sm:px-5 text-right text-merapiText-secondary whitespace-nowrap tabular-nums">
@@ -494,7 +494,7 @@
                         <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Subtotal Beban Pokok Operasional (HPP)
                         </td>
-                        <td class="py-2.5 px-3 sm:px-5 text-right text-rose-800 font-extrabold whitespace-nowrap tabular-nums w-[160px]">
+                        <td class="py-2.5 px-3 sm:px-5 text-right text-rose-800 font-extrabold money w-[160px]">
                             (Rp {{ number_format($totalCogs, 0, ',', '.') }})
                         </td>
                         <td class="py-2.5 px-3 sm:px-5 text-right text-rose-800 font-bold whitespace-nowrap tabular-nums">
@@ -507,7 +507,7 @@
                         <td class="py-3 px-3 sm:px-5 uppercase tracking-wide text-xs">
                             III. Laba Kotor Operasional (Gross Profit)
                         </td>
-                        <td class="py-3 px-3 sm:px-5 text-right text-merapiText-primary font-extrabold text-sm whitespace-nowrap tabular-nums w-[160px]">
+                        <td class="py-3 px-3 sm:px-5 text-right text-merapiText-primary font-extrabold text-sm money w-[160px]">
                             Rp {{ number_format($grossProfit, 0, ',', '.') }}
                         </td>
                         <td class="py-3 px-3 sm:px-5 text-right text-merapiText-primary font-bold whitespace-nowrap tabular-nums">
@@ -525,7 +525,7 @@
                         <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Operasional Basecamp, Fasilitas Tamu, Listrik & Air Mineral (5%)
                         </td>
-                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary whitespace-nowrap tabular-nums w-[160px]">
+                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary money w-[160px]">
                             (Rp {{ number_format($basecampCost, 0, ',', '.') }})
                         </td>
                         <td class="py-2.5 px-3 sm:px-5 text-right text-merapiText-secondary whitespace-nowrap tabular-nums">
@@ -536,7 +536,7 @@
                         <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Administrasi Kasir, Sistem & Payment Gateway Fee (2%)
                         </td>
-                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary whitespace-nowrap tabular-nums w-[160px]">
+                        <td class="py-2.5 px-3 sm:px-5 text-right font-semibold text-merapiText-primary money w-[160px]">
                             (Rp {{ number_format($adminSystemCost, 0, ',', '.') }})
                         </td>
                         <td class="py-2.5 px-3 sm:px-5 text-right text-merapiText-secondary whitespace-nowrap tabular-nums">
@@ -547,7 +547,7 @@
                         <td class="py-2.5 px-3 sm:px-5 pl-6 sm:pl-9">
                             Subtotal Beban Umum & Operasional Basecamp
                         </td>
-                        <td class="py-2.5 px-3 sm:px-5 text-right text-amber-800 font-extrabold whitespace-nowrap tabular-nums w-[160px]">
+                        <td class="py-2.5 px-3 sm:px-5 text-right text-amber-800 font-extrabold money w-[160px]">
                             (Rp {{ number_format($totalOpex, 0, ',', '.') }})
                         </td>
                         <td class="py-2.5 px-3 sm:px-5 text-right text-amber-800 font-bold whitespace-nowrap tabular-nums">
@@ -560,7 +560,7 @@
                         <td class="py-3 px-3 sm:px-5 uppercase tracking-wide text-xs">
                             V. Total Pengeluaran (HPP + OPEX)
                         </td>
-                        <td class="py-3 px-3 sm:px-5 text-right text-rose-900 font-black text-sm whitespace-nowrap tabular-nums w-[160px]">
+                        <td class="py-3 px-3 sm:px-5 text-right text-rose-900 font-black text-sm money w-[160px]">
                             (Rp {{ number_format($totalExpenses, 0, ',', '.') }})
                         </td>
                         <td class="py-3 px-3 sm:px-5 text-right text-rose-900 font-bold whitespace-nowrap tabular-nums">
@@ -573,7 +573,7 @@
                         <td class="py-3.5 px-3 sm:px-5 uppercase tracking-wide text-xs sm:text-sm">
                             VI. Laba Bersih Paguyuban (Net Profit)
                         </td>
-                        <td class="py-3.5 px-3 sm:px-5 text-right text-emerald-900 font-black text-sm sm:text-base whitespace-nowrap tabular-nums w-[160px]">
+                        <td class="py-3.5 px-3 sm:px-5 text-right text-emerald-900 font-black text-sm sm:text-base money w-[160px]">
                             Rp {{ number_format($netProfit, 0, ',', '.') }}
                         </td>
                         <td class="py-3.5 px-3 sm:px-5 text-right text-emerald-900 font-black text-xs sm:text-sm whitespace-nowrap tabular-nums">
@@ -588,9 +588,9 @@
 
         <!-- RINGKASAN STRUKTUR BIAYA & ALOKASI PENDAPATAN (NO PRINT) -->
         <div class="p-4 sm:p-6 bg-wukirsari-cream border-t border-wukirsari-border no-print space-y-3">
-            <div class="flex items-center justify-between text-xs font-bold text-merapiText-primary">
+            <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-merapiText-primary">
                 <span>Visualisasi Alokasi Biaya & Margin Laba</span>
-                <span>Total Omzet: Rp {{ number_format($grossIncome, 0, ',', '.') }}</span>
+                <span class="money">Total Omzet: Rp {{ number_format($grossIncome, 0, ',', '.') }}</span>
             </div>
             <div class="w-full h-3 rounded-full overflow-hidden flex bg-slate-200">
                 <div style="width: 45%" class="bg-blue-600" title="Bagi Hasil Driver: 45%"></div>
@@ -642,13 +642,13 @@
                         <td class="py-3 px-3 text-center font-semibold text-merapiText-secondary whitespace-nowrap tabular-nums">
                             {{ $pb['jeeps'] }} Unit
                         </td>
-                        <td class="py-3 px-3 text-right font-bold text-merapiText-primary whitespace-nowrap tabular-nums">
+                        <td class="py-3 px-3 text-right font-bold text-merapiText-primary money">
                             Rp {{ number_format($pb['revenue'], 0, ',', '.') }}
                         </td>
-                        <td class="py-3 px-3 text-right font-semibold text-rose-700 whitespace-nowrap tabular-nums">
+                        <td class="py-3 px-3 text-right font-semibold text-rose-700 money">
                             Rp {{ number_format($pb['total_cost'], 0, ',', '.') }}
                         </td>
-                        <td class="py-3 px-3 text-right font-bold text-emerald-800 whitespace-nowrap tabular-nums">
+                        <td class="py-3 px-3 text-right font-bold text-emerald-800 money">
                             Rp {{ number_format($pb['net_profit'], 0, ',', '.') }}
                         </td>
                         <td class="py-3 px-3 sm:px-4 text-right font-bold text-emerald-700 whitespace-nowrap tabular-nums">
@@ -707,15 +707,15 @@
                 <div class="grid grid-cols-3 gap-2 pt-2 border-t border-wukirsari-border text-center">
                     <div class="bg-wukirsari-cream p-1.5 rounded-lg">
                         <span class="text-xs text-merapiText-secondary block">Pendapatan</span>
-                        <span class="text-xs font-bold text-merapiText-primary">Rp {{ number_format($bRev, 0, ',', '.') }}</span>
+                        <span class="text-xs font-bold text-merapiText-primary money block">Rp {{ number_format($bRev, 0, ',', '.') }}</span>
                     </div>
                     <div class="bg-rose-50/60 p-1.5 rounded-lg">
                         <span class="text-xs text-rose-700 block">Pengeluaran</span>
-                        <span class="text-xs font-bold text-rose-700">Rp {{ number_format($bExp, 0, ',', '.') }}</span>
+                        <span class="text-xs font-bold text-rose-700 money block">Rp {{ number_format($bExp, 0, ',', '.') }}</span>
                     </div>
                     <div class="bg-emerald-50/60 p-1.5 rounded-lg">
                         <span class="text-xs text-emerald-700 block">Laba Bersih</span>
-                        <span class="text-xs font-bold text-emerald-800">Rp {{ number_format($bNet, 0, ',', '.') }}</span>
+                        <span class="text-xs font-bold text-emerald-800 money block">Rp {{ number_format($bNet, 0, ',', '.') }}</span>
                     </div>
                 </div>
             </div>
@@ -769,13 +769,13 @@
                             <td class="py-3 px-3">
                                 <span class="font-semibold text-merapiText-primary leading-snug block">{{ $pb->package->name ?? 'Paket Jeep' }} - {{ $pb->jeep_quantity }} jeep</span>
                             </td>
-                            <td class="py-3 px-3 text-right font-bold text-merapiText-primary whitespace-nowrap tabular-nums">
+                            <td class="py-3 px-3 text-right font-bold text-merapiText-primary money">
                                 Rp {{ number_format($bRev, 0, ',', '.') }}
                             </td>
-                            <td class="py-3 px-3 text-right font-semibold text-rose-700 whitespace-nowrap tabular-nums">
+                            <td class="py-3 px-3 text-right font-semibold text-rose-700 money">
                                 Rp {{ number_format($bExp, 0, ',', '.') }}
                             </td>
-                            <td class="py-3 px-3 text-right font-bold text-emerald-800 whitespace-nowrap tabular-nums">
+                            <td class="py-3 px-3 text-right font-bold text-emerald-800 money">
                                 Rp {{ number_format($bNet, 0, ',', '.') }}
                             </td>
                             <td class="py-3 px-3 text-center whitespace-nowrap">
@@ -922,15 +922,15 @@
                 <div class="p-2.5 rounded-xl bg-wukirsari-cream border border-wukirsari-border/70 grid grid-cols-3 gap-2 text-center text-xs">
                     <div>
                         <span class="text-xs text-merapiText-secondary block">Total</span>
-                        <span class="font-bold text-merapiText-primary block text-xs">Rp {{ number_format($b->total_amount, 0, ',', '.') }}</span>
+                        <span class="font-bold text-merapiText-primary block text-xs money">Rp {{ number_format($b->total_amount, 0, ',', '.') }}</span>
                     </div>
                     <div>
                         <span class="text-xs text-emerald-700 block">Terbayar</span>
-                        <span class="font-bold text-emerald-700 block text-xs">Rp {{ number_format($b->paid_amount, 0, ',', '.') }}</span>
+                        <span class="font-bold text-emerald-700 block text-xs money">Rp {{ number_format($b->paid_amount, 0, ',', '.') }}</span>
                     </div>
                     <div>
                         <span class="text-xs text-amber-700 block">Sisa</span>
-                        <span class="font-bold {{ $b->remaining_amount > 0 ? 'text-amber-700' : 'text-merapiText-muted' }} block text-xs">Rp {{ number_format($b->remaining_amount, 0, ',', '.') }}</span>
+                        <span class="font-bold {{ $b->remaining_amount > 0 ? 'text-amber-700' : 'text-merapiText-muted' }} block text-xs money">Rp {{ number_format($b->remaining_amount, 0, ',', '.') }}</span>
                     </div>
                 </div>
             </div>
@@ -1002,27 +1002,27 @@
                             </td>
 
                             <!-- Tagihan Total -->
-                            <td class="py-3 px-3 text-right whitespace-nowrap tabular-nums">
-                                <span class="font-bold text-merapiText-primary text-xs">
+                            <td class="py-3 px-3 text-right money">
+                                <span class="font-bold text-merapiText-primary text-xs money">
                                     Rp {{ number_format($b->total_amount, 0, ',', '.') }}
                                 </span>
                             </td>
 
                             <!-- Sudah Dibayar -->
-                            <td class="py-3 px-3 text-right whitespace-nowrap tabular-nums">
-                                <span class="font-bold text-emerald-700 text-xs">
+                            <td class="py-3 px-3 text-right money">
+                                <span class="font-bold text-emerald-700 text-xs money">
                                     Rp {{ number_format($b->paid_amount, 0, ',', '.') }}
                                 </span>
                             </td>
 
                             <!-- Sisa Tagihan -->
-                            <td class="py-3 px-3 text-right whitespace-nowrap tabular-nums">
+                            <td class="py-3 px-3 text-right money">
                                 @if($b->remaining_amount > 0)
-                                <span class="font-bold text-amber-700 text-xs px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-100">
+                                <span class="font-bold text-amber-700 text-xs px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-100 money">
                                     Rp {{ number_format($b->remaining_amount, 0, ',', '.') }}
                                 </span>
                                 @else
-                                <span class="font-semibold text-merapiText-muted text-xs">
+                                <span class="font-semibold text-merapiText-muted text-xs money">
                                     Rp 0
                                 </span>
                                 @endif
@@ -1069,13 +1069,13 @@
                             <td colspan="5" class="py-3.5 px-3 text-right uppercase tracking-wider text-xs font-bold text-merapiText-secondary">
                                 Subtotal Halaman Ini:
                             </td>
-                            <td class="py-3.5 px-3 text-right font-bold text-merapiText-primary text-xs whitespace-nowrap tabular-nums">
+                            <td class="py-3.5 px-3 text-right font-bold text-merapiText-primary text-xs money">
                                 Rp {{ number_format($bookings->sum('total_amount'), 0, ',', '.') }}
                             </td>
-                            <td class="py-3.5 px-3 text-right font-bold text-emerald-800 text-xs whitespace-nowrap tabular-nums">
+                            <td class="py-3.5 px-3 text-right font-bold text-emerald-800 text-xs money">
                                 Rp {{ number_format($bookings->sum('paid_amount'), 0, ',', '.') }}
                             </td>
-                            <td class="py-3.5 px-3 text-right font-bold text-amber-800 text-xs whitespace-nowrap tabular-nums">
+                            <td class="py-3.5 px-3 text-right font-bold text-amber-800 text-xs money">
                                 Rp {{ number_format($bookings->sum('remaining_amount'), 0, ',', '.') }}
                             </td>
                             <td></td>

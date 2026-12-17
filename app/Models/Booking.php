@@ -57,6 +57,51 @@ class Booking extends Model
         'lock_expires_at' => 'datetime',
     ];
 
+    public const STATUS_PENDING_PAYMENT = ['PENDING', 'WAITING_CONFIRMATION'];
+    public const STATUS_TICKET_ELIGIBLE = ['FULL_PAID', 'DP_PAID', 'COMPLETED'];
+
+    public function isPendingPayment(): bool
+    {
+        return in_array($this->booking_status, self::STATUS_PENDING_PAYMENT, true);
+    }
+
+    public function isPaidTicketReady(): bool
+    {
+        return in_array($this->booking_status, ['FULL_PAID', 'DP_PAID'], true);
+    }
+
+    public function isCompleted(): bool
+    {
+        return $this->booking_status === 'COMPLETED';
+    }
+
+    public function isCancelled(): bool
+    {
+        return $this->booking_status === 'CANCELLED';
+    }
+
+    public function hasTicketAccess(): bool
+    {
+        return in_array($this->booking_status, self::STATUS_TICKET_ELIGIBLE, true);
+    }
+
+    public function canWriteReview(array $reviewedPackageIds = []): bool
+    {
+        if (!$this->isCompleted()) {
+            return false;
+        }
+
+        if (!\Illuminate\Support\Facades\Route::has('reviews.index')) {
+            return false;
+        }
+
+        if ($this->package_id && in_array((int) $this->package_id, $reviewedPackageIds, true)) {
+            return false;
+        }
+
+        return true;
+    }
+
     public function package()
     {
         return $this->belongsTo(Package::class)->withTrashed();

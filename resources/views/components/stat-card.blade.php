@@ -11,6 +11,7 @@
     'icon' => null,  // icon name string or slot
     'iconWrapper' => null,
     'variant' => null, // 'emerald' | 'sky' | 'amber' | 'indigo' | 'rose' | 'slate'
+    'valueClass' => null,
 ])
 
 @php
@@ -75,7 +76,7 @@
     <div class="min-w-0 flex-1">
         <span class="text-xs sm:text-xs font-semibold text-merapiText-secondary block truncate">{{ $cardLabel }}</span>
         <div class="flex items-baseline gap-1 mt-0.5 sm:mt-1 tabular-nums">
-            <span class="text-xl sm:text-2xl md:text-3xl font-extrabold text-merapiText-primary tracking-tight font-display tabular-nums">
+            <span class="{{ $valueClass ?? 'text-xl sm:text-2xl md:text-3xl' }} font-extrabold text-merapiText-primary tracking-tight font-display tabular-nums">
                 {{ $value }}
             </span>
             @if($unit)

@@ -217,7 +217,7 @@
                         <div class="space-y-1.5 flex flex-col justify-start min-w-0" id="waGroup">
                             <div class="h-8 flex items-center justify-between gap-2">
                                 <label for="wa" class="block text-xs font-bold text-merapiText-primary truncate">Nomor WhatsApp Aktif *</label>
-                                <span id="waStatusBadge" class="hidden text-xs font-bold px-2 py-0.5 rounded-full transition-all whitespace-nowrap"></span>
+                                <span id="waStatusBadge" class="hidden text-xs font-bold px-2 py-0.5 rounded-full transition-all whitespace-nowrap shrink-0"></span>
                             </div>
                             <div class="relative min-w-0">
                                 <input id="wa" name="customer_phone_display" value="{{ old('customer_phone', auth()->user()->phone ?? '') }}" type="tel" inputmode="numeric" autocomplete="tel" class="w-full min-w-0 pl-4 pr-11 py-3 rounded-lg border {{ $errors->has('customer_phone') ? 'border-rose-600' : 'border-wukirsari-border' }} bg-white text-merapiText-primary text-sm tabular-nums focus:outline-none focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" placeholder="Contoh: 081234567890">
@@ -226,7 +226,7 @@
                             @error('customer_phone')
                                 <span id="waFeedback" class="block text-[13px] text-rose-700 font-medium transition-colors">{{ $message }}</span>
                             @else
-                                <span id="waFeedback" class="hidden text-[13px] text-merapiText-secondary font-medium transition-colors">Nomor aktif</span>
+                                <span id="waFeedback" class="hidden text-[13px] text-merapiText-secondary font-medium transition-colors">Nomor valid</span>
                             @enderror
                         </div>
                     </div>
@@ -311,8 +311,8 @@
 <!-- Mobile Bottom Floating Bar -->
 <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-wukirsari-border px-4 pt-3 flex items-center justify-between gap-3 z-40 shadow-2xl mbar">
     <div>
-        <span class="block text-xs font-bold uppercase tracking-wider text-merapiText-muted">Total Tagihan</span>
-        <strong class="text-lg font-extrabold text-wukirsari-primary font-display tabular-nums" id="mTotal">Rp 0</strong>
+        <span class="block text-xs font-semibold text-merapiText-muted">Total Biaya Reservasi</span>
+        <strong class="text-lg font-extrabold text-wukirsari-primary font-display money" id="mTotal">Rp 0</strong>
     </div>
     <a href="#pay" class="px-5 py-3 rounded-full bg-wukirsari-primary text-white text-xs font-bold shadow-md whitespace-nowrap">
         Rincian Pembayaran
@@ -1067,86 +1067,34 @@ function toast(msg){
   tt = setTimeout(() => t.classList.remove('show'), 3200);
 }
 
-/* ====== DETEKSI & VALIDASI NOMOR WHATSAPP AKTIF ====== */
-const INDO_OPERATORS = [
-  { name: 'Telkomsel', prefixes: ['0811', '0812', '0813', '0821', '0822', '0823', '0851', '0852', '0853'] },
-  { name: 'Indosat Ooredoo', prefixes: ['0814', '0815', '0816', '0855', '0856', '0857', '0858'] },
-  { name: 'XL Axiata', prefixes: ['0817', '0818', '0819', '0859', '0877', '0878'] },
-  { name: 'Axis', prefixes: ['0831', '0832', '0833', '0838'] },
-  { name: 'Tri (3)', prefixes: ['0895', '0896', '0897', '0898', '0899'] },
-  { name: 'Smartfren', prefixes: ['0881', '0882', '0883', '0884', '0885', '0886', '0887', '0888', '0889'] }
-];
+/* ====== VALIDASI FORMAT NOMOR WHATSAPP ====== */
+const WA_PHONE_REGEX = /^(?:08[0-9]{8,12}|628[0-9]{7,11}|\+628[0-9]{7,11})$/;
 
 function checkWhatsAppNumber(raw) {
   if (!raw || !raw.trim()) {
     return { status: 'empty' };
   }
 
-  // Sanitasi: hanya digit dan satu '+' di awal yang diizinkan
-  let s = raw.trim().replace(/[^\d+]/g, '');
-  if (s.includes('+') && !s.startsWith('+')) s = s.replace(/\+/g, '');
-  if (s.startsWith('+')) s = '+' + s.slice(1).replace(/\+/g, '');
-
-  // Normalisasi ke format lokal 08…
-  let cleaned = s;
-  if (cleaned.startsWith('+62')) {
-    cleaned = '0' + cleaned.substring(3);
-  } else if (cleaned.startsWith('62')) {
-    cleaned = '0' + cleaned.substring(2);
-  }
-
-  const digits = cleaned.replace(/\D/g, '');
-
-  const pstn = ['021', '022', '024', '031', '0274', '0271', '0281', '0251', '0267', '0282', '0291'];
-  for (let p of pstn) {
-    if (digits.startsWith(p)) {
-      return {
-        status: 'invalid',
-        reason: 'Telepon Rumah (Bukan WA)',
-        detail: 'Nomor tidak valid. Contoh: 081234567890'
-      };
-    }
-  }
-
-  if (!digits.startsWith('08')) {
+  const trimmed = raw.trim();
+  if (!WA_PHONE_REGEX.test(trimmed)) {
     return {
       status: 'invalid',
-      reason: 'Bukan Nomor Seluler',
+      reason: 'Format tidak valid',
       detail: 'Nomor tidak valid. Contoh: 081234567890'
     };
   }
 
-  // Operator check dipertahankan untuk feedback awalnya, panjang 10-14 total (termasuk 62)
-  const prefix4 = digits.substring(0, 4);
-  let opName = null;
-  for (let op of INDO_OPERATORS) {
-    if (op.prefixes.includes(prefix4)) {
-      opName = op.name;
-      break;
-    }
+  // Pertahankan normalisasi +628 / 628 -> 08... sebelum dikirim ke server
+  let normalized = trimmed;
+  if (normalized.startsWith('+62')) {
+    normalized = '0' + normalized.substring(3);
+  } else if (normalized.startsWith('62')) {
+    normalized = '0' + normalized.substring(2);
   }
 
-  if (!opName) {
-    return {
-      status: 'invalid',
-      reason: 'Prefix Tidak Dikenal',
-      detail: 'Nomor tidak valid. Contoh: 081234567890'
-    };
-  }
-
-  if (digits.length < 10 || digits.length > 14) {
-    return {
-      status: digits.length < 10 ? 'typing' : 'invalid',
-      reason: digits.length < 10 ? `Format Nomor (${digits.length}/10-14 digit)` : 'Nomor Terlalu Panjang',
-      detail: digits.length < 10 ? `Nomor tidak valid. Contoh: 081234567890` : 'Nomor tidak valid. Contoh: 081234567890'
-    };
-  }
-
-  const intlNumber = '62' + digits.substring(1);
   return {
     status: 'valid',
-    localNumber: digits,
-    intlNumber: intlNumber,
+    localNumber: WA_PHONE_REGEX.test(normalized) ? normalized : trimmed,
     reason: 'Format nomor valid',
     detail: 'Nomor valid'
   };
@@ -1154,9 +1102,9 @@ function checkWhatsAppNumber(raw) {
 
 function sanitizeWAInput(waEl) {
   if (!waEl) return;
-  // Simpan posisi kursor sebisa mungkin; tulis ulang hanya digit + (satu + di awal)
+  // Hapus semua karakter selain digit [0-9] dan maksimal satu '+' di awal
   const cur = waEl.selectionStart || waEl.value.length;
-  let s = waEl.value.replace(/[^\d+]/g, '');
+  let s = waEl.value.replace(/[^0-9+]/g, '');
   if (s.includes('+') && !s.startsWith('+')) s = s.replace(/\+/g, '');
   if (s.startsWith('+')) s = '+' + s.slice(1).replace(/\+/g, '');
   if (s !== waEl.value) waEl.value = s;
@@ -1182,30 +1130,22 @@ function updateWhatsAppUI() {
     return;
   }
 
-    if (res.status === 'valid') {
-      badge.className = 'inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 transition-all whitespace-nowrap';
-      badge.innerHTML = '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Format nomor valid</span>';
-      icon.innerHTML = `<svg class="w-5 h-5 text-emerald-700" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>`;
-      waInput.classList.remove('border-rose-400', 'ring-rose-400/15', 'err', 'border-rose-600');
-      waInput.classList.add('border-emerald-500', 'ring-2', 'ring-emerald-500/15');
-      feedback.className = 'block text-[13px] text-merapiText-secondary font-medium transition-colors';
-      feedback.textContent = 'Nomor valid';
-    } else if (res.status === 'typing') {
-      badge.className = 'hidden';
-      badge.textContent = '';
-      icon.innerHTML = '';
-      waInput.classList.remove('border-emerald-500', 'ring-emerald-500/15', 'ring-2');
-      waInput.classList.add('border-rose-600');
-      feedback.className = 'block text-[13px] text-rose-700 font-medium transition-colors';
-      feedback.textContent = 'Nomor tidak valid. Contoh: 081234567890';
-    } else {
-      badge.className = 'hidden';
-      badge.textContent = '';
-      icon.innerHTML = '';
-      waInput.classList.remove('border-emerald-500', 'ring-emerald-500/15', 'ring-2');
-      waInput.classList.add('border-rose-600');
-      feedback.className = 'block text-[13px] text-rose-700 font-medium transition-colors';
-      feedback.textContent = 'Nomor tidak valid. Contoh: 081234567890';
+  if (res.status === 'valid') {
+    badge.className = 'inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 transition-all whitespace-nowrap shrink-0';
+    badge.innerHTML = '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Format nomor valid</span>';
+    icon.innerHTML = `<svg class="w-5 h-5 text-emerald-700" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>`;
+    waInput.classList.remove('border-rose-400', 'ring-rose-400/15', 'err', 'border-rose-600');
+    waInput.classList.add('border-emerald-500', 'ring-2', 'ring-emerald-500/15');
+    feedback.className = 'block text-[13px] text-merapiText-secondary font-medium transition-colors';
+    feedback.textContent = 'Nomor valid';
+  } else {
+    badge.className = 'hidden';
+    badge.textContent = '';
+    icon.innerHTML = '';
+    waInput.classList.remove('border-emerald-500', 'ring-emerald-500/15', 'ring-2');
+    waInput.classList.add('border-rose-600');
+    feedback.className = 'block text-[13px] text-rose-700 font-medium transition-colors';
+    feedback.textContent = 'Nomor tidak valid. Contoh: 081234567890';
   }
 }
 

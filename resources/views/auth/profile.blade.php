@@ -3,25 +3,6 @@
 @section('title', 'Profil Akun Wisatawan | Jeep Wukirsari')
 
 @section('content')
-<style>
-    .booking-scroll-container {
-        scrollbar-width: thin;
-        scrollbar-color: #CBD5E1 transparent;
-    }
-    .booking-scroll-container::-webkit-scrollbar {
-        width: 6px;
-    }
-    .booking-scroll-container::-webkit-scrollbar-track {
-        background: transparent;
-    }
-    .booking-scroll-container::-webkit-scrollbar-thumb {
-        background-color: #CBD5E1;
-        border-radius: 9999px;
-    }
-    .booking-scroll-container::-webkit-scrollbar-thumb:hover {
-        background-color: #94A3B8;
-    }
-</style>
 <div class="py-8 sm:py-12 bg-wukirsari-cream">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
 
@@ -72,7 +53,7 @@
                     <div class="text-xs text-merapiText-secondary flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-0.5 pt-0.5">
                         <span>{{ $user->email }}</span>
                         @if($user->phone)
-                        <span class="text-merapiText-muted/60">•</span>
+                        <span class="text-merapiText-muted/60" aria-hidden="true">•</span>
                         <span class="tabular-nums">{{ $user->phone }}</span>
                         @endif
                     </div>
@@ -82,7 +63,7 @@
                 </div>
             </div>
 
-            <!-- Action Logout & Booking & Edit Profil -->
+            <!-- Action Booking & Edit Profil -->
             <div class="flex flex-wrap items-center gap-3 w-full md:w-auto justify-center md:justify-end pt-3 md:pt-0 border-t border-wukirsari-border/50 md:border-t-0">
                 <button type="button" onclick="openEditProfileModal()" class="btn-sm px-4 rounded-full border border-wukirsari-border bg-white text-merapiText-primary hover:border-wukirsari-primary hover:text-wukirsari-primary transition-all cursor-pointer active:scale-95 inline-flex items-center justify-center">
                     Ubah Profil
@@ -90,31 +71,25 @@
                 <a href="{{ route('booking.create') }}" class="btn-sm inline-flex items-center justify-center px-5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-xs transition-all active:scale-95">
                     Booking Baru
                 </a>
-                <form action="{{ route('logout') }}" method="POST" class="inline ml-2">
-                    @csrf
-                    <button type="submit" class="btn-sm px-4 rounded-full border border-rose-200/80 bg-white text-rose-700 hover:bg-rose-50 transition-all cursor-pointer active:scale-95 inline-flex items-center justify-center">
-                        Keluar
-                    </button>
-                </form>
             </div>
         </div>
 
         <!-- Section Riwayat Pemesanan (My Bookings) -->
-        <div class="space-y-3 max-w-2xl mx-auto w-full">
+        <div class="space-y-4 w-full">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div class="flex items-center gap-2 shrink-0">
                     <h2 class="text-base sm:text-lg font-bold text-merapiText-primary font-display whitespace-nowrap">
                         Riwayat Tiket & Pesanan Saya
                     </h2>
-                    <span class="text-xs font-bold px-2 py-0.5 bg-wukirsari-sage text-wukirsari-primary rounded-full border border-wukirsari-border/60 tabular-nums">
+                    <span class="text-xs font-bold px-2.5 py-0.5 bg-wukirsari-sage text-wukirsari-primary rounded-full border border-wukirsari-border/60 tabular-nums">
                         {{ $myBookings->count() }}
                     </span>
                 </div>
-                <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 text-xs shrink-0">
-                    <a href="{{ route('ticket.check') }}" class="min-h-10 sm:min-h-0 inline-flex items-center px-3 py-1.5 rounded-full border border-wukirsari-border bg-white text-merapiText-secondary hover:text-wukirsari-primary hover:border-wukirsari-primary text-xs font-medium transition-colors shadow-2xs whitespace-nowrap">
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 text-xs shrink-0">
+                    <a href="{{ route('ticket.check') }}" class="btn-sm inline-flex items-center justify-center px-4 rounded-full border border-wukirsari-border bg-white text-merapiText-primary hover:text-wukirsari-primary hover:border-wukirsari-primary transition-colors shadow-2xs whitespace-nowrap">
                         Lacak Tiket dengan Kode
                     </a>
-                    <button type="button" onclick="openClaimModal()" class="min-h-10 sm:min-h-0 inline-flex items-center px-3 py-1.5 rounded-full border border-wukirsari-primary/20 bg-wukirsari-sage/60 hover:bg-wukirsari-primary hover:text-white text-wukirsari-primary text-xs font-semibold transition-all shadow-2xs cursor-pointer whitespace-nowrap">
+                    <button type="button" onclick="openClaimModal()" class="btn-sm inline-flex items-center justify-center px-4 rounded-full border border-wukirsari-primary/20 bg-wukirsari-sage/70 hover:bg-wukirsari-primary hover:text-white text-wukirsari-primary transition-all shadow-2xs cursor-pointer whitespace-nowrap">
                         Klaim Booking dengan Kode
                     </button>
                 </div>
@@ -129,69 +104,56 @@
                     </p>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-2 justify-center pt-0.5">
-                    <a href="{{ route('booking.create') }}" class="inline-flex items-center justify-center px-5 py-2 rounded-full bg-wukirsari-primary text-white text-xs font-bold shadow-xs hover:bg-wukirsari-hover transition-all active:scale-95">
+                    <a href="{{ route('booking.create') }}" class="btn-sm inline-flex items-center justify-center px-5 rounded-full bg-wukirsari-primary text-white shadow-xs hover:bg-wukirsari-hover transition-all active:scale-95">
                         Pilih Paket & Booking Sekarang
                     </a>
-                    <button type="button" onclick="openClaimModal()" class="inline-flex items-center justify-center px-5 py-2 rounded-full border border-wukirsari-border bg-white text-wukirsari-primary text-xs font-bold hover:bg-wukirsari-sage/50 transition-all cursor-pointer active:scale-95 shadow-2xs">
+                    <button type="button" onclick="openClaimModal()" class="btn-sm inline-flex items-center justify-center px-5 rounded-full border border-wukirsari-border bg-white text-wukirsari-primary hover:bg-wukirsari-sage/50 transition-all cursor-pointer active:scale-95 shadow-2xs">
                         Klaim Booking dengan Kode
                     </button>
                 </div>
             </div>
             @else
-            <div class="bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border p-2 sm:p-3 shadow-xs">
-                <div class="max-h-[380px] sm:max-h-[420px] overflow-y-auto space-y-2 pr-1 sm:pr-1.5 booking-scroll-container">
-                    @foreach($myBookings as $booking)
-                    <div class="rounded-lg sm:rounded-xl border border-wukirsari-border bg-[#F7F7F2]/50 hover:bg-[#F7F7F2] py-2 px-2.5 sm:py-2.5 sm:px-3.5 transition-all space-y-1 sm:space-y-2 hover:border-wukirsari-primary/30 tabular-nums">
+            <div id="profileBookingsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                @foreach($myBookings as $booking)
+                @php
+                    $bookingBadgeLabel = match($booking->booking_status) {
+                        'DP_PAID' => 'DP (Sisa Rp ' . number_format($booking->remaining_amount, 0, ',', '.') . ')',
+                        'PENDING' => 'Menunggu Pembayaran',
+                        default => null,
+                    };
+                @endphp
+                <div data-booking-item class="bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border p-4 sm:p-5 shadow-xs hover:border-wukirsari-primary/30 transition-all flex flex-col justify-between space-y-3 tabular-nums{{ $loop->index >= 6 ? ' hidden' : '' }}">
+                    <div class="space-y-3">
                         {{-- Header Kartu --}}
-                        <div class="flex items-center justify-between border-b border-wukirsari-border/70 pb-1 sm:pb-1.5 gap-2">
+                        <div class="flex items-center justify-between border-b border-wukirsari-border/70 pb-2.5 gap-2">
                             <div class="flex items-center gap-1.5 min-w-0">
                                 <span class="text-xs uppercase font-bold tracking-wider text-merapiText-muted shrink-0">Kode:</span>
-                                <h3 class="text-xs sm:text-sm font-bold font-display tabular-nums tracking-wide text-wukirsari-primary truncate leading-tight tabular-nums">
+                                <h3 class="text-xs sm:text-sm font-bold font-display tabular-nums tracking-wide text-wukirsari-primary truncate leading-tight">
                                     {{ $booking->booking_code }}
                                 </h3>
                             </div>
                             <div class="shrink-0">
-                                @if($booking->booking_status === 'FULL_PAID')
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/90 shadow-2xs tracking-wide tabular-nums">
-                                    Lunas (100%)
-                                </span>
-                                @elseif($booking->booking_status === 'DP_PAID')
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200/90 shadow-2xs tracking-wide tabular-nums">
-                                    DP (Sisa Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }})
-                                </span>
-                                @elseif($booking->booking_status === 'PENDING')
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200/90 shadow-2xs tracking-wide">
-                                    Menunggu Pembayaran
-                                </span>
-                                @elseif($booking->booking_status === 'CANCELLED')
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200/90 shadow-2xs tracking-wide">
-                                    Dibatalkan
-                                </span>
-                                @else
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs text-xs font-bold bg-wukirsari-sage text-merapiText-primary border border-wukirsari-border/90 shadow-2xs tracking-wide">
-                                    {{ $booking->booking_status }}
-                                </span>
-                                @endif
+                                <x-badge :status="$booking->booking_status" :label="$bookingBadgeLabel" />
                             </div>
                         </div>
 
                         {{-- Detail Informasi --}}
-                        <div class="space-y-1 sm:space-y-2 text-xs py-0.5">
+                        <div class="space-y-1.5 text-xs py-0.5">
                             {{-- Paket Wisata --}}
                             <div class="flex items-center justify-between gap-3">
-                                <span class="text-merapiText-muted text-xs sm:text-xs shrink-0">Paket Wisata</span>
-                                <span class="font-bold text-merapiText-primary text-xs sm:text-xs text-right truncate">{{ $booking->package->name ?? '-' }}</span>
+                                <span class="text-merapiText-muted shrink-0">Paket Wisata</span>
+                                <span class="font-bold text-merapiText-primary text-right truncate">{{ $booking->package->name ?? '-' }}</span>
                             </div>
 
                             {{-- Jadwal Tour (Tanggal & Jam / Sesi) --}}
                             <div class="flex items-center justify-between gap-3">
-                                <span class="text-merapiText-muted text-xs sm:text-xs shrink-0">Jadwal Tour</span>
+                                <span class="text-merapiText-muted shrink-0">Jadwal Tour</span>
                                 <div class="text-right min-w-0">
-                                    <span class="font-semibold text-merapiText-primary text-xs sm:text-xs leading-tight">
+                                    <span class="font-semibold text-merapiText-primary leading-tight">
                                         {{ \Carbon\Carbon::parse($booking->trip_date)->translatedFormat('d M Y') }}
                                     </span>
                                     @if($booking->slot)
-                                    <span class="text-xs text-xs text-merapiText-muted block sm:inline sm:ml-1 font-normal leading-tight">
+                                    <span class="text-merapiText-muted block sm:inline sm:ml-1 font-normal leading-tight">
                                         • {{ $booking->slot->slot_label }}
                                     </span>
                                     @endif
@@ -200,50 +162,86 @@
 
                             {{-- Jumlah Armada --}}
                             <div class="flex items-center justify-between gap-3">
-                                <span class="text-merapiText-muted text-xs sm:text-xs shrink-0">Jumlah Armada</span>
-                                <span class="font-semibold text-merapiText-primary text-xs sm:text-xs text-right">
+                                <span class="text-merapiText-muted shrink-0">Jumlah Armada</span>
+                                <span class="font-semibold text-merapiText-primary text-right">
                                     {{ $booking->jeep_quantity }} Jeep <span class="text-merapiText-muted font-normal">({{ $booking->passenger_count }} Orang)</span>
                                 </span>
                             </div>
 
                             {{-- Total Tagihan --}}
-                            <div class="flex items-center justify-between gap-3 pt-1 sm:pt-1.5 border-t border-dashed border-wukirsari-border">
-                                <span class="text-merapiText-muted font-medium text-xs sm:text-xs shrink-0">Total Tagihan</span>
-                                <span class="font-bold text-xs sm:text-sm text-merapiText-primary text-right">
+                            <div class="flex items-center justify-between gap-3 pt-1.5 border-t border-dashed border-wukirsari-border">
+                                <span class="text-merapiText-muted font-medium shrink-0">Total Tagihan</span>
+                                <span class="font-bold text-sm text-merapiText-primary text-right money">
                                     Rp {{ number_format($booking->total_amount, 0, ',', '.') }}
                                 </span>
                             </div>
                         </div>
+                    </div>
 
-                        {{-- Footer Kartu --}}
-                        <div class="pt-1 sm:pt-1.5 flex items-center justify-between border-t border-wukirsari-border/60">
-                            <span class="text-xs text-xs text-merapiText-muted">
-                                {{ $booking->created_at->diffForHumans() }}
-                            </span>
-                            <a href="{{ route('booking.success', $booking->booking_code) }}"
-                               class="min-h-10 sm:min-h-0 inline-flex items-center justify-center px-3 py-1 rounded-full border border-wukirsari-primary/20 bg-wukirsari-sage/70 hover:bg-wukirsari-primary hover:text-white text-wukirsari-primary text-xs sm:text-xs font-bold transition-all shadow-2xs active:scale-95">
-                                Buka E-Tiket
-                            </a>
+                    {{-- Footer Kartu --}}
+                    <div class="pt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-wukirsari-border/60">
+                        <span class="text-xs text-merapiText-muted">
+                            {{ $booking->created_at->diffForHumans() }}
+                        </span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            @if($booking->isPendingPayment())
+                                <a href="{{ route('booking.payment', $booking->booking_code) }}"
+                                   class="btn-sm inline-flex items-center justify-center px-4 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-xs transition-all active:scale-95 whitespace-nowrap">
+                                    Lanjutkan Pembayaran
+                                </a>
+                            @elseif($booking->isCompleted())
+                                <a href="{{ route('booking.success', $booking->booking_code) }}"
+                                   class="btn-sm inline-flex items-center justify-center px-4 rounded-full border border-wukirsari-border bg-white text-merapiText-primary hover:border-wukirsari-primary hover:text-wukirsari-primary transition-all shadow-2xs active:scale-95 whitespace-nowrap">
+                                    Buka E-Tiket
+                                </a>
+                                @if($booking->canWriteReview($reviewedPackageIds ?? []))
+                                <a href="{{ route('reviews.index', array_filter(['action' => 'write', 'package' => $booking->package?->slug])) }}"
+                                   class="btn-sm inline-flex items-center justify-center px-4 rounded-full border border-wukirsari-primary/20 bg-wukirsari-sage/70 hover:bg-wukirsari-primary hover:text-white text-wukirsari-primary transition-all shadow-2xs active:scale-95 whitespace-nowrap">
+                                    Tulis Ulasan
+                                </a>
+                                @endif
+                            @elseif($booking->hasTicketAccess())
+                                <a href="{{ route('booking.success', $booking->booking_code) }}"
+                                   class="btn-sm inline-flex items-center justify-center px-4 rounded-full border border-wukirsari-primary/20 bg-wukirsari-sage/70 hover:bg-wukirsari-primary hover:text-white text-wukirsari-primary transition-all shadow-2xs active:scale-95 whitespace-nowrap">
+                                    Buka E-Tiket
+                                </a>
+                            @elseif($booking->isCancelled())
+                                <a href="{{ route('booking.create', $booking->package?->slug ? ['package' => $booking->package->slug] : []) }}"
+                                   class="btn-sm inline-flex items-center justify-center px-4 rounded-full border border-wukirsari-border bg-white text-merapiText-primary hover:border-wukirsari-primary hover:text-wukirsari-primary transition-all shadow-2xs active:scale-95 whitespace-nowrap">
+                                    Pesan Lagi
+                                </a>
+                            @endif
                         </div>
                     </div>
-                    @endforeach
                 </div>
+                @endforeach
             </div>
+
+            @if($myBookings->count() > 6)
+            <div id="showMoreBookingsWrap" class="flex justify-center pt-1">
+                <button type="button"
+                        id="btnShowMoreBookings"
+                        onclick="showMoreBookings()"
+                        class="btn-sm px-5 rounded-full border border-wukirsari-border bg-white text-merapiText-primary hover:border-wukirsari-primary hover:text-wukirsari-primary transition-all cursor-pointer active:scale-95 shadow-2xs inline-flex items-center justify-center">
+                    Tampilkan lebih banyak
+                </button>
+            </div>
+            @endif
             @endif
         </div>
 
         <!-- Section Ulasan & Testimoni Saya -->
-        <div class="space-y-4 pt-6 border-t border-wukirsari-border">
-            <div class="flex items-center justify-between">
+        <div class="space-y-4 pt-6 border-t border-wukirsari-border w-full">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
                 <div class="flex items-center gap-2.5">
-                    <h2 class="text-lg font-bold text-merapiText-primary font-display">
+                    <h2 class="text-base sm:text-lg font-bold text-merapiText-primary font-display">
                         Ulasan & Testimoni Saya
                     </h2>
                     <span class="text-xs font-bold px-2.5 py-0.5 bg-wukirsari-sage text-wukirsari-primary rounded-full border border-wukirsari-border/60 tabular-nums">
                         {{ $myReviews->count() }}
                     </span>
                 </div>
-                <a href="{{ route('reviews.index', ['action' => 'write']) }}" class="min-h-10 sm:min-h-0 inline-flex items-center px-3.5 py-1.5 rounded-full border border-wukirsari-border bg-white text-wukirsari-primary hover:bg-wukirsari-sage/50 text-xs font-semibold transition-colors shadow-2xs">
+                <a href="{{ route('reviews.index', ['action' => 'write']) }}" class="btn-sm inline-flex items-center justify-center px-4 rounded-full border border-wukirsari-border bg-white text-wukirsari-primary hover:border-wukirsari-primary hover:bg-wukirsari-sage/50 transition-colors shadow-2xs whitespace-nowrap">
                     Tulis Ulasan Baru
                 </a>
             </div>
@@ -254,41 +252,59 @@
                     Anda belum menuliskan ulasan. Bagikan cerita keseruan Anda setelah trip offroad lereng Merapi!
                 </p>
                 <div>
-                    <a href="{{ route('reviews.index', ['action' => 'write']) }}" class="inline-flex items-center px-5 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-semibold transition-all shadow-xs active:scale-95">
+                    <a href="{{ route('reviews.index', ['action' => 'write']) }}" class="btn-sm inline-flex items-center justify-center px-5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white transition-all shadow-xs active:scale-95">
                         Tulis Ulasan Sekarang
                     </a>
                 </div>
             </div>
             @else
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 @foreach($myReviews as $rev)
                 <div class="bg-white rounded-3xl border border-wukirsari-border p-5 shadow-2xs space-y-3 hover:border-wukirsari-primary/40 transition-all flex flex-col justify-between">
                     <div class="space-y-2.5">
                         <div class="flex items-start justify-between gap-3">
                             <div>
-                                <span class="text-xs font-bold text-merapiText-primary font-display block">
+                                <span class="text-xs sm:text-sm font-bold text-merapiText-primary font-display block">
                                     {{ $rev->package->name ?? 'Tour Jeep Wukirsari' }}
                                 </span>
-                                <div class="text-xs mt-0.5 text-merapiText-secondary tabular-nums">
-                                    <span>Nilai: <strong class="text-merapiText-primary font-bold">{{ $rev->rating }}.0 / 5.0</strong></span>
+                                <div class="flex items-center gap-1 mt-1 tabular-nums">
+                                    @for($i = 1; $i <= 5; $i++)
+                                        <x-icon :name="$i <= $rev->rating ? 'star' : 'star-outline'" class="w-4 h-4 text-sunrise-gold shrink-0" />
+                                    @endfor
+                                    <span class="text-xs font-bold text-merapiText-primary ml-1">{{ $rev->rating }}.0 / 5.0</span>
                                 </div>
                             </div>
 
-                            <!-- Tombol Edit & Delete (Icon-only dari Komponen) -->
+                            <!-- Tombol Edit & Delete (40x40px dengan aria-label sesuai spesifikasi) -->
                             <x-admin.action-group class="shrink-0">
-                                <x-action-button 
-                                    type="edit" 
-                                    onclick="handleEditReviewClick(this)"
-                                    data-id="{{ $rev->id }}"
-                                    data-rating="{{ $rev->rating }}"
-                                    data-city="{{ $rev->city }}"
-                                    data-comment="{{ $rev->comment }}"
-                                    title="Edit Ulasan" />
+                                <button type="button"
+                                        onclick="handleEditReviewClick(this)"
+                                        data-id="{{ $rev->id }}"
+                                        data-rating="{{ $rev->rating }}"
+                                        data-city="{{ $rev->city }}"
+                                        data-comment="{{ $rev->comment }}"
+                                        class="btn-icon w-10 h-10 p-1.5 rounded-xl border border-wukirsari-border bg-white text-wukirsari-primary hover:border-wukirsari-primary hover:bg-wukirsari-sage/40 transition-all cursor-pointer inline-flex items-center justify-center shrink-0 shadow-2xs"
+                                        title="Ubah ulasan"
+                                        aria-label="Ubah ulasan">
+                                    <x-icon name="pencil" class="w-4 h-4 shrink-0" />
+                                </button>
 
-                                <form action="{{ route('reviews.destroy', $rev->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus ulasan ini?');" class="inline ml-2">
+                                <form action="{{ route('reviews.destroy', $rev->id) }}"
+                                      method="POST"
+                                      class="inline"
+                                      data-confirm-title="Hapus Ulasan"
+                                      data-confirm-message="Apakah Anda yakin ingin menghapus ulasan ini?"
+                                      data-confirm-type="danger"
+                                      data-confirm-text="Ya, Hapus Ulasan"
+                                      data-confirm-cancel="Batal">
                                     @csrf
                                     @method('DELETE')
-                                    <x-action-button type="delete" as="submit" title="Hapus Ulasan" />
+                                    <button type="submit"
+                                            class="btn-icon w-10 h-10 p-1.5 rounded-xl border border-rose-200 bg-white text-rose-700 hover:bg-rose-50 hover:border-rose-300 transition-all cursor-pointer inline-flex items-center justify-center shrink-0 shadow-2xs"
+                                            title="Hapus ulasan"
+                                            aria-label="Hapus ulasan">
+                                        <x-icon name="trash" class="w-4 h-4 shrink-0" />
+                                    </button>
                                 </form>
                             </x-admin.action-group>
                         </div>
@@ -427,6 +443,15 @@
     function closeClaimModal() {
         const modal = document.getElementById('claimBookingModal');
         if (modal) modal.classList.add('hidden');
+    }
+
+    function showMoreBookings() {
+        const hiddenCards = Array.from(document.querySelectorAll('#profileBookingsGrid [data-booking-item].hidden'));
+        hiddenCards.slice(0, 6).forEach((el) => el.classList.remove('hidden'));
+        if (hiddenCards.length <= 6) {
+            const wrap = document.getElementById('showMoreBookingsWrap');
+            if (wrap) wrap.classList.add('hidden');
+        }
     }
 </script>
 @endsection

@@ -138,18 +138,18 @@
                         </h2>
                     </div>
                     <div class="px-5 py-4 space-y-3">
-                        <div class="flex items-center justify-between text-sm">
+                        <div class="flex items-center justify-between gap-3 text-sm">
                             <span class="text-merapiText-secondary">Total Tagihan</span>
-                            <span class="font-bold text-merapiText-primary">Rp {{ number_format($booking->total_amount, 0, ',', '.') }}</span>
+                            <span class="font-bold text-merapiText-primary money">Rp {{ number_format($booking->total_amount, 0, ',', '.') }}</span>
                         </div>
-                        <div class="flex items-center justify-between text-sm">
+                        <div class="flex items-center justify-between gap-3 text-sm">
                             <span class="text-merapiText-secondary">Sudah Dibayar</span>
-                            <span class="font-bold text-emerald-700">Rp {{ number_format($booking->paid_amount, 0, ',', '.') }}</span>
+                            <span class="font-bold text-emerald-700 money">Rp {{ number_format($booking->paid_amount, 0, ',', '.') }}</span>
                         </div>
                         @if($booking->remaining_amount > 0)
-                        <div class="flex items-center justify-between text-sm border-t border-wukirsari-border pt-3 mt-1">
+                        <div class="flex items-center justify-between gap-3 text-sm border-t border-wukirsari-border pt-3 mt-1">
                             <span class="font-bold text-merapiText-primary">Sisa Tagihan</span>
-                            <span class="font-black text-amber-700 text-base">Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }}</span>
+                            <span class="font-black text-amber-700 text-base money">Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }}</span>
                         </div>
                         @else
                         <div class="flex items-center justify-between text-sm border-t border-wukirsari-border pt-3 mt-1">
@@ -172,9 +172,9 @@
                                     @endif
                                 </div>
                                 <div class="text-right">
-                                    <span class="font-semibold">Rp {{ number_format($pay->gross_amount, 0, ',', '.') }}</span>
+                                    <span class="font-semibold money">Rp {{ number_format($pay->gross_amount, 0, ',', '.') }}</span>
                                     @if(!empty($pay->admin_fee) && $pay->admin_fee > 0)
-                                    <span class="text-xs text-merapiText-muted block">(Termasuk admin Rp {{ number_format($pay->admin_fee, 0, ',', '.') }})</span>
+                                    <span class="text-xs text-merapiText-muted block money">(Termasuk admin Rp {{ number_format($pay->admin_fee, 0, ',', '.') }})</span>
                                     @endif
                                 </div>
                             </div>
@@ -197,7 +197,7 @@
                             <x-icon name="check" class="w-4 h-4 text-emerald-700 shrink-0" />
                         </h3>
                         <p class="text-xs text-emerald-800 leading-relaxed">
-                            Seluruh tagihan sebesar <strong>Rp {{ number_format($booking->total_amount, 0, ',', '.') }}</strong> telah dilunasi.
+                            Seluruh tagihan sebesar <strong class="money">Rp {{ number_format($booking->total_amount, 0, ',', '.') }}</strong> telah dilunasi.
                             Wisatawan dapat langsung berangkat trip sesuai jadwal.
                         </p>
                     </div>
@@ -210,12 +210,20 @@
                         <div class="w-12 h-12 rounded-xl bg-amber-100 border border-amber-200 flex items-center justify-center shrink-0">
                             <svg class="w-6 h-6 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         </div>
-                        <div>
-                            <h3 class="font-black text-amber-900 text-sm mb-1">Sisa Tagihan Belum Dilunasi</h3>
-                            <p class="text-xs text-amber-800 leading-relaxed">
-                                Wisatawan telah membayar DP sebesar <strong>Rp {{ number_format($booking->paid_amount, 0, ',', '.') }}</strong>.
-                                Tagih dan terima pelunasan sisa sebesar <strong>Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }}</strong>
-                                sebelum wisatawan berangkat trip.
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-black text-amber-900 text-sm mb-2">Sisa Tagihan Belum Dilunasi</h3>
+                            <div class="space-y-1.5 text-xs text-amber-900 bg-white/70 border border-amber-200/80 rounded-xl p-3">
+                                <div class="flex items-center justify-between gap-3">
+                                    <span class="text-amber-800">DP Dibayar Wisatawan</span>
+                                    <strong class="font-bold text-amber-950 money">Rp {{ number_format($booking->paid_amount, 0, ',', '.') }}</strong>
+                                </div>
+                                <div class="flex items-center justify-between gap-3 border-t border-amber-200/60 pt-1.5">
+                                    <span class="font-semibold text-amber-900">Pelunasan Sisa Tagihan</span>
+                                    <strong class="font-extrabold text-amber-950 money">Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }}</strong>
+                                </div>
+                            </div>
+                            <p class="text-xs text-amber-800 leading-relaxed mt-2">
+                                Tagih dan terima pelunasan sisa sebelum wisatawan berangkat trip.
                             </p>
                         </div>
                     </div>
@@ -231,8 +239,8 @@
                     >
                         @csrf
                         <button type="submit" class="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-dark text-white font-black text-sm transition-all shadow-sm hover:shadow-md cursor-pointer">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            Pelunasan Diterima — Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }}
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>Pelunasan Diterima — <span class="money">Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }}</span></span>
                         </button>
                     </form>
                 </div>

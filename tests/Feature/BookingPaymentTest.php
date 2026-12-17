@@ -1514,4 +1514,56 @@ class BookingPaymentTest extends TestCase
             'token' => url('/tiket?code=' . $booking->booking_code),
         ])->assertStatus(200)->assertJson(['status' => 'success', 'code' => 'DP_PAID']);
     }
+
+    /**
+     * Memverifikasi validasi server nomor WhatsApp pada POST /booking:
+     * menolak nomor berhuruf/pendek/salah format serta menerima nomor valid dengan old input saat gagal.
+     */
+    public function test_booking_store_validates_whatsapp_phone_number_format(): void
+    {
+        $package = Package::where('slug', 'not like', '%sunrise%')->first() ?? Package::first();
+        $slot = ScheduleSlot::where('is_active', true)->where('start_time', '!=', '04:30:00')->first() ?? ScheduleSlot::first();
+        $futureDate = now('Asia/Jakarta')->addDays(6)->format('Y-m-d');
+
+        foreach (['08224i4u2dgds444', '123', 'abc'] as $invalidPhone) {
+            $resp = $this->from(route('booking.create'))->post(route('booking.store'), [
+                'package_id' => $package->id,
+                'slot_id' => $slot->id,
+                'trip_date' => $futureDate,
+                'passenger_count' => 2,
+                'jeep_quantity' => 1,
+                'arrival_type' => 'self_drive',
+                'customer_name' => 'Test Invalid WA',
+                'customer_phone' => $invalidPhone,
+                'payment_mode' => 'DP',
+            ]);
+
+            $resp->assertRedirect(route('booking.create'));
+            $resp->assertSessionHasErrors('customer_phone');
+            $this->assertSame($invalidPhone, session()->getOldInput('customer_phone'));
+            $this->assertDatabaseMissing('bookings', [
+                'customer_name' => 'Test Invalid WA',
+                'customer_phone' => $invalidPhone,
+            ]);
+        }
+
+        $okResp = $this->post(route('booking.store'), [
+            'package_id' => $package->id,
+            'slot_id' => $slot->id,
+            'trip_date' => $futureDate,
+            'passenger_count' => 2,
+            'jeep_quantity' => 1,
+            'arrival_type' => 'self_drive',
+            'customer_name' => 'Test Valid WA',
+            'customer_phone' => '081234567890',
+            'payment_mode' => 'DP',
+        ]);
+
+        $okResp->assertRedirect();
+        $okResp->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('bookings', [
+            'customer_name' => 'Test Valid WA',
+            'customer_phone' => '081234567890',
+        ]);
+    }
 }
