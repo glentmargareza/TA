@@ -1,7 +1,6 @@
 <x-admin-layout title="Dashboard & Monitoring Operasional | Jeep Wukirsari">
     <x-slot:head>
-        <!-- Chart.js CDN -->
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     </x-slot:head>
         
         <!-- TOP SCENIC HEADER BANNER -->
@@ -29,19 +28,19 @@
                         <span>Lihat Beranda</span>
                     </a>
 
-                    <!-- Live Clock Pill (Jam, Menit, Detik) -->
-                    <div class="inline-flex items-center gap-2 bg-white/95 backdrop-blur-md border border-wukirsari-border text-merapiText-primary px-3.5 py-1.5 rounded-full text-xs font-bold shadow-xs tracking-wide tabular-nums">
-                        <svg class="w-4 h-4 text-emerald-700 animate-pulse shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <div class="inline-flex items-center gap-2 bg-white border border-wukirsari-border text-merapiText-primary px-3.5 py-1.5 rounded-full text-xs font-bold shadow-xs tracking-wide tabular-nums">
+                        <svg class="w-4 h-4 text-emerald-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         <span id="adminLiveClock" class="tabular-nums">{{ now()->timezone('Asia/Jakarta')->format('H:i:s') }} WIB</span>
                     </div>
 
-                    <!-- Notification Bell with Dropdown (Desktop; Mobile sudah ada di topbar) -->
                     <div class="relative hidden md:block">
-                        <button type="button" onclick="toggleNotificationDropdown()" class="btn-icon relative rounded-xl bg-white/95 hover:bg-white backdrop-blur-md border border-wukirsari-border text-merapiText-primary inline-flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95" title="Notifikasi Sistem">
-                            <svg class="w-4 h-4 text-merapiText-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                        <button type="button" onclick="toggleNotificationDropdown()" class="btn-icon relative rounded-xl bg-white hover:bg-wukirsari-cream border border-wukirsari-border text-merapiText-primary inline-flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95" title="Notifikasi Sistem" aria-label="Notifikasi Sistem">
+                            <svg class="w-4 h-4 text-merapiText-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                            @if($unreadNotificationsCount > 0)
                             <span class="absolute -top-1 -right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-700 text-white text-xs font-extrabold shadow-xs tabular-nums">
-                                {{ $unreadNotificationsCount > 0 ? ($unreadNotificationsCount > 9 ? '9+' : $unreadNotificationsCount) : '3' }}
+                                {{ $unreadNotificationsCount > 9 ? '9+' : $unreadNotificationsCount }}
                             </span>
+                            @endif
                         </button>
 
                         <!-- Notification Dropdown Popover -->
@@ -427,7 +426,7 @@
                                     <tr class="hover:bg-wukirsari-cream/70 transition-colors">
                                         <td class="py-3 px-4 text-center">
                                             <div class="flex items-center justify-center gap-1.5">
-                                                <button type="button" data-booking='@json($rbDetail)' onclick="openBookingDetailModal(this)" class="btn-icon inline-flex items-center justify-center rounded-xl border border-wukirsari-border bg-white hover:bg-emerald-50 hover:border-emerald-300 text-merapiText-secondary hover:text-emerald-700 shadow-2xs transition-all cursor-pointer" title="Lihat Detail Pesanan">
+                                                <button type="button" data-booking='@json($rbDetail)' onclick="openBookingDetailModal(this)" class="btn-icon inline-flex items-center justify-center rounded-xl border border-wukirsari-border bg-white hover:bg-emerald-50 hover:border-emerald-300 text-merapiText-secondary hover:text-emerald-700 shadow-2xs transition-all cursor-pointer" title="Lihat Detail Pesanan" aria-label="Lihat detail {{ $rb->booking_code }}">
                                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                                 </button>
                                             </div>
@@ -555,24 +554,22 @@
 
             </div>
 
-            <!-- MODAL DETAIL LENGKAP INFORMASI PEMESAN (CLEAN MINIMALIST SHEET) -->
-            <div id="modalBookingDetail" onclick="if(event.target === this) closeBookingDetailModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 hidden transition-opacity duration-200">
+            <div id="modalBookingDetail" role="dialog" aria-modal="true" aria-labelledby="detail_booking_code" onclick="if(event.target === this) closeBookingDetailModal()" class="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 sm:p-6 hidden transition-opacity duration-200">
                 <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-wukirsari-border overflow-hidden text-merapiText-primary">
                     
-                    <!-- Header: Bersih & Tenang -->
                     <div class="px-6 py-4 border-b border-wukirsari-border flex items-center justify-between bg-white shrink-0">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="text-xs text-merapiText-muted font-medium">Reservasi</span>
                                 <span id="detail_booking_code" class="font-display tabular-nums tracking-wide font-bold text-merapiText-primary text-base"></span>
-                                <button type="button" onclick="copyDetailText('detail_booking_code', this)" class="text-merapiText-muted hover:text-emerald-700 transition p-1" title="Salin Kode">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                <button type="button" onclick="copyDetailText('detail_booking_code', this)" class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 transition cursor-pointer" title="Salin Kode" aria-label="Salin kode booking">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                 </button>
                                 <span id="detail_status_badge"></span>
                             </div>
                             <p id="detail_created_at" class="text-xs text-merapiText-muted mt-0.5"></p>
                         </div>
-                        <button type="button" onclick="closeBookingDetailModal()" class="w-8 h-8 rounded-lg hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-secondary inline-flex items-center justify-center transition cursor-pointer shrink-0" aria-label="Tutup Modal">
+                        <button type="button" onclick="closeBookingDetailModal()" class="btn-icon rounded-lg hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-secondary inline-flex items-center justify-center transition cursor-pointer shrink-0" aria-label="Tutup Modal">
                             <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                         </button>
                     </div>
@@ -591,7 +588,7 @@
                                     </div>
                                     <div class="flex items-center gap-2">
                                         <span id="detail_customer_phone" class="font-display tabular-nums tracking-wide text-xs font-semibold text-merapiText-primary bg-white px-2.5 py-1 rounded-lg border border-wukirsari-border"></span>
-                                        <button type="button" onclick="copyDetailText('detail_customer_phone', this)" class="text-merapiText-muted hover:text-emerald-700 text-xs p-1" title="Salin HP">
+                                        <button type="button" onclick="copyDetailText('detail_customer_phone', this)" class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 text-xs transition cursor-pointer" title="Salin HP" aria-label="Salin nomor WhatsApp">
                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                         </button>
                                         <a id="btnQuickWa" href="#" target="_blank" class="btn-sm inline-flex items-center justify-center gap-1.5 min-w-10 sm:min-w-0 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white transition">
@@ -930,7 +927,7 @@
                     }
                 });
 
-                // 2. Notification Dropdown Toggle
+                // Notification Dropdown Toggle
                 function toggleNotificationDropdown() {
                     const dd = document.getElementById('notificationDropdown');
                     if (dd) {
@@ -946,7 +943,7 @@
                     }
                 });
 
-                // 2b. Jam Digital Real-time (Jam, Menit, Detik WIB)
+                // Jam Digital Real-time (Jam, Menit, Detik WIB)
                 function updateAdminLiveClock() {
                     const clockEl = document.getElementById('adminLiveClock');
                     if (!clockEl) return;
@@ -958,7 +955,7 @@
                 }
                 setInterval(updateAdminLiveClock, 1000);
 
-                // 3. Inisialisasi Chart.js
+                // Inisialisasi Chart.js
                 document.addEventListener('DOMContentLoaded', function() {
                     const dataEl = document.getElementById('adminDashboardData');
                     let dashboardConfig = {

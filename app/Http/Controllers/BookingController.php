@@ -18,8 +18,7 @@ use Illuminate\Validation\Rule;
 
 class BookingController extends Controller
 {
-    // ====== PENGATURAN PENJEMPUTAN ======
-    // Titik lokasi basecamp presisi: Bedoyo, Wukirsari, Cangkringan, Sleman, DIY
+    // Koordinat basecamp: Bedoyo, Wukirsari, Cangkringan, Sleman, DIY
     private const DEFAULT_LAT  = -7.6437244;
     private const DEFAULT_LNG  = 110.4338597;
     private const FREE_KM      = 5;        // Jarak jemput gratis (km)

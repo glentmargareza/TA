@@ -83,7 +83,7 @@
                     </div>
                     
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="pkgs">
-                        <!-- Dimuat otomatis via JavaScript dari database -->
+                        <p class="col-span-full text-xs text-merapiText-secondary py-4 text-center">Memuat daftar paket wisata...</p>
                     </div>
                 </section>
  
@@ -110,14 +110,14 @@
                                 <span class="font-bold text-sm sm:text-base text-merapiText-primary font-display" id="calMonthTitle">November 2026</span>
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <button type="button" id="calPrevBtn" class="btn-icon rounded-full bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Sebelumnya">
-                                    <svg class="w-4 h-4 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                                <button type="button" id="calPrevBtn" aria-label="Bulan Sebelumnya" class="btn-icon rounded-full bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Sebelumnya">
+                                    <svg class="w-4 h-4 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
                                 </button>
                                 <button type="button" id="calTodayBtn" class="btn-sm px-3 rounded-full bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary transition-all cursor-pointer">
                                     Hari Ini
                                 </button>
-                                <button type="button" id="calNextBtn" class="btn-icon rounded-full bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Berikutnya">
-                                    <svg class="w-4 h-4 translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                                <button type="button" id="calNextBtn" aria-label="Bulan Berikutnya" class="btn-icon rounded-full bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-all cursor-pointer" title="Bulan Berikutnya">
+                                    <svg class="w-4 h-4 translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                                 </button>
                             </div>
                         </div>
@@ -172,31 +172,36 @@
                     </div>
  
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <!-- Penumpang Counter -->
-                        <div class="p-4 rounded-lg bg-wukirsari-cream/60 border border-wukirsari-border space-y-3">
-                            <label class="block text-xs font-bold text-merapiText-primary">Jumlah Penumpang (Orang)</label>
-                            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-wukirsari-border shadow-2xs">
-                                <button type="button" id="paxMinus" class="btn-icon rounded-full bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center leading-none transition-colors cursor-pointer active:scale-95">−</button>
+                        <div class="p-4 rounded-2xl bg-wukirsari-cream/60 border border-wukirsari-border space-y-3">
+                            <span class="block text-xs font-bold text-merapiText-primary">Jumlah Penumpang (Orang)</span>
+                            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-wukirsari-border">
+                                <button type="button" id="paxMinus" aria-label="Kurangi jumlah penumpang" class="btn-icon rounded-full bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-colors cursor-pointer active:scale-95">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 12H4"/></svg>
+                                </button>
                                 <output id="pax" class="font-extrabold text-lg text-merapiText-primary font-display tabular-nums">4</output>
-                                <button type="button" id="paxPlus" class="btn-icon rounded-full bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center leading-none transition-colors cursor-pointer active:scale-95">+</button>
+                                <button type="button" id="paxPlus" aria-label="Tambah jumlah penumpang" class="btn-icon rounded-full bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-colors cursor-pointer active:scale-95">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+                                </button>
                             </div>
                             <span class="block text-xs text-merapiText-secondary">*Maksimal 4 penumpang per armada jeep.</span>
                         </div>
  
-                        <!-- Jeep Counter -->
-                        <div class="p-4 rounded-lg bg-wukirsari-cream/60 border border-wukirsari-border space-y-3">
-                            <label class="block text-xs font-bold text-merapiText-primary">Jumlah Armada Jeep</label>
-                            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-wukirsari-border shadow-2xs">
-                                <button type="button" id="minus" class="btn-icon rounded-full bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center leading-none transition-colors cursor-pointer active:scale-95">−</button>
+                        <div class="p-4 rounded-2xl bg-wukirsari-cream/60 border border-wukirsari-border space-y-3">
+                            <span class="block text-xs font-bold text-merapiText-primary">Jumlah Armada Jeep</span>
+                            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-wukirsari-border">
+                                <button type="button" id="minus" aria-label="Kurangi jumlah armada jeep" class="btn-icon rounded-full bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-colors cursor-pointer active:scale-95">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 12H4"/></svg>
+                                </button>
                                 <output id="qty" class="font-extrabold text-lg text-wukirsari-primary font-display tabular-nums">1</output>
-                                <button type="button" id="plus" class="btn-icon rounded-full bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center leading-none transition-colors cursor-pointer active:scale-95">+</button>
+                                <button type="button" id="plus" aria-label="Tambah jumlah armada jeep" class="btn-icon rounded-full bg-wukirsari-cream hover:bg-wukirsari-sage text-merapiText-primary flex items-center justify-center transition-colors cursor-pointer active:scale-95">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+                                </button>
                             </div>
                             <span class="block text-xs font-bold text-wukirsari-primary tabular-nums" id="jeepHint"></span>
                         </div>
                     </div>
                 </section>
  
-                <!-- 4. KONTAK PEMESAN -->
                 <section class="bg-white rounded-3xl border border-wukirsari-border shadow-xs p-4 sm:p-7 space-y-6" data-sec="4">
                     <div class="flex items-center gap-3 pb-3 border-b border-wukirsari-border/70">
                         <span class="w-8 h-8 rounded-xl bg-wukirsari-primary text-white text-sm font-bold flex items-center justify-center font-display shadow-xs shrink-0">4</span>
@@ -206,13 +211,12 @@
                         </div>
                     </div>
  
-                    <!-- Customer Contact Info -->
-                    <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                         <div class="space-y-1.5 flex flex-col justify-start min-w-0">
                             <div class="h-8 flex items-center">
                                 <label for="name" class="block text-xs font-bold text-merapiText-primary truncate">Nama Lengkap Pemesan *</label>
                             </div>
-                            <input id="name" value="{{ old('customer_name', auth()->user()->name ?? '') }}" class="w-full min-w-0 px-4 py-3 rounded-lg border border-wukirsari-border bg-white text-merapiText-primary text-sm focus:outline-none focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" placeholder="Contoh: Budi Santoso" autocomplete="name">
+                            <input id="name" value="{{ old('customer_name', auth()->user()->name ?? '') }}" class="w-full min-w-0 px-4 py-3 rounded-lg border border-wukirsari-border bg-white text-merapiText-primary text-sm focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" placeholder="Contoh: Budi Santoso" autocomplete="name">
                         </div>
                         <div class="space-y-1.5 flex flex-col justify-start min-w-0" id="waGroup">
                             <div class="h-8 flex items-center justify-between gap-2">
@@ -220,7 +224,7 @@
                                 <span id="waStatusBadge" class="hidden text-xs font-bold px-2 py-0.5 rounded-full transition-all whitespace-nowrap shrink-0"></span>
                             </div>
                             <div class="relative min-w-0">
-                                <input id="wa" name="customer_phone_display" value="{{ old('customer_phone', auth()->user()->phone ?? '') }}" type="tel" inputmode="numeric" autocomplete="tel" class="w-full min-w-0 pl-4 pr-11 py-3 rounded-lg border {{ $errors->has('customer_phone') ? 'border-rose-600' : 'border-wukirsari-border' }} bg-white text-merapiText-primary text-sm tabular-nums focus:outline-none focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" placeholder="Contoh: 081234567890">
+                                <input id="wa" name="customer_phone_display" value="{{ old('customer_phone', auth()->user()->phone ?? '') }}" type="tel" inputmode="numeric" autocomplete="tel" class="w-full min-w-0 pl-4 pr-11 py-3 rounded-lg border {{ $errors->has('customer_phone') ? 'border-rose-600' : 'border-wukirsari-border' }} bg-white text-merapiText-primary text-sm tabular-nums focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" placeholder="Contoh: 081228677843">
                                 <div id="waStatusIcon" class="absolute right-3.5 top-1/2 -translate-y-1/2 flex items-center justify-center transition-all pointer-events-none"></div>
                             </div>
                             @error('customer_phone')
@@ -231,26 +235,23 @@
                         </div>
                     </div>
  
-                    <!-- Customer Notes -->
                     <div class="space-y-1.5">
                         <div class="flex items-center justify-between">
                             <label for="notes" class="block text-xs font-bold text-merapiText-primary">Pesan / Catatan Khusus (Opsional)</label>
                             <span class="text-xs text-merapiText-muted tabular-nums"><span id="notesCount">0</span>/500 karakter</span>
                         </div>
-                        <textarea id="notes" rows="3" maxlength="500" class="w-full px-4 py-3 rounded-lg border border-wukirsari-border bg-white text-merapiText-primary text-sm focus:outline-none focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" placeholder="Contoh: Request driver ramah untuk lansia atau anak-anak, minta helm bersih.">{{ old('notes') }}</textarea>
+                        <textarea id="notes" rows="3" maxlength="500" class="w-full px-4 py-3 rounded-lg border border-wukirsari-border bg-white text-merapiText-primary text-sm focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" placeholder="Contoh: Request driver ramah untuk lansia atau anak-anak, minta helm bersih.">{{ old('notes') }}</textarea>
                     </div>
                 </section>
             </div>
  
-            <!-- Kolom Kanan: Sticky Sidebar Tagihan (lg:col-span-4) -->
             <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-6" id="pay">
                 <div class="bg-white rounded-3xl border border-wukirsari-border shadow-sm p-4 sm:p-7 space-y-5">
-                    <h3 class="text-base sm:text-lg font-bold text-merapiText-primary font-display pb-3 border-b border-wukirsari-border/70">
+                    <h2 class="text-base sm:text-lg font-bold text-merapiText-primary font-display pb-3 border-b border-wukirsari-border/70">
                         Ringkasan Pemesanan
-                    </h3>
+                    </h2>
  
-                    <!-- Ticket Pill Preview -->
-                    <div class="bg-wukirsari-cream/80 border border-dashed border-wukirsari-border rounded-lg p-4 space-y-1">
+                    <div class="bg-wukirsari-cream/80 border border-dashed border-wukirsari-border rounded-2xl p-4 space-y-1">
                         <strong class="block text-sm font-bold text-merapiText-primary font-display" id="tPkg">Paket</strong>
                         <span class="block text-xs text-merapiText-secondary tabular-nums" id="tDate">Belum pilih tanggal</span>
                     </div>
@@ -308,8 +309,7 @@
     </div>
 </div>
  
-<!-- Mobile Bottom Floating Bar -->
-<div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-wukirsari-border px-4 pt-3 flex items-center justify-between gap-3 z-40 shadow-2xl mbar">
+<div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-wukirsari-border px-4 pt-3 flex items-center justify-between gap-3 z-40 shadow-2xl mbar">
     <div>
         <span class="block text-xs font-semibold text-merapiText-muted">Total Biaya Reservasi</span>
         <strong class="text-lg font-extrabold text-wukirsari-primary font-display money" id="mTotal">Rp 0</strong>
@@ -319,16 +319,15 @@
     </a>
 </div>
 
-<!-- Modal Konfirmasi Ganti Paket -->
 <div id="pkgConfirm" class="fixed inset-0 z-[60] hidden items-end sm:items-center justify-center p-4">
-    <div id="pkgConfirmBackdrop" class="absolute inset-0 bg-black/50 backdrop-blur-[2px]"></div>
+    <div id="pkgConfirmBackdrop" class="absolute inset-0 bg-black/50"></div>
     <div class="relative bg-white rounded-3xl shadow-2xl border border-wukirsari-border w-full max-w-sm p-5 sm:p-6 space-y-4 mb-20 sm:mb-0" role="dialog" aria-modal="true" aria-labelledby="pkgConfirmTitle">
         <div class="space-y-1">
             <h3 id="pkgConfirmTitle" class="text-base sm:text-lg font-bold text-merapiText-primary font-display">Yakin ingin pindah paket?</h3>
             <p class="text-xs text-merapiText-secondary">Pastikan paket yang dipilih sudah sesuai.</p>
         </div>
 
-        <div class="rounded-lg bg-wukirsari-cream/70 border border-dashed border-wukirsari-border p-3.5 space-y-2 text-xs">
+        <div class="rounded-2xl bg-wukirsari-cream/70 border border-dashed border-wukirsari-border p-3.5 space-y-2 text-xs">
             <div class="flex justify-between gap-3">
                 <span class="text-merapiText-secondary">Dari</span>
                 <strong id="pkgFromName" class="text-merapiText-primary text-right"></strong>
@@ -388,7 +387,7 @@
 }
  
 
-/* ===== RESPONSIF HP ===== */
+/* Penyesuaian layout responsif mobile */
 html{-webkit-text-size-adjust:100%}
 body{overflow-x:hidden}
 .mbar{padding-bottom:calc(.75rem + env(safe-area-inset-bottom))}
@@ -414,7 +413,7 @@ body{overflow-x:hidden}
 <script type="application/json" id="booking-data">@json($bookingData)</script>
  
 <script>
-/* ====== PENGATURAN (diambil dari server) ====== */
+/* Pengaturan diambil dari server */
 const bookingDataEl = document.getElementById('booking-data');
 const D              = bookingDataEl ? JSON.parse(bookingDataEl.textContent || '{}') : (window.BOOKING_DATA || {});
 window.BOOKING_DATA  = D;
@@ -435,7 +434,7 @@ const state = {
 const curPkg = () => PACKAGES.find(x => String(x.id) === String(state.pkg)) || PACKAGES[0];
 const isSunrisePkgObj = p => !!(p && (p.is_sunrise || /sunrise/i.test(p.slug || '') || /sunrise/i.test(p.name || '')));
  
-/* ====== 1. PAKET ====== */
+/* Paket wisata */
 const pkgsEl = $('#pkgs');
 
 // --- Render kartu paket ---
@@ -539,7 +538,7 @@ if (pkgsEl) {
   });
 }
  
-/* ====== 2. TANGGAL & SESI ====== */
+/* Tanggal & sesi */
 const dateEl = $('#date');
 const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 function getSmartDefaultDate(pkg){
@@ -957,7 +956,7 @@ dateEl.addEventListener('change', () => {
   setStep(2);
 });
  
-/* ====== 3. KAPASITAS & ARMADA ====== */
+/* Kapasitas & armada */
 const minJeepFor = pax => Math.ceil(pax / PER_JEEP);
 let qtyManual = false; // true jika pengunjung menambah jeep sendiri melebihi kebutuhan
 
@@ -1008,7 +1007,7 @@ $('#minus').onclick = () => {
   }
 };
 
-/* ====== SKEMA PEMBAYARAN ====== */
+/* Skema pembayaran */
 document.querySelectorAll('.po').forEach(b => b.onclick = () => {
   state.pay = b.dataset.p;
   document.querySelectorAll('.po').forEach(x => {
@@ -1019,7 +1018,7 @@ document.querySelectorAll('.po').forEach(b => b.onclick = () => {
   update();
 });
  
-/* ====== UPDATE RINGKASAN TAGIHAN ====== */
+/* Update ringkasan tagihan */
 function update(){
   const p = curPkg();
   if(!p) return;
@@ -1057,7 +1056,7 @@ function setStep(n){
   // Stepper UI telah dihapus sesuai permintaan
 }
  
-/* ====== TOAST ====== */
+/* Toast notifikasi */
 let tt;
 function toast(msg){
   const t = $('#toast');
@@ -1067,7 +1066,7 @@ function toast(msg){
   tt = setTimeout(() => t.classList.remove('show'), 3200);
 }
 
-/* ====== VALIDASI FORMAT NOMOR WHATSAPP ====== */
+// Validasi format nomor WhatsApp
 const WA_PHONE_REGEX = /^(?:08[0-9]{8,12}|628[0-9]{7,11}|\+628[0-9]{7,11})$/;
 
 function checkWhatsAppNumber(raw) {
@@ -1080,7 +1079,7 @@ function checkWhatsAppNumber(raw) {
     return {
       status: 'invalid',
       reason: 'Format tidak valid',
-      detail: 'Nomor tidak valid. Contoh: 081234567890'
+      detail: 'Nomor tidak valid. Contoh: 081228677843'
     };
   }
 
@@ -1145,7 +1144,7 @@ function updateWhatsAppUI() {
     waInput.classList.remove('border-emerald-500', 'ring-emerald-500/15', 'ring-2');
     waInput.classList.add('border-rose-600');
     feedback.className = 'block text-[13px] text-rose-700 font-medium transition-colors';
-    feedback.textContent = 'Nomor tidak valid. Contoh: 081234567890';
+    feedback.textContent = 'Nomor tidak valid. Contoh: 081228677843';
   }
 }
 
@@ -1162,7 +1161,7 @@ $('#wa').addEventListener('blur', () => {
   updateWhatsAppUI();
 });
 
-/* ====== SUBMIT FORM ====== */
+/* Submit form */
 $('#submit').onclick = () => {
   const name = $('#name'), wa = $('#wa');
   [name, wa].forEach(x => x.classList.remove('err'));

@@ -6,14 +6,18 @@
 let currentHeroSlide = 0;
 const totalHeroSlides = 5;
 let heroSlideTimer = null;
+let isHeroAutoPaused = false;
 
-// Daftar nama lokasi destinasi sesuai foto 01 - 05 (Mendukung custom dari Admin Settings)
+const heroPrefersReducedMotion = typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const defaultHeroSlideLocations = [
-    'Susur Kali Gendol', // Slide 01 (img/beranda.jpeg)
-    'Spot Sunrise',  // Slide 02 (img/sunrise_trip.jpeg)
-    'Jalur Offroad',      // Slide 03 (img/long_trip.jpeg)
-    'Museum Kampung Hilang', // Slide 04 (img/medium_trip_a.jpeg)
-    'Manuver Air'      // Slide 05 (img/manuver_air.png)
+    'Susur Kali Gendol',
+    'Spot Sunrise',
+    'Jalur Offroad',
+    'Museum Kampung Hilang',
+    'Manuver Air'
 ];
 
 const heroSlideLocations = (typeof window !== 'undefined' && Array.isArray(window.customHeroLocations) && window.customHeroLocations.length === 5)
@@ -27,38 +31,33 @@ const heroSlideLocations = (typeof window !== 'undefined' && Array.isArray(windo
 function goToHeroSlide(index) {
     if (index === currentHeroSlide) return;
 
-    // 1. Sembunyikan foto sebelumnya dengan transisi fade-out
     const prevSlide = document.getElementById('heroSlide-' + currentHeroSlide);
     if (prevSlide) {
         prevSlide.classList.remove('opacity-100', 'z-10');
         prevSlide.classList.add('opacity-0', 'z-0');
     }
 
-    // 2. Tampilkan foto baru dengan transisi fade-in
     const nextSlide = document.getElementById('heroSlide-' + index);
     if (nextSlide) {
         nextSlide.classList.remove('opacity-0', 'z-0');
         nextSlide.classList.add('opacity-100', 'z-10');
     }
 
-    // 3. Pindahkan garis hijau aktif ke angka yang sedang diklik (01 - 05)
     const indicators = document.querySelectorAll('#heroSlideButtons .hero-indicator');
     indicators.forEach(function (btn, i) {
         if (i === index) {
-            btn.className = 'hero-indicator font-bold text-white border-b-2 border-emerald-400 pb-0.5 text-xs sm:text-sm transition-all cursor-pointer';
+            btn.className = 'hero-indicator min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white border-b-2 border-emerald-400 pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums';
+            btn.setAttribute('aria-selected', 'true');
         } else {
-            btn.className = 'hero-indicator text-white/50 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer';
+            btn.className = 'hero-indicator min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white/80 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums';
+            btn.setAttribute('aria-selected', 'false');
         }
     });
 
-    // 4. Update teks pill lokasi di samping ikon pin hijau
-    const locText = document.getElementById('heroSlideLocationText');
-    if (locText && heroSlideLocations[index]) {
-        locText.innerText = heroSlideLocations[index];
-    }
-
     currentHeroSlide = index;
-    restartHeroAutoSlide();
+    if (!isHeroAutoPaused) {
+        restartHeroAutoSlide();
+    }
 }
 
 /**
@@ -82,11 +81,53 @@ function nextHeroSlide() {
  */
 function restartHeroAutoSlide() {
     if (heroSlideTimer) clearInterval(heroSlideTimer);
+    if (isHeroAutoPaused || heroPrefersReducedMotion) return;
     heroSlideTimer = setInterval(nextHeroSlide, 5000);
 }
 
-// Jalankan auto-slide saat halaman selesai dimuat
+/**
+ * Jeda atau lanjutkan auto-slide hero demi kontrol gerak aksesibel
+ */
+function toggleHeroAutoSlide() {
+    isHeroAutoPaused = !isHeroAutoPaused;
+    if (isHeroAutoPaused) {
+        if (heroSlideTimer) {
+            clearInterval(heroSlideTimer);
+            heroSlideTimer = null;
+        }
+    } else {
+        heroSlideTimer = setInterval(nextHeroSlide, 5000);
+    }
+
+    const toggleBtn = document.getElementById('heroAutoToggle');
+    const pauseIcon = document.getElementById('heroAutoPauseIcon');
+    const playIcon = document.getElementById('heroAutoPlayIcon');
+    if (toggleBtn) {
+        toggleBtn.setAttribute('aria-pressed', isHeroAutoPaused ? 'true' : 'false');
+        toggleBtn.setAttribute('aria-label', isHeroAutoPaused ? 'Putar slide otomatis' : 'Jeda slide otomatis');
+    }
+    if (pauseIcon && playIcon) {
+        pauseIcon.classList.toggle('hidden', isHeroAutoPaused);
+        playIcon.classList.toggle('hidden', !isHeroAutoPaused);
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function () {
-    restartHeroAutoSlide();
+    if (heroPrefersReducedMotion) {
+        isHeroAutoPaused = true;
+        const toggleBtn = document.getElementById('heroAutoToggle');
+        const pauseIcon = document.getElementById('heroAutoPauseIcon');
+        const playIcon = document.getElementById('heroAutoPlayIcon');
+        if (toggleBtn) {
+            toggleBtn.setAttribute('aria-pressed', 'true');
+            toggleBtn.setAttribute('aria-label', 'Putar slide otomatis');
+        }
+        if (pauseIcon && playIcon) {
+            pauseIcon.classList.add('hidden');
+            playIcon.classList.remove('hidden');
+        }
+    } else {
+        restartHeroAutoSlide();
+    }
 });
 

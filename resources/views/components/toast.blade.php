@@ -43,11 +43,11 @@
 
     @foreach ($flashTypes as $type => $config)
         @if (session($type))
-            <div class="toast-card pointer-events-auto w-full bg-white/95 backdrop-blur-md rounded-3xl border shadow-2xl overflow-hidden transform translate-y-0 opacity-100 scale-100 transition-all duration-300 {{ $config['border'] }}"
+            <div class="toast-card pointer-events-auto w-full bg-white rounded-3xl border shadow-2xl overflow-hidden transform translate-y-0 opacity-100 scale-100 transition-all duration-300 {{ $config['border'] }}"
                  role="status"
                  data-toast-type="{{ $type }}">
                 <div class="p-3.5 sm:p-4 flex items-start gap-3.5">
-                    <div class="w-10 h-10 rounded-lg {{ $config['iconWrapper'] }} flex items-center justify-center shrink-0">
+                    <div class="w-10 h-10 rounded-lg {{ $config['iconWrapper'] }} flex items-center justify-center shrink-0" aria-hidden="true">
                         <x-icon :name="$config['icon']" class="w-5 h-5 shrink-0" />
                     </div>
 
@@ -63,7 +63,7 @@
 
                     <button type="button"
                             onclick="dismissToast(this.closest('.toast-card'))"
-                            class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-primary hover:bg-wukirsari-sage transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer"
+                            class="w-11 h-11 sm:w-9 sm:h-9 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-primary hover:bg-wukirsari-sage transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer"
                             aria-label="Tutup notifikasi">
                         <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                     </button>
@@ -79,11 +79,11 @@
 
     {{-- Fallback jika terdapat validation error redirect back tanpa session('error') --}}
     @if (!empty($errors) && $errors->any() && !session('error'))
-        <div class="toast-card pointer-events-auto w-full bg-white/95 backdrop-blur-md rounded-3xl border shadow-2xl overflow-hidden transform translate-y-0 opacity-100 scale-100 transition-all duration-300 {{ $flashTypes['error']['border'] }}"
+        <div class="toast-card pointer-events-auto w-full bg-white rounded-3xl border shadow-2xl overflow-hidden transform translate-y-0 opacity-100 scale-100 transition-all duration-300 {{ $flashTypes['error']['border'] }}"
              role="status"
              data-toast-type="error">
             <div class="p-3.5 sm:p-4 flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-lg {{ $flashTypes['error']['iconWrapper'] }} flex items-center justify-center shrink-0">
+                <div class="w-10 h-10 rounded-lg {{ $flashTypes['error']['iconWrapper'] }} flex items-center justify-center shrink-0" aria-hidden="true">
                     <x-icon :name="$flashTypes['error']['icon']" class="w-5 h-5 shrink-0" />
                 </div>
 
@@ -99,7 +99,7 @@
 
                 <button type="button"
                         onclick="dismissToast(this.closest('.toast-card'))"
-                        class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-primary hover:bg-wukirsari-sage transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer"
+                        class="w-11 h-11 sm:w-9 sm:h-9 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-primary hover:bg-wukirsari-sage transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer"
                         aria-label="Tutup notifikasi">
                     <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                 </button>
@@ -195,12 +195,12 @@
 
         const cfg = typeConfigs[type] || typeConfigs.info;
         const card = document.createElement('div');
-        card.className = `toast-card pointer-events-auto w-full bg-white/95 backdrop-blur-md rounded-3xl border shadow-2xl overflow-hidden transform translate-y-0 opacity-100 scale-100 transition-all duration-300 ${cfg.border}`;
+        card.className = `toast-card pointer-events-auto w-full bg-white rounded-3xl border shadow-2xl overflow-hidden transform translate-y-0 opacity-100 scale-100 transition-all duration-300 ${cfg.border}`;
         card.setAttribute('role', 'status');
 
         card.innerHTML = `
             <div class="p-3.5 sm:p-4 flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-lg ${cfg.iconWrapper} flex items-center justify-center shrink-0">
+                <div class="w-10 h-10 rounded-lg ${cfg.iconWrapper} flex items-center justify-center shrink-0" aria-hidden="true">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">${cfg.iconSvg}</svg>
                 </div>
                 <div class="flex-1 min-w-0 pt-0.5">
@@ -208,10 +208,10 @@
                         <span class="text-xs font-bold uppercase tracking-wider ${cfg.titleColor}">${cfg.title}</span>
                         <span class="text-xs text-merapiText-muted font-medium">Baru saja</span>
                     </div>
-                    <p class="text-xs font-semibold text-merapiText-primary leading-snug break-words">${message}</p>
+                    <p class="toast-message text-xs font-semibold text-merapiText-primary leading-snug break-words"></p>
                 </div>
-                <button type="button" onclick="dismissToast(this.closest('.toast-card'))" class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-primary hover:bg-wukirsari-sage transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer">
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                <button type="button" onclick="dismissToast(this.closest('.toast-card'))" aria-label="Tutup notifikasi" class="w-11 h-11 sm:w-9 sm:h-9 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-merapiText-primary hover:bg-wukirsari-sage transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
             <div class="h-1 w-full bg-wukirsari-sage overflow-hidden">

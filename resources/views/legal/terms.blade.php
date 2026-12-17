@@ -46,7 +46,7 @@
                 <ul class="list-disc list-inside space-y-1.5 pl-2 text-merapiText-secondary">
                     <li>Kapasitas maksimal satu unit armada jeep adalah <strong>4 (empat) orang penumpang dewasa</strong>.</li>
                     <li>Rombongan dengan 5 orang hanya diizinkan dalam 1 armada apabila membawa minimal 1 orang anak-anak. Rombongan lebih dari 4 dewasa wajib menggunakan 2 unit jeep atau lebih sesuai kalkulator sistem.</li>
-                    <li>Setiap armada didampingi oleh pengemudi lokal berlisensi dan berpengalaman. Seluruh peserta dilindungi asuransi perjalanan wisata pangkalan.</li>
+                    <li>Setiap armada didampingi oleh pengemudi lokal berpengalaman dari paguyuban basecamp.</li>
                     <li>Peserta dilarang berdiri saat manuver ekstrem berlangsung dan wajib mematuhi arahan keselamatan dari pengemudi.</li>
                 </ul>
             </section>
@@ -97,11 +97,13 @@
                 </ul>
             </section>
 
-            <!-- 6. Kontak Bantuan -->
             <section class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200/80 text-emerald-950 space-y-2">
-                <h3 class="font-bold text-sm">Butuh Bantuan Mengenai Syarat & Ketentuan?</h3>
+                @php
+                    $csPhoneTerms = \App\Services\BasecampService::getSettings()['cs_phone'] ?? '+62 812-2867-7843';
+                @endphp
+                <h2 class="font-bold text-sm">Butuh Bantuan Mengenai Syarat & Ketentuan?</h2>
                 <p class="text-xs text-emerald-800">
-                    Hubungi layanan pelanggan kami melalui WhatsApp resmi di <strong>+62 812-3456-7890</strong> atau kunjungi langsung Kantor Basecamp Paguyuban Jeep Wukirsari, Cangkringan, Sleman, D.I. Yogyakarta.
+                    Hubungi layanan pelanggan kami melalui WhatsApp resmi di <strong>{{ $csPhoneTerms }}</strong> atau kunjungi langsung Kantor Basecamp Paguyuban Jeep Wukirsari, Cangkringan, Sleman, D.I. Yogyakarta.
                 </p>
             </section>
 

@@ -14,7 +14,6 @@
     <main class="flex-1 px-4 sm:px-8 py-6 sm:py-8">
 
             @if(!$booking)
-            {{-- ===== TIKET TIDAK DITEMUKAN ===== --}}
             <div class="max-w-lg mx-auto text-center py-16">
                 <div class="w-20 h-20 rounded-3xl bg-rose-100 flex items-center justify-center mx-auto mb-5">
                     <svg class="w-10 h-10 text-rose-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
@@ -29,7 +28,6 @@
             </div>
 
             @else
-            {{-- ===== TIKET DITEMUKAN ===== --}}
             <div class="max-w-2xl mx-auto space-y-5">
 
                 {{-- STATUS BADGE --}}
@@ -121,7 +119,7 @@
                             @foreach($booking->assignments as $assign)
                             <span class="font-semibold text-merapiText-primary block">
                                 {{ $assign->jeep?->model_name ?? 'Jeep' }}
-                                @if($assign->driver) — {{ $assign->driver->full_name }} @endif
+                                @if($assign->driver) - {{ $assign->driver->full_name }} @endif
                             </span>
                             @endforeach
                         </div>
@@ -168,7 +166,7 @@
                                     <span class="w-1.5 h-1.5 rounded-full {{ $pay->payment_status === 'SETTLED' || $pay->payment_status === 'settlement' ? 'bg-emerald-500' : 'bg-amber-400' }}"></span>
                                     <span>{{ $pay->payment_type ?? $pay->payment_method ?? 'Pembayaran' }}</span>
                                     @if($pay->paid_at)
-                                    <span class="text-merapiText-muted">— {{ $pay->paid_at?->format('d/m/Y H:i') }}</span>
+                                    <span class="text-merapiText-muted">({{ $pay->paid_at?->format('d/m/Y H:i') }})</span>
                                     @endif
                                 </div>
                                 <div class="text-right">
@@ -184,7 +182,6 @@
                     </div>
                 </div>
 
-                {{-- ===== ACTION SECTION ===== --}}
                 @if($booking->booking_status === 'FULL_PAID')
                 {{-- LUNAS: tampilkan status saja --}}
                 <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-5 py-5 flex items-start gap-4">
@@ -240,7 +237,7 @@
                         @csrf
                         <button type="submit" class="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-dark text-white font-black text-sm transition-all shadow-sm hover:shadow-md cursor-pointer">
                             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            <span>Pelunasan Diterima — <span class="money">Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }}</span></span>
+                            <span>Pelunasan Diterima: <span class="money">Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }}</span></span>
                         </button>
                     </form>
                 </div>

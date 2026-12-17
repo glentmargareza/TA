@@ -93,16 +93,86 @@
         }
     }
     .btn-icon {
-        width: 40px;
-        height: 40px;
-        min-width: 40px;
-        min-height: 40px;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
         font-size: 14px;
         font-weight: 600;
+    }
+    @media (min-width: 640px) {
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            min-height: 40px;
+        }
     }
     .money {
         white-space: nowrap;
         font-variant-numeric: tabular-nums;
+    }
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    input[type="checkbox"]:not(:disabled),
+    input[type="radio"]:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    [role="tab"]:not([aria-disabled="true"]),
+    [role="switch"]:not([aria-disabled="true"]) {
+        cursor: pointer;
+    }
+    button:disabled,
+    input:disabled,
+    select:disabled,
+    textarea:disabled,
+    [aria-disabled="true"] {
+        cursor: not-allowed;
+    }
+    input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.sr-only),
+    select,
+    textarea {
+        border-color: #5C6B5F;
+    }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible,
+    [tabindex]:focus-visible,
+    [role="tab"]:focus-visible,
+    [role="radio"]:focus-visible,
+    [role="button"]:focus-visible {
+        outline: 2px solid #1E3F20;
+        outline-offset: 2px;
+    }
+    .bg-wukirsari-dark a:focus-visible,
+    .bg-wukirsari-dark button:focus-visible,
+    footer a:focus-visible,
+    footer button:focus-visible,
+    aside#adminSidebar a:focus-visible,
+    aside#adminSidebar button:focus-visible {
+        outline: 2px solid #6EE7B7;
+        outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto !important;
+        }
+        .animate-pulse,
+        .animate-bounce,
+        .animate-ping,
+        .laser-line,
+        .toast-card,
+        .toast-progress-bar {
+            animation: none !important;
+        }
+        .hero-slide {
+            transition: none !important;
+        }
     }
     @media (max-width: 639px) {
         input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not(.sr-only),

@@ -219,12 +219,10 @@
             var newTable = resolveTableContainer(form, doc);
             var newPag = resolvePaginationContainer(form, doc, newTable);
 
-            // 1. Swap Table Container
             if (newTable && tableContainer) {
                 tableContainer.innerHTML = newTable.innerHTML;
             }
 
-            // 2. Swap Pagination if separate
             if (pagContainer && newPag && pagContainer !== tableContainer && !tableContainer.contains(pagContainer)) {
                 if (newPag.innerHTML.trim() !== '') {
                     pagContainer.innerHTML = newPag.innerHTML;
@@ -235,7 +233,6 @@
                 }
             }
 
-            // 3. Sync Summary Badges and Filter Actions Bar if present
             var summarySelectors = ['[data-summary-badge]', '.filter-summary-badge', '[data-filter-summary]'];
             summarySelectors.forEach(function(sel) {
                 var oldEls = document.querySelectorAll(sel);
@@ -253,12 +250,13 @@
                 oldBar.innerHTML = newBar.innerHTML;
             }
 
-            // 4. Update History URL
             if (pushState !== false) {
                 window.history.replaceState({ liveSearchUrl: targetUrl }, '', targetUrl);
             }
 
-            // 5. Re-bind / notify
+            var errNotice = form.querySelector('[data-filter-error]');
+            if (errNotice) errNotice.remove();
+
             if (typeof window.setupConfirmInterceptors === 'function') {
                 window.setupConfirmInterceptors();
             }
@@ -267,6 +265,18 @@
         .catch(function(err) {
             if (err.name !== 'AbortError') {
                 console.error('Live filter error:', err);
+                if (typeof window.showToast === 'function') {
+                    window.showToast('Gagal memuat hasil filter. Periksa koneksi lalu coba lagi.', 'error');
+                }
+                var existingErr = form.querySelector('[data-filter-error]');
+                if (!existingErr) {
+                    var errEl = document.createElement('div');
+                    errEl.setAttribute('data-filter-error', 'true');
+                    errEl.setAttribute('role', 'alert');
+                    errEl.className = 'p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold';
+                    errEl.textContent = 'Gagal memuat data filter. Silakan klik tombol Filter atau muat ulang halaman.';
+                    form.appendChild(errEl);
+                }
             }
         })
         .finally(function() {

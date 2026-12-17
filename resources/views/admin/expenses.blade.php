@@ -397,16 +397,12 @@
         </main>
     </div>
 
-    <!-- ======================================================== -->
-    <!-- MODAL 1: FORM TAMBAH PENGELUARAN                         -->
-    <!-- ======================================================== -->
-    <div id="modalCreateExpense" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="modalCreateExpense" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-slate-950/70 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
         <div id="modalCreateExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-xl w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
             
-            <!-- Modal Header -->
             <div class="p-5 sm:p-6 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white flex items-center justify-between gap-4 shrink-0">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur flex items-center justify-center text-emerald-300 shrink-0">
+                    <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center text-emerald-300 shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                     </div>
                     <div>
@@ -498,16 +494,12 @@
         </div>
     </div>
 
-    <!-- ======================================================== -->
-    <!-- MODAL 2: FORM EDIT PENGELUARAN                           -->
-    <!-- ======================================================== -->
-    <div id="modalEditExpense" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="modalEditExpense" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-slate-950/70 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
         <div id="modalEditExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-xl w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
             
-            <!-- Modal Header -->
             <div class="p-5 sm:p-6 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white flex items-center justify-between gap-4 shrink-0">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur flex items-center justify-center text-emerald-300 shrink-0">
+                    <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center text-emerald-300 shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                     </div>
                     <div>
@@ -622,16 +614,12 @@
         </div>
     </div>
 
-    <!-- ======================================================== -->
-    <!-- MODAL 3: DETAIL RINCIAN PENGELUARAN                      -->
-    <!-- ======================================================== -->
-    <div id="modalDetailExpense" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="modalDetailExpense" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-slate-950/70 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
         <div id="modalDetailExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-lg w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
             
-            <!-- Modal Header -->
             <div class="p-5 sm:p-6 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white flex items-center justify-between gap-4 shrink-0">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur flex items-center justify-center text-emerald-300 shrink-0">
+                    <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center text-emerald-300 shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     </div>
                     <div>
@@ -703,12 +691,9 @@
         </div>
     </div>
 
-    <!-- ======================================================== -->
-    <!-- MODAL 4: LIGHTBOX GAMBAR BUKTI                           -->
-    <!-- ======================================================== -->
-    <div id="modalReceiptLightbox" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div id="modalReceiptLightbox" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-black/90 hidden flex items-center justify-center p-4">
         <div class="relative max-w-4xl max-h-[90vh] flex flex-col items-center">
-            <button type="button" onclick="closeLightbox()" class="absolute -top-12 right-0 inline-flex items-center gap-1.5 text-white/90 hover:text-white px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer backdrop-blur-xs">
+            <button type="button" onclick="closeLightbox()" class="absolute -top-12 right-0 min-h-[40px] inline-flex items-center gap-1.5 text-white hover:text-white px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold transition cursor-pointer">
                 <x-icon name="x-mark" class="w-4 h-4" />
                 <span>Tutup</span>
             </button>

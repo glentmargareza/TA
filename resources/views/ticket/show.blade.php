@@ -19,7 +19,6 @@
         </div>
 
         @if(!$booking)
-        {{-- ===== TIKET TIDAK DITEMUKAN ===== --}}
         <div class="bg-white rounded-3xl border border-[#E2EAE3] shadow-sm p-8 text-center space-y-4">
             <div class="w-14 h-14 mx-auto rounded-lg bg-rose-50 border border-rose-200 flex items-center justify-center">
                 <svg class="w-7 h-7 text-rose-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -33,25 +32,25 @@
                     QR Code ini mungkin tidak valid atau telah kadaluwarsa.
                 </p>
             </div>
-            <a href="{{ route('home') }}" class="inline-block mt-2 text-xs font-semibold text-[#1E3F20] hover:underline">
-                ← Kembali ke Beranda
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 mt-2 text-xs font-semibold text-[#1E3F20] hover:underline">
+                <x-icon name="arrow-left" class="w-3.5 h-3.5 shrink-0" />
+                <span>Kembali ke Beranda</span>
             </a>
         </div>
 
         @else
-        {{-- ===== TIKET DITEMUKAN ===== --}}
 
         {{-- Status Badge --}}
         <div class="flex justify-center mb-5">
             @if($booking->booking_status === 'FULL_PAID')
             <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black border border-emerald-200">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                TIKET SAH — LUNAS
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                TIKET SAH: LUNAS
             </span>
             @elseif($booking->booking_status === 'DP_PAID')
             <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-amber-100 text-amber-800 text-xs font-black border border-amber-200">
-                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                DP TERBAYAR — LUNASI DI LOKET
+                <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+                DP TERBAYAR: LUNASI DI LOKET
             </span>
             @elseif($booking->booking_status === 'PENDING')
             <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-wukirsari-sage text-merapiText-primary text-xs font-black border border-wukirsari-border">
@@ -179,7 +178,6 @@
         @endif{{-- end if booking --}}
 
         @if(auth()->check() && auth()->user()->role === 'admin')
-        {{-- ===== LINK PETUGAS BASECAMP (tidak mencolok, di bagian bawah) ===== --}}
         <div class="border-t border-[#E2EAE3] pt-4 text-center">
             <p class="text-xs text-merapiText-muted mb-1.5">Petugas Basecamp?</p>
             <a href="{{ route('admin.scan', strtoupper($code)) }}"

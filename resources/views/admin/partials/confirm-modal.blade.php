@@ -1,15 +1,11 @@
-<!-- Custom Global Confirmation Modal Component -->
-<div id="globalCustomConfirmModal" class="fixed inset-0 z-[9999] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
-    <!-- Modal Card -->
+<div id="globalCustomConfirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" class="fixed inset-0 z-[9999] bg-slate-900/65 flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
     <div id="globalCustomConfirmCard" class="relative bg-white rounded-3xl max-w-sm sm:max-w-md w-full p-6 sm:p-7 shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0 text-center">
         
-        <!-- Close Button (X) -->
         <button type="button" onclick="closeConfirmModal()" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
 
-        <!-- Dynamic Icon Container -->
-        <div id="confirmIconWrapper" class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-xs border">
+        <div id="confirmIconWrapper" class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-xs border" aria-hidden="true">
             <!-- Icon Success (Emerald) -->
             <div id="confirmIconSuccess" class="hidden text-emerald-700">
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -37,9 +33,9 @@
         </div>
 
         <!-- Title -->
-        <h2 id="confirmModalTitle" class="text-lg sm:text-xl font-black text-merapiText-primary tracking-tight mb-2">
+        <p id="confirmModalTitle" class="text-lg sm:text-xl font-black text-merapiText-primary tracking-tight mb-2">
             Konfirmasi Tindakan
-        </h2>
+        </p>
 
         <!-- Description Message -->
         <div id="confirmModalMessage" class="text-xs sm:text-sm text-merapiText-secondary leading-relaxed font-normal mb-6 px-1">
@@ -162,7 +158,7 @@
             } else { // warning
                 document.getElementById('confirmIconWarning').classList.remove('hidden');
                 iconWrapper.classList.add('bg-amber-50', 'border-amber-200');
-                btnSubmit.classList.add('bg-amber-600', 'hover:bg-amber-700');
+                btnSubmit.classList.add('bg-amber-700', 'hover:bg-amber-800');
             }
 
             // Show modal with animation

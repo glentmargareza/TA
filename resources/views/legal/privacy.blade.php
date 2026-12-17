@@ -59,22 +59,20 @@
                     <li>Menerbitkan dan mengirimkan bukti e-tiket resmi beserta QR Code check-in loket.</li>
                     <li>Menghubungi pemesan melalui WhatsApp mengenai koordinasi jadwal dan penjemputan armada.</li>
                     <li>Memproses verifikasi transaksi keuangan melalui gerbang pembayaran resmi berlisensi Bank Indonesia (Midtrans).</li>
-                    <li>Mendaftarkan polis asuransi keselamatan perjalanan wisata offroad bagi setiap peserta rombongan.</li>
+                    <li>Mengelola daftar peserta dan jadwal keberangkatan armada di basecamp.</li>
                 </ul>
             </section>
 
-            <!-- 4. Keamanan Pembayaran -->
             <section class="space-y-3">
                 <h2 class="text-lg font-bold text-merapiText-primary flex items-center gap-2">
                     <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-extrabold">4</span>
                     Keamanan Transaksi & Payment Gateway
                 </h2>
                 <p>
-                    Seluruh transaksi digital pada platform kami diproses melalui koneksi aman terenkripsi (HTTPS / SSL 256-bit). Pemrosesan pembayaran elektronik dikelola oleh <strong>PT Midtrans</strong>, penyedia payment gateway yang tersertifikasi PCI-DSS Level 1 dan diawasi oleh Bank Indonesia. Kami tidak pernah melihat atau menyimpan data rahasia kartu pembayaran Anda pada server kami.
+                    Seluruh transaksi digital pada platform kami diproses melalui koneksi aman terenkripsi (HTTPS). Pemrosesan pembayaran elektronik dikelola oleh <strong>PT Midtrans</strong> sebagai penyedia payment gateway. Kami tidak melihat atau menyimpan data rahasia kartu pembayaran Anda pada server kami.
                 </p>
             </section>
 
-            <!-- 5. Pembagian Data ke Pihak Ketiga -->
             <section class="space-y-3">
                 <h2 class="text-lg font-bold text-merapiText-primary flex items-center gap-2">
                     <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-extrabold">5</span>
@@ -85,11 +83,13 @@
                 </p>
             </section>
 
-            <!-- 6. Hak Pengguna & Kontak DPO -->
             <section class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200/80 text-emerald-950 space-y-2">
-                <h3 class="font-bold text-sm">Hak Akses & Pembaruan Data</h3>
+                @php
+                    $csPhonePrivacy = \App\Services\BasecampService::getSettings()['cs_phone'] ?? '+62 812-2867-7843';
+                @endphp
+                <h2 class="font-bold text-sm">Hak Akses & Pembaruan Data</h2>
                 <p class="text-xs text-emerald-800">
-                    Wisatawan berhak memperbarui data kontak atau meminta penghapusan riwayat akun dengan menghubungi tim kami melalui email resmi <strong>kontak@jeepwukirsari.id</strong> atau WhatsApp <strong>+62 812-3456-7890</strong>.
+                    Wisatawan berhak memperbarui data kontak atau meminta penghapusan riwayat akun dengan menghubungi tim kami melalui WhatsApp resmi <strong>{{ $csPhonePrivacy }}</strong> atau di Basecamp Jeep Wukirsari.
                 </p>
             </section>
 

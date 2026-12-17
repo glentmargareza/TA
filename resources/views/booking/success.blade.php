@@ -3,12 +3,9 @@
 @section('title', 'E-Tiket ' . $booking->booking_code . ' | Jeep Wukirsari')
 
 @section('content')
-{{-- ===== INLINE STYLES ===== --}}
 @php $merapiBg = asset('img/beranda.jpeg'); @endphp
 <style>
-    /* ============================================================
-       PRINT / SAVE AS PDF — Kartu e-ticket tampil penuh
-    ============================================================ */
+    /* Print / Save as PDF: kartu e-ticket tampil penuh */
     @media print {
         * {
             -webkit-print-color-adjust: exact !important;
@@ -294,7 +291,6 @@
             <x-stepper :step="3" />
         </div>
 
-        {{-- ===== SUCCESS HEADER ===== --}}
         <div class="text-center mb-6 no-print">
             <div class="checkmark-wrapper mx-auto mb-4">
                 <svg viewBox="0 0 60 60" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -315,20 +311,18 @@
         </div>
 
         @php
-            $csRaw = \App\Services\BasecampService::getSettings()['cs_phone'] ?? '6281234567890';
+            $csRaw = \App\Services\BasecampService::getSettings()['cs_phone'] ?? '6281228677843';
             $csPhoneClean = preg_replace('/[^0-9]/', '', $csRaw);
             if (str_starts_with($csPhoneClean, '0')) {
                 $csPhoneClean = '62' . substr($csPhoneClean, 1);
             }
             $waMsg  = "Halo Admin Jeep Wukirsari, saya telah memesan tiket online.\nKode Booking: *{$booking->booking_code}*\nNama: {$booking->customer_name}\nTanggal: {$booking->trip_date->format('d/m/Y')}\nPaket: {$booking->package->name}";
-            $waLink = "https://wa.me/" . ($csPhoneClean ?: '6281234567890') . "?text=" . urlencode($waMsg);
+            $waLink = "https://wa.me/" . ($csPhoneClean ?: '6281228677843') . "?text=" . urlencode($waMsg);
         @endphp
 
-        {{-- ===== E-TICKET CARD ===== --}}
         <div id="printArea">
         <div class="bg-white rounded-3xl border border-[#E2EAE3] shadow-xl overflow-hidden print-ticket" id="eticketCard">
 
-            {{-- ----- TICKET HEADER (Dark green + mountain BG) ----- --}}
             <div class="ticket-header-bg p-5 sm:p-7 relative" style="min-height: 140px;">
                 <div class="ticket-header-photo" style="background-image:url('{{ $merapiBg }}');"></div>
                 <div class="ticket-header-veil"></div>
@@ -373,6 +367,7 @@
                             $qrUrl  = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' . urlencode($qrData) . '&color=1E3F20&bgcolor=FFFFFF&margin=4&format=png';
                         @endphp
                         <img src="{{ $qrUrl }}"
+                             width="240" height="240"
                              crossorigin="anonymous"
                              alt="QR Code Tiket {{ $booking->booking_code }}"
                              class="w-full h-full object-contain rounded-lg"
@@ -387,12 +382,11 @@
                 <p class="text-xs sm:text-sm text-[#526054]">Tunjukkan QR ini kepada petugas di basecamp.</p>
             </div>
 
-            {{-- ===== ACTION BUTTONS (Mobile, in flow) ===== --}}
             <div class="sm:hidden px-5 pb-5 no-print no-export">
                 <div class="flex flex-col gap-2.5">
                     <button type="button"
                             onclick="downloadTicketPNG()"
-                            class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-[#1E3F20] hover:bg-[#265029] active:bg-[#142B16] text-white text-sm font-semibold transition-colors shadow-sm focus:outline-none cursor-pointer">
+                            class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-[#1E3F20] hover:bg-[#265029] active:bg-[#142B16] text-white text-sm font-semibold transition-colors shadow-sm cursor-pointer">
                         <svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                         </svg>
@@ -597,12 +591,10 @@
         </div>{{-- end eticketCard --}}
         </div>{{-- end printArea --}}
 
-        {{-- ===== ACTION BUTTONS (Desktop) ===== --}}
         <div class="hidden sm:flex items-center justify-center gap-3 mt-6 flex-wrap no-print">
-            {{-- Simpan E-Ticket PNG (Primary) --}}
             <button type="button"
                     onclick="downloadTicketPNG()"
-                    class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full md:px-7 md:py-3 bg-[#1E3F20] hover:bg-[#265029] text-white text-sm md:text-base font-semibold transition-colors shadow-sm focus:outline-none cursor-pointer">
+                    class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full md:px-7 md:py-3 bg-[#1E3F20] hover:bg-[#265029] text-white text-sm md:text-base font-semibold transition-colors shadow-sm cursor-pointer">
                 <svg class="w-4 h-4 md:w-5 md:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                 </svg>
@@ -625,13 +617,10 @@
             </a>
         </div>
 
-    </div>{{-- end max-w-xl --}}
-</div>{{-- end min-h-screen --}}
+    </div>
+</div>
 
-{{-- Library html2canvas via CDN untuk unduh PNG --}}
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
-{{-- Inline script — penanganan unduh tiket PNG --}}
+{{-- html2canvas dimuat lazy pada downloadTicketPNG() saat tombol simpan PNG diklik --}}
 <script>
     /**
      * Picu animasi centang setelah DOM siap & frame pertama ter-render

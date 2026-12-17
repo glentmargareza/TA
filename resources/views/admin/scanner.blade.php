@@ -1,6 +1,6 @@
 <x-admin-layout title="QR Scanner E-Tiket & Pelunasan | Admin Jeep Wukirsari">
     <x-slot:head>
-        <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+        <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
         <style>
             /* Laser scanner animation */
             @keyframes scanLaser {
@@ -242,8 +242,8 @@
                     <!-- SOP Loket & Petunjuk Kasir -->
                     <div class="bg-gradient-to-br from-wukirsari-primary via-wukirsari-dark to-wukirsari-dark text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-wukirsari-hover/60">
                         <div class="flex items-center gap-2 mb-3">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <h4 class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider">SOP Loket Pelunasan</h4>
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <h2 class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider">SOP Loket Pelunasan</h2>
                         </div>
                         <ul class="text-xs text-white/80 space-y-2.5 leading-relaxed font-normal tabular-nums">
                             <li class="flex items-start gap-2">
@@ -386,27 +386,22 @@
         </main>
     </div>
 
-    <!-- ======================================================== -->
-    <!-- MODAL POP-UP DETAIL BOOKING & KONFIRMASI PELUNASAN -->
-    <!-- ======================================================== -->
     <div id="bookingModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-        <!-- Backdrop -->
-        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity" onclick="closeModal()"></div>
+        <div class="fixed inset-0 bg-slate-900/60 transition-opacity" onclick="closeModal()"></div>
 
         <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
             <div class="relative transform overflow-hidden rounded-3xl bg-white text-left shadow-2xl transition-all sm:my-8 w-full max-w-lg border border-wukirsari-border">
                 
-                <!-- Modal Header -->
                 <div class="px-6 py-5 bg-gradient-to-r from-wukirsari-dark to-wukirsari-primary text-white flex items-center justify-between">
                     <div>
                         <div class="flex items-center gap-2">
-                            <span class="text-xs font-bold text-emerald-300 font-display tabular-nums tracking-wide tracking-wider uppercase">Verifikasi E-Tiket</span>
+                            <span class="text-xs font-bold text-emerald-300 font-display tracking-wider uppercase">Verifikasi E-Tiket</span>
                             <span id="modalStatusBadge" class="px-2 py-0.5 rounded-full text-xs font-extrabold uppercase"></span>
                         </div>
                         <h3 class="text-lg font-black font-display text-white mt-0.5" id="modalBookingCode"></h3>
                     </div>
-                    <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    <button type="button" onclick="closeModal()" aria-label="Tutup modal verifikasi e-tiket" class="btn-icon rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
 
@@ -687,7 +682,7 @@
             const btnStop = document.getElementById('btnStopScan');
 
             if (active) {
-                indicator.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 animate-pulse';
+                indicator.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
                 indicator.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Kamera Aktif & Memindai...</span>';
                 if (btnStart) btnStart.classList.add('hidden');
                 if (btnStop) btnStop.classList.remove('hidden');
@@ -972,7 +967,7 @@
             if (emptyRow) emptyRow.remove();
 
             const tr = document.createElement('tr');
-            tr.className = 'hover:bg-wukirsari-cream/70 transition-colors bg-emerald-50/40 animate-pulse';
+            tr.className = 'hover:bg-wukirsari-cream/70 transition-colors bg-emerald-50/40';
 
             const tdTime = document.createElement('td');
             tdTime.className = 'py-3.5 px-4 text-merapiText-secondary whitespace-nowrap';
@@ -1028,9 +1023,8 @@
             tr.append(tdTime, tdCode, tdCustomer, tdPackage, tdAmount, tdMethod, tdStatus, tdAction);
             tbody.insertBefore(tr, tbody.firstChild);
 
-            // Hilangkan efek pulse setelah 3 detik
             setTimeout(() => {
-                tr.classList.remove('bg-emerald-50/40', 'animate-pulse');
+                tr.classList.remove('bg-emerald-50/40');
             }, 3000);
         }
 

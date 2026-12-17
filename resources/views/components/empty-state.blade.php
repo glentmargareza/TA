@@ -8,7 +8,7 @@
     <div class="w-14 h-14 rounded-3xl bg-wukirsari-sage text-merapiText-muted flex items-center justify-center mb-3 shadow-inner">
         <x-icon :name="$icon" class="w-7 h-7" />
     </div>
-    <h4 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">{{ $title }}</h4>
+    <p class="text-sm sm:text-base font-bold text-merapiText-primary font-display">{{ $title }}</p>
     <p class="text-xs text-merapiText-muted max-w-sm mt-1 leading-relaxed">{{ $description }}</p>
     @if(isset($action))
     <div class="mt-4">

@@ -98,16 +98,11 @@
         <!-- TATA LETAK 2 KOLOM (DESKTOP) / BERTUMPUK (MOBILE) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
-            <!-- ========================================== -->
-            <!-- KOLOM KIRI (7 SPAN): METODE & FORMULIR     -->
-            <!-- ========================================== -->
             <div class="lg:col-span-7 space-y-6">
                 
-                <!-- PILIHAN METODE PEMBAYARAN -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
+                <div role="radiogroup" aria-label="Pilih metode pembayaran" class="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
 
-                    <!-- TAB 1: BRI VIRTUAL ACCOUNT -->
-                    <div id="tabBtnBri" onclick="switchTab('bri')" tabindex="0" role="radio" aria-checked="true"
+                    <button type="button" id="tabBtnBri" onclick="switchTab('bri')" role="radio" aria-checked="true"
                          class="p-4 sm:p-5 rounded-3xl border transition-all cursor-pointer text-left bg-white option-card sel relative flex items-start gap-3.5">
                         <div class="w-11 h-11 rounded-lg bg-[#00529C] text-white font-extrabold flex items-center justify-center text-xs tracking-wider shrink-0 shadow-xs">
                             BRI
@@ -120,11 +115,10 @@
                                 Verifikasi otomatis instan
                             </p>
                         </div>
-                        <span class="po-check absolute top-3 right-3 w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center opacity-0 transition-opacity"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
-                    </div>
+                        <span class="po-check absolute top-3 right-3 w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center opacity-0 transition-opacity"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                    </button>
 
-                    <!-- TAB 2: DANA -->
-                    <div id="tabBtnDana" onclick="switchTab('dana')" tabindex="0" role="radio" aria-checked="false"
+                    <button type="button" id="tabBtnDana" onclick="switchTab('dana')" role="radio" aria-checked="false"
                          class="p-4 sm:p-5 rounded-3xl border transition-all cursor-pointer text-left bg-white option-card relative flex items-start gap-3.5">
                         <div class="w-11 h-11 rounded-lg bg-sky-700 text-white font-extrabold flex items-center justify-center text-xs tracking-wider shrink-0 shadow-xs">
                             DANA
@@ -137,11 +131,10 @@
                                 E-Wallet Digital Instan
                             </p>
                         </div>
-                        <span class="po-check absolute top-3 right-3 w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center opacity-0 transition-opacity"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
-                    </div>
+                        <span class="po-check absolute top-3 right-3 w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center opacity-0 transition-opacity"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                    </button>
 
-                    <!-- TAB 3: BAYAR TUNAI DI LOKET KASIR -->
-                    <div id="tabBtnCash" onclick="switchTab('cash')" tabindex="0" role="radio" aria-checked="false"
+                    <button type="button" id="tabBtnCash" onclick="switchTab('cash')" role="radio" aria-checked="false"
                          class="p-4 sm:p-5 rounded-3xl border transition-all cursor-pointer text-left bg-white option-card relative flex items-start gap-3.5">
                         <div class="w-11 h-11 rounded-lg bg-emerald-700 text-white font-extrabold flex items-center justify-center text-xs tracking-wider shrink-0 shadow-xs">
                             CASH
@@ -154,18 +147,17 @@
                                 Tunai saat tiba di basecamp
                             </p>
                         </div>
-                        <span class="po-check absolute top-3 right-3 w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center opacity-0 transition-opacity"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
-                    </div>
+                        <span class="po-check absolute top-3 right-3 w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center opacity-0 transition-opacity"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                    </button>
 
                 </div>
 
-                <!-- LANGKAH PEMBAYARAN (milik metode terpilih) -->
                 <div class="bg-white rounded-3xl border border-wukirsari-border p-6 shadow-xs space-y-4">
-                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-merapiText-secondary border-b border-wukirsari-border pb-3">
-                        <svg class="w-4 h-4 text-wukirsari-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="flex items-center gap-2 text-xs font-bold text-merapiText-secondary border-b border-wukirsari-border pb-3">
+                        <svg class="w-4 h-4 text-wukirsari-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
-                        <span>LANGKAH PEMBAYARAN</span>
+                        <span>Langkah Pembayaran</span>
                     </div>
 
                     <ol class="space-y-3 text-xs text-merapiText-secondary" id="paymentStepsList">
@@ -192,9 +184,6 @@
                     </ol>
                 </div>
 
-                <!-- ========================================== -->
-                <!-- PANEL METODE 1: BRI VIRTUAL ACCOUNT        -->
-                <!-- ========================================== -->
                 <div id="panelBri" class="bg-white rounded-3xl border border-wukirsari-border p-6 sm:p-7 shadow-xs space-y-6">
 
                     <!-- Header -->
@@ -234,8 +223,8 @@
                         <div class="border-b border-wukirsari-border pb-5">
                             <span class="text-xs text-merapiText-muted block mb-1">Nomor BRI Virtual Account:</span>
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <span id="briVaDisplay" class="text-2xl sm:text-3xl font-display tabular-nums tracking-wide font-extrabold text-merapiText-primary tracking-wider tabular-nums">
-                                    —
+                                <span id="briVaDisplay" class="text-2xl sm:text-3xl font-display tracking-wider font-extrabold text-merapiText-primary tabular-nums">
+                                    -
                                 </span>
                                 <button type="button" id="btnCopyBriVa"
                                         onclick="copyToClipboard(document.getElementById('briVaDisplay').innerText.trim(), 'btnCopyBriVaText')"
@@ -248,12 +237,11 @@
                             </div>
                         </div>
 
-                        <!-- Nominal & Countdown -->
-                        <div class="grid grid-cols-2 gap-3 tabular-nums">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 tabular-nums">
                             <div class="p-3.5 rounded-lg bg-wukirsari-cream border border-wukirsari-border">
                                 <span class="text-xs text-merapiText-muted block">Nominal Tepat:</span>
                                 <div class="flex items-center gap-2 mt-0.5">
-                                    <span id="briGrossDisplay" class="text-sm font-extrabold text-wukirsari-primary font-display tabular-nums">—</span>
+                                    <span id="briGrossDisplay" class="text-sm font-extrabold text-wukirsari-primary font-display tabular-nums">-</span>
                                     <button type="button" onclick="copyToClipboard(window._briGrossRaw || '', 'btnCopyBriAmtText')"
                                             class="text-xs font-semibold text-wukirsari-primary bg-wukirsari-sage/60 hover:bg-wukirsari-sage px-2 py-0.5 rounded-sm transition-all">
                                         <span id="btnCopyBriAmtText">Salin</span>
@@ -265,14 +253,13 @@
                             </div>
                             <div class="p-3.5 rounded-lg bg-amber-50 border border-amber-200">
                                 <span class="text-xs text-amber-700 block">Berlaku hingga:</span>
-                                <span id="briCountdownTimer" class="text-sm font-extrabold text-amber-900 font-display tabular-nums tracking-wide mt-0.5 block tabular-nums">—</span>
+                                <span id="briCountdownTimer" class="text-sm font-extrabold text-amber-900 font-display tracking-wide mt-0.5 block tabular-nums">-</span>
                             </div>
                         </div>
 
-                        <!-- Polling indicator -->
                         <div class="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-                            <p class="text-xs text-emerald-800 font-medium">Sistem Siaga — E-Tiket otomatis aktif segera setelah pembayaran diterima.</p>
+                            <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                            <p class="text-xs text-emerald-800 font-medium">Sistem Siaga: E-Tiket otomatis aktif segera setelah pembayaran diterima.</p>
                         </div>
 
                         <!-- Instruksi Pembayaran (Accordion) -->
@@ -325,7 +312,7 @@
                                             <li>Pilih menu <strong>Transaksi Lain</strong> &rarr; <strong>Pembayaran</strong>.</li>
                                             <li>Pilih <strong>BRIVA</strong>.</li>
                                             <li>Masukkan nomor BRIVA di atas, lalu konfirmasi nominal.</li>
-                                            <li>Transaksi selesai — simpan struk sebagai bukti.</li>
+                                            <li>Transaksi selesai. Simpan struk sebagai bukti.</li>
                                         </ol>
                                     </div>
                                 </div>
@@ -386,9 +373,6 @@
 
                 </div>
 
-                <!-- ========================================== -->
-                <!-- PANEL METODE 2: DANA                       -->
-                <!-- ========================================== -->
                 <div id="panelDana" class="hidden bg-white rounded-3xl border border-wukirsari-border p-6 sm:p-7 shadow-xs space-y-5">
                     <div class="flex items-center justify-between border-b border-wukirsari-border pb-3">
                         <h2 class="text-base font-bold text-merapiText-primary font-display">
@@ -398,7 +382,7 @@
 
                     <div class="p-5 rounded-lg bg-amber-50 border border-amber-200/80 space-y-3">
                         <div>
-                            <h4 class="text-sm font-bold text-amber-950">Kanal Pembayaran Belum Tersedia</h4>
+                            <h3 class="text-sm font-bold text-amber-950">Kanal Pembayaran Belum Tersedia</h3>
                             <p class="text-xs text-amber-900 mt-1 leading-relaxed">
                                 Kanal pembayaran digital instan melalui DANA saat ini masih dalam proses aktivasi. Demi kelancaran reservasi Anda, silakan gunakan metode <strong>BRI Virtual Account</strong> atau pilih opsi <strong>Bayar Tunai di Loket Kasir</strong>.
                             </p>
@@ -407,31 +391,28 @@
                         <div class="pt-3 border-t border-amber-200/60 flex flex-wrap gap-2.5">
                             <button type="button" onclick="switchTab('bri')" 
                                     class="btn-sm rounded-full bg-wukirsari-primary text-white text-xs font-semibold hover:bg-wukirsari-hover transition-all">
-                                ← Gunakan BRI Virtual Account
+                                Gunakan BRI Virtual Account
                             </button>
                             <button type="button" onclick="switchTab('cash')" 
                                     class="btn-sm rounded-full bg-white border border-wukirsari-border text-merapiText-primary text-xs font-semibold hover:bg-wukirsari-cream transition-all">
-                                Pilih Bayar di Loket Kasir →
+                                Pilih Bayar di Loket Kasir
                             </button>
                         </div>
                     </div>
                 </div>
-                <!-- ========================================== -->
-                <!-- PANEL METODE 3: BAYAR TUNAI DI LOKET KASIR -->
-                <!-- ========================================== -->
                 <div id="panelCash" class="hidden bg-white rounded-3xl border border-wukirsari-border p-6 sm:p-7 shadow-xs space-y-6">
 
                     <div class="flex items-center justify-between border-b border-wukirsari-border pb-3">
                         <h2 class="text-base font-bold text-merapiText-primary font-display">
                             <span>Bayar Tunai di Loket Kasir Basecamp</span>
-                        </h3>
+                        </h2>
                     </div>
 
                     @if($isCashActive)
                     <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200/90 space-y-2.5">
                         <div class="flex items-center justify-between gap-2 flex-wrap">
                             <span class="inline-flex items-center gap-2 text-xs font-bold text-amber-900">
-                                <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                                <span class="w-2 h-2 rounded-full bg-amber-600"></span>
                                 Menunggu Pembayaran di Loket Basecamp
                             </span>
                             <span class="font-mono font-extrabold text-xs text-wukirsari-primary bg-white px-2.5 py-0.5 rounded border border-amber-200">
@@ -451,7 +432,7 @@
                         @csrf
                         <button type="submit"
                                 class="w-full py-4 px-6 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-wukirsari-primary/25 transition-all active:scale-98">
-                            <span>Konfirmasi Bayar Tunai di Loket Basecamp →</span>
+                            <span>Konfirmasi Bayar Tunai di Loket Basecamp</span>
                         </button>
                     </form>
                     @endif
@@ -459,9 +440,6 @@
 
             </div>
 
-            <!-- ========================================== -->
-            <!-- KOLOM KANAN (5 SPAN): RINGKASAN TAGIHAN    -->
-            <!-- ========================================== -->
             <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
 
                 <!-- KARTU: RINGKASAN TAGIHAN -->
@@ -530,7 +508,7 @@
                         @endif
                         <div class="flex justify-between text-merapiText-secondary">
                             <span>Asuransi & Tiket Masuk</span>
-                            <span class="font-semibold text-emerald-700 whitespace-nowrap">Gratis (Termasuk)</span>
+                            <span class="font-semibold text-emerald-700 whitespace-nowrap">Termasuk paket</span>
                         </div>
                         <div class="pt-2 border-t border-wukirsari-border flex justify-between items-baseline">
                             <span class="font-bold text-merapiText-primary">Total Biaya Reservasi</span>
@@ -589,16 +567,12 @@
 </div>
 
 <style>
-.option-card:focus { outline: none; }
 .option-card:focus-visible { outline: 2px solid #1E3F20; outline-offset: 2px; }
 .option-card.sel { border: 2px solid #1E3F20 !important; background-color: #E8EFE9 !important; }
 .option-card.sel .po-check { opacity: 1 !important; }
 </style>
 
 <script>
-    // ─────────────────────────────────────────────────────────────
-    // CONSTANTS injected from Blade
-    // ─────────────────────────────────────────────────────────────
     var BOOKING_CODE      = '{{ $booking->booking_code }}';
     var CHARGE_URL        = '{{ route("booking.charge", $booking->booking_code) }}';
     var STATUS_URL        = '{{ route("booking.status", $booking->booking_code) }}';
@@ -613,9 +587,6 @@
     var _briCountdownInterval = null;
     window._briGrossRaw   = '';
 
-    // ─────────────────────────────────────────────────────────────
-    // CLIPBOARD UTILITY
-    // ─────────────────────────────────────────────────────────────
     function copyToClipboard(text, elementId) {
         if (navigator.clipboard && window.isSecureContext) {
             navigator.clipboard.writeText(text).then(function () {
@@ -650,9 +621,6 @@
         setTimeout(function () { el.innerText = originalText; }, 2000);
     }
 
-    // ─────────────────────────────────────────────────────────────
-    // TAB SWITCHER  (bri | dana | cash)
-    // ─────────────────────────────────────────────────────────────
     function switchTab(method) {
         var tabs = {
             bri:  { btn: document.getElementById('tabBtnBri'),  panel: document.getElementById('panelBri') },
@@ -773,9 +741,6 @@
         }).join('');
     }
 
-    // ─────────────────────────────────────────────────────────────
-    // BRIVA ACCORDION
-    // ─────────────────────────────────────────────────────────────
     function toggleBriAccordion(key) {
         var panel   = document.getElementById('acc-' + key);
         var chevron = document.getElementById('chevron-' + key);
@@ -785,9 +750,6 @@
         if (chevron) chevron.style.transform = isOpen ? '' : 'rotate(180deg)';
     }
 
-    // ─────────────────────────────────────────────────────────────
-    // BRIVA COUNTDOWN
-    // ─────────────────────────────────────────────────────────────
     function startBriCountdown(expiresAtStr) {
         if (_briCountdownInterval) clearInterval(_briCountdownInterval);
         var expiresAt = new Date(expiresAtStr);
@@ -810,9 +772,6 @@
         _briCountdownInterval = setInterval(tick, 1000);
     }
 
-    // ─────────────────────────────────────────────────────────────
-    // BRIVA POLLING
-    // ─────────────────────────────────────────────────────────────
     function startBriPolling() {
         if (_briPollInterval) clearInterval(_briPollInterval);
         _briPollInterval = setInterval(function () {
@@ -829,13 +788,10 @@
                         // Optionally reload to show expired state
                     }
                 })
-                .catch(function () { /* network errors — keep polling */ });
+                .catch(function () { /* Abaikan gangguan jaringan sementara saat polling */ });
         }, 3000);
     }
 
-    // ─────────────────────────────────────────────────────────────
-    // RENDER ACTIVE BRIVA DETAILS
-    // ─────────────────────────────────────────────────────────────
     function renderBriDetails(data) {
         var vaNumber    = data.va_number || '';
         var grossAmount = data.gross_amount || 0;
@@ -870,9 +826,6 @@
         startBriPolling();
     }
 
-    // ─────────────────────────────────────────────────────────────
-    // ERROR ALERT DISPLAY
-    // ─────────────────────────────────────────────────────────────
     function showPaymentError(message) {
         var alertBox = document.getElementById('paymentErrorAlert');
         var alertMsg = document.getElementById('paymentErrorMessage');
@@ -903,9 +856,6 @@
         if (alertBox) alertBox.classList.add('hidden');
     }
 
-    // ─────────────────────────────────────────────────────────────
-    // GENERATE BRIVA (POST /booking/{code}/charge)
-    // ─────────────────────────────────────────────────────────────
     var _briProcessing = false;
     
     function generateBriVa() {
@@ -953,9 +903,6 @@
         });
     }
 
-    // ─────────────────────────────────────────────────────────────
-    // LOAD ACTIVE BRIVA ON PAGE LOAD (resume if already generated)
-    // ─────────────────────────────────────────────────────────────
     function loadActiveBriOnLoad() {
         fetch(ACTIVE_PAYMENT_URL, { headers: { 'Accept': 'application/json' } })
             .then(function (r) { return r.json(); })

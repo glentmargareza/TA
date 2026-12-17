@@ -181,7 +181,7 @@
                                     <td class="py-4 px-4">
                                         <div class="flex items-center gap-3.5">
                                             <div class="relative shrink-0">
-                                                <img src="{{ $pkg->cover_image ?: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=400&q=80' }}" alt="{{ $pkg->name }}" class="w-16 h-14 rounded-2xl object-cover border border-wukirsari-border/90 shadow-2xs">
+                                                <img src="{{ $pkg->cover_image ?: asset('img/beranda.jpeg') }}" alt="{{ $pkg->name }}" class="w-16 h-14 rounded-2xl object-cover border border-wukirsari-border/90 shadow-2xs">
                                             </div>
                                             <div class="min-w-0 flex-1">
                                                 <div class="flex items-center gap-2 flex-wrap">
@@ -268,9 +268,9 @@
     </div>
 
     <!-- MODAL: Tambah Paket Baru -->
-    <div id="modalCreatePackage" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
+    <div id="modalCreatePackage" role="dialog" aria-modal="true" aria-labelledby="modalCreatePkgTitle" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
         <div id="modalCreatePackageCard" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0">
-            <div class="p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-xs z-10">
+            <div class="p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white z-10">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shadow-xs">
                         <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
@@ -341,7 +341,7 @@
 
                         <div class="pt-2 border-t border-wukirsari-border/70">
                             <label class="block text-xs font-semibold text-merapiText-secondary mb-1">Atau gunakan URL Gambar online (Opsional)</label>
-                            <input type="url" id="create_cover_image" name="cover_image" placeholder="https://images.unsplash.com/..." oninput="previewCreateCoverUrl(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <input type="url" id="create_cover_image" name="cover_image" placeholder="https://example.com/foto-paket.jpg" oninput="previewCreateCoverUrl(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-white focus:ring-2 focus:ring-emerald-500">
                         </div>
                     </div>
                 </div>
@@ -370,9 +370,9 @@
     </div>
 
     <!-- MODAL: Edit Paket Wisata -->
-    <div id="modalEditPackage" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
+    <div id="modalEditPackage" role="dialog" aria-modal="true" aria-labelledby="modalEditPkgTitle" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
         <div id="modalEditPackageCard" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0">
-            <div class="p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-xs z-10">
+            <div class="p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white z-10">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shadow-xs">
                         <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
@@ -444,7 +444,7 @@
 
                         <div class="pt-2 border-t border-wukirsari-border/70">
                             <label class="block text-xs font-semibold text-merapiText-secondary mb-1">Atau gunakan URL Gambar online (Opsional)</label>
-                            <input type="url" id="edit_cover_image" name="cover_image" placeholder="https://images.unsplash.com/..." oninput="previewEditCoverUrl(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <input type="url" id="edit_cover_image" name="cover_image" placeholder="https://example.com/foto-paket.jpg" oninput="previewEditCoverUrl(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-white focus:ring-2 focus:ring-emerald-500">
                         </div>
 
                         <!-- Callout Kelola 4 Galeri di Detail Paket -->

@@ -12,13 +12,16 @@
     {{ $head ?? '' }}
 </head>
 <body class="bg-wukirsari-cream text-merapiText-primary min-h-screen flex flex-col md:flex-row antialiased">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[9999] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-wukirsari-primary focus:text-white focus:font-bold focus:shadow-lg">Langsung ke konten utama</a>
 
     @include('admin.partials.sidebar')
 
     <!-- Main Content Area -->
-    <div class="flex-1 flex flex-col min-w-0 min-h-screen overflow-x-hidden" id="print-area">
-        {{ $slot ?? '' }}
-        @yield('content')
+    <div class="flex-1 flex flex-col min-w-0 min-h-screen overflow-x-hidden" id="print-area" tabindex="-1">
+        <div id="main-content" class="flex-1 flex flex-col min-w-0">
+            {{ $slot ?? '' }}
+            @yield('content')
+        </div>
     </div>
 
     <!-- Global Confirmation Modal -->

@@ -820,10 +820,6 @@ class SecurityMaintenanceService
         return number_format($bytes / 1048576, 2) . ' MB';
     }
 
-    // =========================================================================
-    // TAHAP 3: AUDIT DEPENDENSI (COMPOSER AUDIT & NPM AUDIT)
-    // =========================================================================
-
     /**
      * Direktori privat penyimpanan snapshot & laporan keamanan (non-public).
      */
@@ -1288,10 +1284,6 @@ class SecurityMaintenanceService
             (string) config('database.connections.mysql.password', '')
         );
     }
-
-    // =========================================================================
-    // TAHAP 4: PEMERIKSAAN SECURITY HEADERS (READ-ONLY)
-    // =========================================================================
 
     /**
      * Memeriksa konfigurasi middleware SecurityHeaders (tanpa mengubah file apa pun)

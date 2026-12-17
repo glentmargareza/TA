@@ -32,25 +32,25 @@
                 @csrf
 
                 <div>
-                    <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Nama Lengkap *</label>
-                    <input type="text" name="name" required value="{{ old('name') }}" placeholder="Contoh: Rian Pratama" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
+                    <label for="registerName" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Nama Lengkap *</label>
+                    <input type="text" id="registerName" name="name" required value="{{ old('name') }}" placeholder="Contoh: Rian Pratama" autocomplete="name" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Alamat Email *</label>
-                    <input type="email" name="email" required value="{{ old('email') }}" placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
+                    <label for="registerEmail" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Alamat Email *</label>
+                    <input type="email" id="registerEmail" name="email" required value="{{ old('email') }}" placeholder="nama@email.com" autocomplete="email" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Nomor WhatsApp Aktif *</label>
-                    <input type="tel" name="phone" required value="{{ old('phone') }}" placeholder="081234567890" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs tabular-nums focus:outline-none focus:border-wukirsari-primary">
+                    <label for="registerPhone" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Nomor WhatsApp Aktif *</label>
+                    <input type="tel" id="registerPhone" name="phone" required value="{{ old('phone') }}" placeholder="081228677843" autocomplete="tel" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs tabular-nums focus:border-wukirsari-primary">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Kata Sandi *</label>
+                    <label for="registerPassword" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Kata Sandi *</label>
                     <div class="relative">
-                        <input type="password" name="password" id="registerPassword" required placeholder="Minimal 6 karakter" class="w-full pl-3.5 pr-10 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
-                        <button type="button" onclick="togglePasswordVisibility('registerPassword', this)" class="btn-icon rounded-full justify-center absolute inset-y-0 right-0 my-auto mr-1 flex items-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" title="Lihat / Sembunyikan Kata Sandi" aria-label="Lihat atau sembunyikan kata sandi" tabindex="-1">
+                        <input type="password" name="password" id="registerPassword" required placeholder="Minimal 6 karakter" autocomplete="new-password" class="w-full pl-3.5 pr-11 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
+                        <button type="button" onclick="togglePasswordVisibility('registerPassword', this)" class="btn-icon rounded-full justify-center absolute inset-y-0 right-0 my-auto mr-1 flex items-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" title="Lihat / Sembunyikan Kata Sandi" aria-label="Lihat atau sembunyikan kata sandi" aria-pressed="false">
                             <span class="icon-eye flex items-center">
                                 <x-icon name="eye" class="w-4 h-4" />
                             </span>
@@ -62,10 +62,10 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Konfirmasi Kata Sandi *</label>
+                    <label for="registerPasswordConfirmation" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Konfirmasi Kata Sandi *</label>
                     <div class="relative">
-                        <input type="password" name="password_confirmation" id="registerPasswordConfirmation" required placeholder="Ulangi kata sandi" class="w-full pl-3.5 pr-10 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
-                        <button type="button" onclick="togglePasswordVisibility('registerPasswordConfirmation', this)" class="btn-icon rounded-full justify-center absolute inset-y-0 right-0 my-auto mr-1 flex items-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" title="Lihat / Sembunyikan Kata Sandi" aria-label="Lihat atau sembunyikan kata sandi" tabindex="-1">
+                        <input type="password" name="password_confirmation" id="registerPasswordConfirmation" required placeholder="Ulangi kata sandi" autocomplete="new-password" class="w-full pl-3.5 pr-11 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
+                        <button type="button" onclick="togglePasswordVisibility('registerPasswordConfirmation', this)" class="btn-icon rounded-full justify-center absolute inset-y-0 right-0 my-auto mr-1 flex items-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" title="Lihat / Sembunyikan Kata Sandi" aria-label="Lihat atau sembunyikan kata sandi" aria-pressed="false">
                             <span class="icon-eye flex items-center">
                                 <x-icon name="eye" class="w-4 h-4" />
                             </span>
@@ -108,6 +108,7 @@
         }
         
         btn.setAttribute('title', isPass ? 'Sembunyikan Kata Sandi' : 'Lihat Kata Sandi');
+        btn.setAttribute('aria-pressed', isPass ? 'true' : 'false');
     }
 </script>
 @endsection

@@ -44,12 +44,12 @@
         ],
         'photo' => [
             'icon' => 'photo',
-            'classes' => 'bg-purple-50 border-purple-200 text-purple-700 hover:bg-purple-100 hover:border-purple-300 hover:text-purple-900',
+            'classes' => 'bg-wukirsari-sage border-wukirsari-border text-wukirsari-primary hover:bg-emerald-100 hover:border-emerald-300 hover:text-wukirsari-dark',
             'defaultTitle' => 'Kelola Foto / Media',
         ],
         'calendar' => [
             'icon' => 'calendar',
-            'classes' => 'bg-indigo-50 border-indigo-200 text-indigo-700 hover:bg-indigo-100 hover:border-indigo-300 hover:text-indigo-900',
+            'classes' => 'bg-sky-50 border-sky-200 text-sky-800 hover:bg-sky-100 hover:border-sky-300 hover:text-sky-950',
             'defaultTitle' => 'Atur Jadwal',
         ],
         'toggle' => [
@@ -64,7 +64,7 @@
         ],
         'cash' => [
             'icon' => 'cash',
-            'classes' => 'bg-teal-50 border-teal-300 text-teal-800 hover:bg-teal-100 hover:border-teal-400 hover:text-teal-950',
+            'classes' => 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:bg-emerald-100 hover:border-emerald-400 hover:text-emerald-950',
             'defaultTitle' => 'Terima Pembayaran Kasir',
         ],
         'download' => [
@@ -82,7 +82,7 @@
     $config = $configs[$type] ?? $configs['view'];
     $iconName = $icon ?? $config['icon'];
     $tooltip = $title ?: $config['defaultTitle'];
-    $baseClasses = 'btn-icon w-10 h-10 p-1.5 rounded-xl border text-sm font-semibold shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center shrink-0 ' . $config['classes'];
+    $baseClasses = 'btn-icon p-1.5 rounded-xl border text-sm font-semibold shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center shrink-0 ' . $config['classes'];
 @endphp
 
 @if($as === 'a')

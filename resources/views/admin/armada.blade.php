@@ -196,7 +196,7 @@
     @php
         $nextJeepNo = $totalJeepsCount + 1;
     @endphp
-    <div id="modalAddJeep" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
+    <div id="modalAddJeep" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
         <div id="modalAddJeepCard" class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0">
             <form action="{{ route('admin.jeeps.store') }}" method="POST">
                 @csrf
@@ -241,7 +241,7 @@
                         <label for="jeep_driver_phone" class="block font-bold text-merapiText-primary mb-1.5 text-xs">
                             Nomor Telepon / WhatsApp Driver <span class="text-merapiText-muted font-normal">(Opsional)</span>
                         </label>
-                        <input type="text" name="driver_phone" id="jeep_driver_phone" placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="text" name="driver_phone" id="jeep_driver_phone" placeholder="Contoh: 081228677843" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary font-semibold focus:ring-2 focus:ring-emerald-500">
                     </div>
 
                     <!-- 4. Format Nama / Identitas Kendaraan -->

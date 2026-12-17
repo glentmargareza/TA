@@ -23,11 +23,11 @@ class HomeController extends Controller
         $settingsFile = BasecampService::settingsFilePath();
         $homeSettings = [
             'name' => 'Jeep Wukirsari',
-            'cs_phone' => '+62 812-3456-7890',
+            'cs_phone' => '+62 812-2867-7843',
             'basecamp_address' => 'Jl. Bebeng - Cangkringan, Wukirsari, Sleman, D.I. Yogyakarta',
             'hero_badge' => 'Offroad Lereng Merapi',
             'hero_headline' => 'Jelajahi Keindahan Alam Merapi Bersama Jeep Wukirsari',
-            'hero_subtitle' => 'Rasakan petualangan seru menyusuri jalur lava, menikmati panorama Merapi, dan menciptakan cerita perjalanan yang tak terlupakan.',
+            'hero_subtitle' => 'Susuri jalur lava lereng Merapi dengan armada 4x4 terawat dan pengemudi lokal berpengalaman.',
             'hero_background' => null,
             'hero_location_0' => 'Susur Kali Gendol',
             'hero_slide_1' => null,

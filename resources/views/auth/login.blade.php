@@ -40,15 +40,15 @@
                 @csrf
 
                 <div>
-                    <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Alamat Email</label>
-                    <input type="email" name="email" id="email" required value="{{ old('email') }}" placeholder="nama@email.com" autocomplete="email" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
+                    <label for="email" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Alamat Email</label>
+                    <input type="email" name="email" id="email" required value="{{ old('email') }}" placeholder="nama@email.com" autocomplete="email" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Kata Sandi</label>
+                    <label for="password" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Kata Sandi</label>
                     <div class="relative">
-                        <input type="password" name="password" id="password" required value="" placeholder="Masukkan kata sandi..." autocomplete="current-password" class="w-full pl-3.5 pr-10 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
-                        <button type="button" onclick="togglePasswordVisibility('password', this)" class="btn-icon rounded-full justify-center absolute inset-y-0 right-0 my-auto mr-1 flex items-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" title="Lihat / Sembunyikan Kata Sandi" aria-label="Lihat atau sembunyikan kata sandi" tabindex="-1">
+                        <input type="password" name="password" id="password" required value="" placeholder="Masukkan kata sandi..." autocomplete="current-password" class="w-full pl-3.5 pr-11 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
+                        <button type="button" onclick="togglePasswordVisibility('password', this)" class="btn-icon rounded-full justify-center absolute inset-y-0 right-0 my-auto mr-1 flex items-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" title="Lihat / Sembunyikan Kata Sandi" aria-label="Lihat atau sembunyikan kata sandi" aria-pressed="false">
                             <span class="icon-eye flex items-center">
                                 <x-icon name="eye" class="w-4 h-4" />
                             </span>
@@ -103,6 +103,7 @@
         }
         
         btn.setAttribute('title', isPass ? 'Sembunyikan Kata Sandi' : 'Lihat Kata Sandi');
+        btn.setAttribute('aria-pressed', isPass ? 'true' : 'false');
     }
 </script>
 @endsection

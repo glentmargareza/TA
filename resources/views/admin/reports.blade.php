@@ -1,6 +1,6 @@
 <x-admin-layout :title="($activeTab === 'laba_rugi' ? 'Laporan Laba Rugi' : 'Laporan Penjualan & Kasir')">
     <x-slot:head>
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
         <style>
             @media print {
                 aside,
@@ -89,7 +89,10 @@
             <!-- KOP SURAT RESMI (Hanya Tampil Saat Cetak / Print) -->
             <div class="hidden print-header pb-4 mb-4 border-b-2 border-slate-800 text-center space-y-1">
                 <h1 class="text-xl font-bold uppercase tracking-wider text-merapiText-primary">PAGUYUBAN JEEP WUKIRSARI ADVENTURE TOUR</h1>
-                <p class="text-xs text-merapiText-secondary">Basecamp Cangkringan, Sleman, Daerah Istimewa Yogyakarta &bull; Telp: +62 812-3456-7890</p>
+                @php
+            $csPhoneRep = \App\Services\BasecampService::getSettings()['cs_phone'] ?? '+62 812-2867-7843';
+        @endphp
+        <p class="text-xs text-merapiText-secondary">Basecamp Cangkringan, Sleman, Daerah Istimewa Yogyakarta &bull; Telp: {{ $csPhoneRep }}</p>
                 <h2 class="text-sm font-bold underline uppercase pt-2 text-merapiText-primary">
                     {{ $activeTab === 'laba_rugi' ? 'LAPORAN LABA RUGI KOMPREHENSIF OPERASIONAL JEEP' : 'LAPORAN REKAPITULASI PENJUALAN TIKET TOUR JEEP' }}
                 </h2>
@@ -264,9 +267,6 @@
             @endif
 
             @if($activeTab === 'laba_rugi')
-            <!-- ========================================== -->
-            <!-- TAB 2: LAPORAN LABA RUGI (P&L STATEMENT)   -->
-            <!-- ========================================== -->
 
             <!-- 4 KARTU METRIK LABA RUGI -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5 tabular-nums">
@@ -799,9 +799,6 @@
     </div>
 
     @else
-    <!-- ============================================== -->
-    <!-- TAB 1: REKAPITULASI PENJUALAN & KASIR TRANSAKSI -->
-    <!-- ============================================== -->
 
     <!-- 4 KARTU STATISTIK PENJUALAN (KPIs) -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 md:gap-5">

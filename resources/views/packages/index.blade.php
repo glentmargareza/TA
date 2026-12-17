@@ -47,7 +47,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                     </svg>
                 </div>
-                <input type="text" id="package-search-input" placeholder="Cari paket wisata atau rute..." value="{{ $search ?? '' }}" class="w-full pl-10 pr-4 py-2.5 rounded-full bg-wukirsari-cream/80 border border-wukirsari-border focus:bg-white focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/20 text-xs sm:text-sm text-merapiText-primary placeholder-merapiText-muted outline-none transition-all">
+                <input type="text" id="package-search-input" aria-label="Cari paket wisata atau rute" placeholder="Cari paket wisata atau rute..." value="{{ $search ?? '' }}" class="w-full pl-10 pr-4 py-2.5 rounded-full bg-wukirsari-cream/80 border border-wukirsari-border focus:bg-white focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/20 text-xs sm:text-sm text-merapiText-primary placeholder-merapiText-muted transition-all">
             </div>
         </div>
 
@@ -95,7 +95,7 @@
 
                         <!-- Badge Destinasi & Kategori -->
                         <div class="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5 items-center">
-                            <span class="px-3 py-1 rounded-full bg-wukirsari-primary/90 backdrop-blur-md text-white text-xs font-bold shadow-md tabular-nums">
+                            <span class="px-3 py-1 rounded-full bg-wukirsari-primary text-white text-xs font-bold shadow-md tabular-nums">
                                 {{ $pkg->destinations_count ?? count($routes) }} Destinasi
                             </span>
                             @if($pkg->category_badge)
@@ -124,9 +124,6 @@
                                 <h3 class="text-xl font-bold text-merapiText-primary font-display group-hover:text-wukirsari-primary transition-colors">
                                     {{ $pkg->name }}
                                 </h3>
-                                <span class="px-2.5 py-0.5 rounded-full bg-wukirsari-sage text-wukirsari-primary text-xs font-semibold">
-                                    Resmi
-                                </span>
                             </div>
 
                             <!-- Metadata Durasi & Kapasitas -->
@@ -217,39 +214,44 @@
                         </svg>
                     </div>
                     <div>
-                        <h4 class="text-base font-bold text-merapiText-primary font-display">Fasilitas Lengkap Basecamp</h4>
+                        <h3 class="text-base font-bold text-merapiText-primary font-display">Fasilitas Lengkap Basecamp</h3>
                         <p class="text-xs text-merapiText-secondary mt-1 leading-relaxed">
                             Area parkir bus & mobil luas, musholla nyaman, toilet bersih, ruang tunggu santai, dan air mineral gratis.
                         </p>
                     </div>
                 </div>
 
-                <!-- Card 2: Driver & Armada Terawat -->
                 <div class="p-6 rounded-3xl bg-wukirsari-cream border border-wukirsari-border flex items-start gap-4">
                     <div class="w-12 h-12 rounded-lg bg-wukirsari-primary text-white flex items-center justify-center shrink-0 shadow-md">
-                        <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
                         </svg>
                     </div>
                     <div>
-                        <h4 class="text-base font-bold text-merapiText-primary font-display">Armada 4x4 & Pemandu Ahli</h4>
+                        <h3 class="text-base font-bold text-merapiText-primary font-display">Armada 4x4 & Pemandu Ahli</h3>
                         <p class="text-xs text-merapiText-secondary mt-1 leading-relaxed">
-                            Armada Jeep 4x4 tangguh selalu dicek berkala. Pengemudi lokal paguyuban ramah, bersertifikat, dan paham sejarah Merapi.
+                            Armada Jeep 4x4 selalu dicek berkala. Pengemudi lokal paguyuban yang berpengalaman dan paham rute Merapi.
                         </p>
                     </div>
                 </div>
 
-                <!-- Card 3: Konsultasi & Layanan Cepat -->
                 <div class="p-6 rounded-3xl bg-wukirsari-cream border border-wukirsari-border flex items-start gap-4">
                     <div class="w-12 h-12 rounded-lg bg-wukirsari-primary text-white flex items-center justify-center shrink-0 shadow-md">
-                        <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
                         </svg>
                     </div>
                     <div>
-                        <h4 class="text-base font-bold text-merapiText-primary font-display tabular-nums">Bantuan WhatsApp 24 Jam</h4>
+                        @php
+                            $csPhoneRaw = \App\Services\BasecampService::getSettings()['cs_phone'] ?? '+62 812-2867-7843';
+                            $csPhoneDigits = preg_replace('/[^0-9]/', '', $csPhoneRaw);
+                            if (str_starts_with($csPhoneDigits, '0')) {
+                                $csPhoneDigits = '62' . substr($csPhoneDigits, 1);
+                            }
+                        @endphp
+                        <h3 class="text-base font-bold text-merapiText-primary font-display tabular-nums">Bantuan WhatsApp 24 Jam</h3>
                         <p class="text-xs text-merapiText-secondary mt-1 leading-relaxed">
-                            Pertanyaan khusus rombongan keluarga atau kantor? Hubungi tim admin loket kami via WhatsApp: <a href="https://wa.me/6281234567890" target="_blank" class="font-bold text-wukirsari-primary hover:underline tabular-nums">+62 812-3456-7890</a>.
+                            Pertanyaan khusus rombongan keluarga atau kantor? Hubungi tim admin loket kami via WhatsApp: <a href="https://wa.me/{{ $csPhoneDigits }}" target="_blank" rel="noopener noreferrer" class="font-bold text-wukirsari-primary hover:underline tabular-nums">{{ $csPhoneRaw }}</a>.
                         </p>
                     </div>
                 </div>
@@ -258,28 +260,26 @@
         </div>
     </section>
 
-    <!-- 5. NATURE CALLOUT BANNER (PERSIS GAMBAR REFERENSI KANAN) -->
     <section class="py-12 bg-wukirsari-cream">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-wukirsari-primary via-wukirsari-hover to-wukirsari-dark text-white p-8 sm:p-12 shadow-lg">
-                <!-- Background decorative mountains pattern -->
                 <div class="absolute inset-0 opacity-15 pointer-events-none mix-blend-overlay">
-                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80" alt="Mountain Texture" class="w-full h-full object-cover">
+                    <img src="{{ asset('img/beranda.jpeg') }}" alt="Pemandangan Merapi" class="w-full h-full object-cover" loading="lazy">
                 </div>
 
                 <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
                     <div class="space-y-2">
-                        <span class="text-xs font-accent italic text-wukirsari-sage tracking-wider">Wisata Jeep Merapi Terpercaya</span>
+                        <span class="text-xs font-accent italic text-wukirsari-sage tracking-wider">Wisata Jeep Merapi</span>
                         <h3 class="text-2xl sm:text-3xl font-extrabold font-accent italic tracking-wide text-white">
                             "Jelajahi keindahan alam bersama kami, Jeep Wukirsari!"
                         </h3>
                         <p class="text-xs sm:text-sm text-white/80 max-w-xl">
-                            Dapatkan jaminan pengalaman offroad yang aman, nyaman, dan berkesan bersama keluarga dan sahabat.
+                            Rencanakan perjalanan offroad Anda bersama keluarga dan sahabat.
                         </p>
                     </div>
 
                     <a href="{{ route('booking.create') }}" class="shrink-0 px-8 py-3.5 rounded-full bg-white text-wukirsari-primary hover:bg-wukirsari-sage font-bold text-sm shadow-lg hover:scale-105 active:scale-95 transition-all">
-                        Booking Sekarang →
+                        Booking Sekarang
                     </a>
                 </div>
             </div>

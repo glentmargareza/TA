@@ -100,7 +100,7 @@
                 <div class="space-y-1">
                     <h3 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Belum Ada Riwayat Pemesanan</h3>
                     <p class="text-xs text-merapiText-muted max-w-md mx-auto leading-relaxed">
-                        Anda belum memiliki tiket tour jeep. Pilih paket petualangan seru lereng Merapi sekarang dan nikmati liburan tak terlupakan!
+                        Anda belum memiliki tiket tour jeep. Pilih paket perjalanan lereng Merapi sesuai jadwal yang Anda inginkan.
                     </p>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-2 justify-center pt-0.5">
@@ -269,7 +269,7 @@
                                 </span>
                                 <div class="flex items-center gap-1 mt-1 tabular-nums">
                                     @for($i = 1; $i <= 5; $i++)
-                                        <x-icon :name="$i <= $rev->rating ? 'star' : 'star-outline'" class="w-4 h-4 text-sunrise-gold shrink-0" />
+                                        <x-icon :name="$i <= $rev->rating ? 'star' : 'star-outline'" class="w-4 h-4 {{ $i <= $rev->rating ? 'text-amber-600' : 'text-slate-500' }} shrink-0" />
                                     @endfor
                                     <span class="text-xs font-bold text-merapiText-primary ml-1">{{ $rev->rating }}.0 / 5.0</span>
                                 </div>
@@ -327,15 +327,14 @@
     </div>
 </div>
 
-<!-- MODAL: Klaim Booking dengan Kode -->
-<div id="claimBookingModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+<div id="claimBookingModal" role="dialog" aria-modal="true" aria-labelledby="claimBookingModalTitle" class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 hidden">
     <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-wukirsari-border animate-in fade-in zoom-in-95 duration-200">
-        <div class="p-5 sm:p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-xs z-10 rounded-t-3xl">
+        <div class="p-5 sm:p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white z-10 rounded-t-3xl">
             <div>
-                <h3 class="text-base font-bold text-merapiText-primary font-display">Klaim Booking Saya</h3>
+                <h2 id="claimBookingModalTitle" class="text-base font-bold text-merapiText-primary font-display">Klaim Booking Saya</h2>
                 <p class="text-xs text-merapiText-secondary">Hubungkan tiket booking ke akun profil Anda</p>
             </div>
-            <button type="button" onclick="closeClaimModal()" class="px-3 py-1.5 rounded-full hover:bg-wukirsari-sage text-merapiText-secondary hover:text-merapiText-primary text-xs font-semibold transition-colors cursor-pointer">
+            <button type="button" onclick="closeClaimModal()" class="min-h-[44px] px-3 py-1.5 rounded-full hover:bg-wukirsari-sage text-merapiText-secondary hover:text-merapiText-primary text-xs font-semibold transition-colors cursor-pointer">
                 Tutup
             </button>
         </div>
@@ -343,19 +342,19 @@
         <form action="{{ route('booking.claim') }}" method="POST" class="p-5 sm:p-6 space-y-4">
             @csrf
             <div>
-                <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Kode Booking *</label>
-                <input type="text" name="booking_code" required placeholder="Contoh: WKR-XXXXXXXX" maxlength="20"
-                    class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs font-display tabular-nums tracking-wide uppercase focus:outline-none focus:border-wukirsari-primary tracking-widest tabular-nums"
+                <label for="claimBookingCode" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Kode Booking *</label>
+                <input type="text" id="claimBookingCode" name="booking_code" required placeholder="Contoh: WKR-XXXXXXXX" maxlength="20"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs font-display tracking-widest uppercase focus:border-wukirsari-primary tabular-nums"
                     oninput="this.value = this.value.toUpperCase()">
                 <p class="text-xs text-merapiText-muted mt-1.5 leading-relaxed">
                     Kode booking tercantum di halaman konfirmasi atau pesan WhatsApp yang Anda terima saat memesan.
                 </p>
             </div>
             <div class="flex items-center justify-end gap-2.5 pt-2">
-                <button type="button" onclick="closeClaimModal()" class="px-5 py-2.5 rounded-full border border-wukirsari-border text-merapiText-secondary hover:bg-wukirsari-cream text-xs font-semibold transition-all cursor-pointer">
+                <button type="button" onclick="closeClaimModal()" class="min-h-[44px] px-5 py-2.5 rounded-full border border-wukirsari-border text-merapiText-secondary hover:bg-wukirsari-cream text-xs font-semibold transition-all cursor-pointer">
                     Batal
                 </button>
-                <button type="submit" class="px-6 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95">
+                <button type="submit" class="min-h-[44px] px-6 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95">
                     Klaim Booking
                 </button>
             </div>
@@ -363,15 +362,14 @@
     </div>
 </div>
 
-<!-- MODAL: Ubah Profil -->
-<div id="editProfileModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 {{ $errors->any() ? '' : 'hidden' }}">
+<div id="editProfileModal" role="dialog" aria-modal="true" aria-labelledby="editProfileModalTitle" class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 {{ $errors->any() ? '' : 'hidden' }}">
     <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-wukirsari-border animate-in fade-in zoom-in-95 duration-200">
-        <div class="p-5 sm:p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-xs z-10 rounded-t-3xl">
+        <div class="p-5 sm:p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white z-10 rounded-t-3xl">
             <div>
-                <h3 class="text-base font-bold text-merapiText-primary font-display">Ubah Profil Saya</h3>
+                <h2 id="editProfileModalTitle" class="text-base font-bold text-merapiText-primary font-display">Ubah Profil Saya</h2>
                 <p class="text-xs text-merapiText-secondary">Perbarui informasi data diri atau kata sandi akun</p>
             </div>
-            <button type="button" onclick="closeEditProfileModal()" class="px-3 py-1.5 rounded-full hover:bg-wukirsari-sage text-merapiText-secondary hover:text-merapiText-primary text-xs font-semibold transition-colors cursor-pointer">
+            <button type="button" onclick="closeEditProfileModal()" class="min-h-[44px] px-3 py-1.5 rounded-full hover:bg-wukirsari-sage text-merapiText-secondary hover:text-merapiText-primary text-xs font-semibold transition-colors cursor-pointer">
                 Tutup
             </button>
         </div>
@@ -381,18 +379,18 @@
             @method('PUT')
 
             <div>
-                <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Nama Lengkap *</label>
-                <input type="text" name="name" value="{{ old('name', $user->name) }}" required class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
+                <label for="profileEditName" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Nama Lengkap *</label>
+                <input type="text" id="profileEditName" name="name" value="{{ old('name', $user->name) }}" required class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Alamat Email *</label>
-                    <input type="email" name="email" value="{{ old('email', $user->email) }}" required class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
+                    <label for="profileEditEmail" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Alamat Email *</label>
+                    <input type="email" id="profileEditEmail" name="email" value="{{ old('email', $user->email) }}" required class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-merapiText-primary mb-1.5">Nomor WhatsApp / HP *</label>
-                    <input type="text" name="phone" value="{{ old('phone', $user->phone) }}" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs tabular-nums focus:outline-none focus:border-wukirsari-primary">
+                    <label for="profileEditPhone" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Nomor WhatsApp / HP *</label>
+                    <input type="text" id="profileEditPhone" name="phone" value="{{ old('phone', $user->phone) }}" required placeholder="Contoh: 081228677843" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs tabular-nums focus:border-wukirsari-primary">
                 </div>
             </div>
 
@@ -402,12 +400,12 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-medium text-merapiText-secondary mb-1">Kata Sandi Baru</label>
-                        <input type="password" name="password" id="profileNewPassword" placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
+                        <label for="profileNewPassword" class="block text-xs font-medium text-merapiText-secondary mb-1">Kata Sandi Baru</label>
+                        <input type="password" name="password" id="profileNewPassword" placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-merapiText-secondary mb-1">Konfirmasi Sandi Baru</label>
-                        <input type="password" name="password_confirmation" id="profileConfirmPassword" placeholder="Ketik ulang sandi" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:outline-none focus:border-wukirsari-primary">
+                        <label for="profileConfirmPassword" class="block text-xs font-medium text-merapiText-secondary mb-1">Konfirmasi Sandi Baru</label>
+                        <input type="password" name="password_confirmation" id="profileConfirmPassword" placeholder="Ketik ulang sandi" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
                     </div>
                 </div>
             </div>

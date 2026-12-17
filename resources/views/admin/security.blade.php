@@ -422,9 +422,9 @@
                             @elseif($auditUiState === 'vulnerable')
                                 <span class="font-bold text-rose-700 mt-0.5 block">Ada temuan ({{ $auditTotal }} Kerentanan)</span>
                             @elseif($auditUiState === 'unavailable')
-                                <span class="font-bold text-merapiText-secondary mt-0.5 block">Belum tersedia — Perintah audit belum tersedia di server ini.</span>
+                                <span class="font-bold text-merapiText-secondary mt-0.5 block">Belum tersedia: Perintah audit belum tersedia di server ini.</span>
                             @else
-                                <span class="font-bold text-amber-700 mt-0.5 block">Gagal dijalankan — Pemeriksaan melebihi batas waktu atau mengalami kendala.</span>
+                                <span class="font-bold text-amber-700 mt-0.5 block">Gagal dijalankan: Pemeriksaan melebihi batas waktu atau mengalami kendala.</span>
                             @endif
                         </div>
                         <div class="p-3 rounded-xl bg-white border border-wukirsari-border">
@@ -743,7 +743,7 @@
     </main>
 
     <!-- MODAL KONFIRMASI RESTORE DATABASE -->
-    <div id="modalRestoreBackup" class="fixed inset-0 z-[9998] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden transition-opacity duration-200">
+    <div id="modalRestoreBackup" role="dialog" aria-modal="true" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
         <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-wukirsari-border space-y-4">
             <button type="button" onclick="closeRestoreBackupModal()" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup modal restore">
                 <x-icon name="x-mark" class="w-4 h-4" />
@@ -791,7 +791,7 @@
     </div>
 
     <!-- MODAL UNGGAH FILE BACKUP (.sql) -->
-    <div id="modalUploadBackup" class="fixed inset-0 z-[9998] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden transition-opacity duration-200">
+    <div id="modalUploadBackup" role="dialog" aria-modal="true" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
         <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-wukirsari-border space-y-4">
             <button type="button" onclick="closeUploadBackupModal()" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup modal unggah">
                 <x-icon name="x-mark" class="w-4 h-4" />

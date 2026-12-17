@@ -54,9 +54,6 @@
                 <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white via-white/80 to-transparent rounded-r-2xl md:hidden"></div>
             </div>
 
-            <!-- ========================================== -->
-            <!-- TAB 1: PROFIL & KEAMANAN AKUN              -->
-            <!-- ========================================== -->
             <div id="tab-content-akun" class="settings-tab-content space-y-4 sm:space-y-6">
                 
                 <!-- Card 1: Profil Admin -->
@@ -93,24 +90,24 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                             <div>
-                                <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Nama Lengkap Administrator <span class="text-rose-700">*</span></label>
-                                <input aria-label="name" type="text" name="name" value="{{ old('name', $user->name) }}" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <label for="admin_profile_name" class="block text-xs font-bold text-merapiText-primary mb-1.5">Nama Lengkap Administrator <span class="text-rose-700">*</span></label>
+                                <input id="admin_profile_name" type="text" name="name" value="{{ old('name', $user->name) }}" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
                             </div>
                             <div>
-                                <label for="admin_username_readonly" class="block text-xs font-bold text-merapiText-primary mb-1.5">Username / ID Login</label>
-                                <input id="admin_username_readonly" aria-label="Username / ID Login" type="text" value="admin_loket" readonly aria-readonly="true" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-wukirsari-sage text-xs sm:text-sm text-merapiText-secondary font-semibold cursor-not-allowed">
-                                <p class="text-xs text-merapiText-secondary mt-1">Username tidak dapat diubah.</p>
+                                <label for="admin_username_readonly" class="block text-xs font-bold text-merapiText-primary mb-1.5">ID Login Admin</label>
+                                <input id="admin_username_readonly" type="text" value="{{ $user->email }}" readonly aria-readonly="true" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-wukirsari-sage text-xs sm:text-sm text-merapiText-secondary font-semibold cursor-not-allowed">
+                                <p class="text-xs text-merapiText-secondary mt-1">Mengikuti email akun yang sedang aktif.</p>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                             <div>
-                                <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Email Akun (Login) <span class="text-rose-700">*</span></label>
-                                <input aria-label="email" type="email" name="email" value="{{ old('email', $user->email) }}" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <label for="admin_profile_email" class="block text-xs font-bold text-merapiText-primary mb-1.5">Email Akun (Login) <span class="text-rose-700">*</span></label>
+                                <input id="admin_profile_email" type="email" name="email" value="{{ old('email', $user->email) }}" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Nomor Handphone / WhatsApp</label>
-                                <input aria-label="phone" type="text" name="phone" value="{{ old('phone', $user->phone ?? '081234567890') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <label for="admin_profile_phone" class="block text-xs font-bold text-merapiText-primary mb-1.5">Nomor Handphone / WhatsApp</label>
+                                <input id="admin_profile_phone" type="text" name="phone" value="{{ old('phone', $user->phone ?? '081228677843') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
                             </div>
                         </div>
 
@@ -212,9 +209,6 @@
 
             </div>
 
-            <!-- ========================================== -->
-            <!-- TAB 2: IDENTITAS USAHA & BASECAMP          -->
-            <!-- ========================================== -->
             <div id="tab-content-usaha" class="settings-tab-content space-y-4 sm:space-y-6 hidden">
                 <div class="bg-white rounded-2xl border border-wukirsari-border/90 shadow-2xs overflow-hidden">
                     <div class="p-4 sm:p-6 border-b border-wukirsari-border flex items-center justify-between bg-wukirsari-cream/50">
@@ -234,24 +228,24 @@
                         <div class="max-w-3xl space-y-3.5 sm:space-y-4">
 
                         <div>
-                            <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Nama Resmi Usaha / Paguyuban <span class="text-rose-700">*</span></label>
-                            <input aria-label="name" type="text" name="name" value="{{ old('name', $basecamp['name'] ?? 'Paguyuban Jeep Wukirsari Adventure') }}" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <label for="basecamp_name" class="block text-xs font-bold text-merapiText-primary mb-1.5">Nama Resmi Usaha / Paguyuban <span class="text-rose-700">*</span></label>
+                            <input id="basecamp_name" type="text" name="name" value="{{ old('name', $basecamp['name'] ?? 'Paguyuban Jeep Wukirsari Adventure') }}" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                             <div>
-                                <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Nomor WhatsApp Resmi (CS & Konfirmasi) <span class="text-rose-700">*</span></label>
-                                <input aria-label="cs phone" type="text" name="cs_phone" value="{{ old('cs_phone', $basecamp['cs_phone'] ?? '+62 812-3456-7890') }}" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <label for="basecamp_cs_phone" class="block text-xs font-bold text-merapiText-primary mb-1.5">Nomor WhatsApp Resmi (CS & Konfirmasi) <span class="text-rose-700">*</span></label>
+                                <input id="basecamp_cs_phone" type="text" name="cs_phone" value="{{ old('cs_phone', $basecamp['cs_phone'] ?? '+62 812-2867-7843') }}" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Jam Operasional Pelayanan Basecamp <span class="text-rose-700">*</span></label>
-                                <input aria-label="operational hours" type="text" name="operational_hours" value="{{ old('operational_hours', $basecamp['operational_hours'] ?? '06:00 - 18:00 WIB') }}" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <label for="basecamp_operational_hours" class="block text-xs font-bold text-merapiText-primary mb-1.5">Jam Operasional Pelayanan Basecamp <span class="text-rose-700">*</span></label>
+                                <input id="basecamp_operational_hours" type="text" name="operational_hours" value="{{ old('operational_hours', $basecamp['operational_hours'] ?? '06:00 - 18:00 WIB') }}" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Alamat Lengkap Basecamp Wukirsari <span class="text-rose-700">*</span></label>
-                            <textarea aria-label="basecamp address" name="basecamp_address" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 leading-relaxed">{{ old('basecamp_address', $basecamp['basecamp_address'] ?? 'Jl. Bebeng - Cangkringan, Wukirsari, Sleman, Yogyakarta') }}</textarea>
+                            <label for="basecamp_address" class="block text-xs font-bold text-merapiText-primary mb-1.5">Alamat Lengkap Basecamp Wukirsari <span class="text-rose-700">*</span></label>
+                            <textarea id="basecamp_address" name="basecamp_address" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-medium focus:ring-2 focus:ring-emerald-500 leading-relaxed">{{ old('basecamp_address', $basecamp['basecamp_address'] ?? 'Jl. Bebeng - Cangkringan, Wukirsari, Sleman, Yogyakarta') }}</textarea>
                         </div>
 
                         <div>
@@ -281,9 +275,6 @@
                 </div>
             </div>
 
-            <!-- ========================================== -->
-            <!-- TAB 3: TAMPILAN BERANDA (HERO & GALERI)    -->
-            <!-- ========================================== -->
             <div id="tab-content-beranda" class="settings-tab-content space-y-4 sm:space-y-6 hidden">
                 
                 <!-- Form Banner Beranda (Slide 01 - 05) -->
@@ -341,7 +332,7 @@
                                 <div class="pt-3 border-t border-wukirsari-border space-y-2.5">
                                     <div>
                                         <label for="input_hero_bg_url" class="block text-xs font-semibold text-merapiText-secondary mb-1">URL gambar online (opsional)</label>
-                                        <input aria-label="URL gambar online (opsional)" type="url" name="hero_background" id="input_hero_bg_url" value="{{ old('hero_background', $basecamp['hero_background'] ?? '') }}" placeholder="https://images.unsplash.com/..." oninput="previewHeroBgUrl(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                        <input aria-label="URL gambar online (opsional)" type="url" name="hero_background" id="input_hero_bg_url" value="{{ old('hero_background', $basecamp['hero_background'] ?? '') }}" placeholder="https://example.com/hero-merapi.jpg" oninput="previewHeroBgUrl(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-white focus:ring-2 focus:ring-emerald-500">
                                     </div>
                                     
                                     @if(!empty($basecamp['hero_background']))
@@ -507,9 +498,6 @@
 
             </div>
 
-            <!-- ========================================== -->
-            <!-- TAB 4: OPERASIONAL TRIP                    -->
-            <!-- ========================================== -->
             <div id="tab-content-operasional" class="settings-tab-content space-y-4 sm:space-y-6 hidden">
                 <div class="bg-white rounded-2xl border border-wukirsari-border/90 shadow-2xs overflow-hidden">
                     <div class="p-4 sm:p-6 border-b border-wukirsari-border flex items-center justify-between bg-wukirsari-cream/50">
@@ -547,25 +535,25 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                             <div>
-                                <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Persentase Uang Muka (DP Minimum)</label>
-                                <select aria-label="dp percentage" name="dp_percentage" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-bold text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <label for="basecamp_dp_percentage" class="block text-xs font-bold text-merapiText-primary mb-1.5">Persentase Uang Muka (DP Minimum)</label>
+                                <select id="basecamp_dp_percentage" name="dp_percentage" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-bold text-merapiText-primary focus:ring-2 focus:ring-emerald-500">
                                     <option value="30" {{ ($basecamp['dp_percentage'] ?? 30) == 30 ? 'selected' : '' }}>30% dari Total Tagihan (Standar Paguyuban)</option>
                                     <option value="50" {{ ($basecamp['dp_percentage'] ?? 30) == 50 ? 'selected' : '' }}>50% dari Total Tagihan</option>
                                     <option value="100" {{ ($basecamp['dp_percentage'] ?? 30) == 100 ? 'selected' : '' }}>100% Pembayaran Lunas di Awal</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Batas Waktu Lapor / Check-In di Loket</label>
+                                <label for="basecamp_checkin_lead" class="block text-xs font-bold text-merapiText-primary mb-1.5">Batas Waktu Lapor / Check-In di Loket</label>
                                 <div class="flex items-center gap-2">
-                                    <input aria-label="checkin lead minutes" type="number" name="checkin_lead_minutes" min="10" max="120" value="{{ old('checkin_lead_minutes', $basecamp['checkin_lead_minutes'] ?? 30) }}" class="w-24 sm:w-28 px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-bold text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <input id="basecamp_checkin_lead" type="number" name="checkin_lead_minutes" min="10" max="120" value="{{ old('checkin_lead_minutes', $basecamp['checkin_lead_minutes'] ?? 30) }}" class="w-24 sm:w-28 px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-bold text-merapiText-primary focus:ring-2 focus:ring-emerald-500">
                                     <span class="text-xs text-merapiText-secondary font-semibold">Menit sebelum jam trip</span>
                                 </div>
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Ketentuan & Kebijakan Pembatalan / Refund</label>
-                            <textarea aria-label="cancellation terms" name="cancellation_terms" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 leading-relaxed">{{ old('cancellation_terms', $basecamp['cancellation_terms'] ?? 'Pembatalan maksimal H-1 sebelum jam keberangkatan dengan pengembalian dana DP 50% atau perubahan jadwal gratis 1x.') }}</textarea>
+                            <label for="basecamp_cancellation_terms" class="block text-xs font-bold text-merapiText-primary mb-1.5">Ketentuan & Kebijakan Pembatalan / Refund</label>
+                            <textarea id="basecamp_cancellation_terms" name="cancellation_terms" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-medium focus:ring-2 focus:ring-emerald-500 leading-relaxed">{{ old('cancellation_terms', $basecamp['cancellation_terms'] ?? 'Pembatalan maksimal H-1 sebelum jam keberangkatan dengan pengembalian dana DP 50% atau perubahan jadwal gratis 1x.') }}</textarea>
                         </div>
 
                         <div class="pt-2 flex justify-end">
@@ -579,9 +567,6 @@
                 </div>
             </div>
 
-            <!-- ========================================== -->
-            <!-- TAB 5: PEMBAYARAN & NOTIFIKASI             -->
-            <!-- ========================================== -->
             <div id="tab-content-pembayaran" class="settings-tab-content space-y-4 sm:space-y-6 hidden">
                 
                 <!-- Card 1: Metode Pembayaran -->
@@ -596,8 +581,8 @@
                                 <p class="text-xs sm:text-xs text-merapiText-secondary">Konfigurasi rekening kasir, QRIS loket, dan payment gateway.</p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full text-xs text-xs font-bold bg-emerald-100 text-emerald-800 flex items-center gap-1.5 self-start sm:self-auto">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-700 animate-pulse"></span>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 flex items-center gap-1.5 self-start sm:self-auto">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>
                             <span>Payment Gateway Terhubung</span>
                         </span>
                     </div>
@@ -607,18 +592,18 @@
                         <div class="max-w-3xl space-y-3.5 sm:space-y-4">
 
                         <div>
-                            <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Kanal Payment Gateway Aktif</label>
-                            <input aria-label="payment channel" type="text" name="payment_channel" value="{{ old('payment_channel', $basecamp['payment_channel'] ?? 'Midtrans Payment Gateway (QRIS, VA, E-Wallet)') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <label for="basecamp_payment_channel" class="block text-xs font-bold text-merapiText-primary mb-1.5">Kanal Payment Gateway Aktif</label>
+                            <input id="basecamp_payment_channel" type="text" name="payment_channel" value="{{ old('payment_channel', $basecamp['payment_channel'] ?? 'Midtrans Payment Gateway (QRIS, VA, E-Wallet)') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Konfigurasi & Informasi QRIS</label>
-                            <input aria-label="qris info" type="text" name="qris_info" value="{{ old('qris_info', $basecamp['qris_info'] ?? 'QRIS Dinamis Otomatis via Midtrans / QRIS Statis Loket Pangkalan') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <label for="basecamp_qris_info" class="block text-xs font-bold text-merapiText-primary mb-1.5">Konfigurasi & Informasi QRIS</label>
+                            <input id="basecamp_qris_info" type="text" name="qris_info" value="{{ old('qris_info', $basecamp['qris_info'] ?? 'QRIS Dinamis Otomatis via Midtrans / QRIS Statis Loket Pangkalan') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Informasi Rekening Bank Kasir Loket</label>
-                            <input aria-label="bank account info" type="text" name="bank_account_info" value="{{ old('bank_account_info', $basecamp['bank_account_info'] ?? 'Bank Mandiri: 137-00-1234567-8 a/n Paguyuban Jeep Wukirsari') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <label for="basecamp_bank_info" class="block text-xs font-bold text-merapiText-primary mb-1.5">Informasi Rekening Bank Kasir Loket</label>
+                            <input id="basecamp_bank_info" type="text" name="bank_account_info" value="{{ old('bank_account_info', $basecamp['bank_account_info'] ?? '') }}" placeholder="Contoh: Nama Bank, Nomor Rekening, atas nama Paguyuban" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
                         </div>
 
                         <!-- Status Google Places -->
@@ -684,7 +669,7 @@
                                         <span class="text-xs text-merapiText-secondary block line-clamp-1">Pemberitahuan otomatis saat wisatawan memesan trip.</span>
                                     </div>
                                 </div>
-                                <input aria-label="notify booking new" type="checkbox" name="notify_booking_new" value="1" {{ ($basecamp['notify_booking_new'] ?? true) ? 'checked' : '' }} class="sr-only peer">
+                                <input aria-label="Aktifkan notifikasi pesanan tiket baru" type="checkbox" name="notify_booking_new" value="1" {{ ($basecamp['notify_booking_new'] ?? true) ? 'checked' : '' }} class="sr-only peer">
                             </label>
 
                             <!-- 2. Pembayaran Berhasil -->
@@ -698,7 +683,7 @@
                                         <span class="text-xs text-merapiText-secondary block line-clamp-1">Pemberitahuan saat DP atau pelunasan berhasil diverifikasi.</span>
                                     </div>
                                 </div>
-                                <input aria-label="notify payment success" type="checkbox" name="notify_payment_success" value="1" {{ ($basecamp['notify_payment_success'] ?? true) ? 'checked' : '' }} class="sr-only peer">
+                                <input aria-label="Aktifkan notifikasi pembayaran masuk" type="checkbox" name="notify_payment_success" value="1" {{ ($basecamp['notify_payment_success'] ?? true) ? 'checked' : '' }} class="sr-only peer">
                             </label>
 
                             <!-- 3. Pembatalan -->
@@ -712,7 +697,7 @@
                                         <span class="text-xs text-merapiText-secondary block line-clamp-1">Pemberitahuan saat booking dibatalkan dan kuota jeep dikembalikan.</span>
                                     </div>
                                 </div>
-                                <input aria-label="notify cancellation" type="checkbox" name="notify_cancellation" value="1" {{ ($basecamp['notify_cancellation'] ?? true) ? 'checked' : '' }} class="sr-only peer">
+                                <input aria-label="Aktifkan notifikasi pembatalan tiket" type="checkbox" name="notify_cancellation" value="1" {{ ($basecamp['notify_cancellation'] ?? true) ? 'checked' : '' }} class="sr-only peer">
                             </label>
 
                             <!-- 4. WhatsApp -->
@@ -726,7 +711,7 @@
                                         <span class="text-xs text-merapiText-secondary block line-clamp-1">Kirim tiket resmi & panduan titik kumpul via WA otomatis.</span>
                                     </div>
                                 </div>
-                                <input aria-label="notify wa" type="checkbox" name="notify_wa" value="1" {{ ($basecamp['notify_wa'] ?? true) ? 'checked' : '' }} class="sr-only peer">
+                                <input aria-label="Aktifkan integrasi WhatsApp wisatawan" type="checkbox" name="notify_wa" value="1" {{ ($basecamp['notify_wa'] ?? true) ? 'checked' : '' }} class="sr-only peer">
                             </label>
                         </div>
 

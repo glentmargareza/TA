@@ -196,7 +196,7 @@
     </main>
 
     <!-- MODAL: Tambah Sesi Baru -->
-    <div id="modalCreateSchedule" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
+    <div id="modalCreateSchedule" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
         <div id="modalCreateScheduleCard" class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0 overflow-hidden">
             <div class="p-6 border-b border-wukirsari-border flex items-center justify-between bg-wukirsari-cream/80">
                 <div class="flex items-center gap-3">
@@ -251,7 +251,7 @@
     </div>
 
     <!-- MODAL: Edit Sesi Jadwal -->
-    <div id="modalEditSchedule" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
+    <div id="modalEditSchedule" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
         <div id="modalEditScheduleCard" class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0 overflow-hidden">
             <div class="p-6 border-b border-wukirsari-border flex items-center justify-between bg-wukirsari-cream/80">
                 <div class="flex items-center gap-3">

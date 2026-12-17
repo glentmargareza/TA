@@ -19,14 +19,14 @@
             </p>
         </div>
 
-        {{-- Form Pencarian --}}
         <form action="{{ route('ticket.check') }}" method="GET" class="flex flex-col sm:flex-row gap-2">
             <input type="text"
                    name="code"
+                   aria-label="Kode Booking atau Nomor WhatsApp"
                    value="{{ $code ?? '' }}"
                    required
                    placeholder="Masukkan Kode Booking / No WhatsApp..."
-                   class="w-full sm:flex-1 px-4 py-2.5 sm:py-3 rounded-full border border-wukirsari-border bg-white text-xs sm:text-sm focus:outline-none focus:border-wukirsari-primary shadow-2xs">
+                   class="w-full sm:flex-1 px-4 py-2.5 sm:py-3 rounded-full border border-wukirsari-border bg-white text-xs sm:text-sm focus:border-wukirsari-primary shadow-2xs">
             <button type="submit"
                     class="btn-md w-full sm:w-auto px-6 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white transition-all shadow-xs active:scale-95 cursor-pointer whitespace-nowrap inline-flex items-center justify-center">
                 Cari Tiket
@@ -129,6 +129,7 @@
                         $qrUrl  = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' . urlencode($qrData) . '&color=1E3F20&bgcolor=FFFFFF&margin=4&format=png';
                     @endphp
                     <img src="{{ $qrUrl }}"
+                         width="72" height="72"
                          alt="QR Code Tiket {{ $booking->booking_code }}"
                          class="w-16 h-16 sm:w-18 sm:h-18 rounded-lg border border-wukirsari-border bg-white p-1 shrink-0 shadow-2xs object-contain">
                     <div class="min-w-0 space-y-0.5">
@@ -148,19 +149,19 @@
             <div class="text-center pt-1">
                 @if($booking->booking_status === 'WAITING_CONFIRMATION')
                 <a href="{{ route('booking.payment', $booking->booking_code) }}"
-                   class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition-colors shadow-xs">
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-full bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold transition-colors shadow-xs">
                     <span>Lihat Status Verifikasi Bukti</span>
                     <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                 </a>
                 @elseif($booking->booking_status === 'PENDING')
                 <a href="{{ route('booking.payment', $booking->booking_code) }}"
-                   class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition-colors shadow-xs">
-                    Selesaikan Pembayaran Sekarang →
+                   class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold transition-colors shadow-xs">
+                    Selesaikan Pembayaran Sekarang
                 </a>
                 @else
                 <a href="{{ route('booking.create') }}"
                    class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-semibold transition-colors shadow-xs">
-                    Buat Reservasi Baru →
+                    Buat Reservasi Baru
                 </a>
                 @endif
             </div>

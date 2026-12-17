@@ -47,7 +47,6 @@ class AdminController extends Controller
         $today = now()->toDateString();
         $yesterday = now()->subDay()->toDateString();
 
-        // 1. Total Booking Hari Ini & Perbandingan Kemarin
         $todayBookingsCount = Booking::where(function ($q) use ($today) {
             $q->whereDate('trip_date', $today)->orWhereDate('created_at', $today);
         })->where('booking_status', '!=', 'CANCELLED')->count();
@@ -62,12 +61,10 @@ class AdminController extends Controller
             $todayPercentChange = $todayBookingsCount > 0 ? 100 : 0;
         }
 
-        // 2. Booking Mendatang (Jadwal trip setelah hari ini)
         $upcomingBookingsCount = Booking::whereDate('trip_date', '>', $today)
             ->whereIn('booking_status', ['PENDING', 'DP_PAID', 'FULL_PAID'])
             ->count();
 
-        // 3. Booking Selesai (Trip telah lewat atau status selesai)
         $completedBookingsCount = Booking::where('booking_status', 'COMPLETED')
             ->orWhere(function ($q) use ($today) {
                 $q->whereDate('trip_date', '<', $today)
@@ -75,7 +72,6 @@ class AdminController extends Controller
             })
             ->count();
 
-        // 4. Booking Dibatalkan
         $cancelledBookingsCount = Booking::where('booking_status', 'CANCELLED')->count();
 
         // Status Distribusi Pembayaran
@@ -467,7 +463,6 @@ class AdminController extends Controller
         $pnlJeepsCount = (int) $pnlBookings->sum('jeep_quantity');
         $pnlOrdersCount = (int) $pnlBookings->count();
 
-        // 1. Biaya Payment Gateway Aktual berdasarkan transaksi yang berhasil
         $pnlBookingIds = $pnlBookings->pluck('id');
         $settledPayments = Payment::whereIn('booking_id', $pnlBookingIds)
             ->where('payment_status', 'SETTLED')
@@ -494,7 +489,6 @@ class AdminController extends Controller
             }
         }
 
-        // 2. Data Pengeluaran Operasional Aktual dari Menu Pengeluaran
         $expenseQuery = Expense::query();
         if ($filterStart) {
             $expenseQuery->whereDate('date', '>=', $filterStart->toDateString());
@@ -945,8 +939,7 @@ class AdminController extends Controller
 
         $slug = !empty($validated['slug']) ? Str::slug($validated['slug']) : Str::slug($validated['name']);
 
-        // Handle cover image upload or URL fallback
-        $coverImage = $validated['cover_image'] ?? 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1000&q=80';
+        $coverImage = $validated['cover_image'] ?? 'img/beranda.jpeg';
         if ($request->hasFile('cover_image_file')) {
             $file = $request->file('cover_image_file');
             $fileName = 'package_' . time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
@@ -1067,7 +1060,6 @@ class AdminController extends Controller
             mkdir($destinationPath, 0755, true);
         }
 
-        // 1. Process Foto Utama (Cover)
         if ($request->input('reset_cover') == '1') {
             $oldRaw = $package->getRawOriginal('cover_image');
             if ($oldRaw && str_starts_with($oldRaw, 'uploads/packages/')) {
@@ -1094,7 +1086,6 @@ class AdminController extends Controller
             $package->cover_image = trim($request->input('cover_image_url'));
         }
 
-        // 2. Process Foto Galeri (4 Slot)
         $defaultGallery = Package::getDefaultGalleryForSlug($package->slug);
         $currentGallery = is_array($package->gallery_images) ? $package->gallery_images : [];
         for ($i = 0; $i < 4; $i++) {
@@ -1183,9 +1174,7 @@ class AdminController extends Controller
     }
 
     /**
-     * ==========================================
-     * MANAJEMEN PENGELUARAN OPERASIONAL BASECAMP
-     * ==========================================
+     * Manajemen pengeluaran operasional basecamp.
      */
     public function expenses(Request $request)
     {
@@ -1768,7 +1757,6 @@ class AdminController extends Controller
 
     public function assignDriver(Request $request, int $id)
     {
-        // 1. Driver dialokasikan dari pilihan admin, atau auto-alokasi jika 'random' / kosong
         if (!$request->filled('driver_id') || $request->input('driver_id') === 'random') {
             $autoDriver = Driver::where('is_active', true)
                 ->withCount('assignments')
@@ -1779,7 +1767,6 @@ class AdminController extends Controller
             $request->merge(['driver_id' => $autoDriver?->id]);
         }
 
-        // 2. Armada Jeep dikelola otomatis oleh sistem (admin hanya menentukan Driver)
         if (!$request->filled('jeep_id') || $request->input('jeep_id') === 'random') {
             $existingAssign = BookingAssignment::where('booking_id', $id)->first();
             $jeepId = $existingAssign?->jeep_id;
@@ -1824,14 +1811,10 @@ class AdminController extends Controller
     }
 
     /**
-     * Daftarkan unit kendaraan / armada Jeep dan Driver baru ke dalam sistem
-     */
-    /**
-     * Daftarkan unit kendaraan / armada Jeep dan Driver baru ke dalam sistem
+     * Daftarkan unit kendaraan / armada Jeep dan Driver baru ke dalam sistem.
      */
     public function storeJeep(Request $request)
     {
-        // 1. Jika nomor plat kosong, otomatis gunakan nomor urut berikutnya mulai dari 1
         $numericPlates = Jeep::pluck('plate_number')->filter(fn($p) => is_numeric($p))->map(fn($p) => (int)$p);
         $nextNumber = $numericPlates->isNotEmpty() ? $numericPlates->max() + 1 : (Jeep::count() + 1);
 
@@ -1856,7 +1839,6 @@ class AdminController extends Controller
         $status = $validated['status'];
         $isActive = ($status === 'READY');
 
-        // 2. Tambahkan driver baru ke tabel drivers (selalu sinkron 1:1)
         $phone = !empty($validated['driver_phone'])
             ? trim($validated['driver_phone'])
             : '0812' . str_pad((string) (Driver::count() + 1), 8, '0', STR_PAD_LEFT);
@@ -1868,7 +1850,6 @@ class AdminController extends Controller
             'is_active' => $isActive,
         ]);
 
-        // 3. Susun model_name armada: Jeep #<No> (<Nama Driver>)
         $modelName = !empty($validated['model_name'])
             ? trim($validated['model_name'])
             : "Jeep #{$plateNumber} ({$driverName})";
@@ -2272,7 +2253,7 @@ class AdminController extends Controller
         $basecamp = [
             'name' => 'Paguyuban Jeep Wukirsari Adventure',
             'basecamp_address' => 'Jl. Bebeng - Cangkringan, Wukirsari, Kapanewon Cangkringan, Kabupaten Sleman, D.I. Yogyakarta 55583',
-            'cs_phone' => '+62 812-3456-7890',
+            'cs_phone' => '+62 812-2867-7843',
             'operational_hours' => '06:00 - 18:00 WIB',
             'dp_percentage' => 30,
             'max_pax_per_jeep' => 4,
@@ -2280,7 +2261,7 @@ class AdminController extends Controller
             'google_maps_url' => 'https://maps.google.com/?q=-7.6475,110.4560',
             'hero_badge' => 'Offroad Lereng Merapi',
             'hero_headline' => 'Jelajahi Keindahan Alam Merapi Bersama Jeep Wukirsari',
-            'hero_subtitle' => 'Rasakan petualangan seru menyusuri jalur lava, menikmati panorama Merapi, dan menciptakan cerita perjalanan yang tak terlupakan.',
+            'hero_subtitle' => 'Rasakan petualangan seru menyusuri jalur lava dan menikmati panorama Merapi bersama pemandu lokal berpengalaman.',
             'cancellation_terms' => 'Pembatalan maksimal H-1 sebelum jam keberangkatan dengan pengembalian dana DP 50% atau perubahan jadwal gratis 1x.',
             'payment_channel' => 'Midtrans Payment Gateway (QRIS, VA, E-Wallet)',
             'qris_info' => 'QRIS Dinamis Otomatis via Midtrans / QRIS Statis Loket Pangkalan',
@@ -2459,7 +2440,6 @@ class AdminController extends Controller
             mkdir($destinationPath, 0755, true);
         }
 
-        // 1. Hero Background Utama (Slide 0)
         if ($request->boolean('reset_hero_background')) {
             unset($existing['hero_background']);
         } elseif ($request->hasFile('hero_background_file')) {
@@ -2471,7 +2451,6 @@ class AdminController extends Controller
             $existing['hero_background'] = $request->input('hero_background');
         }
 
-        // 2. Extra Slides (1 sampai 4)
         for ($i = 1; $i <= 4; $i++) {
             $resetKey = "reset_hero_slide_{$i}";
             $fileKey = "hero_slide_{$i}_file";
@@ -2488,7 +2467,6 @@ class AdminController extends Controller
             }
         }
 
-        // 3. Galeri Foto Beranda (Slide 1 sampai 5)
         $galleryDestination = public_path('uploads/gallery');
         if (!file_exists($galleryDestination)) {
             mkdir($galleryDestination, 0755, true);
@@ -2605,7 +2583,6 @@ class AdminController extends Controller
                 'method' => 'Bank BPD DIY Manual Transfer Verification',
             ];
 
-            // 1. Update Payment menjadi SETTLED sah dengan audit log admin (pertahankan metadata payload sebelumnya)
             $existingPayload = is_array($payment->payload_response) ? $payment->payload_response : [];
             $payment->update([
                 'payment_status' => 'SETTLED',
@@ -2613,13 +2590,11 @@ class AdminController extends Controller
                 'payload_response' => array_merge($existingPayload, $adminVerificationMeta),
             ]);
 
-            // Batalkan pembayaran pending metode lain jika ada
             Payment::where('booking_id', $booking->id)
                 ->where('id', '!=', $payment->id)
                 ->where('payment_status', 'PENDING')
                 ->update(['payment_status' => 'EXPIRED']);
 
-            // 2. Update status Booking dengan nominal sah dan bebaskan timer lock
             $booking->update([
                 'booking_status' => $newBookingStatus,
                 'paid_amount' => $newPaidAmount,
@@ -2627,7 +2602,6 @@ class AdminController extends Controller
                 'lock_expires_at' => null,
             ]);
 
-            // 3. Catat notifikasi aktivitas pembayaran sah ke sistem
             ActivityLog::logPaymentSuccess(
                 $booking,
                 (float) $grossInt,
@@ -2655,12 +2629,10 @@ class AdminController extends Controller
             /** @var Booking $booking */
             $booking = Booking::where('id', $id)->lockForUpdate()->firstOrFail();
 
-            // 1. Guard: Cegah konfirmasi ganda
             if (in_array($booking->booking_status, ['FULL_PAID', 'DP_PAID'])) {
                 return redirect()->back()->with('error', "Pesanan {$booking->booking_code} sudah berstatus terbayar sah sebelumnya.");
             }
 
-            // 2. Guard: Cegah booking yang sudah dibatalkan atau melewati batas waktu
             if ($booking->booking_status === 'CANCELLED') {
                 return redirect()->back()->with('error', "Pesanan {$booking->booking_code} telah dibatalkan dan tidak dapat dikonfirmasi.");
             }
@@ -3083,7 +3055,6 @@ class AdminController extends Controller
                 $methodCode = $request->input('payment_method') === 'TRANSFER' ? 'TRANSFER_BASECAMP' : 'CASH_BASECAMP';
                 $methodLabel = $request->input('payment_method') === 'TRANSFER' ? 'Transfer Bank Langsung' : 'Tunai di Loket';
 
-                // 1. Catat entri Payment baru khusus tahap SETTLEMENT
                 $payment = Payment::create([
                     'booking_id' => $booking->id,
                     'order_id' => 'SETTLE-' . $booking->booking_code . '-' . time(),
@@ -3096,17 +3067,14 @@ class AdminController extends Controller
                     'paid_at' => now(),
                 ]);
 
-                // 2. Update status booking menjadi FULL_PAID dan sisa Rp 0
                 $booking->update([
                     'booking_status' => 'FULL_PAID',
                     'paid_amount' => $booking->total_amount,
                     'remaining_amount' => 0.00,
                 ]);
 
-                // 3. Otomatis alokasikan Driver dan Armada Jeep jika belum ada
                 \App\Services\BookingAssignmentService::autoAssign($booking);
 
-                // 4. Catat notifikasi aktivitas
                 ActivityLog::logPaymentSuccess($booking, $remaining, "Pelunasan ({$methodLabel})");
                 ActivityLog::logAdmin(
                     'Pelunasan QR E-Tiket Berhasil',

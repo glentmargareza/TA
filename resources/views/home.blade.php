@@ -24,11 +24,11 @@
                 $bg4 = $homeSettings['hero_slide_4'] ?? null;
                 $src4 = !empty($bg4) ? (str_starts_with($bg4, 'http') ? $bg4 : asset($bg4)) : asset('img/manuver_air.png');
             @endphp
-            <img id="heroSlide-0" src="{{ $src0 }}" alt="Jeep Merapi Adventure - Basecamp" class="hero-slide absolute inset-0 w-full h-full object-cover object-center filter brightness-100 transition-opacity duration-700 ease-in-out opacity-100 z-10">
-            <img id="heroSlide-1" src="{{ $src1 }}" alt="Sunrise Trip Merapi" class="hero-slide absolute inset-0 w-full h-full object-cover object-center filter brightness-100 transition-opacity duration-700 ease-in-out opacity-0 z-0">
-            <img id="heroSlide-2" src="{{ $src2 }}" alt="Long Trip Merapi Offroad" class="hero-slide absolute inset-0 w-full h-full object-cover object-center filter brightness-100 transition-opacity duration-700 ease-in-out opacity-0 z-0">
-            <img id="heroSlide-3" src="{{ $src3 }}" alt="Medium Trip Merapi" class="hero-slide absolute inset-0 w-full h-full object-cover object-center filter brightness-100 transition-opacity duration-700 ease-in-out opacity-0 z-0">
-            <img id="heroSlide-4" src="{{ $src4 }}" alt="Short Trip Merapi" class="hero-slide absolute inset-0 w-full h-full object-cover object-center filter brightness-100 transition-opacity duration-700 ease-in-out opacity-0 z-0">
+            <img id="heroSlide-0" src="{{ $src0 }}" width="1600" height="900" fetchpriority="high" alt="Jeep Merapi Adventure - Basecamp" class="hero-slide absolute inset-0 w-full h-full object-cover object-center filter brightness-100 transition-opacity duration-700 ease-in-out opacity-100 z-10">
+            <img id="heroSlide-1" src="{{ $src1 }}" width="1600" height="900" loading="lazy" alt="Sunrise Trip Merapi" class="hero-slide absolute inset-0 w-full h-full object-cover object-center filter brightness-100 transition-opacity duration-700 ease-in-out opacity-0 z-0">
+            <img id="heroSlide-2" src="{{ $src2 }}" width="1600" height="900" loading="lazy" alt="Long Trip Merapi Offroad" class="hero-slide absolute inset-0 w-full h-full object-cover object-center filter brightness-100 transition-opacity duration-700 ease-in-out opacity-0 z-0">
+            <img id="heroSlide-3" src="{{ $src3 }}" width="1600" height="900" loading="lazy" alt="Medium Trip Merapi" class="hero-slide absolute inset-0 w-full h-full object-cover object-center filter brightness-100 transition-opacity duration-700 ease-in-out opacity-0 z-0">
+            <img id="heroSlide-4" src="{{ $src4 }}" width="1600" height="900" loading="lazy" alt="Short Trip Merapi" class="hero-slide absolute inset-0 w-full h-full object-cover object-center filter brightness-100 transition-opacity duration-700 ease-in-out opacity-0 z-0">
             
             <!-- Cinematic Deep Forest Atmosphere Overlay: Harmonizes with Merapi landscape & brand identity -->
             <div class="absolute inset-0 bg-gradient-to-b from-[#091D10]/80 via-black/25 via-45% to-[#07170C]/85 z-20 pointer-events-none"></div>
@@ -53,17 +53,15 @@
                     Jelajahi Keindahan <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-emerald-100 to-white">Alam Merapi</span> Bersama Jeep Wukirsari
                 </h1>
 
-                <!-- Subtitle Paragraph: Harmonized Deep Forest Frosted Glass Backdrop -->
                 <div class="max-w-xl">
-                    <p class="inline-block text-white/95 text-xs sm:text-sm lg:text-base leading-relaxed font-normal bg-[#091D10]/60 sm:bg-[#091D10]/40 backdrop-blur-md px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl border border-emerald-500/25 shadow-lg drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
-                        {{ $homeSettings['hero_subtitle'] ?? 'Rasakan petualangan seru menyusuri jalur lava, menikmati panorama Merapi, dan menciptakan cerita perjalanan yang tak terlupakan.' }}
+                    <p class="inline-block text-white text-xs sm:text-sm lg:text-base leading-relaxed font-normal bg-[#091D10]/80 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl border border-emerald-500/25 shadow-lg">
+                        {{ $homeSettings['hero_subtitle'] ?? 'Rasakan petualangan seru menyusuri jalur lava dan menikmati panorama Merapi bersama pemandu lokal berpengalaman.' }}
                     </p>
                 </div>
 
-                <!-- Status Login Akun di Beranda (Tetap Terjaga) -->
                 @auth
                     @if(Auth::user()->isAdmin())
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#091D10]/60 backdrop-blur-md border border-emerald-400/40 text-emerald-200 text-xs shadow-lg">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#091D10]/80 border border-emerald-400/40 text-emerald-200 text-xs shadow-lg">
                         <span>Admin: <strong class="text-white">{{ Auth::user()->name }}</strong></span>
                         <a href="{{ route('admin.dashboard') }}" class="ml-1 font-bold text-emerald-300 hover:underline inline-flex items-center gap-1">
                             <span>Dashboard</span>
@@ -71,9 +69,9 @@
                         </a>
                     </div>
                     @else
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#091D10]/60 backdrop-blur-md border border-white/30 text-white text-xs shadow-lg">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#091D10]/80 border border-white/30 text-white text-xs shadow-lg">
                         <span>Halo, <strong>{{ Auth::user()->name }}</strong></span>
-                        <span class="text-white/40">•</span>
+                        <span class="text-white/60" aria-hidden="true">•</span>
                         <a href="{{ route('profile') }}" class="font-bold text-emerald-300 hover:underline inline-flex items-center gap-1">
                             <span>Tiket Saya</span>
                             <x-icon name="arrow-right" class="w-3 h-3" />
@@ -82,38 +80,38 @@
                     @endif
                 @endauth
 
-                <!-- 2 Modern Action Buttons Responsive Row on Mobile -->
                 <div class="pt-1.5 sm:pt-4 flex flex-row items-center gap-2.5 sm:gap-4 w-full sm:w-auto">
                     <a href="{{ route('booking.create') }}" class="btn-lg flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 sm:px-8 rounded-full bg-sunrise-gold hover:bg-sunrise-amber text-wukirsari-dark border border-sunrise-amber/40 shadow-xl shadow-black/30 hover:scale-[1.02] active:scale-95 transition-all text-center">
                         <span>Booking Sekarang</span>
                         <x-icon name="arrow-right" class="w-3.5 h-3.5 text-wukirsari-dark shrink-0" />
                     </a>
 
-                    <a href="#paket" class="btn-lg flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 sm:px-7 rounded-full bg-wukirsari-dark/70 hover:bg-wukirsari-dark backdrop-blur-md border border-white/30 hover:border-white/50 text-white shadow-lg transition-all active:scale-95 text-center">
+                    <a href="#paket" class="btn-lg flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 sm:px-7 rounded-full bg-wukirsari-dark/85 hover:bg-wukirsari-dark border border-white/30 hover:border-white/50 text-white shadow-lg transition-all active:scale-95 text-center">
                         <span>Jelajahi Paket</span>
                     </a>
                 </div>
             </div>
 
-            <!-- Bottom Floating Slider Dock (Clean, Elegant & Always in Viewport) -->
             <div class="pt-3.5 sm:pt-6 pb-1 flex items-center justify-start text-white/90 gap-2 border-t border-white/15 w-full max-w-full min-w-0">
                 <div class="flex items-center gap-1.5 sm:gap-3 text-xs tracking-wider select-none z-10 shrink-0" id="heroSlideButtons">
-                    <!-- Slide Numbers Pill Dock -->
-                    <div role="tablist" aria-label="Pilih slide hero" class="relative flex items-center gap-0.5 sm:gap-3 px-1.5 sm:px-3.5 py-0.5 sm:py-1.5 rounded-full bg-[#091D10]/65 backdrop-blur-md border border-emerald-500/25 shadow-md tabular-nums">
-                        <button type="button" role="tab" aria-selected="true" onclick="goToHeroSlide(0)" class="hero-indicator min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white border-b-2 border-emerald-400 pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">01</button>
-                        <button type="button" role="tab" aria-selected="false" onclick="goToHeroSlide(1)" class="hero-indicator min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">02</button>
-                        <button type="button" role="tab" aria-selected="false" onclick="goToHeroSlide(2)" class="hero-indicator min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">03</button>
-                        <button type="button" role="tab" aria-selected="false" onclick="goToHeroSlide(3)" class="hero-indicator min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">04</button>
-                        <button type="button" role="tab" aria-selected="false" onclick="goToHeroSlide(4)" class="hero-indicator min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white/55 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">05</button>
+                    <div role="tablist" aria-label="Pilih slide hero" class="relative flex items-center gap-0.5 sm:gap-3 px-1.5 sm:px-3.5 py-0.5 sm:py-1.5 rounded-full bg-[#091D10]/80 border border-emerald-500/25 shadow-md tabular-nums">
+                        <button type="button" role="tab" aria-selected="true" aria-label="Slide 1" onclick="goToHeroSlide(0)" class="hero-indicator min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white border-b-2 border-emerald-400 pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">01</button>
+                        <button type="button" role="tab" aria-selected="false" aria-label="Slide 2" onclick="goToHeroSlide(1)" class="hero-indicator min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white/80 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">02</button>
+                        <button type="button" role="tab" aria-selected="false" aria-label="Slide 3" onclick="goToHeroSlide(2)" class="hero-indicator min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white/80 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">03</button>
+                        <button type="button" role="tab" aria-selected="false" aria-label="Slide 4" onclick="goToHeroSlide(3)" class="hero-indicator min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white/80 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">04</button>
+                        <button type="button" role="tab" aria-selected="false" aria-label="Slide 5" onclick="goToHeroSlide(4)" class="hero-indicator min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white/80 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">05</button>
                     </div>
                     
-                    <!-- Chevron Arrows Navigation -->
-                    <div class="flex items-center gap-1 text-sm text-white/80">
-                        <button type="button" onclick="prevHeroSlide()" aria-label="Slide Sebelumnya" class="btn-icon rounded-full bg-[#091D10]/65 hover:bg-wukirsari-primary hover:text-white border border-emerald-500/25 flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-90">
-                            <svg class="w-3.5 h-3.5 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                    <div class="flex items-center gap-1 text-sm text-white/90">
+                        <button type="button" onclick="prevHeroSlide()" aria-label="Slide Sebelumnya" class="btn-icon rounded-full bg-[#091D10]/80 hover:bg-wukirsari-primary hover:text-white border border-emerald-500/25 flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-90">
+                            <svg class="w-3.5 h-3.5 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
                         </button>
-                        <button type="button" onclick="nextHeroSlide()" aria-label="Slide Selanjutnya" class="btn-icon rounded-full bg-[#091D10]/65 hover:bg-wukirsari-primary hover:text-white border border-emerald-500/25 flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-90">
-                            <svg class="w-3.5 h-3.5 translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                        <button type="button" onclick="nextHeroSlide()" aria-label="Slide Selanjutnya" class="btn-icon rounded-full bg-[#091D10]/80 hover:bg-wukirsari-primary hover:text-white border border-emerald-500/25 flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-90">
+                            <svg class="w-3.5 h-3.5 translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <button type="button" id="heroAutoToggle" onclick="toggleHeroAutoSlide()" aria-label="Jeda slide otomatis" aria-pressed="false" class="btn-icon rounded-full bg-[#091D10]/80 hover:bg-wukirsari-primary hover:text-white border border-emerald-500/25 flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-90">
+                            <svg id="heroAutoPauseIcon" class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+                            <svg id="heroAutoPlayIcon" class="w-3.5 h-3.5 shrink-0 hidden" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
                         </button>
                     </div>
                 </div>
@@ -121,8 +119,7 @@
         </div>
     </section>
 
-    <!-- Script Hero Slider -->
-    <script src="{{ asset('js/hero-slider.js') }}"></script>
+    <script src="{{ asset('js/hero-slider.js') }}" defer></script>
 
     <!-- 2. VALUE BAR (4 FITUR KEUNGGULAN) -->
     <section class="bg-wukirsari-cream py-5 sm:py-10 border-b border-wukirsari-border relative overflow-hidden select-none">
@@ -270,7 +267,7 @@
                 
                 <!-- Fitur 1: Jeep 4x4 -->
                 <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 first:lg:pl-0 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-wukirsari-border/70 shadow-2xs sm:shadow-none">
-                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-lg sm:rounded-3xl bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
+                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
                         <svg class="w-5 h-5 sm:w-8 sm:h-8 text-[#1E3F20]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M5 10 L6.8 4.5 C7 4 7.5 3.5 8.2 3.5 L15.8 3.5 C16.5 3.5 17 4 17.2 4.5 L19 10" />
                             <path d="M12 4 L12 10" />
@@ -293,7 +290,7 @@
 
                 <!-- Fitur 2: Driver Berpengalaman -->
                 <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-wukirsari-border/70 shadow-2xs sm:shadow-none">
-                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-lg sm:rounded-3xl bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
+                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
                         <svg class="w-5 h-5 sm:w-8 sm:h-8 text-[#1E3F20]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                             <circle cx="12" cy="11" r="2.2" fill="currentColor" />
@@ -307,7 +304,7 @@
 
                 <!-- Fitur 3: Fasilitas Lengkap -->
                 <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-wukirsari-border/70 shadow-2xs sm:shadow-none">
-                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-lg sm:rounded-3xl bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
+                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
                         <svg class="w-5 h-5 sm:w-8 sm:h-8 text-[#1E3F20]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                             <path d="M12 8.5v5M9.5 11h5" stroke-width="2.5" />
@@ -321,7 +318,7 @@
 
                 <!-- Fitur 4: Lokasi Strategis -->
                 <div class="flex items-center gap-2.5 sm:gap-4 lg:px-5 xl:px-6 last:lg:pr-0 bg-white/70 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 border-wukirsari-border/70 shadow-2xs sm:shadow-none">
-                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-lg sm:rounded-3xl bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
+                    <div class="w-11 h-11 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-wukirsari-sage flex items-center justify-center shrink-0 shadow-2xs">
                         <svg class="w-5 h-5 sm:w-8 sm:h-8 text-[#1E3F20]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
                             <circle cx="12" cy="10" r="3" fill="currentColor" />
@@ -343,17 +340,16 @@
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4">
                 <div>
                     <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-merapiText-primary font-display leading-tight">Paket Wisata Populer</h2>
-                    <p class="text-merapiText-secondary text-xs sm:text-base mt-1.5 max-w-xl">Pilihan terbaik untuk pengalaman tak terlupakan di setiap perjalanan.</p>
+                    <p class="text-merapiText-secondary text-xs sm:text-base mt-1.5 max-w-xl">Pilihan rute jelajah Merapi sesuai durasi dan medan yang Anda inginkan.</p>
                 </div>
             </div>
 
-            <!-- Loop Paket dari Model Package Database (Carousel di mobile <=640px, Grid 3+2 terpusat di desktop) -->
             <div class="relative">
                 <div data-scroll="carousel" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:flex-wrap sm:justify-center sm:gap-6 lg:gap-8 items-stretch">
                 @foreach($packages as $pkg)
                 <div class="w-[85vw] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4rem)/3)] shrink-0 sm:shrink snap-center bg-white rounded-3xl overflow-hidden border border-wukirsari-border shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col group">
                     <div class="relative aspect-[16/10] overflow-hidden bg-wukirsari-sage">
-                        <img src="{{ $pkg->cover_image }}" alt="{{ $pkg->name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <img src="{{ $pkg->cover_image }}" width="640" height="400" loading="lazy" alt="{{ $pkg->name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         @if($loop->first || $pkg->category_badge)
                         <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-wukirsari-primary text-white text-xs font-semibold shadow-md">
                             {{ $pkg->category_badge ?? 'Paling Populer' }}
@@ -702,14 +698,12 @@
                             </p>
                         </div>
 
-                        <!-- Right Column: 4 Frosted Glass Feature Cards -->
                         <div class="lg:col-span-7 xl:col-span-8">
                             <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-3.5 xl:gap-4 items-stretch">
                                 
-                                <!-- Card 1: Harga Transparan -->
-                                <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/20 shadow-lg shadow-black/20 transition-all duration-300 flex flex-col items-center text-center justify-start pt-5 sm:pt-7 min-h-[165px] sm:min-h-[205px] group">
-                                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center text-wukirsari-dark shadow-md group-hover:scale-105 transition-transform shrink-0 mb-3 sm:mb-4">
-                                        <svg class="w-5 h-5 text-wukirsari-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div class="bg-[#0E2716] hover:bg-[#13331D] rounded-2xl p-4 sm:p-5 border border-sunrise-gold/40 transition-colors duration-200 flex flex-col items-center text-center justify-start pt-5 sm:pt-7 min-h-[165px] sm:min-h-[205px] group">
+                                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center text-wukirsari-dark group-hover:scale-105 transition-transform shrink-0 mb-3 sm:mb-4">
+                                        <svg class="w-5 h-5 text-wukirsari-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                                         </svg>
                                     </div>
@@ -725,10 +719,9 @@
                                     </div>
                                 </div>
 
-                                <!-- Card 2: Pelayanan Ramah -->
-                                <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/20 shadow-lg shadow-black/20 transition-all duration-300 flex flex-col items-center text-center justify-start pt-5 sm:pt-7 min-h-[165px] sm:min-h-[205px] group">
-                                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center text-wukirsari-dark shadow-md group-hover:scale-105 transition-transform shrink-0 mb-3 sm:mb-4">
-                                        <svg class="w-5 h-5 text-wukirsari-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div class="bg-[#0B2012] hover:bg-[#102B19] rounded-2xl p-4 sm:p-5 border border-emerald-400/20 transition-colors duration-200 flex flex-col items-center text-center justify-start pt-5 sm:pt-7 min-h-[165px] sm:min-h-[205px] group">
+                                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center text-wukirsari-dark group-hover:scale-105 transition-transform shrink-0 mb-3 sm:mb-4">
+                                        <svg class="w-5 h-5 text-wukirsari-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 14a4 4 0 00-8 0v2h8v-2z" />
                                             <circle cx="12" cy="8" r="3" stroke-width="2" />
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 00-14 0" />
@@ -747,10 +740,9 @@
                                     </div>
                                 </div>
 
-                                <!-- Card 3: Jalur Aman -->
-                                <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/20 shadow-lg shadow-black/20 transition-all duration-300 flex flex-col items-center text-center justify-start pt-5 sm:pt-7 min-h-[165px] sm:min-h-[205px] group">
-                                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center text-wukirsari-dark shadow-md group-hover:scale-105 transition-transform shrink-0 mb-3 sm:mb-4">
-                                        <svg class="w-5 h-5 text-wukirsari-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div class="bg-[#0B2012] hover:bg-[#102B19] rounded-2xl p-4 sm:p-5 border border-emerald-400/20 transition-colors duration-200 flex flex-col items-center text-center justify-start pt-5 sm:pt-7 min-h-[165px] sm:min-h-[205px] group">
+                                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center text-wukirsari-dark group-hover:scale-105 transition-transform shrink-0 mb-3 sm:mb-4">
+                                        <svg class="w-5 h-5 text-wukirsari-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
                                         </svg>
                                     </div>
@@ -766,10 +758,9 @@
                                     </div>
                                 </div>
 
-                                <!-- Card 4: Pengalaman Terbaik -->
-                                <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/20 shadow-lg shadow-black/20 transition-all duration-300 flex flex-col items-center text-center justify-start pt-5 sm:pt-7 min-h-[165px] sm:min-h-[205px] group">
-                                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center text-wukirsari-dark shadow-md group-hover:scale-105 transition-transform shrink-0 mb-3 sm:mb-4">
-                                        <svg class="w-5 h-5 text-wukirsari-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div class="bg-[#0B2012] hover:bg-[#102B19] rounded-2xl p-4 sm:p-5 border border-emerald-400/20 transition-colors duration-200 flex flex-col items-center text-center justify-start pt-5 sm:pt-7 min-h-[165px] sm:min-h-[205px] group">
+                                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center text-wukirsari-dark group-hover:scale-105 transition-transform shrink-0 mb-3 sm:mb-4">
+                                        <svg class="w-5 h-5 text-wukirsari-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
                                         </svg>
                                     </div>
@@ -793,26 +784,6 @@
             </div>
         </div>
     </section>
-
-    <script>
-        function openAboutModal() {
-            const modal = document.getElementById('aboutBasecampModal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                document.body.classList.add('overflow-hidden');
-            }
-        }
-        function closeAboutModal() {
-            const modal = document.getElementById('aboutBasecampModal');
-            if (modal) {
-                modal.classList.add('hidden');
-                document.body.classList.remove('overflow-hidden');
-            }
-        }
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeAboutModal();
-        });
-    </script>
 
     <!-- 5. GALERI MOMEN INDAH -->
     <section id="galeri" class="py-12 sm:py-16 lg:py-20 bg-wukirsari-cream">
@@ -851,6 +822,7 @@
                 @foreach($galleryPhotos as $gPhoto)
                 <div class="rounded-2xl overflow-hidden shadow-xs border border-wukirsari-border group relative aspect-[16/11] bg-wukirsari-sage {{ $loop->last ? 'col-span-2 sm:col-span-1 aspect-[21/9] sm:aspect-[16/11]' : '' }}">
                     <img src="{{ $gPhoto['src'] }}"
+                         width="400" height="275" loading="lazy"
                          alt="{{ $gPhoto['caption'] }}"
                          onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
@@ -858,14 +830,12 @@
                         <x-icon name="photo" class="w-8 h-8 shrink-0" />
                     </div>
                     @if(!empty($gPhoto['caption']))
-                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
                         <p class="text-white text-xs font-semibold truncate">{{ $gPhoto['caption'] }}</p>
                     </div>
                     @endif
                 </div>
                 @endforeach
-                </div>
-                <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#F7F7F2] via-[#F7F7F2]/80 to-transparent sm:hidden"></div>
             </div>
         </div>
     </section>
@@ -908,9 +878,9 @@
                             </p>
                         </div>
                         <div class="pt-3 border-t border-wukirsari-border flex items-center justify-between">
-                            <div class="flex items-center gap-1 text-amber-400">
+                            <div class="flex items-center gap-1" aria-label="Rating {{ $review->rating }} dari 5 bintang">
                                 @for($i = 1; $i <= 5; $i++)
-                                    <x-icon :name="$i <= $review->rating ? 'star' : 'star-outline'" class="w-4 h-4 text-amber-400" />
+                                    <x-icon :name="$i <= $review->rating ? 'star' : 'star-outline'" class="w-4 h-4 {{ $i <= $review->rating ? 'text-amber-600' : 'text-slate-500' }}" aria-hidden="true" />
                                 @endfor
                             </div>
                             @if($review->package)
@@ -921,71 +891,9 @@
                         </div>
                     </div>
                 @empty
-                    <!-- Fallback Dummy jika database ulasan kosong -->
-                    <div class="bg-white p-6 sm:p-7 rounded-3xl border border-wukirsari-border shadow-xs hover:shadow-lg transition-all flex flex-col justify-between space-y-4">
-                        <div class="space-y-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-sm font-display shrink-0 border border-emerald-200">
-                                    AP
-                                </div>
-                                <div>
-                                    <h3 class="text-sm font-bold text-merapiText-primary font-display">Andi Pratama</h3>
-                                    <span class="text-xs text-merapiText-secondary block">Yogyakarta</span>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-merapiText-primary leading-relaxed font-normal">
-                                "Pengalaman yang luar biasa! Driver-nya ramah dan sangat berpengalaman. Pemandangannya keren banget!"
-                            </p>
-                        </div>
-                        <div class="pt-3 border-t border-wukirsari-border flex items-center gap-1 text-amber-400">
-                            @for($i = 0; $i < 5; $i++)
-                                <x-icon name="star" class="w-4 h-4 text-amber-400" />
-                            @endfor
-                        </div>
-                    </div>
-
-                    <div class="bg-white p-6 sm:p-7 rounded-3xl border border-wukirsari-border shadow-xs hover:shadow-lg transition-all flex flex-col justify-between space-y-4">
-                        <div class="space-y-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-sm font-display shrink-0 border border-emerald-200">
-                                    SN
-                                </div>
-                                <div>
-                                    <h3 class="text-sm font-bold text-merapiText-primary font-display">Siti Nurhaliza</h3>
-                                    <span class="text-xs text-merapiText-secondary block">Sleman</span>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-merapiText-primary leading-relaxed font-normal">
-                                "Sunrise di Merapi benar-benar magical. Timnya profesional dan semua sesuai dengan yang dijanjikan."
-                            </p>
-                        </div>
-                        <div class="pt-3 border-t border-wukirsari-border flex items-center gap-1 text-amber-400">
-                            @for($i = 0; $i < 5; $i++)
-                                <x-icon name="star" class="w-4 h-4 text-amber-400" />
-                            @endfor
-                        </div>
-                    </div>
-
-                    <div class="bg-white p-6 sm:p-7 rounded-3xl border border-wukirsari-border shadow-xs hover:shadow-lg transition-all flex flex-col justify-between space-y-4">
-                        <div class="space-y-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-sm font-display shrink-0 border border-emerald-200">
-                                    RM
-                                </div>
-                                <div>
-                                    <h3 class="text-sm font-bold text-merapiText-primary font-display">Rizky Maulana</h3>
-                                    <span class="text-xs text-merapiText-secondary block">Bandung</span>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-merapiText-primary leading-relaxed font-normal">
-                                "Booking-nya mudah, adminnya responsif, dan semuanya sesuai dengan yang dijanjikan."
-                            </p>
-                        </div>
-                        <div class="pt-3 border-t border-wukirsari-border flex items-center gap-1 text-amber-400">
-                            @for($i = 0; $i < 5; $i++)
-                                <x-icon name="star" class="w-4 h-4 text-amber-400" />
-                            @endfor
-                        </div>
+                    <div class="col-span-full bg-white p-8 rounded-3xl border border-wukirsari-border text-center space-y-2">
+                        <p class="text-sm font-bold text-merapiText-primary font-display">Belum Ada Ulasan Wisatawan</p>
+                        <p class="text-xs sm:text-sm text-merapiText-secondary max-w-md mx-auto">Ulasan dari wisatawan yang telah menyelesaikan perjalanan akan ditampilkan di sini.</p>
                     </div>
                 @endforelse
             </div>
