@@ -2,6 +2,10 @@
 
 namespace App\Services;
 
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use InvalidArgumentException;
 use RuntimeException;
 use Symfony\Component\Process\ExecutableFinder;
@@ -9,12 +13,23 @@ use Symfony\Component\Process\Process;
 
 class SecurityMaintenanceService
 {
+    private readonly DatabaseBackupRunner $backupRunner;
+
+    public function __construct(?DatabaseBackupRunner $backupRunner = null)
+    {
+        $this->backupRunner = $backupRunner ?? new DatabaseBackupRunner();
+    }
+
     /**
      * Direktori privat penyimpanan file backup database (tidak pernah di public/).
      */
     public function getBackupDirectory(): string
     {
-        return storage_path('app' . DIRECTORY_SEPARATOR . 'private' . DIRECTORY_SEPARATOR . 'backups');
+        $path = Storage::disk('local')->path('backups');
+
+        return DIRECTORY_SEPARATOR === '\\'
+            ? str_replace('/', '\\', $path)
+            : str_replace('\\', '/', $path);
     }
 
     /**
@@ -36,6 +51,7 @@ class SecurityMaintenanceService
             'port' => (string) ($config['port'] ?? '3306'),
             'is_supported' => $isSupported,
             'mysqldump_path' => $this->detectMysqldumpPath(),
+            'mysql_path' => $this->detectMysqlPath(),
             'storage_path_display' => 'storage/app/private/backups/',
         ];
     }
@@ -45,18 +61,34 @@ class SecurityMaintenanceService
      */
     public function detectMysqldumpPath(): ?string
     {
-        $finder = new ExecutableFinder();
-        $found = $finder->find('mysqldump');
-        if ($found && is_file($found)) {
-            return $found;
-        }
-
-        $fallbacks = [
+        return $this->detectBinaryPath('mysqldump', [
             'C:\\xampp\\mysql\\bin\\mysqldump.exe',
             'D:\\xampp\\mysql\\bin\\mysqldump.exe',
             '/usr/bin/mysqldump',
             '/usr/local/bin/mysqldump',
-        ];
+        ]);
+    }
+
+    /**
+     * Deteksi otomatis lokasi binary mysql client untuk proses restore melalui PATH dan fallback XAMPP.
+     */
+    public function detectMysqlPath(): ?string
+    {
+        return $this->detectBinaryPath('mysql', [
+            'C:\\xampp\\mysql\\bin\\mysql.exe',
+            'D:\\xampp\\mysql\\bin\\mysql.exe',
+            '/usr/bin/mysql',
+            '/usr/local/bin/mysql',
+        ]);
+    }
+
+    private function detectBinaryPath(string $binaryName, array $fallbacks): ?string
+    {
+        $finder = new ExecutableFinder();
+        $found = $finder->find($binaryName);
+        if ($found && is_file($found)) {
+            return $found;
+        }
 
         foreach ($fallbacks as $candidate) {
             if (is_file($candidate)) {
@@ -68,15 +100,20 @@ class SecurityMaintenanceService
     }
 
     /**
-     * Membuat backup seluruh database MySQL/MariaDB menggunakan mysqldump via Symfony Process.
-     * Password database dikirim lewat MYSQL_PWD environment proses (bukan argumen CLI).
+     * Membuat backup seluruh database MySQL/MariaDB menggunakan mysqldump via DatabaseBackupRunner.
      *
      * @return array{filename: string, path: string, size_bytes: int, size_human: string, created_at: string}
      */
-    public function createDatabaseBackup(): array
+    public function createDatabaseBackup(string $prefix = 'backup'): array
     {
-        $connectionName = (string) config('database.default');
-        $config = (array) config("database.connections.{$connectionName}", []);
+        if (\function_exists('set_time_limit')) {
+            @set_time_limit(360);
+        }
+
+        $connectionName = (string) config('database.default', 'mysql');
+        $config = $connectionName === 'mysql'
+            ? (array) config('database.connections.mysql', [])
+            : (array) config("database.connections.{$connectionName}", []);
         $driver = strtolower((string) ($config['driver'] ?? ''));
 
         if (!in_array($driver, ['mysql', 'mariadb'], true)) {
@@ -86,8 +123,6 @@ class SecurityMaintenanceService
         $database = (string) ($config['database'] ?? '');
         $username = (string) ($config['username'] ?? '');
         $password = (string) ($config['password'] ?? '');
-        $host = (string) ($config['host'] ?? '127.0.0.1');
-        $port = (string) ($config['port'] ?? '3306');
 
         if ($database === '' || $username === '') {
             throw new RuntimeException('Konfigurasi nama database atau username database tidak lengkap.');
@@ -95,64 +130,173 @@ class SecurityMaintenanceService
 
         $binary = $this->detectMysqldumpPath();
         if ($binary === null) {
-            throw new RuntimeException('Binary mysqldump tidak ditemukan di PATH maupun di C:\\xampp\\mysql\\bin\\mysqldump.exe.');
+            throw new RuntimeException('mysqldump tidak ditemukan di PATH maupun di C:\\xampp\\mysql\\bin\\mysqldump.exe.');
         }
 
         $backupDir = $this->getBackupDirectory();
-        if (!is_dir($backupDir) && !mkdir($backupDir, 0750, true) && !is_dir($backupDir)) {
-            throw new RuntimeException('Gagal membuat direktori penyimpanan backup privat.');
+        if (!is_dir($backupDir) && !@mkdir($backupDir, 0750, true) && !is_dir($backupDir)) {
+            throw new RuntimeException('Folder backup tidak dapat ditulis.');
+        }
+        if (!is_writable($backupDir)) {
+            throw new RuntimeException('Folder backup tidak dapat ditulis.');
         }
 
-        $filename = $this->generateUniqueBackupFilename($backupDir);
+        $filename = $this->generateUniqueBackupFilename($backupDir, $database, $prefix);
         $finalPath = $backupDir . DIRECTORY_SEPARATOR . $filename;
         $tempPath = $backupDir . DIRECTORY_SEPARATOR . '.tmp_' . bin2hex(random_bytes(8)) . '.sql';
 
-        $command = [
-            $binary,
-            '--host=' . $host,
-            '--port=' . $port,
-            '--user=' . $username,
-            '--single-transaction',
-            '--routines',
-            '--triggers',
-            '--default-character-set=utf8mb4',
-            '--result-file=' . $tempPath,
-            $database,
-        ];
-
-        $env = $password !== '' ? ['MYSQL_PWD' => $password] : null;
-        $process = new Process($command, base_path(), $env, null, 180);
-
         try {
-            $process->run();
-
-            if (!$process->isSuccessful()) {
-                $error = $this->sanitizeSensitiveText(trim($process->getErrorOutput() ?: $process->getOutput()), $password);
-                throw new RuntimeException('Proses mysqldump gagal dijalankan: ' . ($error !== '' ? $error : 'kode keluar ' . $process->getExitCode()));
-            }
+            $this->backupRunner->dump($config, $binary, $tempPath);
 
             if (!is_file($tempPath) || filesize($tempPath) === 0) {
                 throw new RuntimeException('File hasil backup kosong atau tidak berhasil ditulis.');
             }
 
-            if (!rename($tempPath, $finalPath)) {
-                throw new RuntimeException('Gagal memindahkan file backup ke direktori akhir.');
+            if (!@rename($tempPath, $finalPath)) {
+                throw new RuntimeException('Folder backup tidak dapat ditulis: gagal memindahkan file backup ke direktori akhir.');
             }
         } catch (\Throwable $e) {
+            throw new RuntimeException($this->sanitizeSensitiveText($e->getMessage(), $password), 0, $e);
+        } finally {
             if (is_file($tempPath)) {
                 @unlink($tempPath);
             }
-            throw new RuntimeException($this->sanitizeSensitiveText($e->getMessage(), $password), 0, $e);
         }
 
         $sizeBytes = (int) filesize($finalPath);
+        $mtime = (int) filemtime($finalPath);
 
         return [
             'filename' => $filename,
             'path' => $finalPath,
             'size_bytes' => $sizeBytes,
             'size_human' => $this->formatBytes($sizeBytes),
-            'created_at' => date('d M Y, H:i:s', (int) filemtime($finalPath)),
+            'created_at' => $this->formatJakartaDateTime($mtime),
+        ];
+    }
+
+    /**
+     * Memetakan error teknis backup menjadi pesan pendek yang ramah dan bebas kredensial untuk admin.
+     */
+    public function resolveFriendlyBackupError(\Throwable $e): string
+    {
+        $message = strtolower($e->getMessage());
+
+        if (
+            str_contains($message, 'mysqldump tidak ditemukan')
+            || str_contains($message, 'binary mysqldump tidak ditemukan')
+            || str_contains($message, 'not recognized as an internal or external command')
+        ) {
+            return 'Backup belum berhasil dibuat: mysqldump tidak ditemukan.';
+        }
+
+        if (
+            str_contains($message, 'folder backup tidak dapat ditulis')
+            || str_contains($message, 'direktori penyimpanan backup')
+            || str_contains($message, 'permission denied')
+            || str_contains($message, 'is not writable')
+        ) {
+            return 'Backup belum berhasil dibuat: Folder backup tidak dapat ditulis.';
+        }
+
+        if (
+            $e instanceof \Symfony\Component\Process\Exception\ProcessTimedOutException
+            || $e->getPrevious() instanceof \Symfony\Component\Process\Exception\ProcessTimedOutException
+            || str_contains($message, 'melebihi batas waktu')
+            || str_contains($message, 'exceeded the timeout')
+            || str_contains($message, 'timed out')
+        ) {
+            return 'Backup belum berhasil dibuat: Proses backup melebihi batas waktu.';
+        }
+
+        if (
+            str_contains($message, 'tidak dapat terhubung ke database')
+            || str_contains($message, "can't connect")
+            || str_contains($message, "can't create tcp/ip socket")
+            || str_contains($message, 'connection refused')
+            || str_contains($message, 'unknown mysql server host')
+            || str_contains($message, 'access denied for user')
+            || str_contains($message, 'got error: 2002')
+            || str_contains($message, 'got error: 2003')
+            || str_contains($message, 'got error: 2004')
+            || str_contains($message, 'got error: 1045')
+        ) {
+            return 'Backup belum berhasil dibuat: Tidak dapat terhubung ke database.';
+        }
+
+        return 'Backup belum berhasil dibuat. Silakan coba lagi.';
+    }
+
+    /**
+     * Memulihkan database dari file backup SQL di folder private/backups/.
+     * Selalu membuat backup pengaman pre-restore_{...}.sql sebelum menjalankan restore,
+     * serta mengaktifkan mode pemeliharaan selama proses berlangsung.
+     *
+     * @return array{restored_filename: string, safety_backup: array<string, mixed>}
+     */
+    public function restoreDatabaseBackup(string $filename): array
+    {
+        $path = $this->resolveBackupPath($filename);
+        if (!is_readable($path) || filesize($path) === 0) {
+            throw new RuntimeException('File backup tidak dapat dibaca atau kosong.');
+        }
+
+        $connectionName = (string) config('database.default');
+        $config = (array) config("database.connections.{$connectionName}", []);
+        $driver = strtolower((string) ($config['driver'] ?? ''));
+
+        if (!in_array($driver, ['mysql', 'mariadb'], true)) {
+            throw new RuntimeException("Restore database hanya mendukung koneksi MySQL atau MariaDB (saat ini: {$driver}).");
+        }
+
+        $database = (string) ($config['database'] ?? '');
+        $username = (string) ($config['username'] ?? '');
+        $password = (string) ($config['password'] ?? '');
+
+        if ($database === '' || $username === '') {
+            throw new RuntimeException('Konfigurasi nama database atau username database tidak lengkap.');
+        }
+
+        $mysqlBinary = $this->detectMysqlPath();
+        if ($mysqlBinary === null) {
+            throw new RuntimeException('Binary mysql client tidak ditemukan di PATH maupun di C:\\xampp\\mysql\\bin\\mysql.exe.');
+        }
+
+        // 1. Wajib membuat backup pengaman terlebih dahulu sebelum mengubah database aktif
+        $safetyBackup = $this->createDatabaseBackup('pre-restore');
+
+        // 2. Aktifkan mode pemeliharaan selama restore dan matikan kembali di blok finally
+        $enteredMaintenance = false;
+        if (!app()->isDownForMaintenance()) {
+            try {
+                Artisan::call('down');
+                $enteredMaintenance = true;
+            } catch (\Throwable $e) {
+                Log::warning('Gagal mengaktifkan mode pemeliharaan sebelum restore.', [
+                    'error' => $this->sanitizeSensitiveText($e->getMessage(), $password),
+                ]);
+            }
+        }
+
+        try {
+            $this->backupRunner->restore($config, $mysqlBinary, $path);
+        } catch (\Throwable $e) {
+            throw new RuntimeException($this->sanitizeSensitiveText($e->getMessage(), $password), 0, $e);
+        } finally {
+            if ($enteredMaintenance) {
+                try {
+                    Artisan::call('up');
+                } catch (\Throwable $upException) {
+                    Log::error('Gagal mematikan mode pemeliharaan setelah restore.', [
+                        'error' => $this->sanitizeSensitiveText($upException->getMessage(), $password),
+                    ]);
+                }
+            }
+        }
+
+        return [
+            'restored_filename' => $filename,
+            'safety_backup' => $safetyBackup,
         ];
     }
 
@@ -177,7 +321,7 @@ class SecurityMaintenanceService
             }
 
             $filename = basename($filePath);
-            if (!preg_match('/^[A-Za-z0-9._-]+\.sql$/', $filename) || str_starts_with($filename, '.tmp_')) {
+            if (!preg_match('/^[A-Za-z0-9_\-]+\.sql$/', $filename) || str_starts_with($filename, '.tmp_')) {
                 continue;
             }
 
@@ -189,18 +333,17 @@ class SecurityMaintenanceService
                 'size_bytes' => $sizeBytes,
                 'size_human' => $this->formatBytes($sizeBytes),
                 'timestamp' => $mtime,
-                'created_at_formatted' => date('d M Y, H:i:s', $mtime),
-                'storage_location' => 'storage/app/private/backups/' . $filename,
+                'created_at_formatted' => $this->formatJakartaDateTime($mtime),
             ];
         }
 
-        usort($items, static fn (array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
+        usort($items, static fn (array $a, array $b): int => ($b['timestamp'] <=> $a['timestamp']) ?: strcmp($b['filename'], $a['filename']));
 
         return $items;
     }
 
     /**
-     * Validasi nama file backup menggunakan basename + realpath agar aman dari path traversal.
+     * Validasi nama file backup menggunakan regex ketat ^[A-Za-z0-9_\-]+\.sql$ + basename + realpath.
      */
     public function resolveBackupPath(string $filename): string
     {
@@ -210,7 +353,7 @@ class SecurityMaintenanceService
             $filename === '' ||
             $safeName !== $filename ||
             str_contains($safeName, '..') ||
-            !preg_match('/^[A-Za-z0-9_-][A-Za-z0-9._-]*\.sql$/', $safeName)
+            !preg_match('/^[A-Za-z0-9_\-]+\.sql$/', $safeName)
         ) {
             throw new InvalidArgumentException('Nama file backup tidak valid.');
         }
@@ -250,18 +393,38 @@ class SecurityMaintenanceService
         return true;
     }
 
-    private function generateUniqueBackupFilename(string $backupDir): string
+    private function generateUniqueBackupFilename(string $backupDir, string $database, string $prefix = 'backup'): string
     {
-        $base = 'backup_wukirsari_' . date('Y-m-d_H-i-s');
-        $candidate = $base . '.sql';
+        $safeDb = preg_replace('/[^A-Za-z0-9_-]+/', '_', $database) ?? 'database';
+        $safeDb = trim($safeDb, '_-');
+        if ($safeDb === '') {
+            $safeDb = 'database';
+        }
+
+        $timestamp = Carbon::now('Asia/Jakarta')->format('Y-m-d_H-i-s');
+        $base = "{$prefix}_{$safeDb}_{$timestamp}";
+        $candidate = "{$base}.sql";
         $counter = 2;
 
         while (file_exists($backupDir . DIRECTORY_SEPARATOR . $candidate)) {
-            $candidate = $base . '_' . $counter . '.sql';
+            $candidate = "{$base}_{$counter}.sql";
             $counter++;
         }
 
         return $candidate;
+    }
+
+    private function formatJakartaDateTime(int $timestamp): string
+    {
+        $months = [
+            1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr',
+            5 => 'Mei', 6 => 'Jun', 7 => 'Jul', 8 => 'Agu',
+            9 => 'Sep', 10 => 'Okt', 11 => 'Nov', 12 => 'Des',
+        ];
+        $dt = Carbon::createFromTimestamp($timestamp, 'Asia/Jakarta');
+        $monthLabel = $months[(int) $dt->format('n')] ?? $dt->format('M');
+
+        return $dt->format('d') . ' ' . $monthLabel . ' ' . $dt->format('Y, H:i') . ' WIB';
     }
 
     private function sanitizeSensitiveText(string $text, string $dbPassword): string

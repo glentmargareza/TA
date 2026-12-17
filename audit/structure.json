@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T16:43:34.905Z",
+  "generatedAt": "2026-12-15T05:21:27.745Z",
   "results": [
     {
       "prefix": "01-home",
@@ -548,18 +548,14 @@
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
-        "primaryMainInitialCount": 1,
+        "primaryMainInitialCount": 0,
         "primaryMainTotalCount": 2,
         "primaryNavCount": 1,
-        "primaryMainInitial": [
-          {
-            "selector": "#submit",
-            "text": "Lanjut ke Pembayaran"
-          }
-        ],
+        "primaryMainInitial": [],
         "maxWidths": [
           "1280px",
-          "768px"
+          "768px",
+          "1296px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 3,
@@ -683,8 +679,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-14 title=\"Jadwal Tanggal: Senin, 14 Desember 2026\" sessions=4 sum=\"Senin, 14 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-14\"]"
+          "reason": "date=2026-12-16 title=\"Jadwal Tanggal: Rabu, 16 Desember 2026\" sessions=4 sum=\"Rabu, 16 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-16\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -721,7 +717,8 @@
         ],
         "maxWidths": [
           "1280px",
-          "768px"
+          "768px",
+          "1296px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 3,
@@ -845,8 +842,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-14 title=\"Jadwal Tanggal: Senin, 14 Desember 2026\" sessions=4 sum=\"Senin, 14 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-14\"]"
+          "reason": "date=2026-12-16 title=\"Jadwal Tanggal: Rabu, 16 Desember 2026\" sessions=4 sum=\"Rabu, 16 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-16\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -3263,13 +3260,17 @@
       "url": "/admin/scanner",
       "viewport": "desktop",
       "structure": {
-        "maxCardDepth": 1,
+        "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
-        "primaryMainInitialCount": 1,
-        "primaryMainTotalCount": 1,
+        "primaryMainInitialCount": 2,
+        "primaryMainTotalCount": 2,
         "primaryNavCount": 1,
         "primaryMainInitial": [
+          {
+            "selector": "#btnStartScan",
+            "text": "Mulai Kamera Scanner"
+          },
           {
             "selector": "#btnManualSubmit",
             "text": "Periksa Data E-Tiket"
@@ -3279,7 +3280,7 @@
           "384px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 7,
+        "btnVariantCount": 6,
         "btnVariants": [
           {
             "key": "44px|12px|12px|600",
@@ -3292,12 +3293,19 @@
           },
           {
             "key": "36px|12px|14px|600",
-            "count": 3,
+            "count": 2,
             "types": [
-              "a",
-              "button"
+              "a"
             ],
             "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "44px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnStartScan"
           },
           {
             "key": "36px|12px|12px|400",
@@ -3308,28 +3316,12 @@
             "sample": "a.flex.items-center"
           },
           {
-            "key": "36px|12px|12px|700",
+            "key": "40px|8px|14px|600",
             "count": 1,
             "types": [
               "button"
             ],
-            "sample": "button.inline-flex.items-center"
-          },
-          {
-            "key": "24px|0px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.w-10.h-10"
-          },
-          {
-            "key": "44px|12px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnManualSubmit"
+            "sample": "button.btn-icon.w-10"
           },
           {
             "key": "36px|8px|14px|600",
@@ -3344,6 +3336,22 @@
         "chipTabVariants": [],
         "rareBtnVariants": [
           {
+            "key": "36px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "44px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnStartScan"
+          },
+          {
             "key": "36px|12px|12px|400",
             "count": 1,
             "types": [
@@ -3352,28 +3360,12 @@
             "sample": "a.flex.items-center"
           },
           {
-            "key": "36px|12px|12px|700",
+            "key": "40px|8px|14px|600",
             "count": 1,
             "types": [
               "button"
             ],
-            "sample": "button.inline-flex.items-center"
-          },
-          {
-            "key": "24px|0px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.w-10.h-10"
-          },
-          {
-            "key": "44px|12px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnManualSubmit"
+            "sample": "button.btn-icon.w-10"
           },
           {
             "key": "36px|8px|14px|600",
@@ -6344,7 +6336,8 @@
         ],
         "maxWidths": [
           "1280px",
-          "768px"
+          "768px",
+          "351px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 6,
@@ -6499,8 +6492,10 @@
         "adminTableClipCount": 0,
         "englishUiFindings": [],
         "englishUiCount": 0,
-        "stickyOverlaps": [],
-        "stickyCount": 0
+        "stickyOverlaps": [
+          "Pusat Bantuan"
+        ],
+        "stickyCount": 1
       },
       "functional": [
         {
@@ -6518,8 +6513,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-14 title=\"Jadwal Tanggal: Senin, 14 Desember 2026\" sessions=4 sum=\"Senin, 14 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-14\"]"
+          "reason": "date=2026-12-16 title=\"Jadwal Tanggal: Rabu, 16 Desember 2026\" sessions=4 sum=\"Rabu, 16 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-16\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -6556,7 +6551,8 @@
         ],
         "maxWidths": [
           "1280px",
-          "768px"
+          "768px",
+          "351px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 6,
@@ -6687,28 +6683,35 @@
         "nominalWrapsCount": 0,
         "overlaps": [
           {
-            "a": "p.text-[13px].text-merapiText-secondary",
-            "aText": "Belum termasuk biaya laya",
+            "a": "span.text-[14px].font-normal",
+            "aText": "Total Biaya Reservasi",
             "b": "span.block.text-xs",
             "bText": "TOTAL TAGIHAN",
-            "area": 994
+            "area": 1057
+          },
+          {
+            "a": "#vTotal",
+            "aText": "Rp 1.100.000",
+            "b": "a.px-5.py-3",
+            "bText": "Rincian Pembayaran",
+            "area": 1067
           },
           {
             "a": "p.text-[13px].text-merapiText-secondary",
             "aText": "Belum termasuk biaya laya",
             "b": "#mTotal",
             "bText": "Rp 1.100.000",
-            "area": 2097
+            "area": 1815
           },
           {
             "a": "p.text-[13px].text-merapiText-secondary",
             "aText": "Belum termasuk biaya laya",
             "b": "a.px-5.py-3",
             "bText": "Rincian Pembayaran",
-            "area": 5201
+            "area": 2946
           }
         ],
-        "overlapsCount": 3,
+        "overlapsCount": 4,
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
@@ -6725,8 +6728,10 @@
         "adminTableClipCount": 0,
         "englishUiFindings": [],
         "englishUiCount": 0,
-        "stickyOverlaps": [],
-        "stickyCount": 0
+        "stickyOverlaps": [
+          "Pusat Bantuan"
+        ],
+        "stickyCount": 1
       },
       "functional": [
         {
@@ -6744,8 +6749,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-14 title=\"Jadwal Tanggal: Senin, 14 Desember 2026\" sessions=4 sum=\"Senin, 14 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-14\"]"
+          "reason": "date=2026-12-16 title=\"Jadwal Tanggal: Rabu, 16 Desember 2026\" sessions=4 sum=\"Rabu, 16 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-16\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -9043,13 +9048,22 @@
       "url": "/admin/scanner",
       "viewport": "mobile",
       "structure": {
-        "maxCardDepth": 1,
+        "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
-        "primaryMainInitialCount": 0,
-        "primaryMainTotalCount": 1,
-        "primaryNavCount": 1,
-        "primaryMainInitial": [],
+        "primaryMainInitialCount": 2,
+        "primaryMainTotalCount": 2,
+        "primaryNavCount": 0,
+        "primaryMainInitial": [
+          {
+            "selector": "#btnStartScan",
+            "text": "Mulai Kamera Scanner"
+          },
+          {
+            "selector": "#btnManualSubmit",
+            "text": "Periksa Data E-Tiket"
+          }
+        ],
         "maxWidths": [
           "384px"
         ],
@@ -9058,12 +9072,11 @@
         "btnVariants": [
           {
             "key": "44px|12px|14px|600",
-            "count": 4,
+            "count": 2,
             "types": [
-              "a",
               "button"
             ],
-            "sample": "a.btn-sm.inline-flex"
+            "sample": "#btnStartScan"
           },
           {
             "key": "40px|12px|14px|600",
@@ -9074,20 +9087,20 @@
             "sample": "#adminMenuOpen"
           },
           {
-            "key": "52px|12px|12px|700",
+            "key": "44px|12px|12px|700",
             "count": 1,
             "types": [
-              "button"
+              "a"
             ],
-            "sample": "button.inline-flex.items-center"
+            "sample": "a.btn-sm.shrink-0"
           },
           {
-            "key": "40px|0px|16px|400",
+            "key": "40px|8px|14px|600",
             "count": 1,
             "types": [
               "button"
             ],
-            "sample": "button.w-10.h-10"
+            "sample": "button.btn-icon.w-10"
           },
           {
             "key": "44px|8px|14px|600",
@@ -9102,6 +9115,14 @@
         "chipTabVariants": [],
         "rareBtnVariants": [
           {
+            "key": "44px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnStartScan"
+          },
+          {
             "key": "40px|12px|14px|600",
             "count": 1,
             "types": [
@@ -9110,20 +9131,20 @@
             "sample": "#adminMenuOpen"
           },
           {
-            "key": "52px|12px|12px|700",
+            "key": "44px|12px|12px|700",
             "count": 1,
             "types": [
-              "button"
+              "a"
             ],
-            "sample": "button.inline-flex.items-center"
+            "sample": "a.btn-sm.shrink-0"
           },
           {
-            "key": "40px|0px|16px|400",
+            "key": "40px|8px|14px|600",
             "count": 1,
             "types": [
               "button"
             ],
-            "sample": "button.w-10.h-10"
+            "sample": "button.btn-icon.w-10"
           },
           {
             "key": "44px|8px|14px|600",
@@ -9138,8 +9159,8 @@
           "12px",
           "pill/full",
           "24px",
-          "8px",
-          "16px"
+          "16px",
+          "8px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
@@ -9154,22 +9175,17 @@
         "orphanGridsCount": 0,
         "headingSizes": {
           "h1": [
-            "24px"
+            "20px"
           ],
           "h2": [
-            "16px"
+            "14px"
           ],
           "h3": [
             "14px",
             "16px"
           ]
         },
-        "stickyLarge": [
-          {
-            "selector": "header.bg-white.border-b",
-            "heightPct": 22
-          }
-        ],
+        "stickyLarge": [],
         "headingDuplicates": [],
         "headingDuplicatesCount": 0,
         "labelValueDuplicates": [],
@@ -9195,10 +9211,10 @@
         "englishUiFindings": [],
         "englishUiCount": 0,
         "stickyOverlaps": [],
-        "stickyCount": 1
+        "stickyCount": 0
       },
       "functional": [],
-      "h1Mismatch": false
+      "h1Mismatch": true
     },
     {
       "prefix": "22-admin-ticket-scan",
@@ -11614,18 +11630,14 @@
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
-        "primaryMainInitialCount": 1,
+        "primaryMainInitialCount": 0,
         "primaryMainTotalCount": 2,
         "primaryNavCount": 1,
-        "primaryMainInitial": [
-          {
-            "selector": "#submit",
-            "text": "Lanjut ke Pembayaran"
-          }
-        ],
+        "primaryMainInitial": [],
         "maxWidths": [
           "1280px",
-          "768px"
+          "768px",
+          "1728px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 3,
@@ -11749,8 +11761,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-14 title=\"Jadwal Tanggal: Senin, 14 Desember 2026\" sessions=4 sum=\"Senin, 14 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-14\"]"
+          "reason": "date=2026-12-16 title=\"Jadwal Tanggal: Rabu, 16 Desember 2026\" sessions=4 sum=\"Rabu, 16 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-16\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -11787,7 +11799,8 @@
         ],
         "maxWidths": [
           "1280px",
-          "768px"
+          "768px",
+          "1728px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 3,
@@ -11911,8 +11924,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-14 title=\"Jadwal Tanggal: Senin, 14 Desember 2026\" sessions=4 sum=\"Senin, 14 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-14\"]"
+          "reason": "date=2026-12-16 title=\"Jadwal Tanggal: Rabu, 16 Desember 2026\" sessions=4 sum=\"Rabu, 16 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-16\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -14331,13 +14344,17 @@
       "url": "/admin/scanner",
       "viewport": "wide",
       "structure": {
-        "maxCardDepth": 1,
+        "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
-        "primaryMainInitialCount": 1,
-        "primaryMainTotalCount": 1,
+        "primaryMainInitialCount": 2,
+        "primaryMainTotalCount": 2,
         "primaryNavCount": 1,
         "primaryMainInitial": [
+          {
+            "selector": "#btnStartScan",
+            "text": "Mulai Kamera Scanner"
+          },
           {
             "selector": "#btnManualSubmit",
             "text": "Periksa Data E-Tiket"
@@ -14347,7 +14364,7 @@
           "384px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 7,
+        "btnVariantCount": 6,
         "btnVariants": [
           {
             "key": "44px|12px|12px|600",
@@ -14360,12 +14377,19 @@
           },
           {
             "key": "36px|12px|14px|600",
-            "count": 3,
+            "count": 2,
             "types": [
-              "a",
-              "button"
+              "a"
             ],
             "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "44px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnStartScan"
           },
           {
             "key": "36px|12px|12px|400",
@@ -14376,28 +14400,12 @@
             "sample": "a.flex.items-center"
           },
           {
-            "key": "36px|12px|12px|700",
+            "key": "40px|8px|14px|600",
             "count": 1,
             "types": [
               "button"
             ],
-            "sample": "button.inline-flex.items-center"
-          },
-          {
-            "key": "24px|0px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.w-10.h-10"
-          },
-          {
-            "key": "44px|12px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnManualSubmit"
+            "sample": "button.btn-icon.w-10"
           },
           {
             "key": "36px|8px|14px|600",
@@ -14412,6 +14420,22 @@
         "chipTabVariants": [],
         "rareBtnVariants": [
           {
+            "key": "36px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "44px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnStartScan"
+          },
+          {
             "key": "36px|12px|12px|400",
             "count": 1,
             "types": [
@@ -14420,28 +14444,12 @@
             "sample": "a.flex.items-center"
           },
           {
-            "key": "36px|12px|12px|700",
+            "key": "40px|8px|14px|600",
             "count": 1,
             "types": [
               "button"
             ],
-            "sample": "button.inline-flex.items-center"
-          },
-          {
-            "key": "24px|0px|16px|400",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.w-10.h-10"
-          },
-          {
-            "key": "44px|12px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnManualSubmit"
+            "sample": "button.btn-icon.w-10"
           },
           {
             "key": "36px|8px|14px|600",

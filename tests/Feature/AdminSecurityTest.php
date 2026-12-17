@@ -2,10 +2,16 @@
 
 namespace Tests\Feature;
 
+use App\Models\ActivityLog;
 use App\Models\User;
+use App\Services\DatabaseBackupRunner;
 use App\Services\SecurityMaintenanceService;
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Config;
+use PDO;
+use PHPUnit\Framework\Attributes\Group;
+use RuntimeException;
 use Tests\TestCase;
 
 class AdminSecurityTest extends TestCase
@@ -36,22 +42,25 @@ class AdminSecurityTest extends TestCase
 
         $response = $this->actingAs($customer)->get('/admin/keamanan');
 
-        $response->assertRedirect(route('login'));
-        $response->assertSessionHas('info');
+        $response->assertStatus(403);
     }
 
-    public function test_non_admin_cannot_create_download_or_delete_backup(): void
+    public function test_non_admin_cannot_create_download_restore_or_delete_backup(): void
     {
         $customer = $this->getCustomerUser();
 
         $this->actingAs($customer)->post('/admin/keamanan/backup')
-            ->assertRedirect(route('login'));
+            ->assertStatus(403);
 
         $this->actingAs($customer)->get('/admin/keamanan/backup/sample.sql/download')
-            ->assertRedirect(route('login'));
+            ->assertStatus(403);
+
+        $this->actingAs($customer)->post('/admin/keamanan/backup/sample.sql/restore', [
+            'confirmation' => 'RESTORE',
+        ])->assertStatus(403);
 
         $this->actingAs($customer)->delete('/admin/keamanan/backup/sample.sql')
-            ->assertRedirect(route('login'));
+            ->assertStatus(403);
     }
 
     public function test_admin_can_access_security_management_page_with_all_tabs(): void
@@ -107,17 +116,331 @@ class AdminSecurityTest extends TestCase
         $admin = $this->getAdminUser();
         $service = app(SecurityMaintenanceService::class);
 
-        foreach (['../.env', '..\\..\\.env', 'evil/test.sql', '..sql', 'nonexistent.sql'] as $badName) {
+        foreach (['../.env', '..\\..\\.env', 'evil/test.sql', '..sql', 'a.php', 'a.b.sql', 'nonexistent.sql'] as $badName) {
             try {
                 $service->resolveBackupPath($badName);
-                $this->fail("Expected exception for path traversal candidate: {$badName}");
+                $this->fail("Expected exception for path traversal or invalid extension: {$badName}");
             } catch (\Throwable $e) {
                 $this->assertTrue(true);
             }
         }
 
-        $this->actingAs($admin)->get('/admin/keamanan/backup/..sql/download')->assertStatus(404);
-        $this->actingAs($admin)->delete('/admin/keamanan/backup/..sql')->assertStatus(404);
+        foreach (['..%2F.env', 'a.php', '..sql'] as $badUrlSegment) {
+            $this->actingAs($admin)->get('/admin/keamanan/backup/' . $badUrlSegment . '/download')->assertStatus(404);
+            $this->actingAs($admin)->delete('/admin/keamanan/backup/' . $badUrlSegment)->assertStatus(404);
+            $this->actingAs($admin)->post('/admin/keamanan/backup/' . $badUrlSegment . '/restore', [
+                'confirmation' => 'RESTORE',
+            ])->assertStatus(404);
+        }
+    }
+
+    public function test_fake_runner_backup_lifecycle_filename_format_listing_download_and_delete(): void
+    {
+        $admin = $this->getAdminUser();
+        $createdFiles = [];
+
+        Carbon::setTestNow(Carbon::create(2026, 12, 15, 14, 30, 5, 'Asia/Jakarta'));
+
+        $fakeRunner = new class extends DatabaseBackupRunner {
+            public int $dumpCalls = 0;
+
+            public function dump(array $dbConfig, string $binaryPath, string $outputSqlPath): void
+            {
+                $this->dumpCalls++;
+                file_put_contents($outputSqlPath, "-- Fake SQL Dump #{$this->dumpCalls}\nSELECT 1;\n");
+            }
+        };
+
+        $this->app->instance(DatabaseBackupRunner::class, $fakeRunner);
+        $service = $this->app->make(SecurityMaintenanceService::class);
+        $this->app->instance(SecurityMaintenanceService::class, $service);
+
+        try {
+            $dbName = (string) config('database.connections.' . config('database.default') . '.database', 'database');
+            $safeDb = trim((string) preg_replace('/[^A-Za-z0-9_-]+/', '_', $dbName), '_-') ?: 'database';
+
+            // 1. Buat backup pertama (tidak memanggil mysqldump sungguhan)
+            $res1 = $this->actingAs($admin)->post('/admin/keamanan/backup');
+            $res1->assertRedirect(route('admin.security') . '#backup');
+            $res1->assertSessionHas('success');
+
+            $expected1 = "backup_{$safeDb}_2026-12-15_14-30-05.sql";
+            $createdFiles[] = $expected1;
+            $this->assertSame(1, $fakeRunner->dumpCalls);
+            $this->assertFileExists($service->resolveBackupPath($expected1));
+
+            // 2. Buat backup kedua pada detik yang sama -> harus mendapat akhiran _2
+            $res2 = $this->actingAs($admin)->post('/admin/keamanan/backup');
+            $res2->assertRedirect(route('admin.security') . '#backup');
+            $expected2 = "backup_{$safeDb}_2026-12-15_14-30-05_2.sql";
+            $createdFiles[] = $expected2;
+            $this->assertSame(2, $fakeRunner->dumpCalls);
+            $this->assertFileExists($service->resolveBackupPath($expected2));
+
+            // 3. Daftar muncul di tabel tanpa kolom Lokasi Penyimpanan
+            $page = $this->actingAs($admin)->get('/admin/keamanan');
+            $page->assertStatus(200);
+            $page->assertSee($expected1);
+            $page->assertSee($expected2);
+            $page->assertSee('Status mysql (restore)');
+            $page->assertDontSee('<th class="py-3 px-4">Lokasi Penyimpanan</th>', false);
+
+            // 4. Unduh sebagai attachment
+            $download = $this->actingAs($admin)->get('/admin/keamanan/backup/' . $expected1 . '/download');
+            $download->assertStatus(200);
+            $disposition = (string) $download->headers->get('content-disposition');
+            $this->assertStringContainsString('attachment', $disposition);
+            $this->assertStringContainsString($expected1, $disposition);
+
+            // 5. Hapus file backup
+            $delete = $this->actingAs($admin)->delete('/admin/keamanan/backup/' . $expected2);
+            $delete->assertRedirect(route('admin.security') . '#backup');
+            $delete->assertSessionHas('success');
+            $this->assertFileDoesNotExist($service->getBackupDirectory() . DIRECTORY_SEPARATOR . $expected2);
+
+            // 6. Pastikan log aktivitas tercatat tanpa emoji
+            $recentLogs = ActivityLog::latest('id')->take(4)->get();
+            $this->assertTrue($recentLogs->contains('title', 'Backup Database Berhasil'));
+            $this->assertTrue($recentLogs->contains('title', 'Unduh File Backup Database'));
+            $this->assertTrue($recentLogs->contains('title', 'Hapus File Backup Database'));
+            foreach ($recentLogs as $log) {
+                $this->assertSame(0, preg_match('/\p{Extended_Pictographic}/u', $log->title . ' ' . $log->message));
+            }
+        } finally {
+            Carbon::setTestNow();
+            foreach ($createdFiles as $f) {
+                $p = storage_path('app/private/backups/' . $f);
+                if (is_file($p)) {
+                    @unlink($p);
+                }
+            }
+        }
+    }
+
+    public function test_backup_create_failure_shows_friendly_error_without_leaking_credentials(): void
+    {
+        $admin = $this->getAdminUser();
+
+        $failingRunner = new class extends DatabaseBackupRunner {
+            public function dump(array $dbConfig, string $binaryPath, string $outputSqlPath): void
+            {
+                throw new RuntimeException('mysqldump failed with secret_password_123 and command details');
+            }
+        };
+
+        $this->app->instance(DatabaseBackupRunner::class, $failingRunner);
+        $this->app->instance(SecurityMaintenanceService::class, $this->app->make(SecurityMaintenanceService::class));
+
+        $response = $this->actingAs($admin)->post('/admin/keamanan/backup');
+        $response->assertRedirect(route('admin.security') . '#backup');
+        $response->assertSessionHas('error', 'Backup belum berhasil dibuat. Silakan coba lagi.');
+    }
+
+    public function test_backup_create_failure_distinguishes_common_causes_without_leaking_credentials(): void
+    {
+        $admin = $this->getAdminUser();
+
+        $failingRunner = new class extends DatabaseBackupRunner {
+            public string $message = '';
+
+            public function dump(array $dbConfig, string $binaryPath, string $outputSqlPath): void
+            {
+                throw new RuntimeException($this->message);
+            }
+        };
+
+        $this->app->instance(DatabaseBackupRunner::class, $failingRunner);
+        $this->app->instance(SecurityMaintenanceService::class, new SecurityMaintenanceService($failingRunner));
+
+        $cases = [
+            ['mysqldump tidak ditemukan di server', 'mysqldump tidak ditemukan'],
+            ['Folder backup tidak dapat ditulis: permission denied', 'Folder backup tidak dapat ditulis'],
+            ['Proses backup melebihi batas waktu (300 detik).', 'Proses backup melebihi batas waktu'],
+            ['Got error: 2004: "Can\'t create TCP/IP socket (10106)" when trying to connect with secret_pass_xyz', 'Tidak dapat terhubung ke database'],
+        ];
+
+        foreach ($cases as [$rawError, $expectedFriendly]) {
+            $failingRunner->message = $rawError;
+
+            $response = $this->actingAs($admin)->post('/admin/keamanan/backup');
+            $response->assertRedirect(route('admin.security') . '#backup');
+
+            $flashError = (string) session('error');
+            $this->assertStringContainsString($expectedFriendly, $flashError);
+            $this->assertStringNotContainsString('secret_pass_xyz', $flashError);
+        }
+    }
+
+    #[Group('integration')]
+    public function test_real_mysqldump_runner_backs_up_separate_test_database_with_create_table(): void
+    {
+        $realRunner = new DatabaseBackupRunner();
+        $this->app->instance(DatabaseBackupRunner::class, $realRunner);
+        $service = new SecurityMaintenanceService($realRunner);
+
+        $binary = $service->detectMysqldumpPath();
+        if ($binary === null) {
+            $this->markTestSkipped('Binary mysqldump tidak tersedia di lingkungan ini.');
+        }
+
+        $originalDefault = (string) config('database.default');
+        $mysqlConfig = (array) config('database.connections.mysql', []);
+        $originalDb = (string) ($mysqlConfig['database'] ?? '');
+        $host = trim((string) ($mysqlConfig['host'] ?? '127.0.0.1')) ?: '127.0.0.1';
+        $port = (int) ($mysqlConfig['port'] ?? 3306) ?: 3306;
+        $username = (string) ($mysqlConfig['username'] ?? '');
+        $password = (string) ($mysqlConfig['password'] ?? '');
+
+        if ($username === '') {
+            $this->markTestSkipped('Konfigurasi username MySQL kosong.');
+        }
+
+        $testDb = 'wkr_backup_test_' . bin2hex(random_bytes(4));
+        $createdSqlPath = null;
+        $pdo = null;
+        $hadSystemRoot = array_key_exists('SystemRoot', $_SERVER);
+        $originalSystemRoot = $_SERVER['SystemRoot'] ?? null;
+        $hadUpperSystemRoot = array_key_exists('SYSTEMROOT', $_SERVER);
+        $originalUpperSystemRoot = $_SERVER['SYSTEMROOT'] ?? null;
+
+        try {
+            try {
+                $pdo = new PDO(
+                    "mysql:host={$host};port={$port};charset=utf8mb4",
+                    $username,
+                    $password,
+                    [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+                );
+                $pdo->exec("CREATE DATABASE `{$testDb}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+                $pdo->exec("CREATE TABLE `{$testDb}`.`backup_integration_probe` (`id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, `label` VARCHAR(64) NOT NULL)");
+            } catch (\Throwable $e) {
+                $this->markTestSkipped('Database tes terpisah tidak dapat dibuat di lingkungan ini: ' . $e->getMessage());
+            }
+
+            Config::set('database.default', 'mysql');
+            Config::set('database.connections.mysql.database', $testDb);
+
+            // Simulasikan kondisi web SAPI Windows (variables_order=GPCS tanpa SystemRoot di $_SERVER)
+            unset($_SERVER['SystemRoot'], $_SERVER['SYSTEMROOT']);
+
+            $result = $service->createDatabaseBackup();
+            $createdSqlPath = $result['path'];
+
+            $this->assertNotSame($originalDb, $testDb);
+            $this->assertStringContainsString("backup_{$testDb}_", $result['filename']);
+            $this->assertFileExists($createdSqlPath);
+            $this->assertGreaterThan(0, filesize($createdSqlPath));
+
+            $sqlContent = (string) file_get_contents($createdSqlPath);
+            $this->assertStringContainsString('CREATE TABLE', $sqlContent);
+            $this->assertStringContainsString('backup_integration_probe', $sqlContent);
+        } finally {
+            if ($hadSystemRoot) {
+                $_SERVER['SystemRoot'] = $originalSystemRoot;
+            } else {
+                unset($_SERVER['SystemRoot']);
+            }
+            if ($hadUpperSystemRoot) {
+                $_SERVER['SYSTEMROOT'] = $originalUpperSystemRoot;
+            } else {
+                unset($_SERVER['SYSTEMROOT']);
+            }
+
+            Config::set('database.default', $originalDefault);
+            Config::set('database.connections.mysql.database', $originalDb);
+
+            if ($createdSqlPath !== null && is_file($createdSqlPath)) {
+                @unlink($createdSqlPath);
+            }
+            if ($pdo !== null) {
+                try {
+                    $pdo->exec("DROP DATABASE IF EXISTS `{$testDb}`");
+                } catch (\Throwable) {
+                }
+            }
+        }
+    }
+
+    public function test_restore_creates_pre_restore_safety_backup_before_running_mysql_client(): void
+    {
+        $admin = $this->getAdminUser();
+        $cleanupPaths = [];
+
+        Carbon::setTestNow(Carbon::create(2026, 12, 15, 15, 0, 0, 'Asia/Jakarta'));
+
+        $fakeRunner = new class extends DatabaseBackupRunner {
+            public array $callOrder = [];
+            public ?string $safetyPath = null;
+            public ?string $restoredFromPath = null;
+            public bool $safetyExistedBeforeRestore = false;
+
+            public function dump(array $dbConfig, string $binaryPath, string $outputSqlPath): void
+            {
+                $this->callOrder[] = 'dump';
+                $this->safetyPath = $outputSqlPath;
+                file_put_contents($outputSqlPath, "-- Pre-restore safety backup\nSELECT 1;\n");
+            }
+
+            public function restore(array $dbConfig, string $binaryPath, string $inputSqlPath): void
+            {
+                $this->callOrder[] = 'restore';
+                $this->restoredFromPath = $inputSqlPath;
+                $dir = dirname($inputSqlPath);
+                $preRestores = glob($dir . DIRECTORY_SEPARATOR . 'pre-restore_*.sql') ?: [];
+                $this->safetyExistedBeforeRestore = count($preRestores) > 0 && filesize($preRestores[0]) > 0;
+            }
+        };
+
+        $this->app->instance(DatabaseBackupRunner::class, $fakeRunner);
+        $service = $this->app->make(SecurityMaintenanceService::class);
+        $this->app->instance(SecurityMaintenanceService::class, $service);
+
+        try {
+            $backupDir = $service->getBackupDirectory();
+            if (!is_dir($backupDir)) {
+                mkdir($backupDir, 0750, true);
+            }
+
+            $targetFilename = 'backup_test_restore_2026-12-15_14-00-00.sql';
+            $targetPath = $backupDir . DIRECTORY_SEPARATOR . $targetFilename;
+            file_put_contents($targetPath, "-- Source backup for restore test\nSELECT 1;\n");
+            $cleanupPaths[] = $targetPath;
+
+            // 1. Tanpa kata RESTORE yang tepat -> ditolak, layanan tidak dijalankan
+            $invalidConfirm = $this->actingAs($admin)->post('/admin/keamanan/backup/' . $targetFilename . '/restore', [
+                'confirmation' => 'restore',
+            ]);
+            $invalidConfirm->assertRedirect(route('admin.security') . '#backup');
+            $invalidConfirm->assertSessionHas('error');
+            $this->assertSame([], $fakeRunner->callOrder);
+
+            // 2. Dengan kata RESTORE -> pre-restore backup dibuat dulu, lalu restore dipanggil
+            $restoreResponse = $this->actingAs($admin)->post('/admin/keamanan/backup/' . $targetFilename . '/restore', [
+                'confirmation' => 'RESTORE',
+            ]);
+            $restoreResponse->assertRedirect(route('admin.security') . '#backup');
+            $restoreResponse->assertSessionHas('success');
+
+            $this->assertSame(['dump', 'restore'], $fakeRunner->callOrder);
+            $this->assertTrue($fakeRunner->safetyExistedBeforeRestore);
+            $this->assertSame(realpath($targetPath), realpath((string) $fakeRunner->restoredFromPath));
+
+            $preFiles = glob($backupDir . DIRECTORY_SEPARATOR . 'pre-restore_*.sql') ?: [];
+            $this->assertNotEmpty($preFiles);
+            foreach ($preFiles as $pf) {
+                $cleanupPaths[] = $pf;
+            }
+
+            $this->assertFalse(app()->isDownForMaintenance());
+            $this->assertTrue(ActivityLog::latest('id')->where('title', 'Restore Database Berhasil')->exists());
+        } finally {
+            Carbon::setTestNow();
+            foreach ($cleanupPaths as $p) {
+                if (is_file($p)) {
+                    @unlink($p);
+                }
+            }
+        }
     }
 
     public function test_admin_can_create_download_and_delete_database_backup_in_private_storage(): void
@@ -165,7 +488,7 @@ class AdminSecurityTest extends TestCase
         $customer = $this->getCustomerUser();
 
         $this->actingAs($customer)->post('/admin/keamanan/audit')
-            ->assertRedirect(route('login'));
+            ->assertStatus(403);
     }
 
     public function test_composer_audit_json_parser_handles_clean_vulnerable_and_error_outputs(): void
@@ -396,7 +719,7 @@ class AdminSecurityTest extends TestCase
         $customer = $this->getCustomerUser();
 
         $this->actingAs($customer)->post('/admin/keamanan/headers/check')
-            ->assertRedirect(route('login'));
+            ->assertStatus(403);
     }
 
     public function test_security_headers_inspection_is_read_only_and_reports_accurate_status(): void

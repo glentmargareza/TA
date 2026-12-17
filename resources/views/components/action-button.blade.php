@@ -67,6 +67,16 @@
             'classes' => 'bg-teal-50 border-teal-300 text-teal-800 hover:bg-teal-100 hover:border-teal-400 hover:text-teal-950',
             'defaultTitle' => 'Terima Pembayaran Kasir',
         ],
+        'download' => [
+            'icon' => 'download',
+            'classes' => 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100 hover:border-emerald-300 hover:text-emerald-900',
+            'defaultTitle' => 'Simpan ke perangkat',
+        ],
+        'restore' => [
+            'icon' => 'restore',
+            'classes' => 'bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100 hover:border-amber-300 hover:text-amber-950',
+            'defaultTitle' => 'Restore database',
+        ],
     ];
 
     $config = $configs[$type] ?? $configs['view'];

@@ -198,15 +198,16 @@ class ActivityLog extends Model
     /**
      * Catat riwayat aktivitas admin
      */
-    public static function logAdmin(string $title, string $message, string $iconType = 'admin', ?string $link = null, ?array $metadata = null): self
+    public static function logAdmin(string $title, string $message, string $iconType = 'admin', ?string $link = null, ?array $metadata = null, bool $appendIcon = true): self
     {
         $admin = Auth::user();
         $adminName = $admin ? $admin->name : 'Admin Loket';
+        $finalTitle = $appendIcon ? "{$title} 👤" : self::cleanTitle($title);
 
         return self::create([
             'user_id' => $admin?->id,
             'type' => 'ADMIN_ACTION',
-            'title' => "{$title} 👤",
+            'title' => $finalTitle,
             'message' => "{$adminName}: {$message}",
             'icon_type' => $iconType,
             'link' => $link,

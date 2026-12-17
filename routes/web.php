@@ -127,6 +127,9 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
     Route::delete('/keamanan/backup/{filename}', [AdminSecurityController::class, 'deleteBackup'])
         ->where('filename', '[A-Za-z0-9._-]+')
         ->name('security.backup.delete');
+    Route::post('/keamanan/backup/{filename}/restore', [AdminSecurityController::class, 'restoreBackup'])
+        ->where('filename', '[A-Za-z0-9._-]+')
+        ->name('security.backup.restore');
     Route::post('/keamanan/audit', [AdminSecurityController::class, 'runAudit'])->name('security.audit.run');
     Route::post('/keamanan/headers/check', [AdminSecurityController::class, 'checkHeaders'])->name('security.headers.check');
 });

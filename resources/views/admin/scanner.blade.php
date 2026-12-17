@@ -34,21 +34,47 @@
     </x-slot:head>
         
     <!-- Header Banner -->
-    <x-admin.header title="QR Scanner E-Tiket" subtitle="Pindai QR code e-tiket pelanggan untuk konfirmasi check-in dan proses pelunasan sisa tagihan DP di loket basecamp." badge="Check-in & Pelunasan">
-        <x-slot:actions>
-            <a href="{{ route('admin.bookings') }}" class="btn-sm inline-flex items-center gap-1.5 px-3.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary shadow-2xs transition-all cursor-pointer">
-                <x-icon name="calendar" class="w-4 h-4 text-emerald-700" />
-                <span>Daftar Booking</span>
-            </a>
-            <a href="{{ route('admin.armada') }}" class="btn-sm inline-flex items-center gap-1.5 px-3.5 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-xs hover:shadow transition-all cursor-pointer">
-                <x-icon name="car" class="w-4 h-4" />
-                <span>Monitoring Armada</span>
-            </a>
-        </x-slot:actions>
-    </x-admin.header>
+    <header class="bg-white border-b border-wukirsari-border px-3.5 sm:px-8 py-2.5 sm:py-5 sticky top-0 z-20 shadow-2xs">
+        <div class="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+            <div class="flex items-center justify-between gap-2.5 w-full sm:w-auto">
+                <div class="min-w-0">
+                    <span class="sm:hidden text-xs font-extrabold uppercase tracking-wider text-emerald-800 block leading-tight">
+                        CHECK-IN &amp; PELUNASAN
+                    </span>
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <h1 class="text-xl sm:text-[30px] font-black text-merapiText-primary tracking-tight font-display leading-tight">
+                            QR Scanner E-Tiket
+                        </h1>
+                        <span class="hidden sm:inline-flex px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wide">
+                            Check-in &amp; Pelunasan
+                        </span>
+                    </div>
+                    <p class="hidden sm:block text-xs text-merapiText-secondary mt-0.5">
+                        Pindai QR code e-tiket pelanggan untuk konfirmasi check-in dan proses pelunasan sisa tagihan DP di loket basecamp.
+                    </p>
+                </div>
+
+                <a href="{{ route('admin.bookings') }}" class="sm:hidden btn-sm shrink-0 inline-flex items-center gap-1.5 px-3 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary text-xs font-bold shadow-2xs transition-all cursor-pointer">
+                    <x-icon name="calendar" class="w-4 h-4 text-emerald-700 shrink-0" />
+                    <span>Daftar Booking</span>
+                </a>
+            </div>
+
+            <div class="hidden sm:flex items-center gap-2.5 flex-wrap">
+                <a href="{{ route('admin.bookings') }}" class="btn-sm inline-flex items-center gap-1.5 px-3.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary shadow-2xs transition-all cursor-pointer">
+                    <x-icon name="calendar" class="w-4 h-4 text-emerald-700" />
+                    <span>Daftar Booking</span>
+                </a>
+                <a href="{{ route('admin.armada') }}" class="btn-sm inline-flex items-center gap-1.5 px-3.5 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-xs hover:shadow transition-all cursor-pointer">
+                    <x-icon name="car" class="w-4 h-4" />
+                    <span>Monitoring Armada</span>
+                </a>
+            </div>
+        </div>
+    </header>
 
         <!-- Main Body Content -->
-        <main class="p-4 sm:p-6 lg:p-8 space-y-6">
+        <main class="p-3 sm:p-6 lg:p-8 space-y-4 sm:space-y-6">
 
             <!-- Flash Alert (Status Box) -->
             <div id="statusToast" class="hidden rounded-2xl p-4 transition-all duration-300 shadow-sm border">
@@ -68,15 +94,15 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 
                 <!-- Left Column: Camera Scanner Viewport (7 Cols) -->
-                <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border border-wukirsari-border/90 shadow-sm">
-                    <div class="flex items-center justify-between pb-4 border-b border-wukirsari-border gap-3 flex-wrap">
+                <div class="lg:col-span-7 bg-white rounded-3xl p-3.5 sm:p-6 border border-wukirsari-border/90 shadow-sm">
+                    <div class="flex items-center justify-between pb-2.5 sm:pb-4 border-b border-wukirsari-border gap-2 flex-wrap">
                         <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold">
+                            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold shrink-0">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
                             </div>
                             <div>
-                                <h2 class="text-base font-black text-merapiText-primary tracking-tight font-display">Kamera Scanner E-Tiket</h2>
-                                <p class="text-xs text-merapiText-secondary">Arahkan lensa kamera perangkat ke QR Code pelanggan</p>
+                                <h2 class="text-sm sm:text-base font-black text-merapiText-primary tracking-tight font-display">Kamera Scanner E-Tiket</h2>
+                                <p class="hidden sm:block text-xs text-merapiText-secondary">Arahkan lensa kamera perangkat ke QR Code pelanggan</p>
                             </div>
                         </div>
 
@@ -90,7 +116,7 @@
                     </div>
 
                     <!-- Camera Viewport Box -->
-                    <div class="mt-4 relative bg-slate-950 rounded-lg overflow-hidden min-h-[300px] sm:min-h-[360px] flex items-center justify-center border-2 border-slate-800 shadow-inner">
+                    <div class="mt-3 sm:mt-4 relative bg-wukirsari-dark rounded-2xl overflow-hidden min-h-[260px] sm:min-h-[360px] flex items-center justify-center border-2 border-wukirsari-hover shadow-inner">
                         
                         <!-- Video Reader Container -->
                         <div id="reader" class="w-full h-full"></div>
@@ -114,16 +140,16 @@
                         </div>
 
                         <!-- Idle State / Placeholder before camera starts -->
-                        <div id="cameraIdlePlaceholder" class="p-8 text-center text-white/80 max-w-sm flex flex-col items-center">
-                            <div class="w-16 h-16 rounded-2xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-center mb-3 text-emerald-400 shadow-lg">
-                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <div id="cameraIdlePlaceholder" class="p-5 sm:p-8 text-center text-white/85 max-w-sm flex flex-col items-center">
+                            <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-wukirsari-primary/40 border border-white/15 flex items-center justify-center mb-2.5 sm:mb-3 text-emerald-300 shadow-lg">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                             </div>
                             <h3 class="text-sm font-bold text-white font-display">Kamera Belum Aktif</h3>
-                            <p class="text-xs text-white/85 mt-1 mb-4 leading-relaxed">
-                                Klik tombol <strong class="text-white">Mulai Scan</strong> di bawah untuk mengaktifkan kamera smartphone atau webcam desktop Anda.
+                            <p class="text-xs text-white/85 mt-1 mb-3 sm:mb-4 leading-relaxed">
+                                Tekan tombol di bawah ini untuk mengaktifkan kamera perangkat Anda.
                             </p>
-                            <button type="button" onclick="startScanner()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-lg shadow-emerald-950/40 cursor-pointer active:scale-95">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <button type="button" id="btnStartScan" onclick="startScanner()" class="btn-md inline-flex items-center justify-center gap-2 px-5 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white transition-all shadow-lg cursor-pointer active:scale-95">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                 <span>Mulai Kamera Scanner</span>
                             </button>
                         </div>
@@ -134,18 +160,18 @@
                                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                             </div>
                             <h3 class="text-sm font-bold text-rose-300">Izin Kamera Tidak Diberikan</h3>
-                            <p id="cameraErrorMessage" class="text-xs text-slate-300 mt-1 mb-4 leading-relaxed">
+                            <p id="cameraErrorMessage" class="text-xs text-white/85 mt-1 mb-4 leading-relaxed">
                                 Browser tidak dapat mengakses kamera. Pastikan Anda telah memberikan izin akses kamera (allow camera permission) pada browser atau gunakan fitur input kode manual di samping.
                             </p>
-                            <button type="button" onclick="startScanner()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 cursor-pointer">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                            <button type="button" onclick="startScanner()" class="btn-sm inline-flex items-center gap-1.5 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white border border-white/20 cursor-pointer">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                                 <span>Coba Lagi</span>
                             </button>
                         </div>
                     </div>
 
                     <!-- Camera Controls Bar -->
-                    <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-wukirsari-border">
+                    <div class="mt-3 sm:mt-4 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 pt-3 border-t border-wukirsari-border">
                         <div class="w-full sm:w-auto flex items-center gap-2">
                             <label for="cameraSelect" class="text-xs font-semibold text-merapiText-secondary shrink-0">Kamera:</label>
                             <select id="cameraSelect" class="w-full sm:w-56 text-xs bg-wukirsari-cream border border-wukirsari-border rounded-xl px-2.5 py-2 text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium">
@@ -154,13 +180,8 @@
                         </div>
 
                         <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-                            <button type="button" id="btnStartScan" onclick="startScanner()" class="btn-sm flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white transition-all shadow-xs cursor-pointer">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/></svg>
-                                <span>Mulai Scan</span>
-                            </button>
-
-                            <button type="button" id="btnStopScan" onclick="stopScanner()" class="hidden flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 text-xs font-bold transition-all cursor-pointer">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/></svg>
+                            <button type="button" id="btnStopScan" onclick="stopScanner()" class="hidden btn-sm flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition-all cursor-pointer">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/></svg>
                                 <span>Hentikan Scan</span>
                             </button>
                         </div>
@@ -191,15 +212,16 @@
                                     <input 
                                         type="text" 
                                         id="manualInputCode" 
-                                        placeholder="Contoh: WKR-2026-0001 / WKR-QR-..." 
-                                        class="w-full text-xs font-display tabular-nums tracking-wide uppercase bg-wukirsari-cream border border-wukirsari-border rounded-xl px-3.5 py-2.5 text-merapiText-primary placeholder-merapiText-muted focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all font-semibold"
+                                        placeholder="Contoh: WKR-J6UK2L" 
+                                        class="w-full text-xs font-display tabular-nums tracking-wide bg-wukirsari-cream border border-wukirsari-border rounded-xl pl-3.5 pr-12 py-2.5 text-merapiText-primary placeholder-merapiText-muted focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all font-semibold"
                                         required
                                     >
                                     <button 
                                         type="button" 
                                         onclick="pasteFromClipboard()" 
-                                        title="Paste dari Clipboard" 
-                                        class="w-10 h-10 sm:w-auto sm:h-auto absolute right-0.5 sm:right-2.5 top-1/2 -translate-y-1/2 p-1 inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 cursor-pointer"
+                                        title="Tempel dari Clipboard" 
+                                        aria-label="Tempel dari Clipboard"
+                                        class="btn-icon w-10 h-10 absolute right-1 top-1/2 -translate-y-1/2 inline-flex items-center justify-center rounded-lg text-merapiText-muted hover:text-emerald-700 cursor-pointer"
                                     >
                                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                                     </button>
@@ -667,13 +689,13 @@
             if (active) {
                 indicator.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 animate-pulse';
                 indicator.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Kamera Aktif & Memindai...</span>';
-                btnStart.classList.add('hidden');
-                btnStop.classList.remove('hidden');
+                if (btnStart) btnStart.classList.add('hidden');
+                if (btnStop) btnStop.classList.remove('hidden');
             } else {
                 indicator.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-wukirsari-sage text-merapiText-secondary';
                 indicator.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400"></span><span>Kamera Standby</span>';
-                btnStart.classList.remove('hidden');
-                btnStop.classList.add('hidden');
+                if (btnStart) btnStart.classList.remove('hidden');
+                if (btnStop) btnStop.classList.add('hidden');
             }
         }
 
