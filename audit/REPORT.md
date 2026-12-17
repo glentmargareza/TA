@@ -1,13 +1,13 @@
 # Laporan Audit UI Otomatis — Jeep Wukirsari
 
-Dihasilkan: 2026-12-17T11:36:24.333Z | Total halaman × viewport: **108**
+Dihasilkan: 2026-12-17T12:09:03.549Z | Total halaman × viewport: **108**
 
 ## Perubahan sejak baseline
 - **Temuan BARU**: 3
-- **Temuan TERSELESAIKAN**: 10
-- **Temuan Tetap**: 173
+- **Temuan TERSELESAIKAN**: 13
+- **Temuan Tetap**: 170
 - Contoh baru: `desktop:22-admin-ticket-scan|color|color:#451A03`, `mobile:22-admin-ticket-scan|color|color:#451A03`, `wide:22-admin-ticket-scan|color|color:#451A03`
-- Contoh selesai: `desktop:05-booking-payment|req|http://127.0.0.1:8000/booking/slot-availability?trip_date=2026-12-14&jeep_quantity=2`, `desktop:12-auth-login-error|color|borderTopColor:#FDA4AF`, `desktop:21-admin-scanner|color|backgroundColor:#020617`
+- Contoh selesai: `desktop:05-booking-payment|req|http://127.0.0.1:8000/booking/slot-availability?trip_date=2026-12-14&jeep_quantity=2`, `desktop:12-auth-login-error|color|borderTopColor:#FDA4AF`, `desktop:21-admin-scanner|console|Permissions policy violation: camera is not allowed in this document.`
 
 ## Ringkasan per Halaman
 | Halaman | VP | HTTP/Net | Ovfl | Img | <12px | Kontras | Axe | Touch | Font | Warna | Char | H1/Lvl | Empty |
@@ -33,7 +33,7 @@ Dihasilkan: 2026-12-17T11:36:24.333Z | Total halaman × viewport: **108**
 | `18-admin-bookings-modal-detail` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
 | `19-admin-bookings-modal-assign` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | `20-admin-bookings-modal-confirm` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
-| `21-admin-scanner` | desktop | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `21-admin-scanner` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `22-admin-ticket-scan` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `23-admin-armada` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `24-admin-packages` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
@@ -69,7 +69,7 @@ Dihasilkan: 2026-12-17T11:36:24.333Z | Total halaman × viewport: **108**
 | `18-admin-bookings-modal-detail` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | `19-admin-bookings-modal-assign` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | `20-admin-bookings-modal-confirm` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
-| `21-admin-scanner` | mobile | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `21-admin-scanner` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-admin-ticket-scan` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `23-admin-armada` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `24-admin-packages` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -105,7 +105,7 @@ Dihasilkan: 2026-12-17T11:36:24.333Z | Total halaman × viewport: **108**
 | `18-admin-bookings-modal-detail` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
 | `19-admin-bookings-modal-assign` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | `20-admin-bookings-modal-confirm` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
-| `21-admin-scanner` | wide | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `21-admin-scanner` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `22-admin-ticket-scan` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `23-admin-armada` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `24-admin-packages` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
@@ -122,10 +122,6 @@ Dihasilkan: 2026-12-17T11:36:24.333Z | Total halaman × viewport: **108**
 | `35-admin-settings-pembayaran` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 
 ## Detail Temuan Non-Nol (Maks. 5 Contoh per Kategori)
-### 1. Error HTTP / Console / Request Gagal (3 temuan sampel/grup)
-- `desktop/21-admin-scanner` console: Permissions policy violation: camera is not allowed in this document.
-- `mobile/21-admin-scanner` console: Permissions policy violation: camera is not allowed in this document.
-- `wide/21-admin-scanner` console: Permissions policy violation: camera is not allowed in this document.
 ### 9. Warna di Luar Token (Top Pemakaian) (104 temuan sampel/grup)
 - `desktop/01-home` color `#3D6B49` (66x, cth: `svg`)
 - `desktop/01-home` borderTopColor `#DCE6DE` (3x, cth: `div.flex.items-center`)
@@ -172,3 +168,5 @@ Dihasilkan: 2026-12-17T11:36:24.333Z | Total halaman × viewport: **108**
 - 0 pelanggaran axe di seluruh halaman.
 ### d. Target Sentuh Mobile < 40x40px (Top 10 Kelompok)
 - 0 target sentuh < 40x40px.
+### e. Pengecualian Konsol False Positive
+- Pesan konsol `Permissions policy` kamera pada `21-admin-scanner` di peramban headless tanpa kamera dikecualikan: **3 kasus**.

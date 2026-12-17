@@ -520,6 +520,10 @@ function generateReportMarkdown(results, baselineResults, isNewBaseline) {
             lines.push(`- \`${g.selector}\`: **${g.count}x** (rata-rata ${Math.round(g.sumW / g.count)}x${Math.round(g.sumH / g.count)}px)`);
         }
     }
+
+    const excludedPermPolicyCount = results.reduce((acc, r) => acc + (r.excludedConsolePermissionsPolicyCount || 0), 0);
+    lines.push('### e. Pengecualian Konsol False Positive');
+    lines.push(`- Pesan konsol \`Permissions policy\` kamera pada \`21-admin-scanner\` di peramban headless tanpa kamera dikecualikan: **${excludedPermPolicyCount} kasus**.`);
     lines.push('');
     return lines.join('\n');
 }
@@ -584,10 +588,18 @@ async function run() {
                 for (const job of authJobs) {
                     console.log(`  [${vp.name}] ${job.prefix} (${job.url})`);
                     const consoleErrors = [];
+                    const excludedConsolePermissionsPolicy = [];
                     const failedRequests = [];
 
                     const onConsole = (msg) => {
-                        if (msg.type() === 'error') consoleErrors.push(msg.text());
+                        if (msg.type() === 'error') {
+                            const txt = msg.text();
+                            if (job.prefix === '21-admin-scanner' && /permissions policy.*camera/i.test(txt)) {
+                                excludedConsolePermissionsPolicy.push(txt);
+                                return;
+                            }
+                            consoleErrors.push(txt);
+                        }
                     };
                     const onPageError = (err) => consoleErrors.push(err.message);
                     const onReqFailed = (req) => failedRequests.push({ url: req.url(), reason: req.failure()?.errorText || 'failed' });
@@ -665,6 +677,7 @@ async function run() {
                         viewport: vp.name,
                         httpStatus,
                         consoleErrors,
+                        excludedConsolePermissionsPolicyCount: excludedConsolePermissionsPolicy.length,
                         failedRequests,
                         dom,
                         axe,

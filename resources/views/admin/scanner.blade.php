@@ -34,15 +34,15 @@
     </x-slot:head>
         
     <!-- Header Banner -->
-    <header class="bg-white border-b border-wukirsari-border px-3.5 sm:px-8 py-2.5 sm:py-5 sticky top-0 z-20 shadow-2xs">
+    <header class="bg-white border-b border-wukirsari-border px-3.5 sm:px-8 py-2 sm:py-5 sticky top-0 z-20 shadow-2xs">
         <div class="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
-            <div class="flex items-center justify-between gap-2.5 w-full sm:w-auto">
+            <div class="flex items-center justify-between gap-2 w-full sm:w-auto">
                 <div class="min-w-0">
                     <span class="sm:hidden text-xs font-extrabold uppercase tracking-wider text-emerald-800 block leading-tight">
                         CHECK-IN &amp; PELUNASAN
                     </span>
                     <div class="flex items-center gap-2.5 flex-wrap">
-                        <h1 class="text-xl sm:text-[30px] font-black text-merapiText-primary tracking-tight font-display leading-tight">
+                        <h1 class="text-2xl sm:text-[30px] font-black text-merapiText-primary tracking-tight font-display leading-tight">
                             QR Scanner E-Tiket
                         </h1>
                         <span class="hidden sm:inline-flex px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wide">
@@ -54,7 +54,7 @@
                     </p>
                 </div>
 
-                <a href="{{ route('admin.bookings') }}" class="sm:hidden btn-sm shrink-0 inline-flex items-center gap-1.5 px-3 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary text-xs font-bold shadow-2xs transition-all cursor-pointer">
+                <a href="{{ route('admin.bookings') }}" class="sm:hidden btn-sm shrink-0 inline-flex items-center gap-1.5 px-2.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary text-xs font-semibold shadow-2xs transition-all cursor-pointer whitespace-nowrap">
                     <x-icon name="calendar" class="w-4 h-4 text-emerald-700 shrink-0" />
                     <span>Daftar Booking</span>
                 </a>
@@ -221,7 +221,7 @@
                                         onclick="pasteFromClipboard()" 
                                         title="Tempel dari Clipboard" 
                                         aria-label="Tempel dari Clipboard"
-                                        class="btn-icon w-10 h-10 absolute right-1 top-1/2 -translate-y-1/2 inline-flex items-center justify-center rounded-lg text-merapiText-muted hover:text-emerald-700 cursor-pointer"
+                                        class="btn-icon w-10 h-10 absolute right-1 top-1/2 -translate-y-1/2 inline-flex items-center justify-center rounded-xl text-merapiText-muted hover:text-emerald-700 cursor-pointer"
                                     >
                                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                                     </button>
@@ -302,7 +302,7 @@
                             </div>
                             @if($b)
                             <div class="flex justify-end pt-1">
-                                <a href="{{ route('ticket.check', ['code' => $b->qr_token ?? $b->booking_code]) }}" target="_blank" class="btn-sm inline-flex items-center gap-1 px-3 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-all">
+                                <a href="{{ route('ticket.check', ['code' => $b->qr_token ?? $b->booking_code]) }}" target="_blank" class="btn-sm inline-flex items-center gap-1 px-3 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-all">
                                     <x-icon name="eye" class="w-3.5 h-3.5" />
                                     <span>E-Tiket</span>
                                 </a>
@@ -362,7 +362,7 @@
                                     </td>
                                     <td class="py-3.5 px-4 text-center whitespace-nowrap">
                                         @if($b)
-                                            <a href="{{ route('ticket.check', ['code' => $b->qr_token ?? $b->booking_code]) }}" target="_blank" class="btn-sm inline-flex items-center gap-1 px-3 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-all">
+                                            <a href="{{ route('ticket.check', ['code' => $b->qr_token ?? $b->booking_code]) }}" target="_blank" class="btn-sm inline-flex items-center gap-1 px-3 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-all">
                                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                                 <span>E-Tiket</span>
                                             </a>
@@ -972,32 +972,32 @@
             if (emptyRow) emptyRow.remove();
 
             const tr = document.createElement('tr');
-            tr.className = 'hover:bg-slate-50/70 transition-colors bg-emerald-50/40 animate-pulse';
+            tr.className = 'hover:bg-wukirsari-cream/70 transition-colors bg-emerald-50/40 animate-pulse';
 
             const tdTime = document.createElement('td');
-            tdTime.className = 'py-3.5 px-4 text-slate-500 whitespace-nowrap';
+            tdTime.className = 'py-3.5 px-4 text-merapiText-secondary whitespace-nowrap';
             tdTime.textContent = data.paid_at || '-';
 
             const tdCode = document.createElement('td');
-            tdCode.className = 'py-3.5 px-4 font-mono font-bold text-slate-900 whitespace-nowrap';
-            tdCode.textContent = '#' + (data.booking_code || '-');
+            tdCode.className = 'py-3.5 px-4 font-display tabular-nums tracking-wide font-bold text-merapiText-primary whitespace-nowrap';
+            tdCode.textContent = data.booking_code || '-';
 
             const tdCustomer = document.createElement('td');
-            tdCustomer.className = 'py-3.5 px-4 font-semibold text-slate-900';
+            tdCustomer.className = 'py-3.5 px-4 font-semibold text-merapiText-primary';
             tdCustomer.textContent = data.customer_name || '-';
 
             const tdPackage = document.createElement('td');
-            tdPackage.className = 'py-3.5 px-4 text-slate-700';
+            tdPackage.className = 'py-3.5 px-4 text-merapiText-primary';
             tdPackage.textContent = data.package_name || '-';
 
             const tdAmount = document.createElement('td');
-            tdAmount.className = 'py-3.5 px-4 font-bold text-emerald-700 whitespace-nowrap';
+            tdAmount.className = 'py-3.5 px-4 font-bold text-emerald-700 money';
             tdAmount.textContent = data.formatted_remaining_paid || '-';
 
             const tdMethod = document.createElement('td');
             tdMethod.className = 'py-3.5 px-4';
             const methodBadge = document.createElement('span');
-            methodBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-700';
+            methodBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-bold bg-wukirsari-sage text-merapiText-primary';
             methodBadge.textContent = data.payment_method || '-';
             tdMethod.appendChild(methodBadge);
 

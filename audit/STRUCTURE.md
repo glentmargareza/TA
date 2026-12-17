@@ -1,14 +1,14 @@
 # Laporan Audit Struktur UI — Jeep Wukirsari
 
-Dihasilkan: 2026-12-17T11:42:05.087Z | Total halaman × viewport: **108**
+Dihasilkan: 2026-12-17T12:15:27.160Z | Total halaman × viewport: **108**
 
 ## Perubahan sejak baseline
-- **Temuan BARU**: 21 | **TERSELESAIKAN**: 121 | **Tetap**: 194
+- **Temuan BARU**: 20 | **TERSELESAIKAN**: 122 | **Tetap**: 193
 
 ## Agregat Situs-Wide
 - **Rata-rata varian tombol/halaman**: 4.0 | **Skala radius**: 12px, pill/full, 16px, 24px, 8px
 - **Container max-width**: 1280px, 672px, 576px, 768px, 260px, 512px, 896px, 448px, 1024px, 190px, 384px, 960px, 1152px, 358.8px
-- **Ukuran H1 Publik**: desktop:52px, desktop:36px, desktop:30px, mobile:25px, mobile:28px, mobile:24px, wide:52px, wide:36px, wide:30px | **Admin**: desktop:30px, mobile:24px, mobile:20px, wide:30px
+- **Ukuran H1 Publik**: desktop:52px, desktop:36px, desktop:30px, mobile:25px, mobile:28px, mobile:24px, wide:52px, wide:36px, wide:30px | **Admin**: desktop:30px, mobile:24px, wide:30px
 - **Aturan**: `chip/tab` (`role="tab"`, `[aria-selected]`, `.chip-tab`, toggle segmen) dihitung terpisah (maks 2 gaya, lihat `DESIGN/STYLEGUIDE.md` 5.1.1); `[role="radio"]`/`[role="gridcell"]` dikecualikan dari tombol aksi; `5.Rad` mengecualikan elemen dekoratif tanpa teks `<= 10px`; **Check 13** mengecualikan heading daftar berulang (`.notification-title`/induk list sama); **Check 14** mengukur baris teks aktual via `Range.getClientRects()` & mengecualikan heading uppercase `<13px`; **Check 15** mengecualikan lapisan `fixed`/`sticky` non-leluhur & area luar modal terbuka (`18`–`20`).
 - **Jumlah Kasus Dikecualikan**: Check 13 (daftar berulang): **24** | Check 14: **1** heading kecil + **120** sel 1-baris `Range` | Check 15: **7** `fixed`/`sticky` + **137** luar modal | Check 19 (`data-scroll`): **11**
 
@@ -27,7 +27,7 @@ Dihasilkan: 2026-12-17T11:42:05.087Z | Total halaman × viewport: **108**
 | `18-admin-bookings-modal-detail` | desktop | 0 | 0 | 0 | 4 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 2 |
 | `19-admin-bookings-modal-assign` | desktop | 0 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `20-admin-bookings-modal-confirm` | desktop | 0 | 0 | 0 | 3 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `21-admin-scanner` | desktop | 0 | 1 | 0 | 5 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `21-admin-scanner` | desktop | 0 | 1 | 0 | 3 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-admin-ticket-scan` | desktop | 0 | 0 | 0 | 4 | 0 | 0 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | `23-admin-armada` | desktop | 23 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `24-admin-packages` | desktop | 0 | 0 | 0 | 2 | 0 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -53,7 +53,7 @@ Dihasilkan: 2026-12-17T11:42:05.087Z | Total halaman × viewport: **108**
 | `18-admin-bookings-modal-detail` | mobile | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 2 |
 | `19-admin-bookings-modal-assign` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | `20-admin-bookings-modal-confirm` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
-| `21-admin-scanner` | mobile | 0 | 1 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| `21-admin-scanner` | mobile | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-admin-ticket-scan` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `23-admin-armada` | mobile | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `24-admin-packages` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -79,7 +79,7 @@ Dihasilkan: 2026-12-17T11:42:05.087Z | Total halaman × viewport: **108**
 | `18-admin-bookings-modal-detail` | wide | 0 | 0 | 0 | 4 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `19-admin-bookings-modal-assign` | wide | 0 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `20-admin-bookings-modal-confirm` | wide | 0 | 0 | 0 | 3 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `21-admin-scanner` | wide | 0 | 1 | 0 | 5 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `21-admin-scanner` | wide | 0 | 1 | 0 | 3 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-admin-ticket-scan` | wide | 0 | 0 | 0 | 4 | 0 | 0 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | `23-admin-armada` | wide | 23 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `24-admin-packages` | wide | 0 | 0 | 0 | 2 | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

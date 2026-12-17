@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T11:42:05.049Z",
+  "generatedAt": "2026-12-17T12:15:27.123Z",
   "results": [
     {
       "prefix": "01-home",
@@ -3127,7 +3127,7 @@
           "384px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 6,
+        "btnVariantCount": 5,
         "btnVariants": [
           {
             "key": "44px|12px|12px|600",
@@ -3140,7 +3140,7 @@
           },
           {
             "key": "36px|12px|14px|600",
-            "count": 2,
+            "count": 3,
             "types": [
               "a"
             ],
@@ -3163,34 +3163,18 @@
             "sample": "a.flex.items-center"
           },
           {
-            "key": "40px|8px|14px|600",
+            "key": "40px|12px|14px|600",
             "count": 1,
             "types": [
               "button"
             ],
             "sample": "button.btn-icon.w-10"
-          },
-          {
-            "key": "36px|8px|14px|600",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.btn-sm.inline-flex"
           }
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
         "rareBtnVariants": [
           {
-            "key": "36px|12px|14px|600",
-            "count": 2,
-            "types": [
-              "a"
-            ],
-            "sample": "a.btn-sm.inline-flex"
-          },
-          {
             "key": "44px|12px|14px|600",
             "count": 2,
             "types": [
@@ -3207,20 +3191,12 @@
             "sample": "a.flex.items-center"
           },
           {
-            "key": "40px|8px|14px|600",
+            "key": "40px|12px|14px|600",
             "count": 1,
             "types": [
               "button"
             ],
             "sample": "button.btn-icon.w-10"
-          },
-          {
-            "key": "36px|8px|14px|600",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.btn-sm.inline-flex"
           }
         ],
         "radiusUsed": [
@@ -8613,99 +8589,42 @@
           "384px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 3,
         "btnVariants": [
           {
             "key": "44px|12px|14px|600",
-            "count": 2,
+            "count": 3,
             "types": [
-              "button"
+              "button",
+              "a"
             ],
             "sample": "#btnStartScan"
           },
           {
             "key": "40px|12px|14px|600",
-            "count": 1,
+            "count": 2,
             "types": [
               "button"
             ],
             "sample": "#adminMenuOpen"
           },
           {
-            "key": "44px|12px|12px|700",
+            "key": "44px|12px|12px|600",
             "count": 1,
             "types": [
               "a"
             ],
             "sample": "a.btn-sm.shrink-0"
-          },
-          {
-            "key": "40px|8px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.btn-icon.w-10"
-          },
-          {
-            "key": "44px|8px|14px|600",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.btn-sm.inline-flex"
           }
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
-        "rareBtnVariants": [
-          {
-            "key": "44px|12px|14px|600",
-            "count": 2,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnStartScan"
-          },
-          {
-            "key": "40px|12px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#adminMenuOpen"
-          },
-          {
-            "key": "44px|12px|12px|700",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.btn-sm.shrink-0"
-          },
-          {
-            "key": "40px|8px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.btn-icon.w-10"
-          },
-          {
-            "key": "44px|8px|14px|600",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.btn-sm.inline-flex"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
           "24px",
-          "16px",
-          "8px"
+          "16px"
         ],
         "nonScaleRadii": [],
         "tableIssues": [],
@@ -8720,7 +8639,7 @@
         "orphanGridsCount": 0,
         "headingSizes": {
           "h1": [
-            "20px"
+            "24px"
           ],
           "h2": [
             "14px"
@@ -8764,7 +8683,7 @@
         "stickyCount": 0
       },
       "functional": [],
-      "h1Mismatch": true
+      "h1Mismatch": false
     },
     {
       "prefix": "22-admin-ticket-scan",
@@ -13704,7 +13623,7 @@
           "384px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 6,
+        "btnVariantCount": 5,
         "btnVariants": [
           {
             "key": "44px|12px|12px|600",
@@ -13717,7 +13636,7 @@
           },
           {
             "key": "36px|12px|14px|600",
-            "count": 2,
+            "count": 3,
             "types": [
               "a"
             ],
@@ -13740,34 +13659,18 @@
             "sample": "a.flex.items-center"
           },
           {
-            "key": "40px|8px|14px|600",
+            "key": "40px|12px|14px|600",
             "count": 1,
             "types": [
               "button"
             ],
             "sample": "button.btn-icon.w-10"
-          },
-          {
-            "key": "36px|8px|14px|600",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.btn-sm.inline-flex"
           }
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
         "rareBtnVariants": [
           {
-            "key": "36px|12px|14px|600",
-            "count": 2,
-            "types": [
-              "a"
-            ],
-            "sample": "a.btn-sm.inline-flex"
-          },
-          {
             "key": "44px|12px|14px|600",
             "count": 2,
             "types": [
@@ -13784,20 +13687,12 @@
             "sample": "a.flex.items-center"
           },
           {
-            "key": "40px|8px|14px|600",
+            "key": "40px|12px|14px|600",
             "count": 1,
             "types": [
               "button"
             ],
             "sample": "button.btn-icon.w-10"
-          },
-          {
-            "key": "36px|8px|14px|600",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.btn-sm.inline-flex"
           }
         ],
         "radiusUsed": [
