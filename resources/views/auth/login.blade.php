@@ -22,6 +22,12 @@
                 </p>
             </div>
 
+            @if(session('success'))
+            <div class="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg text-xs font-medium" role="alert">
+                <span>{{ session('success') }}</span>
+            </div>
+            @endif
+
             @if($errors->any())
             <div class="p-3.5 bg-rose-50 border border-rose-200 text-rose-800 rounded-lg text-xs">
                 <span>{{ $errors->first() }}</span>

@@ -8,7 +8,9 @@ use App\Services\DatabaseBackupRunner;
 use App\Services\SecurityMaintenanceService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Hash;
 use PDO;
 use PHPUnit\Framework\Attributes\Group;
 use RuntimeException;
@@ -414,12 +416,18 @@ class AdminSecurityTest extends TestCase
             $invalidConfirm->assertSessionHas('error');
             $this->assertSame([], $fakeRunner->callOrder);
 
-            // 2. Dengan kata RESTORE -> pre-restore backup dibuat dulu, lalu restore dipanggil
+            // 2. Dengan kata RESTORE -> pre-restore backup dibuat dulu, lalu restore dipanggil,
+            // lalu user di-logout dan diarahkan ke halaman login dengan pesan sukses
             $restoreResponse = $this->actingAs($admin)->post('/admin/keamanan/backup/' . $targetFilename . '/restore', [
                 'confirmation' => 'RESTORE',
             ]);
-            $restoreResponse->assertRedirect(route('admin.security') . '#backup');
-            $restoreResponse->assertSessionHas('success');
+            $restoreResponse->assertRedirect(route('login'));
+            $restoreResponse->assertSessionHas('success', 'Restore berhasil. Silakan masuk kembali.');
+            $this->assertGuest();
+
+            $loginPage = $this->get(route('login'));
+            $loginPage->assertStatus(200);
+            $loginPage->assertSee('Restore berhasil. Silakan masuk kembali.');
 
             $this->assertSame(['dump', 'restore'], $fakeRunner->callOrder);
             $this->assertTrue($fakeRunner->safetyExistedBeforeRestore);
@@ -440,6 +448,254 @@ class AdminSecurityTest extends TestCase
                     @unlink($p);
                 }
             }
+        }
+    }
+
+    public function test_failed_restore_does_not_logout_admin_and_shows_error_on_security_page(): void
+    {
+        $admin = $this->getAdminUser();
+        $cleanupPaths = [];
+
+        $failingRestoreRunner = new class extends DatabaseBackupRunner {
+            public function dump(array $dbConfig, string $binaryPath, string $outputSqlPath): void
+            {
+                file_put_contents($outputSqlPath, "-- Pre-restore safety backup\nSELECT 1;\n");
+            }
+
+            public function restore(array $dbConfig, string $binaryPath, string $inputSqlPath): void
+            {
+                throw new RuntimeException('Simulated mysql restore failure');
+            }
+        };
+
+        $this->app->instance(DatabaseBackupRunner::class, $failingRestoreRunner);
+        $service = new SecurityMaintenanceService($failingRestoreRunner);
+        $this->app->instance(SecurityMaintenanceService::class, $service);
+
+        try {
+            $backupDir = $service->getBackupDirectory();
+            if (!is_dir($backupDir)) {
+                mkdir($backupDir, 0750, true);
+            }
+
+            $targetFilename = 'backup_test_restore_fail_2026-12-17_11-00-00.sql';
+            $targetPath = $backupDir . DIRECTORY_SEPARATOR . $targetFilename;
+            file_put_contents($targetPath, "-- MariaDB dump\nCREATE TABLE `users` (id INT);\nCREATE TABLE `bookings` (id INT);\n");
+            $cleanupPaths[] = $targetPath;
+
+            $response = $this->actingAs($admin)->post('/admin/keamanan/backup/' . $targetFilename . '/restore', [
+                'confirmation' => 'RESTORE',
+            ]);
+
+            $response->assertRedirect(route('admin.security') . '#backup');
+            $response->assertSessionHas('error');
+            $this->assertAuthenticatedAs($admin);
+
+            foreach (glob($backupDir . DIRECTORY_SEPARATOR . 'pre-restore_*.sql') ?: [] as $pf) {
+                $cleanupPaths[] = $pf;
+            }
+        } finally {
+            foreach ($cleanupPaths as $p) {
+                if (is_file($p)) {
+                    @unlink($p);
+                }
+            }
+        }
+    }
+
+    public function test_new_backup_passes_ignore_table_for_existing_session_and_cache_tables(): void
+    {
+        $admin = $this->getAdminUser();
+        $cleanupPaths = [];
+
+        $capturingRunner = new class extends DatabaseBackupRunner {
+            public array $capturedConfig = [];
+
+            public function dump(array $dbConfig, string $binaryPath, string $outputSqlPath): void
+            {
+                $this->capturedConfig = $dbConfig;
+                file_put_contents($outputSqlPath, "-- MariaDB dump\nSELECT 1;\n");
+            }
+        };
+
+        $this->app->instance(DatabaseBackupRunner::class, $capturingRunner);
+        $service = new SecurityMaintenanceService($capturingRunner);
+        $this->app->instance(SecurityMaintenanceService::class, $service);
+
+        try {
+            $beforeFiles = array_column($service->listBackups(), 'filename');
+
+            $response = $this->actingAs($admin)->post('/admin/keamanan/backup');
+            $response->assertRedirect(route('admin.security') . '#backup');
+            $response->assertSessionHas('success');
+
+            $afterFiles = array_column($service->listBackups(), 'filename');
+            $created = array_values(array_diff($afterFiles, $beforeFiles));
+            foreach ($created as $f) {
+                $cleanupPaths[] = $service->getBackupDirectory() . DIRECTORY_SEPARATOR . $f;
+            }
+
+            $sessionTable = (string) config('session.table', 'sessions');
+            $dbName = (string) ($capturingRunner->capturedConfig['database'] ?? '');
+            $ignoreTables = $capturingRunner->capturedConfig['ignore_tables'] ?? [];
+
+            $this->assertContains($sessionTable, $ignoreTables);
+
+            $cmd = $capturingRunner->buildDumpCommand(
+                $capturingRunner->capturedConfig,
+                'mysqldump',
+                sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'dummy.sql'
+            );
+            $this->assertContains('--ignore-table=' . $dbName . '.' . $sessionTable, $cmd);
+        } finally {
+            foreach ($cleanupPaths as $p) {
+                if (is_file($p)) {
+                    @unlink($p);
+                }
+            }
+        }
+    }
+
+    public function test_non_admin_cannot_upload_backup(): void
+    {
+        $customer = $this->getCustomerUser();
+        $file = UploadedFile::fake()->createWithContent('backup.sql', "-- MariaDB dump\nCREATE TABLE `users` (id INT);\nCREATE TABLE `bookings` (id INT);\n");
+
+        $this->actingAs($customer)->post('/admin/keamanan/backup/upload', [
+            'backup_file' => $file,
+            'password' => 'anything',
+        ])->assertStatus(403);
+    }
+
+    public function test_admin_can_upload_valid_sql_backup_with_system_filename_and_without_running_restore(): void
+    {
+        $admin = User::factory()->create([
+            'role' => 'admin',
+            'password' => Hash::make('AdminSecret!2026'),
+        ]);
+        $cleanupPaths = [];
+
+        Carbon::setTestNow(Carbon::create(2026, 12, 17, 11, 45, 30, 'Asia/Jakarta'));
+
+        $spyRunner = new class extends DatabaseBackupRunner {
+            public int $restoreCalls = 0;
+
+            public function restore(array $dbConfig, string $binaryPath, string $inputSqlPath): void
+            {
+                $this->restoreCalls++;
+            }
+        };
+
+        $this->app->instance(DatabaseBackupRunner::class, $spyRunner);
+        $service = new SecurityMaintenanceService($spyRunner);
+        $this->app->instance(SecurityMaintenanceService::class, $service);
+
+        try {
+            $validSql = "-- MariaDB dump 10.19  Distrib 10.4.32-MariaDB\n"
+                . "-- Host: 127.0.0.1    Database: db_jeep_wukirsari\n"
+                . "CREATE TABLE `users` (`id` bigint unsigned NOT NULL AUTO_INCREMENT, PRIMARY KEY (`id`));\n"
+                . "CREATE TABLE `bookings` (`id` bigint unsigned NOT NULL AUTO_INCREMENT, PRIMARY KEY (`id`));\n";
+
+            $uploaded = UploadedFile::fake()->createWithContent('user_supplied_dangerous_name.sql', $validSql);
+
+            $response = $this->actingAs($admin)->post('/admin/keamanan/backup/upload', [
+                'backup_file' => $uploaded,
+                'password' => 'AdminSecret!2026',
+            ]);
+
+            $response->assertRedirect(route('admin.security') . '#backup');
+            $response->assertSessionHas('success');
+
+            $expectedFilename = 'upload_2026-12-17_11-45-30.sql';
+            $storedPath = $service->resolveBackupPath($expectedFilename);
+            $cleanupPaths[] = $storedPath;
+
+            $this->assertFileExists($storedPath);
+            $this->assertFileDoesNotExist($service->getBackupDirectory() . DIRECTORY_SEPARATOR . 'user_supplied_dangerous_name.sql');
+            $this->assertSame(0, $spyRunner->restoreCalls);
+
+            $page = $this->actingAs($admin)->get('/admin/keamanan');
+            $page->assertStatus(200);
+            $page->assertSee($expectedFilename);
+            $page->assertSee('Diunggah');
+
+            $log = ActivityLog::latest('id')->where('title', 'Unggah File Backup Database')->first();
+            $this->assertNotNull($log);
+            $this->assertStringContainsString($expectedFilename, $log->message);
+            $this->assertStringNotContainsString('user_supplied_dangerous_name', $log->message);
+            $this->assertSame(0, preg_match('/\p{Extended_Pictographic}/u', $log->title . ' ' . $log->message));
+        } finally {
+            Carbon::setTestNow();
+            foreach ($cleanupPaths as $p) {
+                if (is_file($p)) {
+                    @unlink($p);
+                }
+            }
+        }
+    }
+
+    public function test_upload_backup_validation_rejects_invalid_cases_without_leaking_file_contents(): void
+    {
+        $admin = User::factory()->create([
+            'role' => 'admin',
+            'password' => Hash::make('AdminSecret!2026'),
+        ]);
+
+        $validSql = "-- MariaDB dump 10.19\nCREATE TABLE `users` (`id` INT);\nCREATE TABLE `bookings` (`id` INT);\n";
+
+        // 1. Kata sandi salah ditolak
+        $wrongPassResp = $this->actingAs($admin)->post('/admin/keamanan/backup/upload', [
+            'backup_file' => UploadedFile::fake()->createWithContent('backup.sql', $validSql),
+            'password' => 'wrong-password',
+        ]);
+        $wrongPassResp->assertRedirect(route('admin.security') . '#backup');
+        $wrongPassResp->assertSessionHas('error');
+        $this->assertStringContainsString('Kata sandi', (string) session('error'));
+
+        // 2. Ekstensi salah ditolak
+        $badExtResp = $this->actingAs($admin)->post('/admin/keamanan/backup/upload', [
+            'backup_file' => UploadedFile::fake()->createWithContent('backup.php', $validSql),
+            'password' => 'AdminSecret!2026',
+        ]);
+        $badExtResp->assertRedirect(route('admin.security') . '#backup');
+        $badExtResp->assertSessionHas('error');
+        $this->assertStringContainsString('.sql', (string) session('error'));
+
+        // 3. File kosong ditolak
+        $emptyResp = $this->actingAs($admin)->post('/admin/keamanan/backup/upload', [
+            'backup_file' => UploadedFile::fake()->createWithContent('empty.sql', ''),
+            'password' => 'AdminSecret!2026',
+        ]);
+        $emptyResp->assertRedirect(route('admin.security') . '#backup');
+        $emptyResp->assertSessionHas('error');
+        $this->assertStringContainsString('kosong', strtolower((string) session('error')));
+
+        // 4. File tanpa header dump ditolak
+        $noHeaderResp = $this->actingAs($admin)->post('/admin/keamanan/backup/upload', [
+            'backup_file' => UploadedFile::fake()->createWithContent('noheader.sql', "CREATE TABLE `users` (`id` INT);\nCREATE TABLE `bookings` (`id` INT);\n"),
+            'password' => 'AdminSecret!2026',
+        ]);
+        $noHeaderResp->assertRedirect(route('admin.security') . '#backup');
+        $noHeaderResp->assertSessionHas('error');
+        $this->assertStringContainsString('header', strtolower((string) session('error')));
+
+        // 5. File berisi DROP DATABASE atau GRANT ALL ditolak tanpa membocorkan isi SQL
+        foreach ([
+            "DROP DATABASE secret_other_db;",
+            "GRANT ALL PRIVILEGES ON *.* TO 'attacker'@'%' IDENTIFIED BY 'pw';",
+        ] as $dangerousLine) {
+            $sqlWithDanger = $validSql . $dangerousLine . "\n";
+            $dangerResp = $this->actingAs($admin)->post('/admin/keamanan/backup/upload', [
+                'backup_file' => UploadedFile::fake()->createWithContent('danger.sql', $sqlWithDanger),
+                'password' => 'AdminSecret!2026',
+            ]);
+            $dangerResp->assertRedirect(route('admin.security') . '#backup');
+            $dangerResp->assertSessionHas('error');
+
+            $errMsg = (string) session('error');
+            $this->assertStringContainsString('perintah SQL berisiko', $errMsg);
+            $this->assertStringNotContainsString('secret_other_db', $errMsg);
+            $this->assertStringNotContainsString('attacker', $errMsg);
         }
     }
 

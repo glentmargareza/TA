@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T05:16:36.477Z",
+  "generatedAt": "2026-12-17T04:51:07.548Z",
   "results": [
     {
       "prefix": "01-home",
@@ -1585,12 +1585,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#FCD34D",
-            "count": 3,
-            "sampleSelector": "div.p-4.rounded-2xl"
-          },
           {
             "prop": "color",
             "color": "#FB7185",
@@ -4099,12 +4093,6 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#FCD34D",
-            "count": 3,
-            "sampleSelector": "div.p-4.rounded-2xl"
-          },
-          {
             "prop": "backgroundColor",
             "color": "#F8FAF9",
             "count": 1,
@@ -6515,12 +6503,6 @@
           "nonToken": []
         },
         "nonTokenColors": [
-          {
-            "prop": "borderTopColor",
-            "color": "#FCD34D",
-            "count": 3,
-            "sampleSelector": "div.p-4.rounded-2xl"
-          },
           {
             "prop": "color",
             "color": "#FB7185",

@@ -1,13 +1,13 @@
 # Laporan Audit UI Otomatis — Jeep Wukirsari
 
-Dihasilkan: 2026-12-15T05:16:36.506Z | Total halaman × viewport: **108**
+Dihasilkan: 2026-12-17T04:51:07.676Z | Total halaman × viewport: **108**
 
 ## Perubahan sejak baseline
 - **Temuan BARU**: 18
-- **Temuan TERSELESAIKAN**: 4
-- **Temuan Tetap**: 179
+- **Temuan TERSELESAIKAN**: 7
+- **Temuan Tetap**: 176
 - Contoh baru: `desktop:01-home|req|https://example.com/gallery_test_1.jpg`, `desktop:31-admin-settings-akun|req|https://example.com/gallery_test_1.jpg`, `desktop:32-admin-settings-usaha|req|https://example.com/gallery_test_1.jpg`
-- Contoh selesai: `desktop:05-booking-payment|req|http://127.0.0.1:8000/booking/slot-availability?trip_date=2026-12-14&jeep_quantity=2`, `desktop:21-admin-scanner|color|backgroundColor:#020617`, `mobile:21-admin-scanner|color|backgroundColor:#020617`
+- Contoh selesai: `desktop:05-booking-payment|req|http://127.0.0.1:8000/booking/slot-availability?trip_date=2026-12-14&jeep_quantity=2`, `desktop:21-admin-scanner|color|backgroundColor:#020617`, `desktop:23-admin-armada|color|borderTopColor:#FCD34D`
 
 ## Ringkasan per Halaman
 | Halaman | VP | HTTP/Net | Ovfl | Img | <12px | Kontras | Axe | Touch | Font | Warna | Char | H1/Lvl | Empty |
@@ -35,7 +35,7 @@ Dihasilkan: 2026-12-15T05:16:36.506Z | Total halaman × viewport: **108**
 | `20-admin-bookings-modal-confirm` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | `21-admin-scanner` | desktop | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `22-admin-ticket-scan` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `23-admin-armada` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
+| `23-admin-armada` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `24-admin-packages` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `25-admin-schedules` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `26-admin-expenses` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 |
@@ -71,7 +71,7 @@ Dihasilkan: 2026-12-15T05:16:36.506Z | Total halaman × viewport: **108**
 | `20-admin-bookings-modal-confirm` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | `21-admin-scanner` | mobile | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-admin-ticket-scan` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `23-admin-armada` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| `23-admin-armada` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `24-admin-packages` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `25-admin-schedules` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `26-admin-expenses` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
@@ -107,7 +107,7 @@ Dihasilkan: 2026-12-15T05:16:36.506Z | Total halaman × viewport: **108**
 | `20-admin-bookings-modal-confirm` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | `21-admin-scanner` | wide | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `22-admin-ticket-scan` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `23-admin-armada` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
+| `23-admin-armada` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `24-admin-packages` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `25-admin-schedules` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `26-admin-expenses` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 |
@@ -128,7 +128,7 @@ Dihasilkan: 2026-12-15T05:16:36.506Z | Total halaman × viewport: **108**
 - `desktop/31-admin-settings-akun` failed: https://example.com/gallery_test_1.jpg (net::ERR_BLOCKED_BY_ORB)
 - `desktop/32-admin-settings-usaha` failed: https://example.com/gallery_test_1.jpg (net::ERR_BLOCKED_BY_ORB)
 - `desktop/33-admin-settings-beranda` failed: https://example.com/gallery_test_1.jpg (net::ERR_BLOCKED_BY_ORB)
-### 9. Warna di Luar Token (Top Pemakaian) (105 temuan sampel/grup)
+### 9. Warna di Luar Token (Top Pemakaian) (104 temuan sampel/grup)
 - `desktop/01-home` color `#3D6B49` (66x, cth: `svg`)
 - `desktop/01-home` borderTopColor `#DCE6DE` (3x, cth: `div.flex.items-center`)
 - `desktop/05-booking-payment` backgroundColor `#00529C` (1x, cth: `div.w-11.h-11`)
@@ -145,7 +145,6 @@ Dihasilkan: 2026-12-15T05:16:36.506Z | Total halaman × viewport: **108**
 - `#022C22` [lainnya]: **36x** di 18 halaman — `div.font-bold.text-emerald-950`, `section.p-5.rounded-2xl`, `span.block.text-xs`
 - `#EEF2FF` [semantik status]: **30x** di 15 halaman — `button.btn-icon.w-10`, `div.w-9.h-9`
 - `#C7D2FE` [lainnya]: **30x** di 15 halaman — `button.btn-icon.w-10`, `div.w-9.h-9`
-- `#FCD34D` [lainnya]: **12x** di 6 halaman — `div.p-4.rounded-2xl`, `span.px-2.5.py-0.5`
 - `#115E59` [lainnya]: **11x** di 5 halaman — `span.px-2.5.py-1`, `div.w-8.h-8`
 - `#DCE6DE` [lainnya]: **9x** di 3 halaman — `div.flex.items-center`
 - `#3730A3` [lainnya]: **9x** di 3 halaman — `div.w-11.h-11`
@@ -161,6 +160,7 @@ Dihasilkan: 2026-12-15T05:16:36.506Z | Total halaman × viewport: **108**
 - `#D1EED7` [lainnya]: **3x** di 3 halaman — `div.mt-2.5.p-2.5`
 - `#F8FAF9` [lainnya]: **3x** di 3 halaman — `div.bg-[#F8FAF9].rounded-3xl`
 - `#E0E7FF` [semantik status]: **3x** di 3 halaman — `div.w-11.h-11`
+- `#FCD34D` [lainnya]: **3x** di 3 halaman — `span.px-2.5.py-0.5`
 - `#CCFBF1` [lainnya]: **3x** di 3 halaman — `div.w-8.h-8`
 - `#9A3412` [lainnya]: **2x** di 2 halaman — `span.px-2.5.py-1`
 - `#FFF7ED` [semantik status]: **2x** di 2 halaman — `span.px-2.5.py-1`

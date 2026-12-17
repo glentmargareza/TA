@@ -141,16 +141,26 @@
                         </div>
                     </div>
 
-                    <form id="createBackupForm" action="{{ route('admin.security.backup.create') }}" method="POST">
-                        @csrf
-                        <button type="submit"
-                                id="btnCreateBackup"
-                                @if(!$dbSummary['is_supported'] || !$dbSummary['mysqldump_path']) disabled @endif
-                                class="btn-md inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover disabled:opacity-50 disabled:cursor-not-allowed text-white shadow-xs transition-all cursor-pointer active:scale-95">
-                            <x-icon name="plus" class="w-4 h-4 shrink-0" />
-                            <span id="btnCreateBackupLabel">Buat Backup</span>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button type="button"
+                                id="btnOpenUploadBackup"
+                                onclick="openUploadBackupModal()"
+                                class="btn-md inline-flex items-center justify-center gap-2 px-4 rounded-xl border border-wukirsari-primary bg-white hover:bg-wukirsari-sage text-wukirsari-primary transition-all cursor-pointer active:scale-95">
+                            <x-icon name="upload" class="w-4 h-4 shrink-0" />
+                            <span>Unggah File Backup (.sql)</span>
                         </button>
-                    </form>
+
+                        <form id="createBackupForm" action="{{ route('admin.security.backup.create') }}" method="POST">
+                            @csrf
+                            <button type="submit"
+                                    id="btnCreateBackup"
+                                    @if(!$dbSummary['is_supported'] || !$dbSummary['mysqldump_path']) disabled @endif
+                                    class="btn-md inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover disabled:opacity-50 disabled:cursor-not-allowed text-white shadow-xs transition-all cursor-pointer active:scale-95">
+                                <x-icon name="plus" class="w-4 h-4 shrink-0" />
+                                <span id="btnCreateBackupLabel">Buat Backup</span>
+                            </button>
+                        </form>
+                    </div>
                 </div>
 
                 <!-- Informasi Lingkungan Backup (Tanpa Kredensial Rahasia) -->
@@ -202,7 +212,12 @@
                         @forelse($backups as $backup)
                         <div class="p-4 space-y-2.5">
                             <div class="flex items-start justify-between gap-2">
-                                <div class="font-display font-bold text-sm text-merapiText-primary min-w-0 break-all">{{ $backup['filename'] }}</div>
+                                <div class="min-w-0 space-y-1">
+                                    <div class="font-display font-bold text-sm text-merapiText-primary break-all">{{ $backup['filename'] }}</div>
+                                    @if(!empty($backup['is_uploaded']) || str_starts_with($backup['filename'], 'upload_'))
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-sky-50 text-sky-800 border border-sky-200 font-semibold text-xs whitespace-nowrap">Diunggah</span>
+                                    @endif
+                                </div>
                                 <span class="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold text-xs shrink-0 whitespace-nowrap">
                                     {{ $backup['size_human'] }}
                                 </span>
@@ -252,7 +267,12 @@
                     @forelse($backups as $backup)
                     <tr class="hover:bg-wukirsari-cream/70 transition-colors">
                         <td class="py-3.5 px-4 sm:px-6 font-display font-bold text-merapiText-primary break-all">
-                            {{ $backup['filename'] }}
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span>{{ $backup['filename'] }}</span>
+                                @if(!empty($backup['is_uploaded']) || str_starts_with($backup['filename'], 'upload_'))
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-sky-50 text-sky-800 border border-sky-200 font-semibold text-xs whitespace-nowrap">Diunggah</span>
+                                @endif
+                            </div>
                         </td>
                         <td class="py-3.5 px-4 text-merapiText-secondary whitespace-nowrap">
                             {{ $backup['created_at_formatted'] }}
@@ -678,8 +698,8 @@
                 Semua data saat ini akan diganti dengan isi backup ini dan tidak dapat dibatalkan.
             </div>
 
-            <p class="text-xs text-merapiText-secondary">
-                Sebelum memulihkan, sistem akan membuat backup pengaman otomatis (<span class="font-display font-semibold">pre-restore_{...}.sql</span>) di folder privat.
+            <p class="text-xs text-merapiText-secondary leading-relaxed">
+                Sebelum memulihkan, sistem akan membuat backup pengaman otomatis (<span class="font-display font-semibold">pre-restore_{...}.sql</span>) di folder privat. Setelah restore selesai, Anda akan keluar otomatis dan perlu masuk kembali.
             </p>
 
             <form id="restoreBackupForm" action="" method="POST" class="space-y-4">
@@ -705,7 +725,108 @@
         </div>
     </div>
 
+    <!-- MODAL UNGGAH FILE BACKUP (.sql) -->
+    <div id="modalUploadBackup" class="fixed inset-0 z-[9998] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden transition-opacity duration-200">
+        <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-wukirsari-border space-y-4">
+            <button type="button" onclick="closeUploadBackupModal()" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup modal unggah">
+                <x-icon name="x-mark" class="w-4 h-4" />
+            </button>
+
+            <div class="flex items-center gap-3 pr-8">
+                <div class="w-11 h-11 rounded-2xl bg-wukirsari-sage border border-wukirsari-border text-wukirsari-primary flex items-center justify-center shrink-0">
+                    <x-icon name="upload" class="w-5 h-5" />
+                </div>
+                <div>
+                    <h2 class="text-base sm:text-lg font-black text-merapiText-primary font-display">Unggah File Backup (.sql)</h2>
+                    <p class="text-xs text-merapiText-secondary">Simpan arsip SQL ke folder privat tanpa memulihkan otomatis</p>
+                </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-medium leading-relaxed">
+                Hanya unggah file backup yang dibuat dari sistem ini. File dari sumber lain dapat merusak atau mengubah data.
+            </div>
+
+            <form id="uploadBackupForm" action="{{ route('admin.security.backup.upload') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                @csrf
+                <div>
+                    <label for="uploadBackupFile" class="block text-xs font-bold text-merapiText-primary mb-1.5">
+                        Pilih File Backup (.sql)
+                    </label>
+                    <input id="uploadBackupFile" name="backup_file" type="file" accept=".sql" required
+                           class="w-full min-h-11 px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm text-merapiText-primary file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-wukirsari-border file:text-xs file:font-semibold file:bg-wukirsari-sage file:text-merapiText-primary hover:file:bg-wukirsari-cream cursor-pointer">
+                    <p class="text-xs text-merapiText-secondary mt-1.5">
+                        Batas ukuran maksimum: <strong class="text-merapiText-primary">{{ $maxUploadSizeHuman ?? '2 MB' }}</strong> (sesuai batas server PHP).
+                    </p>
+                </div>
+
+                <div>
+                    <label for="uploadAdminPassword" class="block text-xs font-bold text-merapiText-primary mb-1.5">
+                        Kata Sandi Admin (Konfirmasi)
+                    </label>
+                    <div class="relative">
+                        <input id="uploadAdminPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi admin Anda"
+                               class="w-full min-h-11 pl-3.5 pr-11 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-wukirsari-primary">
+                        <button type="button" onclick="toggleUploadPasswordVisibility(this)" class="btn-icon w-10 h-10 absolute inset-y-0 right-1 my-auto rounded-full flex items-center justify-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" aria-label="Tampilkan kata sandi">
+                            <span class="icon-eye flex items-center"><x-icon name="eye" class="w-4 h-4" /></span>
+                            <span class="icon-eye-slash hidden flex items-center"><x-icon name="eye-slash" class="w-4 h-4 text-wukirsari-primary" /></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 pt-1">
+                    <button type="button" onclick="closeUploadBackupModal()" class="btn-sm flex-1 px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition-all cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit" id="btnUploadSubmit"
+                            class="btn-sm flex-1 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover disabled:opacity-60 disabled:cursor-wait text-white transition-all cursor-pointer">
+                        Unggah Backup
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
+        function openUploadBackupModal() {
+            const modal = document.getElementById('modalUploadBackup');
+            const form = document.getElementById('uploadBackupForm');
+            const fileInput = document.getElementById('uploadBackupFile');
+            const passInput = document.getElementById('uploadAdminPassword');
+            const submitBtn = document.getElementById('btnUploadSubmit');
+            if (!modal || !form) return;
+
+            if (modal.parentElement !== document.body) {
+                document.body.appendChild(modal);
+            }
+
+            form.reset();
+            if (passInput) passInput.type = 'password';
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Unggah Backup';
+            }
+            modal.classList.remove('hidden');
+            if (fileInput) setTimeout(() => fileInput.focus(), 50);
+        }
+
+        function closeUploadBackupModal() {
+            const modal = document.getElementById('modalUploadBackup');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function toggleUploadPasswordVisibility(btn) {
+            const input = document.getElementById('uploadAdminPassword');
+            if (!input) return;
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            const eye = btn.querySelector('.icon-eye');
+            const eyeSlash = btn.querySelector('.icon-eye-slash');
+            if (eye && eyeSlash) {
+                eye.classList.toggle('hidden', show);
+                eyeSlash.classList.toggle('hidden', !show);
+            }
+            btn.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+        }
         function openRestoreBackupModal(triggerBtn) {
             const modal = document.getElementById('modalRestoreBackup');
             const form = document.getElementById('restoreBackupForm');
@@ -806,9 +927,30 @@
                     if (e.target === restoreModal) closeRestoreBackupModal();
                 });
             }
+
+            const uploadModal = document.getElementById('modalUploadBackup');
+            const uploadForm = document.getElementById('uploadBackupForm');
+            const uploadSubmitBtn = document.getElementById('btnUploadSubmit');
+            if (uploadForm && uploadSubmitBtn) {
+                uploadForm.addEventListener('submit', function() {
+                    uploadSubmitBtn.disabled = true;
+                    uploadSubmitBtn.textContent = 'Mengunggah...';
+                });
+            }
+            if (uploadModal) {
+                uploadModal.addEventListener('click', function(e) {
+                    if (e.target === uploadModal) closeUploadBackupModal();
+                });
+            }
+
             document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && restoreModal && !restoreModal.classList.contains('hidden')) {
-                    closeRestoreBackupModal();
+                if (e.key === 'Escape') {
+                    if (restoreModal && !restoreModal.classList.contains('hidden')) {
+                        closeRestoreBackupModal();
+                    }
+                    if (uploadModal && !uploadModal.classList.contains('hidden')) {
+                        closeUploadBackupModal();
+                    }
                 }
             });
         });

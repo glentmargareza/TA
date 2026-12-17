@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 use InvalidArgumentException;
@@ -65,6 +66,7 @@ class AdminSecurityController extends Controller
 
         $auditReport = $this->securityService->getLatestAuditReport();
         $headersReport = $this->securityService->inspectSecurityHeaders();
+        $maxUploadSizeHuman = $dbSummary['max_upload_size_human'] ?? '2.00 MB';
 
         return view('admin.security', compact(
             'unreadNotificationsCount',
@@ -73,7 +75,8 @@ class AdminSecurityController extends Controller
             'backupCount',
             'latestBackup',
             'auditReport',
-            'headersReport'
+            'headersReport',
+            'maxUploadSizeHuman'
         ));
     }
 
@@ -184,6 +187,57 @@ class AdminSecurityController extends Controller
     }
 
     /**
+     * Memvalidasi dan menyimpan file backup .sql yang diunggah admin (tanpa menjalankan restore).
+     */
+    public function uploadBackup(Request $request): RedirectResponse
+    {
+        if ($redirect = $this->authorizeAdmin()) {
+            return $redirect;
+        }
+
+        /** @var User|null $admin */
+        $admin = Auth::user();
+        $password = (string) $request->input('password', '');
+
+        if ($password === '' || !$admin || !Hash::check($password, (string) $admin->password)) {
+            return redirect()->to(route('admin.security') . '#backup')
+                ->with('error', 'Kata sandi admin tidak valid. Unggahan file backup dibatalkan.');
+        }
+
+        $file = $request->file('backup_file');
+        if (!$file) {
+            return redirect()->to(route('admin.security') . '#backup')
+                ->with('error', "File backup (.sql) tidak ditemukan atau melebihi batas ukuran maksimum ({$this->securityService->getMaxUploadSizeHuman()}).");
+        }
+
+        try {
+            $result = $this->securityService->storeUploadedBackup($file);
+
+            ActivityLog::logAdmin(
+                'Unggah File Backup Database',
+                "Mengunggah arsip backup database ({$result['filename']}, ukuran {$result['size_human']}) ke penyimpanan privat.",
+                'admin',
+                route('admin.security') . '#backup',
+                ['filename' => $result['filename'], 'size_bytes' => $result['size_bytes']],
+                false
+            );
+
+            return redirect()->to(route('admin.security') . '#backup')
+                ->with('success', "File backup berhasil diunggah dan tersimpan sebagai {$result['filename']} ({$result['size_human']}).");
+        } catch (InvalidArgumentException $e) {
+            return redirect()->to(route('admin.security') . '#backup')
+                ->with('error', $e->getMessage());
+        } catch (\Throwable $e) {
+            Log::error('Unggah file backup gagal diproses.', [
+                'error' => $e->getMessage(),
+            ]);
+
+            return redirect()->to(route('admin.security') . '#backup')
+                ->with('error', 'File backup gagal diunggah. Silakan periksa format file dan coba lagi.');
+        }
+    }
+
+    /**
      * Memulihkan database dari file backup SQL di penyimpanan privat setelah membuat pre-restore backup.
      */
     public function restoreBackup(Request $request, string $filename): RedirectResponse
@@ -211,24 +265,43 @@ class AdminSecurityController extends Controller
                 ->with('error', 'Konfirmasi restore tidak valid. Ketik kata RESTORE untuk melanjutkan.');
         }
 
+        /** @var User|null $adminBeforeRestore */
+        $adminBeforeRestore = Auth::user();
+        $adminName = $adminBeforeRestore?->name ?? 'Admin Loket';
+        $adminId = $adminBeforeRestore?->id;
+
         try {
             $result = $this->securityService->restoreDatabaseBackup($filename);
             $safetyFilename = $result['safety_backup']['filename'] ?? '-';
 
-            ActivityLog::logAdmin(
-                'Restore Database Berhasil',
-                "Memulihkan database dari file backup ({$filename}) dengan backup pengaman ({$safetyFilename}).",
-                'admin',
-                route('admin.security') . '#backup',
-                [
+            // Catat log aktivitas SETELAH restore selesai agar tidak tertimpa isi backup
+            $logPayload = [
+                'user_id' => ($adminId && User::whereKey($adminId)->exists()) ? $adminId : null,
+                'type' => 'ADMIN_ACTION',
+                'title' => ActivityLog::cleanTitle('Restore Database Berhasil'),
+                'message' => "{$adminName}: Memulihkan database dari file backup ({$filename}) dengan backup pengaman ({$safetyFilename}).",
+                'icon_type' => 'admin',
+                'link' => route('admin.security') . '#backup',
+                'is_read' => false,
+                'metadata' => [
                     'filename' => $filename,
                     'safety_backup' => $safetyFilename,
                 ],
-                false
-            );
+            ];
 
-            return redirect()->to(route('admin.security') . '#backup')
-                ->with('success', "Database berhasil dipulihkan dari {$filename}. Backup pengaman tersimpan sebagai {$safetyFilename}.");
+            $logged = ActivityLog::create($logPayload);
+            if (!ActivityLog::whereKey($logged->id)->exists()) {
+                ActivityLog::create($logPayload);
+            }
+
+            Auth::logout();
+            if ($request->hasSession()) {
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+            }
+
+            return redirect()->route('login')
+                ->with('success', 'Restore berhasil. Silakan masuk kembali.');
         } catch (\Throwable $e) {
             Log::error('Restore database gagal dijalankan.', [
                 'filename' => $filename,

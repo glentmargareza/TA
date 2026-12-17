@@ -3,7 +3,9 @@
 namespace App\Services;
 
 use Carbon\Carbon;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use InvalidArgumentException;
@@ -53,6 +55,7 @@ class SecurityMaintenanceService
             'mysqldump_path' => $this->detectMysqldumpPath(),
             'mysql_path' => $this->detectMysqlPath(),
             'storage_path_display' => 'storage/app/private/backups/',
+            'max_upload_size_human' => $this->getMaxUploadSizeHuman(),
         ];
     }
 
@@ -140,6 +143,8 @@ class SecurityMaintenanceService
         if (!is_writable($backupDir)) {
             throw new RuntimeException('Folder backup tidak dapat ditulis.');
         }
+
+        $config['ignore_tables'] = $this->resolveExcludedSessionAndCacheTables($config, $connectionName);
 
         $filename = $this->generateUniqueBackupFilename($backupDir, $database, $prefix);
         $finalPath = $backupDir . DIRECTORY_SEPARATOR . $filename;
@@ -334,12 +339,374 @@ class SecurityMaintenanceService
                 'size_human' => $this->formatBytes($sizeBytes),
                 'timestamp' => $mtime,
                 'created_at_formatted' => $this->formatJakartaDateTime($mtime),
+                'is_uploaded' => str_starts_with($filename, 'upload_'),
             ];
         }
 
         usort($items, static fn (array $a, array $b): int => ($b['timestamp'] <=> $a['timestamp']) ?: strcmp($b['filename'], $a['filename']));
 
         return $items;
+    }
+
+    /**
+     * Batas ukuran unggah maksimum dalam byte berdasarkan konfigurasi upload_max_filesize dan post_max_size PHP.
+     */
+    public function getMaxUploadSizeBytes(): int
+    {
+        $uploadMax = $this->parsePhpIniSize((string) ini_get('upload_max_filesize'));
+        $postMax = $this->parsePhpIniSize((string) ini_get('post_max_size'));
+
+        $limits = array_filter([$uploadMax, $postMax], static fn (int $value): bool => $value > 0);
+        if ($limits === []) {
+            return 2 * 1024 * 1024;
+        }
+
+        return min($limits);
+    }
+
+    /**
+     * Teks ukuran batas unggah maksimum yang mudah dibaca admin.
+     */
+    public function getMaxUploadSizeHuman(): string
+    {
+        return $this->formatBytes($this->getMaxUploadSizeBytes());
+    }
+
+    /**
+     * Memvalidasi secara streaming dan menyimpan file backup (.sql) yang diunggah admin ke folder privat backups/.
+     * Nama file ditentukan oleh sistem (upload_{YYYY-MM-DD}_{HH-mm-ss}.sql) dan tidak pernah menjalankan restore otomatis.
+     *
+     * @return array{filename: string, path: string, size_bytes: int, size_human: string, created_at: string}
+     */
+    public function storeUploadedBackup(UploadedFile $file): array
+    {
+        if (!$file->isValid()) {
+            $errCode = $file->getError();
+            if (in_array($errCode, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
+                throw new InvalidArgumentException("Ukuran file melebihi batas maksimum unggahan ({$this->getMaxUploadSizeHuman()}).");
+            }
+            throw new InvalidArgumentException('File backup tidak dapat diterima atau gagal diunggah.');
+        }
+
+        $extension = strtolower($file->getClientOriginalExtension());
+        if ($extension !== 'sql') {
+            throw new InvalidArgumentException('Format file tidak valid: hanya file berekstensi .sql yang diizinkan.');
+        }
+
+        $sourcePath = $file->getRealPath();
+        $size = is_string($sourcePath) && is_file($sourcePath) ? (int) filesize($sourcePath) : (int) $file->getSize();
+        if ($size <= 0) {
+            throw new InvalidArgumentException('File backup kosong dan tidak dapat diunggah.');
+        }
+
+        $maxBytes = $this->getMaxUploadSizeBytes();
+        if ($size > $maxBytes) {
+            throw new InvalidArgumentException("Ukuran file melebihi batas maksimum unggahan ({$this->getMaxUploadSizeHuman()}).");
+        }
+
+        if (!is_string($sourcePath) || !is_readable($sourcePath)) {
+            throw new RuntimeException('File sementara hasil unggahan tidak dapat dibaca.');
+        }
+
+        // Validasi isi SQL secara streaming per baris (tanpa memuat seluruh file ke memori)
+        $this->validateUploadedSqlFile($sourcePath);
+
+        $backupDir = $this->getBackupDirectory();
+        if (!is_dir($backupDir) && !@mkdir($backupDir, 0750, true) && !is_dir($backupDir)) {
+            throw new RuntimeException('Folder backup tidak dapat ditulis.');
+        }
+        if (!is_writable($backupDir)) {
+            throw new RuntimeException('Folder backup tidak dapat ditulis.');
+        }
+
+        $filename = $this->generateUniqueUploadFilename($backupDir);
+        $finalPath = $backupDir . DIRECTORY_SEPARATOR . $filename;
+        $tempPath = $backupDir . DIRECTORY_SEPARATOR . '.tmp_up_' . bin2hex(random_bytes(8)) . '.sql';
+
+        $in = @fopen($sourcePath, 'rb');
+        $out = @fopen($tempPath, 'wb');
+        if ($in === false || $out === false) {
+            if (is_resource($in)) {
+                @fclose($in);
+            }
+            if (is_resource($out)) {
+                @fclose($out);
+            }
+            @unlink($tempPath);
+            throw new RuntimeException('Folder backup tidak dapat ditulis: gagal membuka aliran file backup.');
+        }
+
+        try {
+            $copied = @stream_copy_to_stream($in, $out);
+            @fclose($in);
+            @fclose($out);
+            $in = null;
+            $out = null;
+
+            if ($copied === false || $copied <= 0 || !@rename($tempPath, $finalPath)) {
+                throw new RuntimeException('Gagal menyimpan file backup yang diunggah ke penyimpanan privat.');
+            }
+        } finally {
+            if (is_resource($in)) {
+                @fclose($in);
+            }
+            if (is_resource($out)) {
+                @fclose($out);
+            }
+            if (is_file($tempPath)) {
+                @unlink($tempPath);
+            }
+        }
+
+        $finalSize = (int) filesize($finalPath);
+        $mtime = (int) filemtime($finalPath);
+
+        return [
+            'filename' => $filename,
+            'path' => $finalPath,
+            'size_bytes' => $finalSize,
+            'size_human' => $this->formatBytes($finalSize),
+            'created_at' => $this->formatJakartaDateTime($mtime),
+        ];
+    }
+
+    /**
+     * Memvalidasi file .sql hasil unggahan baris demi baris secara streaming.
+     * Menolak file tanpa header MySQL/MariaDB dump, tanpa tabel inti (users & bookings),
+     * atau berisi perintah SQL berisiko di luar komentar.
+     */
+    public function validateUploadedSqlFile(string $filePath): void
+    {
+        $handle = @fopen($filePath, 'rb');
+        if ($handle === false) {
+            throw new RuntimeException('Gagal membaca file backup untuk validasi.');
+        }
+
+        $hasDumpHeader = false;
+        $hasUsersTable = false;
+        $hasBookingsTable = false;
+        $inBlockComment = false;
+        $lineNumber = 0;
+        $nonEmptyCount = 0;
+
+        try {
+            while (($line = fgets($handle)) !== false) {
+                $lineNumber++;
+                if ($lineNumber === 1) {
+                    $line = preg_replace('/^\xEF\xBB\xBF/', '', $line) ?? $line;
+                }
+
+                $trimmed = trim($line);
+                if ($trimmed === '') {
+                    continue;
+                }
+                $nonEmptyCount++;
+
+                if ($nonEmptyCount <= 20 && (stripos($trimmed, 'mysql dump') !== false || stripos($trimmed, 'mariadb dump') !== false)) {
+                    $hasDumpHeader = true;
+                }
+
+                if ($inBlockComment) {
+                    if (str_contains($trimmed, '*/')) {
+                        $inBlockComment = false;
+                    }
+                    continue;
+                }
+
+                // Abaikan komentar baris standar (-- atau #)
+                if (str_starts_with($trimmed, '--') || str_starts_with($trimmed, '#')) {
+                    continue;
+                }
+
+                // Komentar blok non-eksekusi /* ... */ (bukan /*! conditional comment)
+                if (str_starts_with($trimmed, '/*') && !str_starts_with($trimmed, '/*!')) {
+                    if (!str_contains($trimmed, '*/')) {
+                        $inBlockComment = true;
+                    }
+                    continue;
+                }
+
+                // Ekstrak isi komentar kondisional MariaDB/MySQL (/*!40101 ... */) karena tetap dieksekusi server
+                $candidateSql = $trimmed;
+                if (str_starts_with($candidateSql, '/*!')) {
+                    $candidateSql = preg_replace('/^\/\*!\d*\s*/', '', $candidateSql) ?? $candidateSql;
+                    $candidateSql = preg_replace('/\*\/;?\s*$/', '', $candidateSql) ?? $candidateSql;
+                    $candidateSql = trim($candidateSql);
+                    if ($candidateSql === '') {
+                        continue;
+                    }
+                }
+
+                if (preg_match('/\bCREATE\s+(?:TEMPORARY\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:`[^`]+`\.)?`?(users)`?\b/i', $candidateSql)) {
+                    $hasUsersTable = true;
+                }
+                if (preg_match('/\bCREATE\s+(?:TEMPORARY\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:`[^`]+`\.)?`?(bookings)`?\b/i', $candidateSql)) {
+                    $hasBookingsTable = true;
+                }
+
+                // Hapus isi string literal '...' agar pengecekan perintah berbahaya tidak salah mendeteksi isi data
+                $sanitizedForScan = preg_replace("/'(?:\\\\.|''|[^'\\\\])*'/s", "''", $candidateSql) ?? $candidateSql;
+
+                if (preg_match('/\bINTO\s+(OUTFILE|DUMPFILE)\b/i', $sanitizedForScan, $outfileMatch)) {
+                    $kw = strtoupper($outfileMatch[1]);
+                    throw new InvalidArgumentException("Isi file ditolak: ditemukan perintah SQL berisiko (INTO {$kw}).");
+                }
+
+                // Periksa awal baris maupun pernyataan setelah ';' pada baris yang sama
+                $segments = preg_split('/;\s*/', $sanitizedForScan) ?: [$sanitizedForScan];
+                foreach ($segments as $segment) {
+                    $seg = ltrim($segment);
+                    if ($seg === '' || str_starts_with($seg, '--') || str_starts_with($seg, '#')) {
+                        continue;
+                    }
+
+                    if ($forbiddenLabel = $this->matchForbiddenSqlStatement($seg)) {
+                        throw new InvalidArgumentException("Isi file ditolak: ditemukan perintah SQL berisiko ({$forbiddenLabel}).");
+                    }
+                }
+            }
+        } finally {
+            @fclose($handle);
+        }
+
+        if (!$hasDumpHeader) {
+            throw new InvalidArgumentException('Format file tidak valid: header MySQL dump atau MariaDB dump tidak ditemukan.');
+        }
+
+        if (!$hasUsersTable || !$hasBookingsTable) {
+            throw new InvalidArgumentException('Struktur file backup tidak lengkap: tabel inti sistem (users dan bookings) tidak ditemukan.');
+        }
+    }
+
+    private function matchForbiddenSqlStatement(string $statement): ?string
+    {
+        $patterns = [
+            '/^(?:DROP\s+(?:DATABASE|SCHEMA))(?:\s|`|$)/i' => 'DROP DATABASE',
+            '/^(?:CREATE\s+(?:DATABASE|SCHEMA))(?:\s|`|$)/i' => 'CREATE DATABASE',
+            '/^USE(?:\s|`|$)/i' => 'USE',
+            '/^GRANT(?:\s|$)/i' => 'GRANT',
+            '/^REVOKE(?:\s|$)/i' => 'REVOKE',
+            '/^CREATE\s+(?:DEFINER\s*=\s*\S+\s+)?USER(?:\s|$)/i' => 'CREATE USER',
+            '/^ALTER\s+USER(?:\s|$)/i' => 'ALTER USER',
+            '/^DROP\s+USER(?:\s|$)/i' => 'DROP USER',
+            '/^SET\s+PASSWORD(?:\s|=|$)/i' => 'SET PASSWORD',
+            '/^SET\s+GLOBAL(?:\s|$)/i' => 'SET GLOBAL',
+            '/^LOAD\s+DATA(?:\s|$)/i' => 'LOAD DATA',
+            '/^INSTALL\s+PLUGIN(?:\s|$)/i' => 'INSTALL PLUGIN',
+            '/^CREATE\s+(?:DEFINER\s*=\s*\S+\s+)?FUNCTION(?:\s|$)/i' => 'CREATE FUNCTION',
+            '/^CREATE\s+(?:DEFINER\s*=\s*\S+\s+)?EVENT(?:\s|$)/i' => 'CREATE EVENT',
+            '/^SOURCE(?:\s|$)/i' => 'SOURCE',
+        ];
+
+        foreach ($patterns as $regex => $label) {
+            if (preg_match($regex, $statement)) {
+                return $label;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Menentukan daftar tabel sesi dan cache dari konfigurasi yang benar-benar ada di database target
+     * untuk dikecualikan melalui opsi --ignore-table pada backup baru.
+     *
+     * @return array<int, string>
+     */
+    public function resolveExcludedSessionAndCacheTables(array $dbConfig, string $connectionName): array
+    {
+        $database = (string) ($dbConfig['database'] ?? '');
+        if ($database === '') {
+            return [];
+        }
+
+        $candidates = [];
+        $sessionTable = config('session.table', 'sessions');
+        if (is_string($sessionTable) && $sessionTable !== '') {
+            $candidates[] = $sessionTable;
+        }
+
+        $defaultCacheStore = (string) config('cache.default', 'database');
+        $cacheStores = array_unique(['database', $defaultCacheStore]);
+        foreach ($cacheStores as $storeName) {
+            $storeConfig = config("cache.stores.{$storeName}");
+            if (!is_array($storeConfig) || ($storeConfig['driver'] ?? '') !== 'database') {
+                continue;
+            }
+
+            $cacheTable = $storeConfig['table'] ?? null;
+            if (is_string($cacheTable) && $cacheTable !== '') {
+                $candidates[] = $cacheTable;
+                $lockTable = $storeConfig['lock_table'] ?? null;
+                $candidates[] = (is_string($lockTable) && $lockTable !== '') ? $lockTable : ($cacheTable . '_locks');
+            }
+        }
+
+        $candidates = array_values(array_unique(array_filter(
+            $candidates,
+            static fn ($table): bool => is_string($table) && preg_match('/^[A-Za-z0-9_]+$/', $table) === 1
+        )));
+
+        if ($candidates === []) {
+            return [];
+        }
+
+        try {
+            $placeholders = implode(', ', array_fill(0, count($candidates), '?'));
+            $rows = DB::connection($connectionName)->select(
+                "SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = ? AND TABLE_NAME IN ({$placeholders})",
+                array_merge([$database], $candidates)
+            );
+
+            $existing = array_map(
+                static fn ($row): string => (string) ($row->TABLE_NAME ?? $row->table_name ?? ''),
+                $rows
+            );
+
+            return array_values(array_filter(
+                $candidates,
+                static fn (string $table): bool => in_array($table, $existing, true)
+            ));
+        } catch (\Throwable) {
+            return [];
+        }
+    }
+
+    private function generateUniqueUploadFilename(string $backupDir): string
+    {
+        $timestamp = Carbon::now('Asia/Jakarta')->format('Y-m-d_H-i-s');
+        $base = "upload_{$timestamp}";
+        $candidate = "{$base}.sql";
+        $counter = 2;
+
+        while (file_exists($backupDir . DIRECTORY_SEPARATOR . $candidate)) {
+            $candidate = "{$base}_{$counter}.sql";
+            $counter++;
+        }
+
+        return $candidate;
+    }
+
+    private function parsePhpIniSize(string $value): int
+    {
+        $trimmed = trim($value);
+        if ($trimmed === '' || $trimmed === '0' || str_starts_with($trimmed, '-')) {
+            return 0;
+        }
+
+        if (!preg_match('/^(\d+)\s*([KMG])?B?$/i', $trimmed, $m)) {
+            return (int) $trimmed;
+        }
+
+        $num = (int) $m[1];
+        $unit = strtoupper($m[2] ?? '');
+
+        return match ($unit) {
+            'G' => $num * 1024 * 1024 * 1024,
+            'M' => $num * 1024 * 1024,
+            'K' => $num * 1024,
+            default => $num,
+        };
     }
 
     /**

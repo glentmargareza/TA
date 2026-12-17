@@ -34,11 +34,8 @@ class DatabaseBackupRunner
         $database = (string) ($dbConfig['database'] ?? '');
 
         $env = $this->buildProcessEnvironment();
-        $isMariaDb = $this->isMariaDbClient($binary, $env);
 
         $defaultsFile = null;
-        $command = [$binary];
-
         if ($password !== '') {
             $defaultsFile = $this->createTempDefaultsFile(
                 $host,
@@ -48,30 +45,9 @@ class DatabaseBackupRunner
                 $password,
                 dirname($outputSqlPath)
             );
-            $command[] = '--defaults-extra-file=' . $this->normalizeOptionPath($defaultsFile);
-        } else {
-            $command[] = '--host=' . $host;
-            $command[] = '--port=' . $port;
-            if ($socket !== '') {
-                $command[] = '--socket=' . $socket;
-            }
-            if ($username !== '') {
-                $command[] = '--user=' . $username;
-            }
         }
 
-        // Opsi aman umum yang kompatibel dengan MariaDB maupun MySQL;
-        // jangan menyertakan --column-statistics=0 atau --set-gtid-purged saat klien MariaDB terdeteksi.
-        if (!$isMariaDb) {
-            // Tetap gunakan hanya opsi aman umum tanpa flag khusus versi agar portabel di MySQL/MariaDB.
-        }
-        $command[] = '--single-transaction';
-        $command[] = '--routines';
-        $command[] = '--triggers';
-        $command[] = '--default-character-set=utf8mb4';
-
-        $command[] = '--result-file=' . $this->normalizeNativePath($outputSqlPath);
-        $command[] = $database;
+        $command = $this->buildDumpCommand($dbConfig, $binary, $outputSqlPath, $defaultsFile);
 
         $process = new Process($command, base_path(), $env, null, self::PROCESS_TIMEOUT_SECONDS);
 
@@ -192,6 +168,63 @@ class DatabaseBackupRunner
                 @unlink($defaultsFile);
             }
         }
+    }
+
+    /**
+     * Membangun array argumen perintah mysqldump secara aman (termasuk --ignore-table untuk sesi/cache).
+     *
+     * @return array<int, string>
+     */
+    public function buildDumpCommand(array $dbConfig, string $binaryPath, string $outputSqlPath, ?string $defaultsFile = null): array
+    {
+        $binary = $this->normalizeBinaryPath($binaryPath);
+        $host = trim((string) ($dbConfig['host'] ?? '127.0.0.1'));
+        $host = $host !== '' ? $host : '127.0.0.1';
+        $port = (int) ($dbConfig['port'] ?? 3306);
+        $port = $port > 0 ? $port : 3306;
+        $socket = trim((string) ($dbConfig['unix_socket'] ?? ''));
+        $username = (string) ($dbConfig['username'] ?? '');
+        $database = (string) ($dbConfig['database'] ?? '');
+        $ignoreTables = is_array($dbConfig['ignore_tables'] ?? null) ? $dbConfig['ignore_tables'] : [];
+
+        $env = $this->buildProcessEnvironment();
+        $isMariaDb = ($binary !== '' && is_file($binary)) ? $this->isMariaDbClient($binary, $env) : false;
+
+        $command = [$binary];
+
+        if ($defaultsFile !== null && $defaultsFile !== '') {
+            $command[] = '--defaults-extra-file=' . $this->normalizeOptionPath($defaultsFile);
+        } else {
+            $command[] = '--host=' . $host;
+            $command[] = '--port=' . $port;
+            if ($socket !== '') {
+                $command[] = '--socket=' . $socket;
+            }
+            if ($username !== '') {
+                $command[] = '--user=' . $username;
+            }
+        }
+
+        // Opsi aman umum yang kompatibel dengan MariaDB maupun MySQL;
+        // jangan menyertakan --column-statistics=0 atau --set-gtid-purged saat klien MariaDB terdeteksi.
+        if (!$isMariaDb) {
+            // Gunakan hanya opsi aman umum tanpa flag khusus versi agar portabel di MySQL/MariaDB.
+        }
+        $command[] = '--single-transaction';
+        $command[] = '--routines';
+        $command[] = '--triggers';
+        $command[] = '--default-character-set=utf8mb4';
+
+        foreach ($ignoreTables as $table) {
+            if (is_string($table) && $table !== '' && $database !== '') {
+                $command[] = '--ignore-table=' . $database . '.' . $table;
+            }
+        }
+
+        $command[] = '--result-file=' . $this->normalizeNativePath($outputSqlPath);
+        $command[] = $database;
+
+        return $command;
     }
 
     /**

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T05:21:27.745Z",
+  "generatedAt": "2026-12-17T04:57:09.063Z",
   "results": [
     {
       "prefix": "01-home",
@@ -679,8 +679,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-16 title=\"Jadwal Tanggal: Rabu, 16 Desember 2026\" sessions=4 sum=\"Rabu, 16 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-16\"]"
+          "reason": "date=2026-12-18 title=\"Jadwal Tanggal: Jumat, 18 Desember 2026\" sessions=4 sum=\"Jumat, 18 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-18\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -842,8 +842,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-16 title=\"Jadwal Tanggal: Rabu, 16 Desember 2026\" sessions=4 sum=\"Rabu, 16 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-16\"]"
+          "reason": "date=2026-12-18 title=\"Jadwal Tanggal: Jumat, 18 Desember 2026\" sessions=4 sum=\"Jumat, 18 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-18\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -4797,7 +4797,7 @@
           },
           {
             "key": "22px|8px|12px|600",
-            "count": 12,
+            "count": 9,
             "types": [
               "a"
             ],
@@ -4942,6 +4942,14 @@
         "stickyLarge": [],
         "headingDuplicates": [
           {
+            "text": "Pemeriksaan Security Headers",
+            "count": 2,
+            "selectors": [
+              "h2.notification-title.text-sm",
+              "h2.notification-title.text-sm"
+            ]
+          },
+          {
             "text": "Menunggu Bayar Tunai di Loket Kasir",
             "count": 2,
             "selectors": [
@@ -4953,15 +4961,6 @@
             "text": "Penambahan Armada & Driver",
             "count": 2,
             "selectors": [
-              "h2.notification-title.text-sm",
-              "h2.notification-title.text-sm"
-            ]
-          },
-          {
-            "text": "Alokasi Otomatis Driver & Armada",
-            "count": 3,
-            "selectors": [
-              "h2.notification-title.text-sm",
               "h2.notification-title.text-sm",
               "h2.notification-title.text-sm"
             ]
@@ -6513,8 +6512,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-16 title=\"Jadwal Tanggal: Rabu, 16 Desember 2026\" sessions=4 sum=\"Rabu, 16 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-16\"]"
+          "reason": "date=2026-12-18 title=\"Jadwal Tanggal: Jumat, 18 Desember 2026\" sessions=4 sum=\"Jumat, 18 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-18\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -6749,8 +6748,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-16 title=\"Jadwal Tanggal: Rabu, 16 Desember 2026\" sessions=4 sum=\"Rabu, 16 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-16\"]"
+          "reason": "date=2026-12-18 title=\"Jadwal Tanggal: Jumat, 18 Desember 2026\" sessions=4 sum=\"Jumat, 18 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-18\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -8377,8 +8376,23 @@
         "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
-        "mobileOverflowContainers": [],
-        "mobileOverflowCount": 0,
+        "mobileOverflowContainers": [
+          {
+            "selector": "p.text-xs.text-merapiText-secondary",
+            "overflowX": "hidden",
+            "scrollWidth": 205,
+            "clientWidth": 195,
+            "tableCols": null
+          },
+          {
+            "selector": "p.text-xs.text-merapiText-secondary",
+            "overflowX": "hidden",
+            "scrollWidth": 205,
+            "clientWidth": 195,
+            "tableCols": null
+          }
+        ],
+        "mobileOverflowCount": 2,
         "dataScrollExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
@@ -10288,7 +10302,7 @@
           },
           {
             "key": "22px|8px|12px|600",
-            "count": 12,
+            "count": 8,
             "types": [
               "a"
             ],
@@ -10399,6 +10413,14 @@
         ],
         "headingDuplicates": [
           {
+            "text": "Pemeriksaan Security Headers",
+            "count": 2,
+            "selectors": [
+              "h2.notification-title.text-sm",
+              "h2.notification-title.text-sm"
+            ]
+          },
+          {
             "text": "Menunggu Bayar Tunai di Loket Kasir",
             "count": 2,
             "selectors": [
@@ -10413,29 +10435,13 @@
               "h2.notification-title.text-sm",
               "h2.notification-title.text-sm"
             ]
-          },
-          {
-            "text": "Alokasi Otomatis Driver & Armada",
-            "count": 3,
-            "selectors": [
-              "h2.notification-title.text-sm",
-              "h2.notification-title.text-sm",
-              "h2.notification-title.text-sm"
-            ]
           }
         ],
         "headingDuplicatesCount": 3,
         "labelValueDuplicates": [],
         "labelValueDuplicatesCount": 0,
-        "nominalWraps": [
-          {
-            "type": "nominal",
-            "selector": "strong.font-bold.text-merapiText-primary",
-            "text": "Rp 630.000",
-            "lines": 2
-          }
-        ],
-        "nominalWrapsCount": 1,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
         "overlaps": [],
         "overlapsCount": 0,
         "mobileOverflowContainers": [],
@@ -11761,8 +11767,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-16 title=\"Jadwal Tanggal: Rabu, 16 Desember 2026\" sessions=4 sum=\"Rabu, 16 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-16\"]"
+          "reason": "date=2026-12-18 title=\"Jadwal Tanggal: Jumat, 18 Desember 2026\" sessions=4 sum=\"Jumat, 18 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-18\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -11924,8 +11930,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-16 title=\"Jadwal Tanggal: Rabu, 16 Desember 2026\" sessions=4 sum=\"Rabu, 16 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-16\"]"
+          "reason": "date=2026-12-18 title=\"Jadwal Tanggal: Jumat, 18 Desember 2026\" sessions=4 sum=\"Jumat, 18 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-18\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -15852,7 +15858,7 @@
           },
           {
             "key": "22px|8px|12px|600",
-            "count": 12,
+            "count": 8,
             "types": [
               "a"
             ],
@@ -15997,6 +16003,14 @@
         "stickyLarge": [],
         "headingDuplicates": [
           {
+            "text": "Pemeriksaan Security Headers",
+            "count": 2,
+            "selectors": [
+              "h2.notification-title.text-sm",
+              "h2.notification-title.text-sm"
+            ]
+          },
+          {
             "text": "Menunggu Bayar Tunai di Loket Kasir",
             "count": 2,
             "selectors": [
@@ -16008,15 +16022,6 @@
             "text": "Penambahan Armada & Driver",
             "count": 2,
             "selectors": [
-              "h2.notification-title.text-sm",
-              "h2.notification-title.text-sm"
-            ]
-          },
-          {
-            "text": "Alokasi Otomatis Driver & Armada",
-            "count": 3,
-            "selectors": [
-              "h2.notification-title.text-sm",
               "h2.notification-title.text-sm",
               "h2.notification-title.text-sm"
             ]

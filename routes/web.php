@@ -121,6 +121,7 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
     // Manajemen Keamanan (Prioritas 6)
     Route::get('/keamanan', [AdminSecurityController::class, 'index'])->name('security');
     Route::post('/keamanan/backup', [AdminSecurityController::class, 'createBackup'])->name('security.backup.create');
+    Route::post('/keamanan/backup/upload', [AdminSecurityController::class, 'uploadBackup'])->name('security.backup.upload');
     Route::get('/keamanan/backup/{filename}/download', [AdminSecurityController::class, 'downloadBackup'])
         ->where('filename', '[A-Za-z0-9._-]+')
         ->name('security.backup.download');
