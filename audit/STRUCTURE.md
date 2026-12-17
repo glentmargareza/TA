@@ -1,9 +1,9 @@
 # Laporan Audit Struktur UI — Jeep Wukirsari
 
-Dihasilkan: 2026-12-17T04:57:09.097Z | Total halaman × viewport: **108**
+Dihasilkan: 2026-12-17T05:23:05.390Z | Total halaman × viewport: **108**
 
 ## Perubahan sejak baseline
-- **Temuan BARU**: 23 | **TERSELESAIKAN**: 18 | **Tetap**: 297
+- **Temuan BARU**: 26 | **TERSELESAIKAN**: 18 | **Tetap**: 297
 
 ## Agregat Situs-Wide
 - **Rata-rata varian tombol/halaman**: 4.1 | **Skala radius**: 12px, pill/full, 16px, 24px, 8px
@@ -37,7 +37,7 @@ Dihasilkan: 2026-12-17T04:57:09.097Z | Total halaman × viewport: **108**
 | `27-admin-reports-penjualan` | desktop | 0 | 0 | 0 | 0 | 0 | 4 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `28-admin-reports-laba-rugi` | desktop | 0 | 0 | 0 | 3 | 0 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 48 | 0 |
 | `29-admin-reviews` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `30-admin-notifications` | desktop | 0 | 0 | 0 | 5 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| `30-admin-notifications` | desktop | 0 | 0 | 0 | 5 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | `31-admin-settings-akun` | desktop | 0 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `32-admin-settings-usaha` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `33-admin-settings-beranda` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -64,7 +64,7 @@ Dihasilkan: 2026-12-17T04:57:09.097Z | Total halaman × viewport: **108**
 | `27-admin-reports-penjualan` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `28-admin-reports-laba-rugi` | mobile | 0 | 0 | 0 | 1 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 23 | 0 |
 | `29-admin-reviews` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `30-admin-notifications` | mobile | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 3 | 0 | 0 |
+| `30-admin-notifications` | mobile | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 4 | 0 | 0 |
 | `31-admin-settings-akun` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `32-admin-settings-usaha` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `33-admin-settings-beranda` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
@@ -93,7 +93,7 @@ Dihasilkan: 2026-12-17T04:57:09.097Z | Total halaman × viewport: **108**
 | `27-admin-reports-penjualan` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `28-admin-reports-laba-rugi` | wide | 0 | 0 | 0 | 3 | 0 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 48 | 0 |
 | `29-admin-reviews` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `30-admin-notifications` | wide | 0 | 0 | 0 | 5 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| `30-admin-notifications` | wide | 0 | 0 | 0 | 5 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | `31-admin-settings-akun` | wide | 0 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `32-admin-settings-usaha` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `33-admin-settings-beranda` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -150,7 +150,7 @@ Dihasilkan: 2026-12-17T04:57:09.097Z | Total halaman × viewport: **108**
 - [S1 Kartu Bersarang d=3] `wide/23-admin-armada`: `div.bg-white.rounded-2xl > div.bg-[#F8FAF9].rounded-3xl > div.flex.items-center`
 - [S1 Kartu Bersarang d=3] `wide/23-admin-armada`: `div.bg-white.rounded-2xl > div.bg-[#F8FAF9].rounded-3xl > div.flex.items-center`
 - [S2 Tombol Primer Ganda=2] `desktop/21-admin-scanner`: `#btnStartScan` "Mulai Kamera Scanner", `#btnManualSubmit` "Periksa Data E-Tiket"
-- ...dan 244 temuan detail lainnya (lihat `audit/structure.json`).
+- ...dan 247 temuan detail lainnya (lihat `audit/structure.json`).
 
 ## Check 17: Fixed/Sticky vs Kotak QR (Halaman 06, Mobile)
 | Viewport | Status | Keterangan |

@@ -32,22 +32,69 @@
             $auditTotal = is_array($auditCounts) ? (int) ($auditCounts['total'] ?? 0) : null;
             $auditStatus = $auditReport['summary']['status'] ?? 'not_run';
 
-            $auditCardValue = match (true) {
-                $auditReport === null => 'Belum Audit',
-                $auditStatus === 'error' => 'Gagal',
-                default => (string) $auditTotal,
+            $classifyAuditToolError = static function (?string $rawError): string {
+                $err = strtolower((string) $rawError);
+                if (
+                    str_contains($err, 'not recognized')
+                    || str_contains($err, 'not found')
+                    || str_contains($err, 'tidak ditemukan')
+                    || str_contains($err, 'native stack trace')
+                    || str_contains($err, 'assertion failed')
+                    || str_contains($err, 'csprng')
+                    || str_contains($err, 'node.exe')
+                    || str_contains($err, 'no such file')
+                    || str_contains($err, 'cannot run')
+                ) {
+                    return 'unavailable';
+                }
+
+                if (str_contains($err, 'timeout') || str_contains($err, 'timed out')) {
+                    return 'timeout';
+                }
+
+                return 'failed';
             };
-            $auditCardUnit = ($auditReport !== null && $auditStatus !== 'error') ? 'Kerentanan' : null;
-            $auditCardVariant = match (true) {
-                $auditReport === null => 'amber',
-                $auditStatus === 'error' || $auditStatus === 'partial_error' => 'rose',
-                $auditTotal > 0 => 'rose',
-                default => 'emerald',
+
+            $auditToolErrors = [];
+            if ($auditReport !== null) {
+                foreach (['composer', 'npm'] as $tKey) {
+                    if (($auditReport[$tKey]['status'] ?? null) === 'error') {
+                        $auditToolErrors[] = $classifyAuditToolError($auditReport[$tKey]['error'] ?? '');
+                    }
+                }
+            }
+
+            $auditUiState = match (true) {
+                $auditReport === null => 'not_run',
+                $auditStatus === 'clean' => 'clean',
+                $auditStatus === 'vulnerable' || ($auditTotal !== null && $auditTotal > 0) => 'vulnerable',
+                $auditToolErrors !== [] && collect($auditToolErrors)->every(fn ($c) => $c === 'unavailable') => 'unavailable',
+                default => 'failed',
             };
-            $auditCardSubtext = match (true) {
-                $auditReport === null => 'Klik Jalankan Audit di tab Audit Dependensi',
-                $auditStatus === 'error' => 'Perintah audit tidak dapat dijalankan di server ini',
-                $auditStatus === 'partial_error' => 'Sebagian alat audit gagal dijalankan di server ini',
+
+            $auditCardValue = match ($auditUiState) {
+                'not_run' => 'Belum Audit',
+                'clean' => 'Aman',
+                'vulnerable' => 'Ada temuan',
+                'unavailable' => 'Belum tersedia',
+                'failed' => 'Gagal dijalankan',
+            };
+            $auditCardUnit = match ($auditUiState) {
+                'clean' => '0 Kerentanan',
+                'vulnerable' => $auditTotal . ' Kerentanan',
+                default => null,
+            };
+            $auditCardVariant = match ($auditUiState) {
+                'not_run' => 'slate',
+                'clean' => 'emerald',
+                'vulnerable' => 'rose',
+                'unavailable' => 'slate',
+                'failed' => 'amber',
+            };
+            $auditCardSubtext = match ($auditUiState) {
+                'not_run' => 'Klik Jalankan Audit di tab Audit Dependensi',
+                'unavailable' => 'Perintah audit belum tersedia di server ini.',
+                'failed' => 'Pemeriksaan melebihi batas waktu atau mengalami kendala.',
                 default => 'Terakhir: ' . ($auditReport['checked_at_formatted'] ?? '-'),
             };
 
@@ -58,8 +105,8 @@
             $headersHasError = !empty($headersReport['http_error']);
             $headersCardSubtext = match (true) {
                 $headersHasError => 'Kendala pemeriksaan HTTP',
-                $headersInactiveCount > 0 => $headersInactiveCount . ' belum aktif · Middleware aktif di bootstrap/app.php',
-                default => ($headersReport['registered_in_kernel'] ?? false) ? 'Semua header aktif di kernel' : 'Middleware belum terdaftar',
+                $headersInactiveCount > 0 => $headersInactiveCount . ' belum aktif',
+                default => ($headersReport['registered_in_kernel'] ?? false) ? 'Semua header aktif' : 'Middleware belum terdaftar',
             };
         @endphp
 
@@ -325,9 +372,17 @@
         <div id="tab-content-audit" class="security-tab-content hidden space-y-4 sm:space-y-6">
             <div class="bg-white rounded-2xl border border-wukirsari-border shadow-2xs overflow-hidden">
                 <div class="p-4 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-wukirsari-cream/50">
+                    @php
+                        $auditHeaderBoxClass = match ($auditUiState) {
+                            'clean' => 'bg-emerald-50 text-emerald-800',
+                            'vulnerable' => 'bg-rose-50 text-rose-700',
+                            'failed' => 'bg-amber-50 text-amber-800',
+                            default => 'bg-wukirsari-sage text-merapiText-primary',
+                        };
+                    @endphp
                     <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-50 text-amber-800 flex items-center justify-center font-bold shrink-0">
-                            <x-icon name="clipboard-check" class="w-5 h-5 text-amber-700" />
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl {{ $auditHeaderBoxClass }} flex items-center justify-center font-bold shrink-0">
+                            <x-icon name="clipboard-check" class="w-5 h-5" />
                         </div>
                         <div>
                             <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Audit Dependensi (Composer & NPM)</h2>
@@ -362,14 +417,14 @@
                         </div>
                         <div class="p-3 rounded-xl bg-white border border-wukirsari-border">
                             <span class="text-xs font-semibold text-merapiText-muted block">Status Keseluruhan</span>
-                            @if($auditStatus === 'clean')
+                            @if($auditUiState === 'clean')
                                 <span class="font-bold text-emerald-700 mt-0.5 block">Aman (0 Kerentanan)</span>
-                            @elseif($auditStatus === 'vulnerable')
-                                <span class="font-bold text-rose-700 mt-0.5 block">Ditemukan {{ $auditTotal }} Kerentanan</span>
-                            @elseif($auditStatus === 'partial_error')
-                                <span class="font-bold text-amber-700 mt-0.5 block">Sebagian alat audit gagal dijalankan di server ini</span>
+                            @elseif($auditUiState === 'vulnerable')
+                                <span class="font-bold text-rose-700 mt-0.5 block">Ada temuan ({{ $auditTotal }} Kerentanan)</span>
+                            @elseif($auditUiState === 'unavailable')
+                                <span class="font-bold text-merapiText-secondary mt-0.5 block">Belum tersedia — Perintah audit belum tersedia di server ini.</span>
                             @else
-                                <span class="font-bold text-rose-700 mt-0.5 block">Perintah audit tidak dapat dijalankan di server ini</span>
+                                <span class="font-bold text-amber-700 mt-0.5 block">Gagal dijalankan — Pemeriksaan melebihi batas waktu atau mengalami kendala.</span>
                             @endif
                         </div>
                         <div class="p-3 rounded-xl bg-white border border-wukirsari-border">
@@ -418,33 +473,41 @@
                                 $toolData = $auditReport[$toolKey] ?? null;
                                 $tStatus = $toolData['status'] ?? 'error';
                                 $tCounts = $toolData['counts'] ?? null;
+                                $tErrorKind = $tStatus === 'error' ? $classifyAuditToolError($toolData['error'] ?? '') : null;
+                                $tCardStyle = match (true) {
+                                    $tStatus === 'clean' => 'bg-emerald-50/50 border-emerald-200',
+                                    $tStatus === 'vulnerable' => 'bg-rose-50/70 border-rose-200',
+                                    $tErrorKind === 'unavailable' => 'bg-wukirsari-cream border-wukirsari-border',
+                                    default => 'bg-amber-50/60 border-amber-200',
+                                };
                             @endphp
-                            <div class="p-4 rounded-2xl border {{ $tStatus === 'error' ? 'bg-rose-50/70 border-rose-200' : ($tStatus === 'vulnerable' ? 'bg-amber-50/60 border-amber-200' : 'bg-emerald-50/50 border-emerald-200') }} space-y-2">
+                            <div class="p-4 rounded-2xl border {{ $tCardStyle }} space-y-2">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="font-bold text-merapiText-primary text-sm font-display">{{ $toolTitle }}</span>
                                     @if($tStatus === 'clean')
                                         <x-badge status="ACTIVE" label="Aman (0)" :dot="true" />
                                     @elseif($tStatus === 'vulnerable')
-                                        <x-badge status="CANCELLED" :label="($tCounts['total'] ?? 0) . ' Kerentanan'" :dot="true" />
+                                        <x-badge status="CANCELLED" :label="'Ada temuan (' . ($tCounts['total'] ?? 0) . ')'" :dot="true" />
+                                    @elseif($tErrorKind === 'unavailable')
+                                        <x-badge status="INACTIVE" label="Belum tersedia" :dot="true" />
                                     @else
-                                        <x-badge status="MAINTENANCE" label="Error Tool" :dot="true" />
+                                        <x-badge status="PENDING" label="Gagal dijalankan" :dot="true" />
                                     @endif
                                 </div>
                                 <p class="text-xs font-display text-merapiText-secondary">{{ $toolData['command'] ?? '-' }}</p>
 
                                 @if($tStatus === 'error')
                                     @php
-                                        $rawAuditErr = strtolower((string) ($toolData['error'] ?? ''));
-                                        $friendlyAuditErr = match (true) {
-                                            str_contains($rawAuditErr, 'not recognized') || str_contains($rawAuditErr, 'not found') || str_contains($rawAuditErr, 'tidak ditemukan')
-                                                => 'Perintah audit belum tersedia di lingkungan PATH server ini.',
-                                            str_contains($rawAuditErr, 'timeout') || str_contains($rawAuditErr, 'timed out')
-                                                => 'Pemeriksaan audit melebihi batas waktu eksekusi server.',
-                                            default
-                                                => 'Perintah audit tidak dapat dijalankan di server ini.',
+                                        $friendlyAuditErr = match ($tErrorKind) {
+                                            'unavailable' => 'Perintah audit belum tersedia di server ini.',
+                                            'timeout' => 'Pemeriksaan audit melebihi batas waktu.',
+                                            default => 'Pemeriksaan audit gagal dijalankan.',
                                         };
+                                        $errBoxClass = $tErrorKind === 'unavailable'
+                                            ? 'bg-white border border-wukirsari-border text-merapiText-secondary'
+                                            : 'bg-white border border-amber-200 text-amber-800';
                                     @endphp
-                                    <div class="p-2.5 rounded-xl bg-white border border-rose-200 text-rose-800 text-xs font-medium leading-relaxed">
+                                    <div class="p-2.5 rounded-xl {{ $errBoxClass }} text-xs font-medium leading-relaxed">
                                         {{ $friendlyAuditErr }}
                                     </div>
                                 @elseif(is_array($tCounts))
@@ -508,8 +571,10 @@
                                 @empty
                                 <tr>
                                     <td colspan="5" class="py-8 px-4 text-center">
-                                        @if($auditStatus === 'error')
-                                            <p class="text-xs font-bold text-rose-700">Data paket tidak tersedia karena perintah audit tidak dapat dijalankan di server ini.</p>
+                                        @if($auditUiState === 'unavailable')
+                                            <p class="text-xs font-bold text-merapiText-secondary">Data paket belum tersedia karena perintah audit belum tersedia di server ini.</p>
+                                        @elseif($auditUiState === 'failed')
+                                            <p class="text-xs font-bold text-amber-700">Data paket belum tersedia karena pemeriksaan audit gagal dijalankan.</p>
                                         @else
                                             <p class="text-sm font-bold text-emerald-800">Tidak Ada Paket Terdampak Kerentanan (0 Kerentanan)</p>
                                             <p class="text-xs text-merapiText-secondary mt-1">Berdasarkan hasil langsung dari <code class="font-display font-semibold">composer audit</code> dan <code class="font-display font-semibold">npm.cmd audit</code> pada pemeriksaan terakhir.</p>
@@ -669,7 +734,7 @@
                     </div>
                     <h3 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Belum Ada Laporan Pemindaian OWASP ZAP</h3>
                     <p class="text-sm text-merapiText-secondary max-w-2xl mx-auto leading-relaxed">
-                        Laporan OWASP ZAP adalah hasil pemindaian keamanan dinamis (DAST) yang memeriksa celah pada aplikasi berjalan seperti XSS, injeksi SQL, atau celah konfigurasi server. Untuk menambahkan hasil pemindaian, jalankan Baseline atau Full Scan di aplikasi OWASP ZAP terhadap URL situs, lalu ekspor laporannya (format JSON/HTML) ke penyimpanan privat <span class="font-display font-semibold text-merapiText-primary">storage/app/private/</span> saat modul laporan Tahap 5 diaktifkan.
+                        Laporan OWASP ZAP berfungsi merangkum hasil pemindaian keamanan dinamis pada aplikasi yang sedang berjalan (seperti celah XSS, injeksi SQL, atau konfigurasi header yang kurang aman). Untuk menambahkan hasil pemindaian, jalankan Baseline atau Full Scan di aplikasi OWASP ZAP terhadap URL situs, lalu ekspor laporannya dalam format JSON atau HTML ke penyimpanan privat <span class="font-display font-semibold text-merapiText-primary">storage/app/private/</span> saat modul laporan Tahap 5 diaktifkan.
                     </p>
                 </div>
             </div>

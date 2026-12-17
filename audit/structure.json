@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T04:57:09.063Z",
+  "generatedAt": "2026-12-17T05:23:05.347Z",
   "results": [
     {
       "prefix": "01-home",
@@ -4797,7 +4797,7 @@
           },
           {
             "key": "22px|8px|12px|600",
-            "count": 9,
+            "count": 6,
             "types": [
               "a"
             ],
@@ -4942,6 +4942,14 @@
         "stickyLarge": [],
         "headingDuplicates": [
           {
+            "text": "Backup Database Berhasil",
+            "count": 2,
+            "selectors": [
+              "h2.notification-title.text-sm",
+              "h2.notification-title.text-sm"
+            ]
+          },
+          {
             "text": "Pemeriksaan Security Headers",
             "count": 2,
             "selectors": [
@@ -4966,7 +4974,7 @@
             ]
           }
         ],
-        "headingDuplicatesCount": 3,
+        "headingDuplicatesCount": 4,
         "labelValueDuplicates": [],
         "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
@@ -8381,14 +8389,14 @@
             "selector": "p.text-xs.text-merapiText-secondary",
             "overflowX": "hidden",
             "scrollWidth": 205,
-            "clientWidth": 195,
+            "clientWidth": 198,
             "tableCols": null
           },
           {
             "selector": "p.text-xs.text-merapiText-secondary",
             "overflowX": "hidden",
             "scrollWidth": 205,
-            "clientWidth": 195,
+            "clientWidth": 198,
             "tableCols": null
           }
         ],
@@ -10294,7 +10302,7 @@
         "btnVariants": [
           {
             "key": "40px|8px|12px|600",
-            "count": 12,
+            "count": 14,
             "types": [
               "button"
             ],
@@ -10302,7 +10310,7 @@
           },
           {
             "key": "22px|8px|12px|600",
-            "count": 8,
+            "count": 6,
             "types": [
               "a"
             ],
@@ -10413,6 +10421,14 @@
         ],
         "headingDuplicates": [
           {
+            "text": "Backup Database Berhasil",
+            "count": 2,
+            "selectors": [
+              "h2.notification-title.text-sm",
+              "h2.notification-title.text-sm"
+            ]
+          },
+          {
             "text": "Pemeriksaan Security Headers",
             "count": 2,
             "selectors": [
@@ -10437,7 +10453,7 @@
             ]
           }
         ],
-        "headingDuplicatesCount": 3,
+        "headingDuplicatesCount": 4,
         "labelValueDuplicates": [],
         "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
@@ -15858,7 +15874,7 @@
           },
           {
             "key": "22px|8px|12px|600",
-            "count": 8,
+            "count": 6,
             "types": [
               "a"
             ],
@@ -16003,6 +16019,14 @@
         "stickyLarge": [],
         "headingDuplicates": [
           {
+            "text": "Backup Database Berhasil",
+            "count": 2,
+            "selectors": [
+              "h2.notification-title.text-sm",
+              "h2.notification-title.text-sm"
+            ]
+          },
+          {
             "text": "Pemeriksaan Security Headers",
             "count": 2,
             "selectors": [
@@ -16027,7 +16051,7 @@
             ]
           }
         ],
-        "headingDuplicatesCount": 3,
+        "headingDuplicatesCount": 4,
         "labelValueDuplicates": [],
         "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
