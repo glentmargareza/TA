@@ -1566,4 +1566,84 @@ class BookingPaymentTest extends TestCase
             'customer_phone' => '081234567890',
         ]);
     }
+
+    /**
+     * Memverifikasi tampilan halaman pembayaran setelah nomor VA terbit dan saat VA kedaluwarsa.
+     */
+    public function test_payment_page_displays_issued_va_and_expired_va_states(): void
+    {
+        $bookingActive = $this->createIsolatedBooking([
+            'payment_mode' => 'DP',
+            'total_amount' => 500000,
+            'paid_amount' => 150000,
+            'remaining_amount' => 350000,
+            'lock_expires_at' => now('Asia/Jakarta')->addMinutes(25),
+        ]);
+
+        Payment::create([
+            'booking_id' => $bookingActive->id,
+            'order_id' => null,
+            'transaction_ref' => 'TRX-VA-ACTIVE-' . Str::random(6),
+            'payment_stage' => 'DOWN_PAYMENT',
+            'payment_type' => 'bri_va',
+            'payment_method' => 'bri_va',
+            'va_number' => '8880812345678901',
+            'base_amount' => 150000,
+            'admin_fee' => 4000,
+            'gross_amount' => 154000,
+            'payment_status' => 'PENDING',
+            'expires_at' => now('Asia/Jakarta')->addMinutes(25),
+        ]);
+
+        $responseActive = $this->get(route('booking.payment', $bookingActive->booking_code));
+        $responseActive->assertStatus(200);
+        $activeHtml = $responseActive->getContent();
+
+        $activeAutoCount = substr_count($activeHtml, 'diperbarui otomatis setelah pembayaran diterima')
+            + substr_count($activeHtml, 'aktif otomatis setelah pembayaran diterima');
+        $this->assertSame(1, $activeAutoCount);
+
+        $responseActive->assertDontSee('Klik tombol Terbitkan', false);
+        $responseActive->assertSee('8880 8123 4567 8901');
+        $responseActive->assertSee('data-copy="8880812345678901"', false);
+        $responseActive->assertSee('Sisa waktu pembayaran');
+
+        $bookingExpired = $this->createIsolatedBooking([
+            'payment_mode' => 'DP',
+            'total_amount' => 500000,
+            'paid_amount' => 150000,
+            'remaining_amount' => 350000,
+            'lock_expires_at' => now('Asia/Jakarta')->addMinutes(10),
+        ]);
+
+        Payment::create([
+            'booking_id' => $bookingExpired->id,
+            'order_id' => null,
+            'transaction_ref' => 'TRX-VA-EXPIRED-' . Str::random(6),
+            'payment_stage' => 'DOWN_PAYMENT',
+            'payment_type' => 'bri_va',
+            'payment_method' => 'bri_va',
+            'va_number' => '8880899988887777',
+            'base_amount' => 150000,
+            'admin_fee' => 4000,
+            'gross_amount' => 154000,
+            'payment_status' => 'EXPIRED',
+            'expires_at' => now('Asia/Jakarta')->subMinutes(5),
+        ]);
+
+        $responseExpired = $this->get(route('booking.payment', $bookingExpired->booking_code));
+        $responseExpired->assertStatus(200);
+        $expiredHtml = $responseExpired->getContent();
+
+        $expiredAutoCount = substr_count($expiredHtml, 'diperbarui otomatis setelah pembayaran diterima')
+            + substr_count($expiredHtml, 'aktif otomatis setelah pembayaran diterima');
+        $this->assertSame(1, $expiredAutoCount);
+
+        $responseExpired->assertDontSee('Klik tombol Terbitkan', false);
+        $responseExpired->assertSee('8880 8999 8888 7777');
+        $responseExpired->assertSee('data-copy="8880899988887777"', false);
+        $responseExpired->assertSee('Waktu pembayaran habis');
+        $responseExpired->assertSee('Pilih Metode Lain');
+        $this->assertMatchesRegularExpression('/<button[^>]*id="btnCopyBriVa"[^>]*disabled/', $expiredHtml);
+    }
 }

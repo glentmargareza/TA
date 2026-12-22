@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T12:09:03.475Z",
+  "generatedAt": "2026-12-18T06:16:36.768Z",
   "results": [
     {
       "prefix": "01-home",
@@ -49,6 +49,18 @@
             "color": "#DCE6DE",
             "count": 3,
             "sampleSelector": "div.flex.items-center"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#0B2012",
+            "count": 3,
+            "sampleSelector": "div.bg-[#0B2012].rounded-2xl"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#0E2716",
+            "count": 1,
+            "sampleSelector": "div.bg-[#0E2716].rounded-2xl"
           }
         ],
         "forbiddenChars": {
@@ -315,7 +327,7 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-DM101/payment",
+      "url": "/booking/WKR-1YJVGJ/payment",
       "role": "Publik (Guest)",
       "state": "Halaman pembayaran reservasi",
       "viewport": "desktop",
@@ -347,20 +359,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "backgroundColor",
-            "color": "#00529C",
-            "count": 1,
-            "sampleSelector": "div.w-11.h-11"
-          },
-          {
-            "prop": "color",
-            "color": "#0C4A6E",
-            "count": 1,
-            "sampleSelector": "p.text-xs.text-sky-900"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -387,7 +386,7 @@
     {
       "prefix": "06-booking-success",
       "name": "booking-success",
-      "url": "/booking/WKR-DM112/success",
+      "url": "/booking/WKR-V9O0J2/success",
       "role": "Publik (Guest)",
       "state": "E-tiket boarding pass & QR Code",
       "viewport": "desktop",
@@ -453,7 +452,7 @@
     {
       "prefix": "07-ticket-show-public",
       "name": "ticket-show-public",
-      "url": "/tiket/WKR-DM112",
+      "url": "/tiket/WKR-V9O0J2",
       "role": "Publik (Guest)",
       "state": "Verifikasi QR e-tiket publik",
       "viewport": "desktop",
@@ -544,7 +543,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [],
+        "nonTokenColors": [
+          {
+            "prop": "backgroundColor",
+            "color": "#0B2012",
+            "count": 1,
+            "sampleSelector": "div.bg-[#0B2012].border"
+          }
+        ],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -939,7 +945,7 @@
     {
       "prefix": "15-user-cek-tiket",
       "name": "user-cek-tiket",
-      "url": "/cek-tiket?code=WKR-DM112",
+      "url": "/cek-tiket?code=WKR-V9O0J2",
       "role": "Wisatawan (User)",
       "state": "Hasil pencarian tiket mandiri",
       "viewport": "desktop",
@@ -1123,27 +1129,9 @@
         "nonTokenColors": [
           {
             "prop": "color",
-            "color": "#4338CA",
-            "count": 3,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#EEF2FF",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#C7D2FE",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
           }
         ],
         "forbiddenChars": {
@@ -1207,12 +1195,6 @@
         "nonTokenColors": [
           {
             "prop": "color",
-            "color": "#4338CA",
-            "count": 3,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
@@ -1222,18 +1204,6 @@
             "color": "#022C22",
             "count": 2,
             "sampleSelector": "#detail_remaining_box"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#EEF2FF",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#C7D2FE",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
           }
         ],
         "forbiddenChars": {
@@ -1297,27 +1267,15 @@
         "nonTokenColors": [
           {
             "prop": "color",
-            "color": "#4338CA",
-            "count": 3,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
           },
           {
-            "prop": "backgroundColor",
-            "color": "#EEF2FF",
+            "prop": "color",
+            "color": "#451A03",
             "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#C7D2FE",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
+            "sampleSelector": "#assign_request_text"
           }
         ],
         "forbiddenChars": {
@@ -1381,27 +1339,9 @@
         "nonTokenColors": [
           {
             "prop": "color",
-            "color": "#4338CA",
-            "count": 3,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#EEF2FF",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#C7D2FE",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
           }
         ],
         "forbiddenChars": {
@@ -1608,6 +1548,12 @@
             "sampleSelector": "svg"
           },
           {
+            "prop": "borderTopColor",
+            "color": "#FCD34D",
+            "count": 1,
+            "sampleSelector": "div.p-4.rounded-2xl"
+          },
+          {
             "prop": "backgroundColor",
             "color": "#F8FAF9",
             "count": 1,
@@ -1807,21 +1753,9 @@
         "nonTokenColors": [
           {
             "prop": "color",
-            "color": "#3730A3",
-            "count": 3,
-            "sampleSelector": "div.w-11.h-11"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#E0E7FF",
-            "count": 1,
-            "sampleSelector": "div.w-11.h-11"
           },
           {
             "prop": "color",
@@ -2167,27 +2101,9 @@
         "nonTokenColors": [
           {
             "prop": "color",
-            "color": "#4338CA",
-            "count": 6,
-            "sampleSelector": "div.w-9.h-9"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#EEF2FF",
-            "count": 2,
-            "sampleSelector": "div.w-9.h-9"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#C7D2FE",
-            "count": 2,
-            "sampleSelector": "div.w-9.h-9"
           }
         ],
         "forbiddenChars": {
@@ -2603,6 +2519,18 @@
             "color": "#DCE6DE",
             "count": 3,
             "sampleSelector": "div.flex.items-center"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#0B2012",
+            "count": 3,
+            "sampleSelector": "div.bg-[#0B2012].rounded-2xl"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#0E2716",
+            "count": 1,
+            "sampleSelector": "div.bg-[#0E2716].rounded-2xl"
           }
         ],
         "forbiddenChars": {
@@ -2869,7 +2797,7 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-DM101/payment",
+      "url": "/booking/WKR-1YJVGJ/payment",
       "role": "Publik (Guest)",
       "state": "Halaman pembayaran reservasi",
       "viewport": "mobile",
@@ -2907,12 +2835,6 @@
             "color": "#00529C",
             "count": 1,
             "sampleSelector": "div.w-11.h-11"
-          },
-          {
-            "prop": "color",
-            "color": "#0C4A6E",
-            "count": 1,
-            "sampleSelector": "p.text-xs.text-sky-900"
           }
         ],
         "forbiddenChars": {
@@ -2941,7 +2863,7 @@
     {
       "prefix": "06-booking-success",
       "name": "booking-success",
-      "url": "/booking/WKR-DM112/success",
+      "url": "/booking/WKR-V9O0J2/success",
       "role": "Publik (Guest)",
       "state": "E-tiket boarding pass & QR Code",
       "viewport": "mobile",
@@ -3007,7 +2929,7 @@
     {
       "prefix": "07-ticket-show-public",
       "name": "ticket-show-public",
-      "url": "/tiket/WKR-DM112",
+      "url": "/tiket/WKR-V9O0J2",
       "role": "Publik (Guest)",
       "state": "Verifikasi QR e-tiket publik",
       "viewport": "mobile",
@@ -3098,7 +3020,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [],
+        "nonTokenColors": [
+          {
+            "prop": "backgroundColor",
+            "color": "#0B2012",
+            "count": 1,
+            "sampleSelector": "div.bg-[#0B2012].border"
+          }
+        ],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3493,7 +3422,7 @@
     {
       "prefix": "15-user-cek-tiket",
       "name": "user-cek-tiket",
-      "url": "/cek-tiket?code=WKR-DM112",
+      "url": "/cek-tiket?code=WKR-V9O0J2",
       "role": "Wisatawan (User)",
       "state": "Hasil pencarian tiket mandiri",
       "viewport": "mobile",
@@ -3668,26 +3597,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#4338CA",
-            "count": 3,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#EEF2FF",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#C7D2FE",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3749,27 +3659,9 @@
         "nonTokenColors": [
           {
             "prop": "color",
-            "color": "#4338CA",
-            "count": 3,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
             "color": "#022C22",
             "count": 2,
             "sampleSelector": "#detail_remaining_box"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#EEF2FF",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#C7D2FE",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
           }
         ],
         "forbiddenChars": {
@@ -3833,21 +3725,9 @@
         "nonTokenColors": [
           {
             "prop": "color",
-            "color": "#4338CA",
-            "count": 3,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#EEF2FF",
+            "color": "#451A03",
             "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#C7D2FE",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
+            "sampleSelector": "#assign_request_text"
           }
         ],
         "forbiddenChars": {
@@ -3908,26 +3788,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#4338CA",
-            "count": 3,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#EEF2FF",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#C7D2FE",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4113,6 +3974,12 @@
         },
         "nonTokenColors": [
           {
+            "prop": "borderTopColor",
+            "color": "#FCD34D",
+            "count": 1,
+            "sampleSelector": "div.p-4.rounded-2xl"
+          },
+          {
             "prop": "backgroundColor",
             "color": "#F8FAF9",
             "count": 1,
@@ -4295,20 +4162,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#3730A3",
-            "count": 3,
-            "sampleSelector": "div.w-11.h-11"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#E0E7FF",
-            "count": 1,
-            "sampleSelector": "div.w-11.h-11"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4569,26 +4423,7 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#4338CA",
-            "count": 6,
-            "sampleSelector": "div.w-9.h-9"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#EEF2FF",
-            "count": 2,
-            "sampleSelector": "div.w-9.h-9"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#C7D2FE",
-            "count": 2,
-            "sampleSelector": "div.w-9.h-9"
-          }
-        ],
+        "nonTokenColors": [],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4974,6 +4809,18 @@
             "color": "#DCE6DE",
             "count": 3,
             "sampleSelector": "div.flex.items-center"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#0B2012",
+            "count": 3,
+            "sampleSelector": "div.bg-[#0B2012].rounded-2xl"
+          },
+          {
+            "prop": "backgroundColor",
+            "color": "#0E2716",
+            "count": 1,
+            "sampleSelector": "div.bg-[#0E2716].rounded-2xl"
           }
         ],
         "forbiddenChars": {
@@ -5240,7 +5087,7 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-DM101/payment",
+      "url": "/booking/WKR-1YJVGJ/payment",
       "role": "Publik (Guest)",
       "state": "Halaman pembayaran reservasi",
       "viewport": "wide",
@@ -5278,12 +5125,6 @@
             "color": "#00529C",
             "count": 1,
             "sampleSelector": "div.w-11.h-11"
-          },
-          {
-            "prop": "color",
-            "color": "#0C4A6E",
-            "count": 1,
-            "sampleSelector": "p.text-xs.text-sky-900"
           }
         ],
         "forbiddenChars": {
@@ -5312,7 +5153,7 @@
     {
       "prefix": "06-booking-success",
       "name": "booking-success",
-      "url": "/booking/WKR-DM112/success",
+      "url": "/booking/WKR-V9O0J2/success",
       "role": "Publik (Guest)",
       "state": "E-tiket boarding pass & QR Code",
       "viewport": "wide",
@@ -5378,7 +5219,7 @@
     {
       "prefix": "07-ticket-show-public",
       "name": "ticket-show-public",
-      "url": "/tiket/WKR-DM112",
+      "url": "/tiket/WKR-V9O0J2",
       "role": "Publik (Guest)",
       "state": "Verifikasi QR e-tiket publik",
       "viewport": "wide",
@@ -5469,7 +5310,14 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [],
+        "nonTokenColors": [
+          {
+            "prop": "backgroundColor",
+            "color": "#0B2012",
+            "count": 1,
+            "sampleSelector": "div.bg-[#0B2012].border"
+          }
+        ],
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5864,7 +5712,7 @@
     {
       "prefix": "15-user-cek-tiket",
       "name": "user-cek-tiket",
-      "url": "/cek-tiket?code=WKR-DM112",
+      "url": "/cek-tiket?code=WKR-V9O0J2",
       "role": "Wisatawan (User)",
       "state": "Hasil pencarian tiket mandiri",
       "viewport": "wide",
@@ -6048,27 +5896,9 @@
         "nonTokenColors": [
           {
             "prop": "color",
-            "color": "#4338CA",
-            "count": 3,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#EEF2FF",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#C7D2FE",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
           }
         ],
         "forbiddenChars": {
@@ -6132,12 +5962,6 @@
         "nonTokenColors": [
           {
             "prop": "color",
-            "color": "#4338CA",
-            "count": 3,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
@@ -6147,18 +5971,6 @@
             "color": "#022C22",
             "count": 2,
             "sampleSelector": "#detail_remaining_box"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#EEF2FF",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#C7D2FE",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
           }
         ],
         "forbiddenChars": {
@@ -6222,27 +6034,15 @@
         "nonTokenColors": [
           {
             "prop": "color",
-            "color": "#4338CA",
-            "count": 3,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
           },
           {
-            "prop": "backgroundColor",
-            "color": "#EEF2FF",
+            "prop": "color",
+            "color": "#451A03",
             "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#C7D2FE",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
+            "sampleSelector": "#assign_request_text"
           }
         ],
         "forbiddenChars": {
@@ -6306,27 +6106,9 @@
         "nonTokenColors": [
           {
             "prop": "color",
-            "color": "#4338CA",
-            "count": 3,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#EEF2FF",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#C7D2FE",
-            "count": 1,
-            "sampleSelector": "button.btn-icon.w-10"
           }
         ],
         "forbiddenChars": {
@@ -6533,6 +6315,12 @@
             "sampleSelector": "svg"
           },
           {
+            "prop": "borderTopColor",
+            "color": "#FCD34D",
+            "count": 1,
+            "sampleSelector": "div.p-4.rounded-2xl"
+          },
+          {
             "prop": "backgroundColor",
             "color": "#F8FAF9",
             "count": 1,
@@ -6732,21 +6520,9 @@
         "nonTokenColors": [
           {
             "prop": "color",
-            "color": "#3730A3",
-            "count": 3,
-            "sampleSelector": "div.w-11.h-11"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#E0E7FF",
-            "count": 1,
-            "sampleSelector": "div.w-11.h-11"
           },
           {
             "prop": "color",
@@ -7092,27 +6868,9 @@
         "nonTokenColors": [
           {
             "prop": "color",
-            "color": "#4338CA",
-            "count": 6,
-            "sampleSelector": "div.w-9.h-9"
-          },
-          {
-            "prop": "color",
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "backgroundColor",
-            "color": "#EEF2FF",
-            "count": 2,
-            "sampleSelector": "div.w-9.h-9"
-          },
-          {
-            "prop": "borderTopColor",
-            "color": "#C7D2FE",
-            "count": 2,
-            "sampleSelector": "div.w-9.h-9"
           }
         ],
         "forbiddenChars": {
