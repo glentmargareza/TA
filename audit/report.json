@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T06:16:36.768Z",
+  "generatedAt": "2026-12-22T10:45:42.055Z",
   "results": [
     {
       "prefix": "01-home",
@@ -9,6 +9,9 @@
       "state": "Halaman beranda utama",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/",
+      "finalPath": "/",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -63,6 +66,7 @@
             "sampleSelector": "div.bg-[#0E2716].rounded-2xl"
           }
         ],
+        "excludedBrandColorsCount": 3,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -94,6 +98,9 @@
       "state": "Detail paket wisata (Tab Itinerary)",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/packages/short-trip",
+      "finalPath": "/packages/short-trip",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -123,6 +130,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 24,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -154,6 +162,9 @@
       "state": "Detail paket wisata (Tab Ketentuan aktif)",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/packages/short-trip",
+      "finalPath": "/packages/short-trip",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -183,6 +194,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 24,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -214,6 +226,9 @@
       "state": "Form booking kosong",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/booking",
+      "finalPath": "/booking",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -242,6 +257,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 6,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -273,6 +289,9 @@
       "state": "Form booking terisi sebagian",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/booking",
+      "finalPath": "/booking",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -301,6 +320,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 12,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -327,11 +347,14 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-1YJVGJ/payment",
+      "url": "/booking/WKR-5PQL5G/payment",
       "role": "Publik (Guest)",
       "state": "Halaman pembayaran reservasi",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/booking/WKR-5PQL5G/payment",
+      "finalPath": "/booking/WKR-5PQL5G/payment",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -360,6 +383,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 10,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -391,6 +415,9 @@
       "state": "E-tiket boarding pass & QR Code",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/booking/WKR-V9O0J2/success",
+      "finalPath": "/booking/WKR-V9O0J2/success",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -418,14 +445,8 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#022C22",
-            "count": 3,
-            "sampleSelector": "div.font-bold.text-emerald-950"
-          }
-        ],
+        "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -457,6 +478,9 @@
       "state": "Verifikasi QR e-tiket publik",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/tiket/WKR-V9O0J2",
+      "finalPath": "/tiket/WKR-V9O0J2",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -485,6 +509,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 3,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -516,6 +541,9 @@
       "state": "Daftar ulasan wisatawan",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/ulasan",
+      "finalPath": "/ulasan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -551,6 +579,7 @@
             "sampleSelector": "div.bg-[#0B2012].border"
           }
         ],
+        "excludedBrandColorsCount": 15,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -582,6 +611,9 @@
       "state": "Syarat & Ketentuan",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/syarat-ketentuan",
+      "finalPath": "/syarat-ketentuan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -617,6 +649,7 @@
             "sampleSelector": "section.p-5.rounded-2xl"
           }
         ],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -648,6 +681,9 @@
       "state": "Kebijakan Privasi",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/kebijakan-privasi",
+      "finalPath": "/kebijakan-privasi",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -683,6 +719,7 @@
             "sampleSelector": "section.p-5.rounded-2xl"
           }
         ],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -714,6 +751,9 @@
       "state": "Halaman login normal",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/login",
+      "finalPath": "/login",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -742,6 +782,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -773,6 +814,9 @@
       "state": "Error validasi form login",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/login",
+      "finalPath": "/login",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -801,6 +845,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -832,6 +877,9 @@
       "state": "Halaman registrasi akun wisatawan",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/register",
+      "finalPath": "/register",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -860,6 +908,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -891,6 +940,9 @@
       "state": "Profil & riwayat booking",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/profile",
+      "finalPath": "/profile",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -919,6 +971,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -950,6 +1003,9 @@
       "state": "Hasil pencarian tiket mandiri",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/cek-tiket",
+      "finalPath": "/cek-tiket",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -978,6 +1034,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1009,6 +1066,9 @@
       "state": "Dashboard & Omzet",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin",
+      "finalPath": "/admin",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -1068,6 +1128,7 @@
             "sampleSelector": "span.block.text-xs"
           }
         ],
+        "excludedBrandColorsCount": 2,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1099,6 +1160,9 @@
       "state": "Daftar manajemen booking",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -1134,6 +1198,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 97,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1165,6 +1230,9 @@
       "state": "Modal detail booking terbuka",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -1206,6 +1274,7 @@
             "sampleSelector": "#detail_remaining_box"
           }
         ],
+        "excludedBrandColorsCount": 106,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1237,6 +1306,9 @@
       "state": "Modal penugasan driver & jeep terbuka",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -1270,14 +1342,9 @@
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "color",
-            "color": "#451A03",
-            "count": 1,
-            "sampleSelector": "#assign_request_text"
           }
         ],
+        "excludedBrandColorsCount": 100,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1309,6 +1376,9 @@
       "state": "Modal konfirmasi batal/hapus terbuka",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -1344,6 +1414,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 97,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1375,6 +1446,9 @@
       "state": "QR Scanner e-tiket loket",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/scanner",
+      "finalPath": "/admin/scanner",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 1,
       "failedRequests": [],
@@ -1410,6 +1484,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 45,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1441,6 +1516,9 @@
       "state": "Verifikasi tiket loket (status DP_PAID)",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/scan/WKR-DM109",
+      "finalPath": "/admin/scan/WKR-DM109",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -1482,6 +1560,7 @@
             "sampleSelector": "strong.font-bold.text-amber-950"
           }
         ],
+        "excludedBrandColorsCount": 1,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1513,6 +1592,9 @@
       "state": "Monitoring armada Jeep & driver",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/armada",
+      "finalPath": "/admin/armada",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -1548,18 +1630,13 @@
             "sampleSelector": "svg"
           },
           {
-            "prop": "borderTopColor",
-            "color": "#FCD34D",
-            "count": 1,
-            "sampleSelector": "div.p-4.rounded-2xl"
-          },
-          {
             "prop": "backgroundColor",
             "color": "#F8FAF9",
             "count": 1,
             "sampleSelector": "div.bg-[#F8FAF9].rounded-3xl"
           }
         ],
+        "excludedBrandColorsCount": 28,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1591,6 +1668,9 @@
       "state": "Kelola paket wisata",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/paket",
+      "finalPath": "/admin/paket",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -1626,6 +1706,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1657,6 +1738,9 @@
       "state": "Kelola jadwal sesi",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/jadwal",
+      "finalPath": "/admin/jadwal",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -1692,6 +1776,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1723,6 +1808,9 @@
       "state": "Manajemen pengeluaran operasional",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/pengeluaran",
+      "finalPath": "/admin/pengeluaran",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -1812,6 +1900,7 @@
             "sampleSelector": "span.px-2.5.py-1"
           }
         ],
+        "excludedBrandColorsCount": 34,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1843,6 +1932,9 @@
       "state": "Laporan Penjualan (Tab default)",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/laporan",
+      "finalPath": "/admin/laporan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -1878,6 +1970,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 18,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1909,6 +2002,9 @@
       "state": "Laporan Laba Rugi (Tab laba_rugi)",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/laporan",
+      "finalPath": "/admin/laporan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -1968,6 +2064,7 @@
             "sampleSelector": "div.bg-purple-600"
           }
         ],
+        "excludedBrandColorsCount": 12,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1999,6 +2096,9 @@
       "state": "Manajemen ulasan wisatawan",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/ulasan",
+      "finalPath": "/admin/ulasan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -2040,6 +2140,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -2071,6 +2172,9 @@
       "state": "Notifikasi & log aktivitas",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/notifikasi",
+      "finalPath": "/admin/notifikasi",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -2106,6 +2210,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 18,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -2137,6 +2242,9 @@
       "state": "Pengaturan (Tab Profil & Keamanan)",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -2172,6 +2280,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 2,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -2203,6 +2312,9 @@
       "state": "Pengaturan (Tab Identitas Usaha)",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -2238,6 +2350,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 2,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -2269,6 +2382,9 @@
       "state": "Pengaturan (Tab Tampilan Beranda)",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -2304,6 +2420,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 2,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -2335,6 +2452,9 @@
       "state": "Pengaturan (Tab Operasional Trip)",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -2370,6 +2490,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 3,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -2401,6 +2522,9 @@
       "state": "Pengaturan (Tab Pembayaran)",
       "viewport": "desktop",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -2454,6 +2578,7 @@
             "sampleSelector": "div.w-8.h-8"
           }
         ],
+        "excludedBrandColorsCount": 3,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -2485,6 +2610,9 @@
       "state": "Halaman beranda utama",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/",
+      "finalPath": "/",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -2533,6 +2661,7 @@
             "sampleSelector": "div.bg-[#0E2716].rounded-2xl"
           }
         ],
+        "excludedBrandColorsCount": 3,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -2564,6 +2693,9 @@
       "state": "Detail paket wisata (Tab Itinerary)",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/packages/short-trip",
+      "finalPath": "/packages/short-trip",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -2593,6 +2725,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 24,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -2624,6 +2757,9 @@
       "state": "Detail paket wisata (Tab Ketentuan aktif)",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/packages/short-trip",
+      "finalPath": "/packages/short-trip",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -2653,6 +2789,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 24,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -2684,6 +2821,9 @@
       "state": "Form booking kosong",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/booking",
+      "finalPath": "/booking",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -2712,6 +2852,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 6,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -2743,6 +2884,9 @@
       "state": "Form booking terisi sebagian",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/booking",
+      "finalPath": "/booking",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -2771,6 +2915,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 12,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -2797,11 +2942,14 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-1YJVGJ/payment",
+      "url": "/booking/WKR-5PQL5G/payment",
       "role": "Publik (Guest)",
       "state": "Halaman pembayaran reservasi",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/booking/WKR-5PQL5G/payment",
+      "finalPath": "/booking/WKR-5PQL5G/payment",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -2829,14 +2977,8 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "backgroundColor",
-            "color": "#00529C",
-            "count": 1,
-            "sampleSelector": "div.w-11.h-11"
-          }
-        ],
+        "nonTokenColors": [],
+        "excludedBrandColorsCount": 10,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -2868,6 +3010,9 @@
       "state": "E-tiket boarding pass & QR Code",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/booking/WKR-V9O0J2/success",
+      "finalPath": "/booking/WKR-V9O0J2/success",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -2895,14 +3040,8 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#022C22",
-            "count": 3,
-            "sampleSelector": "div.font-bold.text-emerald-950"
-          }
-        ],
+        "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -2934,6 +3073,9 @@
       "state": "Verifikasi QR e-tiket publik",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/tiket/WKR-V9O0J2",
+      "finalPath": "/tiket/WKR-V9O0J2",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -2962,6 +3104,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 3,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -2993,6 +3136,9 @@
       "state": "Daftar ulasan wisatawan",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/ulasan",
+      "finalPath": "/ulasan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -3028,6 +3174,7 @@
             "sampleSelector": "div.bg-[#0B2012].border"
           }
         ],
+        "excludedBrandColorsCount": 15,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3059,6 +3206,9 @@
       "state": "Syarat & Ketentuan",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/syarat-ketentuan",
+      "finalPath": "/syarat-ketentuan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -3094,6 +3244,7 @@
             "sampleSelector": "section.p-5.rounded-2xl"
           }
         ],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3125,6 +3276,9 @@
       "state": "Kebijakan Privasi",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/kebijakan-privasi",
+      "finalPath": "/kebijakan-privasi",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -3160,6 +3314,7 @@
             "sampleSelector": "section.p-5.rounded-2xl"
           }
         ],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3191,6 +3346,9 @@
       "state": "Halaman login normal",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/login",
+      "finalPath": "/login",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -3219,6 +3377,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3250,6 +3409,9 @@
       "state": "Error validasi form login",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/login",
+      "finalPath": "/login",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -3278,6 +3440,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3309,6 +3472,9 @@
       "state": "Halaman registrasi akun wisatawan",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/register",
+      "finalPath": "/register",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -3337,6 +3503,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3368,6 +3535,9 @@
       "state": "Profil & riwayat booking",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/profile",
+      "finalPath": "/profile",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -3396,6 +3566,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3427,6 +3598,9 @@
       "state": "Hasil pencarian tiket mandiri",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/cek-tiket",
+      "finalPath": "/cek-tiket",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -3455,6 +3629,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3486,6 +3661,9 @@
       "state": "Dashboard & Omzet",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin",
+      "finalPath": "/admin",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -3539,6 +3717,7 @@
             "sampleSelector": "span.block.text-xs"
           }
         ],
+        "excludedBrandColorsCount": 2,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3570,6 +3749,9 @@
       "state": "Daftar manajemen booking",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -3598,6 +3780,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 87,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3629,6 +3812,9 @@
       "state": "Modal detail booking terbuka",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -3664,6 +3850,7 @@
             "sampleSelector": "#detail_remaining_box"
           }
         ],
+        "excludedBrandColorsCount": 96,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3695,6 +3882,9 @@
       "state": "Modal penugasan driver & jeep terbuka",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -3722,14 +3912,8 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#451A03",
-            "count": 1,
-            "sampleSelector": "#assign_request_text"
-          }
-        ],
+        "nonTokenColors": [],
+        "excludedBrandColorsCount": 90,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3761,6 +3945,9 @@
       "state": "Modal konfirmasi batal/hapus terbuka",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -3789,6 +3976,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 87,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3820,6 +4008,9 @@
       "state": "QR Scanner e-tiket loket",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/scanner",
+      "finalPath": "/admin/scanner",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 1,
       "failedRequests": [],
@@ -3848,6 +4039,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 35,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3879,6 +4071,9 @@
       "state": "Verifikasi tiket loket (status DP_PAID)",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/scan/WKR-DM109",
+      "finalPath": "/admin/scan/WKR-DM109",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -3914,6 +4109,7 @@
             "sampleSelector": "strong.font-bold.text-amber-950"
           }
         ],
+        "excludedBrandColorsCount": 1,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3945,6 +4141,9 @@
       "state": "Monitoring armada Jeep & driver",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/armada",
+      "finalPath": "/admin/armada",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -3974,18 +4173,13 @@
         },
         "nonTokenColors": [
           {
-            "prop": "borderTopColor",
-            "color": "#FCD34D",
-            "count": 1,
-            "sampleSelector": "div.p-4.rounded-2xl"
-          },
-          {
             "prop": "backgroundColor",
             "color": "#F8FAF9",
             "count": 1,
             "sampleSelector": "div.bg-[#F8FAF9].rounded-3xl"
           }
         ],
+        "excludedBrandColorsCount": 28,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4017,6 +4211,9 @@
       "state": "Kelola paket wisata",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/paket",
+      "finalPath": "/admin/paket",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -4045,6 +4242,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4076,6 +4274,9 @@
       "state": "Kelola jadwal sesi",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/jadwal",
+      "finalPath": "/admin/jadwal",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -4104,6 +4305,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4135,6 +4337,9 @@
       "state": "Manajemen pengeluaran operasional",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/pengeluaran",
+      "finalPath": "/admin/pengeluaran",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -4163,6 +4368,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 34,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4194,6 +4400,9 @@
       "state": "Laporan Penjualan (Tab default)",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/laporan",
+      "finalPath": "/admin/laporan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -4222,6 +4431,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 33,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4253,6 +4463,9 @@
       "state": "Laporan Laba Rugi (Tab laba_rugi)",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/laporan",
+      "finalPath": "/admin/laporan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -4306,6 +4519,7 @@
             "sampleSelector": "div.bg-purple-600"
           }
         ],
+        "excludedBrandColorsCount": 35,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4337,6 +4551,9 @@
       "state": "Manajemen ulasan wisatawan",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/ulasan",
+      "finalPath": "/admin/ulasan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -4365,6 +4582,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4396,6 +4614,9 @@
       "state": "Notifikasi & log aktivitas",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/notifikasi",
+      "finalPath": "/admin/notifikasi",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -4424,6 +4645,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 18,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4455,6 +4677,9 @@
       "state": "Pengaturan (Tab Profil & Keamanan)",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -4483,6 +4708,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 2,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4514,6 +4740,9 @@
       "state": "Pengaturan (Tab Identitas Usaha)",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -4542,6 +4771,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 2,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4573,6 +4803,9 @@
       "state": "Pengaturan (Tab Tampilan Beranda)",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -4601,6 +4834,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 2,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4632,6 +4866,9 @@
       "state": "Pengaturan (Tab Operasional Trip)",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -4660,6 +4897,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 3,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4691,6 +4929,9 @@
       "state": "Pengaturan (Tab Pembayaran)",
       "viewport": "mobile",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -4738,6 +4979,7 @@
             "sampleSelector": "div.w-8.h-8"
           }
         ],
+        "excludedBrandColorsCount": 3,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4769,6 +5011,9 @@
       "state": "Halaman beranda utama",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/",
+      "finalPath": "/",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -4823,6 +5068,7 @@
             "sampleSelector": "div.bg-[#0E2716].rounded-2xl"
           }
         ],
+        "excludedBrandColorsCount": 3,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4854,6 +5100,9 @@
       "state": "Detail paket wisata (Tab Itinerary)",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/packages/short-trip",
+      "finalPath": "/packages/short-trip",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -4883,6 +5132,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 24,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4914,6 +5164,9 @@
       "state": "Detail paket wisata (Tab Ketentuan aktif)",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/packages/short-trip",
+      "finalPath": "/packages/short-trip",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -4943,6 +5196,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 24,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4974,6 +5228,9 @@
       "state": "Form booking kosong",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/booking",
+      "finalPath": "/booking",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -5002,6 +5259,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 6,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5033,6 +5291,9 @@
       "state": "Form booking terisi sebagian",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/booking",
+      "finalPath": "/booking",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -5061,6 +5322,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 12,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5087,11 +5349,14 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-1YJVGJ/payment",
+      "url": "/booking/WKR-5PQL5G/payment",
       "role": "Publik (Guest)",
       "state": "Halaman pembayaran reservasi",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/booking/WKR-5PQL5G/payment",
+      "finalPath": "/booking/WKR-5PQL5G/payment",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -5119,14 +5384,8 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "backgroundColor",
-            "color": "#00529C",
-            "count": 1,
-            "sampleSelector": "div.w-11.h-11"
-          }
-        ],
+        "nonTokenColors": [],
+        "excludedBrandColorsCount": 10,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5158,6 +5417,9 @@
       "state": "E-tiket boarding pass & QR Code",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/booking/WKR-V9O0J2/success",
+      "finalPath": "/booking/WKR-V9O0J2/success",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -5185,14 +5447,8 @@
           ],
           "nonToken": []
         },
-        "nonTokenColors": [
-          {
-            "prop": "color",
-            "color": "#022C22",
-            "count": 3,
-            "sampleSelector": "div.font-bold.text-emerald-950"
-          }
-        ],
+        "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5224,6 +5480,9 @@
       "state": "Verifikasi QR e-tiket publik",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/tiket/WKR-V9O0J2",
+      "finalPath": "/tiket/WKR-V9O0J2",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -5252,6 +5511,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 3,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5283,6 +5543,9 @@
       "state": "Daftar ulasan wisatawan",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/ulasan",
+      "finalPath": "/ulasan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -5318,6 +5581,7 @@
             "sampleSelector": "div.bg-[#0B2012].border"
           }
         ],
+        "excludedBrandColorsCount": 15,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5349,6 +5613,9 @@
       "state": "Syarat & Ketentuan",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/syarat-ketentuan",
+      "finalPath": "/syarat-ketentuan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -5384,6 +5651,7 @@
             "sampleSelector": "section.p-5.rounded-2xl"
           }
         ],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5415,6 +5683,9 @@
       "state": "Kebijakan Privasi",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/kebijakan-privasi",
+      "finalPath": "/kebijakan-privasi",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -5450,6 +5721,7 @@
             "sampleSelector": "section.p-5.rounded-2xl"
           }
         ],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5481,6 +5753,9 @@
       "state": "Halaman login normal",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/login",
+      "finalPath": "/login",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -5509,6 +5784,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5540,6 +5816,9 @@
       "state": "Error validasi form login",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/login",
+      "finalPath": "/login",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -5568,6 +5847,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5599,6 +5879,9 @@
       "state": "Halaman registrasi akun wisatawan",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/register",
+      "finalPath": "/register",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -5627,6 +5910,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5658,6 +5942,9 @@
       "state": "Profil & riwayat booking",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/profile",
+      "finalPath": "/profile",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -5686,6 +5973,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5717,6 +6005,9 @@
       "state": "Hasil pencarian tiket mandiri",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/cek-tiket",
+      "finalPath": "/cek-tiket",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -5745,6 +6036,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5776,6 +6068,9 @@
       "state": "Dashboard & Omzet",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin",
+      "finalPath": "/admin",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -5835,6 +6130,7 @@
             "sampleSelector": "span.block.text-xs"
           }
         ],
+        "excludedBrandColorsCount": 2,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5866,6 +6162,9 @@
       "state": "Daftar manajemen booking",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -5901,6 +6200,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 97,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5932,6 +6232,9 @@
       "state": "Modal detail booking terbuka",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -5973,6 +6276,7 @@
             "sampleSelector": "#detail_remaining_box"
           }
         ],
+        "excludedBrandColorsCount": 106,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -6004,6 +6308,9 @@
       "state": "Modal penugasan driver & jeep terbuka",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -6037,14 +6344,9 @@
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
-          },
-          {
-            "prop": "color",
-            "color": "#451A03",
-            "count": 1,
-            "sampleSelector": "#assign_request_text"
           }
         ],
+        "excludedBrandColorsCount": 100,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -6076,6 +6378,9 @@
       "state": "Modal konfirmasi batal/hapus terbuka",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -6111,6 +6416,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 97,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -6142,6 +6448,9 @@
       "state": "QR Scanner e-tiket loket",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/scanner",
+      "finalPath": "/admin/scanner",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 1,
       "failedRequests": [],
@@ -6177,6 +6486,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 45,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -6208,6 +6518,9 @@
       "state": "Verifikasi tiket loket (status DP_PAID)",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/scan/WKR-DM109",
+      "finalPath": "/admin/scan/WKR-DM109",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -6249,6 +6562,7 @@
             "sampleSelector": "strong.font-bold.text-amber-950"
           }
         ],
+        "excludedBrandColorsCount": 1,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -6280,6 +6594,9 @@
       "state": "Monitoring armada Jeep & driver",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/armada",
+      "finalPath": "/admin/armada",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -6315,18 +6632,13 @@
             "sampleSelector": "svg"
           },
           {
-            "prop": "borderTopColor",
-            "color": "#FCD34D",
-            "count": 1,
-            "sampleSelector": "div.p-4.rounded-2xl"
-          },
-          {
             "prop": "backgroundColor",
             "color": "#F8FAF9",
             "count": 1,
             "sampleSelector": "div.bg-[#F8FAF9].rounded-3xl"
           }
         ],
+        "excludedBrandColorsCount": 28,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -6358,6 +6670,9 @@
       "state": "Kelola paket wisata",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/paket",
+      "finalPath": "/admin/paket",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -6393,6 +6708,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -6424,6 +6740,9 @@
       "state": "Kelola jadwal sesi",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/jadwal",
+      "finalPath": "/admin/jadwal",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -6459,6 +6778,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -6490,6 +6810,9 @@
       "state": "Manajemen pengeluaran operasional",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/pengeluaran",
+      "finalPath": "/admin/pengeluaran",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -6579,6 +6902,7 @@
             "sampleSelector": "span.px-2.5.py-1"
           }
         ],
+        "excludedBrandColorsCount": 34,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -6610,6 +6934,9 @@
       "state": "Laporan Penjualan (Tab default)",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/laporan",
+      "finalPath": "/admin/laporan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -6645,6 +6972,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 18,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -6676,6 +7004,9 @@
       "state": "Laporan Laba Rugi (Tab laba_rugi)",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/laporan",
+      "finalPath": "/admin/laporan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -6735,6 +7066,7 @@
             "sampleSelector": "div.bg-purple-600"
           }
         ],
+        "excludedBrandColorsCount": 12,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -6766,6 +7098,9 @@
       "state": "Manajemen ulasan wisatawan",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/ulasan",
+      "finalPath": "/admin/ulasan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -6807,6 +7142,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 0,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -6838,6 +7174,9 @@
       "state": "Notifikasi & log aktivitas",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/notifikasi",
+      "finalPath": "/admin/notifikasi",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -6873,6 +7212,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 18,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -6904,6 +7244,9 @@
       "state": "Pengaturan (Tab Profil & Keamanan)",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -6939,6 +7282,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 2,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -6970,6 +7314,9 @@
       "state": "Pengaturan (Tab Identitas Usaha)",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -7005,6 +7352,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 2,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -7036,6 +7384,9 @@
       "state": "Pengaturan (Tab Tampilan Beranda)",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -7071,6 +7422,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 2,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -7102,6 +7454,9 @@
       "state": "Pengaturan (Tab Operasional Trip)",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -7137,6 +7492,7 @@
             "sampleSelector": "svg"
           }
         ],
+        "excludedBrandColorsCount": 3,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -7168,6 +7524,9 @@
       "state": "Pengaturan (Tab Pembayaran)",
       "viewport": "wide",
       "httpStatus": 200,
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -7221,6 +7580,7 @@
             "sampleSelector": "div.w-8.h-8"
           }
         ],
+        "excludedBrandColorsCount": 3,
         "forbiddenChars": {
           "count": 0,
           "samples": []

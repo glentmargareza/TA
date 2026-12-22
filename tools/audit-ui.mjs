@@ -7,6 +7,7 @@ import {
     BASE_URL,
     ROOT_DIR,
     VIEWPORTS,
+    checkRedirect,
     createStorageStates,
     ensureDir,
     ensureServer,
@@ -45,9 +46,17 @@ const ALLOWED_COLOR_HEXES = new Set([
     '#EFF6FF', '#DBEAFE', '#BFDBFE', '#3B82F6', '#1D4ED8', '#1E40AF',
 ]);
 
+// Warna merek metode pembayaran yang diizinkan (chip BRI, DANA, Cash)
+const BRAND_COLOR_HEXES = new Set([
+    '#00529C', // BRI
+    '#0369A1', // DANA (bg-sky-700)
+    '#047857', // Cash (bg-emerald-700)
+]);
+
 async function runDomAudit(page, isMobile) {
-    return await page.evaluate(({ isMobileView, allowedHexes, allowedFonts }) => {
+    return await page.evaluate(({ isMobileView, allowedHexes, brandHexes, allowedFonts }) => {
         const allowedHexSet = new Set(allowedHexes);
+        const brandHexSet = new Set(brandHexes);
         const allowedFontSet = new Set(allowedFonts);
 
         function getSelector(el) {
@@ -165,6 +174,7 @@ async function runDomAudit(page, isMobile) {
 
         // 8. Colors
         const nonTokenColors = new Map();
+        let excludedBrandColorsCount = 0;
         for (const el of allEls) {
             if (!isVisible(el)) continue;
             const st = window.getComputedStyle(el);
@@ -173,6 +183,10 @@ async function runDomAudit(page, isMobile) {
                 if (!hex) continue;
                 const baseHex = hex.split('@')[0];
                 if (hex.includes('@')) continue; // skip semi-transparent rgba overlays
+                if (brandHexSet.has(baseHex)) {
+                    excludedBrandColorsCount++;
+                    continue;
+                }
                 if (!allowedHexSet.has(baseHex)) {
                     const key = `${prop}:${baseHex}`;
                     const cur = nonTokenColors.get(key) || { prop, color: baseHex, count: 0, sampleSelector: getSelector(el) };
@@ -243,6 +257,7 @@ async function runDomAudit(page, isMobile) {
             smallTouchTargets: { count: smallTouchTargets.length, all: smallTouchTargets, samples: smallTouchTargets.slice(0, 5) },
             fonts: { used: Object.keys(fontCounts), nonToken: Array.from(nonTokenFonts) },
             nonTokenColors: topNonTokenColors,
+            excludedBrandColorsCount,
             forbiddenChars: { count: forbiddenChars.length, samples: forbiddenChars.slice(0, 5) },
             headings: { h1Count, jumps: headingJumps.slice(0, 5) },
             emptyElements: { count: emptyElements.length, samples: emptyElements.slice(0, 5) },
@@ -250,11 +265,19 @@ async function runDomAudit(page, isMobile) {
     }, {
         isMobileView: isMobile,
         allowedHexes: Array.from(ALLOWED_COLOR_HEXES),
+        brandHexes: Array.from(BRAND_COLOR_HEXES),
         allowedFonts: Array.from(ALLOWED_FONTS),
     });
 }
 
 function summarizeItemCounts(item) {
+    if (item.redirected) {
+        return {
+            httpNetCount: 0, ovflCount: 0, imgCount: 0, smallTextCount: 0,
+            contrastCount: 0, axeOtherCount: 0, touchCount: 0, fontCount: 0,
+            colorCount: 0, charCount: 0, headingCount: 0, emptyCount: 0, total: 0,
+        };
+    }
     const httpNetCount = (item.httpStatus >= 400 ? 1 : 0) + item.consoleErrors.length + item.failedRequests.length;
     const ovflCount = item.dom.overflow.hasOverflow ? 1 : 0;
     const imgCount = item.dom.brokenImages.length;
@@ -288,6 +311,10 @@ function buildFindingsSet(results) {
     const keys = new Set();
     for (const r of results) {
         const id = `${r.viewport}:${r.prefix}`;
+        if (r.redirected) {
+            keys.add(`${id}|redirect|${r.expectedPath}->${r.finalPath}`);
+            continue;
+        }
         if (r.httpStatus >= 400) keys.add(`${id}|http|${r.httpStatus}`);
         for (const e of r.consoleErrors) keys.add(`${id}|console|${e.slice(0, 80)}`);
         for (const f of r.failedRequests) keys.add(`${id}|req|${f.url}`);
@@ -308,12 +335,22 @@ function buildFindingsSet(results) {
 }
 
 function generateReportMarkdown(results, baselineResults, isNewBaseline) {
+    const redirectedResults = results.filter((r) => r.redirected);
+    const measuredResults = results.filter((r) => !r.redirected);
     const lines = [
         '# Laporan Audit UI Otomatis — Jeep Wukirsari',
         '',
-        `Dihasilkan: ${new Date().toISOString()} | Total halaman × viewport: **${results.length}**`,
+        `Dihasilkan: ${new Date().toISOString()} | Total halaman × viewport: **${results.length}** | **TERALIHKAN**: **${redirectedResults.length}**`,
         '',
     ];
+
+    if (redirectedResults.length > 0) {
+        lines.push('## Halaman TERALIHKAN (tidak diukur)');
+        for (const r of redirectedResults) {
+            lines.push(`- **TERALIHKAN** \`${r.viewport}/${r.prefix}\`: \`${r.expectedPath}\` -> \`${r.finalPath}\``);
+        }
+        lines.push('');
+    }
 
     if (baselineResults && !isNewBaseline) {
         const prevKeys = buildFindingsSet(baselineResults);
@@ -338,6 +375,10 @@ function generateReportMarkdown(results, baselineResults, isNewBaseline) {
     lines.push('| Halaman | VP | HTTP/Net | Ovfl | Img | <12px | Kontras | Axe | Touch | Font | Warna | Char | H1/Lvl | Empty |');
     lines.push('| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
     for (const r of results) {
+        if (r.redirected) {
+            lines.push(`| \`${r.prefix}\` | ${r.viewport} | TERALIHKAN (\`${r.expectedPath}\` -> \`${r.finalPath}\`) | - | - | - | - | - | - | - | - | - | - | - |`);
+            continue;
+        }
         const c = summarizeItemCounts(r);
         lines.push(`| \`${r.prefix}\` | ${r.viewport} | ${c.httpNetCount} | ${c.ovflCount} | ${c.imgCount} | ${c.smallTextCount} | ${c.contrastCount} | ${c.axeOtherCount} | ${c.touchCount} | ${c.fontCount} | ${c.colorCount} | ${c.charCount} | ${c.headingCount} | ${c.emptyCount} |`);
     }
@@ -407,7 +448,7 @@ function generateReportMarkdown(results, baselineResults, isNewBaseline) {
     lines.push('## Detail Temuan Non-Nol (Maks. 5 Contoh per Kategori)');
     for (const cat of categories) {
         const items = [];
-        for (const r of results) {
+        for (const r of measuredResults) {
             items.push(...cat.collect(r));
         }
         if (items.length === 0) continue;
@@ -418,7 +459,7 @@ function generateReportMarkdown(results, baselineResults, isNewBaseline) {
     }
 
     // Rincian pelanggaran axe per ID aturan untuk halaman Pengaturan admin
-    const settingsResults = results.filter((r) => r.prefix.includes('admin-settings') && r.axe.otherByRule && Object.keys(r.axe.otherByRule).length > 0);
+    const settingsResults = measuredResults.filter((r) => r.prefix.includes('admin-settings') && r.axe.otherByRule && Object.keys(r.axe.otherByRule).length > 0);
     if (settingsResults.length > 0) {
         lines.push('');
         lines.push('### Rincian Pelanggaran Axe Halaman Pengaturan Admin');
@@ -434,7 +475,7 @@ function generateReportMarkdown(results, baselineResults, isNewBaseline) {
 
     // a. Kontras per pasangan (fg, bg, ratio)
     const contrastMap = new Map();
-    for (const r of results) {
+    for (const r of measuredResults) {
         for (const v of (r.axe.colorContrastAll || [])) {
             const key = `${v.fg}|${v.bg}|${v.ratio}`;
             const cur = contrastMap.get(key) || { fg: v.fg, bg: v.bg, ratio: v.ratio, count: 0, selectors: new Map() };
@@ -463,7 +504,7 @@ function generateReportMarkdown(results, baselineResults, isNewBaseline) {
         return 'lainnya';
     };
     const colorMap = new Map();
-    for (const r of results) {
+    for (const r of measuredResults) {
         for (const c of (r.dom.nonTokenColors || [])) {
             const cur = colorMap.get(c.color) || { color: c.color, total: 0, pages: new Set(), selectors: new Set() };
             cur.total += c.count;
@@ -480,7 +521,7 @@ function generateReportMarkdown(results, baselineResults, isNewBaseline) {
 
     // c. Axe per ID aturan untuk SEMUA halaman
     const allRuleMap = new Map();
-    for (const r of results) {
+    for (const r of measuredResults) {
         for (const [ruleId, cnt] of Object.entries(r.axe.otherByRule || {})) {
             const cur = allRuleMap.get(ruleId) || { count: 0, samples: new Set() };
             cur.count += cnt;
@@ -502,7 +543,7 @@ function generateReportMarkdown(results, baselineResults, isNewBaseline) {
 
     // d. Target sentuh mobile (top 10 kelompok komponen/selector, tanpa tautan inline di paragraf)
     const touchMap = new Map();
-    for (const r of results.filter((x) => x.viewport === 'mobile')) {
+    for (const r of measuredResults.filter((x) => x.viewport === 'mobile')) {
         for (const t of (r.dom.smallTouchTargets.all || [])) {
             const cur = touchMap.get(t.selector) || { selector: t.selector, count: 0, sumW: 0, sumH: 0 };
             cur.count++;
@@ -521,9 +562,11 @@ function generateReportMarkdown(results, baselineResults, isNewBaseline) {
         }
     }
 
-    const excludedPermPolicyCount = results.reduce((acc, r) => acc + (r.excludedConsolePermissionsPolicyCount || 0), 0);
-    lines.push('### e. Pengecualian Konsol False Positive');
+    const excludedPermPolicyCount = measuredResults.reduce((acc, r) => acc + (r.excludedConsolePermissionsPolicyCount || 0), 0);
+    const excludedBrandColorsTotal = measuredResults.reduce((acc, r) => acc + (r.dom?.excludedBrandColorsCount || 0), 0);
+    lines.push('### e. Pengecualian Konsol False Positive & Warna Merek');
     lines.push(`- Pesan konsol \`Permissions policy\` kamera pada \`21-admin-scanner\` di peramban headless tanpa kamera dikecualikan: **${excludedPermPolicyCount} kasus**.`);
+    lines.push(`- Warna merek metode pembayaran (\`#00529C\` BRI, \`#0369A1\` DANA, \`#047857\` Cash) dikecualikan: **${excludedBrandColorsTotal} kasus**.`);
     lines.push('');
     return lines.join('\n');
 }
@@ -622,6 +665,33 @@ async function run() {
                         await preparePage(page, false);
                     }
 
+                    const redirectCheck = checkRedirect(job.url, page.url(), Boolean(job.allowRedirect));
+                    if (redirectCheck.redirected) {
+                        console.log(`  [${vp.name}] TERALIHKAN ${job.prefix}: ${redirectCheck.expectedPath} -> ${redirectCheck.finalPath}`);
+                        page.off('console', onConsole);
+                        page.off('pageerror', onPageError);
+                        page.off('requestfailed', onReqFailed);
+                        page.off('response', onResponse);
+                        results.push({
+                            prefix: job.prefix,
+                            name: job.name,
+                            url: job.url,
+                            role: job.role,
+                            state: job.state,
+                            viewport: vp.name,
+                            httpStatus,
+                            redirected: true,
+                            expectedPath: redirectCheck.expectedPath,
+                            finalPath: redirectCheck.finalPath,
+                            consoleErrors: [],
+                            excludedConsolePermissionsPolicyCount: 0,
+                            failedRequests: [],
+                            dom: null,
+                            axe: null,
+                        });
+                        continue;
+                    }
+
                     const dom = await runDomAudit(page, vp.isMobile);
 
                     // Axe-core audit
@@ -676,6 +746,9 @@ async function run() {
                         state: job.state,
                         viewport: vp.name,
                         httpStatus,
+                        redirected: false,
+                        expectedPath: redirectCheck.expectedPath,
+                        finalPath: redirectCheck.finalPath,
                         consoleErrors,
                         excludedConsolePermissionsPolicyCount: excludedConsolePermissionsPolicy.length,
                         failedRequests,

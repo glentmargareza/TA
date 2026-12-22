@@ -1,11 +1,14 @@
 {
-  "generatedAt": "2026-12-18T06:24:50.057Z",
+  "generatedAt": "2026-12-22T10:50:14.877Z",
   "results": [
     {
       "prefix": "01-home",
       "name": "home",
       "url": "/",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/",
+      "finalPath": "/",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -138,6 +141,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -161,6 +165,9 @@
       "name": "package-detail",
       "url": "/packages/short-trip",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/packages/short-trip",
+      "finalPath": "/packages/short-trip",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -353,6 +360,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -379,6 +387,9 @@
       "name": "package-detail-ketentuan",
       "url": "/packages/short-trip",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/packages/short-trip",
+      "finalPath": "/packages/short-trip",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -571,6 +582,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -597,187 +609,9 @@
       "name": "booking-create-empty",
       "url": "/booking",
       "viewport": "desktop",
-      "structure": {
-        "maxCardDepth": 3,
-        "nestedCardsOver2": [
-          {
-            "depth": 3,
-            "selector": "div.flex.items-center",
-            "chain": "section.bg-white.rounded-3xl > div.p-4.rounded-2xl > div.flex.items-center"
-          },
-          {
-            "depth": 3,
-            "selector": "div.flex.items-center",
-            "chain": "section.bg-white.rounded-3xl > div.p-4.rounded-2xl > div.flex.items-center"
-          }
-        ],
-        "nestedCardsCount": 2,
-        "primaryMainInitialCount": 0,
-        "primaryMainTotalCount": 2,
-        "primaryNavCount": 1,
-        "primaryMainInitial": [],
-        "maxWidths": [
-          "1280px",
-          "768px",
-          "1296px"
-        ],
-        "alignmentIssues": [],
-        "btnVariantCount": 4,
-        "btnVariants": [
-          {
-            "key": "40px|9999px|14px|600",
-            "count": 9,
-            "types": [
-              "button",
-              "a"
-            ],
-            "sample": "#calPrevBtn"
-          },
-          {
-            "key": "36px|9999px|14px|600",
-            "count": 5,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.btn-sm.inline-flex"
-          },
-          {
-            "key": "1px|0px|16px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.sr-only"
-          },
-          {
-            "key": "52px|9999px|16px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#submit"
-          }
-        ],
-        "chipTabVariantCount": 0,
-        "chipTabVariants": [],
-        "rareBtnVariants": [],
-        "radiusUsed": [
-          "12px",
-          "pill/full",
-          "16px",
-          "24px",
-          "8px"
-        ],
-        "nonScaleRadii": [],
-        "tableIssues": [],
-        "tableIssuesCount": 0,
-        "navIssues": [],
-        "navIssuesCount": 0,
-        "danglingSeps": [],
-        "danglingSepsCount": 0,
-        "dangerPairs": [],
-        "dangerPairsCount": 0,
-        "orphanGrids": [
-          {
-            "selector": "#pkgs",
-            "items": 5,
-            "cols": 3,
-            "lastRow": 2
-          },
-          {
-            "selector": "#calGrid",
-            "items": 33,
-            "cols": 7,
-            "lastRow": 5
-          }
-        ],
-        "orphanGridsCount": 2,
-        "headingSizes": {
-          "h1": [
-            "36px"
-          ],
-          "h2": [
-            "18px",
-            "14px"
-          ],
-          "h3": [
-            "16px",
-            "14px"
-          ]
-        },
-        "stickyLarge": [],
-        "headingDuplicates": [],
-        "headingDuplicatesCount": 0,
-        "check13ExcludedCount": 0,
-        "labelValueDuplicates": [],
-        "labelValueDuplicatesCount": 0,
-        "nominalWraps": [],
-        "nominalWrapsCount": 0,
-        "check14ExcludedSmallHeading": 0,
-        "check14ExcludedSingleLineRange": 0,
-        "overlaps": [],
-        "overlapsCount": 0,
-        "check15ExcludedModal": 0,
-        "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [],
-        "mobileOverflowCount": 0,
-        "dataScrollExcludedCount": 0,
-        "dataScrollByType": {
-          "tabs": 0,
-          "carousel": 0,
-          "table": 0
-        },
-        "emojiTextFindings": [],
-        "emojiTextCount": 0,
-        "dashboardMobileOutOfBounds": [],
-        "dashboardMobileOutOfBoundsCount": 0,
-        "adminTableClipFindings": [],
-        "adminTableClipCount": 0,
-        "englishUiFindings": [],
-        "englishUiCount": 0,
-        "stickyOverlaps": [],
-        "stickyCount": 0
-      },
-      "functional": [
-        {
-          "name": "a. Kalender ≥28 sel hari terlihat",
-          "ok": true,
-          "reason": "31 sel terlihat",
-          "selector": "#calGrid"
-        },
-        {
-          "name": "b. Label toggle sinkron",
-          "ok": true,
-          "reason": "label=\"Sembunyikan Kalender\" terlihat=true",
-          "selector": "#toggleCalText"
-        },
-        {
-          "name": "c. Klik tanggal → jadwal & ringkasan update",
-          "ok": true,
-          "reason": "date=2026-12-19 title=\"Jadwal Tanggal: Sabtu, 19 Desember 2026\" sessions=4 sum=\"Sabtu, 19 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-19\"]"
-        },
-        {
-          "name": "d. WA valid → badge + centang + sejajar",
-          "ok": true,
-          "reason": "badge=\"Format nomor valid\" visible=true icon=true dy=0px",
-          "selector": "#wa"
-        },
-        {
-          "name": "e. Tepat satu skema terpilih",
-          "ok": true,
-          "reason": "terpilih=1 tipe=dp",
-          "selector": ".po"
-        }
-      ],
-      "h1Mismatch": false
-    },
-    {
-      "prefix": "04-booking-create-filled",
-      "name": "booking-create-filled",
-      "url": "/booking",
-      "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/booking",
+      "finalPath": "/booking",
       "structure": {
         "maxCardDepth": 3,
         "nestedCardsOver2": [
@@ -804,8 +638,7 @@
         ],
         "maxWidths": [
           "1280px",
-          "768px",
-          "1296px"
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 4,
@@ -909,6 +742,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -941,8 +775,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-19 title=\"Jadwal Tanggal: Sabtu, 19 Desember 2026\" sessions=4 sum=\"Sabtu, 19 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-19\"]"
+          "reason": "date=2026-12-23 title=\"Jadwal Tanggal: Rabu, 23 Desember 2026\" sessions=4 sum=\"Rabu, 23 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-23\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -960,10 +794,13 @@
       "h1Mismatch": false
     },
     {
-      "prefix": "05-booking-payment",
-      "name": "booking-payment",
-      "url": "/booking/WKR-VIIU84/payment",
+      "prefix": "04-booking-create-filled",
+      "name": "booking-create-filled",
+      "url": "/booking",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/booking",
+      "finalPath": "/booking",
       "structure": {
         "maxCardDepth": 3,
         "nestedCardsOver2": [
@@ -979,26 +816,30 @@
           }
         ],
         "nestedCardsCount": 2,
-        "primaryMainInitialCount": 0,
+        "primaryMainInitialCount": 1,
         "primaryMainTotalCount": 2,
         "primaryNavCount": 1,
-        "primaryMainInitial": [],
+        "primaryMainInitial": [
+          {
+            "selector": "#submit",
+            "text": "Lanjut ke Pembayaran"
+          }
+        ],
         "maxWidths": [
           "1280px",
-          "768px",
-          "1296px"
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 4,
         "btnVariants": [
           {
             "key": "40px|9999px|14px|600",
-            "count": 10,
+            "count": 9,
             "types": [
               "button",
               "a"
             ],
-            "sample": "button.btn-icon.rounded-full"
+            "sample": "#calPrevBtn"
           },
           {
             "key": "36px|9999px|14px|600",
@@ -1090,6 +931,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -1108,9 +950,169 @@
       },
       "functional": [
         {
+          "name": "a. Kalender ≥28 sel hari terlihat",
+          "ok": true,
+          "reason": "31 sel terlihat",
+          "selector": "#calGrid"
+        },
+        {
+          "name": "b. Label toggle sinkron",
+          "ok": true,
+          "reason": "label=\"Sembunyikan Kalender\" terlihat=true",
+          "selector": "#toggleCalText"
+        },
+        {
+          "name": "c. Klik tanggal → jadwal & ringkasan update",
+          "ok": true,
+          "reason": "date=2026-12-23 title=\"Jadwal Tanggal: Rabu, 23 Desember 2026\" sessions=4 sum=\"Rabu, 23 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-23\"]"
+        },
+        {
+          "name": "d. WA valid → badge + centang + sejajar",
+          "ok": true,
+          "reason": "badge=\"Format nomor valid\" visible=true icon=true dy=0px",
+          "selector": "#wa"
+        },
+        {
+          "name": "e. Tepat satu skema terpilih",
+          "ok": true,
+          "reason": "terpilih=1 tipe=dp",
+          "selector": ".po"
+        }
+      ],
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "05-booking-payment",
+      "name": "booking-payment",
+      "url": "/booking/WKR-5PQL5G/payment",
+      "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/booking/WKR-5PQL5G/payment",
+      "finalPath": "/booking/WKR-5PQL5G/payment",
+      "structure": {
+        "maxCardDepth": 1,
+        "nestedCardsOver2": [],
+        "nestedCardsCount": 0,
+        "primaryMainInitialCount": 0,
+        "primaryMainTotalCount": 0,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [],
+        "maxWidths": [
+          "1280px",
+          "768px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 4,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 5,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "#btnCopyBriVa"
+          },
+          {
+            "key": "44px|0px|14px|600",
+            "count": 4,
+            "types": [
+              "button"
+            ],
+            "sample": "button.w-full.min-h-[44px]"
+          },
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 2,
+            "types": [
+              "a"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "1px|0px|16px|400",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.sr-only"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [],
+        "orphanGridsCount": 0,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "16px",
+            "14px"
+          ],
+          "h3": [
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "headingDuplicates": [],
+        "headingDuplicatesCount": 0,
+        "check13ExcludedCount": 0,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
+        "check14ExcludedSmallHeading": 0,
+        "check14ExcludedSingleLineRange": 0,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "check15ExcludedModal": 0,
+        "check15ExcludedFixedSticky": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
+        "stickyOverlaps": [
+          "Salin"
+        ],
+        "stickyCount": 1
+      },
+      "functional": [
+        {
           "name": "05. Tepat satu metode terpilih awal",
-          "ok": false,
-          "reason": "awal terpilih=0",
+          "ok": true,
+          "reason": "awal terpilih=1",
           "selector": "#tabBtnBri,#tabBtnDana,#tabBtnCash"
         },
         {
@@ -1127,6 +1129,9 @@
       "name": "booking-success",
       "url": "/booking/WKR-V9O0J2/success",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/booking/WKR-V9O0J2/success",
+      "finalPath": "/booking/WKR-V9O0J2/success",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -1142,15 +1147,16 @@
           "260px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 3,
         "btnVariants": [
           {
             "key": "40px|9999px|14px|600",
-            "count": 3,
+            "count": 5,
             "types": [
+              "button",
               "a"
             ],
-            "sample": "a.btn-icon.rounded-full"
+            "sample": "button.inline-flex.items-center"
           },
           {
             "key": "36px|9999px|14px|600",
@@ -1167,60 +1173,11 @@
               "a"
             ],
             "sample": "a.sr-only"
-          },
-          {
-            "key": "48px|9999px|16px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.inline-flex.items-center"
-          },
-          {
-            "key": "50px|9999px|16px|600",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.inline-flex.items-center"
           }
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
-        "rareBtnVariants": [
-          {
-            "key": "36px|9999px|14px|600",
-            "count": 2,
-            "types": [
-              "a"
-            ],
-            "sample": "a.btn-sm.inline-flex"
-          },
-          {
-            "key": "1px|0px|16px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.sr-only"
-          },
-          {
-            "key": "48px|9999px|16px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.inline-flex.items-center"
-          },
-          {
-            "key": "50px|9999px|16px|600",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.inline-flex.items-center"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
@@ -1271,6 +1228,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -1295,6 +1253,9 @@
       "name": "ticket-show-public",
       "url": "/tiket/WKR-V9O0J2",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/tiket/WKR-V9O0J2",
+      "finalPath": "/tiket/WKR-V9O0J2",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -1393,6 +1354,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -1417,6 +1379,9 @@
       "name": "reviews-index",
       "url": "/ulasan",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/ulasan",
+      "finalPath": "/ulasan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -1524,6 +1489,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -1548,6 +1514,9 @@
       "name": "legal-terms",
       "url": "/syarat-ketentuan",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/syarat-ketentuan",
+      "finalPath": "/syarat-ketentuan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -1635,6 +1604,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -1659,6 +1629,9 @@
       "name": "legal-privacy",
       "url": "/kebijakan-privasi",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/kebijakan-privasi",
+      "finalPath": "/kebijakan-privasi",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -1746,6 +1719,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -1770,6 +1744,9 @@
       "name": "auth-login",
       "url": "/login",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/login",
+      "finalPath": "/login",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -1870,6 +1847,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -1894,6 +1872,9 @@
       "name": "auth-login-error",
       "url": "/login",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/login",
+      "finalPath": "/login",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -2035,6 +2016,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -2059,6 +2041,9 @@
       "name": "auth-register",
       "url": "/register",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/register",
+      "finalPath": "/register",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -2159,6 +2144,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -2183,6 +2169,9 @@
       "name": "user-profile",
       "url": "/profile",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/profile",
+      "finalPath": "/profile",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -2276,23 +2265,16 @@
         "check13ExcludedCount": 0,
         "labelValueDuplicates": [
           {
-            "pair": "Total Tagihan = Rp 650.000",
-            "count": 2,
-            "selectors": [
-              "div.flex.items-center",
-              "div.flex.items-center"
-            ]
-          },
-          {
             "pair": "Total Tagihan = Rp 450.000",
-            "count": 2,
+            "count": 3,
             "selectors": [
+              "div.flex.items-center",
               "div.flex.items-center",
               "div.flex.items-center"
             ]
           },
           {
-            "pair": "Total Tagihan = Rp 550.000",
+            "pair": "Total Tagihan = Rp 650.000",
             "count": 2,
             "selectors": [
               "div.flex.items-center",
@@ -2300,7 +2282,7 @@
             ]
           }
         ],
-        "labelValueDuplicatesCount": 3,
+        "labelValueDuplicatesCount": 2,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
@@ -2312,6 +2294,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -2326,7 +2309,7 @@
         "englishUiFindings": [],
         "englishUiCount": 0,
         "stickyOverlaps": [
-          "Buka E-Tiket",
+          "Pesan Lagi",
           "Buka E-Tiket"
         ],
         "stickyCount": 2
@@ -2339,6 +2322,9 @@
       "name": "user-cek-tiket",
       "url": "/cek-tiket?code=WKR-V9O0J2",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/cek-tiket",
+      "finalPath": "/cek-tiket",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -2440,6 +2426,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -2464,6 +2451,9 @@
       "name": "admin-dashboard",
       "url": "/admin",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin",
+      "finalPath": "/admin",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -2602,6 +2592,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -2626,6 +2617,9 @@
       "name": "admin-bookings",
       "url": "/admin/bookings",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -2762,6 +2756,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -2792,6 +2787,9 @@
       "name": "admin-bookings-modal-detail",
       "url": "/admin/bookings",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -2810,7 +2808,7 @@
           "576px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 9,
+        "btnVariantCount": 8,
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
@@ -2877,14 +2875,6 @@
               "button"
             ],
             "sample": "button.w-10.h-10"
-          },
-          {
-            "key": "32px|8px|12px|500",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnDetailReschedule"
           }
         ],
         "chipTabVariantCount": 0,
@@ -2913,14 +2903,6 @@
               "button"
             ],
             "sample": "button.w-10.h-10"
-          },
-          {
-            "key": "32px|8px|12px|500",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnDetailReschedule"
           }
         ],
         "radiusUsed": [
@@ -2971,26 +2953,27 @@
         "check14ExcludedSingleLineRange": 0,
         "overlaps": [
           {
-            "a": "span.text-merapiText-primary",
-            "aText": "Total Tagihan",
+            "a": "span.text-merapiText-secondary.font-medium",
+            "aText": "Metode / Saluran Bayar",
             "b": "span",
             "bText": "Hubungi WhatsApp",
-            "area": 386
+            "area": 928
           },
           {
-            "a": "#detail_total_amount",
-            "aText": "Rp 450.000",
+            "a": "#detail_payment_channel",
+            "aText": "Bank BRI (VA)",
             "b": "button.btn-sm.px-4",
             "bText": "Tutup",
-            "area": 890
+            "area": 1247
           }
         ],
         "overlapsCount": 2,
-        "check15ExcludedModal": 49,
+        "check15ExcludedModal": 47,
         "check15ExcludedFixedSticky": 0,
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -3021,6 +3004,9 @@
       "name": "admin-bookings-modal-assign",
       "url": "/admin/bookings",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -3157,6 +3143,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -3187,6 +3174,9 @@
       "name": "admin-bookings-modal-confirm",
       "url": "/admin/bookings",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -3360,6 +3350,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -3390,6 +3381,9 @@
       "name": "admin-scanner",
       "url": "/admin/scanner",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/scanner",
+      "finalPath": "/admin/scanner",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -3536,6 +3530,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -3560,6 +3555,9 @@
       "name": "admin-ticket-scan",
       "url": "/admin/scan/WKR-DM109",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/scan/WKR-DM109",
+      "finalPath": "/admin/scan/WKR-DM109",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -3709,6 +3707,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -3733,6 +3732,9 @@
       "name": "admin-armada",
       "url": "/admin/armada",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/armada",
+      "finalPath": "/admin/armada",
       "structure": {
         "maxCardDepth": 3,
         "nestedCardsOver2": [
@@ -3859,6 +3861,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -3883,6 +3886,9 @@
       "name": "admin-packages",
       "url": "/admin/paket",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/paket",
+      "finalPath": "/admin/paket",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -4014,6 +4020,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -4038,6 +4045,9 @@
       "name": "admin-schedules",
       "url": "/admin/jadwal",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/jadwal",
+      "finalPath": "/admin/jadwal",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -4160,6 +4170,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -4184,6 +4195,9 @@
       "name": "admin-expenses",
       "url": "/admin/pengeluaran",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/pengeluaran",
+      "finalPath": "/admin/pengeluaran",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -4284,6 +4298,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -4308,6 +4323,9 @@
       "name": "admin-reports-penjualan",
       "url": "/admin/laporan",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/laporan",
+      "finalPath": "/admin/laporan",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -4403,9 +4421,14 @@
             "type": "row-height",
             "selector": "tr.transition-colors",
             "detail": "58px vs median 74px"
+          },
+          {
+            "type": "row-height",
+            "selector": "tr.transition-colors",
+            "detail": "58px vs median 74px"
           }
         ],
-        "tableIssuesCount": 3,
+        "tableIssuesCount": 4,
         "navIssues": [
           {
             "selector": "a.flex.flex-col",
@@ -4444,6 +4467,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -4468,6 +4492,9 @@
       "name": "admin-reports-laba-rugi",
       "url": "/admin/laporan?tab=laba_rugi",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/laporan",
+      "finalPath": "/admin/laporan",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -4638,6 +4665,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -4662,6 +4690,9 @@
       "name": "admin-reviews",
       "url": "/admin/ulasan",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/ulasan",
+      "finalPath": "/admin/ulasan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -4764,6 +4795,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -4788,6 +4820,9 @@
       "name": "admin-notifications",
       "url": "/admin/notifikasi",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/notifikasi",
+      "finalPath": "/admin/notifikasi",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -4960,6 +4995,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -4984,6 +5020,9 @@
       "name": "admin-settings-akun",
       "url": "/admin/pengaturan",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -5133,6 +5172,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -5157,6 +5197,9 @@
       "name": "admin-settings-usaha",
       "url": "/admin/pengaturan",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -5278,6 +5321,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -5302,6 +5346,9 @@
       "name": "admin-settings-beranda",
       "url": "/admin/pengaturan",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -5422,6 +5469,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -5446,6 +5494,9 @@
       "name": "admin-settings-operasional",
       "url": "/admin/pengaturan",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -5570,6 +5621,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -5594,6 +5646,9 @@
       "name": "admin-settings-pembayaran",
       "url": "/admin/pengaturan",
       "viewport": "desktop",
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -5715,6 +5770,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -5739,6 +5795,9 @@
       "name": "home",
       "url": "/",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/",
+      "finalPath": "/",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -5869,13 +5928,6 @@
         "check15ExcludedFixedSticky": 0,
         "mobileOverflowContainers": [
           {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          },
-          {
             "selector": "div.relative.z-20",
             "overflowX": "hidden",
             "scrollWidth": 404,
@@ -5883,8 +5935,9 @@
             "tableCols": null
           }
         ],
-        "mobileOverflowCount": 2,
+        "mobileOverflowCount": 1,
         "dataScrollExcludedCount": 1,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 1,
@@ -5910,6 +5963,9 @@
       "name": "package-detail",
       "url": "/packages/short-trip",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/packages/short-trip",
+      "finalPath": "/packages/short-trip",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -6094,17 +6150,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 4,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -6131,6 +6180,9 @@
       "name": "package-detail-ketentuan",
       "url": "/packages/short-trip",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/packages/short-trip",
+      "finalPath": "/packages/short-trip",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -6315,17 +6367,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -6352,6 +6397,9 @@
       "name": "booking-create-empty",
       "url": "/booking",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/booking",
+      "finalPath": "/booking",
       "structure": {
         "maxCardDepth": 3,
         "nestedCardsOver2": [
@@ -6378,8 +6426,7 @@
         ],
         "maxWidths": [
           "1280px",
-          "768px",
-          "351px"
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 6,
@@ -6522,17 +6569,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 1,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -6547,10 +6587,9 @@
         "englishUiFindings": [],
         "englishUiCount": 0,
         "stickyOverlaps": [
-          "Beranda",
-          "Pusat Bantuan"
+          "Beranda"
         ],
-        "stickyCount": 2
+        "stickyCount": 1
       },
       "functional": [
         {
@@ -6568,8 +6607,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-19 title=\"Jadwal Tanggal: Sabtu, 19 Desember 2026\" sessions=4 sum=\"Sabtu, 19 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-19\"]"
+          "reason": "date=2026-12-23 title=\"Jadwal Tanggal: Rabu, 23 Desember 2026\" sessions=4 sum=\"Rabu, 23 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-23\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -6591,6 +6630,9 @@
       "name": "booking-create-filled",
       "url": "/booking",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/booking",
+      "finalPath": "/booking",
       "structure": {
         "maxCardDepth": 3,
         "nestedCardsOver2": [
@@ -6617,8 +6659,7 @@
         ],
         "maxWidths": [
           "1280px",
-          "768px",
-          "351px"
+          "768px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 6,
@@ -6760,18 +6801,11 @@
         "overlaps": [],
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
-        "check15ExcludedFixedSticky": 4,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "check15ExcludedFixedSticky": 3,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -6786,10 +6820,9 @@
         "englishUiFindings": [],
         "englishUiCount": 0,
         "stickyOverlaps": [
-          "Beranda",
-          "Pusat Bantuan"
+          "Beranda"
         ],
-        "stickyCount": 2
+        "stickyCount": 1
       },
       "functional": [
         {
@@ -6807,8 +6840,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-19 title=\"Jadwal Tanggal: Sabtu, 19 Desember 2026\" sessions=4 sum=\"Sabtu, 19 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-19\"]"
+          "reason": "date=2026-12-23 title=\"Jadwal Tanggal: Rabu, 23 Desember 2026\" sessions=4 sum=\"Rabu, 23 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-23\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -6828,21 +6861,19 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-VIIU84/payment",
+      "url": "/booking/WKR-5PQL5G/payment",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/booking/WKR-5PQL5G/payment",
+      "finalPath": "/booking/WKR-5PQL5G/payment",
       "structure": {
-        "maxCardDepth": 1,
+        "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
-        "primaryMainInitialCount": 1,
+        "primaryMainInitialCount": 0,
         "primaryMainTotalCount": 1,
         "primaryNavCount": 1,
-        "primaryMainInitial": [
-          {
-            "selector": "#btnGenerateBriVa",
-            "text": "Terbitkan Nomor BRI Virtual Ac"
-          }
-        ],
+        "primaryMainInitial": [],
         "maxWidths": [
           "1280px",
           "768px"
@@ -6852,19 +6883,12 @@
         "btnVariants": [
           {
             "key": "44px|9999px|14px|600",
-            "count": 4,
+            "count": 6,
             "types": [
-              "a"
-            ],
-            "sample": "a.btn-sm.inline-flex"
-          },
-          {
-            "key": "44px|12px|14px|600",
-            "count": 2,
-            "types": [
+              "a",
               "button"
             ],
-            "sample": "#btnMobileMenuToggle"
+            "sample": "a.btn-sm.inline-flex"
           },
           {
             "key": "1px|0px|16px|400",
@@ -6875,12 +6899,20 @@
             "sample": "a.sr-only"
           },
           {
-            "key": "72px|9999px|14px|700",
+            "key": "44px|12px|14px|600",
             "count": 1,
             "types": [
               "button"
             ],
-            "sample": "#btnGenerateBriVa"
+            "sample": "#btnMobileMenuToggle"
+          },
+          {
+            "key": "40px|9999px|12px|700",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnChooseOtherMethod"
           }
         ],
         "chipTabVariantCount": 0,
@@ -6930,17 +6962,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -6980,6 +7005,9 @@
       "name": "booking-success",
       "url": "/booking/WKR-V9O0J2/success",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/booking/WKR-V9O0J2/success",
+      "finalPath": "/booking/WKR-V9O0J2/success",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -6989,7 +7017,7 @@
         "primaryNavCount": 1,
         "primaryMainInitial": [
           {
-            "selector": "button.w-full.min-h-[48px]",
+            "selector": "button.w-full.h-12",
             "text": "Simpan E-Ticket (PNG)"
           }
         ],
@@ -6999,11 +7027,11 @@
           "260px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 4,
         "btnVariants": [
           {
             "key": "44px|9999px|14px|600",
-            "count": 4,
+            "count": 5,
             "types": [
               "a"
             ],
@@ -7016,7 +7044,7 @@
               "button",
               "a"
             ],
-            "sample": "button.w-full.min-h-[48px]"
+            "sample": "button.w-full.h-12"
           },
           {
             "key": "1px|0px|16px|400",
@@ -7033,53 +7061,11 @@
               "button"
             ],
             "sample": "#btnMobileMenuToggle"
-          },
-          {
-            "key": "44px|0px|14px|600",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.inline-flex.items-center"
           }
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
-        "rareBtnVariants": [
-          {
-            "key": "48px|9999px|14px|600",
-            "count": 2,
-            "types": [
-              "button",
-              "a"
-            ],
-            "sample": "button.w-full.min-h-[48px]"
-          },
-          {
-            "key": "1px|0px|16px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.sr-only"
-          },
-          {
-            "key": "44px|12px|14px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnMobileMenuToggle"
-          },
-          {
-            "key": "44px|0px|14px|600",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.inline-flex.items-center"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
@@ -7120,17 +7106,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -7157,6 +7136,9 @@
       "name": "ticket-show-public",
       "url": "/tiket/WKR-V9O0J2",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/tiket/WKR-V9O0J2",
+      "finalPath": "/tiket/WKR-V9O0J2",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -7252,17 +7234,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -7289,6 +7264,9 @@
       "name": "reviews-index",
       "url": "/ulasan",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/ulasan",
+      "finalPath": "/ulasan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -7387,17 +7365,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 1,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 1,
           "carousel": 0,
@@ -7424,6 +7395,9 @@
       "name": "legal-terms",
       "url": "/syarat-ketentuan",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/syarat-ketentuan",
+      "finalPath": "/syarat-ketentuan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -7509,17 +7483,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -7546,6 +7513,9 @@
       "name": "legal-privacy",
       "url": "/kebijakan-privasi",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/kebijakan-privasi",
+      "finalPath": "/kebijakan-privasi",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -7631,17 +7601,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -7668,6 +7631,9 @@
       "name": "auth-login",
       "url": "/login",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/login",
+      "finalPath": "/login",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -7757,17 +7723,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -7794,6 +7753,9 @@
       "name": "auth-login-error",
       "url": "/login",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/login",
+      "finalPath": "/login",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -7892,17 +7854,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -7930,6 +7885,9 @@
       "name": "auth-register",
       "url": "/register",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/register",
+      "finalPath": "/register",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -8027,17 +7985,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -8064,6 +8015,9 @@
       "name": "user-profile",
       "url": "/profile",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/profile",
+      "finalPath": "/profile",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -8149,23 +8103,16 @@
         "check13ExcludedCount": 0,
         "labelValueDuplicates": [
           {
-            "pair": "Total Tagihan = Rp 650.000",
-            "count": 2,
-            "selectors": [
-              "div.flex.items-center",
-              "div.flex.items-center"
-            ]
-          },
-          {
             "pair": "Total Tagihan = Rp 450.000",
-            "count": 2,
+            "count": 3,
             "selectors": [
+              "div.flex.items-center",
               "div.flex.items-center",
               "div.flex.items-center"
             ]
           },
           {
-            "pair": "Total Tagihan = Rp 550.000",
+            "pair": "Total Tagihan = Rp 650.000",
             "count": 2,
             "selectors": [
               "div.flex.items-center",
@@ -8173,7 +8120,7 @@
             ]
           }
         ],
-        "labelValueDuplicatesCount": 3,
+        "labelValueDuplicatesCount": 2,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
@@ -8182,17 +8129,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -8219,6 +8159,9 @@
       "name": "user-cek-tiket",
       "url": "/cek-tiket?code=WKR-V9O0J2",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/cek-tiket",
+      "finalPath": "/cek-tiket",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -8308,17 +8251,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -8345,6 +8281,9 @@
       "name": "admin-dashboard",
       "url": "/admin",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin",
+      "finalPath": "/admin",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -8432,7 +8371,7 @@
             "type": "nominal",
             "selector": "p.text-xs.text-merapiText-secondary",
             "text": "Uang pembayaran LUNAS (100%) sebesar Rp 315.000 be",
-            "lines": 6
+            "lines": 5
           }
         ],
         "nominalWrapsCount": 1,
@@ -8442,17 +8381,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -8466,8 +8398,10 @@
         "adminTableClipCount": 0,
         "englishUiFindings": [],
         "englishUiCount": 0,
-        "stickyOverlaps": [],
-        "stickyCount": 0
+        "stickyOverlaps": [
+          "Lihat detail WKR-V9O0J2"
+        ],
+        "stickyCount": 1
       },
       "functional": [],
       "h1Mismatch": false
@@ -8477,6 +8411,9 @@
       "name": "admin-bookings",
       "url": "/admin/bookings",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -8571,17 +8508,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -8596,7 +8526,7 @@
         "englishUiFindings": [],
         "englishUiCount": 0,
         "stickyOverlaps": [
-          "WKR-DN7DGF"
+          "WKR-6QYSEV"
         ],
         "stickyCount": 2
       },
@@ -8608,6 +8538,9 @@
       "name": "admin-bookings-modal-detail",
       "url": "/admin/bookings",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -8625,7 +8558,7 @@
           "576px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 7,
+        "btnVariantCount": 6,
         "btnVariants": [
           {
             "key": "44px|12px|14px|600",
@@ -8675,14 +8608,6 @@
               "button"
             ],
             "sample": "button.w-10.h-10"
-          },
-          {
-            "key": "48px|8px|12px|500",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnDetailReschedule"
           }
         ],
         "chipTabVariantCount": 0,
@@ -8719,14 +8644,6 @@
               "button"
             ],
             "sample": "button.w-10.h-10"
-          },
-          {
-            "key": "48px|8px|12px|500",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnDetailReschedule"
           }
         ],
         "radiusUsed": [
@@ -8776,55 +8693,27 @@
         "check14ExcludedSingleLineRange": 0,
         "overlaps": [
           {
-            "a": "span.font-bold.text-merapiText-primary",
-            "aText": "Datang Sendiri ke Basecam",
-            "b": "span",
-            "bText": "Hubungi WhatsApp",
-            "area": 1594
-          },
-          {
-            "a": "span.font-bold.text-merapiText-primary",
-            "aText": "Datang Sendiri ke Basecam",
-            "b": "span",
-            "bText": "Ubah Jadwal",
-            "area": 197
-          },
-          {
             "a": "p.text-merapiText-secondary",
             "aText": "Basecamp Jeep Wukirsari: ",
             "b": "span",
             "bText": "Hubungi WhatsApp",
-            "area": 1351
-          },
-          {
-            "a": "p.text-merapiText-secondary",
-            "aText": "Basecamp Jeep Wukirsari: ",
-            "b": "span",
-            "bText": "Ubah Jadwal",
-            "area": 494
+            "area": 1427
           },
           {
             "a": "p.text-merapiText-secondary",
             "aText": "Basecamp Jeep Wukirsari: ",
             "b": "button.btn-sm.px-4",
             "bText": "Tutup",
-            "area": 952
+            "area": 1285
           }
         ],
-        "overlapsCount": 5,
-        "check15ExcludedModal": 24,
+        "overlapsCount": 2,
+        "check15ExcludedModal": 27,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -8839,7 +8728,7 @@
         "englishUiFindings": [],
         "englishUiCount": 0,
         "stickyOverlaps": [
-          "WKR-DN7DGF"
+          "WKR-6QYSEV"
         ],
         "stickyCount": 3
       },
@@ -8851,6 +8740,9 @@
       "name": "admin-bookings-modal-assign",
       "url": "/admin/bookings",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -8952,19 +8844,12 @@
         "check14ExcludedSingleLineRange": 0,
         "overlaps": [],
         "overlapsCount": 0,
-        "check15ExcludedModal": 6,
+        "check15ExcludedModal": 15,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -8979,7 +8864,7 @@
         "englishUiFindings": [],
         "englishUiCount": 0,
         "stickyOverlaps": [
-          "WKR-DN7DGF"
+          "WKR-6QYSEV"
         ],
         "stickyCount": 3
       },
@@ -8991,6 +8876,9 @@
       "name": "admin-bookings-modal-confirm",
       "url": "/admin/bookings",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -9138,19 +9026,12 @@
         "check14ExcludedSingleLineRange": 0,
         "overlaps": [],
         "overlapsCount": 0,
-        "check15ExcludedModal": 1,
+        "check15ExcludedModal": 3,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -9165,7 +9046,7 @@
         "englishUiFindings": [],
         "englishUiCount": 0,
         "stickyOverlaps": [
-          "WKR-DN7DGF"
+          "WKR-6QYSEV"
         ],
         "stickyCount": 3
       },
@@ -9177,6 +9058,9 @@
       "name": "admin-scanner",
       "url": "/admin/scanner",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/scanner",
+      "finalPath": "/admin/scanner",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -9284,17 +9168,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -9319,6 +9196,9 @@
       "name": "admin-ticket-scan",
       "url": "/admin/scan/WKR-DM109",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/scan/WKR-DM109",
+      "finalPath": "/admin/scan/WKR-DM109",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -9415,17 +9295,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -9450,6 +9323,9 @@
       "name": "admin-armada",
       "url": "/admin/armada",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/armada",
+      "finalPath": "/admin/armada",
       "structure": {
         "maxCardDepth": 3,
         "nestedCardsOver2": [
@@ -9558,13 +9434,6 @@
         "check15ExcludedFixedSticky": 0,
         "mobileOverflowContainers": [
           {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          },
-          {
             "selector": "div.bg-white.rounded-2xl",
             "overflowX": "hidden",
             "scrollWidth": 362,
@@ -9572,8 +9441,9 @@
             "tableCols": null
           }
         ],
-        "mobileOverflowCount": 2,
+        "mobileOverflowCount": 1,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -9598,6 +9468,9 @@
       "name": "admin-packages",
       "url": "/admin/paket",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/paket",
+      "finalPath": "/admin/paket",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -9708,17 +9581,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -9743,6 +9609,9 @@
       "name": "admin-schedules",
       "url": "/admin/jadwal",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/jadwal",
+      "finalPath": "/admin/jadwal",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -9828,17 +9697,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -9863,6 +9725,9 @@
       "name": "admin-expenses",
       "url": "/admin/pengeluaran",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/pengeluaran",
+      "finalPath": "/admin/pengeluaran",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -9938,17 +9803,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -9977,6 +9835,9 @@
       "name": "admin-reports-penjualan",
       "url": "/admin/laporan",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/laporan",
+      "finalPath": "/admin/laporan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -10085,17 +9946,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -10120,6 +9974,9 @@
       "name": "admin-reports-laba-rugi",
       "url": "/admin/laporan?tab=laba_rugi",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/laporan",
+      "finalPath": "/admin/laporan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -10266,17 +10123,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 2,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -10301,6 +10151,9 @@
       "name": "admin-reviews",
       "url": "/admin/ulasan",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/ulasan",
+      "finalPath": "/admin/ulasan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -10391,17 +10244,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 1,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 1,
           "carousel": 0,
@@ -10426,6 +10272,9 @@
       "name": "admin-notifications",
       "url": "/admin/notifikasi",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/notifikasi",
+      "finalPath": "/admin/notifikasi",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -10615,17 +10464,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 1,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 1,
           "carousel": 0,
@@ -10650,6 +10492,9 @@
       "name": "admin-settings-akun",
       "url": "/admin/pengaturan",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -10763,17 +10608,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 1,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 1,
           "carousel": 0,
@@ -10798,6 +10636,9 @@
       "name": "admin-settings-usaha",
       "url": "/admin/pengaturan",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -10894,17 +10735,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 1,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 1,
           "carousel": 0,
@@ -10929,6 +10763,9 @@
       "name": "admin-settings-beranda",
       "url": "/admin/pengaturan",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -11030,17 +10867,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 1,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 1,
           "carousel": 0,
@@ -11065,6 +10895,9 @@
       "name": "admin-settings-operasional",
       "url": "/admin/pengaturan",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -11170,17 +11003,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 1,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 1,
           "carousel": 0,
@@ -11205,6 +11031,9 @@
       "name": "admin-settings-pembayaran",
       "url": "/admin/pengaturan",
       "viewport": "mobile",
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -11307,17 +11136,10 @@
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [
-          {
-            "selector": "a.sr-only",
-            "overflowX": "hidden",
-            "scrollWidth": 202,
-            "clientWidth": 1,
-            "tableCols": null
-          }
-        ],
-        "mobileOverflowCount": 1,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 1,
+        "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
           "tabs": 1,
           "carousel": 0,
@@ -11342,6 +11164,9 @@
       "name": "home",
       "url": "/",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/",
+      "finalPath": "/",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -11474,6 +11299,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -11497,6 +11323,9 @@
       "name": "package-detail",
       "url": "/packages/short-trip",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/packages/short-trip",
+      "finalPath": "/packages/short-trip",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -11689,6 +11518,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -11713,6 +11543,9 @@
       "name": "package-detail-ketentuan",
       "url": "/packages/short-trip",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/packages/short-trip",
+      "finalPath": "/packages/short-trip",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -11905,6 +11738,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -11929,187 +11763,9 @@
       "name": "booking-create-empty",
       "url": "/booking",
       "viewport": "wide",
-      "structure": {
-        "maxCardDepth": 3,
-        "nestedCardsOver2": [
-          {
-            "depth": 3,
-            "selector": "div.flex.items-center",
-            "chain": "section.bg-white.rounded-3xl > div.p-4.rounded-2xl > div.flex.items-center"
-          },
-          {
-            "depth": 3,
-            "selector": "div.flex.items-center",
-            "chain": "section.bg-white.rounded-3xl > div.p-4.rounded-2xl > div.flex.items-center"
-          }
-        ],
-        "nestedCardsCount": 2,
-        "primaryMainInitialCount": 0,
-        "primaryMainTotalCount": 2,
-        "primaryNavCount": 1,
-        "primaryMainInitial": [],
-        "maxWidths": [
-          "1280px",
-          "768px",
-          "1728px"
-        ],
-        "alignmentIssues": [],
-        "btnVariantCount": 4,
-        "btnVariants": [
-          {
-            "key": "40px|9999px|14px|600",
-            "count": 9,
-            "types": [
-              "button",
-              "a"
-            ],
-            "sample": "#calPrevBtn"
-          },
-          {
-            "key": "36px|9999px|14px|600",
-            "count": 5,
-            "types": [
-              "a",
-              "button"
-            ],
-            "sample": "a.btn-sm.inline-flex"
-          },
-          {
-            "key": "1px|0px|16px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.sr-only"
-          },
-          {
-            "key": "52px|9999px|16px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#submit"
-          }
-        ],
-        "chipTabVariantCount": 0,
-        "chipTabVariants": [],
-        "rareBtnVariants": [],
-        "radiusUsed": [
-          "12px",
-          "pill/full",
-          "16px",
-          "24px",
-          "8px"
-        ],
-        "nonScaleRadii": [],
-        "tableIssues": [],
-        "tableIssuesCount": 0,
-        "navIssues": [],
-        "navIssuesCount": 0,
-        "danglingSeps": [],
-        "danglingSepsCount": 0,
-        "dangerPairs": [],
-        "dangerPairsCount": 0,
-        "orphanGrids": [
-          {
-            "selector": "#pkgs",
-            "items": 5,
-            "cols": 3,
-            "lastRow": 2
-          },
-          {
-            "selector": "#calGrid",
-            "items": 33,
-            "cols": 7,
-            "lastRow": 5
-          }
-        ],
-        "orphanGridsCount": 2,
-        "headingSizes": {
-          "h1": [
-            "36px"
-          ],
-          "h2": [
-            "18px",
-            "14px"
-          ],
-          "h3": [
-            "16px",
-            "14px"
-          ]
-        },
-        "stickyLarge": [],
-        "headingDuplicates": [],
-        "headingDuplicatesCount": 0,
-        "check13ExcludedCount": 0,
-        "labelValueDuplicates": [],
-        "labelValueDuplicatesCount": 0,
-        "nominalWraps": [],
-        "nominalWrapsCount": 0,
-        "check14ExcludedSmallHeading": 0,
-        "check14ExcludedSingleLineRange": 0,
-        "overlaps": [],
-        "overlapsCount": 0,
-        "check15ExcludedModal": 0,
-        "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [],
-        "mobileOverflowCount": 0,
-        "dataScrollExcludedCount": 0,
-        "dataScrollByType": {
-          "tabs": 0,
-          "carousel": 0,
-          "table": 0
-        },
-        "emojiTextFindings": [],
-        "emojiTextCount": 0,
-        "dashboardMobileOutOfBounds": [],
-        "dashboardMobileOutOfBoundsCount": 0,
-        "adminTableClipFindings": [],
-        "adminTableClipCount": 0,
-        "englishUiFindings": [],
-        "englishUiCount": 0,
-        "stickyOverlaps": [],
-        "stickyCount": 0
-      },
-      "functional": [
-        {
-          "name": "a. Kalender ≥28 sel hari terlihat",
-          "ok": true,
-          "reason": "31 sel terlihat",
-          "selector": "#calGrid"
-        },
-        {
-          "name": "b. Label toggle sinkron",
-          "ok": true,
-          "reason": "label=\"Sembunyikan Kalender\" terlihat=true",
-          "selector": "#toggleCalText"
-        },
-        {
-          "name": "c. Klik tanggal → jadwal & ringkasan update",
-          "ok": true,
-          "reason": "date=2026-12-19 title=\"Jadwal Tanggal: Sabtu, 19 Desember 2026\" sessions=4 sum=\"Sabtu, 19 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-19\"]"
-        },
-        {
-          "name": "d. WA valid → badge + centang + sejajar",
-          "ok": true,
-          "reason": "badge=\"Format nomor valid\" visible=true icon=true dy=0px",
-          "selector": "#wa"
-        },
-        {
-          "name": "e. Tepat satu skema terpilih",
-          "ok": true,
-          "reason": "terpilih=1 tipe=dp",
-          "selector": ".po"
-        }
-      ],
-      "h1Mismatch": false
-    },
-    {
-      "prefix": "04-booking-create-filled",
-      "name": "booking-create-filled",
-      "url": "/booking",
-      "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/booking",
+      "finalPath": "/booking",
       "structure": {
         "maxCardDepth": 3,
         "nestedCardsOver2": [
@@ -12240,6 +11896,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -12272,8 +11929,197 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-19 title=\"Jadwal Tanggal: Sabtu, 19 Desember 2026\" sessions=4 sum=\"Sabtu, 19 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-19\"]"
+          "reason": "date=2026-12-23 title=\"Jadwal Tanggal: Rabu, 23 Desember 2026\" sessions=4 sum=\"Rabu, 23 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-23\"]"
+        },
+        {
+          "name": "d. WA valid → badge + centang + sejajar",
+          "ok": true,
+          "reason": "badge=\"Format nomor valid\" visible=true icon=true dy=0px",
+          "selector": "#wa"
+        },
+        {
+          "name": "e. Tepat satu skema terpilih",
+          "ok": true,
+          "reason": "terpilih=1 tipe=dp",
+          "selector": ".po"
+        }
+      ],
+      "h1Mismatch": false
+    },
+    {
+      "prefix": "04-booking-create-filled",
+      "name": "booking-create-filled",
+      "url": "/booking",
+      "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/booking",
+      "finalPath": "/booking",
+      "structure": {
+        "maxCardDepth": 3,
+        "nestedCardsOver2": [
+          {
+            "depth": 3,
+            "selector": "div.flex.items-center",
+            "chain": "section.bg-white.rounded-3xl > div.p-4.rounded-2xl > div.flex.items-center"
+          },
+          {
+            "depth": 3,
+            "selector": "div.flex.items-center",
+            "chain": "section.bg-white.rounded-3xl > div.p-4.rounded-2xl > div.flex.items-center"
+          }
+        ],
+        "nestedCardsCount": 2,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 2,
+        "primaryNavCount": 1,
+        "primaryMainInitial": [
+          {
+            "selector": "#submit",
+            "text": "Lanjut ke Pembayaran"
+          }
+        ],
+        "maxWidths": [
+          "1280px",
+          "768px"
+        ],
+        "alignmentIssues": [],
+        "btnVariantCount": 4,
+        "btnVariants": [
+          {
+            "key": "40px|9999px|14px|600",
+            "count": 9,
+            "types": [
+              "button",
+              "a"
+            ],
+            "sample": "#calPrevBtn"
+          },
+          {
+            "key": "36px|9999px|14px|600",
+            "count": 5,
+            "types": [
+              "a",
+              "button"
+            ],
+            "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "1px|0px|16px|400",
+            "count": 1,
+            "types": [
+              "a"
+            ],
+            "sample": "a.sr-only"
+          },
+          {
+            "key": "52px|9999px|16px|600",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#submit"
+          }
+        ],
+        "chipTabVariantCount": 0,
+        "chipTabVariants": [],
+        "rareBtnVariants": [],
+        "radiusUsed": [
+          "12px",
+          "pill/full",
+          "16px",
+          "24px",
+          "8px"
+        ],
+        "nonScaleRadii": [],
+        "tableIssues": [],
+        "tableIssuesCount": 0,
+        "navIssues": [],
+        "navIssuesCount": 0,
+        "danglingSeps": [],
+        "danglingSepsCount": 0,
+        "dangerPairs": [],
+        "dangerPairsCount": 0,
+        "orphanGrids": [
+          {
+            "selector": "#pkgs",
+            "items": 5,
+            "cols": 3,
+            "lastRow": 2
+          },
+          {
+            "selector": "#calGrid",
+            "items": 33,
+            "cols": 7,
+            "lastRow": 5
+          }
+        ],
+        "orphanGridsCount": 2,
+        "headingSizes": {
+          "h1": [
+            "36px"
+          ],
+          "h2": [
+            "18px",
+            "14px"
+          ],
+          "h3": [
+            "16px",
+            "14px"
+          ]
+        },
+        "stickyLarge": [],
+        "headingDuplicates": [],
+        "headingDuplicatesCount": 0,
+        "check13ExcludedCount": 0,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
+        "check14ExcludedSmallHeading": 0,
+        "check14ExcludedSingleLineRange": 0,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "check15ExcludedModal": 0,
+        "check15ExcludedFixedSticky": 0,
+        "mobileOverflowContainers": [],
+        "mobileOverflowCount": 0,
+        "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
+        "dataScrollByType": {
+          "tabs": 0,
+          "carousel": 0,
+          "table": 0
+        },
+        "emojiTextFindings": [],
+        "emojiTextCount": 0,
+        "dashboardMobileOutOfBounds": [],
+        "dashboardMobileOutOfBoundsCount": 0,
+        "adminTableClipFindings": [],
+        "adminTableClipCount": 0,
+        "englishUiFindings": [],
+        "englishUiCount": 0,
+        "stickyOverlaps": [],
+        "stickyCount": 0
+      },
+      "functional": [
+        {
+          "name": "a. Kalender ≥28 sel hari terlihat",
+          "ok": true,
+          "reason": "31 sel terlihat",
+          "selector": "#calGrid"
+        },
+        {
+          "name": "b. Label toggle sinkron",
+          "ok": true,
+          "reason": "label=\"Sembunyikan Kalender\" terlihat=true",
+          "selector": "#toggleCalText"
+        },
+        {
+          "name": "c. Klik tanggal → jadwal & ringkasan update",
+          "ok": true,
+          "reason": "date=2026-12-23 title=\"Jadwal Tanggal: Rabu, 23 Desember 2026\" sessions=4 sum=\"Rabu, 23 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-23\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -12293,10 +12139,13 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-VIIU84/payment",
+      "url": "/booking/WKR-5PQL5G/payment",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/booking/WKR-5PQL5G/payment",
+      "finalPath": "/booking/WKR-5PQL5G/payment",
       "structure": {
-        "maxCardDepth": 1,
+        "maxCardDepth": 2,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
         "primaryMainInitialCount": 1,
@@ -12304,8 +12153,8 @@
         "primaryNavCount": 1,
         "primaryMainInitial": [
           {
-            "selector": "#btnGenerateBriVa",
-            "text": "Terbitkan Nomor BRI Virtual Ac"
+            "selector": "#btnChooseOtherMethod",
+            "text": "Pilih Metode Lain"
           }
         ],
         "maxWidths": [
@@ -12317,11 +12166,12 @@
         "btnVariants": [
           {
             "key": "40px|9999px|14px|600",
-            "count": 3,
+            "count": 5,
             "types": [
+              "button",
               "a"
             ],
-            "sample": "a.btn-icon.rounded-full"
+            "sample": "#btnCopyBriVa"
           },
           {
             "key": "36px|9999px|14px|600",
@@ -12340,12 +12190,12 @@
             "sample": "a.sr-only"
           },
           {
-            "key": "52px|9999px|14px|700",
+            "key": "40px|9999px|14px|700",
             "count": 1,
             "types": [
               "button"
             ],
-            "sample": "#btnGenerateBriVa"
+            "sample": "#btnChooseOtherMethod"
           }
         ],
         "chipTabVariantCount": 0,
@@ -12398,6 +12248,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -12435,6 +12286,9 @@
       "name": "booking-success",
       "url": "/booking/WKR-V9O0J2/success",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/booking/WKR-V9O0J2/success",
+      "finalPath": "/booking/WKR-V9O0J2/success",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -12450,15 +12304,16 @@
           "260px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 5,
+        "btnVariantCount": 3,
         "btnVariants": [
           {
             "key": "40px|9999px|14px|600",
-            "count": 3,
+            "count": 5,
             "types": [
+              "button",
               "a"
             ],
-            "sample": "a.btn-icon.rounded-full"
+            "sample": "button.inline-flex.items-center"
           },
           {
             "key": "36px|9999px|14px|600",
@@ -12475,60 +12330,11 @@
               "a"
             ],
             "sample": "a.sr-only"
-          },
-          {
-            "key": "48px|9999px|16px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.inline-flex.items-center"
-          },
-          {
-            "key": "50px|9999px|16px|600",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.inline-flex.items-center"
           }
         ],
         "chipTabVariantCount": 0,
         "chipTabVariants": [],
-        "rareBtnVariants": [
-          {
-            "key": "36px|9999px|14px|600",
-            "count": 2,
-            "types": [
-              "a"
-            ],
-            "sample": "a.btn-sm.inline-flex"
-          },
-          {
-            "key": "1px|0px|16px|400",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.sr-only"
-          },
-          {
-            "key": "48px|9999px|16px|600",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "button.inline-flex.items-center"
-          },
-          {
-            "key": "50px|9999px|16px|600",
-            "count": 1,
-            "types": [
-              "a"
-            ],
-            "sample": "a.inline-flex.items-center"
-          }
-        ],
+        "rareBtnVariants": [],
         "radiusUsed": [
           "12px",
           "pill/full",
@@ -12579,6 +12385,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -12603,6 +12410,9 @@
       "name": "ticket-show-public",
       "url": "/tiket/WKR-V9O0J2",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/tiket/WKR-V9O0J2",
+      "finalPath": "/tiket/WKR-V9O0J2",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -12701,6 +12511,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -12725,6 +12536,9 @@
       "name": "reviews-index",
       "url": "/ulasan",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/ulasan",
+      "finalPath": "/ulasan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -12832,6 +12646,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -12856,6 +12671,9 @@
       "name": "legal-terms",
       "url": "/syarat-ketentuan",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/syarat-ketentuan",
+      "finalPath": "/syarat-ketentuan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -12943,6 +12761,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -12967,6 +12786,9 @@
       "name": "legal-privacy",
       "url": "/kebijakan-privasi",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/kebijakan-privasi",
+      "finalPath": "/kebijakan-privasi",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -13054,6 +12876,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -13078,6 +12901,9 @@
       "name": "auth-login",
       "url": "/login",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/login",
+      "finalPath": "/login",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -13178,6 +13004,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -13202,6 +13029,9 @@
       "name": "auth-login-error",
       "url": "/login",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/login",
+      "finalPath": "/login",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -13343,6 +13173,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -13367,6 +13198,9 @@
       "name": "auth-register",
       "url": "/register",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/register",
+      "finalPath": "/register",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -13467,6 +13301,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -13491,6 +13326,9 @@
       "name": "user-profile",
       "url": "/profile",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/profile",
+      "finalPath": "/profile",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -13584,23 +13422,16 @@
         "check13ExcludedCount": 0,
         "labelValueDuplicates": [
           {
-            "pair": "Total Tagihan = Rp 650.000",
-            "count": 2,
-            "selectors": [
-              "div.flex.items-center",
-              "div.flex.items-center"
-            ]
-          },
-          {
             "pair": "Total Tagihan = Rp 450.000",
-            "count": 2,
+            "count": 3,
             "selectors": [
+              "div.flex.items-center",
               "div.flex.items-center",
               "div.flex.items-center"
             ]
           },
           {
-            "pair": "Total Tagihan = Rp 550.000",
+            "pair": "Total Tagihan = Rp 650.000",
             "count": 2,
             "selectors": [
               "div.flex.items-center",
@@ -13608,7 +13439,7 @@
             ]
           }
         ],
-        "labelValueDuplicatesCount": 3,
+        "labelValueDuplicatesCount": 2,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
@@ -13620,6 +13451,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -13644,6 +13476,9 @@
       "name": "user-cek-tiket",
       "url": "/cek-tiket?code=WKR-V9O0J2",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/cek-tiket",
+      "finalPath": "/cek-tiket",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -13745,6 +13580,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -13769,6 +13605,9 @@
       "name": "admin-dashboard",
       "url": "/admin",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin",
+      "finalPath": "/admin",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -13894,7 +13733,7 @@
             "type": "nominal",
             "selector": "p.text-xs.text-merapiText-secondary",
             "text": "Uang pembayaran LUNAS (100%) sebesar Rp 315.000 be",
-            "lines": 4
+            "lines": 3
           }
         ],
         "nominalWrapsCount": 1,
@@ -13907,6 +13746,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -13931,6 +13771,9 @@
       "name": "admin-bookings",
       "url": "/admin/bookings",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -14067,6 +13910,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -14091,6 +13935,9 @@
       "name": "admin-bookings-modal-detail",
       "url": "/admin/bookings",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -14109,7 +13956,7 @@
           "576px"
         ],
         "alignmentIssues": [],
-        "btnVariantCount": 9,
+        "btnVariantCount": 8,
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
@@ -14176,14 +14023,6 @@
               "button"
             ],
             "sample": "button.w-10.h-10"
-          },
-          {
-            "key": "32px|8px|12px|500",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnDetailReschedule"
           }
         ],
         "chipTabVariantCount": 0,
@@ -14212,14 +14051,6 @@
               "button"
             ],
             "sample": "button.w-10.h-10"
-          },
-          {
-            "key": "32px|8px|12px|500",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnDetailReschedule"
           }
         ],
         "radiusUsed": [
@@ -14268,35 +14099,14 @@
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
         "check14ExcludedSingleLineRange": 0,
-        "overlaps": [
-          {
-            "a": "#detail_remaining_label",
-            "aText": "Sisa Pelunasan di Loket",
-            "b": "span",
-            "bText": "Hubungi WhatsApp",
-            "area": 1374
-          },
-          {
-            "a": "#detail_remaining_sublabel",
-            "aText": "Lunas 100% (Tidak ada tag",
-            "b": "span",
-            "bText": "Hubungi WhatsApp",
-            "area": 1112
-          },
-          {
-            "a": "#detail_remaining_amount",
-            "aText": "Rp 0",
-            "b": "button.btn-sm.px-4",
-            "bText": "Tutup",
-            "area": 853
-          }
-        ],
-        "overlapsCount": 3,
-        "check15ExcludedModal": 35,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "check15ExcludedModal": 25,
         "check15ExcludedFixedSticky": 0,
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -14321,6 +14131,9 @@
       "name": "admin-bookings-modal-assign",
       "url": "/admin/bookings",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -14457,6 +14270,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -14481,6 +14295,9 @@
       "name": "admin-bookings-modal-confirm",
       "url": "/admin/bookings",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/bookings",
+      "finalPath": "/admin/bookings",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -14654,6 +14471,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -14678,6 +14496,9 @@
       "name": "admin-scanner",
       "url": "/admin/scanner",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/scanner",
+      "finalPath": "/admin/scanner",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -14824,6 +14645,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -14848,6 +14670,9 @@
       "name": "admin-ticket-scan",
       "url": "/admin/scan/WKR-DM109",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/scan/WKR-DM109",
+      "finalPath": "/admin/scan/WKR-DM109",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -14997,6 +14822,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -15021,6 +14847,9 @@
       "name": "admin-armada",
       "url": "/admin/armada",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/armada",
+      "finalPath": "/admin/armada",
       "structure": {
         "maxCardDepth": 3,
         "nestedCardsOver2": [
@@ -15147,6 +14976,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -15171,6 +15001,9 @@
       "name": "admin-packages",
       "url": "/admin/paket",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/paket",
+      "finalPath": "/admin/paket",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -15307,6 +15140,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -15331,6 +15165,9 @@
       "name": "admin-schedules",
       "url": "/admin/jadwal",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/jadwal",
+      "finalPath": "/admin/jadwal",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -15453,6 +15290,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -15477,6 +15315,9 @@
       "name": "admin-expenses",
       "url": "/admin/pengeluaran",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/pengeluaran",
+      "finalPath": "/admin/pengeluaran",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -15577,6 +15418,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -15601,6 +15443,9 @@
       "name": "admin-reports-penjualan",
       "url": "/admin/laporan",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/laporan",
+      "finalPath": "/admin/laporan",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -15721,6 +15566,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -15745,6 +15591,9 @@
       "name": "admin-reports-laba-rugi",
       "url": "/admin/laporan?tab=laba_rugi",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/laporan",
+      "finalPath": "/admin/laporan",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -15915,6 +15764,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -15939,6 +15789,9 @@
       "name": "admin-reviews",
       "url": "/admin/ulasan",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/ulasan",
+      "finalPath": "/admin/ulasan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -16041,6 +15894,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -16065,6 +15919,9 @@
       "name": "admin-notifications",
       "url": "/admin/notifikasi",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/notifikasi",
+      "finalPath": "/admin/notifikasi",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -16237,6 +16094,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -16261,6 +16119,9 @@
       "name": "admin-settings-akun",
       "url": "/admin/pengaturan",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -16410,6 +16271,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -16434,6 +16296,9 @@
       "name": "admin-settings-usaha",
       "url": "/admin/pengaturan",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -16555,6 +16420,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -16579,6 +16445,9 @@
       "name": "admin-settings-beranda",
       "url": "/admin/pengaturan",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -16699,6 +16568,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -16723,6 +16593,9 @@
       "name": "admin-settings-operasional",
       "url": "/admin/pengaturan",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -16847,6 +16720,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,
@@ -16871,6 +16745,9 @@
       "name": "admin-settings-pembayaran",
       "url": "/admin/pengaturan",
       "viewport": "wide",
+      "redirected": false,
+      "expectedPath": "/admin/pengaturan",
+      "finalPath": "/admin/pengaturan",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -16992,6 +16869,7 @@
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
+        "visuallyHiddenExcludedCount": 0,
         "dataScrollByType": {
           "tabs": 0,
           "carousel": 0,

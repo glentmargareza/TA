@@ -249,7 +249,7 @@
 
                     <!-- STATE 1: Belum generate VA -->
                     <div id="boxGenerateBri" class="{{ $hasBriVa ? 'hidden' : '' }}">
-                        <div id="paymentErrorAlert" class="hidden">
+                        <div id="paymentErrorAlert" class="hidden mb-4">
                             <x-alert type="danger" :dismissible="false">
                                 <span id="paymentErrorMessage"></span>
                             </x-alert>

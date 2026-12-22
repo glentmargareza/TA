@@ -438,7 +438,7 @@ class BookingController extends Controller
             ]);
 
             return redirect()->route('booking.create')
-                ->with('error', 'Batas waktu pembayaran untuk reservasi ' . $booking->booking_code . ' telah berakhir. Silakan buat reservasi baru.');
+                ->with('info', 'Waktu pemesanan sudah habis. Silakan buat pesanan baru.');
         }
 
         return view('booking.payment', compact('booking'));

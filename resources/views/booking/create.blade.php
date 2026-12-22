@@ -29,6 +29,10 @@
             </p>
         </div>
 
+        @if(session('info'))
+        <x-alert type="info" :message="session('info')" />
+        @endif
+
         @if(session('error'))
         <div class="p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-3xl text-xs sm:text-sm font-semibold shadow-xs flex items-center justify-between gap-3">
             <div class="flex items-center gap-2">

@@ -196,14 +196,32 @@ export async function ensureServer() {
     throw new Error('Failed to start php artisan serve on 127.0.0.1:8000');
 }
 
+export function checkRedirect(expectedUrl, finalUrl, allowRedirect = false) {
+    const expectedPath = new URL(expectedUrl, BASE_URL).pathname;
+    const finalPath = new URL(finalUrl, BASE_URL).pathname;
+    const rawRedirected = expectedPath !== finalPath;
+    return {
+        redirected: rawRedirected && !allowRedirect,
+        rawRedirected,
+        expectedPath,
+        finalPath,
+    };
+}
+
 export function fetchDbTargets() {
     const phpScript = `
         require 'vendor/autoload.php';
         $app = require_once 'bootstrap/app.php';
         $app->make(Illuminate\\Contracts\\Console\\Kernel::class)->bootstrap();
+        $isSafeEnv = in_array($app->environment(), ['local', 'testing'], true);
         $pkg = App\\Models\\Package::where('is_active', true)->orderBy('price_per_jeep')->first();
         $pending = App\\Models\\Booking::where('booking_status', 'PENDING')->where('lock_expires_at', '>', now())->latest()->first()
             ?? App\\Models\\Booking::where('booking_status', 'PENDING')->latest()->first();
+        if ($isSafeEnv && $pending) {
+            $newExpiry = now('Asia/Jakarta')->addMinutes(60);
+            $pending->update(['lock_expires_at' => $newExpiry]);
+            $pending->payments()->where('payment_status', 'PENDING')->update(['expires_at' => $newExpiry]);
+        }
         $paid = App\\Models\\Booking::where('booking_status', 'FULL_PAID')->latest()->first()
             ?? App\\Models\\Booking::whereIn('booking_status', ['DP_PAID', 'COMPLETED'])->latest()->first();
         $dp = App\\Models\\Booking::where('booking_status', 'DP_PAID')->latest()->first() ?? $paid;

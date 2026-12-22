@@ -1,16 +1,16 @@
 # Laporan Audit Struktur UI — Jeep Wukirsari
 
-Dihasilkan: 2026-12-18T06:24:50.098Z | Total halaman × viewport: **108**
+Dihasilkan: 2026-12-22T10:50:14.910Z | Total halaman × viewport: **108** | **TERALIHKAN**: **0**
 
 ## Perubahan sejak baseline
-- **Temuan BARU**: 59 | **TERSELESAIKAN**: 161 | **Tetap**: 154
+- **Temuan BARU**: 51 | **TERSELESAIKAN**: 164 | **Tetap**: 151
 
 ## Agregat Situs-Wide
-- **Rata-rata varian tombol/halaman**: 4.5 | **Skala radius**: 12px, pill/full, 16px, 24px, 8px
-- **Container max-width**: 1280px, 672px, 576px, 768px, 1296px, 260px, 512px, 896px, 448px, 1024px, 190px, 384px, 960px, 1152px, 351px, 358.8px, 1728px
+- **Rata-rata varian tombol/halaman**: 4.4 | **Skala radius**: 12px, pill/full, 16px, 24px, 8px
+- **Container max-width**: 1280px, 672px, 576px, 768px, 260px, 512px, 896px, 448px, 1024px, 190px, 384px, 960px, 1152px, 358.8px
 - **Ukuran H1 Publik**: desktop:52px, desktop:36px, desktop:30px, mobile:25px, mobile:28px, mobile:24px, wide:52px, wide:36px, wide:30px | **Admin**: desktop:30px, mobile:24px, wide:30px
 - **Aturan**: `chip/tab` (`role="tab"`, `[aria-selected]`, `.chip-tab`, toggle segmen) dihitung terpisah (maks 2 gaya, lihat `DESIGN/STYLEGUIDE.md` 5.1.1); `[role="radio"]`/`[role="gridcell"]` dikecualikan dari tombol aksi; `5.Rad` mengecualikan elemen dekoratif tanpa teks `<= 10px`; **Check 13** mengecualikan heading daftar berulang (`.notification-title`/induk list sama); **Check 14** mengukur baris teks aktual via `Range.getClientRects()` & mengecualikan heading uppercase `<13px`; **Check 15** mengecualikan lapisan `fixed`/`sticky` non-leluhur & area luar modal terbuka (`18`–`20`).
-- **Jumlah Kasus Dikecualikan**: Check 13 (daftar berulang): **36** | Check 14: **1** heading kecil + **170** sel 1-baris `Range` | Check 15: **9** `fixed`/`sticky` + **165** luar modal | Check 19 (`data-scroll`): **11**
+- **Jumlah Kasus Dikecualikan**: Check 13 (daftar berulang): **36** | Check 14: **1** heading kecil + **170** sel 1-baris `Range` | Check 15: **8** `fixed`/`sticky` + **167** luar modal | Check 19 (`data-scroll`): **11** + tersembunyi visual: **36**
 
 ## Ringkasan per Halaman (Baris Non-Nol)
 | Halaman | VP | 1.Card | 2.Pri | 3.Align | 4.Btn | 5.Rad | 6.Tbl | 7.Nav | 8.Sep | 9.Dgr | 10.Grid | 11.H1 | 12.Fix | 13.Dup | 14.Wrap | 15.Ovr |
@@ -19,14 +19,14 @@ Dihasilkan: 2026-12-18T06:24:50.098Z | Total halaman × viewport: **108**
 | `02-package-detail-ketentuan` | desktop | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `03-booking-create-empty` | desktop | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | `04-booking-create-filled` | desktop | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-| `05-booking-payment` | desktop | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-| `06-booking-success` | desktop | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| `05-booking-payment` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `06-booking-success` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | `08-reviews-index` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | `12-auth-login-error` | desktop | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `14-user-profile` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `16-admin-dashboard` | desktop | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | `17-admin-bookings` | desktop | 0 | 0 | 0 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `18-admin-bookings-modal-detail` | desktop | 0 | 0 | 0 | 4 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 2 |
+| `18-admin-bookings-modal-detail` | desktop | 0 | 0 | 0 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 2 |
 | `19-admin-bookings-modal-assign` | desktop | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `20-admin-bookings-modal-confirm` | desktop | 0 | 0 | 0 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
 | `21-admin-scanner` | desktop | 0 | 1 | 0 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -35,7 +35,7 @@ Dihasilkan: 2026-12-18T06:24:50.098Z | Total halaman × viewport: **108**
 | `24-admin-packages` | desktop | 0 | 0 | 0 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `25-admin-schedules` | desktop | 0 | 0 | 0 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `26-admin-expenses` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `27-admin-reports-penjualan` | desktop | 0 | 0 | 0 | 0 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `27-admin-reports-penjualan` | desktop | 0 | 0 | 0 | 0 | 0 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `28-admin-reports-laba-rugi` | desktop | 0 | 0 | 0 | 3 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `29-admin-reviews` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `30-admin-notifications` | desktop | 0 | 0 | 0 | 4 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -47,10 +47,10 @@ Dihasilkan: 2026-12-18T06:24:50.098Z | Total halaman × viewport: **108**
 | `01-home` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `02-package-detail` | mobile | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `02-package-detail-ketentuan` | mobile | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `03-booking-create-empty` | mobile | 2 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 2 | 0 | 0 | 0 |
-| `04-booking-create-filled` | mobile | 2 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 2 | 0 | 0 | 0 |
+| `03-booking-create-empty` | mobile | 2 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 |
+| `04-booking-create-filled` | mobile | 2 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 |
 | `05-booking-payment` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `06-booking-success` | mobile | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `06-booking-success` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `07-ticket-show-public` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `08-reviews-index` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `09-legal-terms` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
@@ -60,9 +60,9 @@ Dihasilkan: 2026-12-18T06:24:50.098Z | Total halaman × viewport: **108**
 | `13-auth-register` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `14-user-profile` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `15-user-cek-tiket` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `16-admin-dashboard` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| `16-admin-dashboard` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 |
 | `17-admin-bookings` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
-| `18-admin-bookings-modal-detail` | mobile | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 5 |
+| `18-admin-bookings-modal-detail` | mobile | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 2 |
 | `19-admin-bookings-modal-assign` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | `20-admin-bookings-modal-confirm` | mobile | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | `21-admin-scanner` | mobile | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -84,12 +84,12 @@ Dihasilkan: 2026-12-18T06:24:50.098Z | Total halaman × viewport: **108**
 | `02-package-detail-ketentuan` | wide | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `03-booking-create-empty` | wide | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | `04-booking-create-filled` | wide | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-| `06-booking-success` | wide | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| `06-booking-success` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | `08-reviews-index` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | `12-auth-login-error` | wide | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `16-admin-dashboard` | wide | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | `17-admin-bookings` | wide | 0 | 0 | 0 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `18-admin-bookings-modal-detail` | wide | 0 | 0 | 0 | 4 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 3 |
+| `18-admin-bookings-modal-detail` | wide | 0 | 0 | 0 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `19-admin-bookings-modal-assign` | wide | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `20-admin-bookings-modal-confirm` | wide | 0 | 0 | 0 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
 | `21-admin-scanner` | wide | 0 | 1 | 0 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -113,36 +113,36 @@ Dihasilkan: 2026-12-18T06:24:50.098Z | Total halaman × viewport: **108**
 | :--- | :--- | :--- | :--- | :--- |
 | `03-booking-create-empty` | desktop | a. Kalender ≥28 sel hari terlihat | **LULUS** | 31 sel terlihat (`#calGrid`) |
 | `03-booking-create-empty` | desktop | b. Label toggle sinkron | **LULUS** | label="Sembunyikan Kalender" terlihat=true (`#toggleCalText`) |
-| `03-booking-create-empty` | desktop | c. Klik tanggal → jadwal & ringkasan update | **LULUS** | date=2026-12-19 title="Jadwal Tanggal: Sabtu, 19 Desember 2026" sessions=4 sum="Sabtu, 19 Desember 2026 · Sesi Siang / Sore (13:30 WIB)" (`#calGrid button[data-date="2026-12-19"]`) |
+| `03-booking-create-empty` | desktop | c. Klik tanggal → jadwal & ringkasan update | **LULUS** | date=2026-12-23 title="Jadwal Tanggal: Rabu, 23 Desember 2026" sessions=4 sum="Rabu, 23 Desember 2026 · Sesi Pagi 1 (08:00 WIB)" (`#calGrid button[data-date="2026-12-23"]`) |
 | `03-booking-create-empty` | desktop | d. WA valid → badge + centang + sejajar | **LULUS** | badge="Format nomor valid" visible=true icon=true dy=0px (`#wa`) |
 | `03-booking-create-empty` | desktop | e. Tepat satu skema terpilih | **LULUS** | terpilih=1 tipe=dp (`.po`) |
 | `04-booking-create-filled` | desktop | a. Kalender ≥28 sel hari terlihat | **LULUS** | 31 sel terlihat (`#calGrid`) |
 | `04-booking-create-filled` | desktop | b. Label toggle sinkron | **LULUS** | label="Sembunyikan Kalender" terlihat=true (`#toggleCalText`) |
-| `04-booking-create-filled` | desktop | c. Klik tanggal → jadwal & ringkasan update | **LULUS** | date=2026-12-19 title="Jadwal Tanggal: Sabtu, 19 Desember 2026" sessions=4 sum="Sabtu, 19 Desember 2026 · Sesi Siang / Sore (13:30 WIB)" (`#calGrid button[data-date="2026-12-19"]`) |
+| `04-booking-create-filled` | desktop | c. Klik tanggal → jadwal & ringkasan update | **LULUS** | date=2026-12-23 title="Jadwal Tanggal: Rabu, 23 Desember 2026" sessions=4 sum="Rabu, 23 Desember 2026 · Sesi Pagi 1 (08:00 WIB)" (`#calGrid button[data-date="2026-12-23"]`) |
 | `04-booking-create-filled` | desktop | d. WA valid → badge + centang + sejajar | **LULUS** | badge="Format nomor valid" visible=true icon=true dy=0px (`#wa`) |
 | `04-booking-create-filled` | desktop | e. Tepat satu skema terpilih | **LULUS** | terpilih=1 tipe=dp (`.po`) |
-| `05-booking-payment` | desktop | 05. Tepat satu metode terpilih awal | **GAGAL** | awal terpilih=0 (`#tabBtnBri,#tabBtnDana,#tabBtnCash`) |
+| `05-booking-payment` | desktop | 05. Tepat satu metode terpilih awal | **LULUS** | awal terpilih=1 (`#tabBtnBri,#tabBtnDana,#tabBtnCash`) |
 | `05-booking-payment` | desktop | 05. Ringkasan Tagihan berubah saat metode diganti | **LULUS** | fee/total/badge berubah di setiap metode (`#summaryAdminFeeRow,#summaryTotalFinalVal,#summaryAdminMethodBadge`) |
 | `03-booking-create-empty` | mobile | a. Kalender ≥28 sel hari terlihat | **LULUS** | 31 sel terlihat (`#calGrid`) |
 | `03-booking-create-empty` | mobile | b. Label toggle sinkron | **LULUS** | label="Sembunyikan Kalender" terlihat=true (`#toggleCalText`) |
-| `03-booking-create-empty` | mobile | c. Klik tanggal → jadwal & ringkasan update | **LULUS** | date=2026-12-19 title="Jadwal Tanggal: Sabtu, 19 Desember 2026" sessions=4 sum="Sabtu, 19 Desember 2026 · Sesi Siang / Sore (13:30 WIB)" (`#calGrid button[data-date="2026-12-19"]`) |
+| `03-booking-create-empty` | mobile | c. Klik tanggal → jadwal & ringkasan update | **LULUS** | date=2026-12-23 title="Jadwal Tanggal: Rabu, 23 Desember 2026" sessions=4 sum="Rabu, 23 Desember 2026 · Sesi Pagi 1 (08:00 WIB)" (`#calGrid button[data-date="2026-12-23"]`) |
 | `03-booking-create-empty` | mobile | d. WA valid → badge + centang + sejajar | **GAGAL** | badge="Format nomor valid" visible=true icon=true dy=98px (`#wa`) |
 | `03-booking-create-empty` | mobile | e. Tepat satu skema terpilih | **LULUS** | terpilih=1 tipe=dp (`.po`) |
 | `04-booking-create-filled` | mobile | a. Kalender ≥28 sel hari terlihat | **LULUS** | 31 sel terlihat (`#calGrid`) |
 | `04-booking-create-filled` | mobile | b. Label toggle sinkron | **LULUS** | label="Sembunyikan Kalender" terlihat=true (`#toggleCalText`) |
-| `04-booking-create-filled` | mobile | c. Klik tanggal → jadwal & ringkasan update | **LULUS** | date=2026-12-19 title="Jadwal Tanggal: Sabtu, 19 Desember 2026" sessions=4 sum="Sabtu, 19 Desember 2026 · Sesi Siang / Sore (13:30 WIB)" (`#calGrid button[data-date="2026-12-19"]`) |
+| `04-booking-create-filled` | mobile | c. Klik tanggal → jadwal & ringkasan update | **LULUS** | date=2026-12-23 title="Jadwal Tanggal: Rabu, 23 Desember 2026" sessions=4 sum="Rabu, 23 Desember 2026 · Sesi Pagi 1 (08:00 WIB)" (`#calGrid button[data-date="2026-12-23"]`) |
 | `04-booking-create-filled` | mobile | d. WA valid → badge + centang + sejajar | **GAGAL** | badge="Format nomor valid" visible=true icon=true dy=98px (`#wa`) |
 | `04-booking-create-filled` | mobile | e. Tepat satu skema terpilih | **LULUS** | terpilih=1 tipe=dp (`.po`) |
 | `05-booking-payment` | mobile | 05. Tepat satu metode terpilih awal | **LULUS** | awal terpilih=1 (`#tabBtnBri,#tabBtnDana,#tabBtnCash`) |
 | `05-booking-payment` | mobile | 05. Ringkasan Tagihan berubah saat metode diganti | **LULUS** | fee/total/badge berubah di setiap metode (`#summaryAdminFeeRow,#summaryTotalFinalVal,#summaryAdminMethodBadge`) |
 | `03-booking-create-empty` | wide | a. Kalender ≥28 sel hari terlihat | **LULUS** | 31 sel terlihat (`#calGrid`) |
 | `03-booking-create-empty` | wide | b. Label toggle sinkron | **LULUS** | label="Sembunyikan Kalender" terlihat=true (`#toggleCalText`) |
-| `03-booking-create-empty` | wide | c. Klik tanggal → jadwal & ringkasan update | **LULUS** | date=2026-12-19 title="Jadwal Tanggal: Sabtu, 19 Desember 2026" sessions=4 sum="Sabtu, 19 Desember 2026 · Sesi Siang / Sore (13:30 WIB)" (`#calGrid button[data-date="2026-12-19"]`) |
+| `03-booking-create-empty` | wide | c. Klik tanggal → jadwal & ringkasan update | **LULUS** | date=2026-12-23 title="Jadwal Tanggal: Rabu, 23 Desember 2026" sessions=4 sum="Rabu, 23 Desember 2026 · Sesi Pagi 1 (08:00 WIB)" (`#calGrid button[data-date="2026-12-23"]`) |
 | `03-booking-create-empty` | wide | d. WA valid → badge + centang + sejajar | **LULUS** | badge="Format nomor valid" visible=true icon=true dy=0px (`#wa`) |
 | `03-booking-create-empty` | wide | e. Tepat satu skema terpilih | **LULUS** | terpilih=1 tipe=dp (`.po`) |
 | `04-booking-create-filled` | wide | a. Kalender ≥28 sel hari terlihat | **LULUS** | 31 sel terlihat (`#calGrid`) |
 | `04-booking-create-filled` | wide | b. Label toggle sinkron | **LULUS** | label="Sembunyikan Kalender" terlihat=true (`#toggleCalText`) |
-| `04-booking-create-filled` | wide | c. Klik tanggal → jadwal & ringkasan update | **LULUS** | date=2026-12-19 title="Jadwal Tanggal: Sabtu, 19 Desember 2026" sessions=4 sum="Sabtu, 19 Desember 2026 · Sesi Siang / Sore (13:30 WIB)" (`#calGrid button[data-date="2026-12-19"]`) |
+| `04-booking-create-filled` | wide | c. Klik tanggal → jadwal & ringkasan update | **LULUS** | date=2026-12-23 title="Jadwal Tanggal: Rabu, 23 Desember 2026" sessions=4 sum="Rabu, 23 Desember 2026 · Sesi Pagi 1 (08:00 WIB)" (`#calGrid button[data-date="2026-12-23"]`) |
 | `04-booking-create-filled` | wide | d. WA valid → badge + centang + sejajar | **LULUS** | badge="Format nomor valid" visible=true icon=true dy=0px (`#wa`) |
 | `04-booking-create-filled` | wide | e. Tepat satu skema terpilih | **LULUS** | terpilih=1 tipe=dp (`.po`) |
 | `05-booking-payment` | wide | 05. Tepat satu metode terpilih awal | **LULUS** | awal terpilih=1 (`#tabBtnBri,#tabBtnDana,#tabBtnCash`) |
@@ -152,13 +152,13 @@ Dihasilkan: 2026-12-18T06:24:50.098Z | Total halaman × viewport: **108**
 - [S1 Kartu Bersarang d=3] `desktop/03-booking-create-empty`: `section.bg-white.rounded-3xl > div.p-4.rounded-2xl > div.flex.items-center`
 - [S1 Kartu Bersarang d=3] `desktop/04-booking-create-filled`: `section.bg-white.rounded-3xl > div.p-4.rounded-2xl > div.flex.items-center`
 - [S1 Kartu Bersarang d=3] `desktop/04-booking-create-filled`: `section.bg-white.rounded-3xl > div.p-4.rounded-2xl > div.flex.items-center`
-- [S1 Kartu Bersarang d=3] `desktop/05-booking-payment`: `section.bg-white.rounded-3xl > div.p-4.rounded-2xl > div.flex.items-center`
-- [S1 Kartu Bersarang d=3] `desktop/05-booking-payment`: `section.bg-white.rounded-3xl > div.p-4.rounded-2xl > div.flex.items-center`
 - [S1 Kartu Bersarang d=3] `desktop/23-admin-armada`: `div.bg-white.rounded-2xl > div.bg-[#F8FAF9].rounded-3xl > div.flex.items-center`
 - [S1 Kartu Bersarang d=3] `desktop/23-admin-armada`: `div.bg-white.rounded-2xl > div.bg-[#F8FAF9].rounded-3xl > div.flex.items-center`
 - [S1 Kartu Bersarang d=3] `desktop/23-admin-armada`: `div.bg-white.rounded-2xl > div.bg-[#F8FAF9].rounded-3xl > div.flex.items-center`
 - [S1 Kartu Bersarang d=3] `mobile/03-booking-create-empty`: `section.bg-white.rounded-3xl > div.p-4.rounded-2xl > div.flex.items-center`
-- ...dan 164 temuan detail lainnya (lihat `audit/structure.json`).
+- [S1 Kartu Bersarang d=3] `mobile/03-booking-create-empty`: `section.bg-white.rounded-3xl > div.p-4.rounded-2xl > div.flex.items-center`
+- [S1 Kartu Bersarang d=3] `mobile/04-booking-create-filled`: `section.bg-white.rounded-3xl > div.p-4.rounded-2xl > div.flex.items-center`
+- ...dan 153 temuan detail lainnya (lihat `audit/structure.json`).
 
 ## Check 17: Fixed/Sticky vs Kotak QR (Halaman 06, Mobile)
 | Viewport | Status | Keterangan |
@@ -173,7 +173,7 @@ Dihasilkan: 2026-12-18T06:24:50.098Z | Total halaman × viewport: **108**
 | `reduce` | **LULUS** | animationName=none (animasi dimatikan) (`.checkmark-wrapper`) |
 
 ## Check 19-21: Mobile Overflow, Emoji Terender, Kontrol Dashboard
-- **Check 19 (Mobile overflow-x)**: 36 halaman (`01-home` (2), `02-package-detail` (1), `02-package-detail-ketentuan` (1), `03-booking-create-empty` (1), `04-booking-create-filled` (1), `05-booking-payment` (1), `06-booking-success` (1), `07-ticket-show-public` (1), `08-reviews-index` (1), `09-legal-terms` (1), `10-legal-privacy` (1), `11-auth-login` (1), `12-auth-login-error` (1), `13-auth-register` (1), `14-user-profile` (1), `15-user-cek-tiket` (1), `16-admin-dashboard` (1), `17-admin-bookings` (1), `18-admin-bookings-modal-detail` (1), `19-admin-bookings-modal-assign` (1), `20-admin-bookings-modal-confirm` (1), `21-admin-scanner` (1), `22-admin-ticket-scan` (1), `23-admin-armada` (2), `24-admin-packages` (1), `25-admin-schedules` (1), `26-admin-expenses` (1), `27-admin-reports-penjualan` (1), `28-admin-reports-laba-rugi` (1), `29-admin-reviews` (1), `30-admin-notifications` (1), `31-admin-settings-akun` (1), `32-admin-settings-usaha` (1), `33-admin-settings-beranda` (1), `34-admin-settings-operasional` (1), `35-admin-settings-pembayaran` (1)) | Pengecualian `data-scroll`: **11** (tabs: 8, carousel: 1, table: 2)
+- **Check 19 (Mobile overflow-x)**: 2 halaman (`01-home` (1), `23-admin-armada` (1)) | Pengecualian `data-scroll`: **11** (tabs: 8, carousel: 1, table: 2) | Pengecualian tersembunyi visual (`sr-only`/`clip-path`/off-screen): **36**
 - **Check 20 (Emoji/piktograf terender)**: 0 halaman×vp (0)
 - **Check 21 (Dashboard mobile kontrol keluar viewport)**: 0
 - **Check 22 (Admin desktop/wide tabel terpotong)**: 4 halaman×vp (`desktop/17-admin-bookings` div.hidden.overflow-x-auto (+23px), `desktop/18-admin-bookings-modal-detail` div.hidden.overflow-x-auto (+23px), `desktop/19-admin-bookings-modal-assign` div.hidden.overflow-x-auto (+23px), `desktop/20-admin-bookings-modal-confirm` div.hidden.overflow-x-auto (+23px))

@@ -1646,4 +1646,87 @@ class BookingPaymentTest extends TestCase
         $responseExpired->assertSee('Pilih Metode Lain');
         $this->assertMatchesRegularExpression('/<button[^>]*id="btnCopyBriVa"[^>]*disabled/', $expiredHtml);
     }
+
+    /**
+     * Memverifikasi akses pembayaran dengan lock_expires_at kedaluwarsa mengalihkan ke /booking dengan flash info alert.
+     */
+    public function test_expired_lock_redirects_to_booking_with_info_alert(): void
+    {
+        $booking = $this->createIsolatedBooking([
+            'booking_status' => 'PENDING',
+            'lock_expires_at' => now('Asia/Jakarta')->subMinutes(5),
+        ]);
+
+        $response = $this->followingRedirects()->get(route('booking.payment', $booking->booking_code));
+        $response->assertStatus(200);
+        $response->assertSee('Waktu pemesanan sudah habis. Silakan buat pesanan baru.');
+
+        $rawRedirect = $this->createIsolatedBooking([
+            'booking_status' => 'PENDING',
+            'lock_expires_at' => now('Asia/Jakarta')->subMinutes(5),
+        ]);
+        $this->get(route('booking.payment', $rawRedirect->booking_code))
+            ->assertRedirect(route('booking.create'))
+            ->assertSessionHas('info', 'Waktu pemesanan sudah habis. Silakan buat pesanan baru.');
+    }
+
+    /**
+     * Memverifikasi kegagalan gateway pembayaran mengembalikan pesan ramah tanpa detail teknis,
+     * mencatat error di log server, serta halaman sukses tidak memuat warna #022C22 / emerald-950.
+     */
+    public function test_charge_failure_returns_friendly_message_logs_error_and_success_page_has_no_022c22(): void
+    {
+        \Illuminate\Support\Facades\Log::spy();
+
+        $booking = $this->createIsolatedBooking([
+            'booking_status' => 'PENDING',
+            'lock_expires_at' => now('Asia/Jakarta')->addMinutes(30),
+        ]);
+
+        $this->mock(\App\Services\MidtransCoreApiService::class, function ($mock) {
+            $mock->shouldReceive('charge')
+                ->once()
+                ->andThrow(new \RuntimeException('Gateway Midtrans HTTP 502 Bad Gateway: SECRET_INTERNAL_DETAIL'));
+        });
+
+        $response = $this->postJson(route('booking.charge', $booking->booking_code), [
+            'payment_method' => 'bri_va',
+        ]);
+
+        $response->assertStatus(500);
+        $response->assertJson(['status' => 'error']);
+        $message = (string) $response->json('message');
+        $this->assertStringContainsString('Pembayaran belum bisa diproses. Silakan coba lagi, pilih metode lain, atau hubungi basecamp', $message);
+        $this->assertStringNotContainsString('SECRET_INTERNAL_DETAIL', $message);
+        $this->assertStringNotContainsString('502', $message);
+        $this->assertStringNotContainsString('Midtrans', $message);
+
+        \Illuminate\Support\Facades\Log::shouldHaveReceived('error')
+            ->withArgs(function ($logMsg) use ($booking) {
+                return str_contains($logMsg, $booking->booking_code)
+                    && str_contains($logMsg, 'SECRET_INTERNAL_DETAIL');
+            })
+            ->once();
+
+        $paidBooking = $this->createIsolatedBooking([
+            'booking_status' => 'FULL_PAID',
+            'payment_mode' => 'FULL',
+            'paid_amount' => 500000,
+            'remaining_amount' => 0,
+        ]);
+        Payment::create([
+            'booking_id' => $paidBooking->id,
+            'transaction_ref' => 'TRX-SUCC-' . Str::random(6),
+            'payment_stage' => 'FULL_PAYMENT',
+            'payment_type' => 'bri_va',
+            'gross_amount' => 500000,
+            'payment_status' => 'SETTLED',
+            'paid_at' => now(),
+        ]);
+
+        $successResp = $this->get(route('booking.success', $paidBooking->booking_code));
+        $successResp->assertStatus(200);
+        $successResp->assertDontSee('#022C22', false);
+        $successResp->assertDontSee('emerald-950', false);
+    }
 }

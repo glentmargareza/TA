@@ -6,6 +6,7 @@ import {
     BASE_URL,
     ROOT_DIR,
     VIEWPORTS,
+    checkRedirect,
     createStorageStates,
     ensureDir,
     ensureServer,
@@ -643,16 +644,34 @@ async function runStructureAudit(page, isMobile, prefix = '') {
         }
 
         // 19. Mobile overflow-x containers (overflow-x: auto|scroll|hidden with scrollWidth > clientWidth)
-        // Mengecualikan wadah berlabel data-scroll="tabs" | "carousel" | "table"
+        // Mengecualikan wadah berlabel data-scroll="tabs" | "carousel" | "table" serta elemen tersembunyi visual (sr-only, clip-path, off-screen)
         const mobileOverflowContainers = [];
         const dataScrollByType = { tabs: 0, carousel: 0, table: 0 };
         let dataScrollExcludedCount = 0;
+        let visuallyHiddenExcludedCount = 0;
+        function isVisuallyHidden(el) {
+            if (el.classList && el.classList.contains('sr-only')) return true;
+            const st = window.getComputedStyle(el);
+            if (st.clip === 'rect(0px, 0px, 0px, 0px)' || st.clip === 'rect(0, 0, 0, 0)') return true;
+            if (st.clipPath && /inset\((50%|100%)\)/.test(st.clipPath)) return true;
+            if (st.position === 'fixed' || st.position === 'absolute') {
+                const r = el.getBoundingClientRect();
+                if (r.right <= 0 || r.bottom <= 0 || r.left >= window.innerWidth || r.top >= window.innerHeight) {
+                    return true;
+                }
+            }
+            return false;
+        }
         if (isMobileView) {
             for (const el of allVisible) {
                 if (isIgnoredDecorative(el)) continue;
                 const st = window.getComputedStyle(el);
                 if (!['auto', 'scroll', 'hidden'].includes(st.overflowX)) continue;
                 if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2) {
+                    if (isVisuallyHidden(el)) {
+                        visuallyHiddenExcludedCount++;
+                        continue;
+                    }
                     const ds = el.getAttribute('data-scroll');
                     if (ds === 'tabs' || ds === 'carousel' || ds === 'table') {
                         dataScrollExcludedCount++;
@@ -805,6 +824,7 @@ async function runStructureAudit(page, isMobile, prefix = '') {
             mobileOverflowContainers: mobileOverflowContainers.slice(0, 15),
             mobileOverflowCount: mobileOverflowContainers.length,
             dataScrollExcludedCount,
+            visuallyHiddenExcludedCount,
             dataScrollByType,
             emojiTextFindings: emojiTextFindings.slice(0, 15),
             emojiTextCount: emojiTextFindings.length,
@@ -984,6 +1004,10 @@ function getFindingsForBaseline(results) {
     const map = new Map();
     for (const r of results) {
         const id = `${r.viewport}:${r.prefix}`;
+        if (r.redirected) {
+            map.set(`${id}|redirect|${r.expectedPath}->${r.finalPath}`, 1);
+            continue;
+        }
         const s = r.structure;
         if (s.nestedCardsCount > 0) map.set(`${id}|nested|${s.nestedCardsOver2[0]?.selector}`, s.nestedCardsCount);
         if (s.primaryMainInitialCount > 1) map.set(`${id}|pri2`, s.primaryMainInitialCount);
@@ -1007,11 +1031,21 @@ function getFindingsForBaseline(results) {
 }
 
 function generateStructureMarkdown(results, baselineResults, isNewBaseline, check17Results = [], check18Results = []) {
+    const redirectedResults = results.filter((r) => r.redirected);
+    const measuredResults = results.filter((r) => !r.redirected);
     const lines = [];
     lines.push('# Laporan Audit Struktur UI — Jeep Wukirsari');
     lines.push('');
-    lines.push(`Dihasilkan: ${new Date().toISOString()} | Total halaman × viewport: **${results.length}**`);
+    lines.push(`Dihasilkan: ${new Date().toISOString()} | Total halaman × viewport: **${results.length}** | **TERALIHKAN**: **${redirectedResults.length}**`);
     lines.push('');
+
+    if (redirectedResults.length > 0) {
+        lines.push('## Halaman TERALIHKAN (tidak diukur)');
+        for (const r of redirectedResults) {
+            lines.push(`- **TERALIHKAN** \`${r.viewport}/${r.prefix}\`: \`${r.expectedPath}\` -> \`${r.finalPath}\``);
+        }
+        lines.push('');
+    }
 
     // Diff baseline
     if (baselineResults && !isNewBaseline) {
@@ -1026,37 +1060,38 @@ function generateStructureMarkdown(results, baselineResults, isNewBaseline, chec
     }
 
     // Agregat Situs-Wide
-    const allBtnVariants = results.reduce((acc, r) => acc + r.structure.btnVariantCount, 0);
+    const allBtnVariants = measuredResults.reduce((acc, r) => acc + r.structure.btnVariantCount, 0);
     const radiiSet = new Set();
     const mwSet = new Set();
     const h1ByArea = { public: new Set(), admin: new Set() };
-    for (const r of results) {
+    for (const r of measuredResults) {
         for (const rad of r.structure.radiusUsed) radiiSet.add(rad);
         for (const mw of r.structure.maxWidths) mwSet.add(mw);
         const area = r.prefix.includes('admin') ? 'admin' : 'public';
         for (const sz of (r.structure.headingSizes.h1 || [])) h1ByArea[area].add(`${r.viewport}:${sz}`);
     }
 
-    const excl13 = results.reduce((acc, r) => acc + (r.structure.check13ExcludedCount || 0), 0);
-    const excl14Head = results.reduce((acc, r) => acc + (r.structure.check14ExcludedSmallHeading || 0), 0);
-    const excl14Range = results.reduce((acc, r) => acc + (r.structure.check14ExcludedSingleLineRange || 0), 0);
-    const excl15Modal = results.reduce((acc, r) => acc + (r.structure.check15ExcludedModal || 0), 0);
-    const excl15Fixed = results.reduce((acc, r) => acc + (r.structure.check15ExcludedFixedSticky || 0), 0);
-    const excl19 = results.reduce((acc, r) => acc + (r.structure.dataScrollExcludedCount || 0), 0);
+    const excl13 = measuredResults.reduce((acc, r) => acc + (r.structure.check13ExcludedCount || 0), 0);
+    const excl14Head = measuredResults.reduce((acc, r) => acc + (r.structure.check14ExcludedSmallHeading || 0), 0);
+    const excl14Range = measuredResults.reduce((acc, r) => acc + (r.structure.check14ExcludedSingleLineRange || 0), 0);
+    const excl15Modal = measuredResults.reduce((acc, r) => acc + (r.structure.check15ExcludedModal || 0), 0);
+    const excl15Fixed = measuredResults.reduce((acc, r) => acc + (r.structure.check15ExcludedFixedSticky || 0), 0);
+    const excl19 = measuredResults.reduce((acc, r) => acc + (r.structure.dataScrollExcludedCount || 0), 0);
+    const excl19VisHidden = measuredResults.reduce((acc, r) => acc + (r.structure.visuallyHiddenExcludedCount || 0), 0);
 
     lines.push('## Agregat Situs-Wide');
-    lines.push(`- **Rata-rata varian tombol/halaman**: ${(allBtnVariants / Math.max(results.length, 1)).toFixed(1)} | **Skala radius**: ${Array.from(radiiSet).join(', ')}`);
+    lines.push(`- **Rata-rata varian tombol/halaman**: ${(allBtnVariants / Math.max(measuredResults.length, 1)).toFixed(1)} | **Skala radius**: ${Array.from(radiiSet).join(', ')}`);
     lines.push(`- **Container max-width**: ${Array.from(mwSet).join(', ') || '-'}`);
     lines.push(`- **Ukuran H1 Publik**: ${Array.from(h1ByArea.public).join(', ') || '-'} | **Admin**: ${Array.from(h1ByArea.admin).join(', ') || '-'}`);
     lines.push(`- **Aturan**: \`chip/tab\` (\`role="tab"\`, \`[aria-selected]\`, \`.chip-tab\`, toggle segmen) dihitung terpisah (maks 2 gaya, lihat \`DESIGN/STYLEGUIDE.md\` 5.1.1); \`[role="radio"]\`/\`[role="gridcell"]\` dikecualikan dari tombol aksi; \`5.Rad\` mengecualikan elemen dekoratif tanpa teks \`<= 10px\`; **Check 13** mengecualikan heading daftar berulang (\`.notification-title\`/induk list sama); **Check 14** mengukur baris teks aktual via \`Range.getClientRects()\` & mengecualikan heading uppercase \`<13px\`; **Check 15** mengecualikan lapisan \`fixed\`/\`sticky\` non-leluhur & area luar modal terbuka (\`18\`–\`20\`).`);
-    lines.push(`- **Jumlah Kasus Dikecualikan**: Check 13 (daftar berulang): **${excl13}** | Check 14: **${excl14Head}** heading kecil + **${excl14Range}** sel 1-baris \`Range\` | Check 15: **${excl15Fixed}** \`fixed\`/\`sticky\` + **${excl15Modal}** luar modal | Check 19 (\`data-scroll\`): **${excl19}**`);
+    lines.push(`- **Jumlah Kasus Dikecualikan**: Check 13 (daftar berulang): **${excl13}** | Check 14: **${excl14Head}** heading kecil + **${excl14Range}** sel 1-baris \`Range\` | Check 15: **${excl15Fixed}** \`fixed\`/\`sticky\` + **${excl15Modal}** luar modal | Check 19 (\`data-scroll\`): **${excl19}** + tersembunyi visual: **${excl19VisHidden}**`);
     lines.push('');
 
     // Ringkasan per Halaman (hanya baris yang punya temuan > 0 agar ringkas <= 150 baris)
     lines.push('## Ringkasan per Halaman (Baris Non-Nol)');
     lines.push('| Halaman | VP | 1.Card | 2.Pri | 3.Align | 4.Btn | 5.Rad | 6.Tbl | 7.Nav | 8.Sep | 9.Dgr | 10.Grid | 11.H1 | 12.Fix | 13.Dup | 14.Wrap | 15.Ovr |');
     lines.push('| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
-    for (const r of results) {
+    for (const r of measuredResults) {
         const s = r.structure;
         const c = [
             s.nestedCardsCount,
@@ -1084,7 +1119,7 @@ function generateStructureMarkdown(results, baselineResults, isNewBaseline, chec
     lines.push('## Check 16: Uji Fungsional (`03`, `04`, `05`)');
     lines.push('| Halaman | VP | Uji | Status | Alasan / Selector |');
     lines.push('| :--- | :--- | :--- | :--- | :--- |');
-    for (const r of results) {
+    for (const r of measuredResults) {
         if (!r.functional || !r.functional.length) continue;
         for (const f of r.functional) {
             lines.push(`| \`${r.prefix}\` | ${r.viewport} | ${f.name} | **${f.ok ? 'LULUS' : 'GAGAL'}** | ${f.reason} (\`${f.selector}\`) |`);
@@ -1092,7 +1127,7 @@ function generateStructureMarkdown(results, baselineResults, isNewBaseline, chec
     }
     lines.push('');
     const detailItems = [];
-    for (const r of results) {
+    for (const r of measuredResults) {
         const s = r.structure;
         const tag = `${r.viewport}/${r.prefix}`;
         for (const x of s.nestedCardsOver2.slice(0, 3)) detailItems.push({ sev: 1, line: `- [S1 Kartu Bersarang d=${x.depth}] \`${tag}\`: \`${x.chain}\`` });
@@ -1144,23 +1179,24 @@ function generateStructureMarkdown(results, baselineResults, isNewBaseline, chec
     }
     lines.push('');
     lines.push('## Check 19-21: Mobile Overflow, Emoji Terender, Kontrol Dashboard');
-    const c19Rows = results.filter((r) => r.viewport === 'mobile' && (r.structure.mobileOverflowCount || 0) > 0);
-    const totalDataScrollExcl = results.reduce((acc, r) => acc + (r.structure.dataScrollExcludedCount || 0), 0);
-    const dsTabs = results.reduce((acc, r) => acc + (r.structure.dataScrollByType?.tabs || 0), 0);
-    const dsCarousel = results.reduce((acc, r) => acc + (r.structure.dataScrollByType?.carousel || 0), 0);
-    const dsTable = results.reduce((acc, r) => acc + (r.structure.dataScrollByType?.table || 0), 0);
-    lines.push(`- **Check 19 (Mobile overflow-x)**: ${c19Rows.length} halaman (${c19Rows.map((r) => `\`${r.prefix}\` (${r.structure.mobileOverflowCount})`).join(', ') || '0'}) | Pengecualian \`data-scroll\`: **${totalDataScrollExcl}** (tabs: ${dsTabs}, carousel: ${dsCarousel}, table: ${dsTable})`);
-    const c20Rows = results.filter((r) => (r.structure.emojiTextCount || 0) > 0);
+    const c19Rows = measuredResults.filter((r) => r.viewport === 'mobile' && (r.structure.mobileOverflowCount || 0) > 0);
+    const totalDataScrollExcl = measuredResults.reduce((acc, r) => acc + (r.structure.dataScrollExcludedCount || 0), 0);
+    const totalVisHiddenExcl = measuredResults.reduce((acc, r) => acc + (r.structure.visuallyHiddenExcludedCount || 0), 0);
+    const dsTabs = measuredResults.reduce((acc, r) => acc + (r.structure.dataScrollByType?.tabs || 0), 0);
+    const dsCarousel = measuredResults.reduce((acc, r) => acc + (r.structure.dataScrollByType?.carousel || 0), 0);
+    const dsTable = measuredResults.reduce((acc, r) => acc + (r.structure.dataScrollByType?.table || 0), 0);
+    lines.push(`- **Check 19 (Mobile overflow-x)**: ${c19Rows.length} halaman (${c19Rows.map((r) => `\`${r.prefix}\` (${r.structure.mobileOverflowCount})`).join(', ') || '0'}) | Pengecualian \`data-scroll\`: **${totalDataScrollExcl}** (tabs: ${dsTabs}, carousel: ${dsCarousel}, table: ${dsTable}) | Pengecualian tersembunyi visual (\`sr-only\`/\`clip-path\`/off-screen): **${totalVisHiddenExcl}**`);
+    const c20Rows = measuredResults.filter((r) => (r.structure.emojiTextCount || 0) > 0);
     lines.push(`- **Check 20 (Emoji/piktograf terender)**: ${c20Rows.length} halaman×vp (${c20Rows.slice(0, 5).map((r) => `\`${r.viewport}/${r.prefix}\`: ${r.structure.emojiTextCount}`).join(', ') || '0'})`);
-    const c21Row = results.find((r) => r.viewport === 'mobile' && r.prefix === '16-admin-dashboard');
+    const c21Row = measuredResults.find((r) => r.viewport === 'mobile' && r.prefix === '16-admin-dashboard');
     lines.push(`- **Check 21 (Dashboard mobile kontrol keluar viewport)**: ${c21Row ? (c21Row.structure.dashboardMobileOutOfBoundsCount || 0) : 'TIDAK DIUJI'}`);
-    const c22Rows = results.filter((r) => (r.viewport === 'desktop' || r.viewport === 'wide') && (r.structure.adminTableClipCount || 0) > 0);
+    const c22Rows = measuredResults.filter((r) => (r.viewport === 'desktop' || r.viewport === 'wide') && (r.structure.adminTableClipCount || 0) > 0);
     const c22Details = c22Rows.slice(0, 5).map((r) => {
         const first = r.structure.adminTableClipFindings[0];
         return `\`${r.viewport}/${r.prefix}\` ${first.selector} (+${first.diffPx}px)`;
     }).join(', ');
     lines.push(`- **Check 22 (Admin desktop/wide tabel terpotong)**: ${c22Rows.length} halaman×vp${c22Details ? ` (${c22Details})` : ''}`);
-    const c23Rows = results.filter((r) => (r.structure.englishUiCount || 0) > 0);
+    const c23Rows = measuredResults.filter((r) => (r.structure.englishUiCount || 0) > 0);
     const c23Details = c23Rows.slice(0, 5).map((r) => {
         const first = r.structure.englishUiFindings[0];
         return `\`${r.viewport}/${r.prefix}\`: "${first.text}"`;
@@ -1228,6 +1264,22 @@ async function run() {
                         await job.beforeCapture(page);
                     }
                     await preparePage(page, job.name !== 'auth-login-error');
+                    const redirectCheck = checkRedirect(job.url, page.url(), Boolean(job.allowRedirect));
+                    if (redirectCheck.redirected) {
+                        console.log(`  [${vp.name}] TERALIHKAN ${job.prefix}: ${redirectCheck.expectedPath} -> ${redirectCheck.finalPath}`);
+                        results.push({
+                            prefix: job.prefix,
+                            name: job.name,
+                            url: job.url,
+                            viewport: vp.name,
+                            redirected: true,
+                            expectedPath: redirectCheck.expectedPath,
+                            finalPath: redirectCheck.finalPath,
+                            structure: null,
+                            functional: [],
+                        });
+                        continue;
+                    }
                     const structure = await runStructureAudit(page, vp.isMobile, job.prefix);
                     const functional = job.prefix.includes('03-') || job.prefix.includes('04-') || job.prefix.includes('05-') ? await runFunctionalChecks(page, job.prefix, vp.isMobile) : [];
                     console.log(`  [${vp.name}] ${job.prefix} (${job.url})`);
@@ -1236,6 +1288,9 @@ async function run() {
                         name: job.name,
                         url: job.url,
                         viewport: vp.name,
+                        redirected: false,
+                        expectedPath: redirectCheck.expectedPath,
+                        finalPath: redirectCheck.finalPath,
                         structure,
                         functional,
                     });
@@ -1368,7 +1423,7 @@ async function run() {
         const getArea = (r) => (r.prefix.includes('admin') || r.prefix.includes('auth-')) ? 'admin' : 'public';
         for (const vpName of VIEWPORTS.map((v) => v.name)) {
             for (const area of ['public', 'admin']) {
-                const subset = results.filter((r) => r.viewport === vpName && r.prefix !== '01-home' && getArea(r) === area);
+                const subset = results.filter((r) => !r.redirected && r.viewport === vpName && r.prefix !== '01-home' && getArea(r) === area);
                 const freq = new Map();
                 for (const r of subset) {
                     const sz = r.structure.headingSizes.h1?.[0];

@@ -386,14 +386,14 @@
                 <div class="flex flex-col gap-2.5">
                     <button type="button"
                             onclick="downloadTicketPNG()"
-                            class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-[#1E3F20] hover:bg-[#265029] active:bg-[#142B16] text-white text-sm font-semibold transition-colors shadow-sm cursor-pointer">
+                            class="w-full h-12 inline-flex items-center justify-center gap-2 px-6 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover active:bg-wukirsari-dark text-white text-sm font-semibold transition-colors shadow-sm cursor-pointer">
                         <svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                         </svg>
                         <span>Simpan E-Ticket (PNG)</span>
                     </button>
 
-                    <a href="{{ $waLink }}" target="_blank" rel="noopener noreferrer" class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full border border-[#E2EAE3] bg-white hover:bg-[#F7F7F2] active:bg-[#E8EFE9] text-[#1E3F20] text-sm font-semibold transition-colors shadow-sm">
+                    <a href="{{ $waLink }}" target="_blank" rel="noopener noreferrer" class="w-full h-12 inline-flex items-center justify-center gap-2 px-6 rounded-full border border-wukirsari-border bg-white hover:bg-wukirsari-cream active:bg-wukirsari-sage text-wukirsari-primary text-sm font-semibold transition-colors shadow-sm">
                         <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
                             <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm4.98 14.07c-.21.59-1.21 1.14-1.66 1.21-.45.07-.99.1-1.6-.1-.37-.11-.84-.27-1.44-.53-2.52-1.09-4.17-3.6-4.3-3.77-.13-.17-1.06-1.41-1.06-2.69 0-1.28.67-1.91.9-2.17.24-.26.52-.32.69-.32l.5.01c.16.01.37-.06.58.44l.75 1.84c.07.17.11.36.02.58l-.27.52-.38.49c-.13.16-.27.33-.12.65.16.32.69 1.14 1.49 1.84.72.63 1.42.95 1.72 1.06.3.11.47.09.64-.05.17-.14.73-.85.93-1.14.2-.29.4-.24.67-.14l1.9.9c.3.14.5.21.57.33.07.11.07.65-.14 1.24z"/>
                         </svg>
@@ -401,7 +401,7 @@
                     </a>
 
                     <div class="text-center pt-1">
-                        <a href="{{ route('home') }}" class="inline-flex items-center justify-center min-h-[44px] px-4 text-sm font-semibold text-[#1E3F20] hover:text-[#265029] transition-colors">
+                        <a href="{{ route('home') }}" class="inline-flex items-center justify-center h-11 px-4 rounded-full text-sm font-semibold text-wukirsari-primary hover:text-wukirsari-hover transition-colors">
                             Kembali ke Beranda
                         </a>
                     </div>
@@ -426,7 +426,7 @@
                     @if($assignment)
                     <div class="sm:col-span-2 p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200/80">
                         <span class="block text-xs font-semibold text-emerald-800 uppercase tracking-wider">Armada &amp; Driver Paguyuban</span>
-                        <div class="font-bold text-emerald-950 text-xs sm:text-sm mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                        <div class="font-bold text-wukirsari-dark text-xs sm:text-sm mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                             <span>{{ $assignment->jeep?->model_name ?? 'Jeep Armada' }}</span>
                             <span class="text-emerald-400 font-normal">&bull;</span>
                             <span>Driver: {{ $assignment->driver?->full_name ?? 'Driver Paguyuban' }}</span>
@@ -594,16 +594,16 @@
         <div class="hidden sm:flex items-center justify-center gap-3 mt-6 flex-wrap no-print">
             <button type="button"
                     onclick="downloadTicketPNG()"
-                    class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full md:px-7 md:py-3 bg-[#1E3F20] hover:bg-[#265029] text-white text-sm md:text-base font-semibold transition-colors shadow-sm cursor-pointer">
-                <svg class="w-4 h-4 md:w-5 md:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    class="inline-flex items-center justify-center gap-2 h-10 px-6 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-sm font-semibold transition-colors shadow-sm cursor-pointer">
+                <svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                 </svg>
                 <span>Simpan E-Ticket (PNG)</span>
             </button>
 
             {{-- WhatsApp (Secondary) --}}
-            <a href="{{ $waLink }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-2.5 md:px-7 md:py-3 rounded-full border border-[#E2EAE3] bg-white hover:bg-[#F7F7F2] text-[#1E3F20] text-sm md:text-base font-semibold transition-colors shadow-sm">
-                <svg class="w-4 h-4 md:w-5 md:h-5 fill-current" viewBox="0 0 24 24">
+            <a href="{{ $waLink }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 h-10 px-6 rounded-full border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-wukirsari-primary text-sm font-semibold transition-colors shadow-sm">
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
                     <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm4.98 14.07c-.21.59-1.21 1.14-1.66 1.21-.45.07-.99.1-1.6-.1-.37-.11-.84-.27-1.44-.53-2.52-1.09-4.17-3.6-4.3-3.77-.13-.17-1.06-1.41-1.06-2.69 0-1.28.67-1.91.9-2.17.24-.26.52-.32.69-.32l.5.01c.16.01.37-.06.58.44l.75 1.84c.07.17.11.36.02.58l-.27.52-.38.49c-.13.16-.27.33-.12.65.16.32.69 1.14 1.49 1.84.72.63 1.42.95 1.72 1.06.3.11.47.09.64-.05.17-.14.73-.85.93-1.14.2-.29.4-.24.67-.14l1.9.9c.3.14.5.21.57.33.07.11.07.65-.14 1.24z"/>
                 </svg>
                 <span>Konfirmasi ke WhatsApp CS</span>
