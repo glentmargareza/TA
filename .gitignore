@@ -28,3 +28,10 @@ screenshots/
 screenshots*.zip
 
 tools/.auth/
+
+# Graphify output
+graphify-out/
+
+# Local scratch scripts & backup patches
+scratch/
+*.patch
