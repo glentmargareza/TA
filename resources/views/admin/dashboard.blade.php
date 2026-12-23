@@ -7,7 +7,7 @@
         <div class="relative bg-wukirsari-dark border-b border-wukirsari-border shadow-xs z-30">
             <!-- Background Image -->
             <div class="absolute inset-0 pointer-events-none overflow-hidden">
-                <img src="{{ $heroBg ?? asset('img/beranda.jpeg') }}" alt="Merapi" class="w-full h-full object-cover object-right opacity-65">
+                <img src="{{ $heroBg ?? asset('img/beranda.webp') }}" alt="Merapi" class="w-full h-full object-cover object-right opacity-65">
             </div>
             <!-- Strong Dark Gradient Overlay (Left & Bottom) for White Text Readability -->
             <div class="absolute inset-0 bg-gradient-to-r from-[#0F2411]/95 via-[#142B16]/80 to-[#142B16]/45 pointer-events-none"></div>

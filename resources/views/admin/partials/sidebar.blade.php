@@ -6,7 +6,7 @@
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <div class="flex items-center gap-2">
-            <img src="{{ asset('img/logo.png') }}" alt="Logo Jeep Wukirsari" width="28" height="28" class="w-7 h-7 object-contain">
+            <img src="{{ asset('img/logo.webp') }}" alt="Logo Jeep Wukirsari" width="28" height="28" class="w-7 h-7 object-contain">
             <span class="font-extrabold text-sm tracking-tight font-display">Jeep Wukirsari</span>
         </div>
     </div>
@@ -49,7 +49,7 @@
         <!-- Logo & Brand Header -->
         <a href="{{ route('admin.dashboard') }}" class="flex flex-col items-center text-center pb-5 border-b border-white/10 mb-5 group">
             <div class="relative w-16 h-16 rounded-2xl bg-white/10 p-2.5 border border-white/20 shadow-md flex items-center justify-center mb-2.5 group-hover:scale-105 transition-all duration-200">
-                <img src="{{ asset('img/logo.png') }}" alt="Logo Jeep Wukirsari" width="64" height="64" class="w-full h-full object-contain">
+                <img src="{{ asset('img/logo.webp') }}" alt="Logo Jeep Wukirsari" width="64" height="64" class="w-full h-full object-contain">
             </div>
             <span class="block font-black text-sm text-white tracking-wide leading-tight font-display group-hover:text-emerald-200 transition-colors">
                 Jeep Wukirsari

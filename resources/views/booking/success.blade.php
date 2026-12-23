@@ -3,7 +3,7 @@
 @section('title', 'E-Tiket ' . $booking->booking_code . ' | Jeep Wukirsari')
 
 @section('content')
-@php $merapiBg = asset('img/beranda.jpeg'); @endphp
+@php $merapiBg = asset('img/beranda.webp'); @endphp
 <style>
     /* Print / Save as PDF: kartu e-ticket tampil penuh */
     @media print {

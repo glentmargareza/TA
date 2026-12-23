@@ -155,7 +155,7 @@ class AdminController extends Controller
             }
         }
         if (!$heroBg) {
-            $heroBg = asset('img/beranda.jpeg');
+            $heroBg = asset('img/beranda.webp');
         }
 
         return view('admin.dashboard', compact(
@@ -939,7 +939,7 @@ class AdminController extends Controller
 
         $slug = !empty($validated['slug']) ? Str::slug($validated['slug']) : Str::slug($validated['name']);
 
-        $coverImage = $validated['cover_image'] ?? 'img/beranda.jpeg';
+        $coverImage = $validated['cover_image'] ?? 'img/beranda.webp';
         if ($request->hasFile('cover_image_file')) {
             $file = $request->file('cover_image_file');
             $fileName = 'package_' . time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
@@ -1090,7 +1090,7 @@ class AdminController extends Controller
         $currentGallery = is_array($package->gallery_images) ? $package->gallery_images : [];
         for ($i = 0; $i < 4; $i++) {
             if (!isset($currentGallery[$i]) || empty($currentGallery[$i])) {
-                $currentGallery[$i] = $defaultGallery[$i] ?? 'img/7.jpeg';
+                $currentGallery[$i] = $defaultGallery[$i] ?? 'img/7.webp';
             }
         }
 
@@ -1108,7 +1108,7 @@ class AdminController extends Controller
                         @unlink($oldFile);
                     }
                 }
-                $currentGallery[$i] = $defaultGallery[$i] ?? 'img/7.jpeg';
+                $currentGallery[$i] = $defaultGallery[$i] ?? 'img/7.webp';
             } elseif ($request->hasFile("gallery_files.{$i}")) {
                 $file = $request->file("gallery_files.{$i}");
                 if ($file && $file->isValid()) {

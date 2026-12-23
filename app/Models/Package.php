@@ -89,27 +89,27 @@ class Package extends Model
     public static function getDefaultCoverForSlug(?string $slug): string
     {
         $map = [
-            'short-trip' => 'img/short_trip.jpeg',
-            'medium-trip-a' => 'img/medium_trip_a.jpeg',
-            'medium-trip-b' => 'img/medium_trip_b.jpeg',
-            'long-trip' => 'img/long_trip.jpeg',
-            'sunrise-trip' => 'img/sunrise_trip.jpeg',
+            'short-trip' => 'img/short_trip.webp',
+            'medium-trip-a' => 'img/medium_trip_a.webp',
+            'medium-trip-b' => 'img/medium_trip_b.webp',
+            'long-trip' => 'img/long_trip.webp',
+            'sunrise-trip' => 'img/sunrise_trip.webp',
         ];
 
-        return $map[$slug] ?? 'img/beranda.jpeg';
+        return $map[$slug] ?? 'img/beranda.webp';
     }
 
     public static function getDefaultGalleryForSlug(?string $slug): array
     {
         $defaults = [
-            'short-trip' => ['img/7.jpeg', 'img/12.jpeg', 'img/13.jpeg', 'img/5.jpeg'],
-            'medium-trip-a' => ['img/1.jpeg', 'img/6.jpeg', 'img/11.jpeg', 'img/10.jpeg'],
-            'medium-trip-b' => ['img/3.jpeg', 'img/4.jpeg', 'img/6.jpeg', 'img/15.jpeg'],
-            'long-trip' => ['img/12.jpeg', 'img/8.jpeg', 'img/4.jpeg', 'img/manuver_air.png'],
-            'sunrise-trip' => ['img/16.jpeg', 'img/5.jpeg', 'img/13.jpeg', 'img/3.jpeg'],
+            'short-trip' => ['img/7.webp', 'img/12.webp', 'img/13.webp', 'img/5.webp'],
+            'medium-trip-a' => ['img/1.webp', 'img/6.webp', 'img/11.webp', 'img/10.webp'],
+            'medium-trip-b' => ['img/3.webp', 'img/4.webp', 'img/6.webp', 'img/15.webp'],
+            'long-trip' => ['img/12.webp', 'img/8.webp', 'img/4.webp', 'img/manuver_air.webp'],
+            'sunrise-trip' => ['img/16.webp', 'img/5.webp', 'img/13.webp', 'img/3.webp'],
         ];
 
-        return $defaults[$slug] ?? ['img/7.jpeg', 'img/12.jpeg', 'img/13.jpeg', 'img/5.jpeg'];
+        return $defaults[$slug] ?? ['img/7.webp', 'img/12.webp', 'img/13.webp', 'img/5.webp'];
     }
 
     public function getEffectiveGalleryAttribute()
@@ -156,7 +156,7 @@ class Package extends Model
             return asset($defaultRel);
         }
 
-        return asset('img/beranda.jpeg');
+        return asset('img/beranda.webp');
     }
 
     public function getCoverImageUrlAttribute()

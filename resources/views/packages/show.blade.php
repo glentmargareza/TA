@@ -731,7 +731,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     @for($i = 0; $i < 4; $i++)
                     @php
-                        $curThumb = $effectiveGallery[$i] ?? asset('img/7.jpeg');
+                        $curThumb = $effectiveGallery[$i] ?? asset('img/7.webp');
                     @endphp
                     <div id="gallery_card_{{ $i }}" class="p-4 rounded-2xl bg-wukirsari-cream border border-wukirsari-border space-y-3 transition-all duration-300">
                         <div class="flex items-center justify-between">

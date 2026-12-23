@@ -264,7 +264,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-wukirsari-primary via-wukirsari-hover to-wukirsari-dark text-white p-8 sm:p-12 shadow-lg">
                 <div class="absolute inset-0 opacity-15 pointer-events-none mix-blend-overlay">
-                    <img src="{{ asset('img/beranda.jpeg') }}" alt="Pemandangan Merapi" class="w-full h-full object-cover" loading="lazy">
+                    <img src="{{ asset('img/beranda.webp') }}" alt="Pemandangan Merapi" class="w-full h-full object-cover" loading="lazy">
                 </div>
 
                 <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">

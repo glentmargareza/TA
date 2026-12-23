@@ -302,7 +302,7 @@
                                 <!-- Live Cinematic Preview Box (Responsive Height) -->
                                 <div class="relative w-full h-44 sm:h-64 rounded-2xl overflow-hidden bg-slate-900 border border-wukirsari-border shadow-inner">
                                     <img id="preview_hero_bg" 
-                                         src="{{ !empty($basecamp['hero_background']) ? (str_starts_with($basecamp['hero_background'], 'http') ? $basecamp['hero_background'] : asset($basecamp['hero_background'])) : asset('img/beranda.jpeg') }}" 
+                                         src="{{ !empty($basecamp['hero_background']) ? (str_starts_with($basecamp['hero_background'], 'http') ? $basecamp['hero_background'] : asset($basecamp['hero_background'])) : asset('img/beranda.webp') }}" 
                                          alt="Preview Background Beranda" 
                                          class="w-full h-full object-cover object-center filter brightness-90 transition-all duration-300">
                                     
@@ -356,10 +356,10 @@
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
                                     @php
                                         $slidesConfig = [
-                                            1 => ['num' => '02', 'default_loc' => 'Spot Sunrise', 'default_img' => 'img/sunrise_trip.jpeg'],
-                                            2 => ['num' => '03', 'default_loc' => 'Jalur Offroad', 'default_img' => 'img/long_trip.jpeg'],
-                                            3 => ['num' => '04', 'default_loc' => 'Museum Kampung Hilang', 'default_img' => 'img/medium_trip_a.jpeg'],
-                                            4 => ['num' => '05', 'default_loc' => 'Manuver Air', 'default_img' => 'img/manuver_air.png'],
+                                            1 => ['num' => '02', 'default_loc' => 'Spot Sunrise', 'default_img' => 'img/sunrise_trip.webp'],
+                                            2 => ['num' => '03', 'default_loc' => 'Jalur Offroad', 'default_img' => 'img/long_trip.webp'],
+                                            3 => ['num' => '04', 'default_loc' => 'Museum Kampung Hilang', 'default_img' => 'img/medium_trip_a.webp'],
+                                            4 => ['num' => '05', 'default_loc' => 'Manuver Air', 'default_img' => 'img/manuver_air.webp'],
                                         ];
                                     @endphp
 
@@ -442,7 +442,7 @@
                             <div class="flex flex-wrap justify-center gap-4 pt-2">
                                 @for($i = 1; $i <= 5; $i++)
                                 @php
-                                    $defaultImg = asset("img/{$i}.jpeg");
+                                    $defaultImg = asset("img/{$i}.webp");
                                     $currentImg = !empty($basecamp["gallery_image_{$i}"]) ? (str_starts_with($basecamp["gallery_image_{$i}"], 'http') ? $basecamp["gallery_image_{$i}"] : asset($basecamp["gallery_image_{$i}"])) : $defaultImg;
                                     $isCustom = !empty($basecamp["gallery_image_{$i}"]);
                                     $captionVal = $basecamp["gallery_caption_{$i}"] ?? "Momen Petualangan {$i}";
@@ -792,7 +792,7 @@
         });
 
         // Live Preview Functions for Hero Background (Slide 01)
-        const defaultHeroBgSrc = "{{ !empty($basecamp['hero_background']) ? (str_starts_with($basecamp['hero_background'], 'http') ? $basecamp['hero_background'] : asset($basecamp['hero_background'])) : asset('img/beranda.jpeg') }}";
+        const defaultHeroBgSrc = "{{ !empty($basecamp['hero_background']) ? (str_starts_with($basecamp['hero_background'], 'http') ? $basecamp['hero_background'] : asset($basecamp['hero_background'])) : asset('img/beranda.webp') }}";
 
         function previewHeroBgFile(input) {
             if (input.files && input.files[0]) {
@@ -844,7 +844,7 @@
         function toggleResetDefaultBg(checkbox) {
             const previewImg = document.getElementById('preview_hero_bg');
             if (checkbox.checked) {
-                if (previewImg) previewImg.src = "{{ asset('img/beranda.jpeg') }}";
+                if (previewImg) previewImg.src = "{{ asset('img/beranda.webp') }}";
             } else {
                 if (previewImg) previewImg.src = defaultHeroBgSrc;
             }
@@ -877,11 +877,11 @@
 
         // Galeri Beranda Helpers (1 - 5)
         const defaultGallerySrcs = {
-            1: "{{ !empty($basecamp['gallery_image_1']) ? (str_starts_with($basecamp['gallery_image_1'], 'http') ? $basecamp['gallery_image_1'] : asset($basecamp['gallery_image_1'])) : asset('img/1.jpeg') }}",
-            2: "{{ !empty($basecamp['gallery_image_2']) ? (str_starts_with($basecamp['gallery_image_2'], 'http') ? $basecamp['gallery_image_2'] : asset($basecamp['gallery_image_2'])) : asset('img/2.jpeg') }}",
-            3: "{{ !empty($basecamp['gallery_image_3']) ? (str_starts_with($basecamp['gallery_image_3'], 'http') ? $basecamp['gallery_image_3'] : asset($basecamp['gallery_image_3'])) : asset('img/3.jpeg') }}",
-            4: "{{ !empty($basecamp['gallery_image_4']) ? (str_starts_with($basecamp['gallery_image_4'], 'http') ? $basecamp['gallery_image_4'] : asset($basecamp['gallery_image_4'])) : asset('img/4.jpeg') }}",
-            5: "{{ !empty($basecamp['gallery_image_5']) ? (str_starts_with($basecamp['gallery_image_5'], 'http') ? $basecamp['gallery_image_5'] : asset($basecamp['gallery_image_5'])) : asset('img/5.jpeg') }}",
+            1: "{{ !empty($basecamp['gallery_image_1']) ? (str_starts_with($basecamp['gallery_image_1'], 'http') ? $basecamp['gallery_image_1'] : asset($basecamp['gallery_image_1'])) : asset('img/1.webp') }}",
+            2: "{{ !empty($basecamp['gallery_image_2']) ? (str_starts_with($basecamp['gallery_image_2'], 'http') ? $basecamp['gallery_image_2'] : asset($basecamp['gallery_image_2'])) : asset('img/2.webp') }}",
+            3: "{{ !empty($basecamp['gallery_image_3']) ? (str_starts_with($basecamp['gallery_image_3'], 'http') ? $basecamp['gallery_image_3'] : asset($basecamp['gallery_image_3'])) : asset('img/3.webp') }}",
+            4: "{{ !empty($basecamp['gallery_image_4']) ? (str_starts_with($basecamp['gallery_image_4'], 'http') ? $basecamp['gallery_image_4'] : asset($basecamp['gallery_image_4'])) : asset('img/4.webp') }}",
+            5: "{{ !empty($basecamp['gallery_image_5']) ? (str_starts_with($basecamp['gallery_image_5'], 'http') ? $basecamp['gallery_image_5'] : asset($basecamp['gallery_image_5'])) : asset('img/5.webp') }}",
         };
 
         function previewGalleryFile(input) {
@@ -902,7 +902,7 @@
             const index = checkbox.getAttribute('data-gallery-index');
             const previewImg = document.getElementById('preview_gallery_' + index);
             if (checkbox.checked) {
-                if (previewImg) previewImg.src = "{{ asset('img') }}/" + index + ".jpeg";
+                if (previewImg) previewImg.src = "{{ asset('img') }}/" + index + ".webp";
             } else {
                 if (previewImg) previewImg.src = defaultGallerySrcs[index];
             }

@@ -35,3 +35,6 @@ graphify-out/
 # Local scratch scripts & backup patches
 scratch/
 *.patch
+
+# Backup original images before WebP conversion
+/backup-images/

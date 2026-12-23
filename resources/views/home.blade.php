@@ -10,19 +10,19 @@
         <div id="heroSliderContainer" class="absolute inset-0 z-0 overflow-hidden">
             @php
                 $bg0 = $homeSettings['hero_background'] ?? null;
-                $src0 = !empty($bg0) ? (str_starts_with($bg0, 'http') ? $bg0 : asset($bg0)) : asset('img/beranda.jpeg');
+                $src0 = !empty($bg0) ? (str_starts_with($bg0, 'http') ? $bg0 : asset($bg0)) : asset('img/beranda.webp');
 
                 $bg1 = $homeSettings['hero_slide_1'] ?? null;
-                $src1 = !empty($bg1) ? (str_starts_with($bg1, 'http') ? $bg1 : asset($bg1)) : asset('img/sunrise_trip.jpeg');
+                $src1 = !empty($bg1) ? (str_starts_with($bg1, 'http') ? $bg1 : asset($bg1)) : asset('img/sunrise_trip.webp');
 
                 $bg2 = $homeSettings['hero_slide_2'] ?? null;
-                $src2 = !empty($bg2) ? (str_starts_with($bg2, 'http') ? $bg2 : asset($bg2)) : asset('img/long_trip.jpeg');
+                $src2 = !empty($bg2) ? (str_starts_with($bg2, 'http') ? $bg2 : asset($bg2)) : asset('img/long_trip.webp');
 
                 $bg3 = $homeSettings['hero_slide_3'] ?? null;
-                $src3 = !empty($bg3) ? (str_starts_with($bg3, 'http') ? $bg3 : asset($bg3)) : asset('img/medium_trip_a.jpeg');
+                $src3 = !empty($bg3) ? (str_starts_with($bg3, 'http') ? $bg3 : asset($bg3)) : asset('img/medium_trip_a.webp');
 
                 $bg4 = $homeSettings['hero_slide_4'] ?? null;
-                $src4 = !empty($bg4) ? (str_starts_with($bg4, 'http') ? $bg4 : asset($bg4)) : asset('img/manuver_air.png');
+                $src4 = !empty($bg4) ? (str_starts_with($bg4, 'http') ? $bg4 : asset($bg4)) : asset('img/manuver_air.webp');
             @endphp
             <img id="heroSlide-0" src="{{ $src0 }}" width="1600" height="900" fetchpriority="high" alt="Jeep Merapi Adventure - Basecamp" class="hero-slide absolute inset-0 w-full h-full object-cover object-center filter brightness-100 transition-opacity duration-700 ease-in-out opacity-100 z-10">
             <img id="heroSlide-1" src="{{ $src1 }}" width="1600" height="900" loading="lazy" alt="Sunrise Trip Merapi" class="hero-slide absolute inset-0 w-full h-full object-cover object-center filter brightness-100 transition-opacity duration-700 ease-in-out opacity-0 z-0">
@@ -665,7 +665,7 @@
                     <div class="absolute inset-0 bg-gradient-to-r from-[#0F291B] via-[#18422A] to-[#4F7860]"></div>
                     
                     <!-- Real Mountain Landscape Image blended on the right -->
-                    <img src="{{ asset('img/sunrise_trip.jpeg') }}" width="1200" height="720" loading="lazy" alt="Merapi Mountain Scenic View" class="absolute right-0 top-0 w-full lg:w-3/4 h-full object-cover object-right opacity-45 mix-blend-luminosity filter brightness-115 contrast-110" style="mask-image: linear-gradient(to right, transparent 0%, transparent 15%, black 65%); -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 15%, black 65%);">
+                    <img src="{{ asset('img/sunrise_trip.webp') }}" width="1200" height="720" loading="lazy" alt="Merapi Mountain Scenic View" class="absolute right-0 top-0 w-full lg:w-3/4 h-full object-cover object-right opacity-45 mix-blend-luminosity filter brightness-115 contrast-110" style="mask-image: linear-gradient(to right, transparent 0%, transparent 15%, black 65%); -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 15%, black 65%);">
                     
                     <!-- Atmospheric Fog & Misty Gradient Overlays -->
                     <div class="absolute inset-0 bg-gradient-to-r from-[#0F291B] via-[#18422A]/90 to-transparent"></div>
@@ -797,23 +797,23 @@
             @php
                 $galleryPhotos = [
                     1 => [
-                        'src' => !empty($homeSettings['gallery_image_1']) ? (str_starts_with($homeSettings['gallery_image_1'], 'http') ? $homeSettings['gallery_image_1'] : asset($homeSettings['gallery_image_1'])) : asset('img/1.jpeg'),
+                        'src' => !empty($homeSettings['gallery_image_1']) ? (str_starts_with($homeSettings['gallery_image_1'], 'http') ? $homeSettings['gallery_image_1'] : asset($homeSettings['gallery_image_1'])) : asset('img/1.webp'),
                         'caption' => $homeSettings['gallery_caption_1'] ?? 'Petualangan Jeep Merapi',
                     ],
                     2 => [
-                        'src' => !empty($homeSettings['gallery_image_2']) ? (str_starts_with($homeSettings['gallery_image_2'], 'http') ? $homeSettings['gallery_image_2'] : asset($homeSettings['gallery_image_2'])) : asset('img/2.jpeg'),
+                        'src' => !empty($homeSettings['gallery_image_2']) ? (str_starts_with($homeSettings['gallery_image_2'], 'http') ? $homeSettings['gallery_image_2'] : asset($homeSettings['gallery_image_2'])) : asset('img/2.webp'),
                         'caption' => $homeSettings['gallery_caption_2'] ?? 'Sunrise Tour Merapi',
                     ],
                     3 => [
-                        'src' => !empty($homeSettings['gallery_image_3']) ? (str_starts_with($homeSettings['gallery_image_3'], 'http') ? $homeSettings['gallery_image_3'] : asset($homeSettings['gallery_image_3'])) : asset('img/3.jpeg'),
+                        'src' => !empty($homeSettings['gallery_image_3']) ? (str_starts_with($homeSettings['gallery_image_3'], 'http') ? $homeSettings['gallery_image_3'] : asset($homeSettings['gallery_image_3'])) : asset('img/3.webp'),
                         'caption' => $homeSettings['gallery_caption_3'] ?? 'Bunker Kaliadem Merapi',
                     ],
                     4 => [
-                        'src' => !empty($homeSettings['gallery_image_4']) ? (str_starts_with($homeSettings['gallery_image_4'], 'http') ? $homeSettings['gallery_image_4'] : asset($homeSettings['gallery_image_4'])) : asset('img/4.jpeg'),
+                        'src' => !empty($homeSettings['gallery_image_4']) ? (str_starts_with($homeSettings['gallery_image_4'], 'http') ? $homeSettings['gallery_image_4'] : asset($homeSettings['gallery_image_4'])) : asset('img/4.webp'),
                         'caption' => $homeSettings['gallery_caption_4'] ?? 'Rute Kali Kuning Offroad',
                     ],
                     5 => [
-                        'src' => !empty($homeSettings['gallery_image_5']) ? (str_starts_with($homeSettings['gallery_image_5'], 'http') ? $homeSettings['gallery_image_5'] : asset($homeSettings['gallery_image_5'])) : asset('img/5.jpeg'),
+                        'src' => !empty($homeSettings['gallery_image_5']) ? (str_starts_with($homeSettings['gallery_image_5'], 'http') ? $homeSettings['gallery_image_5'] : asset($homeSettings['gallery_image_5'])) : asset('img/5.webp'),
                         'caption' => $homeSettings['gallery_caption_5'] ?? 'Lembah Panorama Merapi',
                     ],
                 ];

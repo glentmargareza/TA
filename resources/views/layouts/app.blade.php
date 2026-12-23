@@ -30,6 +30,16 @@
             top: 0;
             z-index: 50;
         }
+        @media (prefers-reduced-motion: no-preference) {
+            @view-transition {
+                navigation: auto;
+            }
+            ::view-transition-old(root),
+            ::view-transition-new(root) {
+                animation-duration: 220ms;
+                animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-wukirsari-sage selection:text-wukirsari-primary overflow-x-clip w-full max-w-full relative">
@@ -54,7 +64,7 @@
                 <!-- Logo Brand (Logo Asli Jeep Wukirsari) -->
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3 group shrink-0 min-h-[44px] py-1">
                     <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl {{ request()->routeIs('home') ? 'bg-black/40 border border-white/20' : 'bg-wukirsari-primary/10 border border-wukirsari-border' }} p-1 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform shrink-0">
-                        <img src="{{ asset('img/logo.png') }}" alt="Logo Jeep Wukirsari" width="40" height="40" class="w-full h-full object-contain">
+                        <img src="{{ asset('img/logo.webp') }}" alt="Logo Jeep Wukirsari" width="40" height="40" class="w-full h-full object-contain">
                     </div>
                     <div>
                         <span class="block font-display font-extrabold text-sm sm:text-base {{ request()->routeIs('home') ? 'text-white' : 'text-merapiText-primary' }} tracking-tight leading-none">
@@ -233,7 +243,7 @@
             <div class="p-5 border-b border-wukirsari-border flex items-center justify-between bg-wukirsari-cream/60">
                 <div class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-xl bg-wukirsari-primary/10 p-1 flex items-center justify-center border border-wukirsari-border">
-                        <img src="{{ asset('img/logo.png') }}" alt="Logo Jeep Wukirsari" width="36" height="36" class="w-full h-full object-contain">
+                        <img src="{{ asset('img/logo.webp') }}" alt="Logo Jeep Wukirsari" width="36" height="36" class="w-full h-full object-contain">
                     </div>
                     <div>
                         <span class="block font-display font-bold text-sm text-merapiText-primary leading-tight">Jeep Wukirsari</span>
@@ -432,7 +442,7 @@
                 <div class="lg:col-span-5 space-y-4">
                     <div class="flex items-center gap-3">
                         <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center p-2 shrink-0 shadow-md shadow-black/20">
-                            <img src="{{ asset('img/logo.png') }}" alt="Logo Jeep Wukirsari" width="48" height="48" class="w-full h-full object-contain">
+                            <img src="{{ asset('img/logo.webp') }}" alt="Logo Jeep Wukirsari" width="48" height="48" class="w-full h-full object-contain">
                         </div>
                         <div>
                             <span class="block font-display font-extrabold text-base sm:text-lg text-white tracking-tight leading-none">
@@ -866,8 +876,53 @@
                 }
             }, { passive: true });
 
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let activeScrollRaf = null;
+
+            function smoothScrollToY(targetY) {
+                if (activeScrollRaf) cancelAnimationFrame(activeScrollRaf);
+                if (prefersReducedMotion) {
+                    window.scrollTo({ top: targetY, behavior: 'instant' });
+                    return;
+                }
+                const startY = window.scrollY;
+                const distance = targetY - startY;
+                if (Math.abs(distance) < 4) return;
+                const duration = Math.min(620, Math.max(360, Math.abs(distance) * 0.38));
+                const startTime = performance.now();
+                const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+
+                function step(now) {
+                    const progress = Math.min(1, (now - startTime) / duration);
+                    window.scrollTo({ top: Math.round(startY + distance * easeOutCubic(progress)), behavior: 'instant' });
+                    if (progress < 1) {
+                        activeScrollRaf = requestAnimationFrame(step);
+                    } else {
+                        activeScrollRaf = null;
+                    }
+                }
+                activeScrollRaf = requestAnimationFrame(step);
+            }
+
             document.querySelectorAll('.desktop-nav-link[data-nav-key], .mobile-nav-link[data-nav-key]').forEach(link => {
-                link.addEventListener('click', () => setActiveNav(link.dataset.navKey));
+                link.addEventListener('click', (e) => {
+                    const key = link.dataset.navKey;
+                    setActiveNav(key);
+                    const navHeight = (document.getElementById('mainNavbar')?.offsetHeight || 72) - 2;
+                    if (key === 'home') {
+                        e.preventDefault();
+                        history.replaceState(null, '', window.location.pathname);
+                        smoothScrollToY(0);
+                        return;
+                    }
+                    const targetEl = document.getElementById(key);
+                    if (targetEl) {
+                        e.preventDefault();
+                        history.replaceState(null, '', '#' + key);
+                        const y = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - navHeight);
+                        smoothScrollToY(y);
+                    }
+                });
             });
 
             if (location.hash) {

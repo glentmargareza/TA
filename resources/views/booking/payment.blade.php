@@ -537,7 +537,7 @@
                     <div class="flex items-start gap-3.5 p-3.5 rounded-lg bg-wukirsari-cream/60 border border-wukirsari-border">
                         <img src="{{ asset($booking->package->cover_image) }}" width="64" height="64" alt="{{ $booking->package->name }}"
                              class="w-16 h-16 rounded-lg object-cover shrink-0 border border-wukirsari-border"
-                             onerror="this.onerror=null; this.src='/img/short_trip.jpeg';">
+                             onerror="this.onerror=null; this.src='/img/short_trip.webp';">
                         <div class="flex-1 min-w-0">
                             <span class="text-xs font-bold uppercase tracking-wider text-wukirsari-primary">Paket Wisata</span>
                             <h3 class="text-sm font-bold text-merapiText-primary truncate font-display mt-0.5">

@@ -132,7 +132,7 @@
                                     <td class="py-4 px-4">
                                         <div class="flex items-center gap-3.5">
                                             <div class="relative shrink-0">
-                                                <img src="{{ $pkg->cover_image ?: asset('img/beranda.jpeg') }}" alt="{{ $pkg->name }}" class="w-16 h-14 rounded-2xl object-cover border border-wukirsari-border/90 shadow-2xs">
+                                                <img src="{{ $pkg->cover_image ?: asset('img/beranda.webp') }}" alt="{{ $pkg->name }}" class="w-16 h-14 rounded-2xl object-cover border border-wukirsari-border/90 shadow-2xs">
                                             </div>
                                             <div class="min-w-0 flex-1">
                                                 <div class="flex items-center gap-2 flex-wrap">
