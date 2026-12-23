@@ -21,8 +21,8 @@
 
                 <!-- 1. Pencarian Kode Booking / Nama / Kontak -->
                 <div>
-                    <label class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Cari Booking / Nama</label>
-                    <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Contoh: JKR-1025 / Budi" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary placeholder-merapiText-muted focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
+                    <label for="booking_search" class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Cari Booking / Nama</label>
+                    <input type="text" id="booking_search" name="search" value="{{ $search ?? '' }}" placeholder="Contoh: JKR-1025 / Budi" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary placeholder-merapiText-muted focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
                 </div>
 
                 <!-- 2. Filter Tanggal Booking -->
@@ -145,7 +145,12 @@
                             </div>
                         </div>
                         <div class="flex items-center justify-end pt-1">
+                            @php
+                                $hasPaymentActionM = ($b->booking_status === 'PENDING' && $pendingCashM) || $b->booking_status === 'DP_PAID';
+                            @endphp
                             <x-admin.action-group>
+                                <x-action-button type="view" :data-booking="json_encode($detailDataM)" onclick="openBookingDetailModal(this)" title="Lihat detail" />
+
                                 @if($b->booking_status === 'PENDING' && $pendingCashM)
                                 <form action="{{ route('admin.confirm_cash', $b->id) }}" method="POST" class="inline"
                                       data-confirm-title="Konfirmasi Pembayaran Kasir"
@@ -162,20 +167,35 @@
                                     @csrf
                                     <x-action-button type="settle" as="submit" title="Terima Pelunasan Kasir Loket" />
                                 </form>
-                                @endif
-                                @if($b->booking_status !== 'CANCELLED')
+                                @elseif($b->booking_status !== 'CANCELLED')
                                 <x-action-button type="assign" :data-assign="json_encode($assignDataM)" onclick="openAssignModal(this)" title="Atur Driver" />
-                                <x-action-button type="calendar" :data-reschedule="json_encode($rescheduleDataM)" onclick="openRescheduleModal(this)" title="Ganti Jadwal" />
                                 @endif
-                                <x-action-button type="view" :data-booking="json_encode($detailDataM)" onclick="openBookingDetailModal(this)" title="Lihat detail" />
+
                                 @if($b->booking_status !== 'CANCELLED' && $b->booking_status !== 'COMPLETED')
-                                <form action="{{ route('admin.cancel', $b->id) }}" method="POST" class="inline ml-2"
+                                <form action="{{ route('admin.cancel', $b->id) }}" method="POST" class="inline"
                                       data-confirm-title="Batalkan Booking"
                                       data-confirm-message="Apakah Anda yakin ingin membatalkan booking <strong class='font-bold text-rose-700 whitespace-nowrap'>#{{ $b->booking_code }}</strong>?"
                                       data-confirm-type="danger" data-confirm-text="Ya, Batalkan Booking" data-confirm-cancel="Kembali">
                                     @csrf
                                     <x-action-button type="cancel" as="submit" title="Batalkan booking" />
                                 </form>
+                                @endif
+
+                                @if($b->booking_status !== 'CANCELLED')
+                                <x-slot:more>
+                                    @if($hasPaymentActionM)
+                                    <button type="button" role="menuitem" data-assign='@json($assignDataM)' onclick="openAssignModal(this)"
+                                            class="w-full min-h-[40px] flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-merapiText-primary hover:bg-wukirsari-sage transition-colors cursor-pointer">
+                                        <x-icon name="user" class="w-4 h-4 text-emerald-700 shrink-0" />
+                                        <span>Atur / Ganti Driver</span>
+                                    </button>
+                                    @endif
+                                    <button type="button" role="menuitem" data-reschedule='@json($rescheduleDataM)' onclick="openRescheduleModal(this)"
+                                            class="w-full min-h-[40px] flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-merapiText-primary hover:bg-wukirsari-sage transition-colors cursor-pointer">
+                                        <x-icon name="calendar" class="w-4 h-4 text-sky-700 shrink-0" />
+                                        <span>Ganti Jadwal / Reschedule</span>
+                                    </button>
+                                </x-slot:more>
                                 @endif
                             </x-admin.action-group>
                         </div>
@@ -187,13 +207,13 @@
 
                 <x-slot:head>
                     <tr>
-                        <th class="py-3 px-2.5">Kode Booking</th>
-                        <th class="py-3 px-2.5">Pemesan</th>
-                        <th class="py-3 px-2.5">Paket &amp; Trip</th>
-                        <th class="py-3 px-2.5">Armada/Pax</th>
-                        <th class="py-3 px-2.5">Status &amp; Sisa</th>
-                        <th class="py-3 px-2.5">Penugasan Driver</th>
-                        <th class="py-3 px-2.5 text-right whitespace-nowrap w-[184px]">Aksi Loket</th>
+                        <th class="py-3 px-4">Kode Booking</th>
+                        <th class="py-3 px-4">Wisatawan</th>
+                        <th class="py-3 px-4">Paket &amp; Trip</th>
+                        <th class="py-3 px-4">Armada/Pax</th>
+                        <th class="py-3 px-4">Status &amp; Sisa</th>
+                        <th class="py-3 px-4">Penugasan Driver</th>
+                        <th class="py-3 px-4 text-right whitespace-nowrap w-[196px]">Aksi</th>
                     </tr>
                 </x-slot:head>
                             @forelse($bookings as $b)
@@ -360,13 +380,20 @@
                                     </div>
                                     @endif
                                 </td>
-                                <td class="py-3 px-2.5 text-right whitespace-nowrap w-[264px]">
+                                <td class="py-3 px-4 text-right whitespace-nowrap w-[196px]">
+                                    @php
+                                        $pendingCash = $b->payments->where('payment_type', 'CASH')->where('payment_status', 'PENDING')->first();
+                                        $hasPaymentAction = ($b->booking_status === 'PENDING' && $pendingCash) || $b->booking_status === 'DP_PAID';
+                                    @endphp
                                     <x-admin.action-group>
-                                        @php
-                                            $pendingCash = $b->payments->where('payment_type', 'CASH')->where('payment_status', 'PENDING')->first();
-                                        @endphp
+                                        <!-- Aksi 1: Lihat Detail -->
+                                        <x-action-button 
+                                            type="view" 
+                                            :data-booking="json_encode($detailData)" 
+                                            onclick="openBookingDetailModal(this)" 
+                                            title="Lihat detail lengkap pemesan" />
 
-                                        <!-- Slot 0: Kasir / Pelunasan -->
+                                        <!-- Aksi 2: Aksi Utama (Kasir / Pelunasan / Driver) -->
                                         @if($b->booking_status === 'PENDING' && $pendingCash)
                                         <form action="{{ route('admin.confirm_cash', $b->id) }}" method="POST" class="inline"
                                               data-confirm-title="Konfirmasi Pembayaran Kasir"
@@ -387,42 +414,17 @@
                                             @csrf
                                             <x-action-button type="settle" as="submit" title="Terima Pelunasan Kasir Loket" />
                                         </form>
-                                        @else
-                                        <span class="w-10 h-10 shrink-0 inline-block" aria-hidden="true"></span>
-                                        @endif
-
-                                        <!-- Slot 1: Tetapkan / Ganti Driver -->
-                                        @if($b->booking_status !== 'CANCELLED')
+                                        @elseif($b->booking_status !== 'CANCELLED')
                                         <x-action-button 
                                             type="assign" 
                                             :data-assign="json_encode($assignData)" 
                                             onclick="openAssignModal(this)" 
                                             title="{{ $assign ? 'Ganti Driver Paguyuban' : 'Atur / Pilih Driver Paguyuban' }}" />
-                                        @else
-                                        <span class="w-10 h-10 shrink-0 inline-block" aria-hidden="true"></span>
                                         @endif
 
-                                        <!-- Slot 2: Reschedule -->
-                                        @if($b->booking_status !== 'CANCELLED')
-                                        <x-action-button 
-                                            type="calendar" 
-                                            :data-reschedule="json_encode($rescheduleData)" 
-                                            onclick="openRescheduleModal(this)" 
-                                            title="Ganti Jadwal / Reschedule" />
-                                        @else
-                                        <span class="w-10 h-10 shrink-0 inline-block" aria-hidden="true"></span>
-                                        @endif
-
-                                        <!-- Slot 3: Detail Informasi Pemesan -->
-                                        <x-action-button 
-                                            type="view" 
-                                            :data-booking="json_encode($detailData)" 
-                                            onclick="openBookingDetailModal(this)" 
-                                            title="Lihat detail lengkap pemesan" />
-
-                                        <!-- Slot 4: Batalkan Booking (destruktif, +8px pemisah) -->
+                                        <!-- Aksi 3: Batalkan Booking -->
                                         @if($b->booking_status !== 'CANCELLED' && $b->booking_status !== 'COMPLETED')
-                                        <form action="{{ route('admin.cancel', $b->id) }}" method="POST" class="inline ml-2"
+                                        <form action="{{ route('admin.cancel', $b->id) }}" method="POST" class="inline"
                                               data-confirm-title="Batalkan Booking"
                                               data-confirm-message="Apakah Anda yakin ingin membatalkan booking <strong class='font-bold text-rose-700 whitespace-nowrap'>#{{ $b->booking_code }}</strong> atas nama <strong class='text-merapiText-primary whitespace-nowrap'>{{ $b->customer_name }}</strong>? Tindakan ini tidak dapat dibatalkan."
                                               data-confirm-type="danger"
@@ -431,8 +433,24 @@
                                             @csrf
                                             <x-action-button type="cancel" as="submit" title="Batalkan booking" />
                                         </form>
-                                        @else
-                                        <span class="w-10 h-10 ml-2 shrink-0 inline-block" aria-hidden="true"></span>
+                                        @endif
+
+                                        <!-- Aksi 4 (3 titik): Aksi Lainnya -->
+                                        @if($b->booking_status !== 'CANCELLED')
+                                        <x-slot:more>
+                                            @if($hasPaymentAction)
+                                            <button type="button" role="menuitem" data-assign='@json($assignData)' onclick="openAssignModal(this)"
+                                                    class="w-full min-h-[40px] flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-merapiText-primary hover:bg-wukirsari-sage transition-colors cursor-pointer">
+                                                <x-icon name="user" class="w-4 h-4 text-emerald-700 shrink-0" />
+                                                <span>{{ $assign ? 'Ganti Driver Paguyuban' : 'Atur / Pilih Driver' }}</span>
+                                            </button>
+                                            @endif
+                                            <button type="button" role="menuitem" data-reschedule='@json($rescheduleData)' onclick="openRescheduleModal(this)"
+                                                    class="w-full min-h-[40px] flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-merapiText-primary hover:bg-wukirsari-sage transition-colors cursor-pointer">
+                                                <x-icon name="calendar" class="w-4 h-4 text-sky-700 shrink-0" />
+                                                <span>Ganti Jadwal / Reschedule</span>
+                                            </button>
+                                        </x-slot:more>
                                         @endif
                                     </x-admin.action-group>
                                 </td>
@@ -810,7 +828,7 @@
                                     <option value="Penyesuaian Operasional Armada Loket">Penyesuaian Operasional Armada Loket</option>
                                     <option value="Lainnya">Alasan Lainnya</option>
                                 </select>
-                                <input type="text" name="admin_note" id="reschedule_admin_note" placeholder="Catatan tambahan (opsional, misal: 'Pindah atas permintaan tamu via WA')" class="w-full px-3.5 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-600 shadow-2xs">
+                                <input type="text" name="admin_note" id="reschedule_admin_note" aria-label="Catatan tambahan penjadwalan ulang" placeholder="Catatan tambahan (opsional, misal: 'Pindah atas permintaan tamu via WA')" class="w-full px-3.5 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-600 shadow-2xs">
                             </div>
                         </div>
 

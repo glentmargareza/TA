@@ -454,7 +454,7 @@
                                 <span class="text-xs font-bold block">Low</span>
                                 <span class="text-xl font-black font-display block mt-0.5">{{ $auditCounts['low'] }}</span>
                             </div>
-                            <div class="p-3 rounded-xl border {{ $auditCounts['informational'] > 0 ? 'bg-indigo-50 border-indigo-200 text-indigo-800' : 'bg-wukirsari-cream border-wukirsari-border text-merapiText-primary' }}">
+                            <div class="p-3 rounded-xl border {{ $auditCounts['informational'] > 0 ? 'bg-slate-100 border-slate-300 text-slate-800' : 'bg-wukirsari-cream border-wukirsari-border text-merapiText-primary' }}">
                                 <span class="text-xs font-bold block">Informational</span>
                                 <span class="text-xl font-black font-display block mt-0.5">{{ $auditCounts['informational'] }}</span>
                             </div>
@@ -524,67 +524,63 @@
                     </div>
 
                     <!-- Daftar Paket Terdampak -->
-                    <div class="overflow-x-auto">
-                        @php $auditPackages = $auditReport['packages'] ?? []; @endphp
-                        <table class="w-full text-left text-xs min-w-[640px]">
-                            <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border select-none">
-                                <tr>
-                                    <th class="py-3 px-4 sm:px-6">Ekosistem</th>
-                                    <th class="py-3 px-4">Nama Paket</th>
-                                    <th class="py-3 px-4">Severity</th>
-                                    <th class="py-3 px-4">Kerentanan / Advisory</th>
-                                    <th class="py-3 px-4 sm:px-6">Versi / CVE</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
-                                @forelse($auditPackages as $pkg)
-                                <tr class="hover:bg-wukirsari-cream/70 transition-colors">
-                                    <td class="py-3 px-4 sm:px-6 font-bold text-merapiText-primary whitespace-nowrap">{{ $pkg['ecosystem'] ?? '-' }}</td>
-                                    <td class="py-3 px-4 font-display font-bold text-merapiText-primary">{{ $pkg['package'] ?? '-' }}</td>
-                                    <td class="py-3 px-4 whitespace-nowrap">
-                                        @php
-                                            $sev = $pkg['severity'] ?? 'informational';
-                                            $sevBadge = match ($sev) {
-                                                'critical', 'high' => 'CANCELLED',
-                                                'moderate' => 'PENDING',
-                                                'low' => 'DP_PAID',
-                                                default => 'INACTIVE',
-                                            };
-                                        @endphp
-                                        <x-badge :status="$sevBadge" :label="ucfirst($sev)" :dot="true" />
-                                    </td>
-                                    <td class="py-3 px-4">
-                                        <span class="font-semibold text-merapiText-primary block">{{ $pkg['title'] ?? '-' }}</span>
-                                        @if(!empty($pkg['link']))
-                                            <a href="{{ $pkg['link'] }}" target="_blank" rel="noopener noreferrer" class="text-xs text-emerald-700 hover:underline font-display break-all">
-                                                {{ $pkg['link'] }}
-                                            </a>
-                                        @endif
-                                    </td>
-                                    <td class="py-3 px-4 sm:px-6 font-display text-xs text-merapiText-secondary">
-                                        <span class="block">{{ $pkg['affected_versions'] ?? '-' }}</span>
-                                        @if(!empty($pkg['cve']) && $pkg['cve'] !== '-')
-                                            <span class="text-merapiText-muted block">{{ $pkg['cve'] }}</span>
-                                        @endif
-                                    </td>
-                                </tr>
-                                @empty
-                                <tr>
-                                    <td colspan="5" class="py-8 px-4 text-center">
-                                        @if($auditUiState === 'unavailable')
-                                            <p class="text-xs font-bold text-merapiText-secondary">Data paket belum tersedia karena perintah audit belum tersedia di server ini.</p>
-                                        @elseif($auditUiState === 'failed')
-                                            <p class="text-xs font-bold text-amber-700">Data paket belum tersedia karena pemeriksaan audit gagal dijalankan.</p>
-                                        @else
-                                            <p class="text-sm font-bold text-emerald-800">Tidak Ada Paket Terdampak Kerentanan (0 Kerentanan)</p>
-                                            <p class="text-xs text-merapiText-secondary mt-1">Berdasarkan hasil langsung dari <code class="font-display font-semibold">composer audit</code> dan <code class="font-display font-semibold">npm.cmd audit</code> pada pemeriksaan terakhir.</p>
-                                        @endif
-                                    </td>
-                                </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
+                    @php $auditPackages = $auditReport['packages'] ?? []; @endphp
+                    <x-admin.table class="!rounded-none !border-0 !shadow-none" table-class="w-full text-left text-xs min-w-[640px] tabular-nums">
+                        <x-slot:head>
+                            <tr>
+                                <th class="py-3 px-4">Ekosistem</th>
+                                <th class="py-3 px-4">Nama Paket</th>
+                                <th class="py-3 px-4">Severity</th>
+                                <th class="py-3 px-4">Kerentanan / Advisory</th>
+                                <th class="py-3 px-4">Versi / CVE</th>
+                            </tr>
+                        </x-slot:head>
+                        @forelse($auditPackages as $pkg)
+                        <tr class="hover:bg-wukirsari-cream/70 transition-colors">
+                            <td class="py-3 px-4 font-bold text-merapiText-primary whitespace-nowrap">{{ $pkg['ecosystem'] ?? '-' }}</td>
+                            <td class="py-3 px-4 font-display font-bold text-merapiText-primary">{{ $pkg['package'] ?? '-' }}</td>
+                            <td class="py-3 px-4 whitespace-nowrap">
+                                @php
+                                    $sev = $pkg['severity'] ?? 'informational';
+                                    $sevBadge = match ($sev) {
+                                        'critical', 'high' => 'CANCELLED',
+                                        'moderate' => 'PENDING',
+                                        'low' => 'DP_PAID',
+                                        default => 'INACTIVE',
+                                    };
+                                @endphp
+                                <x-badge :status="$sevBadge" :label="ucfirst($sev)" :dot="true" />
+                            </td>
+                            <td class="py-3 px-4">
+                                <span class="font-semibold text-merapiText-primary block">{{ $pkg['title'] ?? '-' }}</span>
+                                @if(!empty($pkg['link']))
+                                    <a href="{{ $pkg['link'] }}" target="_blank" rel="noopener noreferrer" class="text-xs text-emerald-700 hover:underline font-display break-all">
+                                        {{ $pkg['link'] }}
+                                    </a>
+                                @endif
+                            </td>
+                            <td class="py-3 px-4 font-display text-xs text-merapiText-secondary">
+                                <span class="block">{{ $pkg['affected_versions'] ?? '-' }}</span>
+                                @if(!empty($pkg['cve']) && $pkg['cve'] !== '-')
+                                    <span class="text-merapiText-muted block">{{ $pkg['cve'] }}</span>
+                                @endif
+                            </td>
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="5" class="py-8 px-4 text-center">
+                                @if($auditUiState === 'unavailable')
+                                    <p class="text-xs font-bold text-merapiText-secondary">Data paket belum tersedia karena perintah audit belum tersedia di server ini.</p>
+                                @elseif($auditUiState === 'failed')
+                                    <p class="text-xs font-bold text-amber-700">Data paket belum tersedia karena pemeriksaan audit gagal dijalankan.</p>
+                                @else
+                                    <p class="text-sm font-bold text-emerald-800">Tidak ada paket terdampak kerentanan (0 kerentanan)</p>
+                                    <p class="text-xs text-merapiText-secondary mt-1">Berdasarkan hasil langsung dari <code class="font-display font-semibold">composer audit</code> dan <code class="font-display font-semibold">npm.cmd audit</code> pada pemeriksaan terakhir.</p>
+                                @endif
+                            </td>
+                        </tr>
+                        @endforelse
+                    </x-admin.table>
                 @endif
             </div>
         </div>
@@ -670,46 +666,42 @@
                 @endif
 
                 <!-- Tabel Header HTTP Aktual -->
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs min-w-[640px]">
-                        <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border select-none">
-                            <tr>
-                                <th class="py-3 px-4 sm:px-6">Nama Header</th>
-                                <th class="py-3 px-4">Status</th>
-                                <th class="py-3 px-4">Nilai Aktual pada Respons HTTP</th>
-                                <th class="py-3 px-4 sm:px-6">Keterangan</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
-                            @foreach(($headersReport['headers'] ?? []) as $header)
-                            <tr class="hover:bg-wukirsari-cream/70 transition-colors">
-                                <td class="py-3.5 px-4 sm:px-6 font-display font-bold text-merapiText-primary whitespace-nowrap">
-                                    {{ $header['name'] }}
-                                </td>
-                                <td class="py-3.5 px-4 whitespace-nowrap">
-                                    @if($header['is_active'])
-                                        <x-badge status="ACTIVE" :label="$header['status_label']" :dot="true" />
-                                    @elseif(($header['status_label'] ?? '') === 'Gagal Diperiksa')
-                                        <x-badge status="CANCELLED" label="Gagal Diperiksa" :dot="true" />
-                                    @else
-                                        <x-badge status="INACTIVE" :label="$header['status_label']" :dot="true" />
-                                    @endif
-                                </td>
-                                <td class="py-3.5 px-4 font-display text-xs">
-                                    @if($header['is_active'])
-                                        <code class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200/70 break-all">{{ $header['value'] }}</code>
-                                    @else
-                                        <span class="text-merapiText-muted italic">Tidak terpasang pada respons HTTP</span>
-                                    @endif
-                                </td>
-                                <td class="py-3.5 px-4 sm:px-6 text-merapiText-secondary">
-                                    {{ $header['description'] }}
-                                </td>
-                            </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
+                <x-admin.table class="!rounded-none !border-0 !shadow-none" table-class="w-full text-left text-xs min-w-[640px] tabular-nums">
+                    <x-slot:head>
+                        <tr>
+                            <th class="py-3 px-4">Nama Header</th>
+                            <th class="py-3 px-4">Status</th>
+                            <th class="py-3 px-4">Nilai Aktual pada Respons HTTP</th>
+                            <th class="py-3 px-4">Keterangan</th>
+                        </tr>
+                    </x-slot:head>
+                    @foreach(($headersReport['headers'] ?? []) as $header)
+                    <tr class="hover:bg-wukirsari-cream/70 transition-colors">
+                        <td class="py-3.5 px-4 font-display font-bold text-merapiText-primary whitespace-nowrap">
+                            {{ $header['name'] }}
+                        </td>
+                        <td class="py-3.5 px-4 whitespace-nowrap">
+                            @if($header['is_active'])
+                                <x-badge status="ACTIVE" :label="$header['status_label']" :dot="true" />
+                            @elseif(($header['status_label'] ?? '') === 'Gagal Diperiksa')
+                                <x-badge status="CANCELLED" label="Gagal Diperiksa" :dot="true" />
+                            @else
+                                <x-badge status="INACTIVE" :label="$header['status_label']" :dot="true" />
+                            @endif
+                        </td>
+                        <td class="py-3.5 px-4 font-display text-xs">
+                            @if($header['is_active'])
+                                <code class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200/70 break-all">{{ $header['value'] }}</code>
+                            @else
+                                <span class="text-merapiText-muted italic">Tidak terpasang pada respons HTTP</span>
+                            @endif
+                        </td>
+                        <td class="py-3.5 px-4 text-merapiText-secondary">
+                            {{ $header['description'] }}
+                        </td>
+                    </tr>
+                    @endforeach
+                </x-admin.table>
             </div>
         </div>
 

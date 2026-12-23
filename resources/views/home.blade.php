@@ -50,7 +50,7 @@
 
                 <!-- Main Headline: Responsive & Fluid with Fresh Mountain Emerald Nature Gradient -->
                 <h1 class="text-[25px] sm:text-4xl lg:text-[52px] font-extrabold text-white font-display leading-[1.22] sm:leading-[1.12] tracking-tight drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]">
-                    Jelajahi Keindahan <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-emerald-100 to-white">Alam Merapi</span> Bersama Jeep Wukirsari
+                    Jelajahi Keindahan Alam Merapi Bersama Jeep Wukirsari
                 </h1>
 
                 <div class="max-w-xl">
@@ -657,7 +657,7 @@
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <!-- Unified Wide Banner Card -->
-            <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-emerald-950/20 border border-emerald-900/10">
+            <div class="relative rounded-3xl overflow-hidden shadow-xl border border-emerald-900/10">
                 
                 <!-- Background Image & Atmospheric Fog Mountain Layers -->
                 <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
@@ -665,7 +665,7 @@
                     <div class="absolute inset-0 bg-gradient-to-r from-[#0F291B] via-[#18422A] to-[#4F7860]"></div>
                     
                     <!-- Real Mountain Landscape Image blended on the right -->
-                    <img src="{{ asset('img/sunrise_trip.jpeg') }}" alt="Merapi Mountain Scenic View" class="absolute right-0 top-0 w-full lg:w-3/4 h-full object-cover object-right opacity-45 mix-blend-luminosity filter brightness-115 contrast-110" style="mask-image: linear-gradient(to right, transparent 0%, transparent 15%, black 65%); -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 15%, black 65%);">
+                    <img src="{{ asset('img/sunrise_trip.jpeg') }}" width="1200" height="720" loading="lazy" alt="Merapi Mountain Scenic View" class="absolute right-0 top-0 w-full lg:w-3/4 h-full object-cover object-right opacity-45 mix-blend-luminosity filter brightness-115 contrast-110" style="mask-image: linear-gradient(to right, transparent 0%, transparent 15%, black 65%); -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 15%, black 65%);">
                     
                     <!-- Atmospheric Fog & Misty Gradient Overlays -->
                     <div class="absolute inset-0 bg-gradient-to-r from-[#0F291B] via-[#18422A]/90 to-transparent"></div>

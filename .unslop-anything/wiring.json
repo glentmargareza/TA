@@ -1,0 +1,2714 @@
+{
+  "version": 1,
+  "targets": [
+    "resources/views/components/icon.blade.php",
+    "resources/views/components/toast.blade.php",
+    "resources/views/components/alert.blade.php",
+    "resources/views/components/action-button.blade.php",
+    "resources/views/components/stat-card.blade.php",
+    "resources/views/components/stepper.blade.php",
+    "resources/views/components/admin/header.blade.php",
+    "resources/views/components/admin/filter-card.blade.php",
+    "resources/views/layouts/admin.blade.php",
+    "resources/views/admin/partials/sidebar.blade.php",
+    "resources/views/admin/partials/confirm-modal.blade.php",
+    "resources/views/admin/notifications.blade.php",
+    "resources/views/admin/settings.blade.php",
+    "resources/views/booking/payment.blade.php",
+    "resources/views/admin/packages.blade.php",
+    "resources/views/admin/armada.blade.php",
+    "resources/views/admin/expenses.blade.php",
+    "resources/views/admin/schedules.blade.php",
+    "resources/views/admin/scanner.blade.php"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "resources/views/components/icon.blade.php",
+      "file": "resources/views/components/icon.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "resources/views/components/toast.blade.php",
+      "file": "resources/views/components/toast.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onclick dismissToast",
+      "line": 65,
+      "file": "resources/views/components/toast.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick dismissToast",
+      "line": 101,
+      "file": "resources/views/components/toast.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick dismissToast",
+      "line": 213,
+      "file": "resources/views/components/toast.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "global-toast-container",
+      "line": 6,
+      "file": "resources/views/components/toast.blade.php"
+    },
+    {
+      "kind": "file",
+      "value": "resources/views/components/alert.blade.php",
+      "file": "resources/views/components/alert.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onclick this.closest",
+      "line": 40,
+      "file": "resources/views/components/alert.blade.php"
+    },
+    {
+      "kind": "file",
+      "value": "resources/views/components/action-button.blade.php",
+      "file": "resources/views/components/action-button.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "resources/views/components/stat-card.blade.php",
+      "file": "resources/views/components/stat-card.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "resources/views/components/stepper.blade.php",
+      "file": "resources/views/components/stepper.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "resources/views/components/admin/header.blade.php",
+      "file": "resources/views/components/admin/header.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "resources/views/components/admin/filter-card.blade.php",
+      "file": "resources/views/components/admin/filter-card.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "resources/views/layouts/admin.blade.php",
+      "file": "resources/views/layouts/admin.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#main-content",
+      "line": 15,
+      "file": "resources/views/layouts/admin.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "print-area",
+      "line": 20,
+      "file": "resources/views/layouts/admin.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "main-content",
+      "line": 21,
+      "file": "resources/views/layouts/admin.blade.php"
+    },
+    {
+      "kind": "file",
+      "value": "resources/views/admin/partials/sidebar.blade.php",
+      "file": "resources/views/admin/partials/sidebar.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "adminMenuOpen",
+      "line": 4,
+      "file": "resources/views/admin/partials/sidebar.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "adminSidebarOverlay",
+      "line": 32,
+      "file": "resources/views/admin/partials/sidebar.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "adminSidebar",
+      "line": 36,
+      "file": "resources/views/admin/partials/sidebar.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "adminMenuClose",
+      "line": 43,
+      "file": "resources/views/admin/partials/sidebar.blade.php"
+    },
+    {
+      "kind": "file",
+      "value": "resources/views/admin/partials/confirm-modal.blade.php",
+      "file": "resources/views/admin/partials/confirm-modal.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeConfirmModal",
+      "line": 4,
+      "file": "resources/views/admin/partials/confirm-modal.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeConfirmModal",
+      "line": 47,
+      "file": "resources/views/admin/partials/confirm-modal.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "globalCustomConfirmModal",
+      "line": 1,
+      "file": "resources/views/admin/partials/confirm-modal.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "globalCustomConfirmCard",
+      "line": 2,
+      "file": "resources/views/admin/partials/confirm-modal.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "confirmIconWrapper",
+      "line": 8,
+      "file": "resources/views/admin/partials/confirm-modal.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "confirmIconSuccess",
+      "line": 10,
+      "file": "resources/views/admin/partials/confirm-modal.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "confirmIconDanger",
+      "line": 16,
+      "file": "resources/views/admin/partials/confirm-modal.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "confirmIconWarning",
+      "line": 22,
+      "file": "resources/views/admin/partials/confirm-modal.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "confirmIconInfo",
+      "line": 28,
+      "file": "resources/views/admin/partials/confirm-modal.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "confirmModalTitle",
+      "line": 36,
+      "file": "resources/views/admin/partials/confirm-modal.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "confirmModalMessage",
+      "line": 41,
+      "file": "resources/views/admin/partials/confirm-modal.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "btnConfirmCancel",
+      "line": 47,
+      "file": "resources/views/admin/partials/confirm-modal.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "btnConfirmSubmit",
+      "line": 50,
+      "file": "resources/views/admin/partials/confirm-modal.blade.php"
+    },
+    {
+      "kind": "file",
+      "value": "resources/views/admin/notifications.blade.php",
+      "file": "resources/views/admin/notifications.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onclick event.stopPropagation",
+      "line": 166,
+      "file": "resources/views/admin/notifications.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick handleNotificationRowClick",
+      "line": 181,
+      "file": "resources/views/admin/notifications.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onkeydown event.preventDefault",
+      "line": 183,
+      "file": "resources/views/admin/notifications.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick markSingleNotificationRead",
+      "line": 214,
+      "file": "resources/views/admin/notifications.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "markAllReadForm",
+      "line": 10,
+      "file": "resources/views/admin/notifications.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "markAllReadCount",
+      "line": 14,
+      "file": "resources/views/admin/notifications.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "notificationTabsNav",
+      "line": 67,
+      "file": "resources/views/admin/notifications.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "tabScrollLeftWrap",
+      "line": 92,
+      "file": "resources/views/admin/notifications.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "tabScrollLeftBtn",
+      "line": 94,
+      "file": "resources/views/admin/notifications.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "tabScrollRightWrap",
+      "line": 104,
+      "file": "resources/views/admin/notifications.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "tabScrollRightBtn",
+      "line": 106,
+      "file": "resources/views/admin/notifications.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "notificationListContainer",
+      "line": 117,
+      "file": "resources/views/admin/notifications.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "notificationPagination",
+      "line": 267,
+      "file": "resources/views/admin/notifications.blade.php"
+    },
+    {
+      "kind": "file",
+      "value": "resources/views/admin/settings.blade.php",
+      "file": "resources/views/admin/settings.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "field",
+      "value": "name",
+      "line": 94,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "email",
+      "line": 106,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "phone",
+      "line": 110,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "name",
+      "line": 141,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "email",
+      "line": 142,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "current_password",
+      "line": 148,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "new_password",
+      "line": 160,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "new_password_confirmation",
+      "line": 170,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "name",
+      "line": 232,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "cs_phone",
+      "line": 238,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "operational_hours",
+      "line": 242,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "basecamp_address",
+      "line": 248,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "google_maps_url",
+      "line": 253,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "hero_headline",
+      "line": 259,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "hero_badge",
+      "line": 263,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "hero_background_file",
+      "line": 323,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "hero_background",
+      "line": 335,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "reset_hero_background",
+      "line": 341,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "gallery_title",
+      "line": 433,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "gallery_subtitle",
+      "line": 437,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "max_pax_per_jeep",
+      "line": 533,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "dp_percentage",
+      "line": 539,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "checkin_lead_minutes",
+      "line": 548,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "cancellation_terms",
+      "line": 556,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "payment_channel",
+      "line": 596,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "qris_info",
+      "line": 601,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "bank_account_info",
+      "line": 606,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "is_notification_form",
+      "line": 656,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "notify_booking_new",
+      "line": 672,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "notify_payment_success",
+      "line": 686,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "notify_cancellation",
+      "line": 700,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "notify_wa",
+      "line": 714,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick switchSettingsTab",
+      "line": 20,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick switchSettingsTab",
+      "line": 27,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick switchSettingsTab",
+      "line": 34,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick switchSettingsTab",
+      "line": 41,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick switchSettingsTab",
+      "line": 48,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick toggleSettingsPassword",
+      "line": 149,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick toggleSettingsPassword",
+      "line": 161,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick toggleSettingsPassword",
+      "line": 171,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onchange previewHeroBgFile",
+      "line": 323,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick cancelHeroBgFile",
+      "line": 325,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "oninput previewHeroBgUrl",
+      "line": 335,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onchange toggleResetDefaultBg",
+      "line": 341,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onchange previewExtraSlideFile",
+      "line": 386,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "oninput previewExtraSlideUrl",
+      "line": 393,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onerror this.classList.add",
+      "line": 460,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onchange previewGalleryFile",
+      "line": 468,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onchange toggleResetGallery",
+      "line": 480,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "tab-btn-akun",
+      "line": 20,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "tab-btn-usaha",
+      "line": 27,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "tab-btn-beranda",
+      "line": 34,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "tab-btn-operasional",
+      "line": 41,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "tab-btn-pembayaran",
+      "line": 48,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "tab-content-akun",
+      "line": 57,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "admin_profile_name",
+      "line": 94,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "admin_username_readonly",
+      "line": 98,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "admin_profile_email",
+      "line": 106,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "admin_profile_phone",
+      "line": 110,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "tab-content-usaha",
+      "line": 212,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "basecamp_name",
+      "line": 232,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "basecamp_cs_phone",
+      "line": 238,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "basecamp_operational_hours",
+      "line": 242,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "basecamp_address",
+      "line": 248,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "tab-content-beranda",
+      "line": 278,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "preview_hero_bg",
+      "line": 304,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "input_hero_bg_file",
+      "line": 323,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "btn_reset_bg_file",
+      "line": 325,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "label_hero_bg_filename",
+      "line": 329,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "input_hero_bg_url",
+      "line": 335,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "input_gallery_title",
+      "line": 433,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "input_gallery_subtitle",
+      "line": 437,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "tab-content-operasional",
+      "line": 501,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "basecamp_dp_percentage",
+      "line": 539,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "basecamp_checkin_lead",
+      "line": 548,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "basecamp_cancellation_terms",
+      "line": 556,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "tab-content-pembayaran",
+      "line": 570,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "basecamp_payment_channel",
+      "line": 596,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "basecamp_qris_info",
+      "line": 601,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "basecamp_bank_info",
+      "line": 606,
+      "file": "resources/views/admin/settings.blade.php"
+    },
+    {
+      "kind": "file",
+      "value": "resources/views/booking/payment.blade.php",
+      "file": "resources/views/booking/payment.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onclick switchTab",
+      "line": 140,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick switchTab",
+      "line": 156,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick switchTab",
+      "line": 172,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick togglePaymentStepsAccordion",
+      "line": 199,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick generateBriVa",
+      "line": 258,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick copyToClipboard",
+      "line": 280,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick copyToClipboard",
+      "line": 300,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick chooseOtherPaymentMethod",
+      "line": 327,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick toggleBriAccordion",
+      "line": 341,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick toggleBriAccordion",
+      "line": 366,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick toggleBriAccordion",
+      "line": 391,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick toggleBriAccordion",
+      "line": 415,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick switchTab",
+      "line": 461,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick switchTab",
+      "line": 465,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onerror this.onerror",
+      "line": 540,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick chooseOtherPaymentMethod",
+      "line": 884,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "paymentMethodGroup",
+      "line": 138,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "tabBtnBri",
+      "line": 140,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "tabBtnDana",
+      "line": 156,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "tabBtnCash",
+      "line": 172,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "paymentStepsPanel",
+      "line": 190,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "btnTogglePaymentSteps",
+      "line": 198,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "chevronPaymentSteps",
+      "line": 208,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "paymentStepsBody",
+      "line": 213,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "paymentStepsList",
+      "line": 214,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "panelBri",
+      "line": 241,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "boxGenerateBri",
+      "line": 251,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "paymentErrorAlert",
+      "line": 252,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "paymentErrorMessage",
+      "line": 254,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "btnGenerateBriVa",
+      "line": 257,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "btnGenerateBriText",
+      "line": 263,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "boxActiveBriVa",
+      "line": 268,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "briVaDisplay",
+      "line": 274,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "btnCopyBriVa",
+      "line": 277,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "btnCopyBriVaText",
+      "line": 285,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "briGrossDisplay",
+      "line": 294,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "btnCopyBriAmt",
+      "line": 297,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "btnCopyBriAmtText",
+      "line": 302,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "briGrossSubnote",
+      "line": 305,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "briCountdownTimer",
+      "line": 311,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "briExpiredBox",
+      "line": 319,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "btnChooseOtherMethod",
+      "line": 327,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "briInstructionsWrapper",
+      "line": 335,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "briInstructions",
+      "line": 337,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "chevron-brimo",
+      "line": 349,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "acc-brimo",
+      "line": 353,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "chevron-atm",
+      "line": 374,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "acc-atm",
+      "line": 378,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "chevron-ibank",
+      "line": 399,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "acc-ibank",
+      "line": 403,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "chevron-other",
+      "line": 423,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "acc-other",
+      "line": 427,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "panelDana",
+      "line": 445,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "panelCash",
+      "line": 472,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "summaryAdminFeeRow",
+      "line": 606,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "summaryAdminMethodBadge",
+      "line": 609,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "summaryAdminFeeVal",
+      "line": 611,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "summaryTotalFinalVal",
+      "line": 617,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "btnChooseOtherMethod",
+      "line": 884,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "paymentErrorAlert",
+      "line": 1005,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "paymentErrorMessage",
+      "line": 1010,
+      "file": "resources/views/booking/payment.blade.php"
+    },
+    {
+      "kind": "file",
+      "value": "resources/views/admin/packages.blade.php",
+      "file": "resources/views/admin/packages.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#",
+      "line": 456,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "name",
+      "line": 293,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "category_badge",
+      "line": 297,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "price_per_jeep",
+      "line": 304,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "duration_minutes",
+      "line": 308,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "duration_text",
+      "line": 312,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "cover_image_file",
+      "line": 333,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "cover_image",
+      "line": 344,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "routes_raw",
+      "line": 351,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "description",
+      "line": 356,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "name",
+      "line": 396,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "category_badge",
+      "line": 400,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "price_per_jeep",
+      "line": 407,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "duration_minutes",
+      "line": 411,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "duration_text",
+      "line": 415,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "cover_image_file",
+      "line": 436,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "cover_image",
+      "line": 447,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "routes_raw",
+      "line": 466,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "description",
+      "line": 471,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openCreatePackageModal",
+      "line": 6,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick handleEditPackageClick",
+      "line": 96,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick handleEditPackageClick",
+      "line": 164,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeCreatePackageModal",
+      "line": 283,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onchange previewCreateCover",
+      "line": 333,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick resetCreateCoverFile",
+      "line": 334,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "oninput previewCreateCoverUrl",
+      "line": 344,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeCreatePackageModal",
+      "line": 360,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeEditPackageModal",
+      "line": 385,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onchange previewEditCover",
+      "line": 436,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick resetEditCoverFile",
+      "line": 437,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "oninput previewEditCoverUrl",
+      "line": 447,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeEditPackageModal",
+      "line": 475,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalCreatePackage",
+      "line": 271,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalCreatePackageCard",
+      "line": 272,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "create_cover_preview",
+      "line": 321,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "create_cover_empty",
+      "line": 322,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "create_cover_file_input",
+      "line": 333,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "create_reset_file_btn",
+      "line": 334,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "create_file_name_display",
+      "line": 338,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "create_cover_image",
+      "line": 344,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalEditPackage",
+      "line": 373,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalEditPackageCard",
+      "line": 374,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "editPackageForm",
+      "line": 390,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_name",
+      "line": 396,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_category_badge",
+      "line": 400,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_price_per_jeep",
+      "line": 407,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_duration_minutes",
+      "line": 411,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_duration_text",
+      "line": 415,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_cover_preview",
+      "line": 424,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_cover_empty",
+      "line": 425,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_cover_file_input",
+      "line": 436,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_reset_file_btn",
+      "line": 437,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_file_name_display",
+      "line": 441,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_cover_image",
+      "line": 447,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_view_package_detail_link",
+      "line": 456,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_routes_raw",
+      "line": 466,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_description",
+      "line": 471,
+      "file": "resources/views/admin/packages.blade.php"
+    },
+    {
+      "kind": "file",
+      "value": "resources/views/admin/armada.blade.php",
+      "file": "resources/views/admin/armada.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "field",
+      "value": "plate_number",
+      "line": 226,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "driver_name",
+      "line": 235,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "driver_phone",
+      "line": 244,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "model_name",
+      "line": 252,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "status",
+      "line": 261,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openAddJeepModal",
+      "line": 6,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick toggleDriverMenu",
+      "line": 93,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick toggleDriverMenu",
+      "line": 161,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeAddJeepModal",
+      "line": 214,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "oninput syncJeepName",
+      "line": 226,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "oninput syncJeepName",
+      "line": 235,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeAddJeepModal",
+      "line": 270,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "quotaSub",
+      "line": 27,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "quotaPrev",
+      "line": 30,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "quotaDate",
+      "line": 33,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "quotaNext",
+      "line": 34,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "quotaToday",
+      "line": 37,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "quotaGrid",
+      "line": 40,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalAddJeep",
+      "line": 199,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalAddJeepCard",
+      "line": 200,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "jeep_plate_number",
+      "line": 226,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "jeep_driver_name",
+      "line": 235,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "jeep_driver_phone",
+      "line": 244,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "jeep_model_name",
+      "line": 252,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "jeep_status",
+      "line": 261,
+      "file": "resources/views/admin/armada.blade.php"
+    },
+    {
+      "kind": "file",
+      "value": "resources/views/admin/expenses.blade.php",
+      "file": "resources/views/admin/expenses.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#",
+      "line": 593,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "search",
+      "line": 72,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "category",
+      "line": 80,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "period",
+      "line": 91,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "start_date",
+      "line": 104,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "end_date",
+      "line": 108,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "sort_by",
+      "line": 112,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "sort_order",
+      "line": 121,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "name",
+      "line": 427,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "category",
+      "line": 436,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "date",
+      "line": 449,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "amount",
+      "line": 461,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "description",
+      "line": 471,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "receipt_file",
+      "line": 479,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "name",
+      "line": 528,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "category",
+      "line": 537,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "date",
+      "line": 549,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "amount",
+      "line": 561,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "description",
+      "line": 570,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "remove_receipt",
+      "line": 581,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "receipt_file",
+      "line": 598,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openCreateExpenseModal",
+      "line": 13,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onchange toggleCustomDates",
+      "line": 91,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openDetailExpenseModal",
+      "line": 187,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openEditExpenseModal",
+      "line": 188,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openLightbox",
+      "line": 301,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openDetailExpenseModal",
+      "line": 328,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openEditExpenseModal",
+      "line": 349,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openCreateExpenseModal",
+      "line": 380,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeCreateExpenseModal",
+      "line": 413,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "oninput handleCurrencyInput",
+      "line": 460,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeCreateExpenseModal",
+      "line": 485,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeEditExpenseModal",
+      "line": 513,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "oninput handleCurrencyInput",
+      "line": 560,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeEditExpenseModal",
+      "line": 605,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeDetailExpenseModal",
+      "line": 633,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeDetailExpenseModal",
+      "line": 687,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeLightbox",
+      "line": 696,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openLightbox",
+      "line": 890,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "periodSelect",
+      "line": 91,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "customDateRow",
+      "line": 101,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalCreateExpense",
+      "line": 400,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalCreateExpenseCard",
+      "line": 401,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "create_name",
+      "line": 427,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "create_category",
+      "line": 436,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "create_date",
+      "line": 449,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "create_amount_display",
+      "line": 460,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "create_amount",
+      "line": 461,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "create_description",
+      "line": 471,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "create_receipt_file",
+      "line": 479,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalEditExpense",
+      "line": 497,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalEditExpenseCard",
+      "line": 498,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_badge_number",
+      "line": 508,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "formEditExpense",
+      "line": 519,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_name",
+      "line": 528,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_category",
+      "line": 537,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_date",
+      "line": 549,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_amount_display",
+      "line": 560,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_amount",
+      "line": 561,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_description",
+      "line": 570,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_existing_receipt_box",
+      "line": 579,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_remove_receipt_cb",
+      "line": 581,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_receipt_preview_link",
+      "line": 588,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_receipt_filename",
+      "line": 591,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_receipt_view_btn",
+      "line": 593,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_receipt_file",
+      "line": 598,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalDetailExpense",
+      "line": 617,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalDetailExpenseCard",
+      "line": 618,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "detail_expense_number",
+      "line": 628,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "detail_amount",
+      "line": 644,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "detail_category",
+      "line": 645,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "detail_name",
+      "line": 651,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "detail_date",
+      "line": 656,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "detail_recorded_by",
+      "line": 661,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "detail_created_at",
+      "line": 666,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "detail_description",
+      "line": 671,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "detail_receipt_container",
+      "line": 677,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalReceiptLightbox",
+      "line": 694,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "lightboxImage",
+      "line": 700,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "lightboxCaption",
+      "line": 701,
+      "file": "resources/views/admin/expenses.blade.php"
+    },
+    {
+      "kind": "file",
+      "value": "resources/views/admin/schedules.blade.php",
+      "file": "resources/views/admin/schedules.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "field",
+      "value": "slot_label",
+      "line": 220,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "start_time",
+      "line": 226,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "end_time",
+      "line": 230,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "max_jeeps",
+      "line": 236,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "slot_label",
+      "line": 276,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "start_time",
+      "line": 282,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "end_time",
+      "line": 286,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "max_jeeps",
+      "line": 292,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openCreateScheduleModal",
+      "line": 6,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick handleEditScheduleClick",
+      "line": 78,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick handleEditScheduleClick",
+      "line": 131,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeCreateScheduleModal",
+      "line": 211,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeCreateScheduleModal",
+      "line": 241,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeEditScheduleModal",
+      "line": 266,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeEditScheduleModal",
+      "line": 296,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalCreateSchedule",
+      "line": 199,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalCreateScheduleCard",
+      "line": 200,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalEditSchedule",
+      "line": 254,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalEditScheduleCard",
+      "line": 255,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "editScheduleForm",
+      "line": 271,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_slot_label",
+      "line": 276,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_start_time",
+      "line": 282,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_end_time",
+      "line": 286,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "edit_max_jeeps",
+      "line": 292,
+      "file": "resources/views/admin/schedules.blade.php"
+    },
+    {
+      "kind": "file",
+      "value": "resources/views/admin/scanner.blade.php",
+      "file": "resources/views/admin/scanner.blade.php",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#",
+      "line": 424,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "link",
+      "value": "#",
+      "line": 538,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "payment_method",
+      "line": 478,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "field",
+      "value": "payment_method",
+      "line": 489,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeToast",
+      "line": 87,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick startScanner",
+      "line": 151,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick startScanner",
+      "line": 166,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick stopScanner",
+      "line": 183,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onsubmit handleManualLookup",
+      "line": 206,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick pasteFromClipboard",
+      "line": 221,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeModal",
+      "line": 390,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeModal",
+      "line": 403,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onchange togglePaymentMethod",
+      "line": 478,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onchange togglePaymentMethod",
+      "line": 489,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeModal",
+      "line": 533,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick submitSettlement",
+      "line": 546,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "statusToast",
+      "line": 80,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "toastIcon",
+      "line": 82,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "toastTitle",
+      "line": 84,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "toastMessage",
+      "line": 85,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "scannerIndicator",
+      "line": 111,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "reader",
+      "line": 122,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "scannerOverlay",
+      "line": 125,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "cameraIdlePlaceholder",
+      "line": 143,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "btnStartScan",
+      "line": 151,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "cameraErrorPlaceholder",
+      "line": 158,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "cameraErrorMessage",
+      "line": 163,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "cameraSelect",
+      "line": 177,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "btnStopScan",
+      "line": 183,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "formManualLookup",
+      "line": 206,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "manualInputCode",
+      "line": 214,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "btnManualSubmit",
+      "line": 233,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "settlementsTableBody",
+      "line": 331,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "emptySettlementsRow",
+      "line": 375,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "bookingModal",
+      "line": 389,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalStatusBadge",
+      "line": 399,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalBookingCode",
+      "line": 401,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalTripDate",
+      "line": 415,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalCustomerName",
+      "line": 420,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalCustomerPhoneLink",
+      "line": 424,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalCustomerPhone",
+      "line": 425,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalPackageName",
+      "line": 432,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalTimeSlot",
+      "line": 436,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalPax",
+      "line": 440,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalJeepCount",
+      "line": 440,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalArrivalType",
+      "line": 441,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalTotalAmount",
+      "line": 453,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalPaidAmount",
+      "line": 457,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "remainingBox",
+      "line": 462,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "modalRemainingAmount",
+      "line": 468,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "settlementActionSection",
+      "line": 474,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "labelMethodCash",
+      "line": 477,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "indicatorCash",
+      "line": 481,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "labelMethodTransfer",
+      "line": 488,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "indicatorTransfer",
+      "line": 492,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "confirmAmountText",
+      "line": 505,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "alreadyPaidSection",
+      "line": 511,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "settleInfoDetails",
+      "line": 517,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "warningNoticeSection",
+      "line": 521,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "warningNoticeTitle",
+      "line": 525,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "warningNoticeMessage",
+      "line": 526,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "btnViewETicket",
+      "line": 538,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "btnConfirmSettle",
+      "line": 545,
+      "file": "resources/views/admin/scanner.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "btnConfirmText",
+      "line": 550,
+      "file": "resources/views/admin/scanner.blade.php"
+    }
+  ]
+}

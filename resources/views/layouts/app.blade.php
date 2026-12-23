@@ -66,30 +66,42 @@
                     </div>
                 </a>
 
-                <!-- Desktop Nav Links (Matching Mockup) -->
-                <nav class="hidden lg:flex items-center gap-4 xl:gap-7 shrink-0">
-                    <a href="{{ route('home') }}" class="text-xs xl:text-sm py-1 relative whitespace-nowrap transition-colors {{ request()->routeIs('home') ? 'font-semibold text-white' : 'font-medium text-merapiText-secondary hover:text-wukirsari-primary' }}">
+                <!-- Desktop Nav Links (Matching Page Order) -->
+                <nav id="desktopNav" class="hidden lg:flex items-center gap-4 xl:gap-7 shrink-0">
+                    <a href="{{ route('home') }}" data-nav-key="home" @if(request()->routeIs('home')) aria-current="page" @endif class="desktop-nav-link text-xs xl:text-sm py-1 relative whitespace-nowrap transition-colors {{ request()->routeIs('home') ? 'font-semibold text-white' : 'font-medium text-merapiText-secondary hover:text-wukirsari-primary' }}">
                         Beranda
                         @if(request()->routeIs('home'))
-                        <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-white rounded-full"></span>
+                        <span data-nav-indicator class="absolute bottom-0 left-0 right-0 h-0.5 bg-white rounded-full"></span>
                         @endif
                     </a>
-                    <a href="{{ route('home') }}#paket" class="text-xs xl:text-sm font-medium {{ request()->routeIs('home') ? 'text-white/85 hover:text-white' : 'text-merapiText-secondary hover:text-wukirsari-primary' }} transition-colors py-1 whitespace-nowrap">
+                    <a href="{{ route('home') }}#paket" data-nav-key="paket" class="desktop-nav-link text-xs xl:text-sm font-medium {{ request()->routeIs('home') ? 'text-white/85 hover:text-white' : 'text-merapiText-secondary hover:text-wukirsari-primary' }} transition-colors py-1 relative whitespace-nowrap">
                         Paket Wisata
+                        @if(request()->routeIs('home'))
+                        <span data-nav-indicator class="hidden absolute bottom-0 left-0 right-0 h-0.5 bg-white rounded-full"></span>
+                        @endif
                     </a>
-                    <a href="{{ route('home') }}#tentang" class="text-xs xl:text-sm font-medium {{ request()->routeIs('home') ? 'text-white/85 hover:text-white' : 'text-merapiText-secondary hover:text-wukirsari-primary' }} transition-colors py-1 whitespace-nowrap">
+                    <a href="{{ route('home') }}#tentang" data-nav-key="tentang" class="desktop-nav-link text-xs xl:text-sm font-medium {{ request()->routeIs('home') ? 'text-white/85 hover:text-white' : 'text-merapiText-secondary hover:text-wukirsari-primary' }} transition-colors py-1 relative whitespace-nowrap">
                         Tentang Kami
+                        @if(request()->routeIs('home'))
+                        <span data-nav-indicator class="hidden absolute bottom-0 left-0 right-0 h-0.5 bg-white rounded-full"></span>
+                        @endif
                     </a>
-                    <a href="{{ route('home') }}#galeri" class="text-xs xl:text-sm font-medium {{ request()->routeIs('home') ? 'text-white/85 hover:text-white' : 'text-merapiText-secondary hover:text-wukirsari-primary' }} transition-colors py-1 whitespace-nowrap">
+                    <a href="{{ route('home') }}#galeri" data-nav-key="galeri" class="desktop-nav-link text-xs xl:text-sm font-medium {{ request()->routeIs('home') ? 'text-white/85 hover:text-white' : 'text-merapiText-secondary hover:text-wukirsari-primary' }} transition-colors py-1 relative whitespace-nowrap">
                         Galeri
+                        @if(request()->routeIs('home'))
+                        <span data-nav-indicator class="hidden absolute bottom-0 left-0 right-0 h-0.5 bg-white rounded-full"></span>
+                        @endif
                     </a>
-                    <a href="{{ route('home') }}#kontak" class="text-xs xl:text-sm font-medium {{ request()->routeIs('home') ? 'text-white/85 hover:text-white' : 'text-merapiText-secondary hover:text-wukirsari-primary' }} transition-colors py-1 whitespace-nowrap">
-                        Kontak
-                    </a>
-                    <a href="{{ route('home') }}#ulasan" class="text-xs xl:text-sm font-medium {{ request()->routeIs('home') ? 'text-white/85 hover:text-white' : (request()->routeIs('reviews.*') ? 'font-semibold text-wukirsari-primary' : 'text-merapiText-secondary hover:text-wukirsari-primary') }} transition-colors py-1 relative whitespace-nowrap">
+                    <a href="{{ route('reviews.index') }}" @if(request()->routeIs('reviews.*')) aria-current="page" @endif class="text-xs xl:text-sm py-1 relative whitespace-nowrap transition-colors {{ request()->routeIs('home') ? 'font-medium text-white/85 hover:text-white' : (request()->routeIs('reviews.*') ? 'font-semibold text-wukirsari-primary' : 'font-medium text-merapiText-secondary hover:text-wukirsari-primary') }}">
                         Ulasan
                         @if(request()->routeIs('reviews.*'))
                         <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-wukirsari-primary rounded-full"></span>
+                        @endif
+                    </a>
+                    <a href="{{ route('home') }}#kontak" data-nav-key="kontak" class="desktop-nav-link text-xs xl:text-sm font-medium {{ request()->routeIs('home') ? 'text-white/85 hover:text-white' : 'text-merapiText-secondary hover:text-wukirsari-primary' }} transition-colors py-1 relative whitespace-nowrap">
+                        Kontak
+                        @if(request()->routeIs('home'))
+                        <span data-nav-indicator class="hidden absolute bottom-0 left-0 right-0 h-0.5 bg-white rounded-full"></span>
                         @endif
                     </a>
                 </nav>
@@ -183,7 +195,7 @@
                     </a>
                     @endauth
 
-                    <a href="{{ route('booking.create') }}" class="btn-sm whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-5 xl:px-6 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white border border-white/20 transition-all shadow-md hover:scale-[1.02]">
+                    <a href="{{ route('booking.create') }}" class="btn-sm whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-5 xl:px-6 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white {{ request()->routeIs('home') ? 'border border-white/20' : 'border border-transparent' }} transition-colors shadow-md">
                         <span>Booking Sekarang</span>
                     </a>
                 </div>
@@ -194,7 +206,7 @@
                         <svg class="w-4 h-4 fill-none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                     </a>
 
-                    <a href="{{ route('booking.create') }}" class="btn-sm inline-flex items-center px-4 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-sm border border-white/20 transition-all shrink-0 active:scale-95">
+                    <a href="{{ route('booking.create') }}" class="btn-sm inline-flex items-center px-4 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-sm {{ request()->routeIs('home') ? 'border border-white/20' : 'border border-transparent' }} transition-colors shrink-0 active:scale-95">
                         Booking
                     </a>
 
@@ -254,9 +266,14 @@
                             <a href="{{ route('admin.dashboard') }}" class="min-h-[44px] inline-flex items-center justify-center px-3 py-2 rounded-xl bg-wukirsari-primary text-white text-xs font-semibold text-center shadow-xs">
                                 Dashboard
                             </a>
-                            <form action="{{ route('logout') }}" method="POST">
+                            <form action="{{ route('logout') }}" method="POST"
+                                  data-confirm-title="Keluar Sesi Administrator"
+                                  data-confirm-message="Apakah Anda yakin ingin keluar dari akun Anda?"
+                                  data-confirm-type="danger"
+                                  data-confirm-text="Ya, Keluar"
+                                  data-confirm-cancel="Batal">
                                 @csrf
-                                <button type="submit" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-semibold transition-all">
+                                <button type="submit" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-semibold transition-colors cursor-pointer">
                                     Logout
                                 </button>
                             </form>
@@ -280,9 +297,14 @@
                             <a href="{{ route('profile') }}" class="min-h-[44px] inline-flex items-center justify-center px-3 py-2 rounded-xl bg-wukirsari-sage text-wukirsari-primary text-xs font-bold text-center border border-wukirsari-border">
                                 Tiket Saya
                             </a>
-                            <form action="{{ route('logout') }}" method="POST">
+                            <form action="{{ route('logout') }}" method="POST"
+                                  data-confirm-title="Keluar Sesi Akun"
+                                  data-confirm-message="Apakah Anda yakin ingin keluar dari akun Anda?"
+                                  data-confirm-type="danger"
+                                  data-confirm-text="Ya, Keluar"
+                                  data-confirm-cancel="Batal">
                                 @csrf
-                                <button type="submit" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-semibold transition-all">
+                                <button type="submit" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-semibold transition-colors cursor-pointer">
                                     Logout
                                 </button>
                             </form>
@@ -306,28 +328,28 @@
 
             <!-- Navigation Links in Drawer -->
             <nav class="p-4 space-y-1">
-                <a href="{{ route('home') }}" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition-colors {{ request()->routeIs('home') ? 'bg-wukirsari-sage/70 text-wukirsari-primary font-bold' : 'text-merapiText-primary hover:bg-wukirsari-cream' }}">
+                <a href="{{ route('home') }}" data-nav-key="home" @if(request()->routeIs('home')) aria-current="page" @endif class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition-colors {{ request()->routeIs('home') ? 'bg-wukirsari-sage/70 text-wukirsari-primary font-bold' : 'text-merapiText-primary hover:bg-wukirsari-cream' }}">
                     <span>Beranda</span>
                 </a>
 
-                <a href="{{ route('home') }}#paket" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
+                <a href="{{ route('home') }}#paket" data-nav-key="paket" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
                     <span>Paket Wisata</span>
                 </a>
 
-                <a href="{{ route('home') }}#tentang" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
+                <a href="{{ route('home') }}#tentang" data-nav-key="tentang" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
                     <span>Tentang Kami</span>
                 </a>
 
-                <a href="{{ route('home') }}#galeri" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
-                    <span>Galeri Momen</span>
+                <a href="{{ route('home') }}#galeri" data-nav-key="galeri" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
+                    <span>Galeri</span>
                 </a>
 
-                <a href="{{ route('home') }}#kontak" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
+                <a href="{{ route('reviews.index') }}" @if(request()->routeIs('reviews.*')) aria-current="page" @endif class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition-colors {{ request()->routeIs('reviews.*') ? 'bg-wukirsari-sage/70 text-wukirsari-primary font-bold' : 'text-merapiText-primary hover:bg-wukirsari-cream' }}">
+                    <span>Ulasan</span>
+                </a>
+
+                <a href="{{ route('home') }}#kontak" data-nav-key="kontak" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
                     <span>Kontak</span>
-                </a>
-
-                <a href="{{ route('home') }}#ulasan" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
-                    <span>Ulasan Wisatawan</span>
                 </a>
             </nav>
         </div>
@@ -744,6 +766,8 @@
                 if (e.key === 'Escape') {
                     closeMobileDrawer();
                     closeEditReviewModal();
+                    document.querySelectorAll('.app-dropdown-menu').forEach(m => m.classList.add('hidden'));
+                    document.querySelectorAll('#btnAuthUser, #btnAuthAdmin').forEach(b => b.setAttribute('aria-expanded', 'false'));
                 }
             });
 
@@ -785,6 +809,74 @@
                 document.querySelectorAll('.app-dropdown-menu').forEach(m => m.classList.add('hidden'));
                 document.querySelectorAll('#btnAuthUser, #btnAuthAdmin').forEach(b => b.setAttribute('aria-expanded', 'false'));
             });
+
+            @if(request()->routeIs('home'))
+            // Scroll-spy untuk highlight aktif menu anchor di halaman home
+            const navKeys = ['paket', 'tentang', 'galeri', 'kontak'];
+            const sections = navKeys.map(id => document.getElementById(id)).filter(Boolean);
+            const desktopLinks = document.querySelectorAll('.desktop-nav-link[data-nav-key]');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link[data-nav-key]');
+
+            function setActiveNav(key) {
+                desktopLinks.forEach(link => {
+                    const active = link.dataset.navKey === key;
+                    link.classList.toggle('font-semibold', active);
+                    link.classList.toggle('text-white', active);
+                    link.classList.toggle('font-medium', !active);
+                    link.classList.toggle('text-white/85', !active);
+                    const bar = link.querySelector('[data-nav-indicator]');
+                    if (bar) bar.classList.toggle('hidden', !active);
+                    if (active) link.setAttribute('aria-current', 'page');
+                    else link.removeAttribute('aria-current');
+                });
+                mobileLinks.forEach(link => {
+                    const active = link.dataset.navKey === key;
+                    link.classList.toggle('bg-wukirsari-sage/70', active);
+                    link.classList.toggle('text-wukirsari-primary', active);
+                    link.classList.toggle('font-bold', active);
+                    link.classList.toggle('text-merapiText-primary', !active);
+                    if (active) link.setAttribute('aria-current', 'page');
+                    else link.removeAttribute('aria-current');
+                });
+            }
+
+            let spyTick = false;
+            function updateActiveFromScroll() {
+                spyTick = false;
+                if (window.scrollY < 160) {
+                    setActiveNav('home');
+                    return;
+                }
+                if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48) {
+                    setActiveNav('kontak');
+                    return;
+                }
+                const offset = window.scrollY + 140;
+                let current = 'home';
+                sections.forEach(sec => {
+                    if (sec.offsetTop <= offset) current = sec.id;
+                });
+                setActiveNav(current);
+            }
+
+            window.addEventListener('scroll', () => {
+                if (!spyTick) {
+                    spyTick = true;
+                    requestAnimationFrame(updateActiveFromScroll);
+                }
+            }, { passive: true });
+
+            document.querySelectorAll('.desktop-nav-link[data-nav-key], .mobile-nav-link[data-nav-key]').forEach(link => {
+                link.addEventListener('click', () => setActiveNav(link.dataset.navKey));
+            });
+
+            if (location.hash) {
+                const hashKey = location.hash.slice(1);
+                if (navKeys.includes(hashKey)) setActiveNav(hashKey);
+            } else {
+                updateActiveFromScroll();
+            }
+            @endif
         });
     </script>
 

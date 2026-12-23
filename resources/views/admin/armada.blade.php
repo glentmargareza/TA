@@ -59,7 +59,7 @@
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
                                 <h3 class="text-sm font-extrabold text-merapiText-primary tracking-tight font-display">Daftar Driver yang Aktif</h3>
-                                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold font-display tabular-nums tracking-wide tabular-nums">{{ $activeDriversCount }}</span>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold font-display tabular-nums tracking-wide">{{ $activeDriversCount }}</span>
                             </div>
                         </div>
 
@@ -79,7 +79,7 @@
                                         </span>
                                     </div>
                                 </div>
-                                <div class="flex items-center gap-2 shrink-0">
+                                <x-admin.action-group class="shrink-0">
                                     <form action="{{ route('admin.drivers.status', $d->id) }}" method="POST" class="inline"
                                           data-confirm-title="Nonaktifkan Driver"
                                           data-confirm-message="Ubah status driver <strong class='text-merapiText-primary font-bold'>{{ $d->full_name }}</strong> menjadi <strong class='text-amber-700 font-bold'>TIDAK AKTIF</strong>? Driver sementara tidak akan dialokasikan ke booking."
@@ -89,27 +89,17 @@
                                         @csrf
                                         <x-action-button type="edit" icon="pause" as="submit" title="Nonaktifkan driver" aria-label="Nonaktifkan driver" />
                                     </form>
-                                    <div class="relative" data-driver-kebab>
-                                        <button type="button" onclick="toggleDriverMenu(this)" aria-label="Menu aksi lainnya untuk {{ $d->full_name }}" aria-haspopup="menu" aria-expanded="false" class="btn-icon rounded-xl border border-wukirsari-border bg-white text-merapiText-secondary hover:text-merapiText-primary hover:bg-wukirsari-cream inline-flex items-center justify-center transition cursor-pointer">
-                                            <x-icon name="dots-vertical" class="w-4 h-4 shrink-0" />
-                                        </button>
-                                        <div role="menu" class="hidden absolute right-0 mt-1.5 w-40 rounded-xl bg-white border border-wukirsari-border shadow-lg py-1 z-30">
-                                            <form action="{{ route('admin.drivers.destroy', $d->id) }}" method="POST"
-                                                  data-confirm-title="Hapus Driver"
-                                                  data-confirm-message="Apakah Anda yakin ingin menghapus data driver <strong class='text-merapiText-primary font-bold'>{{ $d->full_name }}</strong> secara permanen dari sistem?"
-                                                  data-confirm-type="danger"
-                                                  data-confirm-text="Ya, Hapus Driver"
-                                                  data-confirm-cancel="Batal">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" role="menuitem" class="w-full min-h-10 sm:min-h-0 px-3 py-2 text-left text-xs font-semibold text-rose-700 hover:bg-rose-50 inline-flex items-center gap-2 transition cursor-pointer">
-                                                    <x-icon name="trash" class="w-3.5 h-3.5 shrink-0" />
-                                                    <span>Hapus Driver</span>
-                                                </button>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
+                                    <form action="{{ route('admin.drivers.destroy', $d->id) }}" method="POST" class="inline"
+                                          data-confirm-title="Hapus Driver"
+                                          data-confirm-message="Apakah Anda yakin ingin menghapus data driver <strong class='text-merapiText-primary font-bold'>{{ $d->full_name }}</strong> secara permanen dari sistem?"
+                                          data-confirm-type="danger"
+                                          data-confirm-text="Ya, Hapus Driver"
+                                          data-confirm-cancel="Batal">
+                                        @csrf
+                                        @method('DELETE')
+                                        <x-action-button type="delete" as="submit" title="Hapus driver" aria-label="Hapus driver {{ $d->full_name }}" />
+                                    </form>
+                                </x-admin.action-group>
                             </div>
                             @empty
                             <div class="p-6 text-center text-merapiText-muted text-xs italic">
@@ -127,7 +117,7 @@
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
                                 <h3 class="text-sm font-extrabold text-merapiText-primary tracking-tight font-display">Daftar Driver yang Tidak Aktif</h3>
-                                <span class="px-2 py-0.5 rounded-full bg-slate-200 text-merapiText-primary text-xs font-bold font-display tabular-nums tracking-wide tabular-nums">{{ $inactiveDriversCount }}</span>
+                                <span class="px-2 py-0.5 rounded-full bg-slate-200 text-merapiText-primary text-xs font-bold font-display tabular-nums tracking-wide">{{ $inactiveDriversCount }}</span>
                             </div>
                         </div>
 
@@ -147,7 +137,7 @@
                                         </span>
                                     </div>
                                 </div>
-                                <div class="flex items-center gap-2 shrink-0">
+                                <x-admin.action-group class="shrink-0">
                                     <form action="{{ route('admin.drivers.status', $d->id) }}" method="POST" class="inline"
                                           data-confirm-title="Aktifkan Kembali Driver"
                                           data-confirm-message="Aktifkan kembali driver <strong class='text-merapiText-primary font-bold'>{{ $d->full_name }}</strong> untuk jadwal rotasi penugasan armada?"
@@ -157,27 +147,17 @@
                                         @csrf
                                         <x-action-button type="toggle" icon="check" as="submit" title="Aktifkan driver" aria-label="Aktifkan driver" />
                                     </form>
-                                    <div class="relative" data-driver-kebab>
-                                        <button type="button" onclick="toggleDriverMenu(this)" aria-label="Menu aksi lainnya untuk {{ $d->full_name }}" aria-haspopup="menu" aria-expanded="false" class="btn-icon rounded-xl border border-wukirsari-border bg-white text-merapiText-secondary hover:text-merapiText-primary hover:bg-wukirsari-cream inline-flex items-center justify-center transition cursor-pointer">
-                                            <x-icon name="dots-vertical" class="w-4 h-4 shrink-0" />
-                                        </button>
-                                        <div role="menu" class="hidden absolute right-0 mt-1.5 w-40 rounded-xl bg-white border border-wukirsari-border shadow-lg py-1 z-30">
-                                            <form action="{{ route('admin.drivers.destroy', $d->id) }}" method="POST"
-                                                  data-confirm-title="Hapus Driver"
-                                                  data-confirm-message="Apakah Anda yakin ingin menghapus data driver <strong class='text-merapiText-primary font-bold'>{{ $d->full_name }}</strong> secara permanen dari sistem?"
-                                                  data-confirm-type="danger"
-                                                  data-confirm-text="Ya, Hapus Driver"
-                                                  data-confirm-cancel="Batal">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" role="menuitem" class="w-full min-h-10 sm:min-h-0 px-3 py-2 text-left text-xs font-semibold text-rose-700 hover:bg-rose-50 inline-flex items-center gap-2 transition cursor-pointer">
-                                                    <x-icon name="trash" class="w-3.5 h-3.5 shrink-0" />
-                                                    <span>Hapus Driver</span>
-                                                </button>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
+                                    <form action="{{ route('admin.drivers.destroy', $d->id) }}" method="POST" class="inline"
+                                          data-confirm-title="Hapus Driver"
+                                          data-confirm-message="Apakah Anda yakin ingin menghapus data driver <strong class='text-merapiText-primary font-bold'>{{ $d->full_name }}</strong> secara permanen dari sistem?"
+                                          data-confirm-type="danger"
+                                          data-confirm-text="Ya, Hapus Driver"
+                                          data-confirm-cancel="Batal">
+                                        @csrf
+                                        @method('DELETE')
+                                        <x-action-button type="delete" as="submit" title="Hapus driver" aria-label="Hapus driver {{ $d->full_name }}" />
+                                    </form>
+                                </x-admin.action-group>
                             </div>
                             @empty
                             <div class="p-6 text-center text-merapiText-muted text-xs italic">
@@ -211,7 +191,7 @@
                             <p class="text-xs text-merapiText-secondary">Nomor plat / unit diurutkan otomatis dari 1</p>
                         </div>
                     </div>
-                    <button type="button" onclick="closeAddJeepModal()" class="w-8 h-8 rounded-full hover:bg-slate-200 text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
+                    <button type="button" onclick="closeAddJeepModal()" class="btn-icon rounded-full hover:bg-slate-200 text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
                         <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                     </button>
                 </div>
@@ -410,31 +390,6 @@
                 load();
                 setInterval(() => { if (document.visibilityState === 'visible') load(); }, 15000);
             })();
-
-            function toggleDriverMenu(btn) {
-                const wrap = btn.closest('[data-driver-kebab]');
-                const menu = wrap?.querySelector('[role="menu"]');
-                if (!menu) return;
-                const willOpen = menu.classList.contains('hidden');
-                document.querySelectorAll('[data-driver-kebab] [role="menu"]').forEach(m => m.classList.add('hidden'));
-                document.querySelectorAll('[data-driver-kebab] button[aria-expanded]').forEach(b => b.setAttribute('aria-expanded', 'false'));
-                if (willOpen) {
-                    menu.classList.remove('hidden');
-                    btn.setAttribute('aria-expanded', 'true');
-                }
-            }
-            document.addEventListener('click', (e) => {
-                if (!e.target.closest('[data-driver-kebab]')) {
-                    document.querySelectorAll('[data-driver-kebab] [role="menu"]').forEach(m => m.classList.add('hidden'));
-                    document.querySelectorAll('[data-driver-kebab] button[aria-expanded]').forEach(b => b.setAttribute('aria-expanded', 'false'));
-                }
-            });
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
-                    document.querySelectorAll('[data-driver-kebab] [role="menu"]').forEach(m => m.classList.add('hidden'));
-                    document.querySelectorAll('[data-driver-kebab] button[aria-expanded]').forEach(b => b.setAttribute('aria-expanded', 'false'));
-                }
-            });
         </script>
     </x-slot:scripts>
 

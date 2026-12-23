@@ -9,11 +9,11 @@
     <div class="{{ $maxWidth ? $maxWidth . ' mx-auto w-full' : 'w-full' }} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <div class="flex items-center gap-2.5 flex-wrap">
-                <h1 class="text-2xl sm:text-[30px] font-black text-merapiText-primary tracking-tight font-display">
+                <h1 class="text-2xl sm:text-[30px] font-extrabold text-merapiText-primary tracking-tight font-display">
                     {{ $title }}
                 </h1>
                 @if($badge)
-                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wide">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
                     {{ $badge }}
                 </span>
                 @endif

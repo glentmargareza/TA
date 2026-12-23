@@ -592,20 +592,31 @@
                 <span>Visualisasi Alokasi Biaya & Margin Laba</span>
                 <span class="money">Total Omzet: Rp {{ number_format($grossIncome, 0, ',', '.') }}</span>
             </div>
-            <div class="w-full h-3 rounded-full overflow-hidden flex bg-slate-200">
-                <div style="width: 45%" class="bg-blue-600" title="Bagi Hasil Driver: 45%"></div>
-                <div style="width: 20%" class="bg-amber-500" title="BBM & Armada: 20%"></div>
-                <div style="width: 10%" class="bg-purple-600" title="Retribusi Wisata: 10%"></div>
-                <div style="width: 7%" class="bg-slate-400" title="Operasional Basecamp & Sistem: 7%"></div>
-                <div style="width: 18%" class="bg-emerald-700" title="Laba Bersih Paguyuban: 18%"></div>
+            @php
+                $barDriverPct = $grossIncome > 0 ? round(($driverCost / $grossIncome) * 100, 1) : 0;
+                $barFuelPct = $grossIncome > 0 ? round((($fuelMaintenanceCost + ($pickupCost ?? 0)) / $grossIncome) * 100, 1) : 0;
+                $barRetributionPct = $grossIncome > 0 ? round(($retributionCost / $grossIncome) * 100, 1) : 0;
+                $barOpexPct = $grossIncome > 0 ? round(($totalOpex / $grossIncome) * 100, 1) : 0;
+                $barNetPct = $grossIncome > 0 ? max(0, round(($netProfit / $grossIncome) * 100, 1)) : 0;
+            @endphp
+            @if($grossIncome > 0)
+            <div class="w-full h-3 rounded-full overflow-hidden flex bg-slate-200 tabular-nums">
+                <div style="width: {{ $barDriverPct }}%" class="bg-sky-600" title="Bagi Hasil Driver: {{ $barDriverPct }}%"></div>
+                <div style="width: {{ $barFuelPct }}%" class="bg-amber-500" title="BBM & Armada: {{ $barFuelPct }}%"></div>
+                <div style="width: {{ $barRetributionPct }}%" class="bg-slate-600" title="Retribusi Wisata: {{ $barRetributionPct }}%"></div>
+                <div style="width: {{ $barOpexPct }}%" class="bg-slate-400" title="Operasional Basecamp & Sistem: {{ $barOpexPct }}%"></div>
+                <div style="width: {{ $barNetPct }}%" class="bg-emerald-700" title="Laba Bersih Paguyuban: {{ $barNetPct }}%"></div>
             </div>
-            <div class="flex items-center gap-3 sm:gap-6 flex-wrap text-xs font-semibold text-merapiText-secondary pt-1">
-                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Driver (45%)</div>
-                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> BBM & Mesin (20%)</div>
-                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span> Retribusi (10%)</div>
-                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> Basecamp & Sistem (7%)</div>
-                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-700 font-bold text-emerald-800"></span> Laba Bersih (18%)</div>
+            <div class="flex items-center gap-3 sm:gap-6 flex-wrap text-xs font-semibold text-merapiText-secondary pt-1 tabular-nums">
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span> Driver ({{ $barDriverPct }}%)</div>
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> BBM &amp; Mesin ({{ $barFuelPct }}%)</div>
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span> Retribusi ({{ $barRetributionPct }}%)</div>
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> Basecamp &amp; Sistem ({{ $barOpexPct }}%)</div>
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-700"></span> <span class="font-bold text-emerald-800">Laba Bersih ({{ $barNetPct }}%)</span></div>
             </div>
+            @else
+            <p class="text-xs text-merapiText-muted">Belum ada omzet pada periode ini untuk divisualisasikan.</p>
+            @endif
         </div>
     </div>
 

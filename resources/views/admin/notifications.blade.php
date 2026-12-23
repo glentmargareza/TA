@@ -42,11 +42,11 @@
                     'PAYMENT_SUCCESS'   => ['bg' => 'bg-emerald-50 text-emerald-700 border-emerald-200', 'label' => 'Pembayaran',          'icon' => 'cash'],
                     'BOOKING_PAYMENT'   => ['bg' => 'bg-emerald-50 text-emerald-700 border-emerald-200', 'label' => 'Pembayaran Transfer', 'icon' => 'cash'],
                     'BOOKING_CASH'      => ['bg' => 'bg-emerald-50 text-emerald-700 border-emerald-200', 'label' => 'Pembayaran Tunai',    'icon' => 'cash'],
-                    'AUTO_ASSIGN'       => ['bg' => 'bg-blue-50 text-blue-700 border-blue-200',          'label' => 'Penugasan Armada',    'icon' => 'car'],
+                    'AUTO_ASSIGN'       => ['bg' => 'bg-sky-50 text-sky-700 border-sky-200',          'label' => 'Penugasan Armada',    'icon' => 'car'],
                     'NOTIFICATION_WA'   => ['bg' => 'bg-teal-50 text-teal-700 border-teal-200',          'label' => 'WhatsApp',            'icon' => 'whatsapp'],
                     'ADMIN_ACTION'      => ['bg' => 'bg-amber-50 text-amber-700 border-amber-200',       'label' => 'Aktivitas Admin',     'icon' => 'user'],
                     'EXPENSE'           => ['bg' => 'bg-amber-50 text-amber-700 border-amber-200',       'label' => 'Aktivitas Admin',     'icon' => 'user'],
-                    'BOOKING_NEW'       => ['bg' => 'bg-indigo-50 text-indigo-700 border-indigo-200',    'label' => 'Pesanan Baru',        'icon' => 'calendar'],
+                    'BOOKING_NEW'       => ['bg' => 'bg-wukirsari-sage text-wukirsari-primary border-wukirsari-border', 'label' => 'Pesanan Baru', 'icon' => 'calendar'],
                     'BOOKING_CANCELLED' => ['bg' => 'bg-rose-50 text-rose-700 border-rose-200',          'label' => 'Pembatalan',          'icon' => 'trash'],
                     'SCHEDULE_FULL'     => ['bg' => 'bg-orange-50 text-orange-700 border-orange-200',    'label' => 'Jadwal Penuh',        'icon' => 'clock'],
                 ];
@@ -195,7 +195,7 @@
                                     <div class="flex items-start justify-between gap-2 sm:gap-3">
                                         <div class="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 pt-0.5">
                                             @if(!$act->is_read)
-                                                <span class="unread-dot w-2 h-2 rounded-full wukirsari-primary" aria-label="Belum dibaca"></span>
+                                                <span class="unread-dot w-2 h-2 rounded-full bg-wukirsari-primary" aria-label="Belum dibaca"></span>
                                             @endif
 
                                             <h2 class="notification-title text-sm leading-snug {{ !$act->is_read ? 'font-bold text-merapiText-primary' : 'font-semibold text-merapiText-primary' }}">

@@ -4,11 +4,12 @@
         <style>
             /* Laser scanner animation */
             @keyframes scanLaser {
-                0% { top: 6%; opacity: 0.8; }
-                50% { top: 90%; opacity: 1; }
-                100% { top: 6%; opacity: 0.8; }
+                0% { transform: translateY(16px); opacity: 0.8; }
+                50% { transform: translateY(230px); opacity: 1; }
+                100% { transform: translateY(16px); opacity: 0.8; }
             }
             .laser-line {
+                top: 0;
                 animation: scanLaser 2.2s ease-in-out infinite;
             }
 
@@ -286,101 +287,102 @@
                     </span>
                 </div>
 
-                <!-- Mobile Cards (< 640px) -->
-                <div class="sm:hidden divide-y divide-wukirsari-border">
-                    @forelse($recentSettlements as $st)
-                        @php $b = $st->booking; @endphp
-                        <div class="p-4 space-y-2">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="font-display tabular-nums tracking-wide font-bold text-sm text-merapiText-primary whitespace-nowrap">{{ $b?->booking_code ?? '-' }}</span>
-                                <div class="flex items-center gap-2 shrink-0">
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">LUNAS</span>
-                                    @if($b)
-                                    <a href="{{ route('ticket.check', ['code' => $b->qr_token ?? $b->booking_code]) }}" target="_blank" class="btn-sm inline-flex items-center gap-1 px-2.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-all whitespace-nowrap">
-                                        <x-icon name="eye" class="w-3.5 h-3.5 shrink-0" />
-                                        <span>E-Tiket</span>
-                                    </a>
-                                    @endif
+                <x-admin.table class="!rounded-none !border-0 !shadow-none" tbody-id="settlementsTableBody" table-class="w-full text-left text-xs min-w-[720px] tabular-nums">
+                    <x-slot:mobile>
+                        @forelse($recentSettlements as $st)
+                            @php $b = $st->booking; @endphp
+                            <div class="p-4 space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-display tabular-nums tracking-wide font-bold text-sm text-merapiText-primary whitespace-nowrap">{{ $b?->booking_code ?? '-' }}</span>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">LUNAS</span>
+                                        @if($b)
+                                        <a href="{{ route('ticket.check', ['code' => $b->qr_token ?? $b->booking_code]) }}" target="_blank" class="btn-sm inline-flex items-center gap-1 px-2.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors whitespace-nowrap">
+                                            <x-icon name="eye" class="w-3.5 h-3.5 shrink-0" />
+                                            <span>E-Tiket</span>
+                                        </a>
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="text-xs text-merapiText-secondary space-y-1">
+                                    <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Wisatawan:</span><span class="font-semibold text-merapiText-primary text-right">{{ $b?->customer_name ?? 'Pelanggan Loket' }}</span></div>
+                                    <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Paket:</span><span class="text-merapiText-primary text-right">{{ $b?->package?->name ?? 'Paket Trip Jeep' }}</span></div>
+                                    <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Pelunasan:</span><span class="font-bold text-emerald-700 money">Rp {{ number_format($st->gross_amount, 0, ',', '.') }}</span></div>
                                 </div>
                             </div>
-                            <div class="text-xs text-merapiText-secondary space-y-1">
-                                <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Pelanggan:</span><span class="font-semibold text-merapiText-primary text-right">{{ $b?->customer_name ?? 'Pelanggan Loket' }}</span></div>
-                                <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Paket:</span><span class="text-merapiText-primary text-right">{{ $b?->package?->name ?? 'Paket Trip Jeep' }}</span></div>
-                                <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Pelunasan:</span><span class="font-bold text-emerald-700 money">Rp {{ number_format($st->gross_amount, 0, ',', '.') }}</span></div>
-                            </div>
-                        </div>
-                    @empty
-                        <div class="py-8 px-4 text-center text-merapiText-muted text-xs">Belum ada riwayat pelunasan di loket untuk sesi saat ini.</div>
-                    @endforelse
-                </div>
+                        @empty
+                            <x-empty-state
+                                title="Belum ada riwayat pelunasan"
+                                description="Transaksi pelunasan sisa tagihan DP di loket akan tampil di sini."
+                                icon="cash" />
+                        @endforelse
+                    </x-slot:mobile>
 
-                <div class="hidden sm:block overflow-x-auto">
-                    <table class="w-full text-left text-xs text-merapiText-secondary">
-                        <thead class="bg-wukirsari-cream text-xs font-bold uppercase tracking-wider text-merapiText-secondary border-b border-wukirsari-border">
-                            <tr>
-                                <th class="py-3 px-4">Waktu</th>
-                                <th class="py-3 px-4">Kode Booking</th>
-                                <th class="py-3 px-4">Nama Pelanggan</th>
-                                <th class="py-3 px-4">Paket Wisata</th>
-                                <th class="py-3 px-4">Nominal Pelunasan</th>
-                                <th class="py-3 px-4">Metode</th>
-                                <th class="py-3 px-4">Status</th>
-                                <th class="py-3 px-4 text-center">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="settlementsTableBody" class="divide-y divide-wukirsari-border font-medium">
-                            @forelse($recentSettlements as $st)
-                                @php
-                                    $b = $st->booking;
-                                @endphp
-                                <tr class="hover:bg-wukirsari-cream/70 transition-colors">
-                                    <td class="py-3.5 px-4 text-merapiText-secondary whitespace-nowrap">
-                                        {{ $st->created_at ? $st->created_at->format('d/m/Y H:i') : '-' }}
-                                    </td>
-                                    <td class="py-3.5 px-4 font-display tabular-nums tracking-wide font-bold text-merapiText-primary whitespace-nowrap">
-                                        {{ $b?->booking_code ?? '-' }}
-                                    </td>
-                                    <td class="py-3.5 px-4 font-semibold text-merapiText-primary">
-                                        {{ $b?->customer_name ?? 'Pelanggan Loket' }}
-                                    </td>
-                                    <td class="py-3.5 px-4 text-merapiText-primary">
-                                        {{ $b?->package?->name ?? 'Paket Trip Jeep' }}
-                                    </td>
-                                    <td class="py-3.5 px-4 font-bold text-emerald-700 money">
-                                        Rp {{ number_format($st->gross_amount, 0, ',', '.') }}
-                                    </td>
-                                    <td class="py-3.5 px-4">
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-bold bg-wukirsari-sage text-merapiText-primary">
-                                            {{ $st->payment_method ?? ($st->payment_type === 'TRANSFER_BASECAMP' ? 'Transfer Bank' : 'Tunai Loket') }}
-                                        </span>
-                                    </td>
-                                    <td class="py-3.5 px-4">
-                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
-                                            <svg class="w-3 h-3 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                                            LUNAS
-                                        </span>
-                                    </td>
-                                    <td class="py-3.5 px-4 text-center whitespace-nowrap">
-                                        @if($b)
-                                            <a href="{{ route('ticket.check', ['code' => $b->qr_token ?? $b->booking_code]) }}" target="_blank" class="btn-sm inline-flex items-center gap-1 px-3 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-all">
-                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                                                <span>E-Tiket</span>
-                                            </a>
-                                        @else
-                                            <span class="text-merapiText-muted">-</span>
-                                        @endif
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr id="emptySettlementsRow">
-                                    <td colspan="8" class="py-8 text-center text-merapiText-muted text-xs">
-                                        Belum ada riwayat pelunasan di loket untuk sesi saat ini.
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
+                    <x-slot:head>
+                        <tr>
+                            <th class="py-3 px-4 whitespace-nowrap">Waktu</th>
+                            <th class="py-3 px-4 whitespace-nowrap">Kode Booking</th>
+                            <th class="py-3 px-4">Wisatawan</th>
+                            <th class="py-3 px-4">Paket Wisata</th>
+                            <th class="py-3 px-4 text-right whitespace-nowrap">Nominal Pelunasan</th>
+                            <th class="py-3 px-4">Metode</th>
+                            <th class="py-3 px-4">Status</th>
+                            <th class="py-3 px-4 text-right whitespace-nowrap">Aksi</th>
+                        </tr>
+                    </x-slot:head>
+                    @forelse($recentSettlements as $st)
+                        @php
+                            $b = $st->booking;
+                        @endphp
+                        <tr class="hover:bg-wukirsari-cream/70 transition-colors">
+                            <td class="py-3.5 px-4 text-merapiText-secondary whitespace-nowrap">
+                                {{ $st->created_at ? $st->created_at->format('d/m/Y H:i') : '-' }}
+                            </td>
+                            <td class="py-3.5 px-4 font-display tabular-nums tracking-wide font-bold text-merapiText-primary whitespace-nowrap">
+                                {{ $b?->booking_code ?? '-' }}
+                            </td>
+                            <td class="py-3.5 px-4 font-semibold text-merapiText-primary">
+                                {{ $b?->customer_name ?? 'Pelanggan Loket' }}
+                            </td>
+                            <td class="py-3.5 px-4 text-merapiText-primary">
+                                {{ $b?->package?->name ?? 'Paket Trip Jeep' }}
+                            </td>
+                            <td class="py-3.5 px-4 text-right font-bold text-emerald-700 money">
+                                Rp {{ number_format($st->gross_amount, 0, ',', '.') }}
+                            </td>
+                            <td class="py-3.5 px-4">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-bold bg-wukirsari-sage text-merapiText-primary">
+                                    {{ $st->payment_method ?? ($st->payment_type === 'TRANSFER_BASECAMP' ? 'Transfer Bank' : 'Tunai Loket') }}
+                                </span>
+                            </td>
+                            <td class="py-3.5 px-4">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
+                                    <svg class="w-3 h-3 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                    LUNAS
+                                </span>
+                            </td>
+                            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                                @if($b)
+                                    <a href="{{ route('ticket.check', ['code' => $b->qr_token ?? $b->booking_code]) }}" target="_blank" class="btn-sm inline-flex items-center gap-1 px-3 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                        <span>E-Tiket</span>
+                                    </a>
+                                @else
+                                    <span class="text-merapiText-muted">-</span>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr id="emptySettlementsRow">
+                            <td colspan="8">
+                                <x-empty-state
+                                    title="Belum ada riwayat pelunasan"
+                                    description="Transaksi pelunasan sisa tagihan DP di loket akan tampil di sini."
+                                    icon="cash" />
+                            </td>
+                        </tr>
+                    @endforelse
+                </x-admin.table>
             </div>
 
         </main>

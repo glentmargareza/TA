@@ -1,5 +1,5 @@
 {{--
-    Komponen Toast Pop-up Reusable (Mengadopsi Standar POS-Apotek)
+    Komponen Toast Pop-up Reusable
     Menangani session flash ('success', 'error', 'warning', 'info')
     serta menyediakan fungsi global JS window.showToast(message, type, duration)
 --}}
@@ -8,7 +8,9 @@
         $flashTypes = [
             'success' => [
                 'icon' => 'check',
-                'border' => 'border-emerald-200/90 shadow-emerald-600/15',
+                'role' => 'status',
+                'autoDismiss' => true,
+                'border' => 'border-emerald-200',
                 'iconWrapper' => 'bg-emerald-100 text-emerald-700 ring-4 ring-emerald-50',
                 'titleColor' => 'text-emerald-800',
                 'barColor' => 'bg-emerald-700',
@@ -16,23 +18,29 @@
             ],
             'error' => [
                 'icon' => 'x-mark',
-                'border' => 'border-rose-200/90 shadow-rose-600/15',
+                'role' => 'alert',
+                'autoDismiss' => false,
+                'border' => 'border-rose-200',
                 'iconWrapper' => 'bg-rose-100 text-rose-700 ring-4 ring-rose-50',
                 'titleColor' => 'text-rose-800',
                 'barColor' => 'bg-rose-600',
                 'title' => 'Gagal',
             ],
             'warning' => [
-                'icon' => 'x-mark',
-                'border' => 'border-amber-200/90 shadow-amber-600/15',
+                'icon' => 'warning',
+                'role' => 'alert',
+                'autoDismiss' => true,
+                'border' => 'border-amber-200',
                 'iconWrapper' => 'bg-amber-100 text-amber-700 ring-4 ring-amber-50',
                 'titleColor' => 'text-amber-800',
                 'barColor' => 'bg-amber-600',
                 'title' => 'Perhatian',
             ],
             'info' => [
-                'icon' => 'eye',
-                'border' => 'border-sky-200/90 shadow-sky-600/15',
+                'icon' => 'info',
+                'role' => 'status',
+                'autoDismiss' => true,
+                'border' => 'border-sky-200',
                 'iconWrapper' => 'bg-sky-100 text-sky-700 ring-4 ring-sky-50',
                 'titleColor' => 'text-sky-800',
                 'barColor' => 'bg-sky-600',
@@ -43,9 +51,10 @@
 
     @foreach ($flashTypes as $type => $config)
         @if (session($type))
-            <div class="toast-card pointer-events-auto w-full bg-white rounded-3xl border shadow-2xl overflow-hidden transform translate-y-0 opacity-100 scale-100 transition-all duration-300 {{ $config['border'] }}"
-                 role="status"
-                 data-toast-type="{{ $type }}">
+            <div class="toast-card pointer-events-auto w-full bg-white rounded-3xl border shadow-lg overflow-hidden transform translate-y-0 opacity-100 scale-100 transition-[transform,opacity] duration-300 {{ $config['border'] }}"
+                 role="{{ $config['role'] }}"
+                 data-toast-type="{{ $type }}"
+                 data-auto-dismiss="{{ $config['autoDismiss'] ? '1' : '0' }}">
                 <div class="p-3.5 sm:p-4 flex items-start gap-3.5">
                     <div class="w-10 h-10 rounded-lg {{ $config['iconWrapper'] }} flex items-center justify-center shrink-0" aria-hidden="true">
                         <x-icon :name="$config['icon']" class="w-5 h-5 shrink-0" />
@@ -53,7 +62,7 @@
 
                     <div class="flex-1 min-w-0 h-auto pt-0.5 flex flex-col gap-1">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-bold uppercase tracking-wider {{ $config['titleColor'] }}">{{ $config['title'] }}</span>
+                            <span class="text-xs font-bold {{ $config['titleColor'] }}">{{ $config['title'] }}</span>
                             <span class="text-xs text-merapiText-muted font-medium">Baru saja</span>
                         </div>
                         <p class="text-xs font-semibold text-merapiText-primary leading-snug break-words">
@@ -69,19 +78,21 @@
                     </button>
                 </div>
 
-                {{-- Animated Progress Bar Countdown --}}
+                @if($config['autoDismiss'])
                 <div class="h-1 w-full bg-wukirsari-sage overflow-hidden">
-                    <div class="toast-progress-bar h-full {{ $config['barColor'] }}" style="animation: toastProgressBar 3800ms linear forwards;"></div>
+                    <div class="toast-progress-bar h-full w-full origin-left {{ $config['barColor'] }}" style="animation: toastProgressBar 3800ms linear forwards;"></div>
                 </div>
+                @endif
             </div>
         @endif
     @endforeach
 
     {{-- Fallback jika terdapat validation error redirect back tanpa session('error') --}}
     @if (!empty($errors) && $errors->any() && !session('error'))
-        <div class="toast-card pointer-events-auto w-full bg-white rounded-3xl border shadow-2xl overflow-hidden transform translate-y-0 opacity-100 scale-100 transition-all duration-300 {{ $flashTypes['error']['border'] }}"
-             role="status"
-             data-toast-type="error">
+        <div class="toast-card pointer-events-auto w-full bg-white rounded-3xl border shadow-lg overflow-hidden transform translate-y-0 opacity-100 scale-100 transition-[transform,opacity] duration-300 {{ $flashTypes['error']['border'] }}"
+             role="alert"
+             data-toast-type="error"
+             data-auto-dismiss="0">
             <div class="p-3.5 sm:p-4 flex items-start gap-3.5">
                 <div class="w-10 h-10 rounded-lg {{ $flashTypes['error']['iconWrapper'] }} flex items-center justify-center shrink-0" aria-hidden="true">
                     <x-icon :name="$flashTypes['error']['icon']" class="w-5 h-5 shrink-0" />
@@ -89,7 +100,7 @@
 
                 <div class="flex-1 min-w-0 h-auto pt-0.5 flex flex-col gap-1">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-bold uppercase tracking-wider {{ $flashTypes['error']['titleColor'] }}">Gagal Validasi</span>
+                        <span class="text-xs font-bold {{ $flashTypes['error']['titleColor'] }}">Gagal Validasi</span>
                         <span class="text-xs text-merapiText-muted font-medium">Baru saja</span>
                     </div>
                     <p class="text-xs font-semibold text-merapiText-primary leading-snug break-words">
@@ -104,19 +115,14 @@
                     <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                 </button>
             </div>
-
-            {{-- Animated Progress Bar Countdown --}}
-            <div class="h-1 w-full bg-wukirsari-sage overflow-hidden">
-                <div class="toast-progress-bar h-full {{ $flashTypes['error']['barColor'] }}" style="animation: toastProgressBar 3800ms linear forwards;"></div>
-            </div>
         </div>
     @endif
 </div>
 
 <style>
     @keyframes toastProgressBar {
-        from { width: 100%; }
-        to { width: 0%; }
+        from { transform: scaleX(1); }
+        to { transform: scaleX(0); }
     }
     @keyframes toastSpringIn {
         0% { transform: translateY(-26px) scale(0.92); opacity: 0; }
@@ -125,7 +131,7 @@
     }
     .toast-card {
         animation: toastSpringIn 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        transition: all 350ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1), opacity 350ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     .toast-card:hover .toast-progress-bar {
         animation-play-state: paused !important;
@@ -142,9 +148,10 @@
         }, 320);
     }
 
-    // Auto-dismiss setelah 3.8 detik
+    // Auto-dismiss hanya untuk toast non-error
     document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('.toast-card').forEach(function (card) {
+            if (card.dataset.autoDismiss === '0') return;
             let timeoutId = setTimeout(function () { dismissToast(card); }, 3800);
             card.addEventListener('mouseenter', () => clearTimeout(timeoutId));
             card.addEventListener('mouseleave', () => {
@@ -160,7 +167,9 @@
 
         const typeConfigs = {
             success: {
-                border: 'border-emerald-200/90 shadow-emerald-600/15',
+                role: 'status',
+                autoDismiss: true,
+                border: 'border-emerald-200',
                 iconWrapper: 'bg-emerald-100 text-emerald-700 ring-4 ring-emerald-50',
                 titleColor: 'text-emerald-800',
                 barColor: 'bg-emerald-700',
@@ -168,7 +177,9 @@
                 iconSvg: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>'
             },
             error: {
-                border: 'border-rose-200/90 shadow-rose-600/15',
+                role: 'alert',
+                autoDismiss: false,
+                border: 'border-rose-200',
                 iconWrapper: 'bg-rose-100 text-rose-700 ring-4 ring-rose-50',
                 titleColor: 'text-rose-800',
                 barColor: 'bg-rose-600',
@@ -176,7 +187,9 @@
                 iconSvg: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>'
             },
             warning: {
-                border: 'border-amber-200/90 shadow-amber-600/15',
+                role: 'alert',
+                autoDismiss: true,
+                border: 'border-amber-200',
                 iconWrapper: 'bg-amber-100 text-amber-700 ring-4 ring-amber-50',
                 titleColor: 'text-amber-800',
                 barColor: 'bg-amber-600',
@@ -184,7 +197,9 @@
                 iconSvg: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>'
             },
             info: {
-                border: 'border-sky-200/90 shadow-sky-600/15',
+                role: 'status',
+                autoDismiss: true,
+                border: 'border-sky-200',
                 iconWrapper: 'bg-sky-100 text-sky-700 ring-4 ring-sky-50',
                 titleColor: 'text-sky-800',
                 barColor: 'bg-sky-600',
@@ -195,8 +210,12 @@
 
         const cfg = typeConfigs[type] || typeConfigs.info;
         const card = document.createElement('div');
-        card.className = `toast-card pointer-events-auto w-full bg-white rounded-3xl border shadow-2xl overflow-hidden transform translate-y-0 opacity-100 scale-100 transition-all duration-300 ${cfg.border}`;
-        card.setAttribute('role', 'status');
+        card.className = `toast-card pointer-events-auto w-full bg-white rounded-3xl border shadow-lg overflow-hidden transform translate-y-0 opacity-100 scale-100 transition-[transform,opacity] duration-300 ${cfg.border}`;
+        card.setAttribute('role', cfg.role);
+
+        const progressHtml = cfg.autoDismiss
+            ? `<div class="h-1 w-full bg-wukirsari-sage overflow-hidden"><div class="toast-progress-bar h-full w-full origin-left ${cfg.barColor}" style="animation: toastProgressBar ${duration}ms linear forwards;"></div></div>`
+            : '';
 
         card.innerHTML = `
             <div class="p-3.5 sm:p-4 flex items-start gap-3.5">
@@ -205,7 +224,7 @@
                 </div>
                 <div class="flex-1 min-w-0 pt-0.5">
                     <div class="flex items-center justify-between gap-2 mb-1">
-                        <span class="text-xs font-bold uppercase tracking-wider ${cfg.titleColor}">${cfg.title}</span>
+                        <span class="text-xs font-bold ${cfg.titleColor}">${cfg.title}</span>
                         <span class="text-xs text-merapiText-muted font-medium">Baru saja</span>
                     </div>
                     <p class="toast-message text-xs font-semibold text-merapiText-primary leading-snug break-words"></p>
@@ -214,9 +233,7 @@
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
-            <div class="h-1 w-full bg-wukirsari-sage overflow-hidden">
-                <div class="toast-progress-bar h-full ${cfg.barColor}" style="animation: toastProgressBar ${duration}ms linear forwards;"></div>
-            </div>
+            ${progressHtml}
         `;
 
         const msgEl = card.querySelector('.toast-message');
@@ -226,10 +243,12 @@
 
         container.appendChild(card);
 
-        let timeoutId = setTimeout(() => dismissToast(card), duration);
-        card.addEventListener('mouseenter', () => clearTimeout(timeoutId));
-        card.addEventListener('mouseleave', () => {
-            timeoutId = setTimeout(() => dismissToast(card), 1500);
-        });
+        if (cfg.autoDismiss) {
+            let timeoutId = setTimeout(() => dismissToast(card), duration);
+            card.addEventListener('mouseenter', () => clearTimeout(timeoutId));
+            card.addEventListener('mouseleave', () => {
+                timeoutId = setTimeout(() => dismissToast(card), 1500);
+            });
+        }
     };
 </script>

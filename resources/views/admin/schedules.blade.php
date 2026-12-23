@@ -96,29 +96,59 @@
 
                 <x-slot:head>
                     <tr>
-                        <th class="py-3.5 px-4 w-12 text-center">No</th>
-                        <th class="py-3.5 px-4 text-center whitespace-nowrap">Aksi</th>
-                        <th class="py-3.5 px-5 min-w-[220px]">Nama Sesi</th>
-                        <th class="py-3.5 px-5 min-w-[180px] whitespace-nowrap">Rentang Waktu (WIB)</th>
-                        <th class="py-3.5 px-5 text-center min-w-[130px] whitespace-nowrap">Total Reservasi</th>
-                        <th class="py-3.5 px-5 text-center whitespace-nowrap">Status Operasional</th>
+                        <th class="py-3 px-4 min-w-[220px]">Nama Sesi</th>
+                        <th class="py-3 px-4 min-w-[180px] whitespace-nowrap">Rentang Waktu (WIB)</th>
+                        <th class="py-3 px-4 text-right min-w-[130px] whitespace-nowrap">Total Reservasi</th>
+                        <th class="py-3 px-4 text-center whitespace-nowrap">Status</th>
+                        <th class="py-3 px-4 text-right whitespace-nowrap">Aksi</th>
                     </tr>
                 </x-slot:head>
-                        @forelse($slots as $idx => $slot)
+                        @forelse($slots as $slot)
                             @php
                                 $startTimeFormatted = date('H:i', strtotime($slot->start_time));
                                 $endTimeFormatted = date('H:i', strtotime($slot->end_time));
                             @endphp
                             <tr class="hover:bg-wukirsari-cream/80 transition-colors {{ !$slot->is_active ? 'bg-wukirsari-cream/50 opacity-75' : '' }}">
-                                <!-- No -->
-                                <td class="py-4 px-4 text-center">
-                                    <span class="w-7 h-7 rounded-xl bg-wukirsari-sage text-merapiText-primary font-bold text-xs inline-flex items-center justify-center">
-                                         {{ $idx + 1 }}
+                                <!-- Nama Sesi -->
+                                <td class="py-3.5 px-4">
+                                    <div class="space-y-0.5">
+                                        <span class="font-bold text-merapiText-primary text-sm block leading-tight">{{ $slot->slot_label }}</span>
+                                        <span class="text-xs text-merapiText-muted font-medium block font-display tabular-nums tracking-wide">ID Sesi: #{{ $slot->id }}</span>
+                                    </div>
+                                </td>
+
+                                <!-- Rentang Waktu -->
+                                <td class="py-3.5 px-4 whitespace-nowrap">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-wukirsari-sage text-merapiText-primary font-bold text-xs font-display tabular-nums tracking-wide">
+                                        <x-icon name="clock" class="w-3.5 h-3.5 text-merapiText-muted" />
+                                        <span>{{ $startTimeFormatted }} &ndash; {{ $endTimeFormatted }} WIB</span>
                                     </span>
                                 </td>
 
+                                <!-- Total Reservasi -->
+                                <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200/80 shadow-2xs tabular-nums">
+                                        <span>{{ $slot->bookings_count ?? 0 }} Tiket</span>
+                                    </span>
+                                </td>
+
+                                <!-- Status Operasional -->
+                                <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                                    <form action="{{ route('admin.schedules.toggle', $slot->id) }}" method="POST" class="inline-block"
+                                          data-confirm-title="{{ $slot->is_active ? 'Tutup Sesi Jadwal' : 'Buka Sesi Jadwal' }}"
+                                          data-confirm-message="Ubah status operasional sesi keberangkatan <strong class='text-merapiText-primary font-bold'>{{ $slot->slot_label }}</strong> menjadi <strong class='{{ $slot->is_active ? 'text-amber-700' : 'text-emerald-700' }} font-bold'>{{ $slot->is_active ? 'TUTUP (LIBUR)' : 'BUKA (AKTIF)' }}</strong>?"
+                                          data-confirm-type="{{ $slot->is_active ? 'warning' : 'success' }}"
+                                          data-confirm-text="{{ $slot->is_active ? 'Ya, Tutup Sesi' : 'Ya, Buka Sesi' }}"
+                                          data-confirm-cancel="Batal">
+                                        @csrf
+                                        <button type="submit" title="Klik untuk mengubah status buka/tutup sesi" class="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer shadow-2xs {{ $slot->is_active ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100' : 'bg-wukirsari-sage text-merapiText-secondary border border-wukirsari-border hover:bg-slate-200' }}">
+                                            <span>{{ $slot->is_active ? 'Aktif' : 'Tutup' }}</span>
+                                        </button>
+                                    </form>
+                                </td>
+
                                 <!-- Aksi (Edit & Hapus) -->
-                                <td class="py-4 px-4 text-right whitespace-nowrap">
+                                <td class="py-3.5 px-4 text-right whitespace-nowrap">
                                     <x-admin.action-group>
                                         <x-action-button 
                                             type="edit"
@@ -143,50 +173,12 @@
                                         </form>
                                     </x-admin.action-group>
                                 </td>
-
-                                <!-- Nama Sesi -->
-                                <td class="py-3.5 px-5">
-                                    <div class="space-y-0.5">
-                                        <span class="font-bold text-merapiText-primary text-sm block leading-tight">{{ $slot->slot_label }}</span>
-                                        <span class="text-xs text-merapiText-muted font-medium block font-display tabular-nums tracking-wide">ID Sesi: #{{ $slot->id }}</span>
-                                    </div>
-                                </td>
-
-                                <!-- Rentang Waktu -->
-                                <td class="py-3.5 px-5 whitespace-nowrap">
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-wukirsari-sage text-merapiText-primary font-bold text-xs font-display tabular-nums tracking-wide">
-                                        <x-icon name="clock" class="w-3.5 h-3.5 text-merapiText-muted" />
-                                        <span>{{ $startTimeFormatted }} &ndash; {{ $endTimeFormatted }} WIB</span>
-                                    </span>
-                                </td>
-
-                                <!-- Total Reservasi -->
-                                <td class="py-3.5 px-5 text-center whitespace-nowrap">
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/80 shadow-2xs">
-                                        <span>{{ $slot->bookings_count ?? 0 }} Tiket</span>
-                                    </span>
-                                </td>
-
-                                <!-- Status Operasional -->
-                                <td class="py-3.5 px-5 text-center whitespace-nowrap">
-                                    <form action="{{ route('admin.schedules.toggle', $slot->id) }}" method="POST" class="inline-block"
-                                          data-confirm-title="{{ $slot->is_active ? 'Tutup Sesi Jadwal' : 'Buka Sesi Jadwal' }}"
-                                          data-confirm-message="Ubah status operasional sesi keberangkatan <strong class='text-merapiText-primary font-bold'>{{ $slot->slot_label }}</strong> menjadi <strong class='{{ $slot->is_active ? 'text-amber-700' : 'text-emerald-700' }} font-bold'>{{ $slot->is_active ? 'TUTUP (LIBUR)' : 'BUKA (AKTIF)' }}</strong>?"
-                                          data-confirm-type="{{ $slot->is_active ? 'warning' : 'success' }}"
-                                          data-confirm-text="{{ $slot->is_active ? 'Ya, Tutup Sesi' : 'Ya, Buka Sesi' }}"
-                                          data-confirm-cancel="Batal">
-                                        @csrf
-                                        <button type="submit" title="Klik untuk mengubah status buka/tutup sesi" class="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shadow-2xs {{ $slot->is_active ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100' : 'bg-wukirsari-sage text-merapiText-secondary border border-wukirsari-border hover:bg-slate-200' }}">
-                                            <span>{{ $slot->is_active ? 'Aktif' : 'Tutup' }}</span>
-                                        </button>
-                                    </form>
-                                </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6">
+                                <td colspan="5">
                                     <x-empty-state 
-                                        title="Belum Ada Sesi Keberangkatan Dibuat" 
+                                        title="Belum ada sesi keberangkatan" 
                                         description="Klik tombol Tambah Sesi Baru di atas untuk menambahkan slot waktu operasional pangkalan." 
                                         icon="clock" />
                                 </td>
@@ -208,7 +200,7 @@
                         <p class="text-xs text-merapiText-secondary">Tentukan jam dan batas armada per sesi</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeCreateScheduleModal()" class="w-8 h-8 rounded-full hover:bg-slate-200 text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
+                <button type="button" onclick="closeCreateScheduleModal()" class="btn-icon rounded-full hover:bg-slate-200 text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
                     <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                 </button>
             </div>
@@ -216,8 +208,8 @@
             <form action="{{ route('admin.schedules.store') }}" method="POST" class="p-6 space-y-4">
                 @csrf
                 <div>
-                    <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Nama Label Sesi <span class="text-rose-700">*</span></label>
-                    <input type="text" name="slot_label" required placeholder="Contoh: Sesi 1 Pagi (Sunrise)" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <label for="create_slot_label" class="block text-xs font-bold text-merapiText-primary mb-1.5">Nama Label Sesi <span class="text-rose-700">*</span></label>
+                    <input type="text" id="create_slot_label" name="slot_label" required placeholder="Contoh: Sesi 1 Pagi (Sunrise)" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
@@ -263,7 +255,7 @@
                         <p class="text-xs text-merapiText-secondary">Perbarui jam keberangkatan atau batas kuota</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeEditScheduleModal()" class="w-8 h-8 rounded-full hover:bg-slate-200 text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
+                <button type="button" onclick="closeEditScheduleModal()" class="btn-icon rounded-full hover:bg-slate-200 text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
                     <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
                 </button>
             </div>

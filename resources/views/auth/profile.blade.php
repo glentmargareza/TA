@@ -328,7 +328,7 @@
 </div>
 
 <div id="claimBookingModal" role="dialog" aria-modal="true" aria-labelledby="claimBookingModalTitle" class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-wukirsari-border animate-in fade-in zoom-in-95 duration-200">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-wukirsari-border">
         <div class="p-5 sm:p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white z-10 rounded-t-3xl">
             <div>
                 <h2 id="claimBookingModalTitle" class="text-base font-bold text-merapiText-primary font-display">Klaim Booking Saya</h2>

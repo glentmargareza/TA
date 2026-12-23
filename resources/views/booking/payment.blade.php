@@ -135,7 +135,7 @@
             
             <div class="lg:col-span-7 space-y-6">
                 
-                <div id="paymentMethodGroup" tabindex="-1" role="radiogroup" aria-label="Pilih metode pembayaran" class="grid grid-cols-1 lg:grid-cols-3 gap-3.5 focus:outline-none">
+                <div id="paymentMethodGroup" tabindex="-1" role="radiogroup" aria-label="Pilih metode pembayaran" class="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
 
                     <button type="button" id="tabBtnBri" onclick="switchTab('bri')" role="radio" aria-checked="true"
                          class="p-4 sm:p-5 rounded-3xl border transition-all cursor-pointer text-left bg-white option-card sel relative flex items-start gap-3.5">
@@ -526,7 +526,7 @@
                             @elseif($booking->booking_status === 'DP_PAID')
                                 <span class="inline-block text-xs px-2.5 py-0.5 rounded-full font-semibold bg-wukirsari-sage text-wukirsari-primary whitespace-nowrap">DP Terverifikasi</span>
                             @elseif($booking->booking_status === 'WAITING_CONFIRMATION')
-                                <span class="inline-block text-xs px-2.5 py-0.5 rounded-full font-semibold bg-blue-100 text-blue-800 whitespace-nowrap">Menunggu Verifikasi</span>
+                                <span class="inline-block text-xs px-2.5 py-0.5 rounded-full font-semibold bg-sky-100 text-sky-800 whitespace-nowrap">Menunggu Verifikasi</span>
                             @else
                                 <span class="inline-block text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-800 whitespace-nowrap">Menunggu Pembayaran</span>
                             @endif
@@ -535,7 +535,7 @@
 
                     <!-- Informasi Paket Wisata -->
                     <div class="flex items-start gap-3.5 p-3.5 rounded-lg bg-wukirsari-cream/60 border border-wukirsari-border">
-                        <img src="{{ asset($booking->package->cover_image) }}" alt="{{ $booking->package->name }}"
+                        <img src="{{ asset($booking->package->cover_image) }}" width="64" height="64" alt="{{ $booking->package->name }}"
                              class="w-16 h-16 rounded-lg object-cover shrink-0 border border-wukirsari-border"
                              onerror="this.onerror=null; this.src='/img/short_trip.jpeg';">
                         <div class="flex-1 min-w-0">
@@ -606,7 +606,7 @@
                         <div class="flex items-center justify-between gap-2 text-xs text-merapiText-secondary" id="summaryAdminFeeRow">
                             <span class="flex items-center gap-1.5">
                                 <span>Biaya Layanan</span>
-                                <span id="summaryAdminMethodBadge" class="text-xs font-bold px-1.5 py-0.5 rounded-lg bg-blue-100 text-blue-800 whitespace-nowrap">BRI VA</span>
+                                <span id="summaryAdminMethodBadge" class="text-xs font-bold px-1.5 py-0.5 rounded-lg bg-sky-100 text-sky-800 whitespace-nowrap">BRI VA</span>
                             </span>
                             <span class="font-semibold text-merapiText-primary whitespace-nowrap" id="summaryAdminFeeVal">
                                 Rp {{ number_format($briFee['admin_fee'], 0, ',', '.') }}
@@ -780,7 +780,7 @@
         if (method === 'bri') {
             if (feeBadge) {
                 feeBadge.textContent = 'BRI VA';
-                feeBadge.className = 'text-xs font-bold px-1.5 py-0.5 rounded-lg bg-blue-100 text-blue-800 whitespace-nowrap';
+                feeBadge.className = 'text-xs font-bold px-1.5 py-0.5 rounded-lg bg-sky-100 text-sky-800 whitespace-nowrap';
             }
             feeVal.textContent = 'Rp ' + Number(fee).toLocaleString('id-ID');
             feeVal.className = 'font-semibold text-merapiText-primary whitespace-nowrap';

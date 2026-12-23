@@ -67,9 +67,9 @@
                 
                 <!-- Pencarian -->
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-bold text-merapiText-primary mb-1">Cari Pengeluaran</label>
+                    <label for="expense_search" class="block text-xs font-bold text-merapiText-primary mb-1">Cari Pengeluaran</label>
                     <div class="relative">
-                        <input type="text" name="search" value="{{ $search }}" placeholder="Ketik nama pengeluaran, no. bukti, keterangan..." class="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                        <input type="text" id="expense_search" name="search" value="{{ $search }}" placeholder="Ketik nama pengeluaran, no. bukti, keterangan..." class="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
                         <svg class="w-4 h-4 text-merapiText-muted absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     </div>
                 </div>
@@ -204,17 +204,16 @@
 
                 <x-slot:head>
                     <tr>
-                        <th class="py-3.5 px-4 w-12 text-center">No</th>
-                        <th class="py-3.5 px-4 whitespace-nowrap">Tanggal</th>
-                        <th class="py-3.5 px-4">Nama Pengeluaran</th>
-                        <th class="py-3.5 px-4">Kategori</th>
-                        <th class="py-3.5 px-4 text-right whitespace-nowrap">Nominal</th>
-                        <th class="py-3.5 px-4">Keterangan</th>
-                        <th class="py-3.5 px-4 text-center">Bukti</th>
-                        <th class="py-3.5 px-4 text-center whitespace-nowrap w-28">Aksi</th>
+                        <th class="py-3 px-4 whitespace-nowrap">Tanggal</th>
+                        <th class="py-3 px-4">Nama Pengeluaran</th>
+                        <th class="py-3 px-4">Kategori</th>
+                        <th class="py-3 px-4 text-right whitespace-nowrap">Nominal</th>
+                        <th class="py-3 px-4">Keterangan</th>
+                        <th class="py-3 px-4 text-center">Bukti</th>
+                        <th class="py-3 px-4 text-right whitespace-nowrap w-28">Aksi</th>
                     </tr>
                 </x-slot:head>
-                            @forelse($expenses as $index => $expense)
+                            @forelse($expenses as $expense)
                             @php
                                 $badgeStyle = 'bg-wukirsari-sage text-merapiText-primary border-wukirsari-border';
                                 switch($expense->category) {
@@ -228,7 +227,7 @@
                                         $badgeStyle = 'bg-emerald-50 text-emerald-800 border-emerald-200';
                                         break;
                                     case 'Operasional Pos':
-                                        $badgeStyle = 'bg-blue-50 text-blue-800 border-blue-200';
+                                        $badgeStyle = 'bg-sky-50 text-sky-800 border-sky-200';
                                         break;
                                     case 'Kebersihan':
                                         $badgeStyle = 'bg-teal-50 text-teal-800 border-teal-200';
@@ -240,15 +239,10 @@
                                         $badgeStyle = 'bg-orange-50 text-orange-800 border-orange-200';
                                         break;
                                     default:
-                                        $badgeStyle = 'bg-purple-50 text-purple-800 border-purple-200';
+                                        $badgeStyle = 'bg-slate-100 text-slate-800 border-slate-300';
                                 }
                             @endphp
                             <tr class="hover:bg-wukirsari-cream/60 transition-colors">
-                                <!-- No -->
-                                <td class="py-3.5 px-4 text-center text-merapiText-muted font-semibold">
-                                    {{ $expenses->firstItem() + $index }}
-                                </td>
-
                                 <!-- Tanggal -->
                                 <td class="py-3.5 px-4 whitespace-nowrap">
                                     <div class="font-bold text-merapiText-primary">{{ $expense->date->translatedFormat('d M Y') }}</div>
@@ -364,7 +358,7 @@
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="8" class="py-12 text-center text-merapiText-muted">
+                                <td colspan="7" class="py-12 text-center text-merapiText-muted">
                                     <div class="max-w-sm mx-auto space-y-3">
                                         <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto">
                                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
@@ -410,7 +404,7 @@
                         <p class="text-xs text-emerald-200/90 mt-0.5">Input biaya operasional, BBM, armada jeep, pos, atau utilitas.</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeCreateExpenseModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup modal">
+                <button type="button" onclick="closeCreateExpenseModal()" class="btn-icon rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup modal">
                     <x-icon name="x-mark" class="w-4 h-4" />
                 </button>
             </div>
@@ -510,7 +504,7 @@
                         <p class="text-xs text-emerald-200/90 mt-0.5">Perbarui rincian atau bukti kuitansi pengeluaran.</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeEditExpenseModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup modal">
+                <button type="button" onclick="closeEditExpenseModal()" class="btn-icon rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup modal">
                     <x-icon name="x-mark" class="w-4 h-4" />
                 </button>
             </div>
@@ -630,7 +624,7 @@
                         <p class="text-xs text-emerald-200/90 mt-0.5">Rincian audit dan lampiran nota pembayaran.</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeDetailExpenseModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup modal">
+                <button type="button" onclick="closeDetailExpenseModal()" class="btn-icon rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup modal">
                     <x-icon name="x-mark" class="w-4 h-4" />
                 </button>
             </div>

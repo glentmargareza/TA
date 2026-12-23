@@ -1,5 +1,5 @@
 <div id="globalCustomConfirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" class="fixed inset-0 z-[9999] bg-slate-900/65 flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
-    <div id="globalCustomConfirmCard" class="relative bg-white rounded-3xl max-w-sm sm:max-w-md w-full p-6 sm:p-7 shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0 text-center">
+    <div id="globalCustomConfirmCard" class="relative bg-white rounded-3xl max-w-sm sm:max-w-md w-full p-6 sm:p-7 shadow-2xl border border-wukirsari-border transform transition-[transform,opacity] duration-200 scale-95 opacity-0 text-center">
         
         <button type="button" onclick="closeConfirmModal()" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -24,8 +24,8 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
             </div>
-            <!-- Icon Info (Blue) -->
-            <div id="confirmIconInfo" class="hidden text-blue-600">
+            <!-- Icon Info (Sky) -->
+            <div id="confirmIconInfo" class="hidden text-sky-700">
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -33,7 +33,7 @@
         </div>
 
         <!-- Title -->
-        <p id="confirmModalTitle" class="text-lg sm:text-xl font-black text-merapiText-primary tracking-tight mb-2">
+        <p id="confirmModalTitle" class="text-lg sm:text-xl font-extrabold text-merapiText-primary tracking-tight mb-2">
             Konfirmasi Tindakan
         </p>
 
@@ -44,10 +44,10 @@
 
         <!-- Action Buttons -->
         <div class="flex items-center gap-3">
-            <button type="button" id="btnConfirmCancel" onclick="closeConfirmModal()" class="btn-sm flex-1 px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition-all cursor-pointer shadow-2xs inline-flex items-center justify-center">
+            <button type="button" id="btnConfirmCancel" onclick="closeConfirmModal()" class="btn-sm flex-1 px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition-colors cursor-pointer shadow-2xs inline-flex items-center justify-center">
                 Batal
             </button>
-            <button type="button" id="btnConfirmSubmit" class="btn-sm flex-1 px-4 rounded-xl text-white transition-all cursor-pointer shadow-sm hover:shadow inline-flex items-center justify-center">
+            <button type="button" id="btnConfirmSubmit" class="btn-sm flex-1 px-4 rounded-xl text-white transition-colors cursor-pointer shadow-sm hover:shadow inline-flex items-center justify-center">
                 Ya, Konfirmasi
             </button>
         </div>
@@ -58,6 +58,7 @@
     (function () {
         let currentCallback = null;
         let currentForm = null;
+        let previousActiveEl = null;
 
         // Make sure modal is attached to document.body so no parent CSS overflow/stacking context interferes
         function ensureModalInBody() {
@@ -139,9 +140,14 @@
                 if (el) el.classList.add('hidden');
             });
 
-            // Reset wrapper and submit button classes
+            // Reset wrapper and submit button classes without dropping btn-sm / flex layout
             iconWrapper.className = 'w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-xs border ';
-            btnSubmit.className = 'flex-1 py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white transition-all cursor-pointer shadow-sm hover:shadow ';
+            btnSubmit.classList.remove(
+                'bg-emerald-700', 'hover:bg-emerald-800',
+                'bg-rose-600', 'hover:bg-rose-700',
+                'bg-sky-700', 'hover:bg-sky-800',
+                'bg-amber-700', 'hover:bg-amber-800'
+            );
 
             if (type === 'success') {
                 document.getElementById('confirmIconSuccess').classList.remove('hidden');
@@ -153,19 +159,23 @@
                 btnSubmit.classList.add('bg-rose-600', 'hover:bg-rose-700');
             } else if (type === 'info') {
                 document.getElementById('confirmIconInfo').classList.remove('hidden');
-                iconWrapper.classList.add('bg-blue-50', 'border-blue-200');
-                btnSubmit.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                iconWrapper.classList.add('bg-sky-50', 'border-sky-200');
+                btnSubmit.classList.add('bg-sky-700', 'hover:bg-sky-800');
             } else { // warning
                 document.getElementById('confirmIconWarning').classList.remove('hidden');
                 iconWrapper.classList.add('bg-amber-50', 'border-amber-200');
                 btnSubmit.classList.add('bg-amber-700', 'hover:bg-amber-800');
             }
 
-            // Show modal with animation
+            // Show modal with animation and move focus to Cancel button (safer default)
+            previousActiveEl = document.activeElement;
             modal.classList.remove('hidden');
             requestAnimationFrame(() => {
                 card.classList.remove('scale-95', 'opacity-0');
                 card.classList.add('scale-100', 'opacity-100');
+                if (btnCancel && typeof btnCancel.focus === 'function') {
+                    btnCancel.focus();
+                }
             });
         };
 
@@ -180,6 +190,10 @@
                 modal.classList.add('hidden');
                 currentCallback = null;
                 currentForm = null;
+                if (previousActiveEl && typeof previousActiveEl.focus === 'function') {
+                    previousActiveEl.focus();
+                    previousActiveEl = null;
+                }
             }, 150);
         };
 
@@ -214,12 +228,16 @@
                 });
             }
 
-            // Keyboard shortcut support (Esc = cancel, Enter = confirm)
+            // Keyboard shortcut support (Esc = cancel, Enter confirms only when focus isn't on an interactive control)
             document.addEventListener('keydown', function (e) {
                 if (modal && !modal.classList.contains('hidden')) {
                     if (e.key === 'Escape') {
                         closeConfirmModal();
                     } else if (e.key === 'Enter') {
+                        const tag = document.activeElement ? document.activeElement.tagName : '';
+                        if (tag === 'BUTTON' || tag === 'A' || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+                            return;
+                        }
                         e.preventDefault();
                         btnSubmit.click();
                     }

@@ -43,7 +43,7 @@
 
                 @if(!isset($actions))
                 <div class="{{ $actionCols }}">
-                    <button type="submit" class="btn-sm flex-1 px-3.5 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <button type="submit" class="btn-sm flex-1 px-3.5 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white transition-colors shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                         <x-icon :name="$submitIcon ?? 'search'" class="w-3.5 h-3.5 shrink-0" />
                         <span>{{ $submitLabel }}</span>
                     </button>
@@ -66,14 +66,14 @@
 
                 @if(!isset($actions))
                 <div class="flex items-center gap-2">
-                    <button type="submit" class="btn-sm px-4 rounded-lg bg-wukirsari-primary hover:bg-wukirsari-hover text-white transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <button type="submit" class="btn-sm px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white transition-colors shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                         <x-icon :name="$submitIcon ?? 'search'" class="w-3.5 h-3.5 shrink-0" />
                         <span>{{ $submitLabel }}</span>
                     </button>
                     @if($resetUrl)
                         <a href="{{ $resetUrl }}"
                            data-role="clear-filter"
-                           class="btn-sm px-3.5 rounded-lg border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-secondary hover:text-rose-700 transition-colors inline-flex items-center justify-center gap-1 whitespace-nowrap shadow-2xs {{ $isFiltered ? '' : 'hidden' }}"
+                           class="btn-sm px-3.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-secondary hover:text-rose-700 transition-colors inline-flex items-center justify-center gap-1 whitespace-nowrap shadow-2xs {{ $isFiltered ? '' : 'hidden' }}"
                            title="Reset pencarian">
                             <span>Reset</span>
                         </a>

@@ -383,12 +383,12 @@
 
                         <x-slot:head>
                             <tr>
-                                <th class="py-3 px-4 text-center whitespace-nowrap">Aksi</th>
                                 <th class="py-3 px-4">Kode Booking</th>
-                                <th class="py-3 px-4">Nama Pemesan</th>
+                                <th class="py-3 px-4">Wisatawan</th>
                                 <th class="py-3 px-4">Paket Wisata</th>
                                 <th class="py-3 px-4">Tanggal</th>
                                 <th class="py-3 px-4">Status</th>
+                                <th class="py-3 px-4 text-right whitespace-nowrap">Aksi</th>
                             </tr>
                         </x-slot:head>
                                     @forelse($recentBookings as $rb)
@@ -424,13 +424,6 @@
                                         ];
                                     @endphp
                                     <tr class="hover:bg-wukirsari-cream/70 transition-colors">
-                                        <td class="py-3 px-4 text-center">
-                                            <div class="flex items-center justify-center gap-1.5">
-                                                <button type="button" data-booking='@json($rbDetail)' onclick="openBookingDetailModal(this)" class="btn-icon inline-flex items-center justify-center rounded-xl border border-wukirsari-border bg-white hover:bg-emerald-50 hover:border-emerald-300 text-merapiText-secondary hover:text-emerald-700 shadow-2xs transition-all cursor-pointer" title="Lihat Detail Pesanan" aria-label="Lihat detail {{ $rb->booking_code }}">
-                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                                                </button>
-                                            </div>
-                                        </td>
                                         <td class="py-3 px-4 font-display tabular-nums tracking-wide font-bold text-merapiText-primary">
                                             {{ $rb->booking_code }}
                                         </td>
@@ -461,11 +454,11 @@
                                                 Dikonfirmasi (DP)
                                             </span>
                                             @elseif($rb->booking_status === 'WAITING_CONFIRMATION')
-                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800">
+                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">
                                                 Menunggu Verifikasi
                                             </span>
                                             @elseif($rb->booking_status === 'COMPLETED')
-                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-800">
                                                 Selesai
                                             </span>
                                             @elseif($rb->booking_status === 'CANCELLED')
@@ -478,17 +471,19 @@
                                             </span>
                                             @endif
                                         </td>
+                                        <td class="py-3 px-4 text-right whitespace-nowrap">
+                                            <button type="button" data-booking='@json($rbDetail)' onclick="openBookingDetailModal(this)" class="btn-icon inline-flex items-center justify-center rounded-xl border border-wukirsari-border bg-white hover:bg-emerald-50 hover:border-emerald-300 text-merapiText-secondary hover:text-emerald-700 shadow-2xs transition-colors cursor-pointer" title="Lihat Detail Pesanan" aria-label="Lihat detail {{ $rb->booking_code }}">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                            </button>
+                                        </td>
                                     </tr>
                                     @empty
                                     <tr>
-                                        <td colspan="6" class="py-12 text-center">
-                                            <div class="flex flex-col items-center justify-center text-merapiText-muted">
-                                                <svg class="w-8 h-8 mb-2 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                                                </svg>
-                                                <p class="text-xs font-semibold text-merapiText-secondary">Belum ada booking terbaru</p>
-                                                <p class="text-xs text-merapiText-muted mt-0.5">Semua reservasi booking yang masuk akan ditampilkan di sini.</p>
-                                            </div>
+                                        <td colspan="6">
+                                            <x-empty-state
+                                                title="Belum ada booking terbaru"
+                                                description="Semua reservasi yang masuk akan ditampilkan di sini."
+                                                icon="calendar" />
                                         </td>
                                     </tr>
                                     @endforelse

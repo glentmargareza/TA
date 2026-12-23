@@ -7,7 +7,7 @@
         </button>
         <div class="flex items-center gap-2">
             <img src="{{ asset('img/logo.png') }}" alt="Logo Jeep Wukirsari" width="28" height="28" class="w-7 h-7 object-contain">
-            <span class="font-black text-sm tracking-tight font-display">Jeep Wukirsari</span>
+            <span class="font-extrabold text-sm tracking-tight font-display">Jeep Wukirsari</span>
         </div>
     </div>
     <div class="flex items-center gap-2 pr-1">

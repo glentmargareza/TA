@@ -82,7 +82,7 @@
     $config = $configs[$type] ?? $configs['view'];
     $iconName = $icon ?? $config['icon'];
     $tooltip = $title ?: $config['defaultTitle'];
-    $baseClasses = 'btn-icon p-1.5 rounded-xl border text-sm font-semibold shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center shrink-0 ' . $config['classes'];
+    $baseClasses = 'btn-icon p-1.5 rounded-xl border text-sm font-semibold shadow-2xs transition-colors cursor-pointer inline-flex items-center justify-center shrink-0 ' . $config['classes'];
 @endphp
 
 @if($as === 'a')

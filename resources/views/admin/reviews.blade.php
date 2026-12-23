@@ -47,7 +47,7 @@
 
             <!-- Input Search -->
             <div class="flex-1 min-w-0 sm:w-64 md:ml-auto">
-                <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama, kota, ulasan..." class="w-full px-3.5 py-2 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-wukirsari-cream shadow-2xs">
+                <input type="text" name="search" value="{{ $search }}" aria-label="Cari nama, kota, atau ulasan" placeholder="Cari nama, kota, ulasan..." class="w-full px-3.5 py-2 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-wukirsari-cream shadow-2xs">
             </div>
 
         </x-admin.filter-card>
@@ -104,16 +104,43 @@
 
                 <x-slot:head>
                     <tr>
-                        <th class="py-3 px-4 text-center whitespace-nowrap">Aksi</th>
                         <th class="py-3 px-4">Wisatawan</th>
                         <th class="py-3 px-4">Paket Wisata</th>
-                        <th class="py-3 px-4">Rating</th>
+                        <th class="py-3 px-4 text-right whitespace-nowrap">Rating</th>
                         <th class="py-3 px-4">Komentar / Pengalaman</th>
-                        <th class="py-3 px-4">Waktu</th>
+                        <th class="py-3 px-4 whitespace-nowrap">Waktu</th>
+                        <th class="py-3 px-4 text-right whitespace-nowrap">Aksi</th>
                     </tr>
                 </x-slot:head>
                         @forelse($reviews as $rev)
                         <tr class="hover:bg-wukirsari-cream/70 transition-colors">
+                            <td class="py-3.5 px-4">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0">
+                                        {{ strtoupper(substr($rev->user->name ?? 'W', 0, 1)) }}
+                                    </div>
+                                    <div>
+                                        <span class="font-bold text-merapiText-primary block">{{ $rev->user->name ?? 'Wisatawan' }}</span>
+                                        <span class="text-xs text-merapiText-muted block">{{ $rev->city ?? 'Indonesia' }}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-3.5 px-4 text-merapiText-secondary font-medium">
+                                {{ $rev->package->name ?? 'Tour Jeep Merapi' }}
+                            </td>
+                            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                                <span class="inline-flex items-center justify-center gap-1 text-amber-700 font-bold leading-none bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200 text-xs tabular-nums">
+                                    <x-icon name="star" class="w-3.5 h-3.5 text-amber-700 shrink-0 -translate-y-[0.5px]" />
+                                    <span>{{ $rev->rating }}.0</span>
+                                </span>
+                            </td>
+                            <td class="py-3.5 px-4 max-w-sm text-merapiText-secondary italic">
+                                "{{ $rev->comment }}"
+                            </td>
+                            <td class="py-3.5 px-4 text-merapiText-muted text-xs whitespace-nowrap">
+                                <div>{{ $rev->created_at->diffForHumans() }}</div>
+                                <div class="text-xs text-merapiText-muted">{{ $rev->created_at->format('d/m/Y H:i') }}</div>
+                            </td>
                             <td class="py-3.5 px-4 text-right whitespace-nowrap">
                                 <x-admin.action-group>
                                     <!-- Tombol Edit Admin -->
@@ -139,39 +166,12 @@
                                     </form>
                                 </x-admin.action-group>
                             </td>
-                            <td class="py-3.5 px-4">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0">
-                                        {{ strtoupper(substr($rev->user->name ?? 'W', 0, 1)) }}
-                                    </div>
-                                    <div>
-                                        <span class="font-bold text-merapiText-primary block">{{ $rev->user->name ?? 'Wisatawan' }}</span>
-                                        <span class="text-xs text-merapiText-muted block">{{ $rev->city ?? 'Indonesia' }}</span>
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="py-3.5 px-4 text-merapiText-secondary font-medium">
-                                {{ $rev->package->name ?? 'Tour Jeep Merapi' }}
-                            </td>
-                            <td class="py-3.5 px-4">
-                                <span class="inline-flex items-center justify-center gap-1 text-amber-700 font-bold leading-none bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200 text-xs tabular-nums">
-                                    <x-icon name="star" class="w-3.5 h-3.5 text-amber-700 shrink-0 -translate-y-[0.5px]" />
-                                    <span>{{ $rev->rating }}.0</span>
-                                </span>
-                            </td>
-                            <td class="py-3.5 px-4 max-w-sm text-merapiText-secondary italic">
-                                "{{ $rev->comment }}"
-                            </td>
-                            <td class="py-3.5 px-4 text-merapiText-muted text-xs whitespace-nowrap">
-                                <div>{{ $rev->created_at->diffForHumans() }}</div>
-                                <div class="text-xs text-merapiText-muted">{{ $rev->created_at->format('d/m/Y H:i') }}</div>
-                            </td>
                         </tr>
                         @empty
                         <tr>
                             <td colspan="6">
                                 <x-empty-state 
-                                    title="Tidak Ada Ulasan yang Sesuai" 
+                                    title="Belum ada ulasan yang sesuai" 
                                     description="Coba sesuaikan kata kunci pencarian atau pilih filter bintang lainnya." 
                                     icon="search" />
                             </td>
@@ -213,12 +213,12 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-merapiText-primary mb-1">Kota Asal Wisatawan</label>
+                    <label for="adminEditCityInput" class="block text-xs font-semibold text-merapiText-primary mb-1">Kota Asal Wisatawan</label>
                     <input type="text" name="city" id="adminEditCityInput" placeholder="Contoh: Jakarta / Surabaya" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-merapiText-primary mb-1">Isi Ulasan / Komentar *</label>
+                    <label for="adminEditCommentTextarea" class="block text-xs font-semibold text-merapiText-primary mb-1">Isi Ulasan / Komentar *</label>
                     <textarea name="comment" id="adminEditCommentTextarea" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
 

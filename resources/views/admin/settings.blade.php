@@ -296,7 +296,7 @@
                             <!-- Slide 01: Background Utama Beranda -->
                             <div class="max-w-3xl space-y-3.5 sm:space-y-4">
                                 <div class="flex items-center justify-between">
-                                    <h3 class="text-xs sm:text-sm font-bold text-merapiText-primary">Slide 01 &mdash; Background Utama Beranda</h3>
+                                    <h3 class="text-xs sm:text-sm font-bold text-merapiText-primary">Slide 01 - Background Utama Beranda</h3>
                                 </div>
 
                                 <!-- Live Cinematic Preview Box (Responsive Height) -->

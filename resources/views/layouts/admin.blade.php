@@ -27,7 +27,7 @@
     <!-- Global Confirmation Modal -->
     @include('admin.partials.confirm-modal')
 
-    <!-- Pop-up Toast Melayang (Standar POS-Apotek) -->
+    <!-- Pop-up Toast Melayang -->
     <x-toast />
 
     @stack('scripts')

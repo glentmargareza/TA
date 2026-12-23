@@ -43,17 +43,17 @@
         {{-- Status Badge --}}
         <div class="flex justify-center mb-5">
             @if($booking->booking_status === 'FULL_PAID')
-            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black border border-emerald-200">
+            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200">
                 <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
                 TIKET SAH: LUNAS
             </span>
             @elseif($booking->booking_status === 'DP_PAID')
-            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-amber-100 text-amber-800 text-xs font-black border border-amber-200">
+            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-amber-100 text-amber-800 text-xs font-bold border border-amber-200">
                 <span class="w-2 h-2 rounded-full bg-amber-600"></span>
                 DP TERBAYAR: LUNASI DI LOKET
             </span>
             @elseif($booking->booking_status === 'PENDING')
-            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-wukirsari-sage text-merapiText-primary text-xs font-black border border-wukirsari-border">
+            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-wukirsari-sage text-merapiText-primary text-xs font-bold border border-wukirsari-border">
                 <span class="w-2 h-2 rounded-full bg-slate-400"></span>
                 MENUNGGU PEMBAYARAN
             </span>

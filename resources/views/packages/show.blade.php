@@ -66,7 +66,7 @@
                                 <img src="{{ $imgUrl }}" width="240" height="150" loading="lazy" alt="Galeri {{ $package->name }} {{ $index + 1 }}" class="w-full h-full object-cover">
                             </button>
                             @if(auth()->check() && auth()->user()->role === 'admin')
-                            <button type="button" onclick="openPackagePhotosModal('gallery_{{ $index }}')" title="Ganti Foto Galeri {{ $index + 1 }}" class="absolute top-1.5 right-1.5 z-10 w-6 h-6 rounded-lg bg-white/95 hover:bg-white text-wukirsari-primary shadow-md inline-flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity border border-wukirsari-border cursor-pointer">
+                            <button type="button" onclick="openPackagePhotosModal('gallery_{{ $index }}')" title="Ganti Foto Galeri {{ $index + 1 }}" aria-label="Ganti foto galeri {{ $index + 1 }}" class="btn-icon absolute top-1.5 right-1.5 z-10 rounded-lg bg-white/95 hover:bg-white text-wukirsari-primary shadow-md inline-flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100 transition-opacity border border-wukirsari-border cursor-pointer">
                                 <x-icon name="pencil" class="w-3.5 h-3.5 shrink-0" />
                             </button>
                             @endif
@@ -692,7 +692,7 @@
                 </div>
 
                 <div class="relative aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden bg-slate-900 border-2 border-wukirsari-border shadow-inner group">
-                    <img id="coverModalPreview" src="{{ $package->cover_image }}" alt="Preview Cover" class="w-full h-full object-cover">
+                    <img id="coverModalPreview" src="{{ $package->cover_image }}" width="800" height="450" alt="Preview Cover" class="w-full h-full object-cover">
                     <div class="absolute bottom-3 left-3 bg-black/80 text-white text-xs font-semibold px-3 py-1 rounded-lg flex items-center">
                         <span id="coverPreviewLabel">Preview Foto Aktif</span>
                     </div>
@@ -746,7 +746,7 @@
                         </div>
 
                         <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900 border border-wukirsari-border shadow-inner">
-                            <img id="gallery_preview_{{ $i }}" src="{{ $curThumb }}" alt="Galeri {{ $i + 1 }}" class="w-full h-full object-cover">
+                            <img id="gallery_preview_{{ $i }}" src="{{ $curThumb }}" width="400" height="250" alt="Galeri {{ $i + 1 }}" class="w-full h-full object-cover">
                             <span id="gallery_label_{{ $i }}" class="absolute bottom-2 left-2 bg-black/80 text-white text-xs font-medium px-2 py-0.5 rounded-lg">
                                 Foto Saat Ini
                             </span>

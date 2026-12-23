@@ -6,10 +6,12 @@
     'mobileCards' => null,  // array alternatif: [['title' => '...', 'status' => '...', 'fields' => [...], 'actions' => '...']]
     'horizontalScroll' => false, // true untuk tabel keuangan yang tetap tabel geser horizontal di mobile
     'tableClass' => 'w-full text-left text-xs min-w-[680px] tabular-nums',
+    'tbodyId' => null,
     'emptyText' => 'Belum ada data.',
 ])
 
 @php
+    $resolvedTableClass = str_contains($tableClass, 'tabular-nums') ? $tableClass : ($tableClass . ' tabular-nums');
     $hasMobileMode = ($columns && $rows !== null) || $mobileCards !== null || isset($mobile);
     $resolvedCards = [];
     if ($mobileCards !== null) {
@@ -93,13 +95,13 @@
     <div class="{{ $hasMobileMode ? 'hidden sm:block overflow-x-auto' : ($horizontalScroll ? 'relative' : 'overflow-x-auto') }}">
         @if($horizontalScroll)
         <div class="overflow-x-auto" data-scroll="table">
-            <table class="{{ $tableClass }}">
+            <table class="{{ $resolvedTableClass }}">
                 @if(isset($head))
                 <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border select-none">
                     {{ $head }}
                 </thead>
                 @endif
-                <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
+                <tbody @if($tbodyId) id="{{ $tbodyId }}" @endif class="divide-y divide-wukirsari-border text-merapiText-primary">
                     {{ $slot }}
                 </tbody>
                 @if(isset($foot))
@@ -109,13 +111,13 @@
         </div>
         <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white via-white/75 to-transparent sm:hidden"></div>
         @else
-        <table class="{{ $tableClass }}">
+        <table class="{{ $resolvedTableClass }}">
             @if(isset($head))
             <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border select-none">
                 {{ $head }}
             </thead>
             @endif
-            <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
+            <tbody @if($tbodyId) id="{{ $tbodyId }}" @endif class="divide-y divide-wukirsari-border text-merapiText-primary">
                 {{ $slot }}
             </tbody>
             @if(isset($foot))
