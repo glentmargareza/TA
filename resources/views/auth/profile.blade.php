@@ -408,6 +408,10 @@
                         <input type="password" name="password_confirmation" id="profileConfirmPassword" placeholder="Ketik ulang sandi" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
                     </div>
                 </div>
+                <div class="mt-3">
+                    <label for="profileCurrentPassword" class="block text-xs font-medium text-merapiText-secondary mb-1">Kata Sandi Saat Ini (wajib jika mengganti email)</label>
+                    <input type="password" name="current_password" id="profileCurrentPassword" autocomplete="current-password" placeholder="Masukkan kata sandi saat ini" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
+                </div>
             </div>
 
             <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-wukirsari-border">

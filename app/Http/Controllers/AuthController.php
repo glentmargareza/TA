@@ -207,11 +207,19 @@ public function login(Request $request)
         }
 
         $validated = $request->validate([
-            'name'     => 'required|string|max:100',
-            'email'    => 'required|email|max:100|unique:users,email,' . $user->id,
-            'phone'    => 'required|string|max:20',
-            'password' => 'nullable|string|min:6|confirmed',
+            'name'             => 'required|string|max:100',
+            'email'            => 'required|email|max:100|unique:users,email,' . $user->id,
+            'phone'            => 'required|string|max:20',
+            'current_password' => 'nullable|string',
+            'password'         => 'nullable|string|min:6|confirmed',
         ]);
+
+        $emailChanged = strtolower(trim($validated['email'])) !== strtolower(trim((string) $user->email));
+        if ($emailChanged && (empty($validated['current_password']) || !Hash::check($validated['current_password'], $user->password))) {
+            return redirect()->route('profile')->withErrors([
+                'current_password' => 'Masukkan kata sandi saat ini untuk mengubah alamat email.',
+            ]);
+        }
 
         $user->name  = $validated['name'];
         $user->email = $validated['email'];
