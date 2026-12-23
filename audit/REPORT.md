@@ -1,11 +1,11 @@
 # Laporan Audit UI Otomatis — Jeep Wukirsari
 
-Dihasilkan: 2026-12-22T10:45:42.114Z | Total halaman × viewport: **108** | **TERALIHKAN**: **0**
+Dihasilkan: 2026-12-23T06:15:54.910Z | Total halaman × viewport: **108** | **TERALIHKAN**: **0**
 
 ## Perubahan sejak baseline
 - **Temuan BARU**: 12
-- **Temuan TERSELESAIKAN**: 73
-- **Temuan Tetap**: 110
+- **Temuan TERSELESAIKAN**: 70
+- **Temuan Tetap**: 113
 - Contoh baru: `desktop:01-home|color|backgroundColor:#0B2012`, `desktop:01-home|color|backgroundColor:#0E2716`, `desktop:08-reviews-index|color|backgroundColor:#0B2012`
 - Contoh selesai: `desktop:05-booking-payment|req|http://127.0.0.1:8000/booking/slot-availability?trip_date=2026-12-14&jeep_quantity=2`, `desktop:05-booking-payment|color|backgroundColor:#00529C`, `desktop:05-booking-payment|color|color:#0C4A6E`
 
@@ -35,7 +35,7 @@ Dihasilkan: 2026-12-22T10:45:42.114Z | Total halaman × viewport: **108** | **TE
 | `20-admin-bookings-modal-confirm` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `21-admin-scanner` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `22-admin-ticket-scan` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
-| `23-admin-armada` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| `23-admin-armada` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | `24-admin-packages` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `25-admin-schedules` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `26-admin-expenses` | desktop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
@@ -71,7 +71,7 @@ Dihasilkan: 2026-12-22T10:45:42.114Z | Total halaman × viewport: **108** | **TE
 | `20-admin-bookings-modal-confirm` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `21-admin-scanner` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-admin-ticket-scan` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| `23-admin-armada` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| `23-admin-armada` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | `24-admin-packages` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `25-admin-schedules` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `26-admin-expenses` | mobile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -107,7 +107,7 @@ Dihasilkan: 2026-12-22T10:45:42.114Z | Total halaman × viewport: **108** | **TE
 | `20-admin-bookings-modal-confirm` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `21-admin-scanner` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `22-admin-ticket-scan` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
-| `23-admin-armada` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| `23-admin-armada` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | `24-admin-packages` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `25-admin-schedules` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `26-admin-expenses` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
@@ -122,7 +122,7 @@ Dihasilkan: 2026-12-22T10:45:42.114Z | Total halaman × viewport: **108** | **TE
 | `35-admin-settings-pembayaran` | wide | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 
 ## Detail Temuan Non-Nol (Maks. 5 Contoh per Kategori)
-### 9. Warna di Luar Token (Top Pemakaian) (80 temuan sampel/grup)
+### 9. Warna di Luar Token (Top Pemakaian) (81 temuan sampel/grup)
 - `desktop/01-home` color `#3D6B49` (66x, cth: `svg`)
 - `desktop/01-home` borderTopColor `#DCE6DE` (3x, cth: `div.flex.items-center`)
 - `desktop/08-reviews-index` backgroundColor `#0B2012` (1x, cth: `div.bg-[#0B2012].border`)
@@ -140,6 +140,7 @@ Dihasilkan: 2026-12-22T10:45:42.114Z | Total halaman × viewport: **108** | **TE
 - `#115E59` [lainnya]: **11x** di 5 halaman — `span.px-2.5.py-1`, `div.w-8.h-8`
 - `#DCE6DE` [lainnya]: **9x** di 3 halaman — `div.flex.items-center`
 - `#451A03` [lainnya]: **6x** di 3 halaman — `strong.font-bold.text-amber-950`
+- `#FCD34D` [lainnya]: **6x** di 6 halaman — `div.p-4.rounded-2xl`, `span.px-2.5.py-0.5`
 - `#4C0519` [lainnya]: **6x** di 3 halaman — `tr.bg-rose-100.font-black`
 - `#2563EB` [lainnya]: **6x** di 3 halaman — `div.bg-blue-600`
 - `#9333EA` [lainnya]: **6x** di 3 halaman — `div.bg-purple-600`
@@ -149,7 +150,6 @@ Dihasilkan: 2026-12-22T10:45:42.114Z | Total halaman × viewport: **108** | **TE
 - `#EBF7EE` [lainnya]: **3x** di 3 halaman — `div.mt-2.5.p-2.5`
 - `#D1EED7` [lainnya]: **3x** di 3 halaman — `div.mt-2.5.p-2.5`
 - `#F8FAF9` [lainnya]: **3x** di 3 halaman — `div.bg-[#F8FAF9].rounded-3xl`
-- `#FCD34D` [lainnya]: **3x** di 3 halaman — `span.px-2.5.py-0.5`
 - `#CCFBF1` [lainnya]: **3x** di 3 halaman — `div.w-8.h-8`
 - `#9A3412` [lainnya]: **2x** di 2 halaman — `span.px-2.5.py-1`
 - `#FFF7ED` [semantik status]: **2x** di 2 halaman — `span.px-2.5.py-1`
@@ -165,4 +165,4 @@ Dihasilkan: 2026-12-22T10:45:42.114Z | Total halaman × viewport: **108** | **TE
 - 0 target sentuh < 40x40px.
 ### e. Pengecualian Konsol False Positive & Warna Merek
 - Pesan konsol `Permissions policy` kamera pada `21-admin-scanner` di peramban headless tanpa kamera dikecualikan: **3 kasus**.
-- Warna merek metode pembayaran (`#00529C` BRI, `#0369A1` DANA, `#047857` Cash) dikecualikan: **1989 kasus**.
+- Warna merek metode pembayaran (`#00529C` BRI, `#0369A1` DANA, `#047857` Cash) dikecualikan: **1899 kasus**.

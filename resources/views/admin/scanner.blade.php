@@ -43,7 +43,7 @@
                     </span>
                     <div class="flex items-center gap-2.5 flex-wrap">
                         <h1 class="text-2xl sm:text-[30px] font-black text-merapiText-primary tracking-tight font-display leading-tight">
-                            QR Scanner E-Tiket
+                            QR Scanner <span class="whitespace-nowrap">E&#8209;Tiket</span>
                         </h1>
                         <span class="hidden sm:inline-flex px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wide">
                             Check-in &amp; Pelunasan
@@ -293,21 +293,21 @@
                         <div class="p-4 space-y-2">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="font-display tabular-nums tracking-wide font-bold text-sm text-merapiText-primary whitespace-nowrap">{{ $b?->booking_code ?? '-' }}</span>
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 shrink-0">LUNAS</span>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">LUNAS</span>
+                                    @if($b)
+                                    <a href="{{ route('ticket.check', ['code' => $b->qr_token ?? $b->booking_code]) }}" target="_blank" class="btn-sm inline-flex items-center gap-1 px-2.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-all whitespace-nowrap">
+                                        <x-icon name="eye" class="w-3.5 h-3.5 shrink-0" />
+                                        <span>E-Tiket</span>
+                                    </a>
+                                    @endif
+                                </div>
                             </div>
                             <div class="text-xs text-merapiText-secondary space-y-1">
                                 <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Pelanggan:</span><span class="font-semibold text-merapiText-primary text-right">{{ $b?->customer_name ?? 'Pelanggan Loket' }}</span></div>
                                 <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Paket:</span><span class="text-merapiText-primary text-right">{{ $b?->package?->name ?? 'Paket Trip Jeep' }}</span></div>
                                 <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Pelunasan:</span><span class="font-bold text-emerald-700 money">Rp {{ number_format($st->gross_amount, 0, ',', '.') }}</span></div>
                             </div>
-                            @if($b)
-                            <div class="flex justify-end pt-1">
-                                <a href="{{ route('ticket.check', ['code' => $b->qr_token ?? $b->booking_code]) }}" target="_blank" class="btn-sm inline-flex items-center gap-1 px-3 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-all">
-                                    <x-icon name="eye" class="w-3.5 h-3.5" />
-                                    <span>E-Tiket</span>
-                                </a>
-                            </div>
-                            @endif
                         </div>
                     @empty
                         <div class="py-8 px-4 text-center text-merapiText-muted text-xs">Belum ada riwayat pelunasan di loket untuk sesi saat ini.</div>
@@ -655,11 +655,18 @@
                 updateScannerUI(true);
             } catch (err) {
                 console.error("Gagal memulai scanner:", err);
+                const errText = `${err?.name || ''} ${err?.message || ''}`;
+                let errState = 'standby';
+                if (/NotAllowedError|PermissionDeniedError|permission|denied|ditolak/i.test(errText)) {
+                    errState = 'denied';
+                } else if (/NotReadableError|TrackStartError|in use|busy|readable|digunakan|dipakai/i.test(errText)) {
+                    errState = 'busy';
+                }
                 document.getElementById('cameraErrorPlaceholder').classList.remove('hidden');
                 document.getElementById('cameraErrorMessage').textContent = 
                     err.message || 'Browser memblokir akses kamera atau kamera sedang digunakan aplikasi lain.';
                 document.getElementById('scannerOverlay').classList.add('hidden');
-                updateScannerUI(false);
+                updateScannerUI(false, errState);
             }
         }
 
@@ -676,19 +683,30 @@
             }
         }
 
-        function updateScannerUI(active) {
+        function setScannerIndicator(state) {
             const indicator = document.getElementById('scannerIndicator');
+            if (!indicator) return;
+            const styles = {
+                standby: { cls: 'bg-wukirsari-sage text-merapiText-secondary', dot: 'bg-slate-400', label: 'Kamera Standby' },
+                active:  { cls: 'bg-emerald-100 text-emerald-800', dot: 'bg-emerald-500', label: 'Kamera Aktif' },
+                denied:  { cls: 'bg-rose-100 text-rose-800', dot: 'bg-rose-500', label: 'Izin Kamera Ditolak' },
+                busy:    { cls: 'bg-amber-100 text-amber-800', dot: 'bg-amber-500', label: 'Kamera Sedang Dipakai' },
+            };
+            const s = styles[state] || styles.standby;
+            indicator.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${s.cls}`;
+            indicator.innerHTML = `<span class="w-2 h-2 rounded-full ${s.dot}"></span><span>${s.label}</span>`;
+        }
+
+        function updateScannerUI(active, stateOverride = null) {
             const btnStart = document.getElementById('btnStartScan');
             const btnStop = document.getElementById('btnStopScan');
 
             if (active) {
-                indicator.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
-                indicator.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Kamera Aktif & Memindai...</span>';
+                setScannerIndicator('active');
                 if (btnStart) btnStart.classList.add('hidden');
                 if (btnStop) btnStop.classList.remove('hidden');
             } else {
-                indicator.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-wukirsari-sage text-merapiText-secondary';
-                indicator.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400"></span><span>Kamera Standby</span>';
+                setScannerIndicator(stateOverride || 'standby');
                 if (btnStart) btnStart.classList.remove('hidden');
                 if (btnStop) btnStop.classList.add('hidden');
             }

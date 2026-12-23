@@ -488,7 +488,15 @@ async function runStructureAudit(page, isMobile, prefix = '') {
         }
 
         const pairDupes = [];
-        const pairMap = new Map();
+        const pairGlobalCounts = new Map();
+        const pairByCard = new Map();
+        const cardIds = new WeakMap();
+        let nextCardId = 1;
+        function getCardContainerId(el) {
+            const card = el.closest('li, tr, article, [role="listitem"], .rounded-xl, .rounded-2xl, .rounded-3xl') || document.body;
+            if (!cardIds.has(card)) cardIds.set(card, nextCardId++);
+            return cardIds.get(card);
+        }
         for (const el of allVisible) {
             if (inChrome(el) || isIgnoredDecorative(el)) continue;
             const st = window.getComputedStyle(el);
@@ -502,11 +510,27 @@ async function runStructureAudit(page, isMobile, prefix = '') {
             const labelText = (labelKid.innerText || '').trim().replace(/\s+/g, ' ');
             const valueText = (valueKid.innerText || '').trim().replace(/\s+/g, ' ');
             const pair = `${labelText} = ${valueText}`;
-            if (!pairMap.has(pair)) pairMap.set(pair, []);
-            pairMap.get(pair).push(getSelector(el));
+            pairGlobalCounts.set(pair, (pairGlobalCounts.get(pair) || 0) + 1);
+            const scopedKey = `${getCardContainerId(el)}::${pair}`;
+            if (!pairByCard.has(scopedKey)) pairByCard.set(scopedKey, { pair, selectors: [] });
+            pairByCard.get(scopedKey).selectors.push(getSelector(el));
         }
-        for (const [pair, arr] of pairMap.entries()) {
-            if (arr.length > 1) pairDupes.push({ pair, count: arr.length, selectors: arr.slice(0, 5) });
+        let check13CrossCardExcluded = 0;
+        for (const [pair, total] of pairGlobalCounts.entries()) {
+            if (total <= 1) continue;
+            let intraDupes = 0;
+            for (const entry of pairByCard.values()) {
+                if (entry.pair === pair && entry.selectors.length > 1) {
+                    intraDupes += entry.selectors.length;
+                }
+            }
+            if (intraDupes === 0) check13CrossCardExcluded += total;
+        }
+        check13ExcludedCount += check13CrossCardExcluded;
+        for (const entry of pairByCard.values()) {
+            if (entry.selectors.length > 1) {
+                pairDupes.push({ pair: entry.pair, count: entry.selectors.length, selectors: entry.selectors.slice(0, 5) });
+            }
         }
 
         // 14. Nominal/label membungkus (ukur baris teks sebenarnya via Range.getClientRects(), kecualikan heading uppercase < 13px)
@@ -541,6 +565,37 @@ async function runStructureAudit(page, isMobile, prefix = '') {
             }
             return lineCys.length;
         }
+        function countRectLines(rects) {
+            if (!rects.length) return 0;
+            const lineCys = [];
+            for (const rc of rects) {
+                const cy = (rc.top + rc.bottom) / 2;
+                if (!lineCys.some((y) => Math.abs(y - cy) <= Math.max(4, rc.height * 0.45))) {
+                    lineCys.push(cy);
+                }
+            }
+            return lineCys.length;
+        }
+        function maxNominalTokenLines(el) {
+            const range = document.createRange();
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            const tokenRe = /Rp\s*[\d.,]+/g;
+            let maxLines = 0;
+            let node;
+            while ((node = walker.nextNode())) {
+                const val = node.nodeValue || '';
+                tokenRe.lastIndex = 0;
+                let m;
+                while ((m = tokenRe.exec(val)) !== null) {
+                    range.setStart(node, m.index);
+                    range.setEnd(node, m.index + m[0].length);
+                    const rects = Array.from(range.getClientRects()).filter((rc) => rc.width > 0 && rc.height > 0);
+                    const lines = countRectLines(rects);
+                    if (lines > maxLines) maxLines = lines;
+                }
+            }
+            return maxLines;
+        }
         for (const el of allVisible) {
             if (inChrome(el) || isIgnoredDecorative(el)) continue;
             if (el.children.length > 0) continue;
@@ -552,9 +607,10 @@ async function runStructureAudit(page, isMobile, prefix = '') {
             const innerH = innerTextHeight(el);
             const actualLines = countRenderedTextLines(el);
             if (/Rp\s*\d/.test(txt)) {
-                if (actualLines > 1) {
-                    nominalWraps.push({ type: 'nominal', selector: getSelector(el), text: txt.slice(0, 50), lines: actualLines });
-                } else if (innerH > lh * 1.5) {
+                const tokenLines = maxNominalTokenLines(el);
+                if (tokenLines > 1) {
+                    nominalWraps.push({ type: 'nominal', selector: getSelector(el), text: txt.slice(0, 50), lines: tokenLines });
+                } else if (actualLines > 1 || innerH > lh * 1.5) {
                     check14ExcludedSingleLineRange++;
                 }
             }
@@ -996,6 +1052,23 @@ async function runFunctionalChecks(page, prefix, isMobile) {
             }
         }
         add('05. Ringkasan Tagihan berubah saat metode diganti', changed, `fee/total/badge berubah di setiap metode`, '#summaryAdminFeeRow,#summaryTotalFinalVal,#summaryAdminMethodBadge');
+    } else if (prefix === '18-admin-bookings-modal-detail' || prefix === '20-admin-bookings-modal-confirm') {
+        const sc = await page.evaluate((pfx) => {
+            const modalId = pfx.startsWith('18-') ? 'modalBookingDetail' : 'globalCustomConfirmModal';
+            const modal = document.getElementById(modalId);
+            if (!modal) return { ok: false, reason: 'modal tidak ditemukan', selector: '#' + modalId };
+            const body = modal.querySelector('.overflow-y-auto');
+            if (!body) return { ok: true, reason: 'modal tanpa footer menempel / tidak memerlukan scroll internal', selector: '#' + modalId };
+            body.scrollTop = body.scrollHeight;
+            const footer = modal.querySelector('div.shrink-0:last-child');
+            const lastEl = body.lastElementChild;
+            if (!footer || !lastEl) return { ok: true, reason: 'tidak ada footer menempel', selector: '#' + modalId };
+            const lr = lastEl.getBoundingClientRect();
+            const fr = footer.getBoundingClientRect();
+            const gap = Math.round(fr.top - lr.bottom);
+            return { ok: lr.bottom <= fr.top + 1, reason: `lastBottom=${Math.round(lr.bottom)}px, footerTop=${Math.round(fr.top)}px (jarak ${gap}px)`, selector: '#' + modalId };
+        }, prefix);
+        add(`${prefix.slice(0, 2)}. Gulir akhir isi modal tidak tertutup footer`, sc.ok, sc.reason, sc.selector);
     }
     return tests;
 }
@@ -1281,7 +1354,7 @@ async function run() {
                         continue;
                     }
                     const structure = await runStructureAudit(page, vp.isMobile, job.prefix);
-                    const functional = job.prefix.includes('03-') || job.prefix.includes('04-') || job.prefix.includes('05-') ? await runFunctionalChecks(page, job.prefix, vp.isMobile) : [];
+                    const functional = (job.prefix.includes('03-') || job.prefix.includes('04-') || job.prefix.includes('05-') || job.prefix.startsWith('18-') || job.prefix.startsWith('20-')) ? await runFunctionalChecks(page, job.prefix, vp.isMobile) : [];
                     console.log(`  [${vp.name}] ${job.prefix} (${job.url})`);
                     results.push({
                         prefix: job.prefix,

@@ -171,7 +171,7 @@
                                 @if($b->booking_status !== 'CANCELLED' && $b->booking_status !== 'COMPLETED')
                                 <form action="{{ route('admin.cancel', $b->id) }}" method="POST" class="inline ml-2"
                                       data-confirm-title="Batalkan Booking"
-                                      data-confirm-message="Apakah Anda yakin ingin membatalkan booking <strong class='font-bold text-rose-700'>#{{ $b->booking_code }}</strong>?"
+                                      data-confirm-message="Apakah Anda yakin ingin membatalkan booking <strong class='font-bold text-rose-700 whitespace-nowrap'>#{{ $b->booking_code }}</strong>?"
                                       data-confirm-type="danger" data-confirm-text="Ya, Batalkan Booking" data-confirm-cancel="Kembali">
                                     @csrf
                                     <x-action-button type="cancel" as="submit" title="Batalkan booking" />
@@ -424,7 +424,7 @@
                                         @if($b->booking_status !== 'CANCELLED' && $b->booking_status !== 'COMPLETED')
                                         <form action="{{ route('admin.cancel', $b->id) }}" method="POST" class="inline ml-2"
                                               data-confirm-title="Batalkan Booking"
-                                              data-confirm-message="Apakah Anda yakin ingin membatalkan booking <strong class='font-bold text-rose-700'>#{{ $b->booking_code }}</strong> atas nama <strong class='text-merapiText-primary'>{{ $b->customer_name }}</strong>? Tindakan ini tidak dapat dibatalkan."
+                                              data-confirm-message="Apakah Anda yakin ingin membatalkan booking <strong class='font-bold text-rose-700 whitespace-nowrap'>#{{ $b->booking_code }}</strong> atas nama <strong class='text-merapiText-primary whitespace-nowrap'>{{ $b->customer_name }}</strong>? Tindakan ini tidak dapat dibatalkan."
                                               data-confirm-type="danger"
                                               data-confirm-text="Ya, Batalkan Booking"
                                               data-confirm-cancel="Kembali">

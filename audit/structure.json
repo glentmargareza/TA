@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T10:50:14.877Z",
+  "generatedAt": "2026-12-23T06:20:56.684Z",
   "results": [
     {
       "prefix": "01-home",
@@ -110,26 +110,9 @@
         "stickyLarge": [],
         "headingDuplicates": [],
         "headingDuplicatesCount": 0,
-        "check13ExcludedCount": 0,
-        "labelValueDuplicates": [
-          {
-            "pair": "/ jeep = Rp 550.000",
-            "count": 2,
-            "selectors": [
-              "div.flex.items-baseline",
-              "div.flex.items-baseline"
-            ]
-          },
-          {
-            "pair": "/ jeep = Rp 650.000",
-            "count": 2,
-            "selectors": [
-              "div.flex.items-baseline",
-              "div.flex.items-baseline"
-            ]
-          }
-        ],
-        "labelValueDuplicatesCount": 2,
+        "check13ExcludedCount": 4,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
@@ -329,26 +312,9 @@
         "stickyLarge": [],
         "headingDuplicates": [],
         "headingDuplicatesCount": 0,
-        "check13ExcludedCount": 0,
-        "labelValueDuplicates": [
-          {
-            "pair": "Detail = Rp 550.000 / jeep",
-            "count": 2,
-            "selectors": [
-              "div.pt-3.border-t",
-              "div.pt-3.border-t"
-            ]
-          },
-          {
-            "pair": "/ jeep = Rp 550.000",
-            "count": 2,
-            "selectors": [
-              "div.flex.items-baseline",
-              "div.flex.items-baseline"
-            ]
-          }
-        ],
-        "labelValueDuplicatesCount": 2,
+        "check13ExcludedCount": 4,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
@@ -551,26 +517,9 @@
         "stickyLarge": [],
         "headingDuplicates": [],
         "headingDuplicatesCount": 0,
-        "check13ExcludedCount": 0,
-        "labelValueDuplicates": [
-          {
-            "pair": "Detail = Rp 550.000 / jeep",
-            "count": 2,
-            "selectors": [
-              "div.pt-3.border-t",
-              "div.pt-3.border-t"
-            ]
-          },
-          {
-            "pair": "/ jeep = Rp 550.000",
-            "count": 2,
-            "selectors": [
-              "div.flex.items-baseline",
-              "div.flex.items-baseline"
-            ]
-          }
-        ],
-        "labelValueDuplicatesCount": 2,
+        "check13ExcludedCount": 4,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
@@ -627,18 +576,14 @@
           }
         ],
         "nestedCardsCount": 2,
-        "primaryMainInitialCount": 1,
+        "primaryMainInitialCount": 0,
         "primaryMainTotalCount": 2,
         "primaryNavCount": 1,
-        "primaryMainInitial": [
-          {
-            "selector": "#submit",
-            "text": "Lanjut ke Pembayaran"
-          }
-        ],
+        "primaryMainInitial": [],
         "maxWidths": [
           "1280px",
-          "768px"
+          "768px",
+          "1296px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 4,
@@ -775,8 +720,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-23 title=\"Jadwal Tanggal: Rabu, 23 Desember 2026\" sessions=4 sum=\"Rabu, 23 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-23\"]"
+          "reason": "date=2026-12-24 title=\"Jadwal Tanggal: Kamis, 24 Desember 2026\" sessions=4 sum=\"Kamis, 24 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-24\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -827,7 +772,8 @@
         ],
         "maxWidths": [
           "1280px",
-          "768px"
+          "768px",
+          "1296px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 4,
@@ -964,8 +910,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-23 title=\"Jadwal Tanggal: Rabu, 23 Desember 2026\" sessions=4 sum=\"Rabu, 23 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-23\"]"
+          "reason": "date=2026-12-24 title=\"Jadwal Tanggal: Kamis, 24 Desember 2026\" sessions=4 sum=\"Kamis, 24 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-24\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -985,19 +931,24 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-5PQL5G/payment",
+      "url": "/booking/WKR-NZPZUS/payment",
       "viewport": "desktop",
       "redirected": false,
-      "expectedPath": "/booking/WKR-5PQL5G/payment",
-      "finalPath": "/booking/WKR-5PQL5G/payment",
+      "expectedPath": "/booking/WKR-NZPZUS/payment",
+      "finalPath": "/booking/WKR-NZPZUS/payment",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
-        "primaryMainInitialCount": 0,
-        "primaryMainTotalCount": 0,
+        "primaryMainInitialCount": 1,
+        "primaryMainTotalCount": 1,
         "primaryNavCount": 1,
-        "primaryMainInitial": [],
+        "primaryMainInitial": [
+          {
+            "selector": "#btnGenerateBriVa",
+            "text": "Terbitkan Nomor BRI Virtual Ac"
+          }
+        ],
         "maxWidths": [
           "1280px",
           "768px"
@@ -1007,20 +958,11 @@
         "btnVariants": [
           {
             "key": "40px|9999px|14px|600",
-            "count": 5,
+            "count": 3,
             "types": [
-              "button",
               "a"
             ],
-            "sample": "#btnCopyBriVa"
-          },
-          {
-            "key": "44px|0px|14px|600",
-            "count": 4,
-            "types": [
-              "button"
-            ],
-            "sample": "button.w-full.min-h-[44px]"
+            "sample": "a.btn-icon.rounded-full"
           },
           {
             "key": "36px|9999px|14px|600",
@@ -1037,6 +979,14 @@
               "a"
             ],
             "sample": "a.sr-only"
+          },
+          {
+            "key": "52px|9999px|14px|700",
+            "count": 1,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnGenerateBriVa"
           }
         ],
         "chipTabVariantCount": 0,
@@ -1103,10 +1053,8 @@
         "adminTableClipCount": 0,
         "englishUiFindings": [],
         "englishUiCount": 0,
-        "stickyOverlaps": [
-          "Salin"
-        ],
-        "stickyCount": 1
+        "stickyOverlaps": [],
+        "stickyCount": 0
       },
       "functional": [
         {
@@ -1127,11 +1075,11 @@
     {
       "prefix": "06-booking-success",
       "name": "booking-success",
-      "url": "/booking/WKR-V9O0J2/success",
+      "url": "/booking/WKR-UTPKMV/success",
       "viewport": "desktop",
       "redirected": false,
-      "expectedPath": "/booking/WKR-V9O0J2/success",
-      "finalPath": "/booking/WKR-V9O0J2/success",
+      "expectedPath": "/booking/WKR-UTPKMV/success",
+      "finalPath": "/booking/WKR-UTPKMV/success",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -1251,11 +1199,11 @@
     {
       "prefix": "07-ticket-show-public",
       "name": "ticket-show-public",
-      "url": "/tiket/WKR-V9O0J2",
+      "url": "/tiket/WKR-UTPKMV",
       "viewport": "desktop",
       "redirected": false,
-      "expectedPath": "/tiket/WKR-V9O0J2",
-      "finalPath": "/tiket/WKR-V9O0J2",
+      "expectedPath": "/tiket/WKR-UTPKMV",
+      "finalPath": "/tiket/WKR-UTPKMV",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -2262,27 +2210,9 @@
         "stickyLarge": [],
         "headingDuplicates": [],
         "headingDuplicatesCount": 0,
-        "check13ExcludedCount": 0,
-        "labelValueDuplicates": [
-          {
-            "pair": "Total Tagihan = Rp 450.000",
-            "count": 3,
-            "selectors": [
-              "div.flex.items-center",
-              "div.flex.items-center",
-              "div.flex.items-center"
-            ]
-          },
-          {
-            "pair": "Total Tagihan = Rp 650.000",
-            "count": 2,
-            "selectors": [
-              "div.flex.items-center",
-              "div.flex.items-center"
-            ]
-          }
-        ],
-        "labelValueDuplicatesCount": 2,
+        "check13ExcludedCount": 5,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
@@ -2310,7 +2240,7 @@
         "englishUiCount": 0,
         "stickyOverlaps": [
           "Pesan Lagi",
-          "Buka E-Tiket"
+          "Pesan Lagi"
         ],
         "stickyCount": 2
       },
@@ -2320,7 +2250,7 @@
     {
       "prefix": "15-user-cek-tiket",
       "name": "user-cek-tiket",
-      "url": "/cek-tiket?code=WKR-V9O0J2",
+      "url": "/cek-tiket?code=WKR-UTPKMV",
       "viewport": "desktop",
       "redirected": false,
       "expectedPath": "/cek-tiket",
@@ -2574,17 +2504,10 @@
         "check13ExcludedCount": 0,
         "labelValueDuplicates": [],
         "labelValueDuplicatesCount": 0,
-        "nominalWraps": [
-          {
-            "type": "nominal",
-            "selector": "p.text-xs.text-merapiText-secondary",
-            "text": "Uang pembayaran LUNAS (100%) sebesar Rp 315.000 be",
-            "lines": 6
-          }
-        ],
-        "nominalWrapsCount": 1,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
-        "check14ExcludedSingleLineRange": 0,
+        "check14ExcludedSingleLineRange": 1,
         "overlaps": [],
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
@@ -2641,7 +2564,7 @@
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 39,
+            "count": 37,
             "types": [
               "button"
             ],
@@ -2769,7 +2692,7 @@
         "adminTableClipFindings": [
           {
             "selector": "div.hidden.overflow-x-auto",
-            "diffPx": 23,
+            "diffPx": 126,
             "kind": "container-overflow"
           }
         ],
@@ -2812,7 +2735,7 @@
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 40,
+            "count": 38,
             "types": [
               "button"
             ],
@@ -2968,7 +2891,7 @@
           }
         ],
         "overlapsCount": 2,
-        "check15ExcludedModal": 47,
+        "check15ExcludedModal": 38,
         "check15ExcludedFixedSticky": 0,
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
@@ -2986,7 +2909,7 @@
         "adminTableClipFindings": [
           {
             "selector": "div.hidden.overflow-x-auto",
-            "diffPx": 23,
+            "diffPx": 126,
             "kind": "container-overflow"
           }
         ],
@@ -2996,7 +2919,14 @@
         "stickyOverlaps": [],
         "stickyCount": 1
       },
-      "functional": [],
+      "functional": [
+        {
+          "name": "18. Gulir akhir isi modal tidak tertutup footer",
+          "ok": true,
+          "reason": "lastBottom=777px, footerTop=801px (jarak 24px)",
+          "selector": "#modalBookingDetail"
+        }
+      ],
       "h1Mismatch": false
     },
     {
@@ -3029,7 +2959,7 @@
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 40,
+            "count": 38,
             "types": [
               "button"
             ],
@@ -3138,7 +3068,7 @@
         "check14ExcludedSingleLineRange": 0,
         "overlaps": [],
         "overlapsCount": 0,
-        "check15ExcludedModal": 16,
+        "check15ExcludedModal": 17,
         "check15ExcludedFixedSticky": 0,
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
@@ -3156,7 +3086,7 @@
         "adminTableClipFindings": [
           {
             "selector": "div.hidden.overflow-x-auto",
-            "diffPx": 23,
+            "diffPx": 126,
             "kind": "container-overflow"
           }
         ],
@@ -3199,7 +3129,7 @@
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 39,
+            "count": 37,
             "types": [
               "button"
             ],
@@ -3311,8 +3241,13 @@
         "navIssuesCount": 1,
         "danglingSeps": [],
         "danglingSepsCount": 0,
-        "dangerPairs": [],
-        "dangerPairsCount": 0,
+        "dangerPairs": [
+          {
+            "pair": "button.w-full.h-11 <-> button.min-h-10.font-display",
+            "dist": 0
+          }
+        ],
+        "dangerPairsCount": 1,
         "orphanGrids": [],
         "orphanGridsCount": 0,
         "headingSizes": {
@@ -3335,17 +3270,9 @@
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
         "check14ExcludedSingleLineRange": 0,
-        "overlaps": [
-          {
-            "a": "strong.font-bold.text-rose-700",
-            "aText": "#WKR-V9O0J2",
-            "b": "strong.text-merapiText-primary",
-            "bText": "Wisatawan dp 749384",
-            "area": 2705
-          }
-        ],
-        "overlapsCount": 1,
-        "check15ExcludedModal": 14,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "check15ExcludedModal": 12,
         "check15ExcludedFixedSticky": 0,
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
@@ -3363,7 +3290,7 @@
         "adminTableClipFindings": [
           {
             "selector": "div.hidden.overflow-x-auto",
-            "diffPx": 23,
+            "diffPx": 126,
             "kind": "container-overflow"
           }
         ],
@@ -3373,7 +3300,14 @@
         "stickyOverlaps": [],
         "stickyCount": 1
       },
-      "functional": [],
+      "functional": [
+        {
+          "name": "20. Gulir akhir isi modal tidak tertutup footer",
+          "ok": true,
+          "reason": "modal tanpa footer menempel / tidak memerlukan scroll internal",
+          "selector": "#globalCustomConfirmModal"
+        }
+      ],
       "h1Mismatch": false
     },
     {
@@ -3553,11 +3487,11 @@
     {
       "prefix": "22-admin-ticket-scan",
       "name": "admin-ticket-scan",
-      "url": "/admin/scan/WKR-DM109",
+      "url": "/admin/scan/WKR-2THVVG",
       "viewport": "desktop",
       "redirected": false,
-      "expectedPath": "/admin/scan/WKR-DM109",
-      "finalPath": "/admin/scan/WKR-DM109",
+      "expectedPath": "/admin/scan/WKR-2THVVG",
+      "finalPath": "/admin/scan/WKR-2THVVG",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -4406,29 +4340,8 @@
           "24px"
         ],
         "nonScaleRadii": [],
-        "tableIssues": [
-          {
-            "type": "row-height",
-            "selector": "tr.transition-colors",
-            "detail": "58px vs median 74px"
-          },
-          {
-            "type": "row-height",
-            "selector": "tr.transition-colors",
-            "detail": "58px vs median 74px"
-          },
-          {
-            "type": "row-height",
-            "selector": "tr.transition-colors",
-            "detail": "58px vs median 74px"
-          },
-          {
-            "type": "row-height",
-            "selector": "tr.transition-colors",
-            "detail": "58px vs median 74px"
-          }
-        ],
-        "tableIssuesCount": 4,
+        "tableIssues": [],
+        "tableIssuesCount": 0,
         "navIssues": [
           {
             "selector": "a.flex.flex-col",
@@ -4657,7 +4570,7 @@
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
-        "check14ExcludedSingleLineRange": 69,
+        "check14ExcludedSingleLineRange": 75,
         "overlaps": [],
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
@@ -5898,26 +5811,9 @@
         "stickyLarge": [],
         "headingDuplicates": [],
         "headingDuplicatesCount": 0,
-        "check13ExcludedCount": 0,
-        "labelValueDuplicates": [
-          {
-            "pair": "/ jeep = Rp 550.000",
-            "count": 2,
-            "selectors": [
-              "div.flex.items-baseline",
-              "div.flex.items-baseline"
-            ]
-          },
-          {
-            "pair": "/ jeep = Rp 650.000",
-            "count": 2,
-            "selectors": [
-              "div.flex.items-baseline",
-              "div.flex.items-baseline"
-            ]
-          }
-        ],
-        "labelValueDuplicatesCount": 2,
+        "check13ExcludedCount": 4,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
@@ -6122,26 +6018,9 @@
         "stickyLarge": [],
         "headingDuplicates": [],
         "headingDuplicatesCount": 0,
-        "check13ExcludedCount": 0,
-        "labelValueDuplicates": [
-          {
-            "pair": "Detail = Rp 550.000 / jeep",
-            "count": 2,
-            "selectors": [
-              "div.pt-3.border-t",
-              "div.pt-3.border-t"
-            ]
-          },
-          {
-            "pair": "/ jeep = Rp 550.000",
-            "count": 2,
-            "selectors": [
-              "div.flex.items-baseline",
-              "div.flex.items-baseline"
-            ]
-          }
-        ],
-        "labelValueDuplicatesCount": 2,
+        "check13ExcludedCount": 4,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
@@ -6339,26 +6218,9 @@
         "stickyLarge": [],
         "headingDuplicates": [],
         "headingDuplicatesCount": 0,
-        "check13ExcludedCount": 0,
-        "labelValueDuplicates": [
-          {
-            "pair": "Detail = Rp 550.000 / jeep",
-            "count": 2,
-            "selectors": [
-              "div.pt-3.border-t",
-              "div.pt-3.border-t"
-            ]
-          },
-          {
-            "pair": "/ jeep = Rp 550.000",
-            "count": 2,
-            "selectors": [
-              "div.flex.items-baseline",
-              "div.flex.items-baseline"
-            ]
-          }
-        ],
-        "labelValueDuplicatesCount": 2,
+        "check13ExcludedCount": 4,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
@@ -6426,7 +6288,8 @@
         ],
         "maxWidths": [
           "1280px",
-          "768px"
+          "768px",
+          "351px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 6,
@@ -6587,9 +6450,10 @@
         "englishUiFindings": [],
         "englishUiCount": 0,
         "stickyOverlaps": [
-          "Beranda"
+          "Beranda",
+          "Pusat Bantuan"
         ],
-        "stickyCount": 1
+        "stickyCount": 2
       },
       "functional": [
         {
@@ -6607,8 +6471,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-23 title=\"Jadwal Tanggal: Rabu, 23 Desember 2026\" sessions=4 sum=\"Rabu, 23 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-23\"]"
+          "reason": "date=2026-12-24 title=\"Jadwal Tanggal: Kamis, 24 Desember 2026\" sessions=4 sum=\"Kamis, 24 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-24\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -6659,7 +6523,8 @@
         ],
         "maxWidths": [
           "1280px",
-          "768px"
+          "768px",
+          "351px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 6,
@@ -6801,7 +6666,7 @@
         "overlaps": [],
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
-        "check15ExcludedFixedSticky": 3,
+        "check15ExcludedFixedSticky": 4,
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
         "dataScrollExcludedCount": 0,
@@ -6820,9 +6685,10 @@
         "englishUiFindings": [],
         "englishUiCount": 0,
         "stickyOverlaps": [
-          "Beranda"
+          "Beranda",
+          "Pusat Bantuan"
         ],
-        "stickyCount": 1
+        "stickyCount": 2
       },
       "functional": [
         {
@@ -6840,8 +6706,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-23 title=\"Jadwal Tanggal: Rabu, 23 Desember 2026\" sessions=4 sum=\"Rabu, 23 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-23\"]"
+          "reason": "date=2026-12-24 title=\"Jadwal Tanggal: Kamis, 24 Desember 2026\" sessions=4 sum=\"Kamis, 24 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-24\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -6861,19 +6727,24 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-5PQL5G/payment",
+      "url": "/booking/WKR-NZPZUS/payment",
       "viewport": "mobile",
       "redirected": false,
-      "expectedPath": "/booking/WKR-5PQL5G/payment",
-      "finalPath": "/booking/WKR-5PQL5G/payment",
+      "expectedPath": "/booking/WKR-NZPZUS/payment",
+      "finalPath": "/booking/WKR-NZPZUS/payment",
       "structure": {
-        "maxCardDepth": 2,
+        "maxCardDepth": 1,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
-        "primaryMainInitialCount": 0,
+        "primaryMainInitialCount": 1,
         "primaryMainTotalCount": 1,
         "primaryNavCount": 1,
-        "primaryMainInitial": [],
+        "primaryMainInitial": [
+          {
+            "selector": "#btnGenerateBriVa",
+            "text": "Terbitkan Nomor BRI Virtual Ac"
+          }
+        ],
         "maxWidths": [
           "1280px",
           "768px"
@@ -6883,12 +6754,19 @@
         "btnVariants": [
           {
             "key": "44px|9999px|14px|600",
-            "count": 6,
+            "count": 4,
             "types": [
-              "a",
-              "button"
+              "a"
             ],
             "sample": "a.btn-sm.inline-flex"
+          },
+          {
+            "key": "44px|12px|14px|600",
+            "count": 2,
+            "types": [
+              "button"
+            ],
+            "sample": "#btnMobileMenuToggle"
           },
           {
             "key": "1px|0px|16px|400",
@@ -6899,20 +6777,12 @@
             "sample": "a.sr-only"
           },
           {
-            "key": "44px|12px|14px|600",
+            "key": "72px|9999px|14px|700",
             "count": 1,
             "types": [
               "button"
             ],
-            "sample": "#btnMobileMenuToggle"
-          },
-          {
-            "key": "40px|9999px|12px|700",
-            "count": 1,
-            "types": [
-              "button"
-            ],
-            "sample": "#btnChooseOtherMethod"
+            "sample": "#btnGenerateBriVa"
           }
         ],
         "chipTabVariantCount": 0,
@@ -7003,11 +6873,11 @@
     {
       "prefix": "06-booking-success",
       "name": "booking-success",
-      "url": "/booking/WKR-V9O0J2/success",
+      "url": "/booking/WKR-UTPKMV/success",
       "viewport": "mobile",
       "redirected": false,
-      "expectedPath": "/booking/WKR-V9O0J2/success",
-      "finalPath": "/booking/WKR-V9O0J2/success",
+      "expectedPath": "/booking/WKR-UTPKMV/success",
+      "finalPath": "/booking/WKR-UTPKMV/success",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -7134,11 +7004,11 @@
     {
       "prefix": "07-ticket-show-public",
       "name": "ticket-show-public",
-      "url": "/tiket/WKR-V9O0J2",
+      "url": "/tiket/WKR-UTPKMV",
       "viewport": "mobile",
       "redirected": false,
-      "expectedPath": "/tiket/WKR-V9O0J2",
-      "finalPath": "/tiket/WKR-V9O0J2",
+      "expectedPath": "/tiket/WKR-UTPKMV",
+      "finalPath": "/tiket/WKR-UTPKMV",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -8100,27 +7970,9 @@
         "stickyLarge": [],
         "headingDuplicates": [],
         "headingDuplicatesCount": 0,
-        "check13ExcludedCount": 0,
-        "labelValueDuplicates": [
-          {
-            "pair": "Total Tagihan = Rp 450.000",
-            "count": 3,
-            "selectors": [
-              "div.flex.items-center",
-              "div.flex.items-center",
-              "div.flex.items-center"
-            ]
-          },
-          {
-            "pair": "Total Tagihan = Rp 650.000",
-            "count": 2,
-            "selectors": [
-              "div.flex.items-center",
-              "div.flex.items-center"
-            ]
-          }
-        ],
-        "labelValueDuplicatesCount": 2,
+        "check13ExcludedCount": 5,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
@@ -8157,7 +8009,7 @@
     {
       "prefix": "15-user-cek-tiket",
       "name": "user-cek-tiket",
-      "url": "/cek-tiket?code=WKR-V9O0J2",
+      "url": "/cek-tiket?code=WKR-UTPKMV",
       "viewport": "mobile",
       "redirected": false,
       "expectedPath": "/cek-tiket",
@@ -8366,23 +8218,24 @@
         "check13ExcludedCount": 0,
         "labelValueDuplicates": [],
         "labelValueDuplicatesCount": 0,
-        "nominalWraps": [
-          {
-            "type": "nominal",
-            "selector": "p.text-xs.text-merapiText-secondary",
-            "text": "Uang pembayaran LUNAS (100%) sebesar Rp 315.000 be",
-            "lines": 5
-          }
-        ],
-        "nominalWrapsCount": 1,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
-        "check14ExcludedSingleLineRange": 0,
+        "check14ExcludedSingleLineRange": 1,
         "overlaps": [],
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
         "check15ExcludedFixedSticky": 0,
-        "mobileOverflowContainers": [],
-        "mobileOverflowCount": 0,
+        "mobileOverflowContainers": [
+          {
+            "selector": "p.text-xs.text-merapiText-secondary",
+            "overflowX": "hidden",
+            "scrollWidth": 205,
+            "clientWidth": 197,
+            "tableCols": null
+          }
+        ],
+        "mobileOverflowCount": 1,
         "dataScrollExcludedCount": 0,
         "visuallyHiddenExcludedCount": 1,
         "dataScrollByType": {
@@ -8399,7 +8252,7 @@
         "englishUiFindings": [],
         "englishUiCount": 0,
         "stickyOverlaps": [
-          "Lihat detail WKR-V9O0J2"
+          "Lihat detail WKR-2THVVG"
         ],
         "stickyCount": 1
       },
@@ -8433,7 +8286,7 @@
         "btnVariants": [
           {
             "key": "44px|12px|14px|600",
-            "count": 41,
+            "count": 39,
             "types": [
               "button"
             ],
@@ -8526,7 +8379,7 @@
         "englishUiFindings": [],
         "englishUiCount": 0,
         "stickyOverlaps": [
-          "WKR-6QYSEV"
+          "WKR-VIIU84"
         ],
         "stickyCount": 2
       },
@@ -8562,7 +8415,7 @@
         "btnVariants": [
           {
             "key": "44px|12px|14px|600",
-            "count": 45,
+            "count": 43,
             "types": [
               "button",
               "a"
@@ -8728,11 +8581,18 @@
         "englishUiFindings": [],
         "englishUiCount": 0,
         "stickyOverlaps": [
-          "WKR-6QYSEV"
+          "WKR-VIIU84"
         ],
         "stickyCount": 3
       },
-      "functional": [],
+      "functional": [
+        {
+          "name": "18. Gulir akhir isi modal tidak tertutup footer",
+          "ok": true,
+          "reason": "lastBottom=714px, footerTop=738px (jarak 24px)",
+          "selector": "#modalBookingDetail"
+        }
+      ],
       "h1Mismatch": false
     },
     {
@@ -8764,7 +8624,7 @@
         "btnVariants": [
           {
             "key": "44px|12px|14px|600",
-            "count": 44,
+            "count": 42,
             "types": [
               "button"
             ],
@@ -8844,7 +8704,7 @@
         "check14ExcludedSingleLineRange": 0,
         "overlaps": [],
         "overlapsCount": 0,
-        "check15ExcludedModal": 15,
+        "check15ExcludedModal": 14,
         "check15ExcludedFixedSticky": 0,
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
@@ -8864,7 +8724,7 @@
         "englishUiFindings": [],
         "englishUiCount": 0,
         "stickyOverlaps": [
-          "WKR-6QYSEV"
+          "WKR-VIIU84"
         ],
         "stickyCount": 3
       },
@@ -8900,7 +8760,7 @@
         "btnVariants": [
           {
             "key": "44px|12px|14px|600",
-            "count": 42,
+            "count": 40,
             "types": [
               "button"
             ],
@@ -9046,11 +8906,18 @@
         "englishUiFindings": [],
         "englishUiCount": 0,
         "stickyOverlaps": [
-          "WKR-6QYSEV"
+          "WKR-VIIU84"
         ],
         "stickyCount": 3
       },
-      "functional": [],
+      "functional": [
+        {
+          "name": "20. Gulir akhir isi modal tidak tertutup footer",
+          "ok": true,
+          "reason": "modal tanpa footer menempel / tidak memerlukan scroll internal",
+          "selector": "#globalCustomConfirmModal"
+        }
+      ],
       "h1Mismatch": false
     },
     {
@@ -9194,11 +9061,11 @@
     {
       "prefix": "22-admin-ticket-scan",
       "name": "admin-ticket-scan",
-      "url": "/admin/scan/WKR-DM109",
+      "url": "/admin/scan/WKR-2THVVG",
       "viewport": "mobile",
       "redirected": false,
-      "expectedPath": "/admin/scan/WKR-DM109",
-      "finalPath": "/admin/scan/WKR-DM109",
+      "expectedPath": "/admin/scan/WKR-2THVVG",
+      "finalPath": "/admin/scan/WKR-2THVVG",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -10299,7 +10166,7 @@
           },
           {
             "key": "40px|8px|12px|600",
-            "count": 8,
+            "count": 11,
             "types": [
               "button"
             ],
@@ -10443,21 +10310,8 @@
         "check13ExcludedCount": 12,
         "labelValueDuplicates": [],
         "labelValueDuplicatesCount": 0,
-        "nominalWraps": [
-          {
-            "type": "nominal",
-            "selector": "strong.font-bold.text-merapiText-primary",
-            "text": "Rp 315.000",
-            "lines": 2
-          },
-          {
-            "type": "nominal",
-            "selector": "strong.font-bold.text-merapiText-primary",
-            "text": "Rp 315.000",
-            "lines": 2
-          }
-        ],
-        "nominalWrapsCount": 2,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
         "check14ExcludedSingleLineRange": 0,
         "overlaps": [],
@@ -11268,26 +11122,9 @@
         "stickyLarge": [],
         "headingDuplicates": [],
         "headingDuplicatesCount": 0,
-        "check13ExcludedCount": 0,
-        "labelValueDuplicates": [
-          {
-            "pair": "/ jeep = Rp 550.000",
-            "count": 2,
-            "selectors": [
-              "div.flex.items-baseline",
-              "div.flex.items-baseline"
-            ]
-          },
-          {
-            "pair": "/ jeep = Rp 650.000",
-            "count": 2,
-            "selectors": [
-              "div.flex.items-baseline",
-              "div.flex.items-baseline"
-            ]
-          }
-        ],
-        "labelValueDuplicatesCount": 2,
+        "check13ExcludedCount": 4,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
@@ -11487,26 +11324,9 @@
         "stickyLarge": [],
         "headingDuplicates": [],
         "headingDuplicatesCount": 0,
-        "check13ExcludedCount": 0,
-        "labelValueDuplicates": [
-          {
-            "pair": "Detail = Rp 550.000 / jeep",
-            "count": 2,
-            "selectors": [
-              "div.pt-3.border-t",
-              "div.pt-3.border-t"
-            ]
-          },
-          {
-            "pair": "/ jeep = Rp 550.000",
-            "count": 2,
-            "selectors": [
-              "div.flex.items-baseline",
-              "div.flex.items-baseline"
-            ]
-          }
-        ],
-        "labelValueDuplicatesCount": 2,
+        "check13ExcludedCount": 4,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
@@ -11707,26 +11527,9 @@
         "stickyLarge": [],
         "headingDuplicates": [],
         "headingDuplicatesCount": 0,
-        "check13ExcludedCount": 0,
-        "labelValueDuplicates": [
-          {
-            "pair": "Detail = Rp 550.000 / jeep",
-            "count": 2,
-            "selectors": [
-              "div.pt-3.border-t",
-              "div.pt-3.border-t"
-            ]
-          },
-          {
-            "pair": "/ jeep = Rp 550.000",
-            "count": 2,
-            "selectors": [
-              "div.flex.items-baseline",
-              "div.flex.items-baseline"
-            ]
-          }
-        ],
-        "labelValueDuplicatesCount": 2,
+        "check13ExcludedCount": 4,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
@@ -11781,18 +11584,14 @@
           }
         ],
         "nestedCardsCount": 2,
-        "primaryMainInitialCount": 1,
+        "primaryMainInitialCount": 0,
         "primaryMainTotalCount": 2,
         "primaryNavCount": 1,
-        "primaryMainInitial": [
-          {
-            "selector": "#submit",
-            "text": "Lanjut ke Pembayaran"
-          }
-        ],
+        "primaryMainInitial": [],
         "maxWidths": [
           "1280px",
-          "768px"
+          "768px",
+          "1728px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 4,
@@ -11929,8 +11728,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-23 title=\"Jadwal Tanggal: Rabu, 23 Desember 2026\" sessions=4 sum=\"Rabu, 23 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-23\"]"
+          "reason": "date=2026-12-24 title=\"Jadwal Tanggal: Kamis, 24 Desember 2026\" sessions=4 sum=\"Kamis, 24 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-24\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -11981,7 +11780,8 @@
         ],
         "maxWidths": [
           "1280px",
-          "768px"
+          "768px",
+          "1728px"
         ],
         "alignmentIssues": [],
         "btnVariantCount": 4,
@@ -12118,8 +11918,8 @@
         {
           "name": "c. Klik tanggal → jadwal & ringkasan update",
           "ok": true,
-          "reason": "date=2026-12-23 title=\"Jadwal Tanggal: Rabu, 23 Desember 2026\" sessions=4 sum=\"Rabu, 23 Desember 2026 · Sesi Pagi 1 (08:00 WIB)\"",
-          "selector": "#calGrid button[data-date=\"2026-12-23\"]"
+          "reason": "date=2026-12-24 title=\"Jadwal Tanggal: Kamis, 24 Desember 2026\" sessions=4 sum=\"Kamis, 24 Desember 2026 · Sesi Siang / Sore (13:30 WIB)\"",
+          "selector": "#calGrid button[data-date=\"2026-12-24\"]"
         },
         {
           "name": "d. WA valid → badge + centang + sejajar",
@@ -12139,13 +11939,13 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-5PQL5G/payment",
+      "url": "/booking/WKR-NZPZUS/payment",
       "viewport": "wide",
       "redirected": false,
-      "expectedPath": "/booking/WKR-5PQL5G/payment",
-      "finalPath": "/booking/WKR-5PQL5G/payment",
+      "expectedPath": "/booking/WKR-NZPZUS/payment",
+      "finalPath": "/booking/WKR-NZPZUS/payment",
       "structure": {
-        "maxCardDepth": 2,
+        "maxCardDepth": 1,
         "nestedCardsOver2": [],
         "nestedCardsCount": 0,
         "primaryMainInitialCount": 1,
@@ -12153,8 +11953,8 @@
         "primaryNavCount": 1,
         "primaryMainInitial": [
           {
-            "selector": "#btnChooseOtherMethod",
-            "text": "Pilih Metode Lain"
+            "selector": "#btnGenerateBriVa",
+            "text": "Terbitkan Nomor BRI Virtual Ac"
           }
         ],
         "maxWidths": [
@@ -12166,12 +11966,11 @@
         "btnVariants": [
           {
             "key": "40px|9999px|14px|600",
-            "count": 5,
+            "count": 3,
             "types": [
-              "button",
               "a"
             ],
-            "sample": "#btnCopyBriVa"
+            "sample": "a.btn-icon.rounded-full"
           },
           {
             "key": "36px|9999px|14px|600",
@@ -12190,12 +11989,12 @@
             "sample": "a.sr-only"
           },
           {
-            "key": "40px|9999px|14px|700",
+            "key": "52px|9999px|14px|700",
             "count": 1,
             "types": [
               "button"
             ],
-            "sample": "#btnChooseOtherMethod"
+            "sample": "#btnGenerateBriVa"
           }
         ],
         "chipTabVariantCount": 0,
@@ -12284,11 +12083,11 @@
     {
       "prefix": "06-booking-success",
       "name": "booking-success",
-      "url": "/booking/WKR-V9O0J2/success",
+      "url": "/booking/WKR-UTPKMV/success",
       "viewport": "wide",
       "redirected": false,
-      "expectedPath": "/booking/WKR-V9O0J2/success",
-      "finalPath": "/booking/WKR-V9O0J2/success",
+      "expectedPath": "/booking/WKR-UTPKMV/success",
+      "finalPath": "/booking/WKR-UTPKMV/success",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -12408,11 +12207,11 @@
     {
       "prefix": "07-ticket-show-public",
       "name": "ticket-show-public",
-      "url": "/tiket/WKR-V9O0J2",
+      "url": "/tiket/WKR-UTPKMV",
       "viewport": "wide",
       "redirected": false,
-      "expectedPath": "/tiket/WKR-V9O0J2",
-      "finalPath": "/tiket/WKR-V9O0J2",
+      "expectedPath": "/tiket/WKR-UTPKMV",
+      "finalPath": "/tiket/WKR-UTPKMV",
       "structure": {
         "maxCardDepth": 1,
         "nestedCardsOver2": [],
@@ -13419,27 +13218,9 @@
         "stickyLarge": [],
         "headingDuplicates": [],
         "headingDuplicatesCount": 0,
-        "check13ExcludedCount": 0,
-        "labelValueDuplicates": [
-          {
-            "pair": "Total Tagihan = Rp 450.000",
-            "count": 3,
-            "selectors": [
-              "div.flex.items-center",
-              "div.flex.items-center",
-              "div.flex.items-center"
-            ]
-          },
-          {
-            "pair": "Total Tagihan = Rp 650.000",
-            "count": 2,
-            "selectors": [
-              "div.flex.items-center",
-              "div.flex.items-center"
-            ]
-          }
-        ],
-        "labelValueDuplicatesCount": 2,
+        "check13ExcludedCount": 5,
+        "labelValueDuplicates": [],
+        "labelValueDuplicatesCount": 0,
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
@@ -13474,7 +13255,7 @@
     {
       "prefix": "15-user-cek-tiket",
       "name": "user-cek-tiket",
-      "url": "/cek-tiket?code=WKR-V9O0J2",
+      "url": "/cek-tiket?code=WKR-UTPKMV",
       "viewport": "wide",
       "redirected": false,
       "expectedPath": "/cek-tiket",
@@ -13728,17 +13509,10 @@
         "check13ExcludedCount": 0,
         "labelValueDuplicates": [],
         "labelValueDuplicatesCount": 0,
-        "nominalWraps": [
-          {
-            "type": "nominal",
-            "selector": "p.text-xs.text-merapiText-secondary",
-            "text": "Uang pembayaran LUNAS (100%) sebesar Rp 315.000 be",
-            "lines": 3
-          }
-        ],
-        "nominalWrapsCount": 1,
+        "nominalWraps": [],
+        "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
-        "check14ExcludedSingleLineRange": 0,
+        "check14ExcludedSingleLineRange": 1,
         "overlaps": [],
         "overlapsCount": 0,
         "check15ExcludedModal": 0,
@@ -13795,7 +13569,7 @@
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 39,
+            "count": 37,
             "types": [
               "button"
             ],
@@ -13960,7 +13734,7 @@
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 40,
+            "count": 38,
             "types": [
               "button"
             ],
@@ -14101,7 +13875,7 @@
         "check14ExcludedSingleLineRange": 0,
         "overlaps": [],
         "overlapsCount": 0,
-        "check15ExcludedModal": 25,
+        "check15ExcludedModal": 22,
         "check15ExcludedFixedSticky": 0,
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
@@ -14123,7 +13897,14 @@
         "stickyOverlaps": [],
         "stickyCount": 1
       },
-      "functional": [],
+      "functional": [
+        {
+          "name": "18. Gulir akhir isi modal tidak tertutup footer",
+          "ok": true,
+          "reason": "lastBottom=948px, footerTop=972px (jarak 24px)",
+          "selector": "#modalBookingDetail"
+        }
+      ],
       "h1Mismatch": false
     },
     {
@@ -14156,7 +13937,7 @@
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 40,
+            "count": 38,
             "types": [
               "button"
             ],
@@ -14265,7 +14046,7 @@
         "check14ExcludedSingleLineRange": 0,
         "overlaps": [],
         "overlapsCount": 0,
-        "check15ExcludedModal": 17,
+        "check15ExcludedModal": 15,
         "check15ExcludedFixedSticky": 0,
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
@@ -14320,7 +14101,7 @@
         "btnVariants": [
           {
             "key": "40px|12px|14px|600",
-            "count": 39,
+            "count": 37,
             "types": [
               "button"
             ],
@@ -14456,17 +14237,9 @@
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
         "check14ExcludedSingleLineRange": 0,
-        "overlaps": [
-          {
-            "a": "strong.font-bold.text-rose-700",
-            "aText": "#WKR-V9O0J2",
-            "b": "strong.text-merapiText-primary",
-            "bText": "Wisatawan dp 749384",
-            "area": 2705
-          }
-        ],
-        "overlapsCount": 1,
-        "check15ExcludedModal": 3,
+        "overlaps": [],
+        "overlapsCount": 0,
+        "check15ExcludedModal": 4,
         "check15ExcludedFixedSticky": 0,
         "mobileOverflowContainers": [],
         "mobileOverflowCount": 0,
@@ -14488,7 +14261,14 @@
         "stickyOverlaps": [],
         "stickyCount": 1
       },
-      "functional": [],
+      "functional": [
+        {
+          "name": "20. Gulir akhir isi modal tidak tertutup footer",
+          "ok": true,
+          "reason": "modal tanpa footer menempel / tidak memerlukan scroll internal",
+          "selector": "#globalCustomConfirmModal"
+        }
+      ],
       "h1Mismatch": false
     },
     {
@@ -14668,11 +14448,11 @@
     {
       "prefix": "22-admin-ticket-scan",
       "name": "admin-ticket-scan",
-      "url": "/admin/scan/WKR-DM109",
+      "url": "/admin/scan/WKR-2THVVG",
       "viewport": "wide",
       "redirected": false,
-      "expectedPath": "/admin/scan/WKR-DM109",
-      "finalPath": "/admin/scan/WKR-DM109",
+      "expectedPath": "/admin/scan/WKR-2THVVG",
+      "finalPath": "/admin/scan/WKR-2THVVG",
       "structure": {
         "maxCardDepth": 2,
         "nestedCardsOver2": [],
@@ -15756,7 +15536,7 @@
         "nominalWraps": [],
         "nominalWrapsCount": 0,
         "check14ExcludedSmallHeading": 0,
-        "check14ExcludedSingleLineRange": 69,
+        "check14ExcludedSingleLineRange": 75,
         "overlaps": [],
         "overlapsCount": 0,
         "check15ExcludedModal": 0,

@@ -170,7 +170,7 @@
                                 $formattedMessage = preg_replace('/#(\d+)\b/', '<strong class="font-semibold text-merapiText-primary tabular-nums">#$1</strong>', $formattedMessage);
 
                                 // 3. Nominal Rp dibuat bold + tabular-nums
-                                $formattedMessage = preg_replace('/Rp\s?[\d.,]+/', '<strong class="font-bold text-merapiText-primary tabular-nums">$0</strong>', $formattedMessage);
+                                $formattedMessage = preg_replace('/Rp\s?[\d.,]+/', '<strong class="font-bold text-merapiText-primary money">$0</strong>', $formattedMessage);
                             @endphp
 
                             <div class="notification-row group relative px-4 py-3.5 sm:px-6 sm:py-4 flex items-start gap-3 sm:gap-4 transition-colors cursor-pointer {{ !$act->is_read ? 'bg-wukirsari-sage/55 hover:bg-wukirsari-sage/85' : 'bg-white hover:bg-wukirsari-cream/80' }}"

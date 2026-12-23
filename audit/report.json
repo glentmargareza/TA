@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T10:45:42.055Z",
+  "generatedAt": "2026-12-23T06:15:54.832Z",
   "results": [
     {
       "prefix": "01-home",
@@ -257,7 +257,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
-        "excludedBrandColorsCount": 6,
+        "excludedBrandColorsCount": 2,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -320,7 +320,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
-        "excludedBrandColorsCount": 12,
+        "excludedBrandColorsCount": 11,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -347,14 +347,14 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-5PQL5G/payment",
+      "url": "/booking/WKR-LCP4DJ/payment",
       "role": "Publik (Guest)",
       "state": "Halaman pembayaran reservasi",
       "viewport": "desktop",
       "httpStatus": 200,
       "redirected": false,
-      "expectedPath": "/booking/WKR-5PQL5G/payment",
-      "finalPath": "/booking/WKR-5PQL5G/payment",
+      "expectedPath": "/booking/WKR-LCP4DJ/payment",
+      "finalPath": "/booking/WKR-LCP4DJ/payment",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -410,14 +410,14 @@
     {
       "prefix": "06-booking-success",
       "name": "booking-success",
-      "url": "/booking/WKR-V9O0J2/success",
+      "url": "/booking/WKR-UTPKMV/success",
       "role": "Publik (Guest)",
       "state": "E-tiket boarding pass & QR Code",
       "viewport": "desktop",
       "httpStatus": 200,
       "redirected": false,
-      "expectedPath": "/booking/WKR-V9O0J2/success",
-      "finalPath": "/booking/WKR-V9O0J2/success",
+      "expectedPath": "/booking/WKR-UTPKMV/success",
+      "finalPath": "/booking/WKR-UTPKMV/success",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -473,14 +473,14 @@
     {
       "prefix": "07-ticket-show-public",
       "name": "ticket-show-public",
-      "url": "/tiket/WKR-V9O0J2",
+      "url": "/tiket/WKR-UTPKMV",
       "role": "Publik (Guest)",
       "state": "Verifikasi QR e-tiket publik",
       "viewport": "desktop",
       "httpStatus": 200,
       "redirected": false,
-      "expectedPath": "/tiket/WKR-V9O0J2",
-      "finalPath": "/tiket/WKR-V9O0J2",
+      "expectedPath": "/tiket/WKR-UTPKMV",
+      "finalPath": "/tiket/WKR-UTPKMV",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -998,7 +998,7 @@
     {
       "prefix": "15-user-cek-tiket",
       "name": "user-cek-tiket",
-      "url": "/cek-tiket?code=WKR-V9O0J2",
+      "url": "/cek-tiket?code=WKR-UTPKMV",
       "role": "Wisatawan (User)",
       "state": "Hasil pencarian tiket mandiri",
       "viewport": "desktop",
@@ -1198,7 +1198,7 @@
             "sampleSelector": "svg"
           }
         ],
-        "excludedBrandColorsCount": 97,
+        "excludedBrandColorsCount": 93,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1274,7 +1274,7 @@
             "sampleSelector": "#detail_remaining_box"
           }
         ],
-        "excludedBrandColorsCount": 106,
+        "excludedBrandColorsCount": 102,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1344,7 +1344,7 @@
             "sampleSelector": "svg"
           }
         ],
-        "excludedBrandColorsCount": 100,
+        "excludedBrandColorsCount": 96,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1414,7 +1414,7 @@
             "sampleSelector": "svg"
           }
         ],
-        "excludedBrandColorsCount": 97,
+        "excludedBrandColorsCount": 93,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -1511,14 +1511,14 @@
     {
       "prefix": "22-admin-ticket-scan",
       "name": "admin-ticket-scan",
-      "url": "/admin/scan/WKR-DM109",
+      "url": "/admin/scan/WKR-2THVVG",
       "role": "Admin",
       "state": "Verifikasi tiket loket (status DP_PAID)",
       "viewport": "desktop",
       "httpStatus": 200,
       "redirected": false,
-      "expectedPath": "/admin/scan/WKR-DM109",
-      "finalPath": "/admin/scan/WKR-DM109",
+      "expectedPath": "/admin/scan/WKR-2THVVG",
+      "finalPath": "/admin/scan/WKR-2THVVG",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -1628,6 +1628,12 @@
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
+          },
+          {
+            "prop": "borderTopColor",
+            "color": "#FCD34D",
+            "count": 1,
+            "sampleSelector": "div.p-4.rounded-2xl"
           },
           {
             "prop": "backgroundColor",
@@ -2210,7 +2216,7 @@
             "sampleSelector": "svg"
           }
         ],
-        "excludedBrandColorsCount": 18,
+        "excludedBrandColorsCount": 15,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -2852,7 +2858,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
-        "excludedBrandColorsCount": 6,
+        "excludedBrandColorsCount": 2,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -2915,7 +2921,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
-        "excludedBrandColorsCount": 12,
+        "excludedBrandColorsCount": 11,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -2942,14 +2948,14 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-5PQL5G/payment",
+      "url": "/booking/WKR-LCP4DJ/payment",
       "role": "Publik (Guest)",
       "state": "Halaman pembayaran reservasi",
       "viewport": "mobile",
       "httpStatus": 200,
       "redirected": false,
-      "expectedPath": "/booking/WKR-5PQL5G/payment",
-      "finalPath": "/booking/WKR-5PQL5G/payment",
+      "expectedPath": "/booking/WKR-LCP4DJ/payment",
+      "finalPath": "/booking/WKR-LCP4DJ/payment",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -2978,7 +2984,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
-        "excludedBrandColorsCount": 10,
+        "excludedBrandColorsCount": 4,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3005,14 +3011,14 @@
     {
       "prefix": "06-booking-success",
       "name": "booking-success",
-      "url": "/booking/WKR-V9O0J2/success",
+      "url": "/booking/WKR-UTPKMV/success",
       "role": "Publik (Guest)",
       "state": "E-tiket boarding pass & QR Code",
       "viewport": "mobile",
       "httpStatus": 200,
       "redirected": false,
-      "expectedPath": "/booking/WKR-V9O0J2/success",
-      "finalPath": "/booking/WKR-V9O0J2/success",
+      "expectedPath": "/booking/WKR-UTPKMV/success",
+      "finalPath": "/booking/WKR-UTPKMV/success",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -3068,14 +3074,14 @@
     {
       "prefix": "07-ticket-show-public",
       "name": "ticket-show-public",
-      "url": "/tiket/WKR-V9O0J2",
+      "url": "/tiket/WKR-UTPKMV",
       "role": "Publik (Guest)",
       "state": "Verifikasi QR e-tiket publik",
       "viewport": "mobile",
       "httpStatus": 200,
       "redirected": false,
-      "expectedPath": "/tiket/WKR-V9O0J2",
-      "finalPath": "/tiket/WKR-V9O0J2",
+      "expectedPath": "/tiket/WKR-UTPKMV",
+      "finalPath": "/tiket/WKR-UTPKMV",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -3593,7 +3599,7 @@
     {
       "prefix": "15-user-cek-tiket",
       "name": "user-cek-tiket",
-      "url": "/cek-tiket?code=WKR-V9O0J2",
+      "url": "/cek-tiket?code=WKR-UTPKMV",
       "role": "Wisatawan (User)",
       "state": "Hasil pencarian tiket mandiri",
       "viewport": "mobile",
@@ -3780,7 +3786,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
-        "excludedBrandColorsCount": 87,
+        "excludedBrandColorsCount": 81,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3850,7 +3856,7 @@
             "sampleSelector": "#detail_remaining_box"
           }
         ],
-        "excludedBrandColorsCount": 96,
+        "excludedBrandColorsCount": 90,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3913,7 +3919,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
-        "excludedBrandColorsCount": 90,
+        "excludedBrandColorsCount": 84,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -3976,7 +3982,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
-        "excludedBrandColorsCount": 87,
+        "excludedBrandColorsCount": 81,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4066,14 +4072,14 @@
     {
       "prefix": "22-admin-ticket-scan",
       "name": "admin-ticket-scan",
-      "url": "/admin/scan/WKR-DM109",
+      "url": "/admin/scan/WKR-2THVVG",
       "role": "Admin",
       "state": "Verifikasi tiket loket (status DP_PAID)",
       "viewport": "mobile",
       "httpStatus": 200,
       "redirected": false,
-      "expectedPath": "/admin/scan/WKR-DM109",
-      "finalPath": "/admin/scan/WKR-DM109",
+      "expectedPath": "/admin/scan/WKR-2THVVG",
+      "finalPath": "/admin/scan/WKR-2THVVG",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -4172,6 +4178,12 @@
           "nonToken": []
         },
         "nonTokenColors": [
+          {
+            "prop": "borderTopColor",
+            "color": "#FCD34D",
+            "count": 1,
+            "sampleSelector": "div.p-4.rounded-2xl"
+          },
           {
             "prop": "backgroundColor",
             "color": "#F8FAF9",
@@ -4519,7 +4531,7 @@
             "sampleSelector": "div.bg-purple-600"
           }
         ],
-        "excludedBrandColorsCount": 35,
+        "excludedBrandColorsCount": 37,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -4645,7 +4657,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
-        "excludedBrandColorsCount": 18,
+        "excludedBrandColorsCount": 15,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5259,7 +5271,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
-        "excludedBrandColorsCount": 6,
+        "excludedBrandColorsCount": 2,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5322,7 +5334,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
-        "excludedBrandColorsCount": 12,
+        "excludedBrandColorsCount": 11,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5349,14 +5361,14 @@
     {
       "prefix": "05-booking-payment",
       "name": "booking-payment",
-      "url": "/booking/WKR-5PQL5G/payment",
+      "url": "/booking/WKR-LCP4DJ/payment",
       "role": "Publik (Guest)",
       "state": "Halaman pembayaran reservasi",
       "viewport": "wide",
       "httpStatus": 200,
       "redirected": false,
-      "expectedPath": "/booking/WKR-5PQL5G/payment",
-      "finalPath": "/booking/WKR-5PQL5G/payment",
+      "expectedPath": "/booking/WKR-LCP4DJ/payment",
+      "finalPath": "/booking/WKR-LCP4DJ/payment",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -5385,7 +5397,7 @@
           "nonToken": []
         },
         "nonTokenColors": [],
-        "excludedBrandColorsCount": 10,
+        "excludedBrandColorsCount": 4,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -5412,14 +5424,14 @@
     {
       "prefix": "06-booking-success",
       "name": "booking-success",
-      "url": "/booking/WKR-V9O0J2/success",
+      "url": "/booking/WKR-UTPKMV/success",
       "role": "Publik (Guest)",
       "state": "E-tiket boarding pass & QR Code",
       "viewport": "wide",
       "httpStatus": 200,
       "redirected": false,
-      "expectedPath": "/booking/WKR-V9O0J2/success",
-      "finalPath": "/booking/WKR-V9O0J2/success",
+      "expectedPath": "/booking/WKR-UTPKMV/success",
+      "finalPath": "/booking/WKR-UTPKMV/success",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -5475,14 +5487,14 @@
     {
       "prefix": "07-ticket-show-public",
       "name": "ticket-show-public",
-      "url": "/tiket/WKR-V9O0J2",
+      "url": "/tiket/WKR-UTPKMV",
       "role": "Publik (Guest)",
       "state": "Verifikasi QR e-tiket publik",
       "viewport": "wide",
       "httpStatus": 200,
       "redirected": false,
-      "expectedPath": "/tiket/WKR-V9O0J2",
-      "finalPath": "/tiket/WKR-V9O0J2",
+      "expectedPath": "/tiket/WKR-UTPKMV",
+      "finalPath": "/tiket/WKR-UTPKMV",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -6000,7 +6012,7 @@
     {
       "prefix": "15-user-cek-tiket",
       "name": "user-cek-tiket",
-      "url": "/cek-tiket?code=WKR-V9O0J2",
+      "url": "/cek-tiket?code=WKR-UTPKMV",
       "role": "Wisatawan (User)",
       "state": "Hasil pencarian tiket mandiri",
       "viewport": "wide",
@@ -6200,7 +6212,7 @@
             "sampleSelector": "svg"
           }
         ],
-        "excludedBrandColorsCount": 97,
+        "excludedBrandColorsCount": 93,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -6276,7 +6288,7 @@
             "sampleSelector": "#detail_remaining_box"
           }
         ],
-        "excludedBrandColorsCount": 106,
+        "excludedBrandColorsCount": 102,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -6346,7 +6358,7 @@
             "sampleSelector": "svg"
           }
         ],
-        "excludedBrandColorsCount": 100,
+        "excludedBrandColorsCount": 96,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -6416,7 +6428,7 @@
             "sampleSelector": "svg"
           }
         ],
-        "excludedBrandColorsCount": 97,
+        "excludedBrandColorsCount": 93,
         "forbiddenChars": {
           "count": 0,
           "samples": []
@@ -6513,14 +6525,14 @@
     {
       "prefix": "22-admin-ticket-scan",
       "name": "admin-ticket-scan",
-      "url": "/admin/scan/WKR-DM109",
+      "url": "/admin/scan/WKR-2THVVG",
       "role": "Admin",
       "state": "Verifikasi tiket loket (status DP_PAID)",
       "viewport": "wide",
       "httpStatus": 200,
       "redirected": false,
-      "expectedPath": "/admin/scan/WKR-DM109",
-      "finalPath": "/admin/scan/WKR-DM109",
+      "expectedPath": "/admin/scan/WKR-2THVVG",
+      "finalPath": "/admin/scan/WKR-2THVVG",
       "consoleErrors": [],
       "excludedConsolePermissionsPolicyCount": 0,
       "failedRequests": [],
@@ -6630,6 +6642,12 @@
             "color": "#FB7185",
             "count": 2,
             "sampleSelector": "svg"
+          },
+          {
+            "prop": "borderTopColor",
+            "color": "#FCD34D",
+            "count": 1,
+            "sampleSelector": "div.p-4.rounded-2xl"
           },
           {
             "prop": "backgroundColor",
@@ -7212,7 +7230,7 @@
             "sampleSelector": "svg"
           }
         ],
-        "excludedBrandColorsCount": 18,
+        "excludedBrandColorsCount": 15,
         "forbiddenChars": {
           "count": 0,
           "samples": []
