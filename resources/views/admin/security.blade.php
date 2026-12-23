@@ -281,16 +281,11 @@
                                         data-action="{{ route('admin.security.backup.restore', $backup['filename']) }}"
                                         onclick="openRestoreBackupModal(this)"
                                         title="Restore database" />
-                                    <form action="{{ route('admin.security.backup.delete', $backup['filename']) }}" method="POST" class="inline ml-2"
-                                          data-confirm-title="Hapus File Backup"
-                                          data-confirm-message="Apakah Anda yakin ingin menghapus file backup <strong class='text-merapiText-primary font-display'>{{ $backup['filename'] }}</strong> dari server? Database asli tidak akan terpengaruh."
-                                          data-confirm-type="danger"
-                                          data-confirm-text="Ya, Hapus File"
-                                          data-confirm-cancel="Batal">
-                                        @csrf
-                                        @method('DELETE')
-                                        <x-action-button type="delete" as="submit" title="Hapus file backup" />
-                                    </form>
+                                    <x-action-button type="delete"
+                                        data-filename="{{ $backup['filename'] }}"
+                                        data-action="{{ route('admin.security.backup.delete', $backup['filename']) }}"
+                                        onclick="openDeleteBackupModal(this)"
+                                        title="Hapus file backup" />
                                 </x-admin.action-group>
                             </div>
                         </div>
@@ -337,16 +332,11 @@
                                     data-action="{{ route('admin.security.backup.restore', $backup['filename']) }}"
                                     onclick="openRestoreBackupModal(this)"
                                     title="Restore database" />
-                                <form action="{{ route('admin.security.backup.delete', $backup['filename']) }}" method="POST" class="inline ml-2"
-                                      data-confirm-title="Hapus File Backup"
-                                      data-confirm-message="Apakah Anda yakin ingin menghapus file backup <strong class='text-merapiText-primary font-display'>{{ $backup['filename'] }}</strong> dari server? Database asli tidak akan terpengaruh."
-                                      data-confirm-type="danger"
-                                      data-confirm-text="Ya, Hapus File"
-                                      data-confirm-cancel="Batal">
-                                    @csrf
-                                    @method('DELETE')
-                                    <x-action-button type="delete" as="submit" title="Hapus file backup" />
-                                </form>
+                                <x-action-button type="delete"
+                                    data-filename="{{ $backup['filename'] }}"
+                                    data-action="{{ route('admin.security.backup.delete', $backup['filename']) }}"
+                                    onclick="openDeleteBackupModal(this)"
+                                    title="Hapus file backup" />
                             </x-admin.action-group>
                         </td>
                     </tr>
@@ -769,6 +759,14 @@
                            class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-rose-500">
                 </div>
 
+                <div>
+                    <label for="restoreAdminPassword" class="block text-xs font-bold text-merapiText-primary mb-1.5">
+                        Kata Sandi Admin
+                    </label>
+                    <input id="restoreAdminPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi admin"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-rose-500">
+                </div>
+
                 <div class="flex items-center gap-3 pt-1">
                     <button type="button" onclick="closeRestoreBackupModal()" class="btn-sm flex-1 px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition-all cursor-pointer">
                         Batal
@@ -777,6 +775,38 @@
                             class="btn-sm flex-1 px-4 rounded-xl bg-rose-700 hover:bg-rose-800 disabled:opacity-50 disabled:cursor-not-allowed text-white transition-all cursor-pointer">
                         Restore Database
                     </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI HAPUS FILE BACKUP -->
+    <div id="modalDeleteBackup" role="dialog" aria-modal="true" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
+        <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-wukirsari-border space-y-4">
+            <button type="button" onclick="closeDeleteBackupModal()" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup modal hapus">
+                <x-icon name="x-mark" class="w-4 h-4" />
+            </button>
+
+            <div class="pr-8">
+                <h2 class="text-base sm:text-lg font-black text-merapiText-primary font-display">Hapus File Backup</h2>
+                <p id="deleteModalFilename" class="text-xs font-display font-bold text-merapiText-secondary break-all">-</p>
+            </div>
+
+            <p class="text-xs text-merapiText-secondary leading-relaxed">
+                Masukkan kata sandi admin untuk menghapus file backup ini dari penyimpanan server. Database asli tidak akan terpengaruh.
+            </p>
+
+            <form id="deleteBackupForm" action="" method="POST" class="space-y-4">
+                @csrf
+                @method('DELETE')
+                <div>
+                    <label for="deleteAdminPassword" class="block text-xs font-bold text-merapiText-primary mb-1.5">Kata Sandi Admin</label>
+                    <input id="deleteAdminPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi admin"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-rose-500">
+                </div>
+                <div class="flex items-center gap-3 pt-1">
+                    <button type="button" onclick="closeDeleteBackupModal()" class="btn-sm flex-1 px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition-all cursor-pointer">Batal</button>
+                    <button type="submit" id="btnDeleteBackupSubmit" class="btn-sm flex-1 px-4 rounded-xl bg-rose-700 hover:bg-rose-800 disabled:opacity-50 disabled:cursor-not-allowed text-white transition-all cursor-pointer">Ya, Hapus File</button>
                 </div>
             </form>
         </div>
@@ -889,6 +919,7 @@
             const form = document.getElementById('restoreBackupForm');
             const fileLabel = document.getElementById('restoreModalFilename');
             const input = document.getElementById('restoreConfirmInput');
+            const passInput = document.getElementById('restoreAdminPassword');
             const submitBtn = document.getElementById('btnRestoreSubmit');
             if (!modal || !form || !input || !submitBtn) return;
 
@@ -899,6 +930,7 @@
             form.action = triggerBtn.getAttribute('data-action') || '';
             if (fileLabel) fileLabel.textContent = triggerBtn.getAttribute('data-filename') || '';
             input.value = '';
+            if (passInput) passInput.value = '';
             submitBtn.disabled = true;
             submitBtn.textContent = 'Restore Database';
             modal.classList.remove('hidden');
@@ -907,6 +939,32 @@
 
         function closeRestoreBackupModal() {
             const modal = document.getElementById('modalRestoreBackup');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function openDeleteBackupModal(triggerBtn) {
+            const modal = document.getElementById('modalDeleteBackup');
+            const form = document.getElementById('deleteBackupForm');
+            const fileLabel = document.getElementById('deleteModalFilename');
+            const passInput = document.getElementById('deleteAdminPassword');
+            const submitBtn = document.getElementById('btnDeleteBackupSubmit');
+            if (!modal || !form || !passInput || !submitBtn) return;
+
+            if (modal.parentElement !== document.body) {
+                document.body.appendChild(modal);
+            }
+
+            form.action = triggerBtn.getAttribute('data-action') || '';
+            if (fileLabel) fileLabel.textContent = triggerBtn.getAttribute('data-filename') || '';
+            passInput.value = '';
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Ya, Hapus File';
+            modal.classList.remove('hidden');
+            setTimeout(() => passInput.focus(), 50);
+        }
+
+        function closeDeleteBackupModal() {
+            const modal = document.getElementById('modalDeleteBackup');
             if (modal) modal.classList.add('hidden');
         }
         function switchSecurityTab(tabName) {
@@ -961,22 +1019,41 @@
 
             const restoreModal = document.getElementById('modalRestoreBackup');
             const restoreInput = document.getElementById('restoreConfirmInput');
+            const restorePass = document.getElementById('restoreAdminPassword');
             const restoreBtn = document.getElementById('btnRestoreSubmit');
             const restoreForm = document.getElementById('restoreBackupForm');
 
-            if (restoreInput && restoreBtn) {
-                restoreInput.addEventListener('input', function() {
-                    restoreBtn.disabled = restoreInput.value.trim() !== 'RESTORE';
-                });
-            }
+            const syncRestoreBtn = function() {
+                if (!restoreBtn) return;
+                const okText = restoreInput && restoreInput.value.trim() === 'RESTORE';
+                const okPass = restorePass && restorePass.value.length > 0;
+                restoreBtn.disabled = !(okText && okPass);
+            };
+
+            if (restoreInput) restoreInput.addEventListener('input', syncRestoreBtn);
+            if (restorePass) restorePass.addEventListener('input', syncRestoreBtn);
             if (restoreForm && restoreBtn) {
                 restoreForm.addEventListener('submit', function(e) {
-                    if (!restoreInput || restoreInput.value.trim() !== 'RESTORE') {
+                    if (!restoreInput || restoreInput.value.trim() !== 'RESTORE' || !restorePass || !restorePass.value) {
                         e.preventDefault();
                         return;
                     }
                     restoreBtn.disabled = true;
                     restoreBtn.textContent = 'Memulihkan database...';
+                });
+            }
+            const deleteModal = document.getElementById('modalDeleteBackup');
+            const deleteForm = document.getElementById('deleteBackupForm');
+            const deleteBtn = document.getElementById('btnDeleteBackupSubmit');
+            if (deleteForm && deleteBtn) {
+                deleteForm.addEventListener('submit', function() {
+                    deleteBtn.disabled = true;
+                    deleteBtn.textContent = 'Menghapus...';
+                });
+            }
+            if (deleteModal) {
+                deleteModal.addEventListener('click', function(e) {
+                    if (e.target === deleteModal) closeDeleteBackupModal();
                 });
             }
             if (restoreModal) {

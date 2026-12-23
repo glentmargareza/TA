@@ -1,0 +1,193 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Booking;
+use App\Models\Payment;
+use App\Models\User;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Tests\TestCase;
+
+class SecurityFixesTest extends TestCase
+{
+    use DatabaseTransactions;
+
+    private function makeBooking(array $overrides = []): Booking
+    {
+        $package = DB::table('packages')->first();
+        $slot = DB::table('schedule_slots')->first();
+
+        return Booking::create(array_merge([
+            'booking_code' => 'WKR-' . strtoupper(Str::random(6)),
+            'customer_name' => 'Wisatawan Uji',
+            'customer_phone' => '081234567890',
+            'customer_email' => 'owner@example.com',
+            'package_id' => $package->id,
+            'slot_id' => $slot->id,
+            'trip_date' => now()->addDays(2)->format('Y-m-d'),
+            'jeep_quantity' => 1,
+            'passenger_count' => 4,
+            'arrival_type' => 'self_drive',
+            'package_subtotal' => 450000,
+            'pickup_fee' => 0,
+            'total_amount' => 450000,
+            'paid_amount' => 135000,
+            'remaining_amount' => 315000,
+            'payment_mode' => 'DP',
+            'booking_status' => 'DP_PAID',
+        ], $overrides));
+    }
+
+    public function test_config_app_has_no_hardcoded_app_key_fallback(): void
+    {
+        $content = file_get_contents(config_path('app.php'));
+        $this->assertStringContainsString("'key' => env('APP_KEY'),", $content);
+        $this->assertStringNotContainsString("env('APP_KEY', 'base64:", $content);
+    }
+
+    public function test_cek_tiket_blocks_viewing_another_users_booking(): void
+    {
+        $otherUser = User::create([
+            'name' => 'User Lain',
+            'email' => 'other@example.com',
+            'phone' => '089988776655',
+            'role' => 'user',
+            'password' => Hash::make('secret123'),
+        ]);
+
+        $victimBooking = $this->makeBooking([
+            'customer_email' => 'victim@example.com',
+            'customer_phone' => '081211112222',
+        ]);
+
+        $res = $this->actingAs($otherUser)->get(route('ticket.check', ['code' => $victimBooking->customer_phone]));
+        $res->assertStatus(200);
+        $res->assertDontSee($victimBooking->booking_code);
+
+        $owner = User::create([
+            'name' => 'Pemilik',
+            'email' => 'victim@example.com',
+            'phone' => '081211112222',
+            'role' => 'user',
+            'password' => Hash::make('secret123'),
+        ]);
+
+        $ownRes = $this->actingAs($owner)->get(route('ticket.check', ['code' => $victimBooking->booking_code]));
+        $ownRes->assertStatus(200);
+        $ownRes->assertSee($victimBooking->booking_code);
+    }
+
+    public function test_settle_dp_rejects_already_paid_booking(): void
+    {
+        $admin = User::create([
+            'name' => 'Admin Uji',
+            'email' => 'admin_sec_' . Str::random(4) . '@example.com',
+            'phone' => '081200000001',
+            'role' => 'admin',
+            'password' => Hash::make('secret123'),
+        ]);
+
+        $booking = $this->makeBooking([
+            'booking_status' => 'FULL_PAID',
+            'paid_amount' => 450000,
+            'remaining_amount' => 0,
+        ]);
+
+        $this->actingAs($admin)->post(route('admin.settle', $booking->id))
+            ->assertRedirect()
+            ->assertSessionHas('error');
+
+        $this->assertEquals(0, Payment::where('booking_id', $booking->id)->where('payment_stage', 'SETTLEMENT')->count());
+    }
+
+    public function test_scan_qr_settle_rejects_pending_booking(): void
+    {
+        $admin = User::create([
+            'name' => 'Admin QR',
+            'email' => 'admin_qr_' . Str::random(4) . '@example.com',
+            'phone' => '081200000002',
+            'role' => 'admin',
+            'password' => Hash::make('secret123'),
+        ]);
+
+        $booking = $this->makeBooking([
+            'booking_status' => 'PENDING',
+            'paid_amount' => 0,
+            'remaining_amount' => 450000,
+        ]);
+
+        $this->actingAs($admin)->postJson(route('admin.scanner.settle'), [
+            'booking_id' => $booking->id,
+            'payment_method' => 'CASH',
+        ])->assertStatus(422)
+            ->assertJson(['code' => 'INVALID_STATUS']);
+
+        $this->assertEquals('PENDING', $booking->fresh()->booking_status);
+    }
+
+    public function test_booking_store_prevents_duplicate_with_same_idempotency_key(): void
+    {
+        $package = DB::table('packages')->where('is_active', true)->where('slug', 'not like', '%sunrise%')->first();
+        $slot = DB::table('schedule_slots')->where('is_active', true)->where('start_time', '!=', '04:30:00')->first();
+
+        $payload = [
+            'idempotency_key' => (string) Str::uuid(),
+            'package_id' => $package->id,
+            'slot_id' => $slot->id,
+            'trip_date' => now()->addDays(3)->format('Y-m-d'),
+            'passenger_count' => 2,
+            'jeep_quantity' => 1,
+            'arrival_type' => 'self_drive',
+            'customer_name' => 'Idempotent User',
+            'customer_phone' => '081234560001',
+            'payment_mode' => 'FULL',
+        ];
+
+        $this->post(route('booking.store'), $payload)->assertRedirect();
+        $this->post(route('booking.store'), $payload)->assertRedirect();
+
+        $this->assertEquals(1, Booking::where('customer_phone', '081234560001')->count());
+    }
+
+    public function test_expense_receipt_route_requires_admin(): void
+    {
+        $admin = User::create([
+            'name' => 'Admin Exp',
+            'email' => 'admin_exp_' . Str::random(4) . '@example.com',
+            'phone' => '081200000003',
+            'role' => 'admin',
+            'password' => Hash::make('secret123'),
+        ]);
+        $customer = User::create([
+            'name' => 'Cust Exp',
+            'email' => 'cust_exp_' . Str::random(4) . '@example.com',
+            'phone' => '081200000004',
+            'role' => 'user',
+            'password' => Hash::make('secret123'),
+        ]);
+
+        $relPath = 'expenses/test_receipt_' . Str::random(6) . '.txt';
+        \Illuminate\Support\Facades\Storage::disk('local')->put($relPath, 'nota');
+        try {
+            $expense = \App\Models\Expense::create([
+                'user_id' => $admin->id,
+                'name' => 'BBM Uji',
+                'category' => 'BBM',
+                'date' => now()->toDateString(),
+                'amount' => 50000,
+                'receipt_path' => $relPath,
+                'receipt_original_name' => 'nota.txt',
+            ]);
+
+            $this->assertSame(route('admin.expenses.receipt', $expense->id), $expense->receipt_url);
+            $this->get(route('admin.expenses.receipt', $expense->id))->assertRedirect(route('login'));
+            $this->actingAs($customer)->get(route('admin.expenses.receipt', $expense->id))->assertStatus(403);
+            $this->actingAs($admin)->get(route('admin.expenses.receipt', $expense->id))->assertStatus(200);
+        } finally {
+            \Illuminate\Support\Facades\Storage::disk('local')->delete($relPath);
+        }
+    }
+}

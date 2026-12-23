@@ -26,30 +26,29 @@ class BookingController extends Controller
 
     private function baseLat(): float
     {
-        return (float) (env('BASECAMP_LAT') ?: self::DEFAULT_LAT);
+        return (float) (config('services.basecamp.lat') ?: self::DEFAULT_LAT);
     }
 
     private function baseLng(): float
     {
-        return (float) (env('BASECAMP_LNG') ?: self::DEFAULT_LNG);
+        return (float) (config('services.basecamp.lng') ?: self::DEFAULT_LNG);
     }
 
     private function browserKey(): ?string
     {
-        return config('services.google.maps_browser_key') ?: (env('GOOGLE_MAPS_BROWSER_KEY') ?: null);
+        return config('services.google.maps_browser_key') ?: null;
     }
 
     private function serverKey(): ?string
     {
         return config('services.google.maps_server_key')
-            ?: (env('GOOGLE_MAPS_SERVER_KEY') ?: (env('GOOGLE_MAPS_BROWSER_KEY') ?: null));
+            ?: (config('services.google.maps_browser_key') ?: null);
     }
 
     private function apiKey(): ?string
     {
         return config('services.google.maps_api_key')
-            ?: (env('GOOGLE_MAPS_API_KEY')
-            ?: ($this->serverKey() ?: $this->browserKey()));
+            ?: ($this->serverKey() ?: $this->browserKey());
     }
 
     public function create(Request $request)
@@ -165,6 +164,17 @@ class BookingController extends Controller
         }
         if (!$request->has('payment_mode') || empty($request->input('payment_mode'))) {
             $request->merge(['payment_mode' => 'FULL']);
+        }
+
+        // Cegah duplikasi booking akibat double-submit / retry jaringan
+        $idempotencyKey = trim((string) $request->input('idempotency_key', ''));
+        if ($idempotencyKey !== '' && !Cache::add('booking_idem:' . sha1($idempotencyKey), true, 120)) {
+            $pendingCode = session('pending_booking_code');
+            if ($pendingCode) {
+                return redirect()->route('booking.payment', $pendingCode)
+                    ->with('info', 'Pesanan Anda sedang diproses.');
+            }
+            return back()->with('info', 'Permintaan pemesanan sedang diproses, mohon tunggu sebentar.');
         }
 
         // Antar-jemput dinonaktifkan: semua booking datang sendiri ke basecamp
@@ -828,7 +838,7 @@ class BookingController extends Controller
         if (!$this->browserKey()) {
             $todo[] = 'GOOGLE_MAPS_BROWSER_KEY opsional/kosong: sistem otomatis memakai Leaflet + Photon & OpenStreetMap gratis.';
         }
-        if (!env('GOOGLE_MAPS_SERVER_KEY') && !env('GOOGLE_MAPS_BROWSER_KEY')) {
+        if (!config('services.google.maps_server_key') && !config('services.google.maps_browser_key')) {
             $todo[] = 'GOOGLE_MAPS_SERVER_KEY opsional/kosong: jarak dihitung via OSRM rute gratis / estimasi Haversine.';
         }
         if ($placeholder) {
@@ -986,6 +996,26 @@ class BookingController extends Controller
                             if (str_starts_with($loc, '/')) {
                                 $parsed = parse_url($current);
                                 $loc = ($parsed['scheme'] ?? 'https') . '://' . ($parsed['host'] ?? 'www.google.com') . $loc;
+                            }
+                            $locScheme = strtolower((string) parse_url($loc, PHP_URL_SCHEME));
+                            $locHost = strtolower((string) parse_url($loc, PHP_URL_HOST));
+                            $locAllowed = in_array($locScheme, ['http', 'https'], true) && $locHost !== '';
+                            if ($locAllowed) {
+                                $locAllowed = false;
+                                foreach ($allowedHosts as $allowed) {
+                                    if ($locHost === $allowed || str_ends_with($locHost, '.' . $allowed)) {
+                                        $locAllowed = true;
+                                        break;
+                                    }
+                                }
+                            }
+                            if ($locAllowed) {
+                                $resolvedIp = gethostbyname($locHost);
+                                $locAllowed = filter_var($resolvedIp, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false;
+                            }
+                            if (!$locAllowed) {
+                                Log::warning('Blocked unsafe redirect target in resolvePlace', ['host' => $locHost]);
+                                break;
                             }
                             $finalUrl = $loc;
                             $current = $loc;

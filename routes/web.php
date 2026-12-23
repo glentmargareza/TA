@@ -30,11 +30,11 @@ Route::get('/api/places-autocomplete', [BookingController::class, 'placesSearch'
 Route::get('/api/place-details', [BookingController::class, 'placesDetail'])->middleware('throttle:60,1')->name('places.details');
 Route::get('/api/places/search', [BookingController::class, 'placesSearch'])->middleware('throttle:60,1')->name('places.search');
 Route::get('/api/places/detail', [BookingController::class, 'placesDetail'])->middleware('throttle:60,1')->name('places.detail');
-Route::get('/booking/{code}/payment', [BookingController::class, 'payment'])->name('booking.payment');
-Route::post('/booking/{code}/confirm-cash', [BookingController::class, 'confirmCash'])->name('booking.confirm_cash');
-Route::post('/booking/{code}/charge', [PaymentController::class, 'charge'])->name('booking.charge');
-Route::get('/booking/{code}/status', [PaymentController::class, 'status'])->name('booking.status');
-Route::get('/booking/{code}/active-payment', [PaymentController::class, 'activePayment'])->name('booking.active_payment');
+Route::get('/booking/{code}/payment', [BookingController::class, 'payment'])->middleware('throttle:60,1')->name('booking.payment');
+Route::post('/booking/{code}/confirm-cash', [BookingController::class, 'confirmCash'])->middleware('throttle:15,1')->name('booking.confirm_cash');
+Route::post('/booking/{code}/charge', [PaymentController::class, 'charge'])->middleware('throttle:20,1')->name('booking.charge');
+Route::get('/booking/{code}/status', [PaymentController::class, 'status'])->middleware('throttle:60,1')->name('booking.status');
+Route::get('/booking/{code}/active-payment', [PaymentController::class, 'activePayment'])->middleware('throttle:60,1')->name('booking.active_payment');
 Route::get('/booking/distance', [BookingController::class, 'distance'])->middleware('throttle:60,1')->name('booking.distance');
 Route::get('/booking/finish', [PaymentController::class, 'finish'])->name('booking.finish');
 Route::get('/booking/{code}/success', [BookingController::class, 'success'])->name('booking.success');
@@ -43,13 +43,13 @@ Route::get('/lokasi-jemput/reverse', [BookingController::class, 'reverseLocation
 Route::get('/lokasi-jemput/nearby', [BookingController::class, 'nearbyLodging'])->name('booking.nearby');
 
 // 3. Pelacakan Tiket Mandiri (Wajib Login untuk /cek-tiket)
-Route::get('/cek-tiket', [TicketController::class, 'check'])->middleware('auth')->name('ticket.check');
+Route::get('/cek-tiket', [TicketController::class, 'check'])->middleware(['auth', 'throttle:30,1'])->name('ticket.check');
 
 // 3b. Verifikasi Tiket via QR Code (Publik — tidak butuh login)
 // URL ini di-encode ke dalam QR Code E-Ticket wisatawan.
 // Customer scan → tampilkan status booking.
 // Admin scan (sudah login) → auto-redirect ke /admin/scan/{code}.
-Route::get('/tiket/{code}', [TicketController::class, 'show'])->name('ticket.show');
+Route::get('/tiket/{code}', [TicketController::class, 'show'])->middleware('throttle:30,1')->name('ticket.show');
 
 // 4. Portal Admin & Loket Basecamp
 Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
@@ -107,6 +107,7 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
     Route::get('/pengeluaran', [AdminController::class, 'expenses'])->name('expenses');
     Route::post('/pengeluaran', [AdminController::class, 'storeExpense'])->name('expenses.store');
     Route::get('/pengeluaran/{id}', [AdminController::class, 'showExpense'])->name('expenses.show');
+    Route::get('/pengeluaran/{id}/receipt', [AdminController::class, 'showExpenseReceipt'])->name('expenses.receipt');
     Route::put('/pengeluaran/{id}', [AdminController::class, 'updateExpense'])->name('expenses.update');
     Route::delete('/pengeluaran/{id}', [AdminController::class, 'destroyExpense'])->name('expenses.destroy');
 
@@ -142,11 +143,11 @@ Route::post('/webhook/midtrans', [PaymentWebhookController::class, 'handle'])->n
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:15,1')->name('register.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/profile', [AuthController::class, 'profile'])->name('profile');
 Route::put('/profile', [AuthController::class, 'updateProfile'])->name('profile.update');
-Route::post('/profile/claim-booking', [AuthController::class, 'claimBooking'])->middleware('auth')->name('booking.claim');
+Route::post('/profile/claim-booking', [AuthController::class, 'claimBooking'])->middleware(['auth', 'throttle:15,1'])->name('booking.claim');
 
 // 7. Ulasan & Review Wisatawan (Wajib Login untuk menulis)
 Route::get('/ulasan', [\App\Http\Controllers\ReviewController::class, 'index'])->name('reviews.index');

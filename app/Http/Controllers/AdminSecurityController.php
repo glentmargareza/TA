@@ -153,10 +153,32 @@ class AdminSecurityController extends Controller
     /**
      * Menghapus file backup SQL tertentu atas tindakan eksplisit Admin.
      */
-    public function deleteBackup(string $filename): RedirectResponse
+    public function deleteBackup(Request $request, string $filename): RedirectResponse
     {
         if ($redirect = $this->authorizeAdmin()) {
             return $redirect;
+        }
+
+        try {
+            $this->securityService->resolveBackupPath($filename);
+        } catch (InvalidArgumentException $e) {
+            abort(404, 'File backup tidak valid.');
+        } catch (\Throwable $e) {
+            Log::warning('File backup untuk dihapus tidak ditemukan.', [
+                'filename' => $filename,
+                'error' => $e->getMessage(),
+            ]);
+
+            return redirect()->to(route('admin.security') . '#backup')
+                ->with('error', 'File backup tidak ditemukan.');
+        }
+
+        /** @var User|null $admin */
+        $admin = Auth::user();
+        $password = (string) $request->input('password', '');
+        if ($password === '' || !$admin || !Hash::check($password, (string) $admin->password)) {
+            return redirect()->to(route('admin.security') . '#backup')
+                ->with('error', 'Kata sandi admin tidak valid. Penghapusan file backup dibatalkan.');
         }
 
         try {
@@ -267,6 +289,11 @@ class AdminSecurityController extends Controller
 
         /** @var User|null $adminBeforeRestore */
         $adminBeforeRestore = Auth::user();
+        $password = (string) $request->input('password', '');
+        if ($password === '' || !$adminBeforeRestore || !Hash::check($password, (string) $adminBeforeRestore->password)) {
+            return redirect()->to(route('admin.security') . '#backup')
+                ->with('error', 'Kata sandi admin tidak valid. Restore database dibatalkan.');
+        }
         $adminName = $adminBeforeRestore?->name ?? 'Admin Loket';
         $adminId = $adminBeforeRestore?->id;
 

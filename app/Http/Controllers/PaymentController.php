@@ -113,7 +113,7 @@ class PaymentController extends Controller
                 ->latest()
                 ->first();
 
-            if ($activePayment && !empty($activePayment->order_id)) {
+            if ($activePayment && !empty($activePayment->order_id) && Cache::add("status_sync:{$activePayment->order_id}", true, 10)) {
                 try {
                     $syncResult = PaymentWebhookController::syncOrder($activePayment->order_id);
                     if ($syncResult['success'] && in_array($syncResult['status'] ?? '', ['settled', 'already_settled'])) {

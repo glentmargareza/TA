@@ -879,16 +879,23 @@ class AdminController extends Controller
                 'Sisa Pelunasan (Rp)',
             ]);
 
+            $safeCsv = static function ($value) {
+                if (!is_string($value)) {
+                    return $value;
+                }
+                return preg_match('/^[=+\-@\t\r]/', $value) ? "'" . $value : $value;
+            };
+
             foreach ($bookings as $idx => $b) {
                 fputcsv($handle, [
                     $idx + 1,
-                    $b->booking_code,
+                    $safeCsv($b->booking_code),
                     $b->trip_date ? $b->trip_date->format('d/m/Y') : '-',
-                    $b->customer_name,
-                    $b->customer_phone,
-                    $b->customer_email,
-                    $b->package->name ?? '-',
-                    $b->slot->slot_label ?? '-',
+                    $safeCsv($b->customer_name),
+                    $safeCsv($b->customer_phone),
+                    $safeCsv($b->customer_email),
+                    $safeCsv($b->package->name ?? '-'),
+                    $safeCsv($b->slot->slot_label ?? '-'),
                     $b->jeep_quantity,
                     $b->booking_status,
                     $b->total_amount,
@@ -942,7 +949,7 @@ class AdminController extends Controller
         $coverImage = $validated['cover_image'] ?? 'img/beranda.webp';
         if ($request->hasFile('cover_image_file')) {
             $file = $request->file('cover_image_file');
-            $fileName = 'package_' . time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
+            $fileName = 'package_' . time() . '_' . Str::random(8) . '.' . strtolower($file->extension() ?: 'webp');
             $destinationPath = public_path('uploads/packages');
             if (!file_exists($destinationPath)) {
                 mkdir($destinationPath, 0755, true);
@@ -996,7 +1003,7 @@ class AdminController extends Controller
         $coverImage = $package->getRawOriginal('cover_image');
         if ($request->hasFile('cover_image_file')) {
             $file = $request->file('cover_image_file');
-            $fileName = 'package_' . time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
+            $fileName = 'package_' . time() . '_' . Str::random(8) . '.' . strtolower($file->extension() ?: 'webp');
             $destinationPath = public_path('uploads/packages');
             if (!file_exists($destinationPath)) {
                 mkdir($destinationPath, 0755, true);
@@ -1071,7 +1078,7 @@ class AdminController extends Controller
             $package->cover_image = Package::getDefaultCoverForSlug($package->slug);
         } elseif ($request->hasFile('cover_image_file')) {
             $file = $request->file('cover_image_file');
-            $fileName = 'cover_' . $package->id . '_' . time() . '_' . Str::random(6) . '.' . $file->getClientOriginalExtension();
+            $fileName = 'cover_' . $package->id . '_' . time() . '_' . Str::random(6) . '.' . strtolower($file->extension() ?: 'webp');
             $file->move($destinationPath, $fileName);
 
             $oldRaw = $package->getRawOriginal('cover_image');
@@ -1112,7 +1119,7 @@ class AdminController extends Controller
             } elseif ($request->hasFile("gallery_files.{$i}")) {
                 $file = $request->file("gallery_files.{$i}");
                 if ($file && $file->isValid()) {
-                    $fileName = 'gallery_' . $package->id . '_' . $i . '_' . time() . '_' . Str::random(6) . '.' . $file->getClientOriginalExtension();
+                    $fileName = 'gallery_' . $package->id . '_' . $i . '_' . time() . '_' . Str::random(6) . '.' . strtolower($file->extension() ?: 'webp');
                     $file->move($destinationPath, $fileName);
 
                     $oldVal = $currentGallery[$i] ?? null;
@@ -1300,13 +1307,9 @@ class AdminController extends Controller
         if ($request->hasFile('receipt_file') && $request->file('receipt_file')->isValid()) {
             $file = $request->file('receipt_file');
             $receiptOriginalName = $file->getClientOriginalName();
-            $fileName = 'expense_' . time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
-            $destinationPath = public_path('uploads/expenses');
-            if (!file_exists($destinationPath)) {
-                mkdir($destinationPath, 0755, true);
-            }
-            $file->move($destinationPath, $fileName);
-            $receiptPath = 'uploads/expenses/' . $fileName;
+            $ext = strtolower($file->extension() ?: 'bin');
+            $fileName = 'expense_' . time() . '_' . Str::random(8) . '.' . $ext;
+            $receiptPath = Storage::disk('local')->putFileAs('expenses', $file, $fileName);
         }
 
         $expense = Expense::create([
@@ -1358,6 +1361,32 @@ class AdminController extends Controller
         ]);
     }
 
+    public function showExpenseReceipt(int $id)
+    {
+        $expense = Expense::findOrFail($id);
+        $path = trim((string) ($expense->receipt_path ?? ''));
+        if ($path === '' || str_contains($path, '..')) {
+            abort(404, 'Bukti pengeluaran tidak ditemukan.');
+        }
+
+        $privateBase = realpath(Storage::disk('local')->path(''));
+        $privateFile = realpath(Storage::disk('local')->path($path));
+        if ($privateBase && $privateFile && str_starts_with($privateFile, $privateBase . DIRECTORY_SEPARATOR) && is_file($privateFile)) {
+            return response()->file($privateFile);
+        }
+
+        // Kompatibilitas file lama di public/uploads/expenses/
+        if (str_starts_with($path, 'uploads/expenses/')) {
+            $legacyBase = realpath(public_path('uploads/expenses'));
+            $legacyFile = realpath(public_path($path));
+            if ($legacyBase && $legacyFile && str_starts_with($legacyFile, $legacyBase . DIRECTORY_SEPARATOR) && is_file($legacyFile)) {
+                return response()->file($legacyFile);
+            }
+        }
+
+        abort(404, 'Bukti pengeluaran tidak ditemukan.');
+    }
+
     public function updateExpense(Request $request, int $id)
     {
         /** @var User|null $user */
@@ -1390,7 +1419,9 @@ class AdminController extends Controller
         $receiptOriginalName = $expense->receipt_original_name;
 
         if ($request->boolean('remove_receipt')) {
-            if ($receiptPath && str_starts_with($receiptPath, 'uploads/expenses/')) {
+            if ($receiptPath && str_starts_with($receiptPath, 'expenses/')) {
+                Storage::disk('local')->delete($receiptPath);
+            } elseif ($receiptPath && str_starts_with($receiptPath, 'uploads/expenses/')) {
                 $oldFile = public_path($receiptPath);
                 if (file_exists($oldFile)) {
                     @unlink($oldFile);
@@ -1399,7 +1430,9 @@ class AdminController extends Controller
             $receiptPath = null;
             $receiptOriginalName = null;
         } elseif ($request->hasFile('receipt_file') && $request->file('receipt_file')->isValid()) {
-            if ($receiptPath && str_starts_with($receiptPath, 'uploads/expenses/')) {
+            if ($receiptPath && str_starts_with($receiptPath, 'expenses/')) {
+                Storage::disk('local')->delete($receiptPath);
+            } elseif ($receiptPath && str_starts_with($receiptPath, 'uploads/expenses/')) {
                 $oldFile = public_path($receiptPath);
                 if (file_exists($oldFile)) {
                     @unlink($oldFile);
@@ -1407,13 +1440,9 @@ class AdminController extends Controller
             }
             $file = $request->file('receipt_file');
             $receiptOriginalName = $file->getClientOriginalName();
-            $fileName = 'expense_' . time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
-            $destinationPath = public_path('uploads/expenses');
-            if (!file_exists($destinationPath)) {
-                mkdir($destinationPath, 0755, true);
-            }
-            $file->move($destinationPath, $fileName);
-            $receiptPath = 'uploads/expenses/' . $fileName;
+            $ext = strtolower($file->extension() ?: 'bin');
+            $fileName = 'expense_' . time() . '_' . Str::random(8) . '.' . $ext;
+            $receiptPath = Storage::disk('local')->putFileAs('expenses', $file, $fileName);
         }
 
         $expense->update([
@@ -1715,10 +1744,15 @@ class AdminController extends Controller
 
     public function settleDp(int $id)
     {
-        $booking = Booking::findOrFail($id);
-        $remaining = (float) $booking->remaining_amount;
+        return DB::transaction(function () use ($id) {
+            $booking = Booking::where('id', $id)->lockForUpdate()->firstOrFail();
 
-        DB::transaction(function () use ($booking, $remaining) {
+            if ($booking->booking_status !== 'DP_PAID' || (float) $booking->remaining_amount <= 0) {
+                return redirect()->back()->with('error', "Booking {$booking->booking_code} tidak dalam status DP atau sudah lunas.");
+            }
+
+            $remaining = (float) $booking->remaining_amount;
+
             Payment::create([
                 'booking_id' => $booking->id,
                 'order_id' => 'CASH-' . $booking->booking_code . '-' . time(),
@@ -1750,9 +1784,9 @@ class AdminController extends Controller
                 'payment',
                 route('admin.dashboard', ['search' => $booking->booking_code])
             );
-        });
 
-        return redirect()->back()->with('success', "Pelunasan untuk booking {$booking->booking_code} berhasil diterima!");
+            return redirect()->back()->with('success', "Pelunasan untuk booking {$booking->booking_code} berhasil diterima!");
+        });
     }
 
     public function assignDriver(Request $request, int $id)
@@ -2323,11 +2357,18 @@ class AdminController extends Controller
             'new_password' => 'nullable|string|min:6|confirmed',
         ]);
 
+        $emailChanged = !empty($validated['email']) && $validated['email'] !== $user->email;
+        if ($emailChanged && (empty($validated['current_password']) || !Hash::check($validated['current_password'], $user->password))) {
+            return redirect()->back()->withErrors(['current_password' => 'Password saat ini wajib diisi dan benar untuk mengubah email admin.'])->withInput();
+        }
+
+        $passwordChanged = false;
         if (!empty($validated['new_password'])) {
             if (empty($validated['current_password']) || !Hash::check($validated['current_password'], $user->password)) {
                 return redirect()->back()->withErrors(['current_password' => 'Password saat ini yang Anda masukkan salah.'])->withInput();
             }
             $user->password = Hash::make($validated['new_password']);
+            $passwordChanged = true;
         }
 
         if (!empty($validated['name'])) {
@@ -2340,6 +2381,10 @@ class AdminController extends Controller
             $user->phone = $validated['phone'];
         }
         $user->save();
+
+        if ($passwordChanged) {
+            Auth::logoutOtherDevices($validated['new_password']);
+        }
 
         ActivityLog::logAdmin(
             'Pembaruan Akun Admin',
@@ -3032,11 +3077,11 @@ class AdminController extends Controller
                     ], 422);
                 }
 
-                if ($booking->booking_status === 'CANCELLED') {
+                if ($booking->booking_status !== 'DP_PAID') {
                     return response()->json([
                         'status' => 'error',
-                        'code' => 'CANCELLED',
-                        'message' => "Booking #{$booking->booking_code} telah dibatalkan dan tidak dapat dilunasi."
+                        'code' => 'INVALID_STATUS',
+                        'message' => "Booking #{$booking->booking_code} tidak dapat dilunasi (status saat ini: {$booking->booking_status})."
                     ], 422);
                 }
 
@@ -3101,9 +3146,12 @@ class AdminController extends Controller
                 ]);
             });
         } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('scanQrSettle gagal: ' . $e->getMessage(), [
+                'booking_id' => $request->input('booking_id'),
+            ]);
             return response()->json([
                 'status' => 'error',
-                'message' => 'Terjadi kesalahan sistem saat memproses pelunasan: ' . $e->getMessage()
+                'message' => 'Terjadi kesalahan sistem saat memproses pelunasan. Silakan coba lagi.'
             ], 500);
         }
     }
@@ -3142,15 +3190,17 @@ class AdminController extends Controller
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin Paguyuban.');
         }
 
-        $booking = Booking::where('booking_code', strtoupper(trim($code)))->firstOrFail();
+        $cleanCode = strtoupper(trim($code));
 
-        if ($booking->booking_status !== 'DP_PAID' || (float) $booking->remaining_amount <= 0) {
-            return redirect()->route('admin.scan', $booking->booking_code)
-                ->with('info', "Booking #{$booking->booking_code} tidak memiliki sisa tagihan DP untuk dilunasi.");
-        }
+        return DB::transaction(function () use ($cleanCode) {
+            $booking = Booking::where('booking_code', $cleanCode)->lockForUpdate()->firstOrFail();
 
-        $remaining = (float) $booking->remaining_amount;
-        DB::transaction(function () use ($booking, $remaining) {
+            if ($booking->booking_status !== 'DP_PAID' || (float) $booking->remaining_amount <= 0) {
+                return redirect()->route('admin.scan', $booking->booking_code)
+                    ->with('info', "Booking #{$booking->booking_code} tidak memiliki sisa tagihan DP untuk dilunasi.");
+            }
+
+            $remaining = (float) $booking->remaining_amount;
             Payment::create([
                 'booking_id' => $booking->id,
                 'order_id' => 'CASH-' . $booking->booking_code . '-' . time(),
@@ -3173,9 +3223,9 @@ class AdminController extends Controller
 
             \App\Services\BookingAssignmentService::autoAssign($booking);
             ActivityLog::logPaymentSuccess($booking, $remaining, 'Loket Kasir Basecamp (QR Scan)');
-        });
 
-        return redirect()->route('admin.scan', $booking->booking_code)
-            ->with('success', "Pelunasan untuk booking #{$booking->booking_code} berhasil dikonfirmasi!");
+            return redirect()->route('admin.scan', $booking->booking_code)
+                ->with('success', "Pelunasan untuk booking #{$booking->booking_code} berhasil dikonfirmasi!");
+        });
     }
 }

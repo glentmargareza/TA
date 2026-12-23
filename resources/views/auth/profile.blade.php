@@ -339,7 +339,7 @@
             </button>
         </div>
 
-        <form action="{{ route('booking.claim') }}" method="POST" class="p-5 sm:p-6 space-y-4">
+        <form action="{{ route('booking.claim') }}" method="POST" class="p-5 sm:p-6 space-y-4" onsubmit="if(this.dataset.submitted==='1'){return false;} this.dataset.submitted='1'; const b=this.querySelector('button[type=submit]'); if(b){b.disabled=true; b.classList.add('opacity-60','cursor-wait');}">
             @csrf
             <div>
                 <label for="claimBookingCode" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Kode Booking *</label>
@@ -374,7 +374,7 @@
             </button>
         </div>
 
-        <form action="{{ route('profile.update') }}" method="POST" class="p-5 sm:p-6 space-y-4">
+        <form action="{{ route('profile.update') }}" method="POST" class="p-5 sm:p-6 space-y-4" onsubmit="if(this.dataset.submitted==='1'){return false;} this.dataset.submitted='1'; const b=this.querySelector('button[type=submit]'); if(b){b.disabled=true; b.classList.add('opacity-60','cursor-wait');}">
             @csrf
             @method('PUT')
 

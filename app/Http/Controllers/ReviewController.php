@@ -99,6 +99,16 @@ class ReviewController extends Controller
 
                 return redirect()->back()->with('success', 'Ulasan Anda untuk paket wisata ini berhasil diperbarui!');
             }
+        } else {
+            // Cegah duplikasi ulasan umum akibat double-submit dalam 60 detik
+            $duplicate = Review::where('user_id', $userId)
+                ->whereNull('package_id')
+                ->where('comment', $validated['comment'])
+                ->where('created_at', '>=', now()->subMinute())
+                ->exists();
+            if ($duplicate) {
+                return redirect()->back()->with('info', 'Ulasan Anda sudah tersimpan.');
+            }
         }
 
         Review::create([

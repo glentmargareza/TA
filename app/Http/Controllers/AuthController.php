@@ -44,14 +44,16 @@ public function login(Request $request)
 
     $remember = $request->filled('remember');
 
-    // Kunci pembatas berdasarkan email dan IP
+    // Kunci pembatas berdasarkan email+IP dan email saja (tahan rotasi IP)
+    $emailKey = 'login_email:' . Str::lower($request->input('email'));
     $key = Str::lower($request->input('email')).'|'.$request->ip();
 
-    // Maksimal 5 percobaan dalam 60 detik
-    if (RateLimiter::tooManyAttempts($key, 5)) {
+    // Maksimal 5 percobaan per IP dalam 60 detik, atau 15 per email dalam 5 menit
+    if (RateLimiter::tooManyAttempts($key, 5) || RateLimiter::tooManyAttempts($emailKey, 15)) {
+        $wait = max(RateLimiter::availableIn($key), RateLimiter::availableIn($emailKey));
         return back()->withErrors([
             'email' => 'Terlalu banyak percobaan login. Silakan coba lagi setelah '
-                .RateLimiter::availableIn($key).' detik.',
+                .$wait.' detik.',
         ])->onlyInput('email');
     }
 
@@ -61,6 +63,7 @@ public function login(Request $request)
     if (Auth::attempt($credentials, $remember)) {
         // Hapus hitungan percobaan jika login berhasil
         RateLimiter::clear($key);
+        RateLimiter::clear($emailKey);
 
         $request->session()->regenerate();
 
@@ -79,6 +82,7 @@ public function login(Request $request)
 
     // Catat percobaan login yang gagal
     RateLimiter::hit($key, 60);
+    RateLimiter::hit($emailKey, 300);
 
     return back()->withErrors([
         'email' => 'Email atau password yang Anda masukkan tidak cocok dengan data kami.',
@@ -213,11 +217,17 @@ public function login(Request $request)
         $user->email = $validated['email'];
         $user->phone = $validated['phone'];
 
+        $passwordChanged = false;
         if (!empty($validated['password'])) {
             $user->password = Hash::make($validated['password']);
+            $passwordChanged = true;
         }
 
         $user->save();
+
+        if ($passwordChanged) {
+            Auth::logoutOtherDevices($validated['password']);
+        }
 
         return redirect()->route('profile')->with('success', 'Profil Anda berhasil diperbarui!');
     }

@@ -20,11 +20,36 @@ class TicketController extends Controller
         if ($code) {
             $hasSearched = true;
             $cleanCode = trim($code);
-            $booking = Booking::with(['package', 'slot'])
-                ->where('qr_token', $cleanCode)
-                ->orWhere('booking_code', strtoupper($cleanCode))
-                ->orWhere('customer_phone', $cleanCode)
-                ->first();
+            $user = Auth::user();
+
+            $query = Booking::with(['package', 'slot'])
+                ->where(function ($q) use ($cleanCode) {
+                    $q->where('qr_token', $cleanCode)
+                        ->orWhere('booking_code', strtoupper($cleanCode))
+                        ->orWhere('customer_phone', $cleanCode);
+                });
+
+            // Batasi agar wisatawan hanya dapat melihat tiket miliknya sendiri
+            if ($user && !$user->isAdmin()) {
+                $digits = preg_replace('/[^0-9]/', '', (string) $user->phone);
+                $phoneVariants = array_filter([trim((string) $user->phone), $digits]);
+                if (str_starts_with($digits, '0')) {
+                    $phoneVariants[] = '62' . substr($digits, 1);
+                    $phoneVariants[] = '+62' . substr($digits, 1);
+                } elseif (str_starts_with($digits, '62')) {
+                    $phoneVariants[] = '0' . substr($digits, 2);
+                    $phoneVariants[] = '+' . $digits;
+                }
+
+                $query->where(function ($own) use ($user, $phoneVariants) {
+                    $own->where('customer_email', $user->email);
+                    if (!empty($phoneVariants)) {
+                        $own->orWhereIn('customer_phone', array_unique($phoneVariants));
+                    }
+                });
+            }
+
+            $booking = $query->first();
         }
 
         return view('ticket.check', compact('booking', 'hasSearched', 'code'));

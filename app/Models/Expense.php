@@ -75,8 +75,7 @@ class Expense extends Model
             return $this->receipt_path;
         }
 
-        $cleanPath = ltrim(preg_replace('#^/?(public/)?#', '', $this->receipt_path), '/');
-        return asset($cleanPath);
+        return route('admin.expenses.receipt', $this->id);
     }
 
     public function getIsReceiptPdfAttribute(): bool

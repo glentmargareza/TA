@@ -60,6 +60,7 @@
         <!-- Form Pengiriman Data ke BookingController@store -->
         <form id="bookForm" action="{{ route('booking.store') }}" method="POST" class="hidden">
             @csrf
+            <input type="hidden" name="idempotency_key" value="{{ (string) \Illuminate\Support\Str::uuid() }}">
             <input type="hidden" name="package_id">
             <input type="hidden" name="slot_id">
             <input type="hidden" name="trip_date">

@@ -56,4 +56,10 @@ return [
         'maps_server_key'  => env('GOOGLE_MAPS_SERVER_KEY'),
     ],
 
+    'basecamp' => [
+        'name' => env('BASECAMP_NAME'),
+        'lat'  => env('BASECAMP_LAT'),
+        'lng'  => env('BASECAMP_LNG'),
+    ],
+
 ];

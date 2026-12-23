@@ -81,15 +81,15 @@ class BasecampService
             }
         }
 
-        // Override dari environment jika diset eksplisit oleh DevOps
-        if (env('BASECAMP_LAT')) {
-            $default['basecamp_lat'] = (float) env('BASECAMP_LAT');
+        // Override dari konfigurasi jika diset eksplisit oleh DevOps (aman untuk config:cache)
+        if (config('services.basecamp.lat')) {
+            $default['basecamp_lat'] = (float) config('services.basecamp.lat');
         }
-        if (env('BASECAMP_LNG')) {
-            $default['basecamp_lng'] = (float) env('BASECAMP_LNG');
+        if (config('services.basecamp.lng')) {
+            $default['basecamp_lng'] = (float) config('services.basecamp.lng');
         }
-        if (env('BASECAMP_NAME')) {
-            $default['name'] = (string) env('BASECAMP_NAME');
+        if (config('services.basecamp.name')) {
+            $default['name'] = (string) config('services.basecamp.name');
         }
 
         // Normalisasi format angka

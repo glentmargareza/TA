@@ -138,7 +138,10 @@ class AdminSecurityTest extends TestCase
 
     public function test_fake_runner_backup_lifecycle_filename_format_listing_download_and_delete(): void
     {
-        $admin = $this->getAdminUser();
+        $admin = User::factory()->create([
+            'role' => 'admin',
+            'password' => Hash::make('AdminSecret!2026'),
+        ]);
         $createdFiles = [];
 
         Carbon::setTestNow(Carbon::create(2026, 12, 15, 14, 30, 5, 'Asia/Jakarta'));
@@ -194,8 +197,13 @@ class AdminSecurityTest extends TestCase
             $this->assertStringContainsString('attachment', $disposition);
             $this->assertStringContainsString($expected1, $disposition);
 
-            // 5. Hapus file backup
-            $delete = $this->actingAs($admin)->delete('/admin/keamanan/backup/' . $expected2);
+            // 5. Hapus file backup (wajib password admin)
+            $deleteFail = $this->actingAs($admin)->delete('/admin/keamanan/backup/' . $expected2, ['password' => 'wrong']);
+            $deleteFail->assertRedirect(route('admin.security') . '#backup');
+            $deleteFail->assertSessionHas('error');
+            $this->assertFileExists($service->getBackupDirectory() . DIRECTORY_SEPARATOR . $expected2);
+
+            $delete = $this->actingAs($admin)->delete('/admin/keamanan/backup/' . $expected2, ['password' => 'AdminSecret!2026']);
             $delete->assertRedirect(route('admin.security') . '#backup');
             $delete->assertSessionHas('success');
             $this->assertFileDoesNotExist($service->getBackupDirectory() . DIRECTORY_SEPARATOR . $expected2);
@@ -365,7 +373,10 @@ class AdminSecurityTest extends TestCase
 
     public function test_restore_creates_pre_restore_safety_backup_before_running_mysql_client(): void
     {
-        $admin = $this->getAdminUser();
+        $admin = User::factory()->create([
+            'role' => 'admin',
+            'password' => Hash::make('AdminSecret!2026'),
+        ]);
         $cleanupPaths = [];
 
         Carbon::setTestNow(Carbon::create(2026, 12, 15, 15, 0, 0, 'Asia/Jakarta'));
@@ -416,10 +427,20 @@ class AdminSecurityTest extends TestCase
             $invalidConfirm->assertSessionHas('error');
             $this->assertSame([], $fakeRunner->callOrder);
 
-            // 2. Dengan kata RESTORE -> pre-restore backup dibuat dulu, lalu restore dipanggil,
+            // 2. Tanpa password admin yang valid -> ditolak
+            $badPass = $this->actingAs($admin)->post('/admin/keamanan/backup/' . $targetFilename . '/restore', [
+                'confirmation' => 'RESTORE',
+                'password' => 'wrong-password',
+            ]);
+            $badPass->assertRedirect(route('admin.security') . '#backup');
+            $badPass->assertSessionHas('error');
+            $this->assertSame([], $fakeRunner->callOrder);
+
+            // 3. Dengan kata RESTORE + password valid -> pre-restore backup dibuat dulu, lalu restore dipanggil,
             // lalu user di-logout dan diarahkan ke halaman login dengan pesan sukses
             $restoreResponse = $this->actingAs($admin)->post('/admin/keamanan/backup/' . $targetFilename . '/restore', [
                 'confirmation' => 'RESTORE',
+                'password' => 'AdminSecret!2026',
             ]);
             $restoreResponse->assertRedirect(route('login'));
             $restoreResponse->assertSessionHas('success', 'Restore berhasil. Silakan masuk kembali.');
@@ -453,7 +474,10 @@ class AdminSecurityTest extends TestCase
 
     public function test_failed_restore_does_not_logout_admin_and_shows_error_on_security_page(): void
     {
-        $admin = $this->getAdminUser();
+        $admin = User::factory()->create([
+            'role' => 'admin',
+            'password' => Hash::make('AdminSecret!2026'),
+        ]);
         $cleanupPaths = [];
 
         $failingRestoreRunner = new class extends DatabaseBackupRunner {
@@ -485,6 +509,7 @@ class AdminSecurityTest extends TestCase
 
             $response = $this->actingAs($admin)->post('/admin/keamanan/backup/' . $targetFilename . '/restore', [
                 'confirmation' => 'RESTORE',
+                'password' => 'AdminSecret!2026',
             ]);
 
             $response->assertRedirect(route('admin.security') . '#backup');
@@ -701,7 +726,10 @@ class AdminSecurityTest extends TestCase
 
     public function test_admin_can_create_download_and_delete_database_backup_in_private_storage(): void
     {
-        $admin = $this->getAdminUser();
+        $admin = User::factory()->create([
+            'role' => 'admin',
+            'password' => Hash::make('AdminSecret!2026'),
+        ]);
         $service = app(SecurityMaintenanceService::class);
 
         $beforeFiles = array_column($service->listBackups(), 'filename');
@@ -733,7 +761,7 @@ class AdminSecurityTest extends TestCase
         $this->assertStringContainsString($createdFilename, (string) $downloadResponse->headers->get('content-disposition'));
 
         // 3. Hapus hanya file uji yang baru dibuat agar tidak meninggalkan sampah test
-        $deleteResponse = $this->actingAs($admin)->delete('/admin/keamanan/backup/' . $createdFilename);
+        $deleteResponse = $this->actingAs($admin)->delete('/admin/keamanan/backup/' . $createdFilename, ['password' => 'AdminSecret!2026']);
         $deleteResponse->assertRedirect(route('admin.security') . '#backup');
         $deleteResponse->assertSessionHas('success');
         $this->assertFileDoesNotExist($storedPath);
@@ -1006,7 +1034,7 @@ class AdminSecurityTest extends TestCase
         $this->assertSame('strict-origin-when-cross-origin', $byName['Referrer-Policy']['value']);
 
         $this->assertTrue($byName['Permissions-Policy']['is_active']);
-        $this->assertSame('camera=(), microphone=(), geolocation=(self)', $byName['Permissions-Policy']['value']);
+        $this->assertSame('camera=(self), microphone=(), geolocation=(self)', $byName['Permissions-Policy']['value']);
 
         $this->assertFalse($byName['Content-Security-Policy']['is_active']);
         $this->assertNull($byName['Content-Security-Policy']['value']);
@@ -1022,7 +1050,7 @@ class AdminSecurityTest extends TestCase
         $pageResponse->assertSee('nosniff');
         $pageResponse->assertSee('SAMEORIGIN');
         $pageResponse->assertSee('strict-origin-when-cross-origin');
-        $pageResponse->assertSee('camera=(), microphone=(), geolocation=(self)');
+        $pageResponse->assertSee('camera=(self), microphone=(), geolocation=(self)');
         $pageResponse->assertSee('Content-Security-Policy');
         $pageResponse->assertSee('Strict-Transport-Security');
         $pageResponse->assertSee('Belum Aktif');

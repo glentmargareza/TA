@@ -28,7 +28,7 @@
             </div>
             @endif
 
-            <form action="{{ route('register.post') }}" method="POST" class="space-y-4">
+            <form action="{{ route('register.post') }}" method="POST" class="space-y-4" onsubmit="if(this.dataset.submitted==='1'){return false;} this.dataset.submitted='1'; const b=this.querySelector('button[type=submit]'); if(b){b.disabled=true; b.classList.add('opacity-60','cursor-wait');}">
                 @csrf
 
                 <div>
