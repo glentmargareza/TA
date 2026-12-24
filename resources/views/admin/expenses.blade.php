@@ -71,14 +71,14 @@
                     <label for="expense_search" class="block text-xs font-bold text-merapiText-primary mb-1">Cari Pengeluaran</label>
                     <div class="relative">
                         <input type="text" id="expense_search" name="search" value="{{ $search }}" placeholder="Ketik nama pengeluaran, no. bukti, keterangan..." class="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:ring-2 focus:ring-emerald-500 transition">
-                        <svg class="w-4 h-4 text-merapiText-muted absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <svg aria-hidden="true" class="w-4 h-4 text-merapiText-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     </div>
                 </div>
 
                 <!-- Filter Kategori -->
                 <div>
-                    <label class="block text-xs font-bold text-merapiText-primary mb-1">Kategori</label>
-                    <select name="category" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:ring-2 focus:ring-emerald-500">
+                    <label for="expense_category" class="block text-xs font-bold text-merapiText-primary mb-1">Kategori</label>
+                    <select id="expense_category" name="category" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:ring-2 focus:ring-emerald-500">
                         <option value="ALL">Semua Kategori (8)</option>
                         @foreach($categories as $catKey => $catLabel)
                         <option value="{{ $catKey }}" {{ $category === $catKey ? 'selected' : '' }}>{{ $catLabel }}</option>

@@ -15,12 +15,37 @@
 
 @php
     $queryParams = request()->except(['page']);
-    $isFiltered = $hasReset || ($resetUrl && count(array_filter($queryParams, fn($val) => $val !== null && $val !== '' && $val !== 'ALL' && $val !== 'all')) > 0);
+    $activeFilters = array_filter($queryParams, fn($val) => $val !== null && $val !== '' && $val !== 'ALL' && $val !== 'all');
+    $activeFilterCount = count($activeFilters);
+    $isFiltered = $hasReset || ($resetUrl && $activeFilterCount > 0);
     $isLiveSearch = filter_var($attributes->get('live-search', $liveSearch), FILTER_VALIDATE_BOOLEAN);
+    $filterBodyId = 'filter-body-' . substr(md5($action . ($tableTarget ?? '') . uniqid('', true)), 0, 6);
 @endphp
 
-<div {{ $attributes->except(['live-search', 'table-target', 'pagination-target'])->merge(['class' => 'bg-white rounded-3xl border border-wukirsari-border/80 shadow-xs p-4 sm:p-5 mb-5 sm:mb-6 filter-card-web']) }} data-filter-card="true">
-    <form method="{{ strtoupper($method) === 'POST' ? 'POST' : 'GET' }}"
+<div {{ $attributes->except(['live-search', 'table-target', 'pagination-target'])->merge(['class' => 'bg-white rounded-3xl border border-wukirsari-border/80 shadow-xs p-3.5 sm:p-5 mb-5 sm:mb-6 filter-card-web']) }} data-filter-card="true">
+    <div class="sm:hidden flex items-center justify-between gap-2">
+        <button type="button"
+                aria-expanded="{{ $isFiltered ? 'true' : 'false' }}"
+                aria-controls="{{ $filterBodyId }}"
+                onclick="var b=document.getElementById('{{ $filterBodyId }}'); var open=b.classList.toggle('hidden')===false; this.setAttribute('aria-expanded', open?'true':'false'); var t=this.querySelector('[data-toggle-label]'); if(t) t.textContent=open?'Tutup Filter':'Filter Data';"
+                class="btn-sm flex-1 px-3.5 rounded-xl border border-wukirsari-border bg-wukirsari-cream/70 hover:bg-wukirsari-sage text-merapiText-primary inline-flex items-center justify-center gap-2 cursor-pointer transition-colors">
+            <x-icon name="search" class="w-4 h-4 shrink-0" />
+            <span data-toggle-label>{{ $isFiltered ? 'Tutup Filter' : 'Filter Data' }}</span>
+            @if($activeFilterCount > 0)
+                <span class="px-1.5 py-0.5 rounded-full bg-wukirsari-primary text-white text-xs font-bold leading-none tabular-nums">{{ $activeFilterCount }}</span>
+            @endif
+        </button>
+        @if($resetUrl && $isFiltered)
+            <a href="{{ $resetUrl }}"
+               data-role="clear-filter-mobile"
+               class="btn-sm px-3.5 rounded-xl border border-wukirsari-border bg-white text-merapiText-secondary hover:text-rose-700 inline-flex items-center justify-center whitespace-nowrap">
+                Reset
+            </a>
+        @endif
+    </div>
+
+    <form id="{{ $filterBodyId }}"
+          method="{{ strtoupper($method) === 'POST' ? 'POST' : 'GET' }}"
           action="{{ $action }}"
           @if($isLiveSearch)
               data-live-filter="true"
@@ -28,7 +53,7 @@
               @if($tableTarget) data-table-target="{{ $tableTarget }}" @endif
               @if($paginationTarget) data-pagination-target="{{ $paginationTarget }}" @endif
           @endif
-          class="space-y-4">
+          class="{{ $isFiltered ? 'mt-3' : 'hidden' }} sm:block sm:mt-0 space-y-4">
         @if(strtoupper($method) === 'POST')
             @csrf
         @endif
@@ -65,8 +90,8 @@
                 {{ $slot }}
 
                 @if(!isset($actions))
-                <div class="flex items-center gap-2">
-                    <button type="submit" class="btn-sm px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white transition-colors shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <button type="submit" class="btn-sm flex-1 sm:flex-none px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white transition-colors shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                         <x-icon :name="$submitIcon ?? 'search'" class="w-3.5 h-3.5 shrink-0" />
                         <span>{{ $submitLabel }}</span>
                     </button>

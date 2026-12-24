@@ -22,7 +22,8 @@
         <!-- Filter Bar & Search Section -->
         <div class="bg-white rounded-3xl p-3 sm:p-4 shadow-sm border border-wukirsari-border flex flex-col lg:flex-row items-center justify-between gap-4 mb-8">
             <!-- Category Filter Pills -->
-            <div class="flex items-center gap-2 overflow-x-auto w-full lg:w-auto pb-2 lg:pb-0 scrollbar-none" id="filter-container">
+            <div class="relative w-full lg:w-auto min-w-0">
+            <div data-scroll="tabs" class="flex items-center gap-2 overflow-x-auto w-full lg:w-auto pb-1 lg:pb-0 pr-8 lg:pr-0 scrollbar-none" id="filter-container">
                 <button type="button" data-filter="all" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-wukirsari-primary text-white shadow-md shadow-wukirsari-primary/20 tabular-nums">
                     Semua ({{ $packages->count() }})
                 </button>
@@ -38,6 +39,8 @@
                 <button type="button" data-filter="sunrise" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 bg-wukirsari-sage/70 hover:bg-wukirsari-sage text-merapiText-secondary hover:text-wukirsari-primary border border-wukirsari-border">
                     Sunrise Trip
                 </button>
+            </div>
+            <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white via-white/85 to-transparent lg:hidden"></div>
             </div>
 
             <!-- Search Input Bar -->

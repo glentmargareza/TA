@@ -27,14 +27,14 @@
 
                 <!-- 2. Filter Tanggal Booking -->
                 <div>
-                    <label class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Tanggal Trip</label>
-                    <input type="date" name="trip_date" aria-label="Filter Tanggal Trip" value="{{ $tripDate ?? '' }}" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
+                    <label for="booking_trip_date" class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Tanggal Trip</label>
+                    <input type="date" id="booking_trip_date" name="trip_date" aria-label="Filter Tanggal Trip" value="{{ $tripDate ?? '' }}" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
                 </div>
 
                 <!-- 3. Filter Paket Wisata -->
                 <div>
-                    <label class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Paket Wisata</label>
-                    <select name="package_id" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
+                    <label for="booking_package_id" class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Paket Wisata</label>
+                    <select id="booking_package_id" name="package_id" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
                         <option value="">Semua Paket</option>
                         @foreach($packages as $p)
                         <option value="{{ $p->id }}" {{ (isset($packageId) && (string)$packageId === (string)$p->id) ? 'selected' : '' }}>{{ $p->name }}</option>
@@ -44,8 +44,8 @@
 
                 <!-- 4. Filter Status Pembayaran -->
                 <div>
-                    <label class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Status Pembayaran</label>
-                    <select name="status" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
+                    <label for="booking_status" class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Status Pembayaran</label>
+                    <select id="booking_status" name="status" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
                         <option value="">Semua Status</option>
                         <option value="WAITING_CONFIRMATION" {{ (isset($status) && $status === 'WAITING_CONFIRMATION') ? 'selected' : '' }}>Menunggu Verifikasi Bukti</option>
                         <option value="PENDING" {{ (isset($status) && $status === 'PENDING') ? 'selected' : '' }}>Menunggu Bayar</option>
