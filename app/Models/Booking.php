@@ -80,6 +80,53 @@ class Booking extends Model
         return $this->booking_status === 'CANCELLED';
     }
 
+    public function allowsAccess(?\App\Models\User $user, \Illuminate\Http\Request $request, bool $allowQrToken = false): bool
+    {
+        if ($user && $user->isAdmin()) {
+            return true;
+        }
+
+        if (
+            $user &&
+            $user->email_verified_at !== null &&
+            !empty($this->customer_email) &&
+            strcasecmp(trim((string) $user->email), trim((string) $this->customer_email)) === 0
+        ) {
+            return true;
+        }
+
+        if ($request->hasSession()) {
+            if ($request->session()->get('pending_booking_code') === $this->booking_code) {
+                return true;
+            }
+            $allowed = (array) $request->session()->get('allowed_booking_codes', []);
+            if (in_array($this->booking_code, $allowed, true)) {
+                return true;
+            }
+        }
+
+        if ($allowQrToken && !empty($this->qr_token)) {
+            $token = (string) $request->query('token', '');
+            if ($token !== '' && hash_equals((string) $this->qr_token, $token)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public function getMaskedCustomerNameAttribute(): string
+    {
+        $words = preg_split('/\s+/', trim((string) $this->customer_name)) ?: [];
+        return implode(' ', array_map(static function (string $w): string {
+            $len = mb_strlen($w);
+            if ($len <= 2) {
+                return mb_substr($w, 0, 1) . str_repeat('*', max(1, $len - 1));
+            }
+            return mb_substr($w, 0, 2) . str_repeat('*', $len - 2);
+        }, array_filter($words)));
+    }
+
     public function hasTicketAccess(): bool
     {
         return in_array($this->booking_status, self::STATUS_TICKET_ELIGIBLE, true);

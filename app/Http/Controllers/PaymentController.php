@@ -25,6 +25,8 @@ class PaymentController extends Controller
 
         $booking = Booking::where('booking_code', $code)->firstOrFail();
 
+        abort_unless($booking->allowsAccess($request->user(), $request), 403, 'Anda tidak memiliki akses ke pesanan ini.');
+
         // 1. Guard: Booking sudah berstatus terbayar atau sedang diverifikasi manual
         if (in_array($booking->booking_status, ['FULL_PAID', 'DP_PAID'])) {
             return response()->json([
@@ -95,9 +97,11 @@ class PaymentController extends Controller
     /**
      * Endpoint polling status pembayaran terkini
      */
-    public function status(string $code): JsonResponse
+    public function status(Request $request, string $code): JsonResponse
     {
         $booking = Booking::with('payments')->where('booking_code', $code)->firstOrFail();
+
+        abort_unless($booking->allowsAccess($request->user(), $request), 403, 'Anda tidak memiliki akses ke pesanan ini.');
 
         // Auto-expire jika booking PENDING telah melewati batas waktu lock
         if ($booking->booking_status === 'PENDING' && $booking->lock_expires_at && $booking->lock_expires_at->isPast()) {
@@ -155,9 +159,11 @@ class PaymentController extends Controller
     /**
      * Mengambil detail transaksi pembayaran pending yang sedang aktif
      */
-    public function activePayment(string $code, MidtransCoreApiService $paymentService): JsonResponse
+    public function activePayment(Request $request, string $code, MidtransCoreApiService $paymentService): JsonResponse
     {
         $booking = Booking::where('booking_code', $code)->firstOrFail();
+
+        abort_unless($booking->allowsAccess($request->user(), $request), 403, 'Anda tidak memiliki akses ke pesanan ini.');
 
         $activePayment = Payment::where('booking_id', $booking->id)
             ->where('payment_status', 'PENDING')
@@ -201,6 +207,12 @@ class PaymentController extends Controller
         if (!$booking) {
             return redirect()->route('booking.create')->with('info', 'Transaksi Anda telah diproses.');
         }
+
+        $allowed = (array) $request->session()->get('allowed_booking_codes', []);
+        if (!in_array($booking->booking_code, $allowed, true)) {
+            $allowed[] = $booking->booking_code;
+        }
+        $request->session()->put('allowed_booking_codes', $allowed);
 
         if (in_array($booking->booking_status, ['FULL_PAID', 'DP_PAID'])) {
             return redirect()->route('booking.success', $booking->booking_code)

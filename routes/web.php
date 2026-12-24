@@ -37,7 +37,7 @@ Route::get('/booking/{code}/status', [PaymentController::class, 'status'])->midd
 Route::get('/booking/{code}/active-payment', [PaymentController::class, 'activePayment'])->middleware('throttle:60,1')->name('booking.active_payment');
 Route::get('/booking/distance', [BookingController::class, 'distance'])->middleware('throttle:60,1')->name('booking.distance');
 Route::get('/booking/finish', [PaymentController::class, 'finish'])->name('booking.finish');
-Route::get('/booking/{code}/success', [BookingController::class, 'success'])->name('booking.success');
+Route::get('/booking/{code}/success', [BookingController::class, 'success'])->middleware('throttle:30,1')->name('booking.success');
 Route::get('/lokasi-jemput', [BookingController::class, 'placesSearch'])->middleware('throttle:60,1')->name('booking.location');
 Route::get('/lokasi-jemput/reverse', [BookingController::class, 'reverseLocation'])->middleware('throttle:60,1')->name('booking.reverse');
 Route::get('/lokasi-jemput/nearby', [BookingController::class, 'nearbyLodging'])->name('booking.nearby');

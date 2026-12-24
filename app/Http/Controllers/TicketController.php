@@ -61,7 +61,7 @@ class TicketController extends Controller
      * Hanya menampilkan status booking; tidak mencatat pembayaran apapun.
      * Admin yang perlu memproses pelunasan menggunakan /admin/scan/{code}.
      */
-    public function show(string $code)
+    public function show(Request $request, string $code)
     {
         $code = strtoupper(trim($code));
         $booking = Booking::with(['package', 'slot'])->where('booking_code', $code)->first();
@@ -73,6 +73,8 @@ class TicketController extends Controller
             return redirect()->route('admin.scan', $code);
         }
 
-        return view('ticket.show', compact('booking', 'code'));
+        $canOpenFullTicket = $booking ? $booking->allowsAccess($user, $request, true) : false;
+
+        return view('ticket.show', compact('booking', 'code', 'canOpenFullTicket'));
     }
 }

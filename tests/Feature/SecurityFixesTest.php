@@ -143,6 +143,7 @@ class SecurityFixesTest extends TestCase
             'arrival_type' => 'self_drive',
             'customer_name' => 'Idempotent User',
             'customer_phone' => '081234560001',
+            'customer_email' => 'idempotent@example.com',
             'payment_mode' => 'FULL',
         ];
 
@@ -189,5 +190,63 @@ class SecurityFixesTest extends TestCase
         } finally {
             \Illuminate\Support\Facades\Storage::disk('local')->delete($relPath);
         }
+    }
+
+    public function test_booking_and_ticket_urls_block_unauthorized_users(): void
+    {
+        $owner = User::create([
+            'name' => 'Budi Santoso',
+            'email' => 'owner_url_' . Str::random(4) . '@example.com',
+            'phone' => '081244445555',
+            'role' => 'user',
+            'password' => Hash::make('secret123'),
+        ]);
+        $owner->forceFill(['email_verified_at' => now()])->save();
+
+        $attacker = User::create([
+            'name' => 'Penyerang',
+            'email' => 'attacker_url_' . Str::random(4) . '@example.com',
+            'phone' => '081299998888',
+            'role' => 'user',
+            'password' => Hash::make('secret123'),
+        ]);
+        $attacker->forceFill(['email_verified_at' => now()])->save();
+
+        $booking = $this->makeBooking([
+            'customer_name' => 'Budi Santoso',
+            'customer_email' => $owner->email,
+            'customer_phone' => $owner->phone,
+            'booking_status' => 'FULL_PAID',
+            'paid_amount' => 450000,
+            'remaining_amount' => 0,
+        ]);
+
+        // Guest tanpa session -> 403 di semua endpoint /booking/{code}/*
+        $this->get(route('booking.payment', $booking->booking_code))->assertStatus(403);
+        $this->get(route('booking.success', $booking->booking_code))->assertStatus(403);
+        $this->getJson(route('booking.status', $booking->booking_code))->assertStatus(403);
+        $this->getJson(route('booking.active_payment', $booking->booking_code))->assertStatus(403);
+        $this->post(route('booking.confirm_cash', $booking->booking_code))->assertStatus(403);
+        $this->postJson(route('booking.charge', $booking->booking_code), ['payment_method' => 'bri_va'])->assertStatus(403);
+
+        // User login lain -> tetap 403
+        $this->actingAs($attacker)->get(route('booking.success', $booking->booking_code))->assertStatus(403);
+
+        // /tiket/{code} tanpa token -> nama disamarkan & tombol E-Tiket disembunyikan
+        $publicTicket = $this->get(route('ticket.show', $booking->booking_code));
+        $publicTicket->assertStatus(200);
+        $publicTicket->assertDontSee('Budi Santoso');
+        $publicTicket->assertSee('Bu** Sa*****');
+        $publicTicket->assertDontSee(route('booking.success', ['code' => $booking->booking_code, 'token' => $booking->qr_token]), false);
+        $publicTicket->assertDontSee(route('booking.success', $booking->booking_code), false);
+
+        // /tiket/{code} dengan qr_token valid -> nama lengkap & tombol muncul
+        $qrTicket = $this->get(route('ticket.show', ['code' => $booking->booking_code, 'token' => $booking->qr_token]));
+        $qrTicket->assertStatus(200);
+        $qrTicket->assertSee('Budi Santoso');
+        $qrTicket->assertSee('Buka E-Tiket Lengkap');
+
+        // Pemilik terverifikasi -> diizinkan
+        $this->actingAs($owner)->get(route('booking.success', $booking->booking_code))->assertStatus(200);
     }
 }

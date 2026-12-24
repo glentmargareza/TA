@@ -320,6 +320,19 @@
             $waLink = "https://wa.me/" . ($csPhoneClean ?: '6281228677843') . "?text=" . urlencode($waMsg);
         @endphp
 
+        <div class="mb-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm leading-relaxed flex items-start gap-3">
+            <svg class="w-5 h-5 text-amber-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <div>
+                <strong class="block font-bold mb-0.5">Segera Download E-Tiket Anda</strong>
+                Pembayaran berhasil! Simpan atau unduh (download) gambar E-Tiket ini sebagai cadangan saat tiba di basecamp agar tetap bisa ditunjukkan meskipun browser ditutup atau tidak ada sinyal.
+                @if(!empty($booking->customer_email))
+                    Salinan link E-Tiket juga telah dikirim ke <strong>{{ $booking->customer_email }}</strong>. Jika tidak ada di Inbox, silakan cek folder <strong>Spam</strong> atau <strong>Promosi</strong>.
+                @endif
+            </div>
+        </div>
+
         <div id="printArea">
         <div class="bg-white rounded-3xl border border-[#E2EAE3] shadow-xl overflow-hidden print-ticket" id="eticketCard">
 
@@ -363,7 +376,7 @@
                 <div class="inline-flex justify-center mb-3">
                     <div class="sm:w-60 sm:h-60 w-[70vw] max-w-[260px] h-[70vw] max-h-[260px] bg-white border border-[#E2EAE3] rounded-2xl flex items-center justify-center p-4 shadow-sm">
                         @php
-                            $qrData = route('ticket.show', $booking->booking_code);
+                            $qrData = route('ticket.show', ['code' => $booking->booking_code, 'token' => $booking->qr_token]);
                             $qrUrl  = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' . urlencode($qrData) . '&color=1E3F20&bgcolor=FFFFFF&margin=4&format=png';
                         @endphp
                         <img src="{{ $qrUrl }}"

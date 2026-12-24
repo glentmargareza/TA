@@ -14,7 +14,7 @@
                     Verifikasi Kode OTP
                 </h1>
                 <p class="text-xs text-merapiText-secondary leading-relaxed">
-                    Masukkan 6 digit kode verifikasi yang kami kirim ke <strong class="text-merapiText-primary">{{ $maskedEmail }}</strong>. Kode berlaku 5 menit.
+                    Masukkan 6 digit kode verifikasi yang kami kirim ke <strong class="text-merapiText-primary">{{ $maskedEmail }}</strong>. Kode berlaku 5 menit. Jika tidak ada di Inbox, periksa folder <strong>Spam</strong> atau <strong>Promosi</strong>.
                 </p>
             </div>
 

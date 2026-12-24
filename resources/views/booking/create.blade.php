@@ -69,6 +69,7 @@
             <input type="hidden" name="arrival_type" value="self_drive">
             <input type="hidden" name="customer_name">
             <input type="hidden" name="customer_phone">
+            <input type="hidden" name="customer_email">
             <input type="hidden" name="payment_mode">
             <input type="hidden" name="notes">
         </form>
@@ -240,6 +241,24 @@
                         </div>
                     </div>
  
+                    <div class="space-y-1.5">
+                        <label for="email" class="block text-xs font-bold text-merapiText-primary">
+                            Alamat Email Aktif @guest()*@endguest
+                        </label>
+                        <input id="email" type="email" autocomplete="email" value="{{ old('customer_email', auth()->user()->email ?? '') }}" {{ auth()->check() ? '' : 'required' }} class="w-full min-w-0 px-4 py-3 rounded-lg border {{ $errors->has('customer_email') ? 'border-rose-600' : 'border-wukirsari-border' }} bg-white text-merapiText-primary text-sm focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" placeholder="Contoh: budi@gmail.com">
+                        @error('customer_email')
+                            <span class="block text-[13px] text-rose-700 font-medium">{{ $message }}</span>
+                        @else
+                            <span class="block text-xs text-merapiText-secondary leading-relaxed">
+                                @guest
+                                    <strong>Wajib diisi untuk tamu (guest):</strong> E-Tiket resmi dan link akses pesanan akan dikirim ke email ini (cek juga folder Spam/Promosi) agar tidak hilang meskipun browser ditutup atau Anda berganti perangkat.
+                                @else
+                                    E-Tiket resmi juga akan dikirim ke email ini sebagai cadangan (cek juga folder Spam/Promosi).
+                                @endguest
+                            </span>
+                        @enderror
+                    </div>
+
                     <div class="space-y-1.5">
                         <div class="flex items-center justify-between">
                             <label for="notes" class="block text-xs font-bold text-merapiText-primary">Pesan / Catatan Khusus (Opsional)</label>
@@ -1168,8 +1187,8 @@ $('#wa').addEventListener('blur', () => {
 
 /* Submit form */
 $('#submit').onclick = () => {
-  const name = $('#name'), wa = $('#wa');
-  [name, wa].forEach(x => x.classList.remove('err'));
+  const name = $('#name'), wa = $('#wa'), email = $('#email');
+  [name, wa, email].filter(Boolean).forEach(x => x.classList.remove('err'));
  
   if(!dateEl.value){
     toast('Pilih tanggal kunjungan trip terlebih dahulu.');
@@ -1193,6 +1212,16 @@ $('#submit').onclick = () => {
     return wa.focus();
   }
  
+  if (email) {
+    const emailVal = email.value.trim();
+    const isGuest = {{ auth()->check() ? 'false' : 'true' }};
+    if ((isGuest && !emailVal) || (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal))) {
+      email.classList.add('err');
+      toast('Isi alamat email aktif yang valid agar E-Tiket dapat dikirim ke email Anda.');
+      return email.focus();
+    }
+  }
+
   const f = $('#bookForm');
   const set = (n, v) => { f.elements[n].value = v; };
  
@@ -1204,6 +1233,7 @@ $('#submit').onclick = () => {
   set('arrival_type', 'self_drive');
   set('customer_name', name.value.trim());
   set('customer_phone', waCheck.localNumber || wa.value.trim());
+  set('customer_email', email ? email.value.trim() : '');
   set('payment_mode', state.pay === 'dp' ? 'DP' : 'FULL');
   set('notes', $('#notes').value.trim());
  

@@ -125,7 +125,7 @@
             <div class="p-4 sm:p-5 rounded-lg bg-wukirsari-sage/30 border border-wukirsari-border flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="flex items-center gap-3.5 w-full sm:w-auto">
                     @php
-                        $qrData = route('ticket.show', $booking->booking_code);
+                        $qrData = route('ticket.show', ['code' => $booking->booking_code, 'token' => $booking->qr_token]);
                         $qrUrl  = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' . urlencode($qrData) . '&color=1E3F20&bgcolor=FFFFFF&margin=4&format=png';
                     @endphp
                     <img src="{{ $qrUrl }}"

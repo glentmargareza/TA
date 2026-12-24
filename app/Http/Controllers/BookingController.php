@@ -165,6 +165,9 @@ class BookingController extends Controller
         if (!$request->has('payment_mode') || empty($request->input('payment_mode'))) {
             $request->merge(['payment_mode' => 'FULL']);
         }
+        if (Auth::check() && !$request->filled('customer_email')) {
+            $request->merge(['customer_email' => Auth::user()->email]);
+        }
 
         // Cegah duplikasi booking akibat double-submit / retry jaringan
         $idempotencyKey = trim((string) $request->input('idempotency_key', ''));
@@ -197,12 +200,14 @@ class BookingController extends Controller
             'notes' => 'nullable|string|max:500',
             'customer_name' => 'required|string|max:100',
             'customer_phone' => ['required', 'string', 'max:25', 'regex:/^(?:08[0-9]{8,12}|628[0-9]{7,11}|\+628[0-9]{7,11})$/'],
-            'customer_email' => 'nullable|email|max:100',
+            'customer_email' => Auth::check() ? 'nullable|email|max:100' : 'required|email|max:100',
             'payment_mode' => 'required|in:FULL,DP',
         ], [
             'customer_name.required' => 'Nama lengkap pemesan wajib diisi.',
             'customer_phone.required' => 'Nomor WhatsApp aktif wajib diisi.',
             'customer_phone.regex' => 'Nomor tidak valid. Contoh: 081234567890',
+            'customer_email.required' => 'Alamat email aktif wajib diisi agar E-Tiket dan link pesanan dapat dikirim ke email Anda.',
+            'customer_email.email' => 'Format alamat email tidak valid.',
             'trip_date.required' => 'Tanggal wisata wajib dipilih.',
             'trip_date.after_or_equal' => 'Tanggal wisata tidak boleh di masa lalu.',
             'slot_id.required' => 'Jadwal waktu keberangkatan wajib dipilih.',
@@ -396,18 +401,30 @@ class BookingController extends Controller
             Log::warning('Midtrans Snap Token skipped: ' . $e->getMessage());
         }
 
-        session(['pending_booking_code' => $booking->booking_code]);
+        $allowed = (array) session('allowed_booking_codes', []);
+        if (!in_array($booking->booking_code, $allowed, true)) {
+            $allowed[] = $booking->booking_code;
+        }
+        session([
+            'pending_booking_code'  => $booking->booking_code,
+            'allowed_booking_codes' => $allowed,
+        ]);
+
+        // Kirim ringkasan pesanan ke email pemesan (aman untuk guest jika browser ditutup)
+        \App\Services\BookingEmailService::sendTicket($booking);
 
         return redirect()->route('booking.payment', $booking->booking_code);
     }
 
-    public function payment(string $code)
+    public function payment(Request $request, string $code)
     {
         $booking = Booking::with(['package', 'slot', 'pickupZone', 'payments' => function ($q) {
                 $q->orderBy('id', 'desc');
             }])
             ->where('booking_code', $code)
             ->firstOrFail();
+
+        abort_unless($booking->allowsAccess(Auth::user(), $request), 403, 'Anda tidak memiliki akses ke pesanan ini.');
 
         // Jika booking sudah selesai dibayar dan sah secara finansial, alihkan ke e-tiket
         // Proteksi loop: Jangan redirect jika halaman payment dibuka dengan pesan error/peringatan
@@ -477,6 +494,8 @@ class BookingController extends Controller
     public function confirmCash(Request $request, string $code)
     {
         $booking = Booking::with(['package', 'slot'])->where('booking_code', $code)->firstOrFail();
+
+        abort_unless($booking->allowsAccess(Auth::user(), $request), 403, 'Anda tidak memiliki akses ke pesanan ini.');
 
         // Guard: Jika sedang menunggu verifikasi manual transfer
         if ($booking->booking_status === 'WAITING_CONFIRMATION') {
@@ -609,11 +628,13 @@ class BookingController extends Controller
         });
     }
 
-    public function success(string $code)
+    public function success(Request $request, string $code)
     {
         $booking = Booking::with(['package', 'slot', 'pickupZone', 'payments'])
             ->where('booking_code', $code)
             ->firstOrFail();
+
+        abort_unless($booking->allowsAccess(Auth::user(), $request, true), 403, 'Anda tidak memiliki akses ke pesanan ini.');
 
         // 1. Guard Status Booking: Hanya izinkan tiket diakses jika sudah lunas atau DP
         if (!in_array($booking->booking_status, ['FULL_PAID', 'DP_PAID'])) {

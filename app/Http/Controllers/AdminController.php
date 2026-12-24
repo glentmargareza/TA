@@ -2654,6 +2654,7 @@ class AdminController extends Controller
             );
             // Otomatis alokasikan Driver dan Armada Jeep saat verifikasi transfer bank disetujui
             \App\Services\BookingAssignmentService::autoAssign($booking);
+            \App\Services\BookingEmailService::sendTicket($booking->fresh());
 
             return redirect()->back()->with('success', "Pembayaran transfer Bank BPD DIY sebesar Rp " . number_format($grossInt, 0, ',', '.') . " untuk booking {$booking->booking_code} berhasil disetujui ({$newBookingStatus})!");
         });
@@ -2758,6 +2759,7 @@ class AdminController extends Controller
 
             // Otomatis alokasikan Driver dan Armada Jeep saat pembayaran tunai dikonfirmasi
             \App\Services\BookingAssignmentService::autoAssign($booking);
+            \App\Services\BookingEmailService::sendTicket($booking->fresh());
 
             return redirect()->back()->with('success', "Pembayaran tunai sebesar Rp " . number_format($grossInt, 0, ',', '.') . " untuk booking {$booking->booking_code} berhasil dikonfirmasi ({$newBookingStatus}) oleh {$user->name}. E-Tiket resmi telah aktif!");
         });

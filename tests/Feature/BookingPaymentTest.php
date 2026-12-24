@@ -27,7 +27,7 @@ class BookingPaymentTest extends TestCase
         $paidAmount = ($paymentMode === 'DP') ? 150000 : $totalAmount;
         $remainingAmount = $totalAmount - $paidAmount;
 
-        return Booking::create(array_merge([
+        $booking = Booking::create(array_merge([
             'booking_code' => $code,
             'customer_name' => 'Wisatawan Uji',
             'customer_phone' => '0812' . rand(10000000, 99999999),
@@ -46,6 +46,14 @@ class BookingPaymentTest extends TestCase
             'payment_mode' => $paymentMode,
             'booking_status' => 'PENDING',
         ], $attributes));
+
+        $allowed = (array) ($this->defaultSession['allowed_booking_codes'] ?? []);
+        if (!in_array($booking->booking_code, $allowed, true)) {
+            $allowed[] = $booking->booking_code;
+        }
+        $this->withSession(['allowed_booking_codes' => $allowed]);
+
+        return $booking;
     }
 
     /**
@@ -870,6 +878,7 @@ class BookingPaymentTest extends TestCase
             'arrival_type' => 'self_drive',
             'customer_name' => 'Sunrise Tester',
             'customer_phone' => '081299990001',
+            'customer_email' => 'sunrise1@example.com',
             'payment_mode' => 'FULL',
         ];
 
@@ -894,6 +903,7 @@ class BookingPaymentTest extends TestCase
             'arrival_type' => 'self_drive',
             'customer_name' => 'Reguler Tester',
             'customer_phone' => '081299990002',
+            'customer_email' => 'reguler1@example.com',
             'payment_mode' => 'FULL',
         ];
 
@@ -918,6 +928,7 @@ class BookingPaymentTest extends TestCase
             'arrival_type' => 'self_drive',
             'customer_name' => 'Sunrise Valid Tester',
             'customer_phone' => '081299990003',
+            'customer_email' => 'sunriseok@example.com',
             'payment_mode' => 'DP',
         ];
 
@@ -1311,6 +1322,7 @@ class BookingPaymentTest extends TestCase
             'arrival_type' => 'self_drive',
             'customer_name' => 'Online Lock Tester',
             'customer_phone' => '081234561111',
+            'customer_email' => 'online_lock@example.com',
             'payment_mode' => 'FULL',
         ])->assertRedirect();
 
@@ -1556,6 +1568,7 @@ class BookingPaymentTest extends TestCase
             'arrival_type' => 'self_drive',
             'customer_name' => 'Test Valid WA',
             'customer_phone' => '081234567890',
+            'customer_email' => 'validwa@example.com',
             'payment_mode' => 'DP',
         ]);
 

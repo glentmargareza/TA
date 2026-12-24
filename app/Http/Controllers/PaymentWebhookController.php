@@ -359,6 +359,7 @@ class PaymentWebhookController extends Controller
                     }
 
                     Log::info("Booking {$lockedBooking->booking_code} berhasil diverifikasi dengan status {$newBookingStatus}.");
+                    \App\Services\BookingEmailService::sendTicket($lockedBooking->fresh());
                     return [
                         'success'        => true,
                         'status'         => 'settled',
