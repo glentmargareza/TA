@@ -44,7 +44,8 @@
             <!-- 3. Jumlah Transaksi Pengeluaran -->
             <x-stat-card 
                 label="Total Transaksi" 
-                value="{{ number_format($totalTransactions) }} Nota" 
+                :value="number_format($totalTransactions, 0, ',', '.')" 
+                unit="Nota"
                 valueClass="text-lg sm:text-xl money"
                 subtext="Audit & bukti tersimpan" 
                 variant="indigo" 

@@ -47,18 +47,15 @@
 @endphp
 
 @if($hasDelta)
-<div {{ $attributes->merge(['class' => 'bg-white p-3.5 sm:p-5 rounded-3xl border border-wukirsari-border/80 shadow-xs hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between min-w-0']) }}>
+<div {{ $attributes->merge(['class' => 'bg-white p-4 sm:p-5 rounded-3xl border border-wukirsari-border/80 shadow-xs hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between min-w-0']) }}>
     <div class="min-w-0">
         <div class="flex items-center justify-between mb-2 sm:mb-3">
             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold border tabular-nums {{ $deltaBadgeClass }}">
                 {{ $deltaArrow }} {{ $deltaFormatted }}
             </span>
         </div>
-        <span class="text-2xl sm:text-3xl font-extrabold text-merapiText-primary block tracking-tight font-display tabular-nums leading-tight sm:hidden">
-            {{ $value }}
-        </span>
-        <span class="text-xs font-semibold text-merapiText-secondary block mt-1 sm:mt-0 truncate">{{ $cardLabel }}</span>
-        <span class="hidden sm:block text-3xl font-extrabold text-merapiText-primary mt-1 tracking-tight font-display tabular-nums">
+        <span class="text-xs font-semibold text-merapiText-secondary block truncate">{{ $cardLabel }}</span>
+        <span class="{{ $valueClass ?? 'text-2xl sm:text-3xl' }} font-extrabold text-merapiText-primary block mt-1 tracking-tight font-display tabular-nums leading-tight">
             {{ $value }}
         </span>
     </div>
@@ -85,14 +82,14 @@
         </div>
 
         @if($subtext)
-        <span class="inline-flex items-center gap-1 text-xs text-merapiText-secondary font-medium mt-1 truncate tabular-nums">
+        <span class="inline-flex items-center gap-1 text-xs text-merapiText-secondary font-medium mt-1 truncate tabular-nums max-w-full">
             {{ $subtext }}
         </span>
         @endif
     </div>
 
     @if($icon || isset($iconSlot))
-    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg {{ $resolvedWrapper }} flex items-center justify-center shrink-0 ml-3 shadow-2xs">
+    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl {{ $resolvedWrapper }} flex items-center justify-center shrink-0 ml-3 shadow-2xs">
         @if($icon)
             <x-icon :name="$icon" class="w-5 h-5 sm:w-6 sm:h-6" />
         @else

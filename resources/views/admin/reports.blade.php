@@ -277,66 +277,40 @@
             @if($activeTab === 'laba_rugi')
 
             <!-- 4 KARTU METRIK LABA RUGI -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5 tabular-nums">
-                <!-- 1. Card Total Pendapatan -->
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex flex-col h-full">
-                    <span class="text-xs font-bold text-merapiText-secondary uppercase tracking-wider truncate block">Total Pendapatan</span>
-                    <div class="mt-2.5">
-                        <span class="text-xl sm:text-2xl font-black text-merapiText-primary tracking-tight block whitespace-nowrap tabular-nums">
-                            Rp {{ number_format($grossIncome, 0, ',', '.') }}
-                        </span>
-                    </div>
-                    <div class="mt-2 space-y-0.5 text-xs font-semibold">
-                        <span class="block text-emerald-700 font-bold truncate">Paket: Rp {{ number_format($incomePackage, 0, ',', '.') }}</span>
-                        <span class="block text-merapiText-secondary truncate">Shuttle: Rp {{ number_format($incomePickup, 0, ',', '.') }}</span>
-                    </div>
-                </div>
-
-                <!-- 2. Card Total Pengeluaran -->
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex flex-col h-full">
-                    <span class="text-xs font-bold text-merapiText-secondary uppercase tracking-wider truncate block">Total Pengeluaran</span>
-                    <div class="mt-2.5">
-                        <span class="text-xl sm:text-2xl font-black text-rose-700 tracking-tight block whitespace-nowrap tabular-nums">
-                            Rp {{ number_format($totalExpenses, 0, ',', '.') }}
-                        </span>
-                    </div>
-                    <div class="mt-2 space-y-0.5 text-xs font-semibold">
-                        <span class="block text-rose-700 font-bold truncate">Operasional: Rp {{ number_format($totalOperationalExpenses ?? $totalExpenses, 0, ',', '.') }}</span>
-                        <span class="block text-merapiText-secondary truncate">Gateway: Rp {{ number_format($paymentGatewayFee ?? 0, 0, ',', '.') }}</span>
-                    </div>
-                </div>
-
-                <!-- 3. Card Laba Bersih -->
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex flex-col h-full">
-                    <span class="text-xs font-bold text-merapiText-secondary uppercase tracking-wider truncate block">Laba Bersih</span>
-                    <div class="mt-2.5">
-                        <span class="text-xl sm:text-2xl font-black text-emerald-800 tracking-tight block whitespace-nowrap tabular-nums">
-                            Rp {{ number_format($netProfit, 0, ',', '.') }}
-                        </span>
-                    </div>
-                    <div class="mt-2 space-y-0.5 text-xs font-semibold">
-                        <div>
-                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                                Margin {{ $netMargin }}%
-                            </span>
-                        </div>
-                        <span class="block text-merapiText-secondary truncate">Rp {{ number_format($avgProfitPerJeep, 0, ',', '.') }}/Jeep</span>
-                    </div>
-                </div>
-
-                <!-- 4. Card Jumlah Booking Berhasil -->
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex flex-col h-full">
-                    <span class="text-xs font-bold text-merapiText-secondary uppercase tracking-wider truncate block">Jumlah Booking Berhasil</span>
-                    <div class="mt-2.5">
-                        <span class="text-xl sm:text-2xl font-black text-merapiText-primary tracking-tight block whitespace-nowrap tabular-nums">
-                            {{ $pnlOrdersCount }} <span class="text-xs font-normal text-merapiText-muted">Order</span>
-                        </span>
-                    </div>
-                    <div class="mt-2 space-y-0.5 text-xs font-semibold">
-                        <span class="block text-blue-700 font-bold truncate">{{ $pnlJeepsCount }} Unit Jeep Operasional</span>
-                        <span class="block text-merapiText-secondary truncate">Status Lunas, DP &amp; Selesai</span>
-                    </div>
-                </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 tabular-nums">
+                <x-stat-card
+                    label="Total Pendapatan"
+                    :value="'Rp ' . number_format($grossIncome, 0, ',', '.')"
+                    valueClass="text-lg sm:text-xl money"
+                    :subtext="'Paket Rp ' . number_format($incomePackage, 0, ',', '.') . ' · Shuttle Rp ' . number_format($incomePickup, 0, ',', '.')"
+                    icon="cash"
+                    variant="emerald"
+                />
+                <x-stat-card
+                    label="Total Pengeluaran"
+                    :value="'Rp ' . number_format($totalExpenses, 0, ',', '.')"
+                    valueClass="text-lg sm:text-xl money !text-rose-700"
+                    :subtext="'Ops Rp ' . number_format($totalOperationalExpenses ?? $totalExpenses, 0, ',', '.') . ' · GW Rp ' . number_format($paymentGatewayFee ?? 0, 0, ',', '.')"
+                    icon="chart-bar"
+                    variant="rose"
+                />
+                <x-stat-card
+                    label="Laba Bersih"
+                    :value="'Rp ' . number_format($netProfit, 0, ',', '.')"
+                    valueClass="text-lg sm:text-xl money !text-emerald-800"
+                    :subtext="'Margin ' . $netMargin . '% · Rp ' . number_format($avgProfitPerJeep, 0, ',', '.') . '/Jeep'"
+                    icon="shield-check"
+                    variant="emerald"
+                />
+                <x-stat-card
+                    label="Booking Berhasil"
+                    :value="number_format($pnlOrdersCount, 0, ',', '.')"
+                    unit="Order"
+                    valueClass="text-lg sm:text-xl money"
+                    :subtext="$pnlJeepsCount . ' Unit Jeep · Lunas, DP & Selesai'"
+                    icon="car"
+                    variant="sky"
+                />
             </div>
 
     <!-- GRAFIK PENDAPATAN DAN PENGELUARAN -->
@@ -817,58 +791,40 @@
     @else
 
     <!-- 4 KARTU STATISTIK PENJUALAN (KPIs) -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 md:gap-5">
-        <!-- 1. Total Kas Masuk (Terbayar) -->
-        <div class="bg-white p-3 sm:p-5 rounded-xl sm:rounded-2xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex items-center justify-between min-w-0">
-            <div class="min-w-0">
-                <span class="text-xs sm:text-xs font-semibold text-merapiText-secondary block truncate">Kas Masuk (Terbayar)</span>
-                <span class="text-base sm:text-xl md:text-2xl font-black text-emerald-700 block mt-0.5 sm:mt-1 tracking-tight truncate">
-                    Rp {{ number_format($totalRevenue, 0, ',', '.') }}
-                </span>
-                <span class="inline-flex items-center gap-1 text-xs text-xs text-emerald-700 font-semibold mt-1 truncate">
-                    Kas Real Diterima
-                </span>
-            </div>
-        </div>
-
-        <!-- 2. Total Nilai Penjualan -->
-        <div class="bg-white p-3 sm:p-5 rounded-xl sm:rounded-2xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex items-center justify-between min-w-0">
-            <div class="min-w-0">
-                <span class="text-xs sm:text-xs font-semibold text-merapiText-secondary block truncate">Total Nilai Penjualan</span>
-                <span class="text-base sm:text-xl md:text-2xl font-black text-merapiText-primary block mt-0.5 sm:mt-1 tracking-tight truncate">
-                    Rp {{ number_format($totalBilled, 0, ',', '.') }}
-                </span>
-                <span class="inline-flex items-center gap-1 text-xs text-xs text-merapiText-secondary font-semibold mt-1 truncate">
-                    Akumulasi Tagihan
-                </span>
-            </div>
-        </div>
-
-        <!-- 3. Sisa Belum Lunas (Piutang) -->
-        <div class="bg-white p-3 sm:p-5 rounded-xl sm:rounded-2xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex items-center justify-between min-w-0">
-            <div class="min-w-0">
-                <span class="text-xs sm:text-xs font-semibold text-merapiText-secondary block truncate">Sisa Piutang Loket</span>
-                <span class="text-base sm:text-xl md:text-2xl font-black text-amber-700 block mt-0.5 sm:mt-1 tracking-tight truncate">
-                    Rp {{ number_format($totalUnpaid, 0, ',', '.') }}
-                </span>
-                <span class="inline-flex items-center gap-1 text-xs text-xs text-amber-700 font-semibold mt-1 truncate">
-                    Pelunasan di Loket
-                </span>
-            </div>
-        </div>
-
-        <!-- 4. Transaksi & Armada -->
-        <div class="bg-white p-3 sm:p-5 rounded-xl sm:rounded-2xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex items-center justify-between min-w-0">
-            <div class="min-w-0">
-                <span class="text-xs sm:text-xs font-semibold text-merapiText-secondary block truncate">Transaksi & Armada</span>
-                <span class="text-base sm:text-xl md:text-2xl font-black text-merapiText-primary block mt-0.5 sm:mt-1 tracking-tight truncate">
-                    {{ $totalOrders }} <span class="text-xs font-normal text-merapiText-muted">Order</span> / {{ $totalJeepsBooked }} <span class="text-xs font-normal text-merapiText-muted">Jeep</span>
-                </span>
-                <span class="inline-flex items-center gap-1 text-xs text-xs text-merapiText-secondary font-semibold mt-1 truncate">
-                    Volume Pemesanan
-                </span>
-            </div>
-        </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 tabular-nums">
+        <x-stat-card
+            label="Kas Masuk (Terbayar)"
+            :value="'Rp ' . number_format($totalRevenue, 0, ',', '.')"
+            valueClass="text-lg sm:text-xl money !text-emerald-700"
+            subtext="Kas Real Diterima"
+            icon="cash"
+            variant="emerald"
+        />
+        <x-stat-card
+            label="Total Nilai Penjualan"
+            :value="'Rp ' . number_format($totalBilled, 0, ',', '.')"
+            valueClass="text-lg sm:text-xl money"
+            subtext="Akumulasi Tagihan"
+            icon="chart-bar"
+            variant="slate"
+        />
+        <x-stat-card
+            label="Sisa Piutang Loket"
+            :value="'Rp ' . number_format($totalUnpaid, 0, ',', '.')"
+            valueClass="text-lg sm:text-xl money !text-amber-700"
+            subtext="Pelunasan di Loket"
+            icon="clock"
+            variant="amber"
+        />
+        <x-stat-card
+            label="Transaksi & Armada"
+            :value="number_format($totalOrders, 0, ',', '.')"
+            unit="Order"
+            valueClass="text-lg sm:text-xl money"
+            :subtext="$totalJeepsBooked . ' Unit Jeep · Volume Pemesanan'"
+            icon="car"
+            variant="sky"
+        />
     </div>
 
     <!-- DAFTAR TRANSAKSI PENJUALAN -->
