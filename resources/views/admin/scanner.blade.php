@@ -853,11 +853,20 @@
                 }
             } else {
                 // Cancelled atau Pending
-                badge.className = 'px-2 py-0.5 rounded-full text-xs font-extrabold uppercase bg-rose-400 text-rose-950';
-                badge.textContent = b.booking_status;
+                const isPendingCash = Boolean(lookupResponse.has_pending_cash && lookupResponse.admin_scan_url);
+                badge.className = isPendingCash
+                    ? 'px-2 py-0.5 rounded-full text-xs font-extrabold uppercase bg-amber-300 text-amber-950'
+                    : 'px-2 py-0.5 rounded-full text-xs font-extrabold uppercase bg-rose-400 text-rose-950';
+                badge.textContent = isPendingCash ? 'TUNAI PENDING' : b.booking_status;
                 warningSection.classList.remove('hidden');
-                document.getElementById('warningNoticeTitle').textContent = `Perhatian: Status ${b.booking_status}`;
+                document.getElementById('warningNoticeTitle').textContent = isPendingCash
+                    ? `Menunggu Bayar Tunai (${lookupResponse.pending_cash_amount || ''})`
+                    : `Perhatian: Status ${b.booking_status}`;
                 document.getElementById('warningNoticeMessage').textContent = lookupResponse.message;
+                if (isPendingCash) {
+                    btnETicket.href = lookupResponse.admin_scan_url;
+                    btnETicket.textContent = 'Konfirmasi Tunai';
+                }
             }
 
             document.getElementById('bookingModal').classList.remove('hidden');

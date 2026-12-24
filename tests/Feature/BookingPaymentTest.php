@@ -1160,6 +1160,7 @@ class BookingPaymentTest extends TestCase
     public function test_cash_dp_remains_pending_without_etiket_and_prevents_duplicate(): void
     {
         $booking = $this->createIsolatedBooking([
+            'trip_date' => now('Asia/Jakarta')->addDay()->format('Y-m-d'),
             'payment_mode' => 'DP',
             'total_amount' => 500000,
             'paid_amount' => 150000,
@@ -1187,7 +1188,8 @@ class BookingPaymentTest extends TestCase
         // Halaman payment menampilkan status menunggu konfirmasi loket + kode booking
         $this->get(route('booking.payment', $booking->booking_code))
             ->assertStatus(200)
-            ->assertSee('Menunggu Pembayaran di Loket Basecamp')
+            ->assertSee('BELUM LUNAS — Menunggu Pembayaran di Loket')
+            ->assertSee('QR Check-in Kasir Loket')
             ->assertSee($booking->booking_code);
 
         // 2. Kirim berulang tidak membuat payment ganda
@@ -1202,6 +1204,7 @@ class BookingPaymentTest extends TestCase
     public function test_cash_full_remains_pending_without_etiket(): void
     {
         $booking = $this->createIsolatedBooking([
+            'trip_date' => now('Asia/Jakarta')->addDay()->format('Y-m-d'),
             'payment_mode' => 'FULL',
             'total_amount' => 500000,
             'paid_amount' => 500000,
@@ -1232,6 +1235,7 @@ class BookingPaymentTest extends TestCase
     {
         $admin = \App\Models\User::where('role', 'admin')->first() ?? \App\Models\User::factory()->create(['role' => 'admin']);
         $booking = $this->createIsolatedBooking([
+            'trip_date' => now('Asia/Jakarta')->addDay()->format('Y-m-d'),
             'payment_mode' => 'DP',
             'total_amount' => 500000,
             'paid_amount' => 150000,
@@ -1281,6 +1285,7 @@ class BookingPaymentTest extends TestCase
     {
         $admin = \App\Models\User::where('role', 'admin')->first() ?? \App\Models\User::factory()->create(['role' => 'admin']);
         $booking = $this->createIsolatedBooking([
+            'trip_date' => now('Asia/Jakarta')->addDay()->format('Y-m-d'),
             'payment_mode' => 'FULL',
             'total_amount' => 500000,
             'paid_amount' => 500000,
@@ -1308,7 +1313,7 @@ class BookingPaymentTest extends TestCase
     {
         $slot = ScheduleSlot::where('slot_label', 'not like', '%Sunrise%')->first() ?? ScheduleSlot::first();
         $package = Package::where('slug', 'not like', '%sunrise%')->where('name', 'not like', '%Sunrise%')->first() ?? Package::first();
-        $tripDate = date('Y-m-d', strtotime('+6 days'));
+        $tripDate = now('Asia/Jakarta')->addDay()->format('Y-m-d');
 
         $baselineBooked = \App\Services\SlotAvailabilityService::getBookedJeeps($slot->id, $tripDate);
 
@@ -1359,6 +1364,7 @@ class BookingPaymentTest extends TestCase
     {
         foreach (['bri_va', 'dana'] as $method) {
             $booking = $this->createIsolatedBooking([
+                'trip_date' => now('Asia/Jakarta')->addDay()->format('Y-m-d'),
                 'payment_mode' => 'DP',
                 'total_amount' => 500000,
                 'paid_amount' => 150000,

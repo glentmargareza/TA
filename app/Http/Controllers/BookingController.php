@@ -257,6 +257,25 @@ class BookingController extends Controller
         $pax = (int) $validated['passenger_count'];
         $childCount = (int) ($validated['child_count'] ?? 0);
 
+        // Anti-spam hoarding: batasi maksimal 2 booking PENDING aktif per nomor HP / email
+        $activePendingCount = Booking::where('booking_status', 'PENDING')
+            ->where(function ($q) {
+                $q->whereNull('lock_expires_at')->orWhere('lock_expires_at', '>', now('Asia/Jakarta'));
+            })
+            ->where(function ($q) use ($validated) {
+                $q->where('customer_phone', $validated['customer_phone']);
+                if (!empty($validated['customer_email'])) {
+                    $q->orWhere('customer_email', $validated['customer_email']);
+                }
+            })
+            ->count();
+
+        if ($activePendingCount >= 2) {
+            return back()->withInput()->withErrors([
+                'customer_phone' => 'Anda masih memiliki 2 pesanan yang menunggu pembayaran. Selesaikan atau tunggu kedaluwarsa pesanan sebelumnya.',
+            ]);
+        }
+
         $minJeeps = ($pax === 5 && $childCount >= 1) ? 1 : (int) ceil($pax / 4);
         $jeepQuantity = max((int) ($validated['jeep_quantity'] ?? $minJeeps), $minJeeps);
 
@@ -424,7 +443,7 @@ class BookingController extends Controller
             ->where('booking_code', $code)
             ->firstOrFail();
 
-        abort_unless($booking->allowsAccess(Auth::user(), $request), 403, 'Anda tidak memiliki akses ke pesanan ini.');
+        abort_unless($booking->allowsAccess(Auth::user(), $request, true), 403, 'Anda tidak memiliki akses ke pesanan ini.');
 
         // Jika booking sudah selesai dibayar dan sah secara finansial, alihkan ke e-tiket
         // Proteksi loop: Jangan redirect jika halaman payment dibuka dengan pesan error/peringatan
@@ -511,6 +530,11 @@ class BookingController extends Controller
         if ($booking->booking_status === 'CANCELLED') {
             return redirect()->route('booking.create')
                 ->with('error', 'Reservasi ini telah dibatalkan.');
+        }
+
+        if ($cashDisabledReason = $booking->cashDisabledReason()) {
+            return redirect()->route('booking.payment', $booking->booking_code)
+                ->with('error', $cashDisabledReason);
         }
 
         $cashDeadline = $this->calculateCashDeadline($booking);
@@ -605,6 +629,8 @@ class BookingController extends Controller
                 'booking_status' => 'PENDING',
                 'lock_expires_at' => $cashDeadline,
             ]);
+
+            \App\Services\BookingEmailService::sendTicket($lockedBooking->fresh(), true);
 
             ActivityLog::create([
                 'user_id' => Auth::id() ?? $lockedBooking->user_id,

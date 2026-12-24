@@ -23,6 +23,8 @@
                             <p style="margin:0 0 20px 0; font-size:14px; line-height:1.6; color:#526054;">
                                 @if($isPaid)
                                     Pembayaran Anda telah terkonfirmasi. Simpan email ini atau buka tautan di bawah untuk menampilkan &amp; mengunduh E-Tiket Anda.
+                                @elseif(!empty($isCashPending))
+                                    Pilihan bayar tunai di loket tercatat (<strong>BELUM LUNAS</strong>). Simpan email ini dan buka tautan di bawah untuk menampilkan <strong>QR Check-in Kasir</strong> saat tiba di basecamp.
                                 @else
                                     Pesanan Anda berhasil dibuat. Simpan email ini agar Anda dapat mengakses pesanan kapan saja.
                                 @endif
@@ -83,6 +85,22 @@
                             </table>
                             <p style="margin:0; font-size:12px; color:#526054; text-align:center; line-height:1.6;">
                                 Mohon segera <strong>unduh (download) E-Tiket</strong> sebagai cadangan saat tiba di basecamp.
+                            </p>
+                            @elseif(!empty($isCashPending))
+                            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:16px;">
+                                <tr>
+                                    <td align="center">
+                                        <a href="{{ $actionUrl }}" style="display:inline-block; background-color:#1E3F20; color:#FFFFFF; text-decoration:none; font-weight:700; font-size:14px; padding:13px 26px; border-radius:999px;">
+                                            Buka QR Check-in Kasir
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                            <p style="margin:0; font-size:12px; color:#526054; text-align:center; line-height:1.6;">
+                                @if($booking->lock_expires_at)
+                                    Batas waktu bayar tunai: <strong>{{ $booking->lock_expires_at->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB</strong>.
+                                @endif
+                                E-Tiket resmi akan dikirim otomatis setelah kasir menerima pembayaran.
                             </p>
                             @else
                             <p style="margin:0; font-size:12px; color:#526054; text-align:center; line-height:1.6;">

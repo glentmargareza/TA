@@ -3001,10 +3001,21 @@ class AdminController extends Controller
         }
 
         if ($booking->booking_status === 'PENDING') {
+            $pendingCash = $booking->payments()
+                ->where('payment_type', 'CASH')
+                ->where('payment_status', 'PENDING')
+                ->latest('id')
+                ->first();
+
             return response()->json([
                 'status' => 'warning',
                 'code' => 'PENDING',
-                'message' => "Booking #{$booking->booking_code} belum membayar DP/Uang Muka (Status: PENDING). Pelanggan harus menyelesaikan pembayaran DP terlebih dahulu.",
+                'has_pending_cash' => (bool) $pendingCash,
+                'pending_cash_amount' => $pendingCash ? ('Rp ' . number_format((float) $pendingCash->gross_amount, 0, ',', '.')) : null,
+                'admin_scan_url' => route('admin.scan', $booking->booking_code),
+                'message' => $pendingCash
+                    ? "Booking #{$booking->booking_code} menunggu pembayaran tunai di loket sebesar Rp " . number_format((float) $pendingCash->gross_amount, 0, ',', '.') . '.'
+                    : "Booking #{$booking->booking_code} belum membayar DP/Uang Muka (Status: PENDING). Pelanggan harus menyelesaikan pembayaran DP terlebih dahulu.",
                 'booking' => $bookingData
             ], 200);
         }
@@ -3175,9 +3186,14 @@ class AdminController extends Controller
             ->orWhere('qr_token', trim($code))
             ->first();
 
+        $pendingCash = $booking
+            ? $booking->payments->where('payment_type', 'CASH')->where('payment_status', 'PENDING')->sortByDesc('id')->first()
+            : null;
+
         return view('admin.ticket_scan', [
             'booking' => $booking,
             'code' => $cleanCode,
+            'pendingCash' => $pendingCash,
         ]);
     }
 

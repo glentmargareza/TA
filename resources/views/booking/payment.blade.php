@@ -169,17 +169,23 @@
                         <span class="po-check absolute top-3 right-3 w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center opacity-0 transition-opacity"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
                     </button>
 
-                    <button type="button" id="tabBtnCash" onclick="switchTab('cash')" role="radio" aria-checked="false"
-                         class="p-4 sm:p-5 rounded-3xl border transition-all cursor-pointer text-left bg-white option-card relative flex items-start gap-3.5">
-                        <div class="w-11 h-11 rounded-lg bg-emerald-700 text-white font-extrabold flex items-center justify-center text-xs tracking-wider shrink-0 shadow-xs">
+                    @php
+                        $cashDisabledReason = $booking->cashDisabledReason();
+                        $canPayCash = $cashDisabledReason === null;
+                    @endphp
+                    <button type="button" id="tabBtnCash"
+                         @if($canPayCash) onclick="switchTab('cash')" @else disabled title="{{ $cashDisabledReason }}" @endif
+                         role="radio" aria-checked="false"
+                         class="p-4 sm:p-5 rounded-3xl border transition-all text-left bg-white option-card relative flex items-start gap-3.5 {{ $canPayCash ? 'cursor-pointer' : 'opacity-55 cursor-not-allowed' }}">
+                        <div class="w-11 h-11 rounded-lg {{ $canPayCash ? 'bg-emerald-700' : 'bg-slate-400' }} text-white font-extrabold flex items-center justify-center text-xs tracking-wider shrink-0 shadow-xs">
                             CASH
                         </div>
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="font-bold text-sm text-merapiText-primary">Bayar Tunai di Loket</span>
                             </div>
-                            <p class="text-xs text-merapiText-secondary mt-1 line-clamp-1">
-                                Tunai saat tiba di basecamp
+                            <p class="text-xs {{ $canPayCash ? 'text-merapiText-secondary' : 'text-rose-700 font-medium' }} mt-1">
+                                {{ $canPayCash ? 'Tunai saat tiba di basecamp (1 Jeep, H-0/H-1)' : ($booking->jeep_quantity > 1 ? 'Tidak tersedia untuk >1 Jeep' : 'Hanya untuk jadwal H-0 / H-1') }}
                             </p>
                         </div>
                         <span class="po-check absolute top-3 right-3 w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center opacity-0 transition-opacity"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
@@ -478,25 +484,38 @@
                     </div>
 
                     @if($isCashActive)
-                    <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200/90 space-y-2.5">
+                    @php
+                        $cashQrData = route('ticket.show', ['code' => $booking->booking_code, 'token' => $booking->qr_token]);
+                        $cashQrUrl  = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' . urlencode($cashQrData) . '&color=1E3F20&bgcolor=FFFFFF&margin=4&format=png';
+                    @endphp
+                    <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200/90 space-y-4">
                         <div class="flex items-center justify-between gap-2 flex-wrap">
                             <span class="inline-flex items-center gap-2 text-xs font-bold text-amber-900">
                                 <span class="w-2 h-2 rounded-full bg-amber-600"></span>
-                                Menunggu Pembayaran di Loket Basecamp
+                                BELUM LUNAS — Menunggu Pembayaran di Loket
                             </span>
                             <span class="font-mono font-extrabold text-xs text-wukirsari-primary bg-white px-2.5 py-0.5 rounded border border-amber-200">
                                 {{ $booking->booking_code }}
                             </span>
                         </div>
-                        <p class="text-xs text-amber-900 leading-relaxed">
-                            Pesanan Anda telah tercatat untuk pembayaran tunai. Tunjukkan kode booking <strong>{{ $booking->booking_code }}</strong> kepada petugas kasir di basecamp
-                            @if($booking->lock_expires_at)
-                                paling lambat <strong>{{ $booking->lock_expires_at->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB</strong>
-                            @endif
-                            agar kasir dapat memverifikasi pembayaran dan menerbitkan E-Tiket Anda.
-                        </p>
+                        <div class="flex flex-col sm:flex-row items-center gap-4 bg-white rounded-2xl border border-amber-200/80 p-4">
+                            <img src="{{ $cashQrUrl }}" width="140" height="140" alt="QR Check-in Kasir {{ $booking->booking_code }}" class="w-32 h-32 rounded-xl border border-wukirsari-border bg-white p-1.5 shrink-0 object-contain">
+                            <div class="space-y-2 text-xs text-amber-950 leading-relaxed text-center sm:text-left">
+                                <strong class="block text-sm text-merapiText-primary">QR Check-in Kasir Loket</strong>
+                                <p>
+                                    Tunjukkan QR ini atau kode booking <strong>{{ $booking->booking_code }}</strong> kepada petugas kasir di basecamp
+                                    @if($booking->lock_expires_at)
+                                        paling lambat <strong>{{ $booking->lock_expires_at->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB</strong>
+                                    @endif
+                                    untuk menyelesaikan pembayaran tunai dan menerbitkan E-Tiket resmi.
+                                </p>
+                                <p class="text-merapiText-secondary">
+                                    <strong>Screenshot QR ini</strong> sebagai cadangan. Salinan kode &amp; link halaman ini juga dikirim ke email Anda (cek folder <strong>Spam/Promosi</strong> bila belum muncul di Inbox).
+                                </p>
+                            </div>
+                        </div>
                     </div>
-                    @else
+                    @elseif($canPayCash)
                     <form action="{{ route('booking.confirm_cash', $booking->booking_code) }}" method="POST" onsubmit="if(this.dataset.submitted==='1'){return false;} this.dataset.submitted='1'; const b=this.querySelector('button[type=submit]'); if(b){b.disabled=true; b.classList.add('opacity-60','cursor-wait');}">
                         @csrf
                         <button type="submit"
@@ -504,6 +523,10 @@
                             <span>Konfirmasi Bayar Tunai di Loket Basecamp</span>
                         </button>
                     </form>
+                    @else
+                    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs leading-relaxed">
+                        {{ $cashDisabledReason }}
+                    </div>
                     @endif
                 </div>
 

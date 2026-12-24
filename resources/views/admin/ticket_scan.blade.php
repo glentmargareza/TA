@@ -234,6 +234,38 @@
                     </form>
                 </div>
 
+                @elseif($booking->booking_status === 'PENDING' && !empty($pendingCash))
+                {{-- Menunggu Pembayaran Tunai di Loket --}}
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl px-5 py-5 space-y-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 border border-amber-200 flex items-center justify-center shrink-0" aria-hidden="true">
+                            <svg aria-hidden="true" class="w-6 h-6 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-amber-900 text-sm mb-1">Menunggu Pembayaran Tunai di Loket</h3>
+                            <p class="text-xs text-amber-800 leading-relaxed">
+                                Terima uang tunai sebesar <strong class="money">Rp {{ number_format($pendingCash->gross_amount, 0, ',', '.') }}</strong> dari <strong>{{ $booking->customer_name }}</strong>, lalu konfirmasi di bawah untuk menerbitkan E-Tiket resmi.
+                            </p>
+                        </div>
+                    </div>
+
+                    <form
+                        method="POST"
+                        action="{{ route('admin.confirm_cash', $booking->id) }}"
+                        data-confirm-message="Konfirmasi penerimaan pembayaran kasir <strong class='text-emerald-700 font-bold'>Rp {{ number_format($pendingCash->gross_amount, 0, ',', '.') }}</strong> untuk booking <strong class='font-bold text-emerald-800'>#{{ $booking->booking_code }}</strong> ({{ $booking->customer_name }})?"
+                        data-confirm-title="Konfirmasi Pembayaran Tunai"
+                        data-confirm-type="success"
+                        data-confirm-text="Ya, Tunai Diterima"
+                        data-confirm-cancel="Batal"
+                    >
+                        @csrf
+                        <button type="submit" class="btn-lg w-full flex items-center justify-center gap-2.5 px-6 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-dark text-white font-bold text-sm transition-colors shadow-sm hover:shadow-md cursor-pointer">
+                            <svg aria-hidden="true" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>Terima Pembayaran Tunai: <span class="money">Rp {{ number_format($pendingCash->gross_amount, 0, ',', '.') }}</span></span>
+                        </button>
+                    </form>
+                </div>
+
                 @elseif($booking->booking_status === 'PENDING' || $booking->booking_status === 'WAITING_CONFIRMATION')
                 {{-- Pending --}}
                 <div class="bg-wukirsari-cream border border-wukirsari-border rounded-2xl px-5 py-5 flex items-start gap-4">

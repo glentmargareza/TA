@@ -11,9 +11,7 @@
             
             <!-- Header Brand -->
             <div class="text-center space-y-2">
-                <div class="w-12 h-12 rounded-lg bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center mx-auto shadow-xs font-bold font-display text-sm tracking-wider">
-                    JW
-                </div>
+                <img src="{{ asset('img/logo.webp') }}" alt="Logo Jeep Wukirsari" width="64" height="50" class="w-16 h-16 mx-auto object-contain">
                 <h1 class="text-2xl sm:text-[30px] font-extrabold text-merapiText-primary font-display">
                     Masuk ke Akun
                 </h1>

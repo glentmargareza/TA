@@ -20,6 +20,11 @@ Buka & unduh E-Tiket resmi Anda di:
 {{ $actionUrl }}
 
 Mohon segera unduh E-Tiket sebagai cadangan saat tiba di basecamp.
+@elseif(!empty($isCashPending))
+Buka QR Check-in Kasir (BELUM LUNAS) di:
+{{ $actionUrl }}
+
+Tunjukkan QR atau kode booking ini kepada kasir basecamp. E-Tiket resmi akan dikirim otomatis setelah pembayaran diterima.
 @else
 Setelah pembayaran terkonfirmasi, E-Tiket resmi akan dikirim otomatis ke email ini.
 @endif

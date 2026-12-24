@@ -127,6 +127,30 @@ class Booking extends Model
         }, array_filter($words)));
     }
 
+    public function cashDisabledReason(): ?string
+    {
+        if ((int) $this->jeep_quantity > 1) {
+            return 'Tidak tersedia untuk pemesanan lebih dari 1 Jeep. Silakan pilih DP 30% atau Lunas 100% via BRI VA / DANA.';
+        }
+
+        if ($this->trip_date) {
+            $maxCashDate = now('Asia/Jakarta')->addDay()->format('Y-m-d');
+            $tripDateStr = $this->trip_date instanceof \DateTimeInterface
+                ? $this->trip_date->format('Y-m-d')
+                : \Illuminate\Support\Carbon::parse($this->trip_date, 'Asia/Jakarta')->format('Y-m-d');
+            if ($tripDateStr > $maxCashDate) {
+                return 'Pembayaran tunai di loket hanya tersedia untuk jadwal hari H dan H-1. Silakan pilih pembayaran online (BRI VA / DANA).';
+            }
+        }
+
+        return null;
+    }
+
+    public function canPayCash(): bool
+    {
+        return $this->cashDisabledReason() === null;
+    }
+
     public function hasTicketAccess(): bool
     {
         return in_array($this->booking_status, self::STATUS_TICKET_ELIGIBLE, true);

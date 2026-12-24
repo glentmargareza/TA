@@ -249,4 +249,65 @@ class SecurityFixesTest extends TestCase
         // Pemilik terverifikasi -> diizinkan
         $this->actingAs($owner)->get(route('booking.success', $booking->booking_code))->assertStatus(200);
     }
+
+    public function test_cash_rule_for_multi_jeep_and_far_date_plus_admin_scan_confirm(): void
+    {
+        $admin = User::create([
+            'name' => 'Admin Loket',
+            'email' => 'admin_cash_' . Str::random(4) . '@example.com',
+            'phone' => '081200000010',
+            'role' => 'admin',
+            'password' => Hash::make('secret123'),
+        ]);
+
+        // 1. >1 Jeep (H-1) -> Cash ditolak server & tombol Cash disabled di UI
+        $multiJeep = $this->makeBooking([
+            'booking_status' => 'PENDING',
+            'trip_date' => now('Asia/Jakarta')->addDay()->format('Y-m-d'),
+            'jeep_quantity' => 2,
+            'lock_expires_at' => now('Asia/Jakarta')->addMinutes(30),
+        ]);
+        $this->withSession(['allowed_booking_codes' => [$multiJeep->booking_code]])
+            ->get(route('booking.payment', $multiJeep->booking_code))
+            ->assertStatus(200)
+            ->assertSee('Tidak tersedia untuk &gt;1 Jeep', false);
+        $this->withSession(['allowed_booking_codes' => [$multiJeep->booking_code]])
+            ->post(route('booking.confirm_cash', $multiJeep->booking_code))
+            ->assertRedirect(route('booking.payment', $multiJeep->booking_code))
+            ->assertSessionHas('error');
+        $this->assertEquals(0, Payment::where('booking_id', $multiJeep->id)->where('payment_type', 'CASH')->count());
+
+        // 2. 1 Jeep H-10 -> Cash ditolak server
+        $farBooking = $this->makeBooking([
+            'booking_status' => 'PENDING',
+            'trip_date' => now('Asia/Jakarta')->addDays(10)->format('Y-m-d'),
+            'jeep_quantity' => 1,
+            'lock_expires_at' => now('Asia/Jakarta')->addMinutes(30),
+        ]);
+        $this->withSession(['allowed_booking_codes' => [$farBooking->booking_code]])
+            ->post(route('booking.confirm_cash', $farBooking->booking_code))
+            ->assertRedirect(route('booking.payment', $farBooking->booking_code))
+            ->assertSessionHas('error');
+
+        // 3. 1 Jeep H-1 -> Cash diterima, QR Check-in muncul lewat ?token=, & /admin/scan/{code} punya tombol confirm_cash
+        $validCash = $this->makeBooking([
+            'booking_status' => 'PENDING',
+            'trip_date' => now('Asia/Jakarta')->addDay()->format('Y-m-d'),
+            'jeep_quantity' => 1,
+            'lock_expires_at' => now('Asia/Jakarta')->addMinutes(30),
+        ]);
+        $this->withSession(['allowed_booking_codes' => [$validCash->booking_code]])
+            ->post(route('booking.confirm_cash', $validCash->booking_code))
+            ->assertRedirect(route('booking.payment', $validCash->booking_code));
+
+        $this->flushSession();
+        $this->get(route('booking.payment', ['code' => $validCash->booking_code, 'token' => $validCash->qr_token]))
+            ->assertStatus(200)
+            ->assertSee('QR Check-in Kasir Loket');
+
+        $this->actingAs($admin)->get(route('admin.scan', $validCash->booking_code))
+            ->assertStatus(200)
+            ->assertSee(route('admin.confirm_cash', $validCash->id), false)
+            ->assertSee('Terima Pembayaran Tunai');
+    }
 }
