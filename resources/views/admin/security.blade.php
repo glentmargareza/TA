@@ -380,10 +380,10 @@
                         </div>
                     </div>
 
-                    <form action="{{ route('admin.security.audit.run') }}" method="POST"
-                          onsubmit="const btn = this.querySelector('button[type=submit]'); btn.disabled = true; btn.querySelector('span').textContent = 'Mengaudit...';">
+                    <form action="{{ route('admin.security.audit.run') }}" method="POST">
                         @csrf
                         <button type="submit"
+                                data-loading-text="Mengaudit..."
                                 class="btn-md inline-flex items-center gap-2 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover disabled:opacity-60 disabled:cursor-wait text-white shadow-xs transition-all cursor-pointer active:scale-95">
                             <x-icon name="chart-bar" class="w-4 h-4 shrink-0" />
                             <span>Jalankan Audit Ulang</span>
@@ -756,7 +756,7 @@
                         Ketik kata <span class="text-rose-700 font-black">RESTORE</span> untuk mengaktifkan tombol
                     </label>
                     <input id="restoreConfirmInput" name="confirmation" type="text" autocomplete="off" placeholder="Ketik RESTORE"
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-rose-500">
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:ring-2 focus:ring-rose-500">
                 </div>
 
                 <div>
@@ -764,7 +764,7 @@
                         Kata Sandi Admin
                     </label>
                     <input id="restoreAdminPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi admin"
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-rose-500">
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:ring-2 focus:ring-rose-500">
                 </div>
 
                 <div class="flex items-center gap-3 pt-1">
@@ -802,7 +802,7 @@
                 <div>
                     <label for="deleteAdminPassword" class="block text-xs font-bold text-merapiText-primary mb-1.5">Kata Sandi Admin</label>
                     <input id="deleteAdminPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi admin"
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-rose-500">
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:ring-2 focus:ring-rose-500">
                 </div>
                 <div class="flex items-center gap-3 pt-1">
                     <button type="button" onclick="closeDeleteBackupModal()" class="btn-sm flex-1 px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition-all cursor-pointer">Batal</button>
@@ -852,7 +852,7 @@
                     </label>
                     <div class="relative">
                         <input id="uploadAdminPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi admin Anda"
-                               class="w-full min-h-11 pl-3.5 pr-11 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-wukirsari-primary">
+                               class="w-full min-h-11 pl-3.5 pr-11 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm text-merapiText-primary focus:ring-2 focus:ring-wukirsari-primary">
                         <button type="button" onclick="toggleUploadPasswordVisibility(this)" class="btn-icon w-10 h-10 absolute inset-y-0 right-1 my-auto rounded-full flex items-center justify-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" aria-label="Tampilkan kata sandi">
                             <span class="icon-eye flex items-center"><x-icon name="eye" class="w-4 h-4" /></span>
                             <span class="icon-eye-slash hidden flex items-center"><x-icon name="eye-slash" class="w-4 h-4 text-wukirsari-primary" /></span>

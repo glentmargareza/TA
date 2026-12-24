@@ -516,7 +516,7 @@
                         </div>
                     </div>
                     @elseif($canPayCash)
-                    <form action="{{ route('booking.confirm_cash', $booking->booking_code) }}" method="POST" onsubmit="if(this.dataset.submitted==='1'){return false;} this.dataset.submitted='1'; const b=this.querySelector('button[type=submit]'); if(b){b.disabled=true; b.classList.add('opacity-60','cursor-wait');}">
+                    <form action="{{ route('booking.confirm_cash', $booking->booking_code) }}" method="POST">
                         @csrf
                         <button type="submit"
                                 class="w-full py-4 px-6 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-wukirsari-primary/25 transition-all active:scale-98">

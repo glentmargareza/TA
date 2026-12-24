@@ -95,7 +95,7 @@
                                 @endforelse
                             </div>
                             <div class="p-2.5 bg-wukirsari-cream border-t border-wukirsari-border text-center">
-                                <a href="{{ route('admin.notifications') }}" onclick="toggleNotificationDropdown()" class="text-xs font-bold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1">
+                                <a href="{{ route('admin.notifications') }}" class="text-xs font-bold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 px-2">
                                     <span>Lihat Semua Riwayat Aktivitas</span>
                                     <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                                 </a>
@@ -172,7 +172,7 @@
 
                                 <div class="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto">
                                     <!-- Period Dropdown -->
-                                    <select id="chartPeriodSelect" aria-label="Periode grafik tren" onchange="changeChartPeriod(this.value)" class="flex-1 sm:flex-none text-xs font-semibold text-merapiText-primary bg-white border border-wukirsari-border rounded-xl px-3 py-1.5 shadow-2xs cursor-pointer focus:outline-none focus:ring-1 focus:ring-emerald-500">
+                                    <select id="chartPeriodSelect" aria-label="Periode grafik tren" onchange="changeChartPeriod(this.value)" class="flex-1 sm:flex-none text-xs font-semibold text-merapiText-primary bg-white border border-wukirsari-border rounded-xl px-3 py-1.5 shadow-2xs cursor-pointer focus:ring-1 focus:ring-emerald-500">
                                         <option value="7">7 Hari</option>
                                         <option value="14">14 Hari</option>
                                         <option value="30">30 Hari</option>
@@ -181,10 +181,10 @@
                                     <!-- Chart Type Toggle (Area vs Bar) -->
                                     <div class="inline-flex p-0.5 rounded-xl bg-wukirsari-sage border border-wukirsari-border/70 text-xs shrink-0">
                                         <button type="button" role="tab" aria-label="Grafik garis" onclick="setChartType('line')" id="btnTypeLine" class="btn-icon rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center" title="Tampilan Garis Area">
-                                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M4 17h16"/></svg>
+                                            <svg aria-hidden="true" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M4 17h16"/></svg>
                                         </button>
                                         <button type="button" role="tab" aria-label="Grafik batang" onclick="setChartType('bar')" id="btnTypeBar" class="btn-icon rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer inline-flex items-center justify-center" title="Tampilan Grafik Batang">
-                                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                                            <svg aria-hidden="true" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                                         </button>
                                     </div>
                                 </div>
@@ -557,7 +557,7 @@
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="text-xs text-merapiText-muted font-medium">Reservasi</span>
                                 <span id="detail_booking_code" class="font-display tabular-nums tracking-wide font-bold text-merapiText-primary text-base"></span>
-                                <button type="button" onclick="copyDetailText('detail_booking_code', this)" class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 transition cursor-pointer" title="Salin Kode" aria-label="Salin kode booking">
+                                <button type="button" onclick="copyDetailText('detail_booking_code', this)" class="btn-icon rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 transition cursor-pointer" title="Salin Kode" aria-label="Salin kode booking">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                 </button>
                                 <span id="detail_status_badge"></span>
@@ -583,8 +583,8 @@
                                     </div>
                                     <div class="flex items-center gap-2">
                                         <span id="detail_customer_phone" class="font-display tabular-nums tracking-wide text-xs font-semibold text-merapiText-primary bg-white px-2.5 py-1 rounded-lg border border-wukirsari-border"></span>
-                                        <button type="button" onclick="copyDetailText('detail_customer_phone', this)" class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 text-xs transition cursor-pointer" title="Salin HP" aria-label="Salin nomor WhatsApp">
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                        <button type="button" onclick="copyDetailText('detail_customer_phone', this)" class="btn-icon rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 text-xs transition cursor-pointer" title="Salin HP" aria-label="Salin nomor WhatsApp">
+                                            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                         </button>
                                         <a id="btnQuickWa" href="#" target="_blank" class="btn-sm inline-flex items-center justify-center gap-1.5 min-w-10 sm:min-w-0 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white transition">
                                             <span>WhatsApp</span>

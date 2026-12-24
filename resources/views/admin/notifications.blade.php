@@ -9,7 +9,7 @@
             @if($unreadNotificationsCount > 0)
             <form id="markAllReadForm" action="{{ route('admin.notifications.markAllRead') }}" method="POST">
                 @csrf
-                <button type="submit" class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-semibold shadow-2xs transition-all cursor-pointer active:scale-95">
+                <button type="submit" class="btn-sm inline-flex items-center gap-2 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-2xs transition-all cursor-pointer active:scale-95">
                     <x-icon name="check" class="w-4 h-4 shrink-0" />
                     <span>Tandai Semua Dibaca (<span id="markAllReadCount" class="tabular-nums">{{ $unreadNotificationsCount }}</span>)</span>
                 </button>
@@ -179,6 +179,7 @@
                                  data-mark-url="{{ route('admin.notifications.markRead', $act->id) }}"
                                  data-href="{{ $targetUrl ?? '' }}"
                                  onclick="handleNotificationRowClick(event, this)"
+                                 role="button"
                                  tabindex="0"
                                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleNotificationRowClick(event,this);}">
 

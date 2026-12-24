@@ -130,6 +130,26 @@
     textarea:disabled,
     [aria-disabled="true"] {
         cursor: not-allowed;
+        opacity: 0.58;
+    }
+    [aria-busy="true"] {
+        cursor: wait;
+    }
+    button:active:not(:disabled),
+    a[href].btn-lg:active,
+    a[href].btn-md:active,
+    a[href].btn-sm:active,
+    a[href].btn-icon:active {
+        transform: scale(0.98);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        button:active:not(:disabled),
+        a[href].btn-lg:active,
+        a[href].btn-md:active,
+        a[href].btn-sm:active,
+        a[href].btn-icon:active {
+            transform: none;
+        }
     }
     input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.sr-only),
     select,
@@ -192,4 +212,52 @@
             }
         });
     });
+
+    (function () {
+        function resetSubmittedForms() {
+            document.querySelectorAll('form[data-submitting="1"]').forEach(function (form) {
+                delete form.dataset.submitting;
+                form.querySelectorAll('[data-was-disabled="0"]').forEach(function (btn) {
+                    btn.disabled = false;
+                    btn.removeAttribute('aria-busy');
+                    btn.removeAttribute('data-was-disabled');
+                    if (btn.dataset.originalHtml) {
+                        btn.innerHTML = btn.dataset.originalHtml;
+                        delete btn.dataset.originalHtml;
+                    }
+                });
+            });
+        }
+
+        window.addEventListener('pageshow', resetSubmittedForms);
+
+        document.addEventListener('submit', function (e) {
+            var form = e.target;
+            if (!form || form.tagName !== 'FORM') return;
+            var method = (form.getAttribute('method') || 'GET').toUpperCase();
+            if (method === 'GET' || form.hasAttribute('data-no-submit-guard')) return;
+            if (e.defaultPrevented) return;
+            if (form.dataset.submitting === '1') {
+                e.preventDefault();
+                return;
+            }
+            if (typeof form.checkValidity === 'function' && !form.checkValidity()) return;
+
+            // Defer disabling until after synchronous listeners (e.g. confirm-modal) finish
+            setTimeout(function () {
+                if (e.defaultPrevented || form.dataset.submitting === '1') return;
+                form.dataset.submitting = '1';
+                var submitter = e.submitter || form.querySelector('button[type="submit"], button:not([type])');
+                if (submitter && !submitter.disabled) {
+                    submitter.dataset.wasDisabled = '0';
+                    submitter.setAttribute('aria-busy', 'true');
+                    if (submitter.dataset.loadingText) {
+                        submitter.dataset.originalHtml = submitter.innerHTML;
+                        submitter.textContent = submitter.dataset.loadingText;
+                    }
+                    submitter.disabled = true;
+                }
+            }, 0);
+        });
+    })();
 </script>

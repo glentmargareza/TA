@@ -508,9 +508,19 @@ function openPkgConfirm(newId){
   const to = PACKAGES.find(x => String(x.id) === String(newId));
   if (!to) return;
 
-  // Cadangan jika modal HTML tidak ada
   if (!pkgModal) {
-    if (confirm('Yakin pindah dari "' + (from ? from.name : '-') + '" ke "' + to.name + '"?')) applyPackageChange(newId);
+    if (typeof window.showConfirmModal === 'function') {
+      window.showConfirmModal({
+        title: 'Ganti Paket Wisata',
+        message: 'Yakin pindah dari "' + (from ? from.name : '-') + '" ke "' + to.name + '"?',
+        type: 'warning',
+        confirmText: 'Ya, Pindah Paket',
+        cancelText: 'Batal',
+        onConfirm: () => applyPackageChange(newId),
+      });
+    } else if (confirm('Yakin pindah dari "' + (from ? from.name : '-') + '" ke "' + to.name + '"?')) {
+      applyPackageChange(newId);
+    }
     return;
   }
 

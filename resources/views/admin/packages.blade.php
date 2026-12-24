@@ -3,7 +3,7 @@
     <!-- Header Banner -->
     <x-admin.header title="Kelola Paket Wisata Jeep" subtitle="Atur paket tour Merapi, tarif per armada jeep, rute destinasi, dan ketersediaan paket pemesanan.">
         <x-slot:actions>
-            <button type="button" onclick="openCreatePackageModal()" class="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer active:scale-95">
+            <button type="button" onclick="openCreatePackageModal()" class="btn-sm inline-flex items-center gap-1.5 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-xs hover:shadow transition-all cursor-pointer active:scale-95">
                 <x-icon name="plus" class="w-4 h-4" />
                 <span>Tambah Paket Baru</span>
             </button>
@@ -277,26 +277,26 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label for="create_pkg_name" class="block text-xs font-bold text-merapiText-primary mb-1.5">Nama Paket <span class="text-rose-700">*</span></label>
-                        <input type="text" id="create_pkg_name" name="name" required placeholder="Contoh: Short Trip (Rute A)" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="text" id="create_pkg_name" name="name" required placeholder="Contoh: Short Trip (Rute A)" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
                         <label for="create_pkg_badge" class="block text-xs font-bold text-merapiText-primary mb-1.5">Badge Kategori</label>
-                        <input type="text" id="create_pkg_badge" name="category_badge" placeholder="Contoh: Paling Populer / Jalur Terlengkap" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="text" id="create_pkg_badge" name="category_badge" placeholder="Contoh: Paling Populer / Jalur Terlengkap" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:ring-2 focus:ring-emerald-500">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
                         <label for="create_pkg_price" class="block text-xs font-bold text-merapiText-primary mb-1.5">Tarif per Jeep (Rp) <span class="text-rose-700">*</span></label>
-                        <input type="number" id="create_pkg_price" name="price_per_jeep" required min="10000" step="5000" placeholder="Contoh: 450000" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-bold text-emerald-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="number" id="create_pkg_price" name="price_per_jeep" required min="10000" step="5000" placeholder="Contoh: 450000" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-bold text-emerald-800 tabular-nums focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
                         <label for="create_pkg_duration_min" class="block text-xs font-bold text-merapiText-primary mb-1.5">Durasi (Menit) <span class="text-rose-700">*</span></label>
-                        <input type="number" id="create_pkg_duration_min" name="duration_minutes" required min="15" step="15" placeholder="Contoh: 120" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="number" id="create_pkg_duration_min" name="duration_minutes" required min="15" step="15" placeholder="Contoh: 120" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold tabular-nums focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
                         <label for="create_pkg_duration_text" class="block text-xs font-bold text-merapiText-primary mb-1.5">Label Durasi Teks</label>
-                        <input type="text" id="create_pkg_duration_text" name="duration_text" placeholder="Contoh: 1.5 - 2 Jam" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="text" id="create_pkg_duration_text" name="duration_text" placeholder="Contoh: 1.5 - 2 Jam" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold tabular-nums focus:ring-2 focus:ring-emerald-500">
                     </div>
                 </div>
 
@@ -335,12 +335,12 @@
 
                 <div>
                     <label for="create_pkg_routes" class="block text-xs font-bold text-merapiText-primary mb-1.5">Destinasi Rute Kunjungan (Pisahkan dengan koma)</label>
-                    <textarea id="create_pkg_routes" name="routes_raw" rows="3" placeholder="Contoh: Susur Kali Gendol, Museum Kampung Hilang, Lorong Oksigen, Gerbang Tol Sukario, Manuver Air" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    <textarea id="create_pkg_routes" name="routes_raw" rows="3" placeholder="Contoh: Susur Kali Gendol, Museum Kampung Hilang, Lorong Oksigen, Gerbang Tol Sukario, Manuver Air" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
 
                 <div>
                     <label for="create_pkg_description" class="block text-xs font-bold text-merapiText-primary mb-1.5">Deskripsi Lengkap Paket <span class="text-rose-700">*</span></label>
-                    <textarea id="create_pkg_description" name="description" rows="3" required placeholder="Jelaskan daya tarik, keunggulan paket, dan pengalaman yang didapatkan wisatawan..." class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    <textarea id="create_pkg_description" name="description" rows="3" required placeholder="Jelaskan daya tarik, keunggulan paket, dan pengalaman yang didapatkan wisatawan..." class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
 
                 <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-wukirsari-border">
@@ -380,26 +380,26 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Nama Paket <span class="text-rose-700">*</span></label>
-                        <input type="text" id="edit_name" name="name" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="text" id="edit_name" name="name" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Badge Kategori</label>
-                        <input type="text" id="edit_category_badge" name="category_badge" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="text" id="edit_category_badge" name="category_badge" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:ring-2 focus:ring-emerald-500">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Tarif per Jeep (Rp) <span class="text-rose-700">*</span></label>
-                        <input type="number" id="edit_price_per_jeep" name="price_per_jeep" required min="10000" step="5000" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-bold text-emerald-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="number" id="edit_price_per_jeep" name="price_per_jeep" required min="10000" step="5000" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-bold text-emerald-800 tabular-nums focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Durasi (Menit) <span class="text-rose-700">*</span></label>
-                        <input type="number" id="edit_duration_minutes" name="duration_minutes" required min="15" step="15" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="number" id="edit_duration_minutes" name="duration_minutes" required min="15" step="15" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold tabular-nums focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Label Durasi Teks</label>
-                        <input type="text" id="edit_duration_text" name="duration_text" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="text" id="edit_duration_text" name="duration_text" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold tabular-nums focus:ring-2 focus:ring-emerald-500">
                     </div>
                 </div>
 
@@ -450,12 +450,12 @@
 
                 <div>
                     <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Destinasi Rute Kunjungan (Pisahkan dengan koma)</label>
-                    <textarea id="edit_routes_raw" name="routes_raw" rows="3" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    <textarea id="edit_routes_raw" name="routes_raw" rows="3" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Deskripsi Lengkap Paket <span class="text-rose-700">*</span></label>
-                    <textarea id="edit_description" name="description" rows="3" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    <textarea id="edit_description" name="description" rows="3" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
 
                 <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-wukirsari-border">

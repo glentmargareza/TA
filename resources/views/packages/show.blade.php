@@ -372,7 +372,13 @@
                                     data-comment="{{ $rev->comment }}"
                                     title="Edit Ulasan" />
 
-                                <form action="{{ route('reviews.destroy', $rev->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus ulasan ini?');" class="inline">
+                                <form action="{{ route('reviews.destroy', $rev->id) }}" method="POST"
+                                      data-confirm-title="Hapus Ulasan"
+                                      data-confirm-message="Apakah Anda yakin ingin menghapus ulasan ini?"
+                                      data-confirm-type="danger"
+                                      data-confirm-text="Ya, Hapus"
+                                      data-confirm-cancel="Batal"
+                                      class="inline">
                                     @csrf
                                     @method('DELETE')
                                     <x-action-button type="delete" as="submit" title="Hapus Ulasan" />

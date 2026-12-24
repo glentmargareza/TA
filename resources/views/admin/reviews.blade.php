@@ -47,7 +47,7 @@
 
             <!-- Input Search -->
             <div class="flex-1 min-w-0 sm:w-64 md:ml-auto">
-                <input type="text" name="search" value="{{ $search }}" aria-label="Cari nama, kota, atau ulasan" placeholder="Cari nama, kota, ulasan..." class="w-full px-3.5 py-2 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-wukirsari-cream shadow-2xs">
+                <input type="text" name="search" value="{{ $search }}" aria-label="Cari nama, kota, atau ulasan" placeholder="Cari nama, kota, ulasan..." class="w-full px-3.5 py-2 rounded-xl border border-wukirsari-border text-xs focus:ring-2 focus:ring-emerald-500 bg-wukirsari-cream shadow-2xs">
             </div>
 
         </x-admin.filter-card>
@@ -192,7 +192,7 @@
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-wukirsari-border transform transition-all duration-200">
             <div class="flex items-center justify-between pb-3 border-b border-wukirsari-border mb-4">
                 <h2 class="font-bold text-merapiText-primary text-sm font-display">Edit Ulasan Wisatawan</h2>
-                <button type="button" onclick="closeAdminEditReviewModal()" class="w-7 h-7 rounded-lg hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-secondary flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup modal">
+                <button type="button" onclick="closeAdminEditReviewModal()" class="btn-icon rounded-lg hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-secondary flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup modal">
                     <x-icon name="x-mark" class="w-4 h-4" />
                 </button>
             </div>
@@ -203,7 +203,7 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-merapiText-primary mb-1">Rating Bintang *</label>
-                    <select name="rating" id="adminEditRatingSelect" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <select name="rating" id="adminEditRatingSelect" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:ring-2 focus:ring-emerald-500">
                         <option value="5">5 Bintang - Sangat Puas</option>
                         <option value="4">4 Bintang - Puas</option>
                         <option value="3">3 Bintang - Cukup</option>
@@ -214,12 +214,12 @@
 
                 <div>
                     <label for="adminEditCityInput" class="block text-xs font-semibold text-merapiText-primary mb-1">Kota Asal Wisatawan</label>
-                    <input type="text" name="city" id="adminEditCityInput" placeholder="Contoh: Jakarta / Surabaya" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <input type="text" name="city" id="adminEditCityInput" placeholder="Contoh: Jakarta / Surabaya" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:ring-2 focus:ring-emerald-500">
                 </div>
 
                 <div>
                     <label for="adminEditCommentTextarea" class="block text-xs font-semibold text-merapiText-primary mb-1">Isi Ulasan / Komentar *</label>
-                    <textarea name="comment" id="adminEditCommentTextarea" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    <textarea name="comment" id="adminEditCommentTextarea" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border text-xs focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
 
                 <div class="flex items-center justify-end gap-2 pt-2">

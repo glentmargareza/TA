@@ -3,7 +3,7 @@
     <div class="flex items-center gap-3">
         <button id="adminMenuOpen" type="button" aria-label="Buka menu navigasi" aria-controls="adminSidebar" aria-expanded="false"
                 class="btn-icon -ml-2 rounded-xl hover:bg-white/10 active:bg-white/15 transition cursor-pointer inline-flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <div class="flex items-center gap-2">
             <img src="{{ asset('img/logo.webp') }}" alt="Logo Jeep Wukirsari" width="28" height="28" class="w-7 h-7 object-contain">

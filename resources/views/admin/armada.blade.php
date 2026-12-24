@@ -28,11 +28,11 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <button type="button" id="quotaPrev" class="btn-icon rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage inline-flex items-center justify-center cursor-pointer text-merapiText-primary" aria-label="Tanggal Sebelumnya">
-                        <svg class="w-4 h-4 -translate-x-px shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                        <svg aria-hidden="true" class="w-4 h-4 -translate-x-px shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                     </button>
-                    <input type="date" id="quotaDate" aria-label="Tanggal Kuota Armada" class="px-3 py-1.5 rounded-xl border border-wukirsari-border text-xs font-bold text-merapiText-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+                    <input type="date" id="quotaDate" aria-label="Tanggal Kuota Armada" class="px-3 py-1.5 rounded-xl border border-wukirsari-border text-xs font-bold text-merapiText-primary tabular-nums focus:ring-2 focus:ring-emerald-500 cursor-pointer">
                     <button type="button" id="quotaNext" class="btn-icon rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage inline-flex items-center justify-center cursor-pointer text-merapiText-primary" aria-label="Tanggal Berikutnya">
-                        <svg class="w-4 h-4 translate-x-px shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <svg aria-hidden="true" class="w-4 h-4 translate-x-px shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </button>
                     <button type="button" id="quotaToday" class="btn-sm px-3 rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary cursor-pointer inline-flex items-center justify-center">Hari Ini</button>
                 </div>
@@ -203,7 +203,7 @@
                         <label for="jeep_plate_number" class="block font-bold text-merapiText-primary mb-1.5 text-xs">
                             Nomor Armada / Plat (Urut dari 1) <span class="text-rose-700">*</span>
                         </label>
-                        <input type="text" name="plate_number" id="jeep_plate_number" value="{{ $nextJeepNo }}" oninput="syncJeepName()" placeholder="Contoh: {{ $nextJeepNo }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary font-display tabular-nums tracking-wide font-bold tracking-wider focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="text" name="plate_number" id="jeep_plate_number" value="{{ $nextJeepNo }}" oninput="syncJeepName()" placeholder="Contoh: {{ $nextJeepNo }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary font-display tabular-nums tracking-wide font-bold tracking-wider focus:ring-2 focus:ring-emerald-500">
                         <span class="text-xs text-merapiText-muted mt-1 block">Otomatis urut mulai dari nomor 1.</span>
                     </div>
 
@@ -212,7 +212,7 @@
                         <label for="jeep_driver_name" class="block font-bold text-merapiText-primary mb-1.5 text-xs">
                             Nama Lengkap Driver Baru <span class="text-rose-700">*</span>
                         </label>
-                        <input type="text" name="driver_name" id="jeep_driver_name" required oninput="syncJeepName()" placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="text" name="driver_name" id="jeep_driver_name" required oninput="syncJeepName()" placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary font-semibold focus:ring-2 focus:ring-emerald-500">
                         <span class="text-xs text-merapiText-muted mt-1 block">Nama driver yang diketik akan otomatis ditambahkan ke daftar driver paguyuban.</span>
                     </div>
 
@@ -229,7 +229,7 @@
                         <label for="jeep_model_name" class="block font-bold text-merapiText-primary mb-1.5 text-xs">
                             Format Nama / Identitas Armada
                         </label>
-                        <input type="text" name="model_name" id="jeep_model_name" value="Jeep #{{ $nextJeepNo }}" required placeholder="Contoh: Jeep #{{ $nextJeepNo }} (Nama Driver)" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-wukirsari-cream text-xs text-merapiText-primary font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="text" name="model_name" id="jeep_model_name" value="Jeep #{{ $nextJeepNo }}" required placeholder="Contoh: Jeep #{{ $nextJeepNo }} (Nama Driver)" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-wukirsari-cream text-xs text-merapiText-primary font-bold focus:ring-2 focus:ring-emerald-500">
                         <span class="text-xs text-merapiText-muted mt-1 block">Otomatis terformat menjadi Jeep #{{ $nextJeepNo }} (Nama Driver).</span>
                     </div>
 
@@ -238,7 +238,7 @@
                         <label for="jeep_status" class="block font-bold text-merapiText-primary mb-1.5 text-xs">
                             Status Awal Operasional <span class="text-rose-700">*</span>
                         </label>
-                        <select name="status" id="jeep_status" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+                        <select name="status" id="jeep_status" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary font-semibold focus:ring-2 focus:ring-emerald-500 cursor-pointer">
                             <option value="READY" selected>● TERSEDIA (Armada & Driver Langsung Siap Jalan)</option>
                             <option value="MAINTENANCE">● TIDAK TERSEDIA (Sedang Servis / Libur)</option>
                         </select>

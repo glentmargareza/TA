@@ -38,7 +38,7 @@
     @if($dismissible)
     <button type="button" 
             onclick="this.closest('[data-alert-root]').remove()" 
-            class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-current opacity-70 hover:opacity-100 hover:bg-black/5 cursor-pointer transition-colors shrink-0" 
+            class="btn-icon rounded-lg inline-flex items-center justify-center text-current opacity-70 hover:opacity-100 hover:bg-black/5 cursor-pointer transition-colors shrink-0" 
             aria-label="Tutup pesan">
         <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
     </button>

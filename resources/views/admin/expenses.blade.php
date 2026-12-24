@@ -69,7 +69,7 @@
                 <div class="sm:col-span-2">
                     <label for="expense_search" class="block text-xs font-bold text-merapiText-primary mb-1">Cari Pengeluaran</label>
                     <div class="relative">
-                        <input type="text" id="expense_search" name="search" value="{{ $search }}" placeholder="Ketik nama pengeluaran, no. bukti, keterangan..." class="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                        <input type="text" id="expense_search" name="search" value="{{ $search }}" placeholder="Ketik nama pengeluaran, no. bukti, keterangan..." class="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:ring-2 focus:ring-emerald-500 transition">
                         <svg class="w-4 h-4 text-merapiText-muted absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     </div>
                 </div>
@@ -77,7 +77,7 @@
                 <!-- Filter Kategori -->
                 <div>
                     <label class="block text-xs font-bold text-merapiText-primary mb-1">Kategori</label>
-                    <select name="category" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <select name="category" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:ring-2 focus:ring-emerald-500">
                         <option value="ALL">Semua Kategori (8)</option>
                         @foreach($categories as $catKey => $catLabel)
                         <option value="{{ $catKey }}" {{ $category === $catKey ? 'selected' : '' }}>{{ $catLabel }}</option>
@@ -88,7 +88,7 @@
                 <!-- Filter Periode Cepat -->
                 <div>
                     <label class="block text-xs font-bold text-merapiText-primary mb-1">Rentang Periode</label>
-                    <select name="period" id="periodSelect" onchange="toggleCustomDates(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <select name="period" id="periodSelect" onchange="toggleCustomDates(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:ring-2 focus:ring-emerald-500">
                         <option value="all" {{ $period === 'all' ? 'selected' : '' }}>Semua Waktu</option>
                         <option value="today" {{ $period === 'today' ? 'selected' : '' }}>Hari Ini</option>
                         <option value="this_month" {{ $period === 'this_month' ? 'selected' : '' }}>Bulan Ini</option>
@@ -101,15 +101,15 @@
                 <div id="customDateRow" class="{{ $period === 'custom' ? 'grid' : 'hidden' }} col-span-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-wukirsari-border">
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1">Mulai Tanggal</label>
-                        <input type="date" name="start_date" value="{{ $startDate }}" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="date" name="start_date" value="{{ $startDate }}" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1">Sampai Tanggal</label>
-                        <input type="date" name="end_date" value="{{ $endDate }}" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="date" name="end_date" value="{{ $endDate }}" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1">Urutan Berdasarkan</label>
-                        <select name="sort_by" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <select name="sort_by" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:ring-2 focus:ring-emerald-500">
                             <option value="date" {{ $sortBy === 'date' ? 'selected' : '' }}>Tanggal Pengeluaran</option>
                             <option value="amount" {{ $sortBy === 'amount' ? 'selected' : '' }}>Nominal Pengeluaran</option>
                             <option value="created_at" {{ $sortBy === 'created_at' ? 'selected' : '' }}>Waktu Input</option>
@@ -118,7 +118,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1">Arah Urutan</label>
-                        <select name="sort_order" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <select name="sort_order" class="w-full px-3 py-2 text-xs rounded-xl border border-wukirsari-border bg-wukirsari-cream/50 focus:bg-white focus:ring-2 focus:ring-emerald-500">
                             <option value="desc" {{ $sortOrder === 'desc' ? 'selected' : '' }}>Terbaru / Terbesar</option>
                             <option value="asc" {{ $sortOrder === 'asc' ? 'selected' : '' }}>Terlama / Terkecil</option>
                         </select>
@@ -418,7 +418,7 @@
                     <label for="create_name" class="block text-xs font-bold text-merapiText-primary mb-1.5">
                         Nama Pengeluaran <span class="text-rose-700">*</span>
                     </label>
-                    <input type="text" id="create_name" name="name" required placeholder="Contoh: Pengisian BBM Pertalite Jeep 04" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                    <input type="text" id="create_name" name="name" required placeholder="Contoh: Pengisian BBM Pertalite Jeep 04" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:ring-2 focus:ring-emerald-500 bg-white">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -427,7 +427,7 @@
                         <label for="create_category" class="block text-xs font-bold text-merapiText-primary mb-1.5">
                             Kategori Pengeluaran <span class="text-rose-700">*</span>
                         </label>
-                        <select id="create_category" name="category" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                        <select id="create_category" name="category" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:ring-2 focus:ring-emerald-500 bg-white">
                             <option value="" disabled selected>-- Pilih Kategori --</option>
                             @foreach($categories as $catKey => $catLabel)
                             <option value="{{ $catKey }}">{{ $catLabel }}</option>
@@ -440,7 +440,7 @@
                         <label for="create_date" class="block text-xs font-bold text-merapiText-primary mb-1.5">
                             Tanggal Pengeluaran <span class="text-rose-700">*</span>
                         </label>
-                        <input type="date" id="create_date" name="date" required value="{{ Carbon\Carbon::today()->toDateString() }}" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                        <input type="date" id="create_date" name="date" required value="{{ Carbon\Carbon::today()->toDateString() }}" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:ring-2 focus:ring-emerald-500 bg-white">
                     </div>
                 </div>
 
@@ -451,7 +451,7 @@
                     </label>
                     <div class="relative">
                         <span class="absolute left-3.5 top-2.5 text-xs font-bold text-merapiText-muted">Rp</span>
-                        <input type="text" id="create_amount_display" required placeholder="0" oninput="handleCurrencyInput(this, 'create_amount')" class="w-full pl-10 pr-3.5 py-2.5 text-xs font-bold text-merapiText-primary rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white font-display tabular-nums tracking-wide">
+                        <input type="text" id="create_amount_display" required placeholder="0" oninput="handleCurrencyInput(this, 'create_amount')" class="w-full pl-10 pr-3.5 py-2.5 text-xs font-bold text-merapiText-primary rounded-xl border border-wukirsari-border focus:ring-2 focus:ring-emerald-500 bg-white font-display tabular-nums tracking-wide">
                         <input type="hidden" id="create_amount" name="amount" required value="">
                     </div>
                     <p class="text-xs text-merapiText-secondary mt-1">Ketikkan angka murni, format rupiah akan terisi otomatis.</p>
@@ -462,7 +462,7 @@
                     <label for="create_description" class="block text-xs font-bold text-merapiText-primary mb-1.5">
                         Keterangan Tambahan <span class="text-merapiText-muted font-normal">(Opsional)</span>
                     </label>
-                    <textarea id="create_description" name="description" rows="2.5" placeholder="Tuliskan catatan teknis, plat armada jeep, nama toko, atau rincian pembelian..." class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"></textarea>
+                    <textarea id="create_description" name="description" rows="2.5" placeholder="Tuliskan catatan teknis, plat armada jeep, nama toko, atau rincian pembelian..." class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:ring-2 focus:ring-emerald-500 bg-white"></textarea>
                 </div>
 
                 <!-- Upload Bukti Pengeluaran -->
@@ -519,7 +519,7 @@
                     <label for="edit_name" class="block text-xs font-bold text-merapiText-primary mb-1.5">
                         Nama Pengeluaran <span class="text-rose-700">*</span>
                     </label>
-                    <input type="text" id="edit_name" name="name" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                    <input type="text" id="edit_name" name="name" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:ring-2 focus:ring-emerald-500 bg-white">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -528,7 +528,7 @@
                         <label for="edit_category" class="block text-xs font-bold text-merapiText-primary mb-1.5">
                             Kategori Pengeluaran <span class="text-rose-700">*</span>
                         </label>
-                        <select id="edit_category" name="category" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                        <select id="edit_category" name="category" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:ring-2 focus:ring-emerald-500 bg-white">
                             @foreach($categories as $catKey => $catLabel)
                             <option value="{{ $catKey }}">{{ $catLabel }}</option>
                             @endforeach
@@ -540,7 +540,7 @@
                         <label for="edit_date" class="block text-xs font-bold text-merapiText-primary mb-1.5">
                             Tanggal Pengeluaran <span class="text-rose-700">*</span>
                         </label>
-                        <input type="date" id="edit_date" name="date" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                        <input type="date" id="edit_date" name="date" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:ring-2 focus:ring-emerald-500 bg-white">
                     </div>
                 </div>
 
@@ -551,7 +551,7 @@
                     </label>
                     <div class="relative">
                         <span class="absolute left-3.5 top-2.5 text-xs font-bold text-merapiText-muted">Rp</span>
-                        <input type="text" id="edit_amount_display" required placeholder="0" oninput="handleCurrencyInput(this, 'edit_amount')" class="w-full pl-10 pr-3.5 py-2.5 text-xs font-bold text-merapiText-primary rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white font-display tabular-nums tracking-wide">
+                        <input type="text" id="edit_amount_display" required placeholder="0" oninput="handleCurrencyInput(this, 'edit_amount')" class="w-full pl-10 pr-3.5 py-2.5 text-xs font-bold text-merapiText-primary rounded-xl border border-wukirsari-border focus:ring-2 focus:ring-emerald-500 bg-white font-display tabular-nums tracking-wide">
                         <input type="hidden" id="edit_amount" name="amount" required value="">
                     </div>
                 </div>
@@ -561,7 +561,7 @@
                     <label for="edit_description" class="block text-xs font-bold text-merapiText-primary mb-1.5">
                         Keterangan Tambahan <span class="text-merapiText-muted font-normal">(Opsional)</span>
                     </label>
-                    <textarea id="edit_description" name="description" rows="2.5" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"></textarea>
+                    <textarea id="edit_description" name="description" rows="2.5" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border focus:ring-2 focus:ring-emerald-500 bg-white"></textarea>
                 </div>
 
                 <!-- Existing Bukti Info & Ganti Bukti -->

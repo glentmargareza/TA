@@ -150,14 +150,14 @@
                     <label class="block text-xs font-bold text-merapiText-primary mb-1.5">
                         Pilih Tanggal Operasional
                     </label>
-                    <input type="date" name="date" value="{{ $selectedDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
+                    <input type="date" name="date" value="{{ $selectedDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
                 </div>
 
                 <!-- Input Periode Bulanan -->
                 <div id="period-sec-monthly" class="{{ $period === 'monthly' ? '' : 'hidden' }} grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Bulan</label>
-                        <select name="month" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
+                        <select name="month" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
                             @php
                             $allMonths = [
                             1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
@@ -174,7 +174,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Tahun</label>
-                        <select name="year" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
+                        <select name="year" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
                             @for($y = 2024; $y <= 2030; $y++)
                                 <option value="{{ $y }}" {{ (int)$selectedYear === $y ? 'selected' : '' }}>{{ $y }}</option>
                                 @endfor
@@ -185,7 +185,7 @@
                 <!-- Input Periode Tahunan -->
                 <div id="period-sec-yearly" class="{{ $period === 'yearly' ? '' : 'hidden' }}">
                     <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Pilih Tahun</label>
-                    <select name="year_annual" onchange="document.querySelector('#period-sec-monthly select[name=year]').value = this.value" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
+                    <select name="year_annual" onchange="document.querySelector('#period-sec-monthly select[name=year]').value = this.value" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
                         @for($y = 2024; $y <= 2030; $y++)
                             <option value="{{ $y }}" {{ (int)$selectedYear === $y ? 'selected' : '' }}>{{ $y }}</option>
                             @endfor
@@ -196,18 +196,18 @@
                 <div id="period-sec-custom" class="{{ $period === 'custom' ? '' : 'hidden' }} grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Dari Tanggal</label>
-                        <input type="date" name="start_date" aria-label="Tanggal Mulai" value="{{ $startDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
+                        <input type="date" name="start_date" aria-label="Tanggal Mulai" value="{{ $startDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Sampai Tanggal</label>
-                        <input type="date" name="end_date" aria-label="Tanggal Akhir" value="{{ $endDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
+                        <input type="date" name="end_date" aria-label="Tanggal Akhir" value="{{ $endDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
                     </div>
                 </div>
 
                 <!-- Filter Paket Wisata -->
                 <div>
                     <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Paket Wisata</label>
-                    <select name="package_id" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
+                    <select name="package_id" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
                         <option value="">Semua Paket Wisata</option>
                         @foreach($packages as $pkg)
                         <option value="{{ $pkg->id }}" {{ (string)$packageId === (string)$pkg->id ? 'selected' : '' }}>
@@ -234,17 +234,17 @@
 
                 <div>
                     <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Dari Tanggal Trip</label>
-                    <input type="date" name="start_date" aria-label="Dari Tanggal Trip" value="{{ $startDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
+                    <input type="date" name="start_date" aria-label="Dari Tanggal Trip" value="{{ $startDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Sampai Tanggal</label>
-                    <input type="date" name="end_date" aria-label="Sampai Tanggal Trip" value="{{ $endDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
+                    <input type="date" name="end_date" aria-label="Sampai Tanggal Trip" value="{{ $endDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Status Tagihan</label>
-                    <select name="status" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
+                    <select name="status" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
                         <option value="ALL" {{ $status === 'ALL' ? 'selected' : '' }}>Semua Status</option>
                         <option value="FULL_PAID" {{ $status === 'FULL_PAID' ? 'selected' : '' }}>LUNAS (100%)</option>
                         <option value="DP_PAID" {{ $status === 'DP_PAID' ? 'selected' : '' }}>DP Terbayar (Sisa Loket)</option>
@@ -255,7 +255,7 @@
 
                 <div>
                     <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Paket Wisata</label>
-                    <select name="package_id" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
+                    <select name="package_id" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
                         <option value="">Semua Paket Wisata</option>
                         @foreach($packages as $pkg)
                         <option value="{{ $pkg->id }}" {{ (string)$packageId === (string)$pkg->id ? 'selected' : '' }}>{{ $pkg->name }}</option>

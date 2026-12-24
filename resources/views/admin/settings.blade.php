@@ -145,7 +145,7 @@
                         <div>
                             <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Password Saat Ini <span class="text-rose-700">*</span></label>
                             <div class="relative">
-                                <input aria-label="current password" type="password" name="current_password" required placeholder="Masukkan password saat ini untuk verifikasi" class="w-full pl-3.5 pr-12 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <input aria-label="current password" type="password" name="current_password" required placeholder="Masukkan password saat ini untuk verifikasi" class="w-full pl-3.5 pr-12 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
                                 <button type="button" onclick="toggleSettingsPassword(this)" aria-label="Tampilkan kata sandi" class="btn-icon w-10 h-10 absolute right-1 top-1/2 -translate-y-1/2 inline-flex items-center justify-center rounded-lg text-merapiText-secondary hover:text-merapiText-primary hover:bg-wukirsari-sage/60 transition-colors cursor-pointer">
                                     <span data-eye-show><x-icon name="eye" class="w-4 h-4" /></span>
                                     <span data-eye-hide class="hidden"><x-icon name="eye-slash" class="w-4 h-4" /></span>
@@ -157,7 +157,7 @@
                             <div>
                                 <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Password Baru (Min. 6 Karakter) <span class="text-rose-700">*</span></label>
                                 <div class="relative">
-                                    <input aria-label="new password" type="password" name="new_password" required placeholder="Password baru" class="w-full pl-3.5 pr-12 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <input aria-label="new password" type="password" name="new_password" required placeholder="Password baru" class="w-full pl-3.5 pr-12 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
                                     <button type="button" onclick="toggleSettingsPassword(this)" aria-label="Tampilkan kata sandi" class="btn-icon w-10 h-10 absolute right-1 top-1/2 -translate-y-1/2 inline-flex items-center justify-center rounded-lg text-merapiText-secondary hover:text-merapiText-primary hover:bg-wukirsari-sage/60 transition-colors cursor-pointer">
                                         <span data-eye-show><x-icon name="eye" class="w-4 h-4" /></span>
                                         <span data-eye-hide class="hidden"><x-icon name="eye-slash" class="w-4 h-4" /></span>
@@ -167,7 +167,7 @@
                             <div>
                                 <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Konfirmasi Password Baru <span class="text-rose-700">*</span></label>
                                 <div class="relative">
-                                    <input aria-label="new password confirmation" type="password" name="new_password_confirmation" required placeholder="Ulangi password baru" class="w-full pl-3.5 pr-12 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <input aria-label="new password confirmation" type="password" name="new_password_confirmation" required placeholder="Ulangi password baru" class="w-full pl-3.5 pr-12 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
                                     <button type="button" onclick="toggleSettingsPassword(this)" aria-label="Tampilkan kata sandi" class="btn-icon w-10 h-10 absolute right-1 top-1/2 -translate-y-1/2 inline-flex items-center justify-center rounded-lg text-merapiText-secondary hover:text-merapiText-primary hover:bg-wukirsari-sage/60 transition-colors cursor-pointer">
                                         <span data-eye-show><x-icon name="eye" class="w-4 h-4" /></span>
                                         <span data-eye-hide class="hidden"><x-icon name="eye-slash" class="w-4 h-4" /></span>
@@ -250,17 +250,17 @@
 
                         <div>
                             <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Link Peta Titik Kumpul (Google Maps URL)</label>
-                            <input aria-label="google maps url" type="url" name="google_maps_url" value="{{ old('google_maps_url', $basecamp['google_maps_url'] ?? '') }}" placeholder="https://maps.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <input aria-label="google maps url" type="url" name="google_maps_url" value="{{ old('google_maps_url', $basecamp['google_maps_url'] ?? '') }}" placeholder="https://maps.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-medium focus:ring-2 focus:ring-emerald-500">
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                             <div>
                                 <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Headline Beranda / Slogan Utama</label>
-                                <input aria-label="hero headline" type="text" name="hero_headline" value="{{ old('hero_headline', $basecamp['hero_headline'] ?? 'Jelajahi Keindahan Alam Merapi Bersama Jeep Wukirsari') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <input aria-label="hero headline" type="text" name="hero_headline" value="{{ old('hero_headline', $basecamp['hero_headline'] ?? 'Jelajahi Keindahan Alam Merapi Bersama Jeep Wukirsari') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Badge Tagline</label>
-                                <input aria-label="hero badge" type="text" name="hero_badge" value="{{ old('hero_badge', $basecamp['hero_badge'] ?? 'Offroad Lereng Merapi') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <input aria-label="hero badge" type="text" name="hero_badge" value="{{ old('hero_badge', $basecamp['hero_badge'] ?? 'Offroad Lereng Merapi') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
                             </div>
                         </div>
 
@@ -390,7 +390,7 @@
 
                                             <div>
                                                 <label for="input_slide_{{ $idx }}_url" class="block text-xs font-semibold text-merapiText-secondary mb-1">URL gambar online (opsional)</label>
-                                                <input aria-label="URL gambar online (opsional)" type="url" name="hero_slide_{{ $idx }}" id="input_slide_{{ $idx }}_url" value="{{ old("hero_slide_{$idx}", $slideVal ?? '') }}" placeholder="https://..." data-slide-index="{{ $idx }}" oninput="previewExtraSlideUrl(this)" class="w-full px-3 py-1.5 rounded-lg border border-wukirsari-border bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                                <input aria-label="URL gambar online (opsional)" type="url" name="hero_slide_{{ $idx }}" id="input_slide_{{ $idx }}_url" value="{{ old("hero_slide_{$idx}", $slideVal ?? '') }}" placeholder="https://..." data-slide-index="{{ $idx }}" oninput="previewExtraSlideUrl(this)" class="w-full px-3 py-1.5 rounded-lg border border-wukirsari-border bg-white text-xs focus:ring-2 focus:ring-emerald-500">
                                             </div>
 
                                             @if(!empty($slideVal))
@@ -430,11 +430,11 @@
                             <div class="max-w-3xl grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
                                 <div>
                                     <label for="input_gallery_title" class="block text-xs font-bold text-merapiText-primary mb-1.5">Judul Galeri Beranda</label>
-                                    <input id="input_gallery_title" aria-label="Judul Galeri Beranda" type="text" name="gallery_title" value="{{ old('gallery_title', $basecamp['gallery_title'] ?? 'Jelajahi Momen Indah Bersama Kami') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <input id="input_gallery_title" aria-label="Judul Galeri Beranda" type="text" name="gallery_title" value="{{ old('gallery_title', $basecamp['gallery_title'] ?? 'Jelajahi Momen Indah Bersama Kami') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
                                 </div>
                                 <div>
                                     <label for="input_gallery_subtitle" class="block text-xs font-bold text-merapiText-primary mb-1.5">Subjudul / Deskripsi Galeri</label>
-                                    <input id="input_gallery_subtitle" aria-label="Subjudul / Deskripsi Galeri" type="text" name="gallery_subtitle" value="{{ old('gallery_subtitle', $basecamp['gallery_subtitle'] ?? 'Kumpulan foto perjalanan seru di berbagai rute wisata.') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <input id="input_gallery_subtitle" aria-label="Subjudul / Deskripsi Galeri" type="text" name="gallery_subtitle" value="{{ old('gallery_subtitle', $basecamp['gallery_subtitle'] ?? 'Kumpulan foto perjalanan seru di berbagai rute wisata.') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
                                 </div>
                             </div>
 
@@ -471,7 +471,7 @@
 
                                     <div>
                                         <label for="input_gallery_caption_{{ $i }}" class="block text-xs font-semibold text-merapiText-secondary mb-1">Keterangan foto</label>
-                                        <input id="input_gallery_caption_{{ $i }}" aria-label="Keterangan foto" type="text" name="gallery_caption_{{ $i }}" value="{{ old("gallery_caption_{$i}", $captionVal) }}" placeholder="Keterangan foto..." class="w-full px-2.5 py-1.5 rounded-lg border border-wukirsari-border bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                        <input id="input_gallery_caption_{{ $i }}" aria-label="Keterangan foto" type="text" name="gallery_caption_{{ $i }}" value="{{ old("gallery_caption_{$i}", $captionVal) }}" placeholder="Keterangan foto..." class="w-full px-2.5 py-1.5 rounded-lg border border-wukirsari-border bg-white text-xs focus:ring-2 focus:ring-emerald-500">
                                     </div>
 
                                     @if($isCustom)

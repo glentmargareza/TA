@@ -85,8 +85,8 @@
                         <h4 id="toastTitle" class="text-sm font-bold"></h4>
                         <p id="toastMessage" class="text-xs mt-0.5"></p>
                     </div>
-                    <button type="button" onclick="closeToast()" class="text-merapiText-muted hover:text-merapiText-secondary cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    <button type="button" onclick="closeToast()" aria-label="Tutup notifikasi" title="Tutup notifikasi" class="btn-icon rounded-xl text-merapiText-muted hover:text-merapiText-secondary hover:bg-black/5 inline-flex items-center justify-center cursor-pointer shrink-0">
+                        <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
             </div>
@@ -175,7 +175,7 @@
                     <div class="mt-3 sm:mt-4 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 pt-3 border-t border-wukirsari-border">
                         <div class="w-full sm:w-auto flex items-center gap-2">
                             <label for="cameraSelect" class="text-xs font-semibold text-merapiText-secondary shrink-0">Kamera:</label>
-                            <select id="cameraSelect" class="w-full sm:w-56 text-xs bg-wukirsari-cream border border-wukirsari-border rounded-xl px-2.5 py-2 text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium">
+                            <select id="cameraSelect" class="w-full sm:w-56 text-xs bg-wukirsari-cream border border-wukirsari-border rounded-xl px-2.5 py-2 text-merapiText-primary focus:ring-2 focus:ring-emerald-500 font-medium">
                                 <option value="">Pilih Kamera Perangkat...</option>
                             </select>
                         </div>
@@ -214,7 +214,7 @@
                                         type="text" 
                                         id="manualInputCode" 
                                         placeholder="Contoh: WKR-J6UK2L" 
-                                        class="w-full text-xs font-display tabular-nums tracking-wide bg-wukirsari-cream border border-wukirsari-border rounded-xl pl-3.5 pr-12 py-2.5 text-merapiText-primary placeholder-merapiText-muted focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all font-semibold"
+                                        class="w-full text-xs font-display tabular-nums tracking-wide bg-wukirsari-cream border border-wukirsari-border rounded-xl pl-3.5 pr-12 py-2.5 text-merapiText-primary placeholder-merapiText-muted focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all font-semibold"
                                         required
                                     >
                                     <button 
@@ -224,7 +224,7 @@
                                         aria-label="Tempel dari Clipboard"
                                         class="btn-icon w-10 h-10 absolute right-1 top-1/2 -translate-y-1/2 inline-flex items-center justify-center rounded-xl text-merapiText-muted hover:text-emerald-700 cursor-pointer"
                                     >
-                                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                                        <svg aria-hidden="true" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                                     </button>
                                 </div>
                             </div>

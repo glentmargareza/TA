@@ -51,7 +51,7 @@
                                autocomplete="{{ $i === 0 ? 'one-time-code' : 'off' }}"
                                aria-label="Digit {{ $i + 1 }}"
                                {{ $i === 0 ? 'autofocus' : '' }}
-                               class="otp-digit w-full h-12 sm:h-14 rounded-xl border border-wukirsari-border bg-wukirsari-cream/40 text-center text-xl sm:text-2xl font-extrabold text-wukirsari-primary tabular-nums focus:outline-none focus:border-wukirsari-primary focus:bg-white focus:ring-2 focus:ring-wukirsari-primary/20 transition-all">
+                               class="otp-digit w-full h-12 sm:h-14 rounded-xl border border-wukirsari-border bg-wukirsari-cream/40 text-center text-xl sm:text-2xl font-extrabold text-wukirsari-primary tabular-nums focus:border-wukirsari-primary focus:bg-white focus:ring-2 focus:ring-wukirsari-primary/20 transition-all">
                         @endfor
                     </div>
                 </div>

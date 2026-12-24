@@ -22,19 +22,19 @@
                 <!-- 1. Pencarian Kode Booking / Nama / Kontak -->
                 <div>
                     <label for="booking_search" class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Cari Booking / Nama</label>
-                    <input type="text" id="booking_search" name="search" value="{{ $search ?? '' }}" placeholder="Contoh: JKR-1025 / Budi" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary placeholder-merapiText-muted focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
+                    <input type="text" id="booking_search" name="search" value="{{ $search ?? '' }}" placeholder="Contoh: JKR-1025 / Budi" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary placeholder-merapiText-muted focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
                 </div>
 
                 <!-- 2. Filter Tanggal Booking -->
                 <div>
                     <label class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Tanggal Trip</label>
-                    <input type="date" name="trip_date" aria-label="Filter Tanggal Trip" value="{{ $tripDate ?? '' }}" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
+                    <input type="date" name="trip_date" aria-label="Filter Tanggal Trip" value="{{ $tripDate ?? '' }}" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
                 </div>
 
                 <!-- 3. Filter Paket Wisata -->
                 <div>
                     <label class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Paket Wisata</label>
-                    <select name="package_id" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
+                    <select name="package_id" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
                         <option value="">Semua Paket</option>
                         @foreach($packages as $p)
                         <option value="{{ $p->id }}" {{ (isset($packageId) && (string)$packageId === (string)$p->id) ? 'selected' : '' }}>{{ $p->name }}</option>
@@ -45,7 +45,7 @@
                 <!-- 4. Filter Status Pembayaran -->
                 <div>
                     <label class="block text-xs font-bold text-merapiText-secondary uppercase tracking-wider mb-1">Status Pembayaran</label>
-                    <select name="status" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
+                    <select name="status" class="w-full min-h-11 sm:min-h-[38px] sm:h-[38px] px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs">
                         <option value="">Semua Status</option>
                         <option value="WAITING_CONFIRMATION" {{ (isset($status) && $status === 'WAITING_CONFIRMATION') ? 'selected' : '' }}>Menunggu Verifikasi Bukti</option>
                         <option value="PENDING" {{ (isset($status) && $status === 'PENDING') ? 'selected' : '' }}>Menunggu Bayar</option>
@@ -125,7 +125,7 @@
                     @endphp
                     <div class="p-4 space-y-2.5">
                         <div class="flex items-start justify-between gap-2">
-                            <button type="button" data-booking="{{ json_encode($detailDataM) }}" onclick="openBookingDetailModal(this)" class="min-h-10 sm:min-h-0 inline-flex items-center font-display tabular-nums tracking-wide font-bold text-sm text-merapiText-primary hover:text-emerald-700 text-left whitespace-nowrap cursor-pointer">
+                            <button type="button" data-booking="{{ json_encode($detailDataM) }}" onclick="openBookingDetailModal(this)" class="min-h-11 sm:min-h-0 inline-flex items-center font-display tabular-nums tracking-wide font-bold text-sm text-merapiText-primary hover:text-emerald-700 text-left whitespace-nowrap cursor-pointer">
                                 {{ $b->booking_code }}
                             </button>
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 {{ $bStatCls }}">{{ $bStatText }}</span>
@@ -283,7 +283,7 @@
                             @endphp
                             <tr class="hover:bg-wukirsari-cream/70 transition-colors">
                                 <td class="py-3 px-2.5 whitespace-nowrap">
-                                    <button type="button" data-booking="{{ json_encode($detailData) }}" onclick="openBookingDetailModal(this)" class="min-h-10 sm:min-h-0 font-display tabular-nums tracking-wide font-bold text-merapiText-primary hover:text-emerald-700 hover:underline inline-flex items-center cursor-pointer text-left" title="Lihat detail booking {{ $b->booking_code }}" aria-label="Lihat detail booking {{ $b->booking_code }}">
+                                    <button type="button" data-booking="{{ json_encode($detailData) }}" onclick="openBookingDetailModal(this)" class="min-h-11 sm:min-h-0 font-display tabular-nums tracking-wide font-bold text-merapiText-primary hover:text-emerald-700 hover:underline inline-flex items-center cursor-pointer text-left" title="Lihat detail booking {{ $b->booking_code }}" aria-label="Lihat detail booking {{ $b->booking_code }}">
                                         <span>{{ $b->booking_code }}</span>
                                     </button>
                                 </td>
@@ -481,8 +481,8 @@
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="text-xs text-merapiText-muted font-medium">Reservasi</span>
                                 <span id="detail_booking_code" class="font-display tabular-nums tracking-wide font-bold text-merapiText-primary text-base"></span>
-                                <button type="button" onclick="copyDetailText('detail_booking_code', this)" class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 hover:bg-wukirsari-sage transition cursor-pointer" title="Salin Kode" aria-label="Salin kode booking">
-                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                <button type="button" onclick="copyDetailText('detail_booking_code', this)" class="btn-icon rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 hover:bg-wukirsari-sage transition cursor-pointer" title="Salin Kode" aria-label="Salin kode booking">
+                                    <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                 </button>
                                 <span id="detail_status_badge"></span>
                             </div>
@@ -507,8 +507,8 @@
                                     </div>
                                     <div class="flex items-center gap-2">
                                         <span id="detail_customer_phone" class="font-display tabular-nums tracking-wide text-xs font-semibold text-merapiText-primary bg-white px-2.5 py-1 rounded-lg border border-wukirsari-border tabular-nums"></span>
-                                        <button type="button" onclick="copyDetailText('detail_customer_phone', this)" class="w-10 h-10 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 hover:bg-wukirsari-sage text-xs transition cursor-pointer" title="Salin HP" aria-label="Salin nomor WhatsApp">
-                                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                        <button type="button" onclick="copyDetailText('detail_customer_phone', this)" class="btn-icon rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 hover:bg-wukirsari-sage text-xs transition cursor-pointer" title="Salin HP" aria-label="Salin nomor WhatsApp">
+                                            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                         </button>
                                         <a id="btnQuickWa" href="#" target="_blank" class="btn-sm inline-flex items-center justify-center gap-1.5 min-w-10 sm:min-w-0 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white transition">
                                             <span>WhatsApp</span>
@@ -576,7 +576,7 @@
                             <div id="detail_basecamp_container" class="hidden p-3.5 bg-wukirsari-cream rounded-xl border border-wukirsari-border text-xs space-y-1">
                                 <div class="flex items-center justify-between">
                                     <span class="font-bold text-merapiText-primary">Datang Sendiri ke Basecamp Paguyuban</span>
-                                    <a href="https://maps.google.com/?q=Basecamp+Jeep+Wukirsari+Adventure+Cangkringan+Sleman" target="_blank" rel="noopener noreferrer" class="min-h-10 sm:min-h-0 inline-flex items-center font-semibold text-emerald-700 hover:text-emerald-900 text-xs hover:underline">
+                                    <a href="https://maps.google.com/?q=Basecamp+Jeep+Wukirsari+Adventure+Cangkringan+Sleman" target="_blank" rel="noopener noreferrer" class="min-h-11 sm:min-h-0 inline-flex items-center font-semibold text-emerald-700 hover:text-emerald-900 text-xs hover:underline">
                                         <span class="inline-flex items-center gap-1">Buka Rute Basecamp <x-icon name="arrow-right" class="w-3 h-3 shrink-0" /></span>
                                     </a>
                                 </div>
@@ -633,7 +633,7 @@
                                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
                                 <span>Hubungi WhatsApp</span>
                             </a>
-                            <button type="button" id="btnDetailReschedule" onclick="openRescheduleFromDetail()" class="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-medium text-xs transition cursor-pointer">
+                            <button type="button" id="btnDetailReschedule" onclick="openRescheduleFromDetail()" class="min-h-11 sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-medium text-xs transition cursor-pointer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                 <span>Ubah Jadwal</span>
                             </button>
@@ -691,7 +691,7 @@
                                 <label class="block font-bold text-merapiText-primary mb-1.5 text-xs">
                                     Pilih Driver Paguyuban <span class="text-emerald-700 font-semibold">(Bisa pilih manual jika ada request)</span>:
                                 </label>
-                                <select name="driver_id" id="assign_driver_select" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-500 font-semibold cursor-pointer">
+                                <select name="driver_id" id="assign_driver_select" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:ring-2 focus:ring-emerald-500 font-semibold cursor-pointer">
                                     <option value="random">Auto-Alokasi Paguyuban (Acak / Giliran Driver)</option>
                                     @foreach($drivers as $d)
                                     <option value="{{ $d->id }}">{{ $d->full_name }} (HP: {{ $d->phone_number }})</option>
@@ -773,7 +773,7 @@
                                 <label class="block font-bold text-merapiText-primary mb-1.5 text-xs">
                                     Pilih Tanggal Baru
                                 </label>
-                                <input type="date" name="trip_date" id="reschedule_date_input" required min="{{ date('Y-m-d') }}" onchange="onRescheduleDateChange(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-600 font-semibold cursor-pointer shadow-2xs">
+                                <input type="date" name="trip_date" id="reschedule_date_input" required min="{{ date('Y-m-d') }}" onchange="onRescheduleDateChange(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:ring-2 focus:ring-emerald-600 font-semibold cursor-pointer shadow-2xs">
                             </div>
 
                             <!-- Pilih Sesi Jam Baru -->
@@ -784,7 +784,7 @@
                                     </label>
                                     <span id="reschedule_slot_loading" class="text-xs text-emerald-700 font-semibold hidden">Memeriksa kuota sesi...</span>
                                 </div>
-                                <select name="slot_id" id="reschedule_slot_select" required onchange="onRescheduleSlotChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-600 font-medium cursor-pointer shadow-2xs">
+                                <select name="slot_id" id="reschedule_slot_select" required onchange="onRescheduleSlotChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:ring-2 focus:ring-emerald-600 font-medium cursor-pointer shadow-2xs">
                                     @foreach($slots as $s)
                                     @php
                                         $sTime = substr((string)$s->start_time, 0, 5);
@@ -821,14 +821,14 @@
                                 <label class="block font-bold text-merapiText-primary mb-1.5 text-xs">
                                     Alasan Perubahan Jadwal
                                 </label>
-                                <select name="reason" id="reschedule_reason_select" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-600 font-medium cursor-pointer mb-2 shadow-2xs">
+                                <select name="reason" id="reschedule_reason_select" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:ring-2 focus:ring-emerald-600 font-medium cursor-pointer mb-2 shadow-2xs">
                                     <option value="Permintaan Reschedule dari Wisatawan">Permintaan Reschedule dari Wisatawan</option>
                                     <option value="Bentrok Jadwal / Overbooking Sesi">Bentrok Jadwal / Overbooking Sesi</option>
                                     <option value="Kondisi Cuaca / Jalur Wisata Ditutup Sementara">Kondisi Cuaca / Jalur Wisata Ditutup Sementara</option>
                                     <option value="Penyesuaian Operasional Armada Loket">Penyesuaian Operasional Armada Loket</option>
                                     <option value="Lainnya">Alasan Lainnya</option>
                                 </select>
-                                <input type="text" name="admin_note" id="reschedule_admin_note" aria-label="Catatan tambahan penjadwalan ulang" placeholder="Catatan tambahan (opsional, misal: 'Pindah atas permintaan tamu via WA')" class="w-full px-3.5 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-emerald-600 shadow-2xs">
+                                <input type="text" name="admin_note" id="reschedule_admin_note" aria-label="Catatan tambahan penjadwalan ulang" placeholder="Catatan tambahan (opsional, misal: 'Pindah atas permintaan tamu via WA')" class="w-full px-3.5 py-2 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:ring-2 focus:ring-emerald-600 shadow-2xs">
                             </div>
                         </div>
 
