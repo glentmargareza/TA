@@ -429,9 +429,6 @@ class BookingController extends Controller
             'allowed_booking_codes' => $allowed,
         ]);
 
-        // Kirim ringkasan pesanan ke email pemesan (aman untuk guest jika browser ditutup)
-        \App\Services\BookingEmailService::sendTicket($booking);
-
         return redirect()->route('booking.payment', $booking->booking_code);
     }
 

@@ -12,7 +12,18 @@
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:500px; background-color:#FFFFFF; border:1px solid #E2EAE3; border-radius:20px; overflow:hidden;">
                     <tr>
                         <td style="background-color:#1E3F20; padding:24px 28px; text-align:center;">
-                            <div style="display:inline-block; width:44px; height:44px; line-height:44px; border-radius:10px; background-color:#E8EFE9; color:#1E3F20; font-weight:800; font-size:15px; letter-spacing:1px; margin-bottom:10px;">JW</div>
+                            @php
+                                $logoPath = public_path('img/logo-email.png');
+                                if (!file_exists($logoPath)) {
+                                    $logoPath = base_path('backup-images/img/logo.png');
+                                }
+                                $logoSrc = (isset($message) && file_exists($logoPath))
+                                    ? $message->embed($logoPath)
+                                    : asset('img/logo-email.png');
+                            @endphp
+                            <div style="display:inline-block; background-color:#FFFFFF; border-radius:12px; padding:6px 8px; margin-bottom:10px;">
+                                <img src="{{ $logoSrc }}" alt="Logo Jeep Wukirsari" width="48" style="display:block; width:48px; height:auto; border:0;">
+                            </div>
                             <h1 style="margin:0; font-size:20px; font-weight:800; color:#FFFFFF;">Jeep Wukirsari Adventure</h1>
                             <p style="margin:6px 0 0 0; font-size:12px; color:#E8EFE9;">{{ $isPaid ? 'E-Tiket Wisata Resmi' : 'Ringkasan Pemesanan' }}</p>
                         </td>

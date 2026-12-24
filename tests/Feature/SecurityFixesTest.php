@@ -151,6 +151,8 @@ class SecurityFixesTest extends TestCase
         $this->post(route('booking.store'), $payload)->assertRedirect();
 
         $this->assertEquals(1, Booking::where('customer_phone', '081234560001')->count());
+        $created = Booking::where('customer_phone', '081234560001')->firstOrFail();
+        $this->assertFalse(\Illuminate\Support\Facades\Cache::has("ticket_mail_sent:{$created->id}:PENDING"));
     }
 
     public function test_expense_receipt_route_requires_admin(): void
@@ -299,6 +301,7 @@ class SecurityFixesTest extends TestCase
         $this->withSession(['allowed_booking_codes' => [$validCash->booking_code]])
             ->post(route('booking.confirm_cash', $validCash->booking_code))
             ->assertRedirect(route('booking.payment', $validCash->booking_code));
+        $this->assertTrue(\Illuminate\Support\Facades\Cache::has("ticket_mail_sent:{$validCash->id}:CASH_PENDING"));
 
         $this->flushSession();
         $this->get(route('booking.payment', ['code' => $validCash->booking_code, 'token' => $validCash->qr_token]))

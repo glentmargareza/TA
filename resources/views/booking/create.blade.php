@@ -251,9 +251,9 @@
                         @else
                             <span class="block text-xs text-merapiText-secondary leading-relaxed">
                                 @guest
-                                    <strong>Wajib diisi untuk tamu (guest):</strong> E-Tiket resmi dan link akses pesanan akan dikirim ke email ini (cek juga folder Spam/Promosi) agar tidak hilang meskipun browser ditutup atau Anda berganti perangkat.
+                                    <strong>Wajib diisi untuk tamu (guest):</strong> E-Tiket resmi akan dikirim ke email ini setelah pembayaran (cek juga folder Spam/Promosi).
                                 @else
-                                    E-Tiket resmi juga akan dikirim ke email ini sebagai cadangan (cek juga folder Spam/Promosi).
+                                    E-Tiket resmi akan dikirim ke email ini setelah pembayaran (cek juga folder Spam/Promosi).
                                 @endguest
                             </span>
                         @enderror
@@ -319,8 +319,6 @@
                             </button>
                         </div>
                     </div>
-
-                    <p id="cashRuleNotice" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed"></p>
 
                     <!-- Tombol Lanjutkan -->
                     <button id="submit" type="button" class="btn-lg w-full rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]">
@@ -1073,24 +1071,6 @@ function update(){
       rowNominal.classList.remove('hidden');
     } else {
       rowNominal.classList.add('hidden');
-    }
-  }
-
-  const cashRule = $('#cashRuleNotice');
-  if (cashRule) {
-    const todayWib = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
-    todayWib.setHours(0, 0, 0, 0);
-    const maxCash = new Date(todayWib);
-    maxCash.setDate(maxCash.getDate() + 1);
-    const picked = dateEl.value ? new Date(dateEl.value + 'T00:00:00') : null;
-    if (state.qty > 1) {
-      cashRule.textContent = 'Pemesanan lebih dari 1 Jeep tidak dapat menggunakan pembayaran tunai (Cash). Silakan pilih DP 30% atau Lunas 100% via BRI VA / DANA.';
-      cashRule.classList.remove('hidden');
-    } else if (picked && picked > maxCash) {
-      cashRule.textContent = 'Pembayaran tunai di loket hanya tersedia untuk jadwal hari H dan H-1. Untuk tanggal ini, silakan bayar online via BRI VA / DANA.';
-      cashRule.classList.remove('hidden');
-    } else {
-      cashRule.classList.add('hidden');
     }
   }
 
