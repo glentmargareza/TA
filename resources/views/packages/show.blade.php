@@ -180,11 +180,11 @@
                 <div class="pt-2">
                     
                     <!-- Tab Headers -->
-                    <div role="tablist" aria-label="Detail paket" class="flex items-center gap-2 border-b border-wukirsari-border pb-3 overflow-x-auto whitespace-nowrap" id="tab-nav">
-                        <button type="button" role="tab" aria-selected="true" onclick="switchTab('itinerary', this)" class="tab-btn min-h-[40px] sm:min-h-0 px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-wukirsari-primary text-white transition-all shadow-xs tabular-nums">
+                    <div role="tablist" aria-label="Detail paket" data-scroll="tabs" class="flex items-center gap-2 border-b border-wukirsari-border pb-3 overflow-x-auto no-scrollbar whitespace-nowrap" id="tab-nav">
+                        <button type="button" role="tab" id="pkg-tab-itinerary" aria-selected="true" tabindex="0" onclick="switchTab('itinerary', this)" class="tab-btn min-h-[44px] sm:min-h-[38px] px-5 rounded-xl text-xs sm:text-sm font-semibold bg-wukirsari-primary text-white transition-all shadow-xs tabular-nums">
                             Itinerary ({{ count($package->routes_array) }} Destinasi)
                         </button>
-                        <button type="button" role="tab" aria-selected="false" onclick="switchTab('ketentuan', this)" class="tab-btn min-h-[40px] sm:min-h-0 px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-merapiText-secondary hover:text-wukirsari-primary hover:bg-wukirsari-sage/50 transition-all">
+                        <button type="button" role="tab" id="pkg-tab-ketentuan" aria-selected="false" tabindex="-1" onclick="switchTab('ketentuan', this)" class="tab-btn min-h-[44px] sm:min-h-[38px] px-5 rounded-xl text-xs sm:text-sm font-semibold text-merapiText-secondary hover:text-wukirsari-primary hover:bg-wukirsari-sage/50 transition-all">
                             Ketentuan
                         </button>
                     </div>
@@ -1029,17 +1029,22 @@
     }
 
     function switchTab(tabName, buttonEl) {
-        // Update tab buttons
         const tabButtons = document.querySelectorAll('.tab-btn');
         tabButtons.forEach(btn => {
             btn.classList.remove('bg-wukirsari-primary', 'text-white', 'shadow-xs');
             btn.classList.add('text-merapiText-secondary');
+            btn.setAttribute('aria-selected', 'false');
+            btn.setAttribute('tabindex', '-1');
         });
 
-        buttonEl.classList.remove('text-merapiText-secondary');
-        buttonEl.classList.add('bg-wukirsari-primary', 'text-white', 'shadow-xs');
+        const activeBtn = buttonEl || document.getElementById('pkg-tab-' + tabName);
+        if (activeBtn) {
+            activeBtn.classList.remove('text-merapiText-secondary');
+            activeBtn.classList.add('bg-wukirsari-primary', 'text-white', 'shadow-xs');
+            activeBtn.setAttribute('aria-selected', 'true');
+            activeBtn.setAttribute('tabindex', '0');
+        }
 
-        // Update tab panes
         const panes = document.querySelectorAll('.tab-pane');
         panes.forEach(p => p.classList.add('hidden'));
 
@@ -1047,6 +1052,19 @@
         if (targetPane) {
             targetPane.classList.remove('hidden');
         }
+
+        if (window.history.replaceState && (tabName === 'itinerary' || tabName === 'ketentuan') && window.location.hash !== '#' + tabName) {
+            window.history.replaceState(null, null, '#' + tabName);
+        }
     }
+
+    function syncPkgTabFromHash() {
+        const hash = window.location.hash.replace('#', '');
+        if (hash === 'itinerary' || hash === 'ketentuan') {
+            switchTab(hash);
+        }
+    }
+    document.addEventListener('DOMContentLoaded', syncPkgTabFromHash);
+    window.addEventListener('hashchange', syncPkgTabFromHash);
 </script>
 @endsection

@@ -27,7 +27,7 @@
                 
                 <label class="relative cursor-pointer shrink-0">
                     <input type="radio" name="rating" value="" class="sr-only peer" {{ empty($rating) ? 'checked' : '' }}>
-                    <span class="px-3 py-1.5 rounded-xl text-xs font-semibold inline-block transition-all bg-wukirsari-sage text-merapiText-secondary hover:bg-slate-200 peer-checked:bg-wukirsari-primary peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold">
+                    <span class="min-h-[44px] sm:min-h-[36px] px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center transition-all bg-wukirsari-sage text-merapiText-secondary hover:bg-slate-200 peer-checked:bg-wukirsari-primary peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold">
                         Semua
                     </span>
                 </label>
@@ -35,7 +35,7 @@
                 @for($s = 5; $s >= 1; $s--)
                 <label class="relative cursor-pointer shrink-0">
                     <input type="radio" name="rating" value="{{ $s }}" class="sr-only peer" {{ (string)$rating === (string)$s ? 'checked' : '' }}>
-                    <span class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold leading-none transition-all bg-wukirsari-sage text-merapiText-secondary hover:bg-slate-200 peer-checked:bg-emerald-700 peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold tabular-nums">
+                    <span class="min-h-[44px] sm:min-h-[36px] inline-flex items-center justify-center gap-1 px-3 rounded-xl text-xs font-semibold leading-none transition-all bg-wukirsari-sage text-merapiText-secondary hover:bg-slate-200 peer-checked:bg-wukirsari-primary peer-checked:text-white peer-checked:shadow-xs peer-checked:font-bold tabular-nums">
                         <x-icon name="star" class="w-3.5 h-3.5 text-amber-700 peer-checked:text-amber-300 shrink-0 -translate-y-[0.5px]" />
                         <span>{{ $s }}</span>
                     </span>

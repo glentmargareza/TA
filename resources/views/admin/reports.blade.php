@@ -66,20 +66,22 @@
 
     <main class="p-4 sm:p-8 space-y-5 sm:space-y-6 flex-1 overflow-y-auto">
 
-            <!-- TAB SWITCHER NAVIGATION (NO PRINT) -->
-            <div id="tab-navigation" class="flex items-center gap-2 border-b border-wukirsari-border pb-2 no-print">
+            <!-- TAB SWITCHER NAVIGATION (NO PRINT, TANPA RELOAD) -->
+            <div id="tab-navigation" role="tablist" aria-label="Jenis laporan" data-scroll="tabs" class="bg-white p-1.5 rounded-2xl border border-wukirsari-border shadow-2xs inline-flex max-w-full items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth no-print">
                 <a href="{{ route('admin.reports', array_merge(request()->query(), ['tab' => 'penjualan'])) }}"
                     role="tab" aria-selected="{{ $activeTab !== 'laba_rugi' ? 'true' : 'false' }}"
-                    class="btn-sm inline-flex items-center gap-2 px-4 rounded-xl border transition-all {{ $activeTab !== 'laba_rugi' ? 'bg-emerald-700 text-white border-transparent shadow-xs' : 'bg-white text-merapiText-secondary hover:bg-wukirsari-sage border-wukirsari-border shadow-2xs' }}">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    @if($activeTab !== 'laba_rugi') data-active-tab="true" aria-current="page" @endif
+                    class="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-2 px-3.5 sm:px-4 rounded-xl text-xs whitespace-nowrap shrink-0 transition-all {{ $activeTab !== 'laba_rugi' ? 'bg-wukirsari-primary text-white font-bold shadow-xs' : 'text-merapiText-secondary hover:text-merapiText-primary hover:bg-wukirsari-sage font-semibold' }}">
+                    <svg aria-hidden="true" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                     <span>Rekapitulasi Penjualan & Kas</span>
                 </a>
                 <a href="{{ route('admin.reports', array_merge(request()->query(), ['tab' => 'laba_rugi'])) }}"
                     role="tab" aria-selected="{{ $activeTab === 'laba_rugi' ? 'true' : 'false' }}"
-                    class="btn-sm inline-flex items-center gap-2 px-4 rounded-xl border transition-all {{ $activeTab === 'laba_rugi' ? 'bg-emerald-700 text-white border-transparent shadow-xs' : 'bg-white text-merapiText-secondary hover:bg-wukirsari-sage border-wukirsari-border shadow-2xs' }}">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    @if($activeTab === 'laba_rugi') data-active-tab="true" aria-current="page" @endif
+                    class="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-2 px-3.5 sm:px-4 rounded-xl text-xs whitespace-nowrap shrink-0 transition-all {{ $activeTab === 'laba_rugi' ? 'bg-wukirsari-primary text-white font-bold shadow-xs' : 'text-merapiText-secondary hover:text-merapiText-primary hover:bg-wukirsari-sage font-semibold' }}">
+                    <svg aria-hidden="true" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                     </svg>
                     <span>Laporan Laba Rugi (P&L)</span>
@@ -117,21 +119,21 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-wukirsari-border">
                         <div class="flex items-center gap-2 flex-wrap">
                             <span class="text-xs font-bold text-merapiText-primary">Pilihan Periode:</span>
-                            <div class="inline-flex p-1 bg-wukirsari-sage rounded-xl gap-1">
-                                <button type="button" onclick="setPeriodMode('daily')" id="btn-period-daily"
-                                    class="px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer {{ $period === 'daily' ? 'bg-emerald-700 text-white font-bold shadow-xs' : 'text-merapiText-secondary hover:text-merapiText-primary font-semibold' }}">
+                            <div role="tablist" aria-label="Pilihan periode" class="inline-flex flex-wrap p-1 bg-wukirsari-sage rounded-xl gap-1">
+                                <button type="button" role="tab" aria-selected="{{ $period === 'daily' ? 'true' : 'false' }}" onclick="setPeriodMode('daily')" id="btn-period-daily"
+                                    class="min-h-[44px] sm:min-h-[36px] px-3 rounded-lg text-xs transition-all cursor-pointer {{ $period === 'daily' ? 'bg-wukirsari-primary text-white font-bold shadow-xs' : 'text-merapiText-secondary hover:text-merapiText-primary font-semibold' }}">
                                     Harian
                                 </button>
-                                <button type="button" onclick="setPeriodMode('monthly')" id="btn-period-monthly"
-                                    class="px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer {{ $period === 'monthly' ? 'bg-emerald-700 text-white font-bold shadow-xs' : 'text-merapiText-secondary hover:text-merapiText-primary font-semibold' }}">
+                                <button type="button" role="tab" aria-selected="{{ $period === 'monthly' ? 'true' : 'false' }}" onclick="setPeriodMode('monthly')" id="btn-period-monthly"
+                                    class="min-h-[44px] sm:min-h-[36px] px-3 rounded-lg text-xs transition-all cursor-pointer {{ $period === 'monthly' ? 'bg-wukirsari-primary text-white font-bold shadow-xs' : 'text-merapiText-secondary hover:text-merapiText-primary font-semibold' }}">
                                     Bulanan
                                 </button>
-                                <button type="button" onclick="setPeriodMode('yearly')" id="btn-period-yearly"
-                                    class="px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer {{ $period === 'yearly' ? 'bg-emerald-700 text-white font-bold shadow-xs' : 'text-merapiText-secondary hover:text-merapiText-primary font-semibold' }}">
+                                <button type="button" role="tab" aria-selected="{{ $period === 'yearly' ? 'true' : 'false' }}" onclick="setPeriodMode('yearly')" id="btn-period-yearly"
+                                    class="min-h-[44px] sm:min-h-[36px] px-3 rounded-lg text-xs transition-all cursor-pointer {{ $period === 'yearly' ? 'bg-wukirsari-primary text-white font-bold shadow-xs' : 'text-merapiText-secondary hover:text-merapiText-primary font-semibold' }}">
                                     Tahunan
                                 </button>
-                                <button type="button" onclick="setPeriodMode('custom')" id="btn-period-custom"
-                                    class="px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer {{ $period === 'custom' ? 'bg-emerald-700 text-white font-bold shadow-xs' : 'text-merapiText-secondary hover:text-merapiText-primary font-semibold' }}">
+                                <button type="button" role="tab" aria-selected="{{ $period === 'custom' ? 'true' : 'false' }}" onclick="setPeriodMode('custom')" id="btn-period-custom"
+                                    class="min-h-[44px] sm:min-h-[36px] px-3 rounded-lg text-xs transition-all cursor-pointer {{ $period === 'custom' ? 'bg-wukirsari-primary text-white font-bold shadow-xs' : 'text-merapiText-secondary hover:text-merapiText-primary font-semibold' }}">
                                     Rentang Tanggal
                                 </button>
                             </div>
@@ -1125,16 +1127,20 @@
     @if($activeTab === 'laba_rugi')
     <!-- Data JSON Chart -->
     <script type="application/json" id="pnlChartData">{!! json_encode(['labels' => $chartLabels, 'revenue' => $chartRevenueData, 'expense' => $chartExpenseData, 'netProfit' => $chartNetProfitData]) !!}</script>
+    @endif
     <script>
         let pnlChart = null;
         let currentChartType = 'bar';
 
         function initPnlChart() {
             const raw = document.getElementById('pnlChartData');
-            if (!raw) return;
-            const data = JSON.parse(raw.textContent);
             const canvas = document.getElementById('chartPnlCanvas');
-            if (!canvas) return;
+            if (!raw || !canvas) return;
+            if (typeof Chart === 'undefined') {
+                setTimeout(initPnlChart, 50);
+                return;
+            }
+            const data = JSON.parse(raw.textContent);
 
             if (pnlChart) {
                 pnlChart.destroy();
@@ -1288,10 +1294,16 @@
                 const btn = document.getElementById('btn-period-' + p);
                 const sec = document.getElementById('period-sec-' + p);
                 if (p === mode) {
-                    if (btn) btn.className = 'px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer bg-emerald-700 text-white font-bold shadow-xs';
+                    if (btn) {
+                        btn.className = 'min-h-[44px] sm:min-h-[36px] px-3 rounded-lg text-xs transition-all cursor-pointer bg-wukirsari-primary text-white font-bold shadow-xs';
+                        btn.setAttribute('aria-selected', 'true');
+                    }
                     if (sec) sec.classList.remove('hidden');
                 } else {
-                    if (btn) btn.className = 'px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer text-merapiText-secondary hover:text-merapiText-primary font-semibold';
+                    if (btn) {
+                        btn.className = 'min-h-[44px] sm:min-h-[36px] px-3 rounded-lg text-xs transition-all cursor-pointer text-merapiText-secondary hover:text-merapiText-primary font-semibold';
+                        btn.setAttribute('aria-selected', 'false');
+                    }
                     if (sec) sec.classList.add('hidden');
                 }
             });
@@ -1301,5 +1313,87 @@
             initPnlChart();
         });
     </script>
-    @endif
+
+    <script>
+        (function () {
+            if (window.__reportsAjaxBound) return;
+            window.__reportsAjaxBound = true;
+            let activeReq = null;
+
+            async function swapReportContent(url, pushHistory) {
+                const main = document.querySelector('#main-content main');
+                const contentRoot = document.getElementById('main-content');
+                if (!main || !contentRoot) {
+                    window.location.href = url;
+                    return;
+                }
+                if (activeReq) activeReq.abort();
+                activeReq = new AbortController();
+                main.classList.add('opacity-60', 'pointer-events-none', 'transition-opacity');
+
+                try {
+                    const res = await fetch(url, {
+                        signal: activeReq.signal,
+                        headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'text/html' }
+                    });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const html = await res.text();
+                    const doc = new DOMParser().parseFromString(html, 'text/html');
+                    const nextRoot = doc.getElementById('main-content');
+                    if (!nextRoot) {
+                        window.location.href = url;
+                        return;
+                    }
+                    if (doc.title) document.title = doc.title;
+                    contentRoot.innerHTML = nextRoot.innerHTML;
+
+                    const nextChartData = doc.getElementById('pnlChartData');
+                    let curChartData = document.getElementById('pnlChartData');
+                    if (nextChartData) {
+                        if (!curChartData) {
+                            curChartData = document.createElement('script');
+                            curChartData.type = 'application/json';
+                            curChartData.id = 'pnlChartData';
+                            document.body.appendChild(curChartData);
+                        }
+                        curChartData.textContent = nextChartData.textContent;
+                    } else if (curChartData) {
+                        curChartData.remove();
+                    }
+
+                    if (typeof pnlChart !== 'undefined' && pnlChart) {
+                        pnlChart.destroy();
+                        pnlChart = null;
+                    }
+                    if (typeof currentChartType !== 'undefined') {
+                        currentChartType = 'bar';
+                    }
+                    if (typeof initPnlChart === 'function' && document.getElementById('chartPnlCanvas')) {
+                        initPnlChart();
+                    }
+                    if (pushHistory) window.history.pushState({ url: url }, '', url);
+                    const activeTab = document.querySelector('#tab-navigation [data-active-tab="true"]');
+                    if (activeTab && typeof activeTab.scrollIntoView === 'function') {
+                        activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                    }
+                } catch (err) {
+                    if (err.name !== 'AbortError') window.location.href = url;
+                }
+            }
+
+            document.addEventListener('click', function (e) {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                const link = e.target.closest('#tab-navigation a[href]');
+                if (!link) return;
+                e.preventDefault();
+                swapReportContent(link.href, true);
+            });
+
+            window.addEventListener('popstate', function () {
+                if (document.getElementById('tab-navigation')) {
+                    swapReportContent(window.location.href, false);
+                }
+            });
+        })();
+    </script>
 </x-admin-layout>

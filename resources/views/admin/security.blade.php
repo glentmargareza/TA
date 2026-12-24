@@ -146,27 +146,27 @@
 
         <!-- NAVIGASI TAB MANAJEMEN KEAMANAN -->
         <div class="relative">
-            <div data-scroll="tabs" class="bg-white p-1 sm:p-1.5 rounded-2xl border border-slate-200/90 shadow-2xs flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth pr-6">
-            <button type="button" onclick="switchSecurityTab('backup')" id="tab-btn-backup"
-                    class="security-tab-btn inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
+            <div role="tablist" aria-label="Kategori keamanan" data-scroll="tabs" class="bg-white p-1.5 rounded-2xl border border-wukirsari-border shadow-2xs flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth pr-6">
+            <button type="button" role="tab" aria-selected="true" onclick="switchSecurityTab('backup')" id="tab-btn-backup"
+                    class="security-tab-btn min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
                 <x-icon name="database" class="w-4 h-4 shrink-0" />
                 <span>Backup Database</span>
             </button>
 
-            <button type="button" onclick="switchSecurityTab('audit')" id="tab-btn-audit"
-                    class="security-tab-btn inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
+            <button type="button" role="tab" aria-selected="false" onclick="switchSecurityTab('audit')" id="tab-btn-audit"
+                    class="security-tab-btn min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
                 <x-icon name="clipboard-check" class="w-4 h-4 shrink-0" />
                 <span>Audit Dependensi</span>
             </button>
 
-            <button type="button" onclick="switchSecurityTab('headers')" id="tab-btn-headers"
-                    class="security-tab-btn inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
+            <button type="button" role="tab" aria-selected="false" onclick="switchSecurityTab('headers')" id="tab-btn-headers"
+                    class="security-tab-btn min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
                 <x-icon name="shield-check" class="w-4 h-4 shrink-0" />
                 <span>Security Headers</span>
             </button>
 
-            <button type="button" onclick="switchSecurityTab('scan')" id="tab-btn-scan"
-                    class="security-tab-btn inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
+            <button type="button" role="tab" aria-selected="false" onclick="switchSecurityTab('scan')" id="tab-btn-scan"
+                    class="security-tab-btn min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
                 <x-icon name="eye" class="w-4 h-4 shrink-0" />
                 <span>Security Scan</span>
             </button>
@@ -976,36 +976,37 @@
             }
 
             document.querySelectorAll('.security-tab-btn').forEach(btn => {
-                btn.classList.remove('bg-emerald-800', 'text-white', 'shadow-xs', 'font-black');
-                btn.classList.add('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100', 'font-semibold');
+                btn.classList.remove('bg-wukirsari-primary', 'text-white', 'shadow-xs', 'font-bold');
+                btn.classList.add('text-merapiText-secondary', 'hover:text-merapiText-primary', 'hover:bg-wukirsari-sage', 'font-semibold');
+                btn.setAttribute('aria-selected', 'false');
+                btn.setAttribute('tabindex', '-1');
             });
 
             const activeBtn = document.getElementById('tab-btn-' + tabName);
             if (activeBtn) {
-                activeBtn.classList.remove('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100', 'font-semibold');
-                activeBtn.classList.add('bg-emerald-800', 'text-white', 'shadow-xs', 'font-black');
+                activeBtn.classList.remove('text-merapiText-secondary', 'hover:text-merapiText-primary', 'hover:bg-wukirsari-sage', 'font-semibold');
+                activeBtn.classList.add('bg-wukirsari-primary', 'text-white', 'shadow-xs', 'font-bold');
+                activeBtn.setAttribute('aria-selected', 'true');
+                activeBtn.setAttribute('tabindex', '0');
+                if (typeof activeBtn.scrollIntoView === 'function') {
+                    activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
             }
 
-            localStorage.setItem('active_security_tab', tabName);
-            if (window.history.replaceState) {
+            if (window.history.replaceState && window.location.hash !== '#' + tabName) {
                 window.history.replaceState(null, null, '#' + tabName);
             }
         }
 
-        document.addEventListener('DOMContentLoaded', function() {
-            let initialTab = 'backup';
+        function syncSecurityTabFromHash() {
             const hash = window.location.hash.replace('#', '');
             const validTabs = ['backup', 'audit', 'headers', 'scan'];
+            switchSecurityTab(validTabs.includes(hash) ? hash : 'backup');
+        }
+        window.addEventListener('hashchange', syncSecurityTabFromHash);
 
-            if (validTabs.includes(hash)) {
-                initialTab = hash;
-            } else {
-                const savedTab = localStorage.getItem('active_security_tab');
-                if (savedTab && validTabs.includes(savedTab)) {
-                    initialTab = savedTab;
-                }
-            }
-            switchSecurityTab(initialTab);
+        document.addEventListener('DOMContentLoaded', function() {
+            syncSecurityTabFromHash();
 
             const createForm = document.getElementById('createBackupForm');
             const createBtn = document.getElementById('btnCreateBackup');

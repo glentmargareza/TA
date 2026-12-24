@@ -79,7 +79,7 @@
                            aria-selected="{{ $isActive ? 'true' : 'false' }}"
                            @if($isActive) data-active-tab="true" aria-current="page" @endif
                            @if($isEmptyTab) aria-disabled="true" @endif
-                           class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 whitespace-nowrap {{ $isActive ? 'bg-white text-merapiText-primary shadow-2xs' : ($isEmptyTab ? 'opacity-65 text-merapiText-primary hover:opacity-90 hover:bg-white/40' : 'text-merapiText-primary hover:text-merapiText-primary hover:bg-white/60') }}">
+                           class="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-2 px-3 rounded-xl text-xs font-semibold transition-all shrink-0 whitespace-nowrap {{ $isActive ? 'bg-white text-merapiText-primary shadow-2xs' : ($isEmptyTab ? 'opacity-65 text-merapiText-primary hover:opacity-90 hover:bg-white/40' : 'text-merapiText-primary hover:text-merapiText-primary hover:bg-white/60') }}">
                             <span>{{ $tab['label'] }}</span>
                             <span class="px-1.5 py-0.5 rounded-full text-xs font-bold tabular-nums leading-none {{ $isActive ? 'bg-wukirsari-primary text-white' : ($isEmptyTab ? 'bg-slate-300/70 text-merapiText-primary' : 'bg-slate-300/80 text-merapiText-primary') }}">
                                 {{ $tab['count'] }}

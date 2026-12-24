@@ -14,40 +14,40 @@
 
             <!-- NAVIGASI TAB UTAMA (SWIPEABLE HORIZONTAL DI MOBILE) -->
             <div class="relative">
-                <div data-scroll="tabs" class="bg-white p-1 sm:p-1.5 rounded-2xl border border-wukirsari-border/90 shadow-2xs flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth pr-6">
+                <div role="tablist" aria-label="Kategori pengaturan" data-scroll="tabs" class="bg-white p-1.5 rounded-2xl border border-wukirsari-border shadow-2xs flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth pr-6">
                 
                 <!-- Tab 1: Akun & Keamanan -->
                 <button type="button" onclick="switchSettingsTab('akun')" id="tab-btn-akun" 
-                        role="tab" class="settings-tab-btn min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                        role="tab" aria-selected="true" class="settings-tab-btn min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
+                    <svg aria-hidden="true" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                     <span>Profil & Keamanan</span>
                 </button>
 
                 <!-- Tab 2: Identitas Usaha -->
                 <button type="button" onclick="switchSettingsTab('usaha')" id="tab-btn-usaha" 
-                        role="tab" class="settings-tab-btn min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        role="tab" aria-selected="false" class="settings-tab-btn min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
+                    <svg aria-hidden="true" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                     <span>Identitas Usaha</span>
                 </button>
 
                 <!-- Tab 3: Tampilan Beranda -->
                 <button type="button" onclick="switchSettingsTab('beranda')" id="tab-btn-beranda" 
-                        role="tab" class="settings-tab-btn min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        role="tab" aria-selected="false" class="settings-tab-btn min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
+                    <svg aria-hidden="true" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     <span>Tampilan Beranda</span>
                 </button>
 
                 <!-- Tab 4: Operasional Trip -->
                 <button type="button" onclick="switchSettingsTab('operasional')" id="tab-btn-operasional" 
-                        role="tab" class="settings-tab-btn min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                        role="tab" aria-selected="false" class="settings-tab-btn min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
+                    <svg aria-hidden="true" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
                     <span>Operasional Trip</span>
                 </button>
 
                 <!-- Tab 5: Pembayaran & Notifikasi -->
                 <button type="button" onclick="switchSettingsTab('pembayaran')" id="tab-btn-pembayaran" 
-                        role="tab" class="settings-tab-btn min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                        role="tab" aria-selected="false" class="settings-tab-btn min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
+                    <svg aria-hidden="true" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
                     <span>Pembayaran & Notifikasi</span>
                 </button>
                 </div>
@@ -755,41 +755,39 @@
                 target.classList.remove('hidden');
             }
 
-            // Update Tab Buttons Style
+            // Update Tab Buttons Style & ARIA
             document.querySelectorAll('.settings-tab-btn').forEach(btn => {
-                btn.classList.remove('bg-emerald-800', 'text-white', 'shadow-xs', 'font-black');
+                btn.classList.remove('bg-wukirsari-primary', 'text-white', 'shadow-xs', 'font-bold');
                 btn.classList.add('text-merapiText-secondary', 'hover:text-merapiText-primary', 'hover:bg-wukirsari-sage', 'font-semibold');
+                btn.setAttribute('aria-selected', 'false');
+                btn.setAttribute('tabindex', '-1');
             });
 
             const activeBtn = document.getElementById('tab-btn-' + tabName);
             if (activeBtn) {
                 activeBtn.classList.remove('text-merapiText-secondary', 'hover:text-merapiText-primary', 'hover:bg-wukirsari-sage', 'font-semibold');
-                activeBtn.classList.add('bg-emerald-800', 'text-white', 'shadow-xs', 'font-black');
+                activeBtn.classList.add('bg-wukirsari-primary', 'text-white', 'shadow-xs', 'font-bold');
+                activeBtn.setAttribute('aria-selected', 'true');
+                activeBtn.setAttribute('tabindex', '0');
+                if (typeof activeBtn.scrollIntoView === 'function') {
+                    activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
             }
 
-            // Save to localStorage & URL hash
-            localStorage.setItem('active_settings_tab', tabName);
-            if (window.history.replaceState) {
+            // Sync URL hash without reload
+            if (window.history.replaceState && window.location.hash !== '#' + tabName) {
                 window.history.replaceState(null, null, '#' + tabName);
             }
         }
 
-        // On Page Load: Restore Active Tab
-        document.addEventListener('DOMContentLoaded', function() {
-            let initialTab = 'akun';
+        // On Page Load & Hash Change: Restore Active Tab from URL hash
+        function syncSettingsTabFromHash() {
             const hash = window.location.hash.replace('#', '');
             const validTabs = ['akun', 'usaha', 'beranda', 'operasional', 'pembayaran'];
-
-            if (validTabs.includes(hash)) {
-                initialTab = hash;
-            } else {
-                const savedTab = localStorage.getItem('active_settings_tab');
-                if (savedTab && validTabs.includes(savedTab)) {
-                    initialTab = savedTab;
-                }
-            }
-            switchSettingsTab(initialTab);
-        });
+            switchSettingsTab(validTabs.includes(hash) ? hash : 'akun');
+        }
+        document.addEventListener('DOMContentLoaded', syncSettingsTabFromHash);
+        window.addEventListener('hashchange', syncSettingsTabFromHash);
 
         // Live Preview Functions for Hero Background (Slide 01)
         const defaultHeroBgSrc = "{{ !empty($basecamp['hero_background']) ? (str_starts_with($basecamp['hero_background'], 'http') ? $basecamp['hero_background'] : asset($basecamp['hero_background'])) : asset('img/beranda.webp') }}";

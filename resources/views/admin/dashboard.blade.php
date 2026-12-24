@@ -179,11 +179,11 @@
                                     </select>
 
                                     <!-- Chart Type Toggle (Area vs Bar) -->
-                                    <div class="inline-flex p-0.5 rounded-xl bg-wukirsari-sage border border-wukirsari-border/70 text-xs shrink-0">
-                                        <button type="button" role="tab" aria-label="Grafik garis" onclick="setChartType('line')" id="btnTypeLine" class="btn-icon rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center" title="Tampilan Garis Area">
+                                    <div role="tablist" aria-label="Tipe grafik tren" class="inline-flex p-0.5 rounded-xl bg-wukirsari-sage border border-wukirsari-border/70 text-xs shrink-0">
+                                        <button type="button" role="tab" aria-selected="true" aria-label="Grafik garis" onclick="setChartType('line')" id="btnTypeLine" class="btn-icon rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center" title="Tampilan Garis Area">
                                             <svg aria-hidden="true" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M4 17h16"/></svg>
                                         </button>
-                                        <button type="button" role="tab" aria-label="Grafik batang" onclick="setChartType('bar')" id="btnTypeBar" class="btn-icon rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer inline-flex items-center justify-center" title="Tampilan Grafik Batang">
+                                        <button type="button" role="tab" aria-selected="false" aria-label="Grafik batang" onclick="setChartType('bar')" id="btnTypeBar" class="btn-icon rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer inline-flex items-center justify-center" title="Tampilan Grafik Batang">
                                             <svg aria-hidden="true" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                                         </button>
                                     </div>
@@ -1132,9 +1132,13 @@
                         if (type === 'line') {
                             btnLine.className = "btn-icon rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center";
                             btnBar.className = "btn-icon rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer inline-flex items-center justify-center";
+                            btnLine.setAttribute('aria-selected', 'true');
+                            btnBar.setAttribute('aria-selected', 'false');
                         } else {
                             btnBar.className = "btn-icon rounded-xl bg-white text-emerald-800 shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center";
                             btnLine.className = "btn-icon rounded-xl text-merapiText-secondary hover:text-merapiText-primary transition-all cursor-pointer inline-flex items-center justify-center";
+                            btnBar.setAttribute('aria-selected', 'true');
+                            btnLine.setAttribute('aria-selected', 'false');
                         }
                         buildOmzetChart();
                     };

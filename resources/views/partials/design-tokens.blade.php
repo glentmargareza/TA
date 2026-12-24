@@ -259,5 +259,34 @@
                 }
             }, 0);
         });
+
+        // Global keyboard navigation (ArrowLeft/ArrowRight/Home/End) for all [role="tablist"]
+        document.addEventListener('keydown', function (e) {
+            var keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+            if (keys.indexOf(e.key) === -1) return;
+            var current = e.target.closest ? e.target.closest('[role="tab"]') : null;
+            if (!current) return;
+            var list = current.closest('[role="tablist"]');
+            if (!list) return;
+            var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]:not([disabled])'));
+            var idx = tabs.indexOf(current);
+            if (idx === -1 || tabs.length < 2) return;
+
+            var nextIdx = idx;
+            if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+            else if (e.key === 'Home') nextIdx = 0;
+            else if (e.key === 'End') nextIdx = tabs.length - 1;
+
+            e.preventDefault();
+            var next = tabs[nextIdx];
+            next.focus();
+            if (typeof next.scrollIntoView === 'function') {
+                next.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+            if (next.tagName === 'BUTTON') {
+                next.click();
+            }
+        });
     })();
 </script>
