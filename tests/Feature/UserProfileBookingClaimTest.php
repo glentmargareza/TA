@@ -79,6 +79,7 @@ class UserProfileBookingClaimTest extends TestCase
             'role' => 'user',
             'password' => Hash::make('secret123'),
         ]);
+        $user->forceFill(['email_verified_at' => now()])->save();
 
         // Booking dibuat guest tanpa email, hanya nomor telepon yang sama
         $booking = $this->createTestBooking([
@@ -87,7 +88,10 @@ class UserProfileBookingClaimTest extends TestCase
             'customer_email' => null,
         ]);
 
+        $otpService = app(\App\Services\EmailOtpService::class);
+
         $response = $this->withSession(['pending_booking_code' => $booking->booking_code])
+            ->withCookie($otpService->deviceCookieName($user), $otpService->deviceToken($user))
             ->post(route('login.post'), [
                 'email' => 'rian_login@example.com',
                 'password' => 'secret123',
@@ -107,6 +111,11 @@ class UserProfileBookingClaimTest extends TestCase
 
     public function test_guest_booking_automatically_claimed_on_register()
     {
+        $capturedOtp = null;
+        \Illuminate\Support\Facades\Mail::shouldReceive('send')->once()->andReturnUsing(function ($view, array $data) use (&$capturedOtp) {
+            $capturedOtp = $data['code'] ?? null;
+        });
+
         $booking = $this->createTestBooking([
             'customer_name' => 'Citra Guest',
             'customer_phone' => '087711223344',
@@ -122,7 +131,11 @@ class UserProfileBookingClaimTest extends TestCase
                 'password_confirmation' => 'password123',
             ]);
 
-        $response->assertRedirect();
+        $response->assertRedirect(route('otp.show'));
+        $this->assertGuest();
+
+        $verifyResponse = $this->post(route('otp.verify'), ['otp' => $capturedOtp]);
+        $verifyResponse->assertRedirect(route('home'));
         $this->assertAuthenticated();
 
         $booking->refresh();

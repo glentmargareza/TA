@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Models\Booking;
+use App\Services\EmailOtpService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -35,7 +36,7 @@ class AuthController extends Controller
      * Proses autentikasi login
      */
 
-public function login(Request $request)
+public function login(Request $request, EmailOtpService $otpService)
 {
     $credentials = $request->validate([
         'email'    => 'required|email',
@@ -60,24 +61,40 @@ public function login(Request $request)
     // Ambil pending booking sebelum session diregenerasi
     $pendingBookingCode = $request->session()->get('pending_booking_code');
 
-    if (Auth::attempt($credentials, $remember)) {
-        // Hapus hitungan percobaan jika login berhasil
+    if (Auth::validate($credentials)) {
+        // Hapus hitungan percobaan jika kredensial valid
         RateLimiter::clear($key);
         RateLimiter::clear($emailKey);
 
-        $request->session()->regenerate();
+        /** @var User $user */
+        $user = User::where('email', Str::lower(trim($credentials['email'])))->firstOrFail();
 
-        $user = Auth::user();
+        // Jika email sudah terverifikasi DAN perangkat sudah tepercaya, langsung masuk
+        if ($user->email_verified_at !== null && $otpService->isTrustedDevice($request, $user)) {
+            Auth::login($user, $remember);
+            $request->session()->regenerate();
 
-        if ($user->isAdmin()) {
-            return redirect()->intended(route('admin.dashboard'))
-                ->with('success', "Selamat datang di Panel Admin Loket, {$user->name}!");
+            if ($user->isAdmin()) {
+                return redirect()->intended(route('admin.dashboard'))
+                    ->with('success', "Selamat datang di Panel Admin Loket, {$user->name}!");
+            }
+
+            $this->claimGuestBookingFromSession($user, $pendingBookingCode);
+
+            return redirect()->intended(route('home'))
+                ->with('success', "Halo {$user->name}, berhasil masuk ke akun Anda!");
         }
 
-        $this->claimGuestBookingFromSession($user, $pendingBookingCode);
+        // Perangkat baru atau email belum terverifikasi -> minta OTP email
+        $request->session()->put([
+            'otp_pending_user_id'      => $user->id,
+            'otp_remember'             => $remember,
+            'otp_pending_booking_code' => $pendingBookingCode,
+        ]);
+        $otpService->send($user);
 
-        return redirect()->intended(route('home'))
-            ->with('success', "Halo {$user->name}, berhasil masuk ke akun Anda!");
+        return redirect()->route('otp.show')
+            ->with('info', 'Kami mengirim kode OTP 6 digit ke email Anda untuk verifikasi perangkat baru.');
     }
 
     // Catat percobaan login yang gagal
@@ -105,7 +122,7 @@ public function login(Request $request)
     /**
      * Proses pendaftaran akun wisatawan
      */
-    public function register(Request $request)
+    public function register(Request $request, EmailOtpService $otpService)
     {
         $validated = $request->validate([
             'name'     => 'required|string|max:100',
@@ -119,19 +136,109 @@ public function login(Request $request)
 
         $user = User::create([
             'name'     => $validated['name'],
-            'email'    => $validated['email'],
+            'email'    => Str::lower(trim($validated['email'])),
             'phone'    => $validated['phone'],
             'role'     => 'user',
             'password' => Hash::make($validated['password']),
         ]);
 
-        Auth::login($user);
+        $request->session()->put([
+            'otp_pending_user_id'      => $user->id,
+            'otp_remember'             => false,
+            'otp_pending_booking_code' => $pendingBookingCode,
+        ]);
+        $otpService->send($user);
+
+        return redirect()->route('otp.show')
+            ->with('info', 'Pendaftaran hampir selesai! Masukkan kode OTP 6 digit yang kami kirim ke email Anda.');
+    }
+
+    /**
+     * Tampilkan halaman verifikasi OTP email (register / login perangkat baru)
+     */
+    public function showVerifyOtp(Request $request, EmailOtpService $otpService)
+    {
+        $userId = $request->session()->get('otp_pending_user_id');
+        $user = $userId ? User::find($userId) : null;
+
+        if (!$user) {
+            return redirect()->route('login')
+                ->with('info', 'Sesi verifikasi OTP tidak ditemukan. Silakan masuk kembali.');
+        }
+
+        return view('auth.verify-otp', [
+            'maskedEmail' => $otpService->maskEmail((string) $user->email),
+        ]);
+    }
+
+    /**
+     * Verifikasi kode OTP email dan aktifkan sesi login + cookie perangkat tepercaya
+     */
+    public function verifyOtp(Request $request, EmailOtpService $otpService)
+    {
+        $validated = $request->validate([
+            'otp' => 'required|digits:6',
+        ], [
+            'otp.required' => 'Kode OTP 6 digit wajib diisi.',
+            'otp.digits'   => 'Kode OTP harus berupa 6 digit angka.',
+        ]);
+
+        $userId = $request->session()->get('otp_pending_user_id');
+        $user = $userId ? User::find($userId) : null;
+
+        if (!$user) {
+            return redirect()->route('login')
+                ->with('error', 'Sesi verifikasi OTP sudah berakhir. Silakan masuk kembali.');
+        }
+
+        if (!$otpService->verify($user, $validated['otp'])) {
+            return back()->withErrors([
+                'otp' => 'Kode OTP salah atau sudah kedaluwarsa. Periksa email Anda atau kirim ulang kode baru.',
+            ]);
+        }
+
+        $remember = (bool) $request->session()->get('otp_remember', false);
+        $pendingBookingCode = $request->session()->get('otp_pending_booking_code');
+
+        Auth::login($user, $remember);
+        $request->session()->forget(['otp_pending_user_id', 'otp_remember', 'otp_pending_booking_code']);
         $request->session()->regenerate();
 
-        // Klaim booking guest otomatis dari session jika ada
+        $trustedCookie = $otpService->makeTrustedCookie($user, $request);
+
+        if ($user->isAdmin()) {
+            return redirect()->intended(route('admin.dashboard'))
+                ->withCookie($trustedCookie)
+                ->with('success', "Selamat datang di Panel Admin Loket, {$user->name}!");
+        }
+
         $this->claimGuestBookingFromSession($user, $pendingBookingCode);
 
-        return redirect()->route('home')->with('success', "Akun Anda berhasil didaftarkan! Selamat datang, {$user->name}.");
+        return redirect()->intended(route('home'))
+            ->withCookie($trustedCookie)
+            ->with('success', "Verifikasi berhasil! Selamat datang, {$user->name}.");
+    }
+
+    /**
+     * Kirim ulang kode OTP email (tunduk cooldown 60 detik)
+     */
+    public function resendOtp(Request $request, EmailOtpService $otpService)
+    {
+        $userId = $request->session()->get('otp_pending_user_id');
+        $user = $userId ? User::find($userId) : null;
+
+        if (!$user) {
+            return redirect()->route('login')
+                ->with('error', 'Sesi verifikasi OTP sudah berakhir. Silakan masuk kembali.');
+        }
+
+        if (!$otpService->send($user)) {
+            return back()->withErrors([
+                'otp' => 'Tunggu 60 detik sebelum meminta kode OTP baru.',
+            ]);
+        }
+
+        return back()->with('success', 'Kode OTP baru telah dikirim ke email Anda.');
     }
 
     /**
@@ -224,6 +331,10 @@ public function login(Request $request)
         $user->name  = $validated['name'];
         $user->email = $validated['email'];
         $user->phone = $validated['phone'];
+
+        if ($emailChanged) {
+            $user->email_verified_at = null;
+        }
 
         $passwordChanged = false;
         if (!empty($validated['password'])) {
