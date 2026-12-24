@@ -386,20 +386,20 @@
         </main>
     </div>
 
-    <div id="modalCreateExpense" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-slate-950/70 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="modalCreateExpense" role="dialog" aria-modal="true" aria-label="Tambah Catatan Pengeluaran" onclick="if(event.target === this) closeCreateExpenseModal()" class="fixed inset-0 z-50 bg-slate-900/60 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
         <div id="modalCreateExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-xl w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
             
-            <div class="p-5 sm:p-6 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white flex items-center justify-between gap-4 shrink-0">
+            <div class="p-5 sm:p-6 bg-wukirsari-cream/80 border-b border-wukirsari-border text-merapiText-primary flex items-center justify-between gap-4 shrink-0">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center text-emerald-300 shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-800 shrink-0">
+                        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                     </div>
                     <div>
-                        <h3 class="text-base sm:text-lg font-bold font-display leading-tight">Catat Pengeluaran Baru</h3>
-                        <p class="text-xs text-emerald-200/90 mt-0.5">Input biaya operasional, BBM, armada jeep, pos, atau utilitas.</p>
+                        <h3 class="text-base sm:text-lg font-bold font-display leading-tight text-merapiText-primary">Catat Pengeluaran Baru</h3>
+                        <p class="text-xs text-merapiText-secondary mt-0.5">Input biaya operasional, BBM, armada jeep, pos, atau utilitas.</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeCreateExpenseModal()" class="btn-icon rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup modal">
+                <button type="button" onclick="closeCreateExpenseModal()" class="btn-icon rounded-xl hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-primary flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup modal">
                     <x-icon name="x-mark" class="w-4 h-4" />
                 </button>
             </div>
@@ -483,23 +483,23 @@
         </div>
     </div>
 
-    <div id="modalEditExpense" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-slate-950/70 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="modalEditExpense" role="dialog" aria-modal="true" aria-label="Edit Catatan Pengeluaran" onclick="if(event.target === this) closeEditExpenseModal()" class="fixed inset-0 z-50 bg-slate-900/60 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
         <div id="modalEditExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-xl w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
             
-            <div class="p-5 sm:p-6 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white flex items-center justify-between gap-4 shrink-0">
+            <div class="p-5 sm:p-6 bg-wukirsari-cream/80 border-b border-wukirsari-border text-merapiText-primary flex items-center justify-between gap-4 shrink-0">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center text-emerald-300 shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-800 shrink-0">
+                        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h3 class="text-base sm:text-lg font-bold font-display leading-tight">Edit Data Pengeluaran</h3>
-                            <span id="edit_badge_number" class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-display tabular-nums tracking-wide border border-emerald-400/30">EXP-...</span>
+                            <h3 class="text-base sm:text-lg font-bold font-display leading-tight text-merapiText-primary">Edit Data Pengeluaran</h3>
+                            <span id="edit_badge_number" class="px-2 py-0.5 rounded-lg bg-wukirsari-sage text-merapiText-primary text-xs font-sans tabular-nums tracking-wide border border-wukirsari-border">EXP-...</span>
                         </div>
-                        <p class="text-xs text-emerald-200/90 mt-0.5">Perbarui rincian atau bukti kuitansi pengeluaran.</p>
+                        <p class="text-xs text-merapiText-secondary mt-0.5">Perbarui rincian atau bukti kuitansi pengeluaran.</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeEditExpenseModal()" class="btn-icon rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup modal">
+                <button type="button" onclick="closeEditExpenseModal()" class="btn-icon rounded-xl hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-primary flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup modal">
                     <x-icon name="x-mark" class="w-4 h-4" />
                 </button>
             </div>
@@ -603,23 +603,23 @@
         </div>
     </div>
 
-    <div id="modalDetailExpense" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-slate-950/70 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="modalDetailExpense" role="dialog" aria-modal="true" aria-label="Rincian Pengeluaran" onclick="if(event.target === this) closeDetailExpenseModal()" class="fixed inset-0 z-50 bg-slate-900/60 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
         <div id="modalDetailExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-lg w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
             
-            <div class="p-5 sm:p-6 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white flex items-center justify-between gap-4 shrink-0">
+            <div class="p-5 sm:p-6 bg-wukirsari-cream/80 border-b border-wukirsari-border text-merapiText-primary flex items-center justify-between gap-4 shrink-0">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center text-emerald-300 shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-800 shrink-0">
+                        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h3 class="text-base sm:text-lg font-bold font-display leading-tight">Detail Pengeluaran</h3>
-                            <span id="detail_expense_number" class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-display tabular-nums tracking-wide border border-emerald-400/30">EXP-...</span>
+                            <h3 class="text-base sm:text-lg font-bold font-display leading-tight text-merapiText-primary">Detail Pengeluaran</h3>
+                            <span id="detail_expense_number" class="px-2 py-0.5 rounded-lg bg-wukirsari-sage text-merapiText-primary text-xs font-sans tabular-nums tracking-wide border border-wukirsari-border">EXP-...</span>
                         </div>
-                        <p class="text-xs text-emerald-200/90 mt-0.5">Rincian audit dan lampiran nota pembayaran.</p>
+                        <p class="text-xs text-merapiText-secondary mt-0.5">Rincian audit dan lampiran nota pembayaran.</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeDetailExpenseModal()" class="btn-icon rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup modal">
+                <button type="button" onclick="closeDetailExpenseModal()" class="btn-icon rounded-xl hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-primary flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup modal">
                     <x-icon name="x-mark" class="w-4 h-4" />
                 </button>
             </div>
@@ -680,7 +680,7 @@
         </div>
     </div>
 
-    <div id="modalReceiptLightbox" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-black/90 hidden flex items-center justify-center p-4">
+    <div id="modalReceiptLightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Bukti Pengeluaran" onclick="if(event.target === this) closeLightbox()" class="fixed inset-0 z-50 bg-black/90 hidden flex items-center justify-center p-4">
         <div class="relative max-w-4xl max-h-[90vh] flex flex-col items-center">
             <button type="button" onclick="closeLightbox()" class="absolute -top-12 right-0 min-h-[40px] inline-flex items-center gap-1.5 text-white hover:text-white px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold transition cursor-pointer">
                 <x-icon name="x-mark" class="w-4 h-4" />

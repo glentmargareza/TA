@@ -206,6 +206,10 @@
             font-size: 16px !important;
         }
     }
+    [role="dialog"]:not(#modalReceiptLightbox) > div {
+        max-height: 90dvh;
+        overflow-y: auto;
+    }
 </style>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -290,6 +294,27 @@
             }
             if (next.tagName === 'BUTTON') {
                 next.click();
+            }
+        });
+
+        // Global Escape & focus-restore for topmost open [role="dialog"]
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape') return;
+            var dialogs = Array.prototype.slice.call(document.querySelectorAll('[role="dialog"]:not(.hidden)'));
+            if (!dialogs.length) return;
+            // Confirm modal has its own handler and highest z-index
+            if (dialogs.some(function (d) { return d.id === 'globalCustomConfirmModal'; })) return;
+            var top = dialogs.sort(function (a, b) {
+                var za = parseInt(getComputedStyle(a).zIndex, 10) || 0;
+                var zb = parseInt(getComputedStyle(b).zIndex, 10) || 0;
+                return zb - za;
+            })[0];
+            if (!top) return;
+            var closeBtn = top.querySelector('[data-modal-close], button[aria-label*="Tutup" i], button[title*="Tutup" i]');
+            if (closeBtn) {
+                closeBtn.click();
+            } else {
+                top.classList.add('hidden');
             }
         });
     })();

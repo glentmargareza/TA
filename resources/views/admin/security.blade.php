@@ -721,7 +721,7 @@
     </main>
 
     <!-- MODAL KONFIRMASI RESTORE DATABASE -->
-    <div id="modalRestoreBackup" role="dialog" aria-modal="true" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
+    <div id="modalRestoreBackup" role="dialog" aria-modal="true" aria-label="Konfirmasi Restore Database" onclick="if(event.target === this) closeRestoreBackupModal()" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
         <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-wukirsari-border space-y-4">
             <button type="button" onclick="closeRestoreBackupModal()" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup modal restore">
                 <x-icon name="x-mark" class="w-4 h-4" />
@@ -777,7 +777,7 @@
     </div>
 
     <!-- MODAL KONFIRMASI HAPUS FILE BACKUP -->
-    <div id="modalDeleteBackup" role="dialog" aria-modal="true" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
+    <div id="modalDeleteBackup" role="dialog" aria-modal="true" aria-label="Hapus File Backup" onclick="if(event.target === this) closeDeleteBackupModal()" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
         <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-wukirsari-border space-y-4">
             <button type="button" onclick="closeDeleteBackupModal()" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup modal hapus">
                 <x-icon name="x-mark" class="w-4 h-4" />
@@ -809,7 +809,7 @@
     </div>
 
     <!-- MODAL UNGGAH FILE BACKUP (.sql) -->
-    <div id="modalUploadBackup" role="dialog" aria-modal="true" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
+    <div id="modalUploadBackup" role="dialog" aria-modal="true" aria-label="Unggah File Backup" onclick="if(event.target === this) closeUploadBackupModal()" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
         <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-wukirsari-border space-y-4">
             <button type="button" onclick="closeUploadBackupModal()" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup modal unggah">
                 <x-icon name="x-mark" class="w-4 h-4" />

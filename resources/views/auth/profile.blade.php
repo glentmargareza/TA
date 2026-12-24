@@ -327,7 +327,7 @@
     </div>
 </div>
 
-<div id="claimBookingModal" role="dialog" aria-modal="true" aria-labelledby="claimBookingModalTitle" class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 hidden">
+<div id="claimBookingModal" role="dialog" aria-modal="true" aria-labelledby="claimBookingModalTitle" onclick="if(event.target === this) closeClaimModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 hidden">
     <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-wukirsari-border">
         <div class="p-5 sm:p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white z-10 rounded-t-3xl">
             <div>
@@ -362,7 +362,7 @@
     </div>
 </div>
 
-<div id="editProfileModal" role="dialog" aria-modal="true" aria-labelledby="editProfileModalTitle" class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 {{ $errors->any() ? '' : 'hidden' }}">
+<div id="editProfileModal" role="dialog" aria-modal="true" aria-labelledby="editProfileModalTitle" onclick="if(event.target === this) closeEditProfileModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 {{ $errors->any() ? '' : 'hidden' }}">
     <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-wukirsari-border animate-in fade-in zoom-in-95 duration-200">
         <div class="p-5 sm:p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white z-10 rounded-t-3xl">
             <div>

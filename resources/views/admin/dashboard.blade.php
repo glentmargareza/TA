@@ -549,10 +549,10 @@
 
             </div>
 
-            <div id="modalBookingDetail" role="dialog" aria-modal="true" aria-labelledby="detail_booking_code" onclick="if(event.target === this) closeBookingDetailModal()" class="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 sm:p-6 hidden transition-opacity duration-200">
-                <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-wukirsari-border overflow-hidden text-merapiText-primary">
+            <div id="modalBookingDetail" role="dialog" aria-modal="true" aria-labelledby="detail_booking_code" onclick="if(event.target === this) closeBookingDetailModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 sm:p-6 hidden transition-opacity duration-200">
+                <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-wukirsari-border overflow-hidden text-merapiText-primary">
                     
-                    <div class="px-6 py-4 border-b border-wukirsari-border flex items-center justify-between bg-white shrink-0">
+                    <div class="px-6 py-4 border-b border-wukirsari-border flex items-center justify-between bg-wukirsari-cream/80 shrink-0">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="text-xs text-merapiText-muted font-medium">Reservasi</span>

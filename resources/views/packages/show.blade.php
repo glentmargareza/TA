@@ -647,9 +647,9 @@
 <div id="modalEditPackagePhotos" role="dialog" aria-modal="true" aria-labelledby="editPkgPhotosTitle" class="fixed inset-0 z-50 bg-slate-950/75 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
     <div id="modalEditPackagePhotosCard" class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
         
-        <div class="p-5 sm:p-6 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white flex items-center justify-between gap-4 shrink-0">
+        <div class="p-5 sm:p-6 bg-wukirsari-cream/80 border-b border-wukirsari-border text-merapiText-primary flex items-center justify-between gap-4 shrink-0">
             <div class="flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-emerald-300 shrink-0">
+                <div class="w-11 h-11 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-800 shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -657,13 +657,13 @@
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <h2 id="editPkgPhotosTitle" class="text-base sm:text-lg font-bold font-display leading-tight">Kelola Foto Paket: {{ $package->name }}</h2>
-                        <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-extrabold uppercase tracking-wider">Admin</span>
+                        <h2 id="editPkgPhotosTitle" class="text-base sm:text-lg font-bold font-display leading-tight text-merapiText-primary">Kelola Foto Paket: {{ $package->name }}</h2>
+                        <span class="px-2 py-0.5 rounded-full bg-wukirsari-sage text-wukirsari-primary border border-wukirsari-border text-xs font-extrabold uppercase tracking-wider">Admin</span>
                     </div>
-                    <p class="text-xs text-emerald-200/90 mt-0.5">Ubah foto cover utama dan 4 foto thumbnail galeri paket wisata ini.</p>
+                    <p class="text-xs text-merapiText-secondary mt-0.5">Ubah foto cover utama dan 4 foto thumbnail galeri paket wisata ini.</p>
                 </div>
             </div>
-            <button type="button" onclick="closePackagePhotosModal()" class="btn-icon rounded-2xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0" title="Tutup Modal" aria-label="Tutup Modal">
+            <button type="button" onclick="closePackagePhotosModal()" class="btn-icon rounded-xl hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-primary flex items-center justify-center transition-colors cursor-pointer shrink-0" title="Tutup Modal" aria-label="Tutup Modal">
                 <x-icon name="x-mark" class="w-4 h-4" />
             </button>
         </div>

@@ -176,7 +176,7 @@
     @php
         $nextJeepNo = $totalJeepsCount + 1;
     @endphp
-    <div id="modalAddJeep" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
+    <div id="modalAddJeep" role="dialog" aria-modal="true" aria-label="Tambah Unit Armada Jeep" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
         <div id="modalAddJeepCard" class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0">
             <form action="{{ route('admin.jeeps.store') }}" method="POST">
                 @csrf

@@ -188,7 +188,7 @@
     </main>
 
     <!-- MODAL EDIT ULASAN (ADMIN) -->
-    <div id="adminEditReviewModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 hidden select-none">
+    <div id="adminEditReviewModal" role="dialog" aria-modal="true" aria-label="Edit Ulasan Wisatawan" onclick="if(event.target === this) closeAdminEditReviewModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 hidden select-none">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-wukirsari-border transform transition-all duration-200">
             <div class="flex items-center justify-between pb-3 border-b border-wukirsari-border mb-4">
                 <h2 class="font-bold text-merapiText-primary text-sm font-display">Edit Ulasan Wisatawan</h2>
