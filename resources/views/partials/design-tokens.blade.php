@@ -68,6 +68,10 @@
     .font-script {
         font-family: 'Caveat', cursive;
     }
+    table td .font-display,
+    table td.font-display {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
     .btn-lg {
         min-height: 52px;
         height: 52px;

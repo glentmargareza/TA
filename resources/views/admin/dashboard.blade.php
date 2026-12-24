@@ -458,7 +458,7 @@
                                                 Menunggu Verifikasi
                                             </span>
                                             @elseif($rb->booking_status === 'COMPLETED')
-                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-800">
+                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-wukirsari-sage text-merapiText-primary border border-wukirsari-border">
                                                 Selesai
                                             </span>
                                             @elseif($rb->booking_status === 'CANCELLED')

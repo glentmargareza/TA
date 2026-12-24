@@ -201,7 +201,7 @@
                         </div>
                     </div>
                     @empty
-                    <div class="py-10 px-4 text-center text-xs text-merapiText-muted">Tidak ada transaksi ditemukan.</div>
+                    <x-empty-state title="Tidak Ada Transaksi Ditemukan" description="Coba ubah kata kunci pencarian atau reset filter di atas." />
                     @endforelse
                 </x-slot:mobile>
 
@@ -457,11 +457,8 @@
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="7" class="py-12 text-center text-merapiText-muted">
-                                    <div class="max-w-sm mx-auto space-y-2">
-                                        <p class="font-bold text-merapiText-primary text-sm">Tidak ada transaksi ditemukan</p>
-                                        <p class="text-xs text-merapiText-secondary">Coba ubah kata kunci pencarian atau reset filter di atas.</p>
-                                    </div>
+                                <td colspan="7">
+                                    <x-empty-state title="Tidak Ada Transaksi Ditemukan" description="Coba ubah kata kunci pencarian atau reset filter di atas." />
                                 </td>
                             </tr>
                             @endforelse

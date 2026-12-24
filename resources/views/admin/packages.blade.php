@@ -94,7 +94,7 @@
                                         data-description="{{ $pkg->description }}"
                                         data-routes="{{ $pkgRoutesRawText }}"
                                         onclick="handleEditPackageClick(this)" />
-                                    <form action="{{ route('admin.packages.destroy', $pkg->id) }}" method="POST" class="inline ml-2"
+                                    <form action="{{ route('admin.packages.destroy', $pkg->id) }}" method="POST" class="inline-flex"
                                           data-confirm-title="Hapus Paket Wisata"
                                           data-confirm-message="Apakah Anda yakin ingin menghapus paket <strong class='text-merapiText-primary font-bold'>{{ $pkg->name }}</strong>? Paket tidak akan dapat dipesan lagi oleh wisatawan."
                                           data-confirm-type="danger"
@@ -127,7 +127,7 @@
                                     $routes = is_array($pkg->routes_list) ? $pkg->routes_list : [];
                                     $routesRawText = implode(', ', $routes);
                                 @endphp
-                                <tr class="hover:bg-wukirsari-cream/80 transition-colors {{ !$pkg->is_active ? 'bg-wukirsari-cream/50 opacity-75' : '' }}">
+                                <tr class="hover:bg-wukirsari-cream/70 transition-colors {{ !$pkg->is_active ? 'bg-wukirsari-cream/50 opacity-75' : '' }}">
                                     <!-- Paket Wisata & Gambar -->
                                     <td class="py-4 px-4">
                                         <div class="flex items-center gap-3.5">
@@ -227,7 +227,7 @@
                                                 data-routes="{{ $routesRawText }}"
                                                 onclick="handleEditPackageClick(this)" />
 
-                                            <form action="{{ route('admin.packages.destroy', $pkg->id) }}" method="POST" class="inline ml-2"
+                                            <form action="{{ route('admin.packages.destroy', $pkg->id) }}" method="POST" class="inline-flex"
                                                   data-confirm-title="Hapus Paket Wisata"
                                                   data-confirm-message="Apakah Anda yakin ingin menghapus paket <strong class='text-merapiText-primary font-bold'>{{ $pkg->name }}</strong>? Paket tidak akan dapat dipesan lagi oleh wisatawan."
                                                   data-confirm-type="danger"

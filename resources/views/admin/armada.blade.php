@@ -89,7 +89,7 @@
                                         @csrf
                                         <x-action-button type="edit" icon="pause" as="submit" title="Nonaktifkan driver" aria-label="Nonaktifkan driver" />
                                     </form>
-                                    <form action="{{ route('admin.drivers.destroy', $d->id) }}" method="POST" class="inline"
+                                    <form action="{{ route('admin.drivers.destroy', $d->id) }}" method="POST" class="inline-flex"
                                           data-confirm-title="Hapus Driver"
                                           data-confirm-message="Apakah Anda yakin ingin menghapus data driver <strong class='text-merapiText-primary font-bold'>{{ $d->full_name }}</strong> secara permanen dari sistem?"
                                           data-confirm-type="danger"
@@ -147,7 +147,7 @@
                                         @csrf
                                         <x-action-button type="toggle" icon="check" as="submit" title="Aktifkan driver" aria-label="Aktifkan driver" />
                                     </form>
-                                    <form action="{{ route('admin.drivers.destroy', $d->id) }}" method="POST" class="inline"
+                                    <form action="{{ route('admin.drivers.destroy', $d->id) }}" method="POST" class="inline-flex"
                                           data-confirm-title="Hapus Driver"
                                           data-confirm-message="Apakah Anda yakin ingin menghapus data driver <strong class='text-merapiText-primary font-bold'>{{ $d->full_name }}</strong> secara permanen dari sistem?"
                                           data-confirm-type="danger"

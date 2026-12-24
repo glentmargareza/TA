@@ -33,7 +33,7 @@
     }
 @endphp
 
-<div {{ $attributes->merge(['class' => 'bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden']) }}>
+<div {{ $attributes->merge(['class' => 'bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden transition-opacity aria-busy:opacity-60 aria-busy:pointer-events-none']) }}>
     @if($title || isset($headerActions))
     <div class="p-4 sm:p-5 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-wukirsari-cream/50">
         <div>

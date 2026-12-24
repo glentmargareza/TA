@@ -76,7 +76,7 @@
                                         data-end="{{ $endTimeFormatted }}"
                                         data-max="{{ $slot->max_jeeps }}"
                                         onclick="handleEditScheduleClick(this)" />
-                                    <form action="{{ route('admin.schedules.destroy', $slot->id) }}" method="POST" class="inline-block ml-2"
+                                    <form action="{{ route('admin.schedules.destroy', $slot->id) }}" method="POST" class="inline-flex"
                                           data-confirm-title="Hapus Sesi Jadwal"
                                           data-confirm-message="Apakah Anda yakin ingin menghapus sesi jadwal <strong class='text-merapiText-primary font-bold'>{{ $slot->slot_label }}</strong>? Tindakan ini akan menghapus slot waktu keberangkatan."
                                           data-confirm-type="danger"
@@ -108,7 +108,7 @@
                                 $startTimeFormatted = date('H:i', strtotime($slot->start_time));
                                 $endTimeFormatted = date('H:i', strtotime($slot->end_time));
                             @endphp
-                            <tr class="hover:bg-wukirsari-cream/80 transition-colors {{ !$slot->is_active ? 'bg-wukirsari-cream/50 opacity-75' : '' }}">
+                            <tr class="hover:bg-wukirsari-cream/70 transition-colors {{ !$slot->is_active ? 'bg-wukirsari-cream/50 opacity-75' : '' }}">
                                 <!-- Nama Sesi -->
                                 <td class="py-3.5 px-4">
                                     <div class="space-y-0.5">
@@ -161,7 +161,7 @@
                                             onclick="handleEditScheduleClick(this)" />
                                         
                                         <!-- Tombol Hapus dengan Konfirmasi Modal Kustom -->
-                                        <form action="{{ route('admin.schedules.destroy', $slot->id) }}" method="POST" class="inline-block ml-2"
+                                        <form action="{{ route('admin.schedules.destroy', $slot->id) }}" method="POST" class="inline-flex"
                                               data-confirm-title="Hapus Sesi Jadwal"
                                               data-confirm-message="Apakah Anda yakin ingin menghapus sesi jadwal <strong class='text-merapiText-primary font-bold'>{{ $slot->slot_label }}</strong>? Tindakan ini akan menghapus slot waktu keberangkatan."
                                               data-confirm-type="danger"

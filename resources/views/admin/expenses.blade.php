@@ -186,7 +186,7 @@
                             <x-admin.action-group>
                                 <x-action-button type="view" data-id="{{ $expense->id }}" onclick="openDetailExpenseModal(this.dataset.id)" title="Lihat Rincian Pengeluaran" />
                                 <x-action-button type="edit" title="Edit Data Pengeluaran" :data-expense="json_encode($editDataM)" onclick="openEditExpenseModal(this)" />
-                                <form action="{{ route('admin.expenses.destroy', $expense->id) }}" method="POST" class="inline ml-2"
+                                <form action="{{ route('admin.expenses.destroy', $expense->id) }}" method="POST" class="inline-flex"
                                       data-confirm-title="Hapus Data Pengeluaran"
                                       data-confirm-message="Apakah Anda yakin ingin menghapus catatan pengeluaran <strong class='text-merapiText-primary font-bold'>{{ $expense->name }}</strong>?"
                                       data-confirm-type="danger" data-confirm-text="Ya, Hapus Pengeluaran" data-confirm-cancel="Batal">
@@ -198,7 +198,7 @@
                         </div>
                     </div>
                     @empty
-                    <div class="py-10 px-4 text-center text-xs text-merapiText-muted">Belum Ada Data Pengeluaran.</div>
+                    <x-empty-state title="Belum Ada Data Pengeluaran" description="Belum ada pengeluaran operasional yang cocok atau tercatat." icon="cash" />
                     @endforelse
                 </x-slot:mobile>
 
@@ -239,10 +239,10 @@
                                         $badgeStyle = 'bg-orange-50 text-orange-800 border-orange-200';
                                         break;
                                     default:
-                                        $badgeStyle = 'bg-slate-100 text-slate-800 border-slate-300';
+                                        $badgeStyle = 'bg-wukirsari-sage text-merapiText-primary border-wukirsari-border';
                                 }
                             @endphp
-                            <tr class="hover:bg-wukirsari-cream/60 transition-colors">
+                            <tr class="hover:bg-wukirsari-cream/70 transition-colors">
                                 <!-- Tanggal -->
                                 <td class="py-3.5 px-4 whitespace-nowrap">
                                     <div class="font-bold text-merapiText-primary">{{ $expense->date->translatedFormat('d M Y') }}</div>
@@ -254,7 +254,7 @@
                                     <div class="space-y-0.5">
                                         <div class="flex items-center gap-1.5 flex-wrap">
                                             <span class="font-extrabold text-merapiText-primary text-xs sm:text-sm font-display">{{ $expense->name }}</span>
-                                            <span class="px-1.5 py-0.2 rounded-lg bg-wukirsari-sage text-merapiText-secondary text-xs font-display tabular-nums tracking-wide border border-wukirsari-border">
+                                            <span class="px-1.5 py-0.5 rounded-lg bg-wukirsari-sage text-merapiText-secondary text-xs font-display tabular-nums tracking-wide border border-wukirsari-border">
                                                 {{ $expense->expense_number }}
                                             </span>
                                         </div>
@@ -343,7 +343,7 @@
                                             onclick="openEditExpenseModal(this)" />
 
                                         <!-- Hapus -->
-                                        <form action="{{ route('admin.expenses.destroy', $expense->id) }}" method="POST" class="inline ml-2"
+                                        <form action="{{ route('admin.expenses.destroy', $expense->id) }}" method="POST" class="inline-flex"
                                               data-confirm-title="Hapus Data Pengeluaran"
                                               data-confirm-message="Apakah Anda yakin ingin menghapus catatan pengeluaran <strong class='text-merapiText-primary font-bold'>{{ $expense->name }}</strong> sebesar <strong class='text-emerald-700 font-bold'>{{ $expense->formatted_amount }}</strong>?"
                                               data-confirm-type="danger"
@@ -358,24 +358,18 @@
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="7" class="py-12 text-center text-merapiText-muted">
-                                    <div class="max-w-sm mx-auto space-y-3">
-                                        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto">
-                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                                        </div>
-                                        <p class="font-bold text-merapiText-primary text-sm">Belum Ada Data Pengeluaran</p>
-                                        <p class="text-xs text-merapiText-secondary">
-                                            @if($search || $category !== 'ALL' || $period !== 'all')
-                                                Tidak ditemukan catatan pengeluaran dengan filter saat ini. Coba ubah atau reset filter.
-                                            @else
-                                                Belum ada pengeluaran operasional yang dicatat. Klik tombol di bawah untuk mencatat pengeluaran pertama.
-                                            @endif
-                                        </p>
-                                        <button type="button" onclick="openCreateExpenseModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition-all cursor-pointer">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                                            <span>Tambah Pengeluaran Sekarang</span>
-                                        </button>
-                                    </div>
+                                <td colspan="7">
+                                    <x-empty-state
+                                        title="Belum Ada Data Pengeluaran"
+                                        :description="($search || $category !== 'ALL' || $period !== 'all') ? 'Tidak ditemukan catatan pengeluaran dengan filter saat ini. Coba ubah atau reset filter.' : 'Belum ada pengeluaran operasional yang dicatat. Klik tombol di bawah untuk mencatat pengeluaran pertama.'"
+                                        icon="cash">
+                                        <x-slot:action>
+                                            <button type="button" onclick="openCreateExpenseModal()" class="btn-sm inline-flex items-center gap-1.5 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-xs transition-all cursor-pointer">
+                                                <x-icon name="plus" class="w-4 h-4 shrink-0" />
+                                                <span>Tambah Pengeluaran Sekarang</span>
+                                            </button>
+                                        </x-slot:action>
+                                    </x-empty-state>
                                 </td>
                             </tr>
                             @endforelse

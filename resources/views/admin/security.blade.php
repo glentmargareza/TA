@@ -290,10 +290,7 @@
                             </div>
                         </div>
                         @empty
-                        <div class="py-10 px-4 text-center">
-                            <p class="text-sm font-bold text-merapiText-primary">Belum Ada Riwayat Backup</p>
-                            <p class="text-xs text-merapiText-secondary mt-1">Klik tombol <strong>Buat Backup</strong> di atas untuk membuat salinan database pertama ke penyimpanan privat.</p>
-                        </div>
+                        <x-empty-state title="Belum Ada Riwayat Backup" description="Klik tombol Buat Backup di atas untuk membuat salinan database pertama ke penyimpanan privat." icon="database" />
                         @endforelse
                     </x-slot:mobile>
 
@@ -342,19 +339,18 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="4" class="py-10 px-4 text-center">
-                            <p class="text-sm font-bold text-merapiText-primary">Belum Ada Riwayat Backup</p>
-                            <p class="text-xs text-merapiText-secondary mt-1">Klik tombol <strong>Buat Backup</strong> di atas untuk membuat salinan database pertama ke penyimpanan privat.</p>
+                        <td colspan="4">
+                            <x-empty-state title="Belum Ada Riwayat Backup" description="Klik tombol Buat Backup di atas untuk membuat salinan database pertama ke penyimpanan privat." icon="database" />
                         </td>
                     </tr>
                     @endforelse
-                </x-admin.table>
 
-                @if($backups instanceof \Illuminate\Pagination\AbstractPaginator && $backups->hasPages())
-                <div class="p-4 border-t border-wukirsari-border bg-white">
-                    {{ $backups->links() }}
-                </div>
-                @endif
+                    @if($backups instanceof \Illuminate\Pagination\AbstractPaginator && $backups->hasPages())
+                    <x-slot:footer>
+                        {{ $backups->links() }}
+                    </x-slot:footer>
+                    @endif
+                </x-admin.table>
             </div>
         </div>
 
@@ -515,7 +511,7 @@
 
                     <!-- Daftar Paket Terdampak -->
                     @php $auditPackages = $auditReport['packages'] ?? []; @endphp
-                    <x-admin.table class="!rounded-none !border-0 !shadow-none" table-class="w-full text-left text-xs min-w-[640px] tabular-nums">
+                    <x-admin.table class="!rounded-none !border-0 !shadow-none" :horizontal-scroll="true" table-class="w-full text-left text-xs min-w-[640px] tabular-nums">
                         <x-slot:head>
                             <tr>
                                 <th class="py-3 px-4">Ekosistem</th>
@@ -656,7 +652,7 @@
                 @endif
 
                 <!-- Tabel Header HTTP Aktual -->
-                <x-admin.table class="!rounded-none !border-0 !shadow-none" table-class="w-full text-left text-xs min-w-[640px] tabular-nums">
+                <x-admin.table class="!rounded-none !border-0 !shadow-none" :horizontal-scroll="true" table-class="w-full text-left text-xs min-w-[640px] tabular-nums">
                     <x-slot:head>
                         <tr>
                             <th class="py-3 px-4">Nama Header</th>

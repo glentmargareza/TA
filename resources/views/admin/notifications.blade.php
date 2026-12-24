@@ -63,7 +63,7 @@
             @endphp
 
             <!-- FILTER KATEGORI (SCROLL HORIZONTAL DENGAN FADE & PANAH NAVIGASI) -->
-            <div class="relative rounded-2xl bg-slate-200/75 p-1">
+            <div class="relative rounded-2xl bg-white border border-wukirsari-border shadow-2xs p-1.5">
                 <nav id="notificationTabsNav"
                      data-scroll="tabs"
                      role="tablist"
@@ -79,9 +79,9 @@
                            aria-selected="{{ $isActive ? 'true' : 'false' }}"
                            @if($isActive) data-active-tab="true" aria-current="page" @endif
                            @if($isEmptyTab) aria-disabled="true" @endif
-                           class="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-2 px-3 rounded-xl text-xs font-semibold transition-all shrink-0 whitespace-nowrap {{ $isActive ? 'bg-white text-merapiText-primary shadow-2xs' : ($isEmptyTab ? 'opacity-65 text-merapiText-primary hover:opacity-90 hover:bg-white/40' : 'text-merapiText-primary hover:text-merapiText-primary hover:bg-white/60') }}">
+                           class="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-2 px-3.5 rounded-xl text-xs transition-all shrink-0 whitespace-nowrap {{ $isActive ? 'bg-wukirsari-primary text-white font-bold shadow-xs' : ($isEmptyTab ? 'opacity-65 text-merapiText-secondary font-semibold hover:opacity-90 hover:bg-wukirsari-sage/60' : 'text-merapiText-secondary font-semibold hover:text-merapiText-primary hover:bg-wukirsari-sage') }}">
                             <span>{{ $tab['label'] }}</span>
-                            <span class="px-1.5 py-0.5 rounded-full text-xs font-bold tabular-nums leading-none {{ $isActive ? 'bg-wukirsari-primary text-white' : ($isEmptyTab ? 'bg-slate-300/70 text-merapiText-primary' : 'bg-slate-300/80 text-merapiText-primary') }}">
+                            <span class="px-1.5 py-0.5 rounded-full text-xs font-bold tabular-nums leading-none {{ $isActive ? 'bg-white/20 text-white' : 'bg-wukirsari-sage text-merapiText-primary' }}">
                                 {{ $tab['count'] }}
                             </span>
                         </a>
@@ -89,11 +89,11 @@
                 </nav>
 
                 <!-- Fade + Panah Kiri -->
-                <div id="tabScrollLeftWrap" class="hidden pointer-events-none absolute inset-y-1 left-1 w-10 rounded-l-xl bg-gradient-to-r from-slate-200 via-slate-200/85 to-transparent flex items-center justify-start pl-0.5">
+                <div id="tabScrollLeftWrap" class="hidden pointer-events-none absolute inset-y-1.5 left-1.5 w-10 rounded-l-xl bg-gradient-to-r from-white via-white/90 to-transparent flex items-center justify-start pl-0.5">
                     <button type="button"
                             id="tabScrollLeftBtn"
                             aria-label="Geser tab ke kiri"
-                            class="pointer-events-auto btn-icon rounded-lg bg-white/95 hover:bg-white text-merapiText-primary border border-wukirsari-border/80 shadow-2xs inline-flex items-center justify-center transition cursor-pointer">
+                            class="pointer-events-auto btn-icon rounded-lg bg-white/95 hover:bg-wukirsari-sage text-merapiText-primary border border-wukirsari-border shadow-2xs inline-flex items-center justify-center transition cursor-pointer">
                         <svg class="w-3.5 h-3.5 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
                         </svg>
@@ -101,11 +101,11 @@
                 </div>
 
                 <!-- Fade + Panah Kanan -->
-                <div id="tabScrollRightWrap" class="hidden pointer-events-none absolute inset-y-1 right-1 w-12 rounded-r-xl bg-gradient-to-l from-slate-200 via-slate-200/85 to-transparent flex items-center justify-end pr-0.5">
+                <div id="tabScrollRightWrap" class="hidden pointer-events-none absolute inset-y-1.5 right-1.5 w-12 rounded-r-xl bg-gradient-to-l from-white via-white/90 to-transparent flex items-center justify-end pr-0.5">
                     <button type="button"
                             id="tabScrollRightBtn"
                             aria-label="Geser tab ke kanan"
-                            class="pointer-events-auto btn-icon rounded-lg bg-white/95 hover:bg-white text-merapiText-primary border border-wukirsari-border/80 shadow-2xs inline-flex items-center justify-center transition cursor-pointer">
+                            class="pointer-events-auto btn-icon rounded-lg bg-white/95 hover:bg-wukirsari-sage text-merapiText-primary border border-wukirsari-border shadow-2xs inline-flex items-center justify-center transition cursor-pointer">
                         <svg class="w-3.5 h-3.5 translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
                         </svg>
@@ -265,7 +265,7 @@
                 @endforelse
 
                 @if($activities->hasPages())
-                <div id="notificationPagination" class="p-4 border-t border-wukirsari-border flex justify-center bg-wukirsari-cream/50">
+                <div id="notificationPagination" class="p-4 border-t border-wukirsari-border bg-wukirsari-cream/60">
                     {{ $activities->links() }}
                 </div>
                 @endif

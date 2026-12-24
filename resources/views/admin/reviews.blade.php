@@ -86,7 +86,7 @@
                         <div class="flex items-center justify-end pt-1">
                             <x-admin.action-group>
                                 <x-action-button type="edit" onclick="handleAdminEditReview(this)" data-id="{{ $rev->id }}" data-rating="{{ $rev->rating }}" data-city="{{ $rev->city }}" data-comment="{{ $rev->comment }}" title="Edit Ulasan" />
-                                <form action="{{ route('reviews.destroy', $rev->id) }}" method="POST" class="inline ml-2"
+                                <form action="{{ route('reviews.destroy', $rev->id) }}" method="POST" class="inline-flex"
                                       data-confirm-title="Hapus Ulasan"
                                       data-confirm-message="Apakah Anda yakin ingin menghapus ulasan dari <strong class='text-merapiText-primary font-bold'>{{ $rev->reviewer_name }}</strong> secara permanen?"
                                       data-confirm-type="danger" data-confirm-text="Ya, Hapus Ulasan" data-confirm-cancel="Batal">
@@ -154,7 +154,7 @@
                                         title="Edit Ulasan" />
 
                                     <!-- Tombol Hapus Admin -->
-                                    <form action="{{ route('reviews.destroy', $rev->id) }}" method="POST" class="inline ml-2"
+                                    <form action="{{ route('reviews.destroy', $rev->id) }}" method="POST" class="inline-flex"
                                           data-confirm-title="Hapus Ulasan"
                                           data-confirm-message="Apakah Anda yakin ingin menghapus ulasan dari <strong class='text-merapiText-primary font-bold'>{{ $rev->reviewer_name }}</strong> secara permanen?"
                                           data-confirm-type="danger"

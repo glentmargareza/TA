@@ -41,6 +41,12 @@
                     display: block !important;
                 }
             }
+            .print-table tbody td:first-child:not([colspan]) {
+                position: sticky;
+                left: 0;
+                z-index: 10;
+                background-color: inherit;
+            }
         </style>
     </x-slot:head>
 
@@ -388,10 +394,7 @@
 
         <div class="relative">
             <div class="overflow-x-auto" data-scroll="table">
-                <table class="w-full text-left text-xs print-table min-w-[550px] md:min-w-0">
-                    <style>
-                        .print-table tbody td:first-child:not([colspan]) { position: sticky; left: 0; z-index: 10; background-color: inherit; }
-                    </style>
+                <table class="w-full text-left text-xs print-table min-w-[550px] md:min-w-0 tabular-nums">
                     <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
                         <tr>
                             <th class="py-3 px-3 sm:px-5 sticky left-0 z-10 bg-wukirsari-cream">Uraian / Akun Laba Rugi</th>
@@ -631,7 +634,7 @@
 
         <div class="relative">
             <div class="overflow-x-auto" data-scroll="table">
-                <table class="w-full text-left text-xs min-w-[650px] xl:min-w-0">
+                <table class="w-full text-left text-xs min-w-[650px] xl:min-w-0 tabular-nums">
                     <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
                         <tr>
                             <th class="py-3 px-3 sm:px-4 sticky left-0 z-10 bg-wukirsari-cream">Paket Wisata</th>
@@ -645,7 +648,7 @@
                 </thead>
                 <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
                     @forelse($packageBreakdown as $pb)
-                    <tr class="hover:bg-wukirsari-cream/80 transition-colors">
+                    <tr class="hover:bg-wukirsari-cream/70 transition-colors">
                         <td class="py-3 px-3 sm:px-4 font-bold text-merapiText-primary sticky left-0 z-10 bg-white">
                             {{ $pb['name'] }}
                         </td>
@@ -704,7 +707,7 @@
             $bExp = $bCogs + $bOpex;
             $bNet = $bRev - $bExp;
             @endphp
-            <div class="p-4 space-y-2 hover:bg-wukirsari-cream/80 transition-colors">
+            <div class="p-4 space-y-2 hover:bg-wukirsari-cream/70 transition-colors">
                 <div class="flex items-center justify-between">
                     <span class="font-display tabular-nums tracking-wide font-bold text-xs text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-100">
                         {{ $pb->booking_code }}
@@ -742,7 +745,7 @@
         <!-- Tampilan Desktop (Tabel) -->
         <div class="relative hidden md:block">
             <div class="overflow-x-auto" data-scroll="table">
-                <table class="w-full text-left text-xs min-w-[700px] xl:min-w-0">
+                <table class="w-full text-left text-xs min-w-[700px] xl:min-w-0 tabular-nums">
                     <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
                         <tr>
                             <th class="py-3 px-2.5 w-10 text-center sticky left-0 z-10 bg-wukirsari-cream">No</th>
@@ -765,7 +768,7 @@
                         $bExp = $bCogs + $bOpex;
                         $bNet = $bRev - $bExp;
                         @endphp
-                        <tr class="hover:bg-wukirsari-cream/80 transition-colors">
+                        <tr class="hover:bg-wukirsari-cream/70 transition-colors">
                             <td class="py-3 px-2.5 text-center text-merapiText-muted sticky left-0 z-10 bg-white tabular-nums">{{ $idx + 1 }}</td>
                             <td class="py-3 px-3 whitespace-nowrap">
                                 <span class="font-display tabular-nums tracking-wide font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-100">
@@ -880,12 +883,12 @@
         <!-- 1. TAMPILAN MOBILE: KARTU TRANSAKSI (SANGAT MUDAH DIBACA DI HP, NO HORIZONTAL SCROLL) -->
         <div class="block md:hidden divide-y divide-wukirsari-border no-print">
             @forelse($bookings as $idx => $b)
-            <div class="p-3.5 sm:p-4 space-y-2.5 hover:bg-wukirsari-cream/80 transition-colors">
+            <div class="p-3.5 sm:p-4 space-y-2.5 hover:bg-wukirsari-cream/70 transition-colors">
                 <!-- Header Kartu: Kode & Status -->
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5">
-                        <span class="w-5 h-5 rounded-lg bg-wukirsari-sage text-merapiText-secondary text-xs font-bold inline-flex items-center justify-center">
-                            {{ $bookings->firstItem() + $idx }}
+                        <span class="text-merapiText-muted text-xs font-semibold tabular-nums">
+                            {{ $bookings->firstItem() + $idx }}.
                         </span>
                         <span class="font-display tabular-nums tracking-wide font-bold text-xs text-emerald-800 px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-100">
                             {{ $b->booking_code }}
@@ -955,7 +958,7 @@
         <!-- 2. TAMPILAN DESKTOP & CETAK (TABEL LENGKAP 9 KOLOM) -->
         <div class="relative hidden md:block">
             <div class="overflow-x-auto" data-scroll="table">
-                <table class="w-full text-left text-xs text-merapiText-primary print-table min-w-[760px] xl:min-w-0">
+                <table class="w-full text-left text-xs text-merapiText-primary print-table min-w-[760px] xl:min-w-0 tabular-nums">
                     <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
                         <tr>
                             <th class="py-3 px-2.5 w-10 text-center sticky left-0 z-10 bg-wukirsari-cream">No</th>
@@ -971,12 +974,10 @@
                     </thead>
                     <tbody class="divide-y divide-wukirsari-border">
                         @forelse($bookings as $idx => $b)
-                        <tr class="hover:bg-wukirsari-cream/80 transition-colors">
+                        <tr class="hover:bg-wukirsari-cream/70 transition-colors">
                             <!-- No -->
-                            <td class="py-3 px-2.5 text-center sticky left-0 z-10 bg-white">
-                                <span class="w-7 h-7 rounded-xl bg-wukirsari-sage text-merapiText-primary font-bold text-xs inline-flex items-center justify-center tabular-nums">
-                                    {{ $bookings->firstItem() + $idx }}
-                                </span>
+                            <td class="py-3 px-2.5 text-center text-merapiText-muted sticky left-0 z-10 bg-white tabular-nums">
+                                {{ $bookings->firstItem() + $idx }}
                             </td>
 
                             <!-- Kode Booking -->
@@ -1097,7 +1098,7 @@
         </div>
 
         @if($bookings->hasPages())
-        <div class="p-4 border-t border-wukirsari-border flex justify-center no-print">
+        <div class="p-4 border-t border-wukirsari-border bg-wukirsari-cream/60 no-print">
             {{ $bookings->links() }}
         </div>
         @endif
