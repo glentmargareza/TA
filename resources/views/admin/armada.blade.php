@@ -13,10 +13,10 @@
     <main class="p-4 sm:p-8 space-y-5 sm:space-y-7 flex-1">
 
         <!-- 3 KARTU RINGKASAN: JUMLAH KENDARAAN, DRIVER AKTIF, DRIVER NONAKTIF -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 md:gap-5">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-5">
             <x-stat-card label="Jumlah Kendaraan" :value="$totalJeepsCount" unit="Unit" subtext="Total Armada Paguyuban" icon="car" />
             <x-stat-card label="Driver Aktif" :value="$activeDriversCount" unit="Driver" subtext="Siap ditugaskan" icon="user" variant="emerald" />
-            <x-stat-card label="Driver Nonaktif" :value="$inactiveDriversCount" unit="Driver" subtext="Nonaktif / Libur" icon="users" variant="amber" />
+            <x-stat-card class="col-span-2 sm:col-span-1" label="Driver Nonaktif" :value="$inactiveDriversCount" unit="Driver" subtext="Nonaktif / Libur" icon="users" variant="amber" />
         </div>
 
         <!-- PANEL: PEMAKAIAN ARMADA PER SESI (SINKRON DENGAN BOOKING) -->

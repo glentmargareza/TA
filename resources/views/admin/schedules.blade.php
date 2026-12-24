@@ -18,10 +18,10 @@
             $activeSlots = $slots->where('is_active', true)->count();
             $inactiveSlots = $slots->where('is_active', false)->count();
         @endphp
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 md:gap-5">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-5">
             <x-stat-card label="Total Sesi" :value="$totalSlots" unit="Sesi" subtext="Slot Terdaftar" icon="clock" />
             <x-stat-card label="Sesi Aktif" :value="$activeSlots" unit="Sesi" subtext="Buka Pemesanan" icon="check" iconWrapper="bg-emerald-100 text-emerald-800" />
-            <x-stat-card label="Sesi Tutup" :value="$inactiveSlots" unit="Sesi" subtext="Nonaktif / Libur" icon="x-mark" iconWrapper="bg-amber-100 text-amber-800" />
+            <x-stat-card class="col-span-2 sm:col-span-1" label="Sesi Tutup" :value="$inactiveSlots" unit="Sesi" subtext="Nonaktif / Libur" icon="x-mark" iconWrapper="bg-amber-100 text-amber-800" />
         </div>
 
         <!-- TABEL DAFTAR SESI JADWAL -->

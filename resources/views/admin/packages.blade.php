@@ -19,7 +19,7 @@
             $inactivePackages = $packages->where('is_active', false)->count();
             $avgPrice = $packages->avg('price_per_jeep') ?: 0;
         @endphp
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 md:gap-5">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
             <x-stat-card label="Total Paket Wisata" :value="$totalPackages" unit="Rute" subtext="Paket Terdaftar" />
             <x-stat-card label="Paket Aktif (Tampil)" :value="$activePackages" unit="Paket" subtext="Tampil di Beranda" iconWrapper="bg-emerald-100 text-emerald-800" />
             <x-stat-card label="Non-Aktif / Draft" :value="$inactivePackages" unit="Paket" subtext="Draft / Disembunyikan" iconWrapper="bg-amber-100 text-amber-800" />

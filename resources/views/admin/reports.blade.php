@@ -277,7 +277,7 @@
             @if($activeTab === 'laba_rugi')
 
             <!-- 4 KARTU METRIK LABA RUGI -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 tabular-nums">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5 tabular-nums">
                 <x-stat-card
                     label="Total Pendapatan"
                     :value="'Rp ' . number_format($grossIncome, 0, ',', '.')"
@@ -791,7 +791,7 @@
     @else
 
     <!-- 4 KARTU STATISTIK PENJUALAN (KPIs) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 tabular-nums">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5 tabular-nums">
         <x-stat-card
             label="Kas Masuk (Terbayar)"
             :value="'Rp ' . number_format($totalRevenue, 0, ',', '.')"

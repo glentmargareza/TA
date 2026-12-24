@@ -6,10 +6,10 @@
     <main class="p-4 sm:p-6 md:p-8 space-y-4 sm:space-y-6 flex-1">
 
         <!-- 3 KARTU STATISTIK ULASAN -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-5">
             <x-stat-card label="Total Ulasan Masuk" :value="$totalReviews" unit="Ulasan" subtext="Semua testimoni tersimpan" icon="users" />
             <x-stat-card label="Rata-Rata Penilaian" :value="number_format($avgRating, 1)" unit="/ 5.0" subtext="Indeks kepuasan wisatawan" icon="chart-bar" iconWrapper="bg-amber-100 text-amber-700" />
-            <x-stat-card label="Ulasan Bintang 5" :value="$fiveStarCount" unit="Ulasan" subtext="Rating sempurna bintang lima" icon="check" iconWrapper="bg-emerald-100 text-emerald-800" />
+            <x-stat-card class="col-span-2 sm:col-span-1" label="Ulasan Bintang 5" :value="$fiveStarCount" unit="Ulasan" subtext="Rating sempurna bintang lima" icon="check" iconWrapper="bg-emerald-100 text-emerald-800" />
         </div>
 
         <!-- FILTER & PENCARIAN -->

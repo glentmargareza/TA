@@ -54,14 +54,14 @@
                 {{ $deltaArrow }} {{ $deltaFormatted }}
             </span>
         </div>
-        <span class="text-xs font-semibold text-merapiText-secondary block truncate">{{ $cardLabel }}</span>
-        <span class="{{ $valueClass ?? 'text-2xl sm:text-3xl' }} font-extrabold text-merapiText-primary block mt-1 tracking-tight font-display tabular-nums leading-tight">
+        <span class="text-xs font-semibold text-merapiText-secondary block leading-snug break-words sm:truncate">{{ $cardLabel }}</span>
+        <span class="{{ $valueClass ?? 'text-2xl sm:text-3xl' }} font-extrabold text-merapiText-primary block mt-1 tracking-tight font-display tabular-nums leading-tight break-words">
             {{ $value }}
         </span>
     </div>
     <div class="mt-3 sm:mt-4 pt-2 border-t border-wukirsari-border flex items-center justify-between gap-2 min-w-0">
         @if($subtext)
-        <span class="text-xs text-merapiText-muted truncate tabular-nums">{{ $subtext }}</span>
+        <span class="text-xs text-merapiText-muted leading-snug break-words sm:truncate tabular-nums">{{ $subtext }}</span>
         @endif
         <svg class="w-10 sm:w-16 h-4 sm:h-5 shrink-0 {{ $sparkColorClass }}" viewBox="0 0 80 20" fill="none" aria-hidden="true">
             <path d="{{ $sparkPath }}" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
@@ -69,11 +69,11 @@
     </div>
 </div>
 @else
-<div {{ $attributes->merge(['class' => 'bg-white p-4 sm:p-5 rounded-3xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex items-center justify-between min-w-0 transition-shadow hover:shadow-sm']) }}>
+<div {{ $attributes->merge(['class' => 'bg-white p-3 sm:p-5 rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex items-center justify-between min-w-0 transition-shadow hover:shadow-sm']) }}>
     <div class="min-w-0 flex-1">
-        <span class="text-xs font-semibold text-merapiText-secondary block truncate">{{ $cardLabel }}</span>
-        <div class="flex items-baseline gap-1 mt-0.5 sm:mt-1 tabular-nums">
-            <span class="{{ $valueClass ?? 'text-xl sm:text-2xl md:text-3xl' }} font-extrabold text-merapiText-primary tracking-tight font-display tabular-nums">
+        <span class="text-xs font-semibold text-merapiText-secondary block leading-snug break-words sm:truncate">{{ $cardLabel }}</span>
+        <div class="flex flex-wrap items-baseline gap-x-1 gap-y-0.5 mt-0.5 sm:mt-1 tabular-nums">
+            <span class="{{ $valueClass ?? 'text-xl sm:text-2xl md:text-3xl' }} font-extrabold text-merapiText-primary tracking-tight font-display tabular-nums break-words">
                 {{ $value }}
             </span>
             @if($unit)
@@ -82,14 +82,14 @@
         </div>
 
         @if($subtext)
-        <span class="inline-flex items-center gap-1 text-xs text-merapiText-secondary font-medium mt-1 truncate tabular-nums max-w-full">
+        <span class="block text-xs text-merapiText-secondary font-medium mt-1 leading-snug break-words sm:truncate tabular-nums max-w-full">
             {{ $subtext }}
         </span>
         @endif
     </div>
 
     @if($icon || isset($iconSlot))
-    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl {{ $resolvedWrapper }} flex items-center justify-center shrink-0 ml-3 shadow-2xs">
+    <div class="hidden sm:flex w-11 h-11 sm:w-12 sm:h-12 rounded-xl {{ $resolvedWrapper }} items-center justify-center shrink-0 ml-3 shadow-2xs">
         @if($icon)
             <x-icon :name="$icon" class="w-5 h-5 sm:w-6 sm:h-6" />
         @else
