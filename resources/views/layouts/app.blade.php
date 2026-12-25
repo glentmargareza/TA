@@ -821,8 +821,12 @@
                 document.querySelectorAll('.app-dropdown-menu').forEach(m => m.classList.add('hidden'));
                 document.querySelectorAll('#btnAuthUser, #btnAuthAdmin').forEach(b => b.setAttribute('aria-expanded', 'false'));
             });
+        });
+    </script>
 
-            @if(request()->routeIs('home'))
+    @if(request()->routeIs('home'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
             // Scroll-spy untuk highlight aktif menu anchor di halaman home
             const navKeys = ['paket', 'tentang', 'galeri', 'kontak'];
             const sections = navKeys.map(id => document.getElementById(id)).filter(Boolean);
@@ -933,9 +937,9 @@
             } else {
                 updateActiveFromScroll();
             }
-            @endif
         });
     </script>
+    @endif
 
     @include('admin.partials.confirm-modal')
 </body>

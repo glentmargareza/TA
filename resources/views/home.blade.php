@@ -701,7 +701,7 @@
                         <div class="lg:col-span-7 xl:col-span-8">
                             <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-3.5 xl:gap-4 items-stretch">
                                 
-                                <div class="bg-[#0E2716] hover:bg-[#13331D] rounded-2xl p-4 sm:p-5 border border-sunrise-gold/40 transition-colors duration-200 flex flex-col items-center text-center justify-start pt-5 sm:pt-7 min-h-[165px] sm:min-h-[205px] group">
+                                <div class="bg-[#0B2012] hover:bg-[#102B19] rounded-2xl p-4 sm:p-5 border border-emerald-400/20 transition-colors duration-200 flex flex-col items-center text-center justify-start pt-5 sm:pt-7 min-h-[165px] sm:min-h-[205px] group">
                                     <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center text-wukirsari-dark group-hover:scale-105 transition-transform shrink-0 mb-3 sm:mb-4">
                                         <svg class="w-5 h-5 text-wukirsari-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>

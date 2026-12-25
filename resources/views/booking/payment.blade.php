@@ -601,7 +601,7 @@
                         </div>
                         @endif
                         <div class="flex justify-between gap-2 text-merapiText-secondary">
-                            <span>Asuransi & Tiket Masuk</span>
+                            <span>Tiket Masuk</span>
                             <span class="font-semibold text-emerald-700 whitespace-nowrap">Termasuk paket</span>
                         </div>
                         <div class="pt-2 border-t border-wukirsari-border flex justify-between items-baseline gap-2">
@@ -666,21 +666,41 @@
 .option-card.sel .po-check { opacity: 1 !important; }
 </style>
 
+<script type="application/json" id="payment-config">@json([
+    'bookingCode' => $booking->booking_code,
+    'chargeUrl' => route('booking.charge', $booking->booking_code),
+    'statusUrl' => route('booking.status', $booking->booking_code),
+    'activePaymentUrl' => route('booking.active_payment', $booking->booking_code),
+    'successUrl' => route('booking.success', $booking->booking_code),
+    'csrfToken' => csrf_token(),
+    'basePayAmount' => (int) round($booking->paid_amount),
+    'feeRates' => $frontendFeeRates,
+    'paymentErrorMessage' => $paymentErrorMsg,
+    'initialBriVa' => $initialBriVaPayload,
+    'hasBriVa' => (bool) $hasBriVa,
+    'isCashActive' => (bool) $isCashActive,
+    'briAdminFee' => (int) $briFee['admin_fee'],
+])</script>
+
 <script>
-    var BOOKING_CODE      = '{{ $booking->booking_code }}';
-    var CHARGE_URL        = '{{ route("booking.charge", $booking->booking_code) }}';
-    var STATUS_URL        = '{{ route("booking.status", $booking->booking_code) }}';
-    var ACTIVE_PAYMENT_URL= '{{ route("booking.active_payment", $booking->booking_code) }}';
-    var SUCCESS_URL       = '{{ route("booking.success", $booking->booking_code) }}';
-    var CSRF_TOKEN        = '{{ csrf_token() }}';
-    var BASE_PAY_AMOUNT   = {{ (int) round($booking->paid_amount) }};
-    var FEE_RATES         = @json($frontendFeeRates);
-    var PAYMENT_ERROR_MESSAGE = @json($paymentErrorMsg);
+    var PAYMENT_CONFIG        = JSON.parse(document.getElementById('payment-config').textContent || '{}');
+    var BOOKING_CODE          = PAYMENT_CONFIG.bookingCode;
+    var CHARGE_URL            = PAYMENT_CONFIG.chargeUrl;
+    var STATUS_URL            = PAYMENT_CONFIG.statusUrl;
+    var ACTIVE_PAYMENT_URL    = PAYMENT_CONFIG.activePaymentUrl;
+    var SUCCESS_URL           = PAYMENT_CONFIG.successUrl;
+    var CSRF_TOKEN            = PAYMENT_CONFIG.csrfToken;
+    var BASE_PAY_AMOUNT       = PAYMENT_CONFIG.basePayAmount;
+    var FEE_RATES             = PAYMENT_CONFIG.feeRates;
+    var PAYMENT_ERROR_MESSAGE = PAYMENT_CONFIG.paymentErrorMessage;
+    var BRI_ADMIN_FEE         = PAYMENT_CONFIG.briAdminFee;
+    var HAS_BRI_VA            = Boolean(PAYMENT_CONFIG.hasBriVa);
+    var IS_CASH_ACTIVE        = Boolean(PAYMENT_CONFIG.isCashActive);
 
     var _briPollInterval  = null;
     var _briCountdownInterval = null;
-    var INITIAL_BRI_VA    = @json($initialBriVaPayload);
-    var _briVaIssued      = {{ $hasBriVa ? 'true' : 'false' }};
+    var INITIAL_BRI_VA    = PAYMENT_CONFIG.initialBriVa;
+    var _briVaIssued      = HAS_BRI_VA;
     window._briVaRaw      = INITIAL_BRI_VA ? String(INITIAL_BRI_VA.va_number || '') : '';
     window._briGrossRaw   = INITIAL_BRI_VA ? String(INITIAL_BRI_VA.gross_amount || '') : '';
 
@@ -831,24 +851,20 @@
         if (!list) return;
 
         var steps = {
-            @if($hasBriVa)
-            bri: [],
-            @else
-            bri: [
+            bri: HAS_BRI_VA ? [] : [
                 'Klik tombol <strong>Terbitkan Nomor BRI Virtual Account</strong> di bawah.',
                 'Catat atau salin <strong>Nomor BRIVA</strong> yang muncul.',
                 'Buka BRImo / ATM BRI / Internet Banking, pilih menu <strong>BRIVA</strong>.',
                 'Masukkan nomor BRIVA dan bayar tepat nominal yang tertera.',
                 'E-Tiket akan aktif otomatis setelah pembayaran dikonfirmasi sistem.',
             ],
-            @endif
             dana: [
                 'Metode pembayaran DANA belum tersedia saat ini.',
                 'Gunakan BRI Virtual Account atau Bayar Tunai di Loket Kasir.',
             ],
             cash: [
                 'Datang ke Basecamp paling lambat <strong>30 menit sebelum jadwal</strong>.',
-                'Tunjukkan kode booking <strong>{{ $booking->booking_code }}</strong> ke petugas kasir.',
+                'Tunjukkan kode booking <strong>' + BOOKING_CODE + '</strong> ke petugas kasir.',
                 'Lakukan pembayaran tunai sesuai nominal tagihan.',
                 'Petugas kasir akan memvalidasi dan mengarahkan ke Jeep yang ditugaskan.',
             ],
@@ -1000,7 +1016,7 @@
         if (copyAmtBtn) copyAmtBtn.setAttribute('data-copy', String(grossAmount));
         var subEl = document.getElementById('briGrossSubnote');
         if (subEl) {
-            var adminFee = data.admin_fee || {{ (int)$briFee['admin_fee'] }};
+            var adminFee = data.admin_fee || BRI_ADMIN_FEE;
             subEl.textContent = '(Termasuk biaya admin Rp ' + Number(adminFee).toLocaleString('id-ID') + ')';
         }
 
@@ -1110,9 +1126,9 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-        @if($isCashActive)
-        switchTab('cash');
-        @elseif($hasBriVa)
+        if (IS_CASH_ACTIVE) {
+            switchTab('cash');
+        } else if (HAS_BRI_VA) {
             if (INITIAL_BRI_VA && INITIAL_BRI_VA.is_expired) {
                 setBriExpiredState();
             } else {
@@ -1121,7 +1137,7 @@
                 }
                 startBriPolling();
             }
-        @endif
+        }
         if (!(INITIAL_BRI_VA && INITIAL_BRI_VA.is_expired)) {
             loadActiveBriOnLoad();
         }

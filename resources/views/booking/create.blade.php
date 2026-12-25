@@ -28,34 +28,6 @@
                 Pilih paket wisata lereng Merapi, tentukan jadwal keberangkatan, dan nikmati opsi pembayaran instan (Lunas 100% atau Uang Muka DP 30%).
             </p>
         </div>
-
-        @if(session('info'))
-        <x-alert type="info" :message="session('info')" />
-        @endif
-
-        @if(session('error'))
-        <div class="p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-3xl text-xs sm:text-sm font-semibold shadow-xs flex items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-                <x-icon name="info" class="w-4 h-4 text-rose-700 shrink-0" />
-                <span>{{ session('error') }}</span>
-            </div>
-            <button type="button" onclick="this.parentElement.remove()" class="btn-icon rounded-full inline-flex items-center justify-center text-rose-700 hover:text-rose-950 hover:bg-rose-100 cursor-pointer shrink-0 transition-colors" aria-label="Tutup pesan">
-                <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
-            </button>
-        </div>
-        @endif
-
-        @if($errors->any())
-        <div class="p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-3xl text-xs sm:text-sm font-semibold shadow-xs flex items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-                <x-icon name="info" class="w-4 h-4 text-rose-700 shrink-0" />
-                <span>{{ $errors->first() }}</span>
-            </div>
-            <button type="button" onclick="this.parentElement.remove()" class="btn-icon rounded-full inline-flex items-center justify-center text-rose-700 hover:text-rose-950 hover:bg-rose-100 cursor-pointer shrink-0 transition-colors" aria-label="Tutup pesan">
-                <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
-            </button>
-        </div>
-        @endif
  
         <!-- Form Pengiriman Data ke BookingController@store -->
         <form id="bookForm" action="{{ route('booking.store') }}" method="POST" class="hidden">
@@ -245,7 +217,7 @@
                         <label for="email" class="block text-xs font-bold text-merapiText-primary">
                             Alamat Email Aktif @guest()*@endguest
                         </label>
-                        <input id="email" type="email" autocomplete="email" value="{{ old('customer_email', auth()->user()->email ?? '') }}" {{ auth()->check() ? '' : 'required' }} class="w-full min-w-0 px-4 py-3 rounded-lg border {{ $errors->has('customer_email') ? 'border-rose-600' : 'border-wukirsari-border' }} bg-white text-merapiText-primary text-sm focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" placeholder="Contoh: budi@gmail.com">
+                        <input id="email" type="email" autocomplete="email" value="{{ old('customer_email', auth()->user()->email ?? '') }}" data-guest="{{ auth()->check() ? '0' : '1' }}" {{ auth()->check() ? '' : 'required' }} class="w-full min-w-0 px-4 py-3 rounded-lg border {{ $errors->has('customer_email') ? 'border-rose-600' : 'border-wukirsari-border' }} bg-white text-merapiText-primary text-sm focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-all" placeholder="Contoh: budi@gmail.com">
                         @error('customer_email')
                             <span class="block text-[13px] text-rose-700 font-medium">{{ $message }}</span>
                         @else
@@ -1224,7 +1196,7 @@ $('#submit').onclick = () => {
  
   if (email) {
     const emailVal = email.value.trim();
-    const isGuest = {{ auth()->check() ? 'false' : 'true' }};
+    const isGuest = email.dataset.guest === '1';
     if ((isGuest && !emailVal) || (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal))) {
       email.classList.add('err');
       toast('Isi alamat email aktif yang valid agar E-Tiket dapat dikirim ke email Anda.');
