@@ -14,8 +14,8 @@ abstract class TestCase extends BaseTestCase
         parent::setUp();
 
         $this->tempBasecampSettingsPath = sys_get_temp_dir()
-            . DIRECTORY_SEPARATOR
-            . 'wkr_test_basecamp_settings_' . bin2hex(random_bytes(8)) . '.json';
+            .DIRECTORY_SEPARATOR
+            .'wkr_test_basecamp_settings_'.bin2hex(random_bytes(8)).'.json';
 
         $originalPath = storage_path('app/basecamp_settings.json');
         if (is_file($originalPath)) {

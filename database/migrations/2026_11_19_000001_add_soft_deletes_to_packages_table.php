@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        if (!Schema::hasColumn('packages', 'deleted_at')) {
+        if (! Schema::hasColumn('packages', 'deleted_at')) {
             Schema::table('packages', function (Blueprint $table) {
                 $table->softDeletes();
             });

@@ -20,7 +20,7 @@ class DatabaseBackupRunner
         $this->raiseExecutionTimeLimit();
 
         $binary = $this->normalizeBinaryPath($binaryPath);
-        if ($binary === '' || !is_file($binary)) {
+        if ($binary === '' || ! is_file($binary)) {
             throw new RuntimeException('mysqldump tidak ditemukan.');
         }
 
@@ -54,7 +54,7 @@ class DatabaseBackupRunner
         try {
             $process->run();
 
-            if (!$process->isSuccessful()) {
+            if (! $process->isSuccessful()) {
                 $error = $this->sanitizeSensitiveText(
                     trim($process->getErrorOutput() ?: $process->getOutput()),
                     $password,
@@ -62,12 +62,12 @@ class DatabaseBackupRunner
                     $host
                 );
                 throw new RuntimeException(
-                    'Proses mysqldump gagal dijalankan (exit code ' . $process->getExitCode() . '): ' . ($error !== '' ? $error : 'tanpa pesan error')
+                    'Proses mysqldump gagal dijalankan (exit code '.$process->getExitCode().'): '.($error !== '' ? $error : 'tanpa pesan error')
                 );
             }
         } catch (ProcessTimedOutException $e) {
             throw new RuntimeException(
-                'Proses backup melebihi batas waktu (' . self::PROCESS_TIMEOUT_SECONDS . ' detik).',
+                'Proses backup melebihi batas waktu ('.self::PROCESS_TIMEOUT_SECONDS.' detik).',
                 0,
                 $e
             );
@@ -87,7 +87,7 @@ class DatabaseBackupRunner
         $this->raiseExecutionTimeLimit();
 
         $binary = $this->normalizeBinaryPath($binaryPath);
-        if ($binary === '' || !is_file($binary)) {
+        if ($binary === '' || ! is_file($binary)) {
             throw new RuntimeException('Binary mysql client tidak ditemukan.');
         }
 
@@ -119,19 +119,19 @@ class DatabaseBackupRunner
                     $password,
                     dirname($inputSqlPath)
                 );
-                $command[] = '--defaults-extra-file=' . $this->normalizeOptionPath($defaultsFile);
+                $command[] = '--defaults-extra-file='.$this->normalizeOptionPath($defaultsFile);
             } catch (\Throwable $e) {
                 @fclose($stream);
                 throw $e;
             }
         } else {
-            $command[] = '--host=' . $host;
-            $command[] = '--port=' . $port;
+            $command[] = '--host='.$host;
+            $command[] = '--port='.$port;
             if ($socket !== '') {
-                $command[] = '--socket=' . $socket;
+                $command[] = '--socket='.$socket;
             }
             if ($username !== '') {
-                $command[] = '--user=' . $username;
+                $command[] = '--user='.$username;
             }
         }
 
@@ -143,7 +143,7 @@ class DatabaseBackupRunner
         try {
             $process->run();
 
-            if (!$process->isSuccessful()) {
+            if (! $process->isSuccessful()) {
                 $error = $this->sanitizeSensitiveText(
                     trim($process->getErrorOutput() ?: $process->getOutput()),
                     $password,
@@ -151,12 +151,12 @@ class DatabaseBackupRunner
                     $host
                 );
                 throw new RuntimeException(
-                    'Proses restore mysql gagal dijalankan (exit code ' . $process->getExitCode() . '): ' . ($error !== '' ? $error : 'tanpa pesan error')
+                    'Proses restore mysql gagal dijalankan (exit code '.$process->getExitCode().'): '.($error !== '' ? $error : 'tanpa pesan error')
                 );
             }
         } catch (ProcessTimedOutException $e) {
             throw new RuntimeException(
-                'Proses restore melebihi batas waktu (' . self::PROCESS_TIMEOUT_SECONDS . ' detik).',
+                'Proses restore melebihi batas waktu ('.self::PROCESS_TIMEOUT_SECONDS.' detik).',
                 0,
                 $e
             );
@@ -193,21 +193,21 @@ class DatabaseBackupRunner
         $command = [$binary];
 
         if ($defaultsFile !== null && $defaultsFile !== '') {
-            $command[] = '--defaults-extra-file=' . $this->normalizeOptionPath($defaultsFile);
+            $command[] = '--defaults-extra-file='.$this->normalizeOptionPath($defaultsFile);
         } else {
-            $command[] = '--host=' . $host;
-            $command[] = '--port=' . $port;
+            $command[] = '--host='.$host;
+            $command[] = '--port='.$port;
             if ($socket !== '') {
-                $command[] = '--socket=' . $socket;
+                $command[] = '--socket='.$socket;
             }
             if ($username !== '') {
-                $command[] = '--user=' . $username;
+                $command[] = '--user='.$username;
             }
         }
 
         // Opsi aman umum yang kompatibel dengan MariaDB maupun MySQL;
         // jangan menyertakan --column-statistics=0 atau --set-gtid-purged saat klien MariaDB terdeteksi.
-        if (!$isMariaDb) {
+        if (! $isMariaDb) {
             // Gunakan hanya opsi aman umum tanpa flag khusus versi agar portabel di MySQL/MariaDB.
         }
         $command[] = '--single-transaction';
@@ -217,11 +217,11 @@ class DatabaseBackupRunner
 
         foreach ($ignoreTables as $table) {
             if (is_string($table) && $table !== '' && $database !== '') {
-                $command[] = '--ignore-table=' . $database . '.' . $table;
+                $command[] = '--ignore-table='.$database.'.'.$table;
             }
         }
 
-        $command[] = '--result-file=' . $this->normalizeNativePath($outputSqlPath);
+        $command[] = '--result-file='.$this->normalizeNativePath($outputSqlPath);
         $command[] = $database;
 
         return $command;
@@ -230,14 +230,14 @@ class DatabaseBackupRunner
     /**
      * Mendeteksi apakah binary mysqldump adalah MariaDB melalui keluaran --version.
      *
-     * @param array<string, string> $env
+     * @param  array<string, string>  $env
      */
     public function isMariaDbClient(string $binaryPath, array $env = []): bool
     {
         try {
             $process = new Process([$binaryPath, '--version'], base_path(), $env ?: $this->buildProcessEnvironment(), null, 10);
             $process->run();
-            $output = trim($process->getOutput() . ' ' . $process->getErrorOutput());
+            $output = trim($process->getOutput().' '.$process->getErrorOutput());
 
             return stripos($output, 'mariadb') !== false;
         } catch (\Throwable) {
@@ -283,10 +283,10 @@ class DatabaseBackupRunner
             }
         }
 
-        if (!isset($env['SystemRoot'])) {
+        if (! isset($env['SystemRoot'])) {
             $env['SystemRoot'] = $env['windir'] ?? 'C:\\Windows';
         }
-        if (!isset($env['windir'])) {
+        if (! isset($env['windir'])) {
             $env['windir'] = $env['SystemRoot'];
         }
 
@@ -332,27 +332,27 @@ class DatabaseBackupRunner
     ): string {
         $dir = is_dir($preferredDir) && is_writable($preferredDir) ? $preferredDir : sys_get_temp_dir();
         $tempFile = rtrim($this->normalizeNativePath($dir), DIRECTORY_SEPARATOR)
-            . DIRECTORY_SEPARATOR
-            . '.tmp_mycnf_' . bin2hex(random_bytes(8)) . '.cnf';
+            .DIRECTORY_SEPARATOR
+            .'.tmp_mycnf_'.bin2hex(random_bytes(8)).'.cnf';
 
         $escape = static fn (string $val): string => str_replace(['\\', '"', "\r", "\n"], ['\\\\', '\\"', '', ''], $val);
 
         $lines = [
             '[client]',
-            'host="' . $escape($host) . '"',
-            'port=' . ($port > 0 ? $port : 3306),
+            'host="'.$escape($host).'"',
+            'port='.($port > 0 ? $port : 3306),
         ];
         if ($socket !== '') {
-            $lines[] = 'socket="' . $escape($socket) . '"';
+            $lines[] = 'socket="'.$escape($socket).'"';
         }
         if ($username !== '') {
-            $lines[] = 'user="' . $escape($username) . '"';
+            $lines[] = 'user="'.$escape($username).'"';
         }
         if ($password !== '') {
-            $lines[] = 'password="' . $escape($password) . '"';
+            $lines[] = 'password="'.$escape($password).'"';
         }
 
-        $content = implode("\n", $lines) . "\n";
+        $content = implode("\n", $lines)."\n";
 
         if (@file_put_contents($tempFile, $content) === false) {
             @unlink($tempFile);

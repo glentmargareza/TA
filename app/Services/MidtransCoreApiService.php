@@ -4,13 +4,15 @@ namespace App\Services;
 
 use App\Models\Booking;
 use App\Models\Payment;
-use App\Services\PaymentFeeService;
-use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Midtrans\Config;
+use Midtrans\CoreApi;
+use Midtrans\Transaction;
 
 class MidtransCoreApiService
 {
@@ -24,11 +26,11 @@ class MidtransCoreApiService
      */
     protected function configureMidtrans(): void
     {
-        \Midtrans\Config::$serverKey = config('services.midtrans.server_key');
-        \Midtrans\Config::$clientKey = config('services.midtrans.client_key');
-        \Midtrans\Config::$isProduction = (bool) config('services.midtrans.is_production', false);
-        \Midtrans\Config::$isSanitized = (bool) config('services.midtrans.is_sanitized', true);
-        \Midtrans\Config::$is3ds = (bool) config('services.midtrans.is_3ds', true);
+        Config::$serverKey = config('services.midtrans.server_key');
+        Config::$clientKey = config('services.midtrans.client_key');
+        Config::$isProduction = (bool) config('services.midtrans.is_production', false);
+        Config::$isSanitized = (bool) config('services.midtrans.is_sanitized', true);
+        Config::$is3ds = (bool) config('services.midtrans.is_3ds', true);
     }
 
     /**
@@ -39,7 +41,7 @@ class MidtransCoreApiService
         // 1. Guard: Booking harus berstatus PENDING
         if ($booking->booking_status !== 'PENDING') {
             throw ValidationException::withMessages([
-                'booking' => 'Reservasi ini sudah terbayar atau tidak dalam status menunggu pembayaran.'
+                'booking' => 'Reservasi ini sudah terbayar atau tidak dalam status menunggu pembayaran.',
             ]);
         }
 
@@ -55,12 +57,12 @@ class MidtransCoreApiService
             if ($customAmount !== null) {
                 if ($customAmount < $minDpInt) {
                     throw ValidationException::withMessages([
-                        'amount' => 'Nominal pembayaran DP minimal 30% sebesar Rp ' . number_format($minDpInt, 0, ',', '.')
+                        'amount' => 'Nominal pembayaran DP minimal 30% sebesar Rp '.number_format($minDpInt, 0, ',', '.'),
                     ]);
                 }
                 if ($customAmount > $totalAmountInt) {
                     throw ValidationException::withMessages([
-                        'amount' => 'Nominal pembayaran tidak boleh melebihi total tagihan sebesar Rp ' . number_format($totalAmountInt, 0, ',', '.')
+                        'amount' => 'Nominal pembayaran tidak boleh melebihi total tagihan sebesar Rp '.number_format($totalAmountInt, 0, ',', '.'),
                     ]);
                 }
                 if ($customAmount === $totalAmountInt) {
@@ -89,14 +91,14 @@ class MidtransCoreApiService
         $grossAmount = $feeData['total_amount'];
 
         // 5. Generate order_id Unik dengan Entropi Tinggi
-        $orderId = $booking->booking_code . '-TRX-' . strtoupper(Str::random(6));
+        $orderId = $booking->booking_code.'-TRX-'.strtoupper(Str::random(6));
 
         // 6. Susun Payload Sesuai Metode Pembayaran Resmi Midtrans
         $payload = $this->buildChargePayload($booking, $orderId, $chargeAmount, $adminFee, $feeData, $paymentMethod, $paymentStage);
 
         // 7. Pastikan Server Key tersedia sebelum memanggil Midtrans API
         $serverKey = config('services.midtrans.server_key');
-        if (!is_string($serverKey) || trim($serverKey) === '') {
+        if (! is_string($serverKey) || trim($serverKey) === '') {
             Log::error("Midtrans Server Key belum dikonfigurasi saat memproses charge [{$orderId}].");
             throw new \RuntimeException('Konfigurasi gateway pembayaran belum tersedia.');
         }
@@ -105,8 +107,8 @@ class MidtransCoreApiService
         try {
             $response = $this->executeMidtransCharge($payload);
         } catch (\Exception $e) {
-            Log::error("Midtrans Core API Charge Error [{$orderId}]: " . $e->getMessage());
-            throw new \RuntimeException('Gagal menghubungi gateway pembayaran Midtrans: ' . $e->getMessage(), $e->getCode(), $e);
+            Log::error("Midtrans Core API Charge Error [{$orderId}]: ".$e->getMessage());
+            throw new \RuntimeException('Gagal menghubungi gateway pembayaran Midtrans: '.$e->getMessage(), $e->getCode(), $e);
         }
 
         // 9. Ekstraksi dan Normalisasi Data Respons
@@ -123,7 +125,7 @@ class MidtransCoreApiService
 
         // 12. Sinkronkan lock_expires_at booking dengan masa berlaku transaksi online Midtrans
         $onlineExpiresAt = $payment->expires_at
-            ?? (!empty($normalizedData['expires_at'])
+            ?? (! empty($normalizedData['expires_at'])
                 ? Carbon::parse($normalizedData['expires_at'], 'Asia/Jakarta')
                 : now('Asia/Jakarta')->addMinutes(30));
 
@@ -139,7 +141,7 @@ class MidtransCoreApiService
      */
     protected function executeMidtransCharge(array $payload)
     {
-        return \Midtrans\CoreApi::charge($payload);
+        return CoreApi::charge($payload);
     }
 
     /**
@@ -151,38 +153,38 @@ class MidtransCoreApiService
 
         $itemDetails = [
             [
-                'id'       => (string) $booking->package_id,
-                'price'    => $baseAmount,
+                'id' => (string) $booking->package_id,
+                'price' => $baseAmount,
                 'quantity' => 1,
-                'name'     => ($paymentStage === 'DOWN_PAYMENT' ? 'DP (30%) ' : 'Lunas ') . substr($booking->package->name, 0, 35),
+                'name' => ($paymentStage === 'DOWN_PAYMENT' ? 'DP (30%) ' : 'Lunas ').substr($booking->package->name, 0, 35),
             ],
         ];
 
         // Tambahkan item biaya admin terpisah agar sum(item_details) == gross_amount tanpa double count
         if ($adminFee > 0) {
             $itemDetails[] = [
-                'id'       => 'FEE-ADMIN',
-                'price'    => $adminFee,
+                'id' => 'FEE-ADMIN',
+                'price' => $adminFee,
                 'quantity' => 1,
-                'name'     => substr($feeData['method_name'] ?? 'Biaya Layanan Admin', 0, 45),
+                'name' => substr($feeData['method_name'] ?? 'Biaya Layanan Admin', 0, 45),
             ];
         }
 
         $payload = [
             'transaction_details' => [
-                'order_id'     => $orderId,
+                'order_id' => $orderId,
                 'gross_amount' => $grossAmount,
             ],
             'customer_details' => [
                 'first_name' => $booking->customer_name,
-                'phone'      => $booking->customer_phone,
-                'email'      => $booking->customer_email ?? 'wisatawan@jeepwukirsari.id',
+                'phone' => $booking->customer_phone,
+                'email' => $booking->customer_email ?? 'wisatawan@jeepwukirsari.id',
             ],
             'item_details' => $itemDetails,
             'custom_expiry' => [
-                'order_time'      => now()->format('Y-m-d H:i:s O'),
+                'order_time' => now()->format('Y-m-d H:i:s O'),
                 'expiry_duration' => 30,
-                'unit'            => 'minute',
+                'unit' => 'minute',
             ],
         ];
 
@@ -211,7 +213,7 @@ class MidtransCoreApiService
                 $payload['payment_type'] = 'echannel';
                 $payload['echannel'] = [
                     'bill_info1' => 'Tagihan Jeep:',
-                    'bill_info2' => 'Wukirsari Tour'
+                    'bill_info2' => 'Wukirsari Tour',
                 ];
                 break;
 
@@ -224,20 +226,20 @@ class MidtransCoreApiService
                 $payload['payment_type'] = 'gopay';
                 $payload['gopay'] = [
                     'enable_callback' => true,
-                    'callback_url' => route('booking.payment', $booking->booking_code)
+                    'callback_url' => route('booking.payment', $booking->booking_code),
                 ];
                 break;
 
             case 'shopeepay':
                 $payload['payment_type'] = 'shopeepay';
                 $payload['shopeepay'] = [
-                    'callback_url' => route('booking.payment', $booking->booking_code)
+                    'callback_url' => route('booking.payment', $booking->booking_code),
                 ];
                 break;
 
             default:
                 throw ValidationException::withMessages([
-                    'payment_method' => 'Metode pembayaran tidak didukung.'
+                    'payment_method' => 'Metode pembayaran tidak didukung.',
                 ]);
         }
 
@@ -250,11 +252,11 @@ class MidtransCoreApiService
     protected function extractNormalizedResponse($response, string $orderId, string $paymentMethod, int $grossAmount, int $baseAmount = 0, int $adminFee = 0, array $feeBreakdown = []): array
     {
         $responseObj = is_object($response) ? $response : (object) $response;
-        
+
         $vaNumber = null;
-        if (!empty($responseObj->va_numbers) && is_array($responseObj->va_numbers)) {
+        if (! empty($responseObj->va_numbers) && is_array($responseObj->va_numbers)) {
             $vaNumber = $responseObj->va_numbers[0]->va_number ?? null;
-        } elseif (!empty($responseObj->permata_va_number)) {
+        } elseif (! empty($responseObj->permata_va_number)) {
             $vaNumber = $responseObj->permata_va_number;
         }
 
@@ -263,7 +265,7 @@ class MidtransCoreApiService
 
         $qrUrl = null;
         $deeplinkUrl = null;
-        if (!empty($responseObj->actions) && is_array($responseObj->actions)) {
+        if (! empty($responseObj->actions) && is_array($responseObj->actions)) {
             foreach ($responseObj->actions as $action) {
                 $actionObj = (object) $action;
                 if (($actionObj->name ?? '') === 'generate-qr-code') {
@@ -278,7 +280,7 @@ class MidtransCoreApiService
         $qrString = $responseObj->qr_string ?? null;
 
         $expiresAt = null;
-        if (!empty($responseObj->expiry_time)) {
+        if (! empty($responseObj->expiry_time)) {
             try {
                 $expiresAt = Carbon::parse($responseObj->expiry_time);
             } catch (\Exception $e) {
@@ -314,14 +316,14 @@ class MidtransCoreApiService
     protected function persistPaymentRecord(Booking $booking, array $normalizedData, string $paymentStage): Payment
     {
         $hasOrderIdCol = Schema::hasColumn('payments', 'order_id');
-        $hasBaseCol    = Schema::hasColumn('payments', 'base_amount');
-        $hasFeeCol     = Schema::hasColumn('payments', 'admin_fee');
+        $hasBaseCol = Schema::hasColumn('payments', 'base_amount');
+        $hasFeeCol = Schema::hasColumn('payments', 'admin_fee');
 
         $baseAmount = $normalizedData['base_amount'] ?? $normalizedData['gross_amount'];
-        $adminFee   = $normalizedData['admin_fee'] ?? 0;
+        $adminFee = $normalizedData['admin_fee'] ?? 0;
 
         $payloadResponse = array_merge($normalizedData['raw_response'] ?? [], [
-            'fee_breakdown' => $normalizedData['fee_breakdown'] ?? []
+            'fee_breakdown' => $normalizedData['fee_breakdown'] ?? [],
         ]);
 
         if ($hasOrderIdCol) {
@@ -375,6 +377,7 @@ class MidtransCoreApiService
             $payment = Payment::create($attributes);
 
             Cache::put("payment_payload_{$normalizedData['order_id']}", $normalizedData, 1800);
+
             return $payment;
         }
     }
@@ -413,9 +416,9 @@ class MidtransCoreApiService
         $hasOrderIdCol = Schema::hasColumn('payments', 'order_id');
 
         $baseAmount = (int) round($payment->base_amount ?? ($payment->gross_amount - ($payment->admin_fee ?? 0)));
-        $adminFee   = (int) round($payment->admin_fee ?? 0);
+        $adminFee = (int) round($payment->admin_fee ?? 0);
 
-        if ($hasOrderIdCol && !empty($payment->order_id)) {
+        if ($hasOrderIdCol && ! empty($payment->order_id)) {
             return [
                 'order_id' => $payment->order_id,
                 'transaction_id' => $payment->transaction_ref,
@@ -442,21 +445,22 @@ class MidtransCoreApiService
         }
 
         // Fallback andal jika cache kedaluwarsa: panggil status Midtrans langsung via API
-        if (!empty($payment->transaction_ref)) {
+        if (! empty($payment->transaction_ref)) {
             try {
-                $statusResp = \Midtrans\Transaction::status($payment->transaction_ref);
+                $statusResp = Transaction::status($payment->transaction_ref);
                 if ($statusResp) {
                     $extracted = $this->extractNormalizedResponse(
-                        $statusResp, 
-                        $payment->transaction_ref, 
-                        $payment->payment_type ?? 'bank_transfer', 
+                        $statusResp,
+                        $payment->transaction_ref,
+                        $payment->payment_type ?? 'bank_transfer',
                         (int) round($payment->gross_amount)
                     );
                     Cache::put("payment_payload_{$payment->transaction_ref}", $extracted, 1800);
+
                     return $extracted;
                 }
             } catch (\Exception $e) {
-                Log::warning("Inquiry status Midtrans fallback dilewati: " . $e->getMessage());
+                Log::warning('Inquiry status Midtrans fallback dilewati: '.$e->getMessage());
             }
         }
 

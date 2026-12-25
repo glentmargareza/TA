@@ -1,20 +1,20 @@
 <?php
 
+use App\Models\ActivityLog;
+use App\Models\Booking;
+use App\Models\BookingAssignment;
+use App\Models\Jeep;
+use App\Models\Payment;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
-use App\Models\Booking;
-use App\Models\Payment;
-use App\Models\BookingAssignment;
-use App\Models\Jeep;
-use App\Models\ActivityLog;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
 Artisan::command('bookings:clear', function () {
-    $this->info("Menghitung data booking sebelum pembersihan...");
+    $this->info('Menghitung data booking sebelum pembersihan...');
     $bookingCount = Booking::count();
     $paymentCount = Payment::count();
     $assignmentCount = BookingAssignment::count();
@@ -47,4 +47,3 @@ Artisan::command('bookings:clear', function () {
 
     $this->info("Berhasil! Seluruh data booking ({$bookingCount} data) telah dihapus bersih dan ID telah di-reset.");
 })->purpose('Menghapus semua data booking, pembayaran, dan penugasan armada');
-

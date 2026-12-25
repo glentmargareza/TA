@@ -106,7 +106,7 @@ class AdminSecurityTest extends TestCase
         Config::set('database.default', 'sqlite');
 
         try {
-            $this->expectException(\RuntimeException::class);
+            $this->expectException(RuntimeException::class);
             $service->createDatabaseBackup();
         } finally {
             Config::set('database.default', $originalDefault);
@@ -128,9 +128,9 @@ class AdminSecurityTest extends TestCase
         }
 
         foreach (['..%2F.env', 'a.php', '..sql'] as $badUrlSegment) {
-            $this->actingAs($admin)->get('/admin/keamanan/backup/' . $badUrlSegment . '/download')->assertStatus(404);
-            $this->actingAs($admin)->delete('/admin/keamanan/backup/' . $badUrlSegment)->assertStatus(404);
-            $this->actingAs($admin)->post('/admin/keamanan/backup/' . $badUrlSegment . '/restore', [
+            $this->actingAs($admin)->get('/admin/keamanan/backup/'.$badUrlSegment.'/download')->assertStatus(404);
+            $this->actingAs($admin)->delete('/admin/keamanan/backup/'.$badUrlSegment)->assertStatus(404);
+            $this->actingAs($admin)->post('/admin/keamanan/backup/'.$badUrlSegment.'/restore', [
                 'confirmation' => 'RESTORE',
             ])->assertStatus(404);
         }
@@ -146,7 +146,8 @@ class AdminSecurityTest extends TestCase
 
         Carbon::setTestNow(Carbon::create(2026, 12, 15, 14, 30, 5, 'Asia/Jakarta'));
 
-        $fakeRunner = new class extends DatabaseBackupRunner {
+        $fakeRunner = new class extends DatabaseBackupRunner
+        {
             public int $dumpCalls = 0;
 
             public function dump(array $dbConfig, string $binaryPath, string $outputSqlPath): void
@@ -161,12 +162,12 @@ class AdminSecurityTest extends TestCase
         $this->app->instance(SecurityMaintenanceService::class, $service);
 
         try {
-            $dbName = (string) config('database.connections.' . config('database.default') . '.database', 'database');
+            $dbName = (string) config('database.connections.'.config('database.default').'.database', 'database');
             $safeDb = trim((string) preg_replace('/[^A-Za-z0-9_-]+/', '_', $dbName), '_-') ?: 'database';
 
             // 1. Buat backup pertama (tidak memanggil mysqldump sungguhan)
             $res1 = $this->actingAs($admin)->post('/admin/keamanan/backup');
-            $res1->assertRedirect(route('admin.security') . '#backup');
+            $res1->assertRedirect(route('admin.security').'#backup');
             $res1->assertSessionHas('success');
 
             $expected1 = "backup_{$safeDb}_2026-12-15_14-30-05.sql";
@@ -176,7 +177,7 @@ class AdminSecurityTest extends TestCase
 
             // 2. Buat backup kedua pada detik yang sama -> harus mendapat akhiran _2
             $res2 = $this->actingAs($admin)->post('/admin/keamanan/backup');
-            $res2->assertRedirect(route('admin.security') . '#backup');
+            $res2->assertRedirect(route('admin.security').'#backup');
             $expected2 = "backup_{$safeDb}_2026-12-15_14-30-05_2.sql";
             $createdFiles[] = $expected2;
             $this->assertSame(2, $fakeRunner->dumpCalls);
@@ -191,22 +192,22 @@ class AdminSecurityTest extends TestCase
             $page->assertDontSee('<th class="py-3 px-4">Lokasi Penyimpanan</th>', false);
 
             // 4. Unduh sebagai attachment
-            $download = $this->actingAs($admin)->get('/admin/keamanan/backup/' . $expected1 . '/download');
+            $download = $this->actingAs($admin)->get('/admin/keamanan/backup/'.$expected1.'/download');
             $download->assertStatus(200);
             $disposition = (string) $download->headers->get('content-disposition');
             $this->assertStringContainsString('attachment', $disposition);
             $this->assertStringContainsString($expected1, $disposition);
 
             // 5. Hapus file backup (wajib password admin)
-            $deleteFail = $this->actingAs($admin)->delete('/admin/keamanan/backup/' . $expected2, ['password' => 'wrong']);
-            $deleteFail->assertRedirect(route('admin.security') . '#backup');
+            $deleteFail = $this->actingAs($admin)->delete('/admin/keamanan/backup/'.$expected2, ['password' => 'wrong']);
+            $deleteFail->assertRedirect(route('admin.security').'#backup');
             $deleteFail->assertSessionHas('error');
-            $this->assertFileExists($service->getBackupDirectory() . DIRECTORY_SEPARATOR . $expected2);
+            $this->assertFileExists($service->getBackupDirectory().DIRECTORY_SEPARATOR.$expected2);
 
-            $delete = $this->actingAs($admin)->delete('/admin/keamanan/backup/' . $expected2, ['password' => 'AdminSecret!2026']);
-            $delete->assertRedirect(route('admin.security') . '#backup');
+            $delete = $this->actingAs($admin)->delete('/admin/keamanan/backup/'.$expected2, ['password' => 'AdminSecret!2026']);
+            $delete->assertRedirect(route('admin.security').'#backup');
             $delete->assertSessionHas('success');
-            $this->assertFileDoesNotExist($service->getBackupDirectory() . DIRECTORY_SEPARATOR . $expected2);
+            $this->assertFileDoesNotExist($service->getBackupDirectory().DIRECTORY_SEPARATOR.$expected2);
 
             // 6. Pastikan log aktivitas tercatat tanpa emoji
             $recentLogs = ActivityLog::latest('id')->take(4)->get();
@@ -214,12 +215,12 @@ class AdminSecurityTest extends TestCase
             $this->assertTrue($recentLogs->contains('title', 'Unduh File Backup Database'));
             $this->assertTrue($recentLogs->contains('title', 'Hapus File Backup Database'));
             foreach ($recentLogs as $log) {
-                $this->assertSame(0, preg_match('/\p{Extended_Pictographic}/u', $log->title . ' ' . $log->message));
+                $this->assertSame(0, preg_match('/\p{Extended_Pictographic}/u', $log->title.' '.$log->message));
             }
         } finally {
             Carbon::setTestNow();
             foreach ($createdFiles as $f) {
-                $p = storage_path('app/private/backups/' . $f);
+                $p = storage_path('app/private/backups/'.$f);
                 if (is_file($p)) {
                     @unlink($p);
                 }
@@ -231,7 +232,8 @@ class AdminSecurityTest extends TestCase
     {
         $admin = $this->getAdminUser();
 
-        $failingRunner = new class extends DatabaseBackupRunner {
+        $failingRunner = new class extends DatabaseBackupRunner
+        {
             public function dump(array $dbConfig, string $binaryPath, string $outputSqlPath): void
             {
                 throw new RuntimeException('mysqldump failed with secret_password_123 and command details');
@@ -242,7 +244,7 @@ class AdminSecurityTest extends TestCase
         $this->app->instance(SecurityMaintenanceService::class, $this->app->make(SecurityMaintenanceService::class));
 
         $response = $this->actingAs($admin)->post('/admin/keamanan/backup');
-        $response->assertRedirect(route('admin.security') . '#backup');
+        $response->assertRedirect(route('admin.security').'#backup');
         $response->assertSessionHas('error', 'Backup belum berhasil dibuat. Silakan coba lagi.');
     }
 
@@ -250,7 +252,8 @@ class AdminSecurityTest extends TestCase
     {
         $admin = $this->getAdminUser();
 
-        $failingRunner = new class extends DatabaseBackupRunner {
+        $failingRunner = new class extends DatabaseBackupRunner
+        {
             public string $message = '';
 
             public function dump(array $dbConfig, string $binaryPath, string $outputSqlPath): void
@@ -273,7 +276,7 @@ class AdminSecurityTest extends TestCase
             $failingRunner->message = $rawError;
 
             $response = $this->actingAs($admin)->post('/admin/keamanan/backup');
-            $response->assertRedirect(route('admin.security') . '#backup');
+            $response->assertRedirect(route('admin.security').'#backup');
 
             $flashError = (string) session('error');
             $this->assertStringContainsString($expectedFriendly, $flashError);
@@ -284,7 +287,7 @@ class AdminSecurityTest extends TestCase
     #[Group('integration')]
     public function test_real_mysqldump_runner_backs_up_separate_test_database_with_create_table(): void
     {
-        $realRunner = new DatabaseBackupRunner();
+        $realRunner = new DatabaseBackupRunner;
         $this->app->instance(DatabaseBackupRunner::class, $realRunner);
         $service = new SecurityMaintenanceService($realRunner);
 
@@ -305,7 +308,7 @@ class AdminSecurityTest extends TestCase
             $this->markTestSkipped('Konfigurasi username MySQL kosong.');
         }
 
-        $testDb = 'wkr_backup_test_' . bin2hex(random_bytes(4));
+        $testDb = 'wkr_backup_test_'.bin2hex(random_bytes(4));
         $createdSqlPath = null;
         $pdo = null;
         $hadSystemRoot = array_key_exists('SystemRoot', $_SERVER);
@@ -324,7 +327,7 @@ class AdminSecurityTest extends TestCase
                 $pdo->exec("CREATE DATABASE `{$testDb}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
                 $pdo->exec("CREATE TABLE `{$testDb}`.`backup_integration_probe` (`id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, `label` VARCHAR(64) NOT NULL)");
             } catch (\Throwable $e) {
-                $this->markTestSkipped('Database tes terpisah tidak dapat dibuat di lingkungan ini: ' . $e->getMessage());
+                $this->markTestSkipped('Database tes terpisah tidak dapat dibuat di lingkungan ini: '.$e->getMessage());
             }
 
             Config::set('database.default', 'mysql');
@@ -381,10 +384,14 @@ class AdminSecurityTest extends TestCase
 
         Carbon::setTestNow(Carbon::create(2026, 12, 15, 15, 0, 0, 'Asia/Jakarta'));
 
-        $fakeRunner = new class extends DatabaseBackupRunner {
+        $fakeRunner = new class extends DatabaseBackupRunner
+        {
             public array $callOrder = [];
+
             public ?string $safetyPath = null;
+
             public ?string $restoredFromPath = null;
+
             public bool $safetyExistedBeforeRestore = false;
 
             public function dump(array $dbConfig, string $binaryPath, string $outputSqlPath): void
@@ -399,7 +406,7 @@ class AdminSecurityTest extends TestCase
                 $this->callOrder[] = 'restore';
                 $this->restoredFromPath = $inputSqlPath;
                 $dir = dirname($inputSqlPath);
-                $preRestores = glob($dir . DIRECTORY_SEPARATOR . 'pre-restore_*.sql') ?: [];
+                $preRestores = glob($dir.DIRECTORY_SEPARATOR.'pre-restore_*.sql') ?: [];
                 $this->safetyExistedBeforeRestore = count($preRestores) > 0 && filesize($preRestores[0]) > 0;
             }
         };
@@ -410,35 +417,35 @@ class AdminSecurityTest extends TestCase
 
         try {
             $backupDir = $service->getBackupDirectory();
-            if (!is_dir($backupDir)) {
+            if (! is_dir($backupDir)) {
                 mkdir($backupDir, 0750, true);
             }
 
             $targetFilename = 'backup_test_restore_2026-12-15_14-00-00.sql';
-            $targetPath = $backupDir . DIRECTORY_SEPARATOR . $targetFilename;
+            $targetPath = $backupDir.DIRECTORY_SEPARATOR.$targetFilename;
             file_put_contents($targetPath, "-- Source backup for restore test\nSELECT 1;\n");
             $cleanupPaths[] = $targetPath;
 
             // 1. Tanpa kata RESTORE yang tepat -> ditolak, layanan tidak dijalankan
-            $invalidConfirm = $this->actingAs($admin)->post('/admin/keamanan/backup/' . $targetFilename . '/restore', [
+            $invalidConfirm = $this->actingAs($admin)->post('/admin/keamanan/backup/'.$targetFilename.'/restore', [
                 'confirmation' => 'restore',
             ]);
-            $invalidConfirm->assertRedirect(route('admin.security') . '#backup');
+            $invalidConfirm->assertRedirect(route('admin.security').'#backup');
             $invalidConfirm->assertSessionHas('error');
             $this->assertSame([], $fakeRunner->callOrder);
 
             // 2. Tanpa password admin yang valid -> ditolak
-            $badPass = $this->actingAs($admin)->post('/admin/keamanan/backup/' . $targetFilename . '/restore', [
+            $badPass = $this->actingAs($admin)->post('/admin/keamanan/backup/'.$targetFilename.'/restore', [
                 'confirmation' => 'RESTORE',
                 'password' => 'wrong-password',
             ]);
-            $badPass->assertRedirect(route('admin.security') . '#backup');
+            $badPass->assertRedirect(route('admin.security').'#backup');
             $badPass->assertSessionHas('error');
             $this->assertSame([], $fakeRunner->callOrder);
 
             // 3. Dengan kata RESTORE + password valid -> pre-restore backup dibuat dulu, lalu restore dipanggil,
             // lalu user di-logout dan diarahkan ke halaman login dengan pesan sukses
-            $restoreResponse = $this->actingAs($admin)->post('/admin/keamanan/backup/' . $targetFilename . '/restore', [
+            $restoreResponse = $this->actingAs($admin)->post('/admin/keamanan/backup/'.$targetFilename.'/restore', [
                 'confirmation' => 'RESTORE',
                 'password' => 'AdminSecret!2026',
             ]);
@@ -454,7 +461,7 @@ class AdminSecurityTest extends TestCase
             $this->assertTrue($fakeRunner->safetyExistedBeforeRestore);
             $this->assertSame(realpath($targetPath), realpath((string) $fakeRunner->restoredFromPath));
 
-            $preFiles = glob($backupDir . DIRECTORY_SEPARATOR . 'pre-restore_*.sql') ?: [];
+            $preFiles = glob($backupDir.DIRECTORY_SEPARATOR.'pre-restore_*.sql') ?: [];
             $this->assertNotEmpty($preFiles);
             foreach ($preFiles as $pf) {
                 $cleanupPaths[] = $pf;
@@ -480,7 +487,8 @@ class AdminSecurityTest extends TestCase
         ]);
         $cleanupPaths = [];
 
-        $failingRestoreRunner = new class extends DatabaseBackupRunner {
+        $failingRestoreRunner = new class extends DatabaseBackupRunner
+        {
             public function dump(array $dbConfig, string $binaryPath, string $outputSqlPath): void
             {
                 file_put_contents($outputSqlPath, "-- Pre-restore safety backup\nSELECT 1;\n");
@@ -498,25 +506,25 @@ class AdminSecurityTest extends TestCase
 
         try {
             $backupDir = $service->getBackupDirectory();
-            if (!is_dir($backupDir)) {
+            if (! is_dir($backupDir)) {
                 mkdir($backupDir, 0750, true);
             }
 
             $targetFilename = 'backup_test_restore_fail_2026-12-17_11-00-00.sql';
-            $targetPath = $backupDir . DIRECTORY_SEPARATOR . $targetFilename;
+            $targetPath = $backupDir.DIRECTORY_SEPARATOR.$targetFilename;
             file_put_contents($targetPath, "-- MariaDB dump\nCREATE TABLE `users` (id INT);\nCREATE TABLE `bookings` (id INT);\n");
             $cleanupPaths[] = $targetPath;
 
-            $response = $this->actingAs($admin)->post('/admin/keamanan/backup/' . $targetFilename . '/restore', [
+            $response = $this->actingAs($admin)->post('/admin/keamanan/backup/'.$targetFilename.'/restore', [
                 'confirmation' => 'RESTORE',
                 'password' => 'AdminSecret!2026',
             ]);
 
-            $response->assertRedirect(route('admin.security') . '#backup');
+            $response->assertRedirect(route('admin.security').'#backup');
             $response->assertSessionHas('error');
             $this->assertAuthenticatedAs($admin);
 
-            foreach (glob($backupDir . DIRECTORY_SEPARATOR . 'pre-restore_*.sql') ?: [] as $pf) {
+            foreach (glob($backupDir.DIRECTORY_SEPARATOR.'pre-restore_*.sql') ?: [] as $pf) {
                 $cleanupPaths[] = $pf;
             }
         } finally {
@@ -533,7 +541,8 @@ class AdminSecurityTest extends TestCase
         $admin = $this->getAdminUser();
         $cleanupPaths = [];
 
-        $capturingRunner = new class extends DatabaseBackupRunner {
+        $capturingRunner = new class extends DatabaseBackupRunner
+        {
             public array $capturedConfig = [];
 
             public function dump(array $dbConfig, string $binaryPath, string $outputSqlPath): void
@@ -551,13 +560,13 @@ class AdminSecurityTest extends TestCase
             $beforeFiles = array_column($service->listBackups(), 'filename');
 
             $response = $this->actingAs($admin)->post('/admin/keamanan/backup');
-            $response->assertRedirect(route('admin.security') . '#backup');
+            $response->assertRedirect(route('admin.security').'#backup');
             $response->assertSessionHas('success');
 
             $afterFiles = array_column($service->listBackups(), 'filename');
             $created = array_values(array_diff($afterFiles, $beforeFiles));
             foreach ($created as $f) {
-                $cleanupPaths[] = $service->getBackupDirectory() . DIRECTORY_SEPARATOR . $f;
+                $cleanupPaths[] = $service->getBackupDirectory().DIRECTORY_SEPARATOR.$f;
             }
 
             $sessionTable = (string) config('session.table', 'sessions');
@@ -569,9 +578,9 @@ class AdminSecurityTest extends TestCase
             $cmd = $capturingRunner->buildDumpCommand(
                 $capturingRunner->capturedConfig,
                 'mysqldump',
-                sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'dummy.sql'
+                sys_get_temp_dir().DIRECTORY_SEPARATOR.'dummy.sql'
             );
-            $this->assertContains('--ignore-table=' . $dbName . '.' . $sessionTable, $cmd);
+            $this->assertContains('--ignore-table='.$dbName.'.'.$sessionTable, $cmd);
         } finally {
             foreach ($cleanupPaths as $p) {
                 if (is_file($p)) {
@@ -602,7 +611,8 @@ class AdminSecurityTest extends TestCase
 
         Carbon::setTestNow(Carbon::create(2026, 12, 17, 11, 45, 30, 'Asia/Jakarta'));
 
-        $spyRunner = new class extends DatabaseBackupRunner {
+        $spyRunner = new class extends DatabaseBackupRunner
+        {
             public int $restoreCalls = 0;
 
             public function restore(array $dbConfig, string $binaryPath, string $inputSqlPath): void
@@ -617,9 +627,9 @@ class AdminSecurityTest extends TestCase
 
         try {
             $validSql = "-- MariaDB dump 10.19  Distrib 10.4.32-MariaDB\n"
-                . "-- Host: 127.0.0.1    Database: db_jeep_wukirsari\n"
-                . "CREATE TABLE `users` (`id` bigint unsigned NOT NULL AUTO_INCREMENT, PRIMARY KEY (`id`));\n"
-                . "CREATE TABLE `bookings` (`id` bigint unsigned NOT NULL AUTO_INCREMENT, PRIMARY KEY (`id`));\n";
+                ."-- Host: 127.0.0.1    Database: db_jeep_wukirsari\n"
+                ."CREATE TABLE `users` (`id` bigint unsigned NOT NULL AUTO_INCREMENT, PRIMARY KEY (`id`));\n"
+                ."CREATE TABLE `bookings` (`id` bigint unsigned NOT NULL AUTO_INCREMENT, PRIMARY KEY (`id`));\n";
 
             $uploaded = UploadedFile::fake()->createWithContent('user_supplied_dangerous_name.sql', $validSql);
 
@@ -628,7 +638,7 @@ class AdminSecurityTest extends TestCase
                 'password' => 'AdminSecret!2026',
             ]);
 
-            $response->assertRedirect(route('admin.security') . '#backup');
+            $response->assertRedirect(route('admin.security').'#backup');
             $response->assertSessionHas('success');
 
             $expectedFilename = 'upload_2026-12-17_11-45-30.sql';
@@ -636,7 +646,7 @@ class AdminSecurityTest extends TestCase
             $cleanupPaths[] = $storedPath;
 
             $this->assertFileExists($storedPath);
-            $this->assertFileDoesNotExist($service->getBackupDirectory() . DIRECTORY_SEPARATOR . 'user_supplied_dangerous_name.sql');
+            $this->assertFileDoesNotExist($service->getBackupDirectory().DIRECTORY_SEPARATOR.'user_supplied_dangerous_name.sql');
             $this->assertSame(0, $spyRunner->restoreCalls);
 
             $page = $this->actingAs($admin)->get('/admin/keamanan');
@@ -648,7 +658,7 @@ class AdminSecurityTest extends TestCase
             $this->assertNotNull($log);
             $this->assertStringContainsString($expectedFilename, $log->message);
             $this->assertStringNotContainsString('user_supplied_dangerous_name', $log->message);
-            $this->assertSame(0, preg_match('/\p{Extended_Pictographic}/u', $log->title . ' ' . $log->message));
+            $this->assertSame(0, preg_match('/\p{Extended_Pictographic}/u', $log->title.' '.$log->message));
         } finally {
             Carbon::setTestNow();
             foreach ($cleanupPaths as $p) {
@@ -673,7 +683,7 @@ class AdminSecurityTest extends TestCase
             'backup_file' => UploadedFile::fake()->createWithContent('backup.sql', $validSql),
             'password' => 'wrong-password',
         ]);
-        $wrongPassResp->assertRedirect(route('admin.security') . '#backup');
+        $wrongPassResp->assertRedirect(route('admin.security').'#backup');
         $wrongPassResp->assertSessionHas('error');
         $this->assertStringContainsString('Kata sandi', (string) session('error'));
 
@@ -682,7 +692,7 @@ class AdminSecurityTest extends TestCase
             'backup_file' => UploadedFile::fake()->createWithContent('backup.php', $validSql),
             'password' => 'AdminSecret!2026',
         ]);
-        $badExtResp->assertRedirect(route('admin.security') . '#backup');
+        $badExtResp->assertRedirect(route('admin.security').'#backup');
         $badExtResp->assertSessionHas('error');
         $this->assertStringContainsString('.sql', (string) session('error'));
 
@@ -691,7 +701,7 @@ class AdminSecurityTest extends TestCase
             'backup_file' => UploadedFile::fake()->createWithContent('empty.sql', ''),
             'password' => 'AdminSecret!2026',
         ]);
-        $emptyResp->assertRedirect(route('admin.security') . '#backup');
+        $emptyResp->assertRedirect(route('admin.security').'#backup');
         $emptyResp->assertSessionHas('error');
         $this->assertStringContainsString('kosong', strtolower((string) session('error')));
 
@@ -700,21 +710,21 @@ class AdminSecurityTest extends TestCase
             'backup_file' => UploadedFile::fake()->createWithContent('noheader.sql', "CREATE TABLE `users` (`id` INT);\nCREATE TABLE `bookings` (`id` INT);\n"),
             'password' => 'AdminSecret!2026',
         ]);
-        $noHeaderResp->assertRedirect(route('admin.security') . '#backup');
+        $noHeaderResp->assertRedirect(route('admin.security').'#backup');
         $noHeaderResp->assertSessionHas('error');
         $this->assertStringContainsString('header', strtolower((string) session('error')));
 
         // 5. File berisi DROP DATABASE atau GRANT ALL ditolak tanpa membocorkan isi SQL
         foreach ([
-            "DROP DATABASE secret_other_db;",
+            'DROP DATABASE secret_other_db;',
             "GRANT ALL PRIVILEGES ON *.* TO 'attacker'@'%' IDENTIFIED BY 'pw';",
         ] as $dangerousLine) {
-            $sqlWithDanger = $validSql . $dangerousLine . "\n";
+            $sqlWithDanger = $validSql.$dangerousLine."\n";
             $dangerResp = $this->actingAs($admin)->post('/admin/keamanan/backup/upload', [
                 'backup_file' => UploadedFile::fake()->createWithContent('danger.sql', $sqlWithDanger),
                 'password' => 'AdminSecret!2026',
             ]);
-            $dangerResp->assertRedirect(route('admin.security') . '#backup');
+            $dangerResp->assertRedirect(route('admin.security').'#backup');
             $dangerResp->assertSessionHas('error');
 
             $errMsg = (string) session('error');
@@ -736,7 +746,7 @@ class AdminSecurityTest extends TestCase
 
         // 1. Admin membuat backup database via POST (dilindungi CSRF otomatis oleh TestCase Laravel)
         $createResponse = $this->actingAs($admin)->post('/admin/keamanan/backup');
-        $createResponse->assertRedirect(route('admin.security') . '#backup');
+        $createResponse->assertRedirect(route('admin.security').'#backup');
         $createResponse->assertSessionHas('success');
 
         $afterFiles = array_column($service->listBackups(), 'filename');
@@ -749,20 +759,20 @@ class AdminSecurityTest extends TestCase
         $this->assertFileExists($storedPath);
         $this->assertGreaterThan(0, filesize($storedPath));
         $this->assertStringContainsString(
-            strtolower(storage_path('app' . DIRECTORY_SEPARATOR . 'private' . DIRECTORY_SEPARATOR . 'backups')),
+            strtolower(storage_path('app'.DIRECTORY_SEPARATOR.'private'.DIRECTORY_SEPARATOR.'backups')),
             strtolower($storedPath)
         );
         $this->assertFileDoesNotExist(public_path($createdFilename));
-        $this->assertFileDoesNotExist(public_path('storage/' . $createdFilename));
+        $this->assertFileDoesNotExist(public_path('storage/'.$createdFilename));
 
         // 2. Admin mengunduh file backup
-        $downloadResponse = $this->actingAs($admin)->get('/admin/keamanan/backup/' . $createdFilename . '/download');
+        $downloadResponse = $this->actingAs($admin)->get('/admin/keamanan/backup/'.$createdFilename.'/download');
         $downloadResponse->assertStatus(200);
         $this->assertStringContainsString($createdFilename, (string) $downloadResponse->headers->get('content-disposition'));
 
         // 3. Hapus hanya file uji yang baru dibuat agar tidak meninggalkan sampah test
-        $deleteResponse = $this->actingAs($admin)->delete('/admin/keamanan/backup/' . $createdFilename, ['password' => 'AdminSecret!2026']);
-        $deleteResponse->assertRedirect(route('admin.security') . '#backup');
+        $deleteResponse = $this->actingAs($admin)->delete('/admin/keamanan/backup/'.$createdFilename, ['password' => 'AdminSecret!2026']);
+        $deleteResponse->assertRedirect(route('admin.security').'#backup');
         $deleteResponse->assertSessionHas('success');
         $this->assertFileDoesNotExist($storedPath);
     }
@@ -831,7 +841,7 @@ class AdminSecurityTest extends TestCase
         // 1. Clean output
         $cleanJson = json_encode([
             'auditReportVersion' => 2,
-            'vulnerabilities' => new \stdClass(),
+            'vulnerabilities' => new \stdClass,
             'metadata' => [
                 'vulnerabilities' => [
                     'info' => 0,
@@ -988,7 +998,7 @@ class AdminSecurityTest extends TestCase
         });
 
         $postResponse = $this->actingAs($admin)->post('/admin/keamanan/audit');
-        $postResponse->assertRedirect(route('admin.security') . '#audit');
+        $postResponse->assertRedirect(route('admin.security').'#audit');
         $postResponse->assertSessionHas('success');
 
         $pageResponse = $this->actingAs($admin)->get('/admin/keamanan');
@@ -1058,7 +1068,7 @@ class AdminSecurityTest extends TestCase
 
         // Admin dapat menekan tombol Periksa Ulang Headers (POST + CSRF)
         $checkResponse = $this->actingAs($admin)->post('/admin/keamanan/headers/check');
-        $checkResponse->assertRedirect(route('admin.security') . '#headers');
+        $checkResponse->assertRedirect(route('admin.security').'#headers');
         $checkResponse->assertSessionHas('success');
     }
 }

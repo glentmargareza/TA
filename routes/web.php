@@ -1,14 +1,15 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\BookingController;
-use App\Http\Controllers\TicketController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminSecurityController;
-use App\Http\Controllers\PaymentWebhookController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PaymentWebhookController;
+use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\TicketController;
+use Illuminate\Support\Facades\Route;
 
 // 1. Rute Publik Wisatawan
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -153,9 +154,7 @@ Route::put('/profile', [AuthController::class, 'updateProfile'])->name('profile.
 Route::post('/profile/claim-booking', [AuthController::class, 'claimBooking'])->middleware(['auth', 'throttle:15,1'])->name('booking.claim');
 
 // 7. Ulasan & Review Wisatawan (Wajib Login untuk menulis)
-Route::get('/ulasan', [\App\Http\Controllers\ReviewController::class, 'index'])->name('reviews.index');
-Route::post('/reviews', [\App\Http\Controllers\ReviewController::class, 'store'])->middleware(['auth', 'throttle:15,1'])->name('reviews.store');
-Route::put('/reviews/{id}', [\App\Http\Controllers\ReviewController::class, 'update'])->middleware(['auth', 'throttle:30,1'])->name('reviews.update');
-Route::delete('/reviews/{id}', [\App\Http\Controllers\ReviewController::class, 'destroy'])->middleware(['auth', 'throttle:20,1'])->name('reviews.destroy');
-
-
+Route::get('/ulasan', [ReviewController::class, 'index'])->name('reviews.index');
+Route::post('/reviews', [ReviewController::class, 'store'])->middleware(['auth', 'throttle:15,1'])->name('reviews.store');
+Route::put('/reviews/{id}', [ReviewController::class, 'update'])->middleware(['auth', 'throttle:30,1'])->name('reviews.update');
+Route::delete('/reviews/{id}', [ReviewController::class, 'destroy'])->middleware(['auth', 'throttle:20,1'])->name('reviews.destroy');

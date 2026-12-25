@@ -16,10 +16,10 @@ class EnsureUserIsAdmin
     {
         $user = Auth::user();
 
-        if (!$user) {
+        if (! $user) {
             if ($request->expectsJson() || $request->ajax()) {
                 return response()->json([
-                    'status'  => 'error',
+                    'status' => 'error',
                     'message' => 'Silakan masuk terlebih dahulu dengan akun Admin.',
                 ], 401);
             }
@@ -28,10 +28,10 @@ class EnsureUserIsAdmin
                 ->with('info', 'Silakan masuk dengan akun Admin Paguyuban untuk membuka portal ini.');
         }
 
-        if (!$user->isAdmin()) {
+        if (! $user->isAdmin()) {
             if ($request->expectsJson() || $request->ajax()) {
                 return response()->json([
-                    'status'  => 'error',
+                    'status' => 'error',
                     'message' => 'Akses ditolak. Hanya Admin yang diizinkan mengakses endpoint ini.',
                 ], 403);
             }
@@ -42,4 +42,3 @@ class EnsureUserIsAdmin
         return $next($request);
     }
 }
-

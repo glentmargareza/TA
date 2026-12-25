@@ -81,10 +81,10 @@ class HomeController extends Controller
             }
         }
 
-        if (!empty($search)) {
+        if (! empty($search)) {
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%");
+                    ->orWhere('description', 'like', "%{$search}%");
             });
         }
 
@@ -98,7 +98,7 @@ class HomeController extends Controller
     {
         $package = Package::where('slug', $slug)->firstOrFail();
         $otherPackages = Package::where('is_active', true)->where('id', '!=', $package->id)->take(3)->get();
-        
+
         $reviews = Review::with('user')
             ->where('package_id', $package->id)
             ->where('is_approved', true)

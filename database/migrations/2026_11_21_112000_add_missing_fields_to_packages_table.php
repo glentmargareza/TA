@@ -9,16 +9,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('packages', function (Blueprint $table) {
-            if (!Schema::hasColumn('packages', 'duration_text')) {
+            if (! Schema::hasColumn('packages', 'duration_text')) {
                 $table->string('duration_text', 50)->nullable()->after('duration_minutes');
             }
-            if (!Schema::hasColumn('packages', 'destinations_count')) {
+            if (! Schema::hasColumn('packages', 'destinations_count')) {
                 $table->integer('destinations_count')->default(5)->after('duration_text');
             }
-            if (!Schema::hasColumn('packages', 'routes_list')) {
+            if (! Schema::hasColumn('packages', 'routes_list')) {
                 $table->json('routes_list')->nullable()->after('destinations_count');
             }
-            if (!Schema::hasColumn('packages', 'gallery_images')) {
+            if (! Schema::hasColumn('packages', 'gallery_images')) {
                 $table->json('gallery_images')->nullable()->after('routes_list');
             }
         });

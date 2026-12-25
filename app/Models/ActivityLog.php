@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
+use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 
 class ActivityLog extends Model
@@ -34,9 +36,6 @@ class ActivityLog extends Model
 
     /**
      * Scope untuk notifikasi yang belum dibaca
-     * 
-     * @param Builder $query
-     * @return Builder
      */
     public function scopeUnread(Builder $query): Builder
     {
@@ -45,10 +44,6 @@ class ActivityLog extends Model
 
     /**
      * Scope untuk aktivitas terbaru
-     * 
-     * @param Builder $query
-     * @param int $limit
-     * @return Builder
      */
     public function scopeRecent(Builder $query, int $limit = 20): Builder
     {
@@ -61,6 +56,7 @@ class ActivityLog extends Model
     public static function cleanTitle(?string $title): string
     {
         $cleaned = preg_replace('/[\p{Extended_Pictographic}\x{FE00}-\x{FE0F}\x{200D}]+/u', '', (string) $title);
+
         return trim((string) preg_replace('/\s+/u', ' ', (string) $cleaned));
     }
 
@@ -69,33 +65,33 @@ class ActivityLog extends Model
      */
     public static function relativeTime($date): string
     {
-        if (!$date) {
+        if (! $date) {
             return '';
         }
 
-        $dt = $date instanceof \Carbon\CarbonInterface ? $date : \Carbon\Carbon::parse($date);
+        $dt = $date instanceof CarbonInterface ? $date : Carbon::parse($date);
         $diff = max(0, (int) $dt->diffInSeconds(now()));
 
         if ($diff < 60) {
             return 'baru saja';
         }
         if ($diff < 3600) {
-            return floor($diff / 60) . ' menit lalu';
+            return floor($diff / 60).' menit lalu';
         }
         if ($diff < 86400) {
-            return floor($diff / 3600) . ' jam lalu';
+            return floor($diff / 3600).' jam lalu';
         }
         if ($diff < 604800) {
-            return floor($diff / 86400) . ' hari lalu';
+            return floor($diff / 86400).' hari lalu';
         }
         if ($diff < 2592000) {
-            return floor($diff / 604800) . ' minggu lalu';
+            return floor($diff / 604800).' minggu lalu';
         }
         if ($diff < 31536000) {
-            return floor($diff / 2592000) . ' bulan lalu';
+            return floor($diff / 2592000).' bulan lalu';
         }
 
-        return floor($diff / 31536000) . ' tahun lalu';
+        return floor($diff / 31536000).' tahun lalu';
     }
 
     /**
@@ -129,7 +125,7 @@ class ActivityLog extends Model
      */
     public static function logPaymentSuccess(Booking $booking, float $amount, string $channel = 'Midtrans Gateway'): self
     {
-        $formattedAmount = 'Rp ' . number_format($amount, 0, ',', '.');
+        $formattedAmount = 'Rp '.number_format($amount, 0, ',', '.');
         $statusLabel = $booking->booking_status === 'FULL_PAID' ? 'LUNAS (100%)' : 'Uang Muka DP (30%)';
 
         return self::create([
@@ -216,4 +212,3 @@ class ActivityLog extends Model
         ]);
     }
 }
-

@@ -22,6 +22,7 @@ class EmailOtpTest extends TestCase
                 $captured = $m[1];
             }
         });
+
         return $captured;
     }
 

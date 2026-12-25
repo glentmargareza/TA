@@ -2,7 +2,10 @@
 
 namespace App\Services;
 
+use App\Http\Middleware\SecurityHeaders;
 use Carbon\Carbon;
+use Illuminate\Contracts\Http\Kernel;
+use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -10,6 +13,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use InvalidArgumentException;
 use RuntimeException;
+use Symfony\Component\Process\Exception\ProcessTimedOutException;
 use Symfony\Component\Process\ExecutableFinder;
 use Symfony\Component\Process\Process;
 
@@ -19,7 +23,7 @@ class SecurityMaintenanceService
 
     public function __construct(?DatabaseBackupRunner $backupRunner = null)
     {
-        $this->backupRunner = $backupRunner ?? new DatabaseBackupRunner();
+        $this->backupRunner = $backupRunner ?? new DatabaseBackupRunner;
     }
 
     /**
@@ -87,7 +91,7 @@ class SecurityMaintenanceService
 
     private function detectBinaryPath(string $binaryName, array $fallbacks): ?string
     {
-        $finder = new ExecutableFinder();
+        $finder = new ExecutableFinder;
         $found = $finder->find($binaryName);
         if ($found && is_file($found)) {
             return $found;
@@ -119,7 +123,7 @@ class SecurityMaintenanceService
             : (array) config("database.connections.{$connectionName}", []);
         $driver = strtolower((string) ($config['driver'] ?? ''));
 
-        if (!in_array($driver, ['mysql', 'mariadb'], true)) {
+        if (! in_array($driver, ['mysql', 'mariadb'], true)) {
             throw new RuntimeException("Backup mysqldump hanya mendukung koneksi MySQL atau MariaDB (saat ini: {$driver}).");
         }
 
@@ -137,27 +141,27 @@ class SecurityMaintenanceService
         }
 
         $backupDir = $this->getBackupDirectory();
-        if (!is_dir($backupDir) && !@mkdir($backupDir, 0750, true) && !is_dir($backupDir)) {
+        if (! is_dir($backupDir) && ! @mkdir($backupDir, 0750, true) && ! is_dir($backupDir)) {
             throw new RuntimeException('Folder backup tidak dapat ditulis.');
         }
-        if (!is_writable($backupDir)) {
+        if (! is_writable($backupDir)) {
             throw new RuntimeException('Folder backup tidak dapat ditulis.');
         }
 
         $config['ignore_tables'] = $this->resolveExcludedSessionAndCacheTables($config, $connectionName);
 
         $filename = $this->generateUniqueBackupFilename($backupDir, $database, $prefix);
-        $finalPath = $backupDir . DIRECTORY_SEPARATOR . $filename;
-        $tempPath = $backupDir . DIRECTORY_SEPARATOR . '.tmp_' . bin2hex(random_bytes(8)) . '.sql';
+        $finalPath = $backupDir.DIRECTORY_SEPARATOR.$filename;
+        $tempPath = $backupDir.DIRECTORY_SEPARATOR.'.tmp_'.bin2hex(random_bytes(8)).'.sql';
 
         try {
             $this->backupRunner->dump($config, $binary, $tempPath);
 
-            if (!is_file($tempPath) || filesize($tempPath) === 0) {
+            if (! is_file($tempPath) || filesize($tempPath) === 0) {
                 throw new RuntimeException('File hasil backup kosong atau tidak berhasil ditulis.');
             }
 
-            if (!@rename($tempPath, $finalPath)) {
+            if (! @rename($tempPath, $finalPath)) {
                 throw new RuntimeException('Folder backup tidak dapat ditulis: gagal memindahkan file backup ke direktori akhir.');
             }
         } catch (\Throwable $e) {
@@ -205,8 +209,8 @@ class SecurityMaintenanceService
         }
 
         if (
-            $e instanceof \Symfony\Component\Process\Exception\ProcessTimedOutException
-            || $e->getPrevious() instanceof \Symfony\Component\Process\Exception\ProcessTimedOutException
+            $e instanceof ProcessTimedOutException
+            || $e->getPrevious() instanceof ProcessTimedOutException
             || str_contains($message, 'melebihi batas waktu')
             || str_contains($message, 'exceeded the timeout')
             || str_contains($message, 'timed out')
@@ -242,7 +246,7 @@ class SecurityMaintenanceService
     public function restoreDatabaseBackup(string $filename): array
     {
         $path = $this->resolveBackupPath($filename);
-        if (!is_readable($path) || filesize($path) === 0) {
+        if (! is_readable($path) || filesize($path) === 0) {
             throw new RuntimeException('File backup tidak dapat dibaca atau kosong.');
         }
 
@@ -250,7 +254,7 @@ class SecurityMaintenanceService
         $config = (array) config("database.connections.{$connectionName}", []);
         $driver = strtolower((string) ($config['driver'] ?? ''));
 
-        if (!in_array($driver, ['mysql', 'mariadb'], true)) {
+        if (! in_array($driver, ['mysql', 'mariadb'], true)) {
             throw new RuntimeException("Restore database hanya mendukung koneksi MySQL atau MariaDB (saat ini: {$driver}).");
         }
 
@@ -272,7 +276,7 @@ class SecurityMaintenanceService
 
         // 2. Aktifkan mode pemeliharaan selama restore dan matikan kembali di blok finally
         $enteredMaintenance = false;
-        if (!app()->isDownForMaintenance()) {
+        if (! app()->isDownForMaintenance()) {
             try {
                 Artisan::call('down');
                 $enteredMaintenance = true;
@@ -313,20 +317,20 @@ class SecurityMaintenanceService
     public function listBackups(): array
     {
         $backupDir = $this->getBackupDirectory();
-        if (!is_dir($backupDir)) {
+        if (! is_dir($backupDir)) {
             return [];
         }
 
-        $files = glob($backupDir . DIRECTORY_SEPARATOR . '*.sql') ?: [];
+        $files = glob($backupDir.DIRECTORY_SEPARATOR.'*.sql') ?: [];
         $items = [];
 
         foreach ($files as $filePath) {
-            if (!is_file($filePath)) {
+            if (! is_file($filePath)) {
                 continue;
             }
 
             $filename = basename($filePath);
-            if (!preg_match('/^[A-Za-z0-9_\-]+\.sql$/', $filename) || str_starts_with($filename, '.tmp_')) {
+            if (! preg_match('/^[A-Za-z0-9_\-]+\.sql$/', $filename) || str_starts_with($filename, '.tmp_')) {
                 continue;
             }
 
@@ -380,7 +384,7 @@ class SecurityMaintenanceService
      */
     public function storeUploadedBackup(UploadedFile $file): array
     {
-        if (!$file->isValid()) {
+        if (! $file->isValid()) {
             $errCode = $file->getError();
             if (in_array($errCode, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
                 throw new InvalidArgumentException("Ukuran file melebihi batas maksimum unggahan ({$this->getMaxUploadSizeHuman()}).");
@@ -404,7 +408,7 @@ class SecurityMaintenanceService
             throw new InvalidArgumentException("Ukuran file melebihi batas maksimum unggahan ({$this->getMaxUploadSizeHuman()}).");
         }
 
-        if (!is_string($sourcePath) || !is_readable($sourcePath)) {
+        if (! is_string($sourcePath) || ! is_readable($sourcePath)) {
             throw new RuntimeException('File sementara hasil unggahan tidak dapat dibaca.');
         }
 
@@ -412,16 +416,16 @@ class SecurityMaintenanceService
         $this->validateUploadedSqlFile($sourcePath);
 
         $backupDir = $this->getBackupDirectory();
-        if (!is_dir($backupDir) && !@mkdir($backupDir, 0750, true) && !is_dir($backupDir)) {
+        if (! is_dir($backupDir) && ! @mkdir($backupDir, 0750, true) && ! is_dir($backupDir)) {
             throw new RuntimeException('Folder backup tidak dapat ditulis.');
         }
-        if (!is_writable($backupDir)) {
+        if (! is_writable($backupDir)) {
             throw new RuntimeException('Folder backup tidak dapat ditulis.');
         }
 
         $filename = $this->generateUniqueUploadFilename($backupDir);
-        $finalPath = $backupDir . DIRECTORY_SEPARATOR . $filename;
-        $tempPath = $backupDir . DIRECTORY_SEPARATOR . '.tmp_up_' . bin2hex(random_bytes(8)) . '.sql';
+        $finalPath = $backupDir.DIRECTORY_SEPARATOR.$filename;
+        $tempPath = $backupDir.DIRECTORY_SEPARATOR.'.tmp_up_'.bin2hex(random_bytes(8)).'.sql';
 
         $in = @fopen($sourcePath, 'rb');
         $out = @fopen($tempPath, 'wb');
@@ -443,7 +447,7 @@ class SecurityMaintenanceService
             $in = null;
             $out = null;
 
-            if ($copied === false || $copied <= 0 || !@rename($tempPath, $finalPath)) {
+            if ($copied === false || $copied <= 0 || ! @rename($tempPath, $finalPath)) {
                 throw new RuntimeException('Gagal menyimpan file backup yang diunggah ke penyimpanan privat.');
             }
         } finally {
@@ -510,6 +514,7 @@ class SecurityMaintenanceService
                     if (str_contains($trimmed, '*/')) {
                         $inBlockComment = false;
                     }
+
                     continue;
                 }
 
@@ -519,10 +524,11 @@ class SecurityMaintenanceService
                 }
 
                 // Komentar blok non-eksekusi /* ... */ (bukan /*! conditional comment)
-                if (str_starts_with($trimmed, '/*') && !str_starts_with($trimmed, '/*!')) {
-                    if (!str_contains($trimmed, '*/')) {
+                if (str_starts_with($trimmed, '/*') && ! str_starts_with($trimmed, '/*!')) {
+                    if (! str_contains($trimmed, '*/')) {
                         $inBlockComment = true;
                     }
+
                     continue;
                 }
 
@@ -569,11 +575,11 @@ class SecurityMaintenanceService
             @fclose($handle);
         }
 
-        if (!$hasDumpHeader) {
+        if (! $hasDumpHeader) {
             throw new InvalidArgumentException('Format file tidak valid: header MySQL dump atau MariaDB dump tidak ditemukan.');
         }
 
-        if (!$hasUsersTable || !$hasBookingsTable) {
+        if (! $hasUsersTable || ! $hasBookingsTable) {
             throw new InvalidArgumentException('Struktur file backup tidak lengkap: tabel inti sistem (users dan bookings) tidak ditemukan.');
         }
     }
@@ -630,7 +636,7 @@ class SecurityMaintenanceService
         $cacheStores = array_unique(['database', $defaultCacheStore]);
         foreach ($cacheStores as $storeName) {
             $storeConfig = config("cache.stores.{$storeName}");
-            if (!is_array($storeConfig) || ($storeConfig['driver'] ?? '') !== 'database') {
+            if (! is_array($storeConfig) || ($storeConfig['driver'] ?? '') !== 'database') {
                 continue;
             }
 
@@ -638,7 +644,7 @@ class SecurityMaintenanceService
             if (is_string($cacheTable) && $cacheTable !== '') {
                 $candidates[] = $cacheTable;
                 $lockTable = $storeConfig['lock_table'] ?? null;
-                $candidates[] = (is_string($lockTable) && $lockTable !== '') ? $lockTable : ($cacheTable . '_locks');
+                $candidates[] = (is_string($lockTable) && $lockTable !== '') ? $lockTable : ($cacheTable.'_locks');
             }
         }
 
@@ -679,7 +685,7 @@ class SecurityMaintenanceService
         $candidate = "{$base}.sql";
         $counter = 2;
 
-        while (file_exists($backupDir . DIRECTORY_SEPARATOR . $candidate)) {
+        while (file_exists($backupDir.DIRECTORY_SEPARATOR.$candidate)) {
             $candidate = "{$base}_{$counter}.sql";
             $counter++;
         }
@@ -694,7 +700,7 @@ class SecurityMaintenanceService
             return 0;
         }
 
-        if (!preg_match('/^(\d+)\s*([KMG])?B?$/i', $trimmed, $m)) {
+        if (! preg_match('/^(\d+)\s*([KMG])?B?$/i', $trimmed, $m)) {
             return (int) $trimmed;
         }
 
@@ -720,7 +726,7 @@ class SecurityMaintenanceService
             $filename === '' ||
             $safeName !== $filename ||
             str_contains($safeName, '..') ||
-            !preg_match('/^[A-Za-z0-9_\-]+\.sql$/', $safeName)
+            ! preg_match('/^[A-Za-z0-9_\-]+\.sql$/', $safeName)
         ) {
             throw new InvalidArgumentException('Nama file backup tidak valid.');
         }
@@ -728,17 +734,17 @@ class SecurityMaintenanceService
         $backupDir = $this->getBackupDirectory();
         $baseReal = realpath($backupDir);
 
-        if ($baseReal === false || !is_dir($baseReal)) {
+        if ($baseReal === false || ! is_dir($baseReal)) {
             throw new RuntimeException('Direktori backup belum tersedia.');
         }
 
-        $targetReal = realpath($baseReal . DIRECTORY_SEPARATOR . $safeName);
-        $expectedPrefix = rtrim($baseReal, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+        $targetReal = realpath($baseReal.DIRECTORY_SEPARATOR.$safeName);
+        $expectedPrefix = rtrim($baseReal, DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR;
 
         if (
             $targetReal === false ||
-            !is_file($targetReal) ||
-            !str_starts_with(strtolower($targetReal), strtolower($expectedPrefix))
+            ! is_file($targetReal) ||
+            ! str_starts_with(strtolower($targetReal), strtolower($expectedPrefix))
         ) {
             throw new RuntimeException('File backup tidak ditemukan.');
         }
@@ -753,7 +759,7 @@ class SecurityMaintenanceService
     {
         $path = $this->resolveBackupPath($filename);
 
-        if (!@unlink($path)) {
+        if (! @unlink($path)) {
             throw new RuntimeException('Gagal menghapus file backup dari penyimpanan.');
         }
 
@@ -773,7 +779,7 @@ class SecurityMaintenanceService
         $candidate = "{$base}.sql";
         $counter = 2;
 
-        while (file_exists($backupDir . DIRECTORY_SEPARATOR . $candidate)) {
+        while (file_exists($backupDir.DIRECTORY_SEPARATOR.$candidate)) {
             $candidate = "{$base}_{$counter}.sql";
             $counter++;
         }
@@ -791,7 +797,7 @@ class SecurityMaintenanceService
         $dt = Carbon::createFromTimestamp($timestamp, 'Asia/Jakarta');
         $monthLabel = $months[(int) $dt->format('n')] ?? $dt->format('M');
 
-        return $dt->format('d') . ' ' . $monthLabel . ' ' . $dt->format('Y, H:i') . ' WIB';
+        return $dt->format('d').' '.$monthLabel.' '.$dt->format('Y, H:i').' WIB';
     }
 
     private function sanitizeSensitiveText(string $text, string $dbPassword): string
@@ -811,13 +817,13 @@ class SecurityMaintenanceService
     private function formatBytes(int $bytes): string
     {
         if ($bytes < 1024) {
-            return $bytes . ' B';
+            return $bytes.' B';
         }
         if ($bytes < 1048576) {
-            return number_format($bytes / 1024, 2) . ' KB';
+            return number_format($bytes / 1024, 2).' KB';
         }
 
-        return number_format($bytes / 1048576, 2) . ' MB';
+        return number_format($bytes / 1048576, 2).' MB';
     }
 
     /**
@@ -825,7 +831,7 @@ class SecurityMaintenanceService
      */
     public function getSecurityDirectory(): string
     {
-        return storage_path('app' . DIRECTORY_SEPARATOR . 'private' . DIRECTORY_SEPARATOR . 'security');
+        return storage_path('app'.DIRECTORY_SEPARATOR.'private'.DIRECTORY_SEPARATOR.'security');
     }
 
     /**
@@ -833,7 +839,7 @@ class SecurityMaintenanceService
      */
     public function getAuditReportPath(): string
     {
-        return $this->getSecurityDirectory() . DIRECTORY_SEPARATOR . 'audit_report.json';
+        return $this->getSecurityDirectory().DIRECTORY_SEPARATOR.'audit_report.json';
     }
 
     /**
@@ -842,7 +848,7 @@ class SecurityMaintenanceService
     public function getLatestAuditReport(): ?array
     {
         $path = $this->getAuditReportPath();
-        if (!is_file($path)) {
+        if (! is_file($path)) {
             return null;
         }
 
@@ -880,8 +886,9 @@ class SecurityMaintenanceService
         $hasError = false;
 
         foreach ([$composerResult, $npmResult] as $toolResult) {
-            if (($toolResult['status'] ?? '') === 'error' || !is_array($toolResult['counts'] ?? null)) {
+            if (($toolResult['status'] ?? '') === 'error' || ! is_array($toolResult['counts'] ?? null)) {
                 $hasError = true;
+
                 continue;
             }
 
@@ -901,13 +908,13 @@ class SecurityMaintenanceService
 
         $report = [
             'checked_at' => $checkedAt->toIso8601String(),
-            'checked_at_formatted' => $checkedAt->format('d M Y, H:i:s') . ' WIB',
+            'checked_at_formatted' => $checkedAt->format('d M Y, H:i:s').' WIB',
             'storage_location' => 'storage/app/private/security/audit_report.json',
             'has_error' => $hasError,
             'any_success' => $anySuccess,
             'summary' => [
                 'counts' => $anySuccess ? $summaryCounts : null,
-                'status' => $hasError && !$anySuccess
+                'status' => $hasError && ! $anySuccess
                     ? 'error'
                     : ($summaryCounts['total'] > 0 ? 'vulnerable' : ($hasError ? 'partial_error' : 'clean')),
             ],
@@ -917,7 +924,7 @@ class SecurityMaintenanceService
         ];
 
         $securityDir = $this->getSecurityDirectory();
-        if (!is_dir($securityDir) && !mkdir($securityDir, 0750, true) && !is_dir($securityDir)) {
+        if (! is_dir($securityDir) && ! mkdir($securityDir, 0750, true) && ! is_dir($securityDir)) {
             throw new RuntimeException('Gagal membuat direktori penyimpanan laporan keamanan.');
         }
 
@@ -934,7 +941,7 @@ class SecurityMaintenanceService
      */
     public function detectComposerPath(): ?string
     {
-        $finder = new ExecutableFinder();
+        $finder = new ExecutableFinder;
         $candidates = PHP_OS_FAMILY === 'Windows' ? ['composer.bat', 'composer'] : ['composer'];
 
         foreach ($candidates as $name) {
@@ -965,7 +972,7 @@ class SecurityMaintenanceService
      */
     public function detectNpmPath(): ?string
     {
-        $finder = new ExecutableFinder();
+        $finder = new ExecutableFinder;
         $candidates = PHP_OS_FAMILY === 'Windows' ? ['npm.cmd', 'npm'] : ['npm'];
 
         foreach ($candidates as $name) {
@@ -1002,7 +1009,7 @@ class SecurityMaintenanceService
             );
         }
 
-        if (!is_file(base_path('composer.lock'))) {
+        if (! is_file(base_path('composer.lock'))) {
             return $this->buildAuditErrorResult(
                 'composer',
                 'composer audit --format=json --no-interaction',
@@ -1046,7 +1053,7 @@ class SecurityMaintenanceService
             );
         }
 
-        if (!is_file(base_path('package-lock.json'))) {
+        if (! is_file(base_path('package-lock.json'))) {
             return $this->buildAuditErrorResult(
                 'npm',
                 'npm.cmd audit --json',
@@ -1086,11 +1093,11 @@ class SecurityMaintenanceService
         $trimmed = trim($stdout);
         $decoded = $trimmed !== '' ? json_decode($trimmed, true) : null;
 
-        if (!is_array($decoded) || !array_key_exists('advisories', $decoded) || !is_array($decoded['advisories'])) {
+        if (! is_array($decoded) || ! array_key_exists('advisories', $decoded) || ! is_array($decoded['advisories'])) {
             $rawError = trim($stderr !== '' ? $stderr : $stdout);
             $message = $rawError !== ''
                 ? $this->sanitizeOutput($rawError)
-                : 'Gagal menjalankan composer audit (kode keluar ' . ($exitCode ?? 'unknown') . ').';
+                : 'Gagal menjalankan composer audit (kode keluar '.($exitCode ?? 'unknown').').';
 
             return $this->buildAuditErrorResult('composer', $command, $message);
         }
@@ -1106,12 +1113,12 @@ class SecurityMaintenanceService
         $packages = [];
 
         foreach ($decoded['advisories'] as $packageName => $advisories) {
-            if (!is_array($advisories)) {
+            if (! is_array($advisories)) {
                 continue;
             }
 
             foreach ($advisories as $advisory) {
-                if (!is_array($advisory)) {
+                if (! is_array($advisory)) {
                     continue;
                 }
 
@@ -1164,11 +1171,11 @@ class SecurityMaintenanceService
         $trimmed = trim($stdout);
         $decoded = $trimmed !== '' ? json_decode($trimmed, true) : null;
 
-        if (!is_array($decoded)) {
+        if (! is_array($decoded)) {
             $rawError = trim($stderr !== '' ? $stderr : $stdout);
             $message = $rawError !== ''
                 ? $this->sanitizeOutput($rawError)
-                : 'Gagal menjalankan npm audit (kode keluar ' . ($exitCode ?? 'unknown') . ').';
+                : 'Gagal menjalankan npm audit (kode keluar '.($exitCode ?? 'unknown').').';
 
             return $this->buildAuditErrorResult('npm', $command, $message);
         }
@@ -1176,12 +1183,12 @@ class SecurityMaintenanceService
         if (isset($decoded['error']) && is_array($decoded['error'])) {
             $summary = (string) ($decoded['error']['summary'] ?? 'npm audit mengembalikan error.');
             $detail = (string) ($decoded['error']['detail'] ?? '');
-            $message = trim($summary . ($detail !== '' ? ' ' . $detail : ''));
+            $message = trim($summary.($detail !== '' ? ' '.$detail : ''));
 
             return $this->buildAuditErrorResult('npm', $command, $this->sanitizeOutput($message));
         }
 
-        if (!array_key_exists('vulnerabilities', $decoded) || !isset($decoded['metadata']['vulnerabilities'])) {
+        if (! array_key_exists('vulnerabilities', $decoded) || ! isset($decoded['metadata']['vulnerabilities'])) {
             $rawError = trim($stderr);
             $message = $rawError !== ''
                 ? $this->sanitizeOutput($rawError)
@@ -1206,7 +1213,7 @@ class SecurityMaintenanceService
 
         $packages = [];
         foreach ((array) $decoded['vulnerabilities'] as $packageName => $vulnData) {
-            if (!is_array($vulnData)) {
+            if (! is_array($vulnData)) {
                 continue;
             }
 
@@ -1217,10 +1224,10 @@ class SecurityMaintenanceService
 
             foreach ((array) ($vulnData['via'] ?? []) as $viaItem) {
                 if (is_array($viaItem)) {
-                    if (!empty($viaItem['title'])) {
+                    if (! empty($viaItem['title'])) {
                         $titles[] = (string) $viaItem['title'];
                     }
-                    if (!empty($viaItem['url'])) {
+                    if (! empty($viaItem['url'])) {
                         $links[] = (string) $viaItem['url'];
                     }
                 } elseif (is_string($viaItem)) {
@@ -1230,7 +1237,7 @@ class SecurityMaintenanceService
 
             $title = $titles !== []
                 ? implode('; ', array_unique($titles))
-                : ($viaRefs !== [] ? 'Bergantung pada paket rentan: ' . implode(', ', array_unique($viaRefs)) : 'Kerentanan dependensi NPM');
+                : ($viaRefs !== [] ? 'Bergantung pada paket rentan: '.implode(', ', array_unique($viaRefs)) : 'Kerentanan dependensi NPM');
 
             $packages[] = [
                 'ecosystem' => 'NPM',
@@ -1291,20 +1298,20 @@ class SecurityMaintenanceService
      */
     public function inspectSecurityHeaders(): array
     {
-        $middlewarePath = app_path('Http' . DIRECTORY_SEPARATOR . 'Middleware' . DIRECTORY_SEPARATOR . 'SecurityHeaders.php');
-        $bootstrapPath = base_path('bootstrap' . DIRECTORY_SEPARATOR . 'app.php');
+        $middlewarePath = app_path('Http'.DIRECTORY_SEPARATOR.'Middleware'.DIRECTORY_SEPARATOR.'SecurityHeaders.php');
+        $bootstrapPath = base_path('bootstrap'.DIRECTORY_SEPARATOR.'app.php');
 
         $middlewareFileExists = is_file($middlewarePath);
-        $middlewareClassExists = class_exists(\App\Http\Middleware\SecurityHeaders::class);
+        $middlewareClassExists = class_exists(SecurityHeaders::class);
 
         $bootstrapSource = is_file($bootstrapPath) ? (string) @file_get_contents($bootstrapPath) : '';
         $registeredInBootstrapFile = $bootstrapSource !== ''
             && str_contains($bootstrapSource, 'SecurityHeaders::class')
             && str_contains($bootstrapSource, 'append(');
 
-        $kernel = app(\Illuminate\Contracts\Http\Kernel::class);
+        $kernel = app(Kernel::class);
         $registeredInKernel = method_exists($kernel, 'hasMiddleware')
-            ? (bool) $kernel->hasMiddleware(\App\Http\Middleware\SecurityHeaders::class)
+            ? (bool) $kernel->hasMiddleware(SecurityHeaders::class)
             : $registeredInBootstrapFile;
 
         $httpStatus = null;
@@ -1314,7 +1321,7 @@ class SecurityMaintenanceService
         $previousRequest = app()->bound('request') ? app('request') : null;
 
         try {
-            $subRequest = \Illuminate\Http\Request::create('/up', 'GET');
+            $subRequest = Request::create('/up', 'GET');
             $subResponse = $kernel->handle($subRequest);
             $httpStatus = $subResponse->getStatusCode();
             $responseHeaders = $subResponse->headers;
@@ -1358,7 +1365,7 @@ class SecurityMaintenanceService
         }
 
         return [
-            'checked_at_formatted' => now('Asia/Jakarta')->format('d M Y, H:i:s') . ' WIB',
+            'checked_at_formatted' => now('Asia/Jakarta')->format('d M Y, H:i:s').' WIB',
             'inspected_endpoint' => 'GET /up',
             'http_status' => $httpStatus,
             'http_error' => $httpError,

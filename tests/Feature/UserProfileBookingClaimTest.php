@@ -3,11 +3,12 @@
 namespace Tests\Feature;
 
 use App\Models\Booking;
-use App\Models\Package;
-use App\Models\ScheduleSlot;
 use App\Models\User;
+use App\Services\EmailOtpService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -17,11 +18,11 @@ class UserProfileBookingClaimTest extends TestCase
 
     protected function createTestBooking(array $attributes = []): Booking
     {
-        $package = \Illuminate\Support\Facades\DB::table('packages')->first();
-        $slot = \Illuminate\Support\Facades\DB::table('schedule_slots')->first();
+        $package = DB::table('packages')->first();
+        $slot = DB::table('schedule_slots')->first();
 
         return Booking::create(array_merge([
-            'booking_code' => 'WKR-' . strtoupper(Str::random(8)),
+            'booking_code' => 'WKR-'.strtoupper(Str::random(8)),
             'customer_name' => 'Wisatawan Uji',
             'customer_phone' => '081234567890',
             'customer_email' => 'wisatawan@example.com',
@@ -88,7 +89,7 @@ class UserProfileBookingClaimTest extends TestCase
             'customer_email' => null,
         ]);
 
-        $otpService = app(\App\Services\EmailOtpService::class);
+        $otpService = app(EmailOtpService::class);
 
         $response = $this->withSession(['pending_booking_code' => $booking->booking_code])
             ->withCookie($otpService->deviceCookieName($user), $otpService->deviceToken($user))
@@ -112,7 +113,7 @@ class UserProfileBookingClaimTest extends TestCase
     public function test_guest_booking_automatically_claimed_on_register()
     {
         $capturedOtp = null;
-        \Illuminate\Support\Facades\Mail::shouldReceive('send')->once()->andReturnUsing(function ($view, array $data) use (&$capturedOtp) {
+        Mail::shouldReceive('send')->once()->andReturnUsing(function ($view, array $data) use (&$capturedOtp) {
             $capturedOtp = $data['code'] ?? null;
         });
 
