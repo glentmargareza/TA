@@ -316,4 +316,65 @@ class SecurityFixesTest extends TestCase
             ->assertSee(route('admin.confirm_cash', $validCash->id), false)
             ->assertSee('Terima Pembayaran Tunai');
     }
+
+    public function test_pending_booking_warning_blocks_duplicate_and_allows_self_cancel(): void
+    {
+        $owner = User::create([
+            'name' => 'Pemesan Lupa',
+            'email' => 'lupa_' . Str::random(4) . '@example.com',
+            'phone' => '081277770001',
+            'role' => 'user',
+            'password' => Hash::make('secret123'),
+        ]);
+        $owner->forceFill(['email_verified_at' => now()])->save();
+
+        $other = User::create([
+            'name' => 'User Lain',
+            'email' => 'lain_' . Str::random(4) . '@example.com',
+            'phone' => '081277770002',
+            'role' => 'user',
+            'password' => Hash::make('secret123'),
+        ]);
+        $other->forceFill(['email_verified_at' => now()])->save();
+
+        $pending = $this->makeBooking([
+            'customer_email' => $owner->email,
+            'customer_phone' => $owner->phone,
+            'booking_status' => 'PENDING',
+            'lock_expires_at' => now('Asia/Jakarta')->addMinutes(25),
+        ]);
+
+        // 1. Buka /booking -> banner pengingat & tombol Lanjutkan Pembayaran muncul
+        $this->actingAs($owner)->get(route('booking.create'))
+            ->assertStatus(200)
+            ->assertSee($pending->booking_code)
+            ->assertSee('Lanjutkan Pembayaran')
+            ->assertSee('Batalkan Pesanan');
+
+        // 2. Submit booking ke-2 saat PENDING aktif -> ditolak
+        $package = DB::table('packages')->where('is_active', true)->where('slug', 'not like', '%sunrise%')->first();
+        $slot = DB::table('schedule_slots')->where('is_active', true)->where('start_time', '!=', '04:30:00')->first();
+        $this->actingAs($owner)->post(route('booking.store'), [
+            'package_id' => $package->id,
+            'slot_id' => $slot->id,
+            'trip_date' => now('Asia/Jakarta')->addDays(3)->format('Y-m-d'),
+            'passenger_count' => 2,
+            'jeep_quantity' => 1,
+            'arrival_type' => 'self_drive',
+            'customer_name' => $owner->name,
+            'customer_phone' => $owner->phone,
+            'customer_email' => $owner->email,
+            'payment_mode' => 'FULL',
+        ])->assertSessionHasErrors('customer_phone')
+            ->assertSessionHas('pending_redirect_code', $pending->booking_code);
+
+        // 3. User lain tidak bisa membatalkan pesanan orang lain -> 403
+        $this->actingAs($other)->post(route('booking.cancel_pending', $pending->booking_code))->assertStatus(403);
+
+        // 4. Pemilik bisa membatalkan pesanan PENDING miliknya -> CANCELLED
+        $this->actingAs($owner)->post(route('booking.cancel_pending', $pending->booking_code))
+            ->assertRedirect(route('booking.create'))
+            ->assertSessionHas('success');
+        $this->assertEquals('CANCELLED', $pending->fresh()->booking_status);
+    }
 }

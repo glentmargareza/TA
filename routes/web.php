@@ -33,6 +33,7 @@ Route::get('/api/places/search', [BookingController::class, 'placesSearch'])->mi
 Route::get('/api/places/detail', [BookingController::class, 'placesDetail'])->middleware('throttle:60,1')->name('places.detail');
 Route::get('/booking/{code}/payment', [BookingController::class, 'payment'])->middleware('throttle:60,1')->name('booking.payment');
 Route::post('/booking/{code}/confirm-cash', [BookingController::class, 'confirmCash'])->middleware('throttle:15,1')->name('booking.confirm_cash');
+Route::post('/booking/{code}/cancel-pending', [BookingController::class, 'cancelPending'])->middleware('throttle:15,1')->name('booking.cancel_pending');
 Route::post('/booking/{code}/charge', [PaymentController::class, 'charge'])->middleware('throttle:20,1')->name('booking.charge');
 Route::get('/booking/{code}/status', [PaymentController::class, 'status'])->middleware('throttle:60,1')->name('booking.status');
 Route::get('/booking/{code}/active-payment', [PaymentController::class, 'activePayment'])->middleware('throttle:60,1')->name('booking.active_payment');

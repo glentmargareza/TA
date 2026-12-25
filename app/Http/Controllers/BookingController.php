@@ -139,7 +139,29 @@ class BookingController extends Controller
             'slots' => SlotAvailabilityService::getActiveSlots(),
         ];
 
-        return view('booking.create', compact('packages', 'selectedPackage', 'slots', 'bookingData', 'defaultDate'));
+        $user = Auth::user();
+        $allowedCodes = (array) $request->session()->get('allowed_booking_codes', []);
+        $activePendingBooking = null;
+
+        if (($user && $user->email_verified_at !== null) || ! empty($allowedCodes)) {
+            $activePendingBooking = Booking::with(['package', 'slot'])
+                ->where('booking_status', 'PENDING')
+                ->where(function ($q) {
+                    $q->whereNull('lock_expires_at')->orWhere('lock_expires_at', '>', now('Asia/Jakarta'));
+                })
+                ->where(function ($q) use ($user, $allowedCodes) {
+                    if ($user && $user->email_verified_at !== null) {
+                        $q->where('customer_email', $user->email);
+                    }
+                    if (! empty($allowedCodes)) {
+                        $q->orWhereIn('booking_code', $allowedCodes);
+                    }
+                })
+                ->latest('id')
+                ->first();
+        }
+
+        return view('booking.create', compact('packages', 'selectedPackage', 'slots', 'bookingData', 'defaultDate', 'activePendingBooking'));
     }
 
     /**
@@ -268,8 +290,8 @@ class BookingController extends Controller
         $pax = (int) $validated['passenger_count'];
         $childCount = (int) ($validated['child_count'] ?? 0);
 
-        // Anti-spam hoarding: batasi maksimal 2 booking PENDING aktif per nomor HP / email
-        $activePendingCount = Booking::where('booking_status', 'PENDING')
+        // Batasi maksimal 1 booking PENDING aktif per nomor HP / email agar tidak terjadi booking ganda
+        $existingPending = Booking::where('booking_status', 'PENDING')
             ->where(function ($q) {
                 $q->whereNull('lock_expires_at')->orWhere('lock_expires_at', '>', now('Asia/Jakarta'));
             })
@@ -279,12 +301,19 @@ class BookingController extends Controller
                     $q->orWhere('customer_email', $validated['customer_email']);
                 }
             })
-            ->count();
+            ->latest('id')
+            ->first();
 
-        if ($activePendingCount >= 2) {
-            return back()->withInput()->withErrors([
-                'customer_phone' => 'Anda masih memiliki 2 pesanan yang menunggu pembayaran. Selesaikan atau tunggu kedaluwarsa pesanan sebelumnya.',
+        if ($existingPending) {
+            $canLink = $existingPending->allowsAccess(Auth::user(), $request);
+            $redirect = back()->withInput()->withErrors([
+                'customer_phone' => 'Anda masih memiliki 1 pesanan yang menunggu pembayaran. Selesaikan atau batalkan pesanan sebelumnya terlebih dahulu.',
             ]);
+            if ($canLink) {
+                $redirect->with('pending_redirect_code', $existingPending->booking_code);
+            }
+
+            return $redirect;
         }
 
         $minJeeps = ($pax === 5 && $childCount >= 1) ? 1 : (int) ceil($pax / 4);
@@ -519,6 +548,39 @@ class BookingController extends Controller
     /**
      * Konfirmasi opsi bayar tunai langsung di Loket Basecamp (menunggu verifikasi kasir)
      */
+    /**
+     * Pembatalan mandiri pesanan PENDING oleh pemilik untuk melepas kuota jeep
+     */
+    public function cancelPending(Request $request, string $code)
+    {
+        $booking = Booking::where('booking_code', strtoupper(trim($code)))->firstOrFail();
+        abort_unless($booking->allowsAccess(Auth::user(), $request), 403, 'Anda tidak memiliki akses ke pesanan ini.');
+
+        return DB::transaction(function () use ($booking, $request) {
+            $locked = Booking::where('id', $booking->id)->lockForUpdate()->firstOrFail();
+
+            if ($locked->booking_status !== 'PENDING') {
+                return redirect()->route('booking.create')
+                    ->with('error', "Pesanan #{$locked->booking_code} tidak dapat dibatalkan karena statusnya sudah {$locked->booking_status}.");
+            }
+
+            $locked->update(['booking_status' => 'CANCELLED']);
+            $locked->payments()->where('payment_status', 'PENDING')->update(['payment_status' => 'EXPIRED']);
+
+            $allowed = array_values(array_filter(
+                (array) $request->session()->get('allowed_booking_codes', []),
+                static fn ($c) => $c !== $locked->booking_code
+            ));
+            $request->session()->put('allowed_booking_codes', $allowed);
+            if ($request->session()->get('pending_booking_code') === $locked->booking_code) {
+                $request->session()->forget('pending_booking_code');
+            }
+
+            return redirect()->route('booking.create')
+                ->with('success', "Pesanan #{$locked->booking_code} berhasil dibatalkan. Silakan buat pesanan baru.");
+        });
+    }
+
     public function confirmCash(Request $request, string $code)
     {
         $booking = Booking::with(['package', 'slot'])->where('booking_code', $code)->firstOrFail();

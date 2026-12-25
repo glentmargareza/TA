@@ -45,11 +45,47 @@
         </div>
         @endif
 
+        @if(!empty($activePendingBooking))
+        <div class="p-4 sm:p-5 bg-amber-50 border border-amber-200 text-amber-950 rounded-3xl shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4" role="alert">
+            <div class="space-y-1 text-xs sm:text-sm min-w-0">
+                <strong class="block font-bold text-amber-900">
+                    Anda memiliki pesanan yang belum dibayar ({{ $activePendingBooking->booking_code }})
+                </strong>
+                <p class="text-xs text-amber-900/90 leading-relaxed">
+                    {{ $activePendingBooking->package?->name ?? 'Paket Jeep' }} &middot;
+                    {{ $activePendingBooking->trip_date?->format('d/m/Y') ?? '-' }}
+                    @if($activePendingBooking->lock_expires_at)
+                        &middot; Batas bayar <strong>{{ $activePendingBooking->lock_expires_at->timezone('Asia/Jakarta')->format('H:i') }} WIB</strong>
+                    @endif
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <a href="{{ route('booking.payment', $activePendingBooking->booking_code) }}"
+                   class="inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-colors whitespace-nowrap">
+                    Lanjutkan Pembayaran
+                </a>
+                <form action="{{ route('booking.cancel_pending', $activePendingBooking->booking_code) }}" method="POST"
+                      onsubmit="if(this.dataset.submitted==='1'){return false;} this.dataset.submitted='1'; const b=this.querySelector('button[type=submit]'); if(b){b.disabled=true; b.classList.add('opacity-60','cursor-wait');}">
+                    @csrf
+                    <button type="submit"
+                            class="inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-rose-300 bg-white hover:bg-rose-50 text-rose-700 text-xs font-bold transition-colors whitespace-nowrap cursor-pointer">
+                        Batalkan Pesanan
+                    </button>
+                </form>
+            </div>
+        </div>
+        @endif
+
         @if($errors->any())
         <div class="p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-3xl text-xs sm:text-sm font-semibold shadow-xs flex items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
                 <x-icon name="info" class="w-4 h-4 text-rose-700 shrink-0" />
                 <span>{{ $errors->first() }}</span>
+                @if(session('pending_redirect_code'))
+                    <a href="{{ route('booking.payment', session('pending_redirect_code')) }}" class="underline font-bold text-rose-900">
+                        Lanjutkan #{{ session('pending_redirect_code') }}
+                    </a>
+                @endif
             </div>
             <button type="button" onclick="this.parentElement.remove()" class="btn-icon rounded-full inline-flex items-center justify-center text-rose-700 hover:text-rose-950 hover:bg-rose-100 cursor-pointer shrink-0 transition-colors" aria-label="Tutup pesan">
                 <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
