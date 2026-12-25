@@ -3,7 +3,7 @@
     <!-- Header Banner -->
     <x-admin.header title="Pengaturan Sistem & Operasional" subtitle="Kelola informasi akun, identitas usaha, tampilan website beranda, dan aturan operasional trip.">
         <x-slot:actions>
-            <a href="{{ route('home') }}" target="_blank" class="btn-sm inline-flex items-center gap-1.5 px-3.5 rounded-xl border border-wukirsari-border hover:bg-wukirsari-cream active:scale-95 text-merapiText-primary transition-all shadow-2xs">
+            <a href="{{ route('home') }}" class="btn-sm inline-flex items-center gap-1.5 px-3.5 rounded-xl border border-wukirsari-border hover:bg-wukirsari-cream active:scale-95 text-merapiText-primary transition-all shadow-2xs">
                 <x-icon name="home" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700 shrink-0" />
                 <span>Lihat Beranda</span>
             </a>

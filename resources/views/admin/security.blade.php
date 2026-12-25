@@ -3,7 +3,7 @@
     <!-- Header Banner -->
     <x-admin.header title="Manajemen Keamanan & Pemeliharaan" subtitle="Kelola backup database MySQL, audit kerentanan dependensi, status security headers, dan laporan pemindaian OWASP ZAP.">
         <x-slot:actions>
-            <a href="{{ route('home') }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border border-slate-200 hover:bg-slate-50 active:scale-95 text-slate-700 text-xs font-bold transition-all shadow-2xs">
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border border-slate-200 hover:bg-slate-50 active:scale-95 text-slate-700 text-xs font-bold transition-all shadow-2xs">
                 <x-icon name="home" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700 shrink-0" />
                 <span>Lihat Beranda</span>
             </a>
