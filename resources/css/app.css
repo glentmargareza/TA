@@ -1,20 +1,62 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: #F7F7F2;
-    color: #526054;
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../**/*.blade.php";
+@source "../**/*.js";
+@source "../../app/View/Components/**/*.php";
+
+/* Token Resmi (DESIGN/STYLEGUIDE.md) — migrasi dari Tailwind Play CDN */
+@theme {
+    --color-wukirsari-primary: #1E3F20;
+    --color-wukirsari-dark: #142B16;
+    --color-wukirsari-hover: #265029;
+    --color-wukirsari-sage: #E8EFE9;
+    --color-wukirsari-cream: #F7F7F2;
+    --color-wukirsari-border: #E2EAE3;
+
+    --color-merapiText-primary: #19231A;
+    --color-merapiText-secondary: #526054;
+    --color-merapiText-muted: #5C6B5F;
+
+    --color-sunrise-gold: #F59E0B;
+    --color-sunrise-amber: #D97706;
+
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: "Outfit", "Plus Jakarta Sans", sans-serif;
+    --font-heading: "Outfit", "Plus Jakarta Sans", sans-serif;
+    --font-accent: "Playfair Display", serif;
+    --font-script: "Caveat", cursive;
+
+    --radius-2xl: 1rem;
+    --radius-3xl: 1.5rem;
+    --radius-pill: 9999px;
 }
 
-h1, h2, h3, h4, h5, h6 {
-    font-family: 'Outfit', sans-serif;
-    color: #19231A;
+/* Kompatibilitas default border/divide color Tailwind v3 -> v4 */
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-wukirsari-border, #E2EAE3);
+    }
+
+    body {
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #F7F7F2;
+        color: #526054;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+        color: #19231A;
+    }
 }
 
 .font-accent {
-    font-family: 'Playfair Display', serif;
+    font-family: "Playfair Display", serif;
 }
 
 /* ========================================================
