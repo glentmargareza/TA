@@ -2,17 +2,28 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
-use App\Models\Package;
-use App\Models\ScheduleSlot;
 use App\Models\Booking;
+use App\Models\Driver;
+use App\Models\Package;
 use App\Models\Payment;
-use Illuminate\Support\Str;
+use App\Models\PickupZone;
+use App\Models\ScheduleSlot;
+use App\Models\User;
+use App\Services\BasecampService;
+use App\Services\BookingAssignmentService;
+use App\Services\MidtransCoreApiService;
+use App\Services\PaymentFeeService;
+use App\Services\SlotAvailabilityService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
+use Tests\TestCase;
 
 class BookingPaymentTest extends TestCase
 {
     use DatabaseTransactions;
+
     /**
      * Helper untuk membuat instance booking terisolasi dalam pengujian.
      */
@@ -21,7 +32,7 @@ class BookingPaymentTest extends TestCase
         $package = Package::first();
         $slot = ScheduleSlot::first();
 
-        $code = 'WKR-' . strtoupper(Str::random(6));
+        $code = 'WKR-'.strtoupper(Str::random(6));
         $totalAmount = 500000;
         $paymentMode = $attributes['payment_mode'] ?? 'DP';
         $paidAmount = ($paymentMode === 'DP') ? 150000 : $totalAmount;
@@ -30,7 +41,7 @@ class BookingPaymentTest extends TestCase
         $booking = Booking::create(array_merge([
             'booking_code' => $code,
             'customer_name' => 'Wisatawan Uji',
-            'customer_phone' => '0812' . rand(10000000, 99999999),
+            'customer_phone' => '0812'.rand(10000000, 99999999),
             'customer_email' => 'wisatawan@example.com',
             'package_id' => $package->id,
             'slot_id' => $slot->id,
@@ -48,7 +59,7 @@ class BookingPaymentTest extends TestCase
         ], $attributes));
 
         $allowed = (array) ($this->defaultSession['allowed_booking_codes'] ?? []);
-        if (!in_array($booking->booking_code, $allowed, true)) {
+        if (! in_array($booking->booking_code, $allowed, true)) {
             $allowed[] = $booking->booking_code;
         }
         $this->withSession(['allowed_booking_codes' => $allowed]);
@@ -89,7 +100,7 @@ class BookingPaymentTest extends TestCase
         $responseAdminGuest->assertRedirect(route('login'));
 
         // Jika terautentikasi sebagai Admin, halaman dapat dimuat sukses (HTTP 200)
-        $admin = \App\Models\User::where('role', 'admin')->first();
+        $admin = User::where('role', 'admin')->first();
         if ($admin) {
             $this->actingAs($admin)->get('/admin')->assertStatus(200);
             $this->actingAs($admin)->get('/cek-tiket')->assertStatus(200);
@@ -171,7 +182,7 @@ class BookingPaymentTest extends TestCase
         $mismatchedAmount = '100000.00'; // Tagihan seharusnya 150.000
         $serverKey = config('services.midtrans.server_key');
 
-        $signature = hash('sha512', $orderId . $statusCode . $mismatchedAmount . $serverKey);
+        $signature = hash('sha512', $orderId.$statusCode.$mismatchedAmount.$serverKey);
 
         $payload = [
             'order_id' => $orderId,
@@ -181,7 +192,7 @@ class BookingPaymentTest extends TestCase
             'transaction_status' => 'settlement',
             'fraud_status' => 'accept',
             'payment_type' => 'qris',
-            'transaction_id' => 'TRX-' . time(),
+            'transaction_id' => 'TRX-'.time(),
         ];
 
         $response = $this->postJson('/webhook/midtrans', $payload);
@@ -204,7 +215,7 @@ class BookingPaymentTest extends TestCase
         $statusCode = '200';
         $grossAmount = '150000.00';
         $serverKey = config('services.midtrans.server_key');
-        $validSignature = hash('sha512', $orderId . $statusCode . $grossAmount . $serverKey);
+        $validSignature = hash('sha512', $orderId.$statusCode.$grossAmount.$serverKey);
 
         $payload = [
             'order_id' => $orderId,
@@ -214,7 +225,7 @@ class BookingPaymentTest extends TestCase
             'transaction_status' => 'settlement',
             'fraud_status' => 'accept',
             'payment_type' => 'qris',
-            'transaction_id' => 'TRX-IDEMPOTENT-' . time(),
+            'transaction_id' => 'TRX-IDEMPOTENT-'.time(),
         ];
 
         // Webhook pertama kali
@@ -250,7 +261,7 @@ class BookingPaymentTest extends TestCase
         $statusCode = '200';
         $grossAmount = '150000.00';
         $serverKey = config('services.midtrans.server_key');
-        $validSignature = hash('sha512', $orderId . $statusCode . $grossAmount . $serverKey);
+        $validSignature = hash('sha512', $orderId.$statusCode.$grossAmount.$serverKey);
 
         $payload = [
             'order_id' => $orderId,
@@ -260,7 +271,7 @@ class BookingPaymentTest extends TestCase
             'transaction_status' => 'settlement',
             'fraud_status' => 'accept',
             'payment_type' => 'bank_transfer',
-            'transaction_id' => 'TRX-DP-' . time(),
+            'transaction_id' => 'TRX-DP-'.time(),
         ];
 
         $response = $this->postJson('/webhook/midtrans', $payload);
@@ -288,7 +299,7 @@ class BookingPaymentTest extends TestCase
         $statusCode = '200';
         $grossAmount = '500000.00';
         $serverKey = config('services.midtrans.server_key');
-        $validSignature = hash('sha512', $orderId . $statusCode . $grossAmount . $serverKey);
+        $validSignature = hash('sha512', $orderId.$statusCode.$grossAmount.$serverKey);
 
         $payload = [
             'order_id' => $orderId,
@@ -298,7 +309,7 @@ class BookingPaymentTest extends TestCase
             'transaction_status' => 'settlement',
             'fraud_status' => 'accept',
             'payment_type' => 'bank_transfer',
-            'transaction_id' => 'TRX-FULL-' . time(),
+            'transaction_id' => 'TRX-FULL-'.time(),
         ];
 
         $response = $this->postJson('/webhook/midtrans', $payload);
@@ -324,7 +335,7 @@ class BookingPaymentTest extends TestCase
         ]);
 
         // Catat pembayaran sah yang sudah diselesaikan
-        $settledRef = 'TRX-SETTLED-' . Str::random(6);
+        $settledRef = 'TRX-SETTLED-'.Str::random(6);
         Payment::create([
             'booking_id' => $booking->id,
             'transaction_ref' => $settledRef,
@@ -336,7 +347,7 @@ class BookingPaymentTest extends TestCase
         ]);
 
         // Simulasikan transaksi lama lain yang sempat dibuat namun kedaluwarsa
-        $oldPaymentRef = 'TRX-OLD-' . Str::random(6);
+        $oldPaymentRef = 'TRX-OLD-'.Str::random(6);
         $oldPayment = Payment::create([
             'booking_id' => $booking->id,
             'transaction_ref' => $oldPaymentRef,
@@ -346,11 +357,11 @@ class BookingPaymentTest extends TestCase
             'payment_status' => 'PENDING',
         ]);
 
-        $orderId = $booking->booking_code . '-TRX-OLD';
+        $orderId = $booking->booking_code.'-TRX-OLD';
         $statusCode = '200';
         $grossAmount = '500000.00';
         $serverKey = config('services.midtrans.server_key');
-        $validSignature = hash('sha512', $orderId . $statusCode . $grossAmount . $serverKey);
+        $validSignature = hash('sha512', $orderId.$statusCode.$grossAmount.$serverKey);
 
         $payload = [
             'order_id' => $orderId,
@@ -398,7 +409,7 @@ class BookingPaymentTest extends TestCase
             'paid_at' => now(),
         ]);
 
-        $admin = \App\Models\User::where('role', 'admin')->first() ?? \App\Models\User::factory()->create(['role' => 'admin']);
+        $admin = User::where('role', 'admin')->first() ?? User::factory()->create(['role' => 'admin']);
 
         // Admin kasir basecamp melakukan pelunasan sisa tagihan secara tunai
         $response = $this->actingAs($admin)->post(route('admin.settle', $booking->id));
@@ -565,7 +576,7 @@ class BookingPaymentTest extends TestCase
      */
     public function test_admin_dashboard_statistics_and_access(): void
     {
-        $admin = \App\Models\User::where('role', 'admin')->first();
+        $admin = User::where('role', 'admin')->first();
         $this->assertNotNull($admin, 'Akun admin wajib tersedia di database');
 
         $response = $this->actingAs($admin)->get('/admin');
@@ -581,11 +592,11 @@ class BookingPaymentTest extends TestCase
      */
     public function test_non_admin_cannot_access_admin_dashboard(): void
     {
-        $customer = \App\Models\User::where('role', 'customer')->first();
-        if (!$customer) {
-            $customer = \App\Models\User::create([
+        $customer = User::where('role', 'customer')->first();
+        if (! $customer) {
+            $customer = User::create([
                 'name' => 'Wisatawan Biasa',
-                'email' => 'customer_test_' . time() . '@example.com',
+                'email' => 'customer_test_'.time().'@example.com',
                 'password' => bcrypt('password'),
                 'role' => 'customer',
             ]);
@@ -609,10 +620,10 @@ class BookingPaymentTest extends TestCase
             'booking_status' => 'DP_PAID',
         ]);
 
-        $customer = \App\Models\User::where('role', '!=', 'admin')->first() ?? \App\Models\User::factory()->create([
+        $customer = User::where('role', '!=', 'admin')->first() ?? User::factory()->create([
             'role' => 'user',
         ]);
-        $admin = \App\Models\User::where('role', 'admin')->first() ?? \App\Models\User::factory()->create([
+        $admin = User::where('role', 'admin')->first() ?? User::factory()->create([
             'role' => 'admin',
         ]);
 
@@ -680,7 +691,7 @@ class BookingPaymentTest extends TestCase
     {
         $package = Package::first();
         $slot = ScheduleSlot::where('slot_label', 'not like', '%Sunrise%')->first() ?? ScheduleSlot::first();
-        $zone = \App\Models\PickupZone::where('additional_fee', '>', 0)->first();
+        $zone = PickupZone::where('additional_fee', '>', 0)->first();
 
         $postData = [
             'package_id' => $package->id,
@@ -741,7 +752,7 @@ class BookingPaymentTest extends TestCase
         $statusCode = '200';
         $grossAmount = '500000.00';
         $serverKey = config('services.midtrans.server_key');
-        $validSignature = hash('sha512', $orderId . $statusCode . $grossAmount . $serverKey);
+        $validSignature = hash('sha512', $orderId.$statusCode.$grossAmount.$serverKey);
 
         $payload = [
             'order_id' => $orderId,
@@ -751,7 +762,7 @@ class BookingPaymentTest extends TestCase
             'transaction_status' => 'settlement',
             'fraud_status' => 'accept',
             'payment_type' => 'bank_transfer',
-            'transaction_id' => 'TRX-AUTO-ASSIGN-' . time(),
+            'transaction_id' => 'TRX-AUTO-ASSIGN-'.time(),
         ];
 
         $response = $this->postJson('/webhook/midtrans', $payload);
@@ -774,7 +785,7 @@ class BookingPaymentTest extends TestCase
      */
     public function test_admin_can_override_driver_and_jeep_assignment(): void
     {
-        $admin = \App\Models\User::where('role', 'admin')->first() ?? \App\Models\User::factory()->create(['role' => 'admin']);
+        $admin = User::where('role', 'admin')->first() ?? User::factory()->create(['role' => 'admin']);
 
         $booking = $this->createIsolatedBooking([
             'customer_notes' => 'Request driver ramah untuk lansia',
@@ -782,10 +793,10 @@ class BookingPaymentTest extends TestCase
         ]);
 
         // Alokasikan otomatis awal
-        \App\Services\BookingAssignmentService::autoAssign($booking);
+        BookingAssignmentService::autoAssign($booking);
         $this->assertEquals(1, $booking->assignments()->count());
 
-        $newDriver = \App\Models\Driver::where('is_active', true)->orderBy('id', 'desc')->first();
+        $newDriver = Driver::where('is_active', true)->orderBy('id', 'desc')->first();
 
         // Admin hanya perlu memilih driver, armada jeep otomatis dikelola sistem
         $response = $this->actingAs($admin)->post(route('admin.assign', $booking->id), [
@@ -806,7 +817,7 @@ class BookingPaymentTest extends TestCase
      */
     public function test_admin_can_reschedule_booking_to_resolve_conflict(): void
     {
-        $admin = \App\Models\User::where('role', 'admin')->first() ?? \App\Models\User::factory()->create(['role' => 'admin']);
+        $admin = User::where('role', 'admin')->first() ?? User::factory()->create(['role' => 'admin']);
 
         $slotA = ScheduleSlot::first();
         $slotB = ScheduleSlot::where('id', '!=', $slotA->id)->first() ?? ScheduleSlot::factory()->create([
@@ -847,7 +858,7 @@ class BookingPaymentTest extends TestCase
      */
     public function test_admin_slot_availability_endpoint(): void
     {
-        $admin = \App\Models\User::where('role', 'admin')->first() ?? \App\Models\User::factory()->create(['role' => 'admin']);
+        $admin = User::where('role', 'admin')->first() ?? User::factory()->create(['role' => 'admin']);
 
         $testDate = date('Y-m-d', strtotime('+2 days'));
         $response = $this->actingAs($admin)->getJson(route('admin.slot-availability', ['date' => $testDate]));
@@ -856,8 +867,8 @@ class BookingPaymentTest extends TestCase
         $response->assertJsonStructure([
             'date',
             'slots' => [
-                '*' => ['id', 'slot_label', 'start_time', 'end_time', 'time_range', 'max_jeeps', 'booked_jeeps', 'remaining_jeeps', 'is_full']
-            ]
+                '*' => ['id', 'slot_label', 'start_time', 'end_time', 'time_range', 'max_jeeps', 'booked_jeeps', 'remaining_jeeps', 'is_full'],
+            ],
         ]);
     }
 
@@ -955,8 +966,8 @@ class BookingPaymentTest extends TestCase
             'date',
             'is_today',
             'slots' => [
-                '*' => ['id', 'label', 'time', 'is_sunrise', 'remaining', 'max_jeeps', 'passed', 'available']
-            ]
+                '*' => ['id', 'label', 'time', 'is_sunrise', 'remaining', 'max_jeeps', 'passed', 'available'],
+            ],
         ]);
     }
 
@@ -965,7 +976,7 @@ class BookingPaymentTest extends TestCase
      */
     public function test_admin_can_update_gallery_settings(): void
     {
-        $admin = \App\Models\User::where('role', 'admin')->first() ?? \App\Models\User::factory()->create(['role' => 'admin']);
+        $admin = User::where('role', 'admin')->first() ?? User::factory()->create(['role' => 'admin']);
 
         $postData = [
             'gallery_title' => 'Momen Seru Jeep Merapi 2026',
@@ -980,7 +991,7 @@ class BookingPaymentTest extends TestCase
         $response->assertSessionHas('success');
 
         // Pastikan tersimpan di file konfigurasi dinamis (terisolasi per tes)
-        $settingsFile = \App\Services\BasecampService::settingsFilePath();
+        $settingsFile = BasecampService::settingsFilePath();
         $this->assertFileExists($settingsFile);
         $saved = json_decode(file_get_contents($settingsFile), true);
         $this->assertEquals('Momen Seru Jeep Merapi 2026', $saved['gallery_title']);
@@ -1001,28 +1012,28 @@ class BookingPaymentTest extends TestCase
     public function test_payment_fee_service_calculates_correct_fees_for_bri_dana_and_cash(): void
     {
         // 1. Skema Lunas: Rp 550.000
-        $fullBri = \App\Services\PaymentFeeService::calculate('bri_va', 550000);
+        $fullBri = PaymentFeeService::calculate('bri_va', 550000);
         $this->assertEquals(550000, $fullBri['base_amount']);
         $this->assertEquals(4000, $fullBri['admin_fee']);
         $this->assertEquals(554000, $fullBri['total_amount']);
 
-        $fullDana = \App\Services\PaymentFeeService::calculate('dana', 550000);
+        $fullDana = PaymentFeeService::calculate('dana', 550000);
         $this->assertEquals(550000, $fullDana['base_amount']);
         $this->assertEquals(8250, $fullDana['admin_fee']); // 1.5% dari 550.000 = 8.250
         $this->assertEquals(558250, $fullDana['total_amount']);
 
-        $fullCash = \App\Services\PaymentFeeService::calculate('cash', 550000);
+        $fullCash = PaymentFeeService::calculate('cash', 550000);
         $this->assertEquals(550000, $fullCash['base_amount']);
         $this->assertEquals(0, $fullCash['admin_fee']);
         $this->assertEquals(550000, $fullCash['total_amount']);
 
         // 2. Skema DP: Rp 165.000
-        $dpBri = \App\Services\PaymentFeeService::calculate('bri_va', 165000);
+        $dpBri = PaymentFeeService::calculate('bri_va', 165000);
         $this->assertEquals(165000, $dpBri['base_amount']);
         $this->assertEquals(4000, $dpBri['admin_fee']);
         $this->assertEquals(169000, $dpBri['total_amount']);
 
-        $dpDana = \App\Services\PaymentFeeService::calculate('dana', 165000);
+        $dpDana = PaymentFeeService::calculate('dana', 165000);
         $this->assertEquals(165000, $dpDana['base_amount']);
         $this->assertEquals(2475, $dpDana['admin_fee']); // 1.5% dari 165.000 = 2.475
         $this->assertEquals(167475, $dpDana['total_amount']);
@@ -1063,7 +1074,7 @@ class BookingPaymentTest extends TestCase
             'remaining_amount' => 350000,
         ]);
 
-        $orderId = $booking->booking_code . '-TRX-TESTFEE';
+        $orderId = $booking->booking_code.'-TRX-TESTFEE';
         $baseAmount = 150000;
         $adminFee = 4000;
         $grossAmount = 154000;
@@ -1084,17 +1095,17 @@ class BookingPaymentTest extends TestCase
 
         $statusCode = '200';
         $serverKey = config('services.midtrans.server_key');
-        $validSignature = hash('sha512', $orderId . $statusCode . ((string) $grossAmount . '.00') . $serverKey);
+        $validSignature = hash('sha512', $orderId.$statusCode.((string) $grossAmount.'.00').$serverKey);
 
         $payload = [
             'order_id' => $orderId,
             'status_code' => $statusCode,
-            'gross_amount' => (string) $grossAmount . '.00',
+            'gross_amount' => (string) $grossAmount.'.00',
             'signature_key' => $validSignature,
             'transaction_status' => 'settlement',
             'fraud_status' => 'accept',
             'payment_type' => 'bank_transfer',
-            'transaction_id' => 'TRX-FEE-' . time(),
+            'transaction_id' => 'TRX-FEE-'.time(),
         ];
 
         $response = $this->postJson('/webhook/midtrans', $payload);
@@ -1135,7 +1146,7 @@ class BookingPaymentTest extends TestCase
 
         Payment::create([
             'booking_id' => $booking->id,
-            'order_id' => $booking->booking_code . '-TRX-FULLFEE',
+            'order_id' => $booking->booking_code.'-TRX-FULLFEE',
             'transaction_ref' => 'TRX-FULLFEE-1',
             'payment_stage' => 'FULL_PAYMENT',
             'payment_type' => 'bri_va',
@@ -1150,7 +1161,7 @@ class BookingPaymentTest extends TestCase
         $response = $this->get(route('booking.success', $booking->booking_code));
         $response->assertStatus(200);
         $response->assertSee($booking->booking_code);
-        $response->assertSee('QR Code Tiket ' . $booking->booking_code);
+        $response->assertSee('QR Code Tiket '.$booking->booking_code);
         $response->assertSee('Tunjukkan QR ini kepada petugas di basecamp.');
     }
 
@@ -1233,7 +1244,7 @@ class BookingPaymentTest extends TestCase
      */
     public function test_admin_confirms_cash_dp_then_settles_via_scanner(): void
     {
-        $admin = \App\Models\User::where('role', 'admin')->first() ?? \App\Models\User::factory()->create(['role' => 'admin']);
+        $admin = User::where('role', 'admin')->first() ?? User::factory()->create(['role' => 'admin']);
         $booking = $this->createIsolatedBooking([
             'trip_date' => now('Asia/Jakarta')->addDay()->format('Y-m-d'),
             'payment_mode' => 'DP',
@@ -1258,7 +1269,7 @@ class BookingPaymentTest extends TestCase
         $this->get(route('booking.success', $booking->booking_code))
             ->assertStatus(200)
             ->assertSee($booking->booking_code)
-            ->assertSee('QR Code Tiket ' . $booking->booking_code)
+            ->assertSee('QR Code Tiket '.$booking->booking_code)
             ->assertSee('Tunjukkan QR ini kepada petugas di basecamp.');
 
         // Pelunasan melalui QR Scanner admin
@@ -1283,7 +1294,7 @@ class BookingPaymentTest extends TestCase
      */
     public function test_admin_confirms_cash_full_and_issues_full_paid_etiket(): void
     {
-        $admin = \App\Models\User::where('role', 'admin')->first() ?? \App\Models\User::factory()->create(['role' => 'admin']);
+        $admin = User::where('role', 'admin')->first() ?? User::factory()->create(['role' => 'admin']);
         $booking = $this->createIsolatedBooking([
             'trip_date' => now('Asia/Jakarta')->addDay()->format('Y-m-d'),
             'payment_mode' => 'FULL',
@@ -1315,7 +1326,7 @@ class BookingPaymentTest extends TestCase
         $package = Package::where('slug', 'not like', '%sunrise%')->where('name', 'not like', '%Sunrise%')->first() ?? Package::first();
         $tripDate = now('Asia/Jakarta')->addDay()->format('Y-m-d');
 
-        $baselineBooked = \App\Services\SlotAvailabilityService::getBookedJeeps($slot->id, $tripDate);
+        $baselineBooked = SlotAvailabilityService::getBookedJeeps($slot->id, $tripDate);
 
         // 1. Booking baru memakai batas waktu online 30 menit
         $this->post('/booking', [
@@ -1341,13 +1352,13 @@ class BookingPaymentTest extends TestCase
         $this->post(route('booking.confirm_cash', $onlineBooking->booking_code));
         $onlineBooking->refresh();
 
-        $expectedCashDeadline = \Illuminate\Support\Carbon::parse($tripDate . ' ' . $slot->start_time, 'Asia/Jakarta')->subMinutes(30);
+        $expectedCashDeadline = Carbon::parse($tripDate.' '.$slot->start_time, 'Asia/Jakarta')->subMinutes(30);
         $this->assertEquals($expectedCashDeadline->format('Y-m-d H:i'), $onlineBooking->lock_expires_at->timezone('Asia/Jakarta')->format('Y-m-d H:i'));
-        $this->assertEquals($baselineBooked + 1, \App\Services\SlotAvailabilityService::getBookedJeeps($slot->id, $tripDate));
+        $this->assertEquals($baselineBooked + 1, SlotAvailabilityService::getBookedJeeps($slot->id, $tripDate));
 
         // 3. Simulasikan batas waktu tunai terlewati -> kuota dilepas dan status menjadi CANCELLED/EXPIRED
         $onlineBooking->update(['lock_expires_at' => now('Asia/Jakarta')->subMinute()]);
-        $this->assertEquals($baselineBooked, \App\Services\SlotAvailabilityService::getBookedJeeps($slot->id, $tripDate));
+        $this->assertEquals($baselineBooked, SlotAvailabilityService::getBookedJeeps($slot->id, $tripDate));
 
         $statusRes = $this->getJson(route('booking.status', $onlineBooking->booking_code));
         $statusRes->assertStatus(200)->assertJson(['booking_status' => 'CANCELLED']);
@@ -1382,13 +1393,14 @@ class BookingPaymentTest extends TestCase
             $this->assertEquals('PENDING', $cashPayment->payment_status);
 
             // 2. Jika request Midtrans gagal, CASH PENDING dan lock_expires_at tidak berubah
-            $failingService = new class extends \App\Services\MidtransCoreApiService {
+            $failingService = new class extends MidtransCoreApiService
+            {
                 protected function executeMidtransCharge(array $payload)
                 {
                     throw new \RuntimeException('Simulated Midtrans network failure');
                 }
             };
-            $this->app->instance(\App\Services\MidtransCoreApiService::class, $failingService);
+            $this->app->instance(MidtransCoreApiService::class, $failingService);
 
             $failRes = $this->postJson(route('booking.charge', $booking->booking_code), [
                 'payment_method' => $method,
@@ -1402,7 +1414,8 @@ class BookingPaymentTest extends TestCase
 
             // 3. Jika request Midtrans sukses, CASH PENDING -> EXPIRED & lock_expires_at = Payment.expires_at
             $midtransExpiry = now('Asia/Jakarta')->addMinutes(30)->format('Y-m-d H:i:s');
-            $successService = new class($midtransExpiry, $method) extends \App\Services\MidtransCoreApiService {
+            $successService = new class($midtransExpiry, $method) extends MidtransCoreApiService
+            {
                 public function __construct(private string $expiry, private string $method)
                 {
                     parent::__construct();
@@ -1411,7 +1424,7 @@ class BookingPaymentTest extends TestCase
                 protected function executeMidtransCharge(array $payload)
                 {
                     return (object) [
-                        'transaction_id' => 'MID-TRX-' . strtoupper($this->method),
+                        'transaction_id' => 'MID-TRX-'.strtoupper($this->method),
                         'transaction_status' => 'pending',
                         'expiry_time' => $this->expiry,
                         'va_numbers' => $this->method === 'bri_va' ? [(object) ['bank' => 'bri', 'va_number' => '1234567890']] : [],
@@ -1419,7 +1432,7 @@ class BookingPaymentTest extends TestCase
                     ];
                 }
             };
-            $this->app->instance(\App\Services\MidtransCoreApiService::class, $successService);
+            $this->app->instance(MidtransCoreApiService::class, $successService);
 
             $okRes = $this->postJson(route('booking.charge', $booking->booking_code), [
                 'payment_method' => $method,
@@ -1447,7 +1460,7 @@ class BookingPaymentTest extends TestCase
     {
         $package = Package::where('slug', 'not like', '%sunrise%')->first() ?? Package::first();
         $slot = ScheduleSlot::where('is_active', true)->where('start_time', '!=', '04:30:00')->first() ?? ScheduleSlot::first();
-        $admin = \App\Models\User::where('role', 'admin')->first() ?? \App\Models\User::factory()->create(['role' => 'admin']);
+        $admin = User::where('role', 'admin')->first() ?? User::factory()->create(['role' => 'admin']);
         $futureDate = now('Asia/Jakarta')->addDays(5)->format('Y-m-d');
 
         // 1. Validasi kapasitas booking (tolak ekstrem & child > passenger, tetap dukung 5 orang dgn anak = 1 jeep)
@@ -1529,7 +1542,7 @@ class BookingPaymentTest extends TestCase
         ])->assertStatus(200)->assertJson(['status' => 'success', 'code' => 'DP_PAID']);
 
         $this->actingAs($admin)->postJson(route('admin.scanner.lookup'), [
-            'token' => url('/tiket?code=' . $booking->booking_code),
+            'token' => url('/tiket?code='.$booking->booking_code),
         ])->assertStatus(200)->assertJson(['status' => 'success', 'code' => 'DP_PAID']);
     }
 
@@ -1602,7 +1615,7 @@ class BookingPaymentTest extends TestCase
         Payment::create([
             'booking_id' => $bookingActive->id,
             'order_id' => null,
-            'transaction_ref' => 'TRX-VA-ACTIVE-' . Str::random(6),
+            'transaction_ref' => 'TRX-VA-ACTIVE-'.Str::random(6),
             'payment_stage' => 'DOWN_PAYMENT',
             'payment_type' => 'bri_va',
             'payment_method' => 'bri_va',
@@ -1638,7 +1651,7 @@ class BookingPaymentTest extends TestCase
         Payment::create([
             'booking_id' => $bookingExpired->id,
             'order_id' => null,
-            'transaction_ref' => 'TRX-VA-EXPIRED-' . Str::random(6),
+            'transaction_ref' => 'TRX-VA-EXPIRED-'.Str::random(6),
             'payment_stage' => 'DOWN_PAYMENT',
             'payment_type' => 'bri_va',
             'payment_method' => 'bri_va',
@@ -1695,14 +1708,14 @@ class BookingPaymentTest extends TestCase
      */
     public function test_charge_failure_returns_friendly_message_logs_error_and_success_page_has_no_022c22(): void
     {
-        \Illuminate\Support\Facades\Log::spy();
+        Log::spy();
 
         $booking = $this->createIsolatedBooking([
             'booking_status' => 'PENDING',
             'lock_expires_at' => now('Asia/Jakarta')->addMinutes(30),
         ]);
 
-        $this->mock(\App\Services\MidtransCoreApiService::class, function ($mock) {
+        $this->mock(MidtransCoreApiService::class, function ($mock) {
             $mock->shouldReceive('charge')
                 ->once()
                 ->andThrow(new \RuntimeException('Gateway Midtrans HTTP 502 Bad Gateway: SECRET_INTERNAL_DETAIL'));
@@ -1720,7 +1733,7 @@ class BookingPaymentTest extends TestCase
         $this->assertStringNotContainsString('502', $message);
         $this->assertStringNotContainsString('Midtrans', $message);
 
-        \Illuminate\Support\Facades\Log::shouldHaveReceived('error')
+        Log::shouldHaveReceived('error')
             ->withArgs(function ($logMsg) use ($booking) {
                 return str_contains($logMsg, $booking->booking_code)
                     && str_contains($logMsg, 'SECRET_INTERNAL_DETAIL');
@@ -1735,7 +1748,7 @@ class BookingPaymentTest extends TestCase
         ]);
         Payment::create([
             'booking_id' => $paidBooking->id,
-            'transaction_ref' => 'TRX-SUCC-' . Str::random(6),
+            'transaction_ref' => 'TRX-SUCC-'.Str::random(6),
             'payment_stage' => 'FULL_PAYMENT',
             'payment_type' => 'bri_va',
             'gross_amount' => 500000,

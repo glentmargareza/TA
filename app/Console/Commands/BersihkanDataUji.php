@@ -20,8 +20,9 @@ class BersihkanDataUji extends Command
 
     public function handle(): int
     {
-        if (!app()->isLocal() && !app()->environment('testing')) {
-            $this->error('Perintah ini hanya boleh dijalankan di environment local atau testing (saat ini: ' . app()->environment() . ').');
+        if (! app()->isLocal() && ! app()->environment('testing')) {
+            $this->error('Perintah ini hanya boleh dijalankan di environment local atau testing (saat ini: '.app()->environment().').');
+
             return self::FAILURE;
         }
 
@@ -74,21 +75,21 @@ class BersihkanDataUji extends Command
 
         $activityLogQuery = ActivityLog::query()->where(function ($q) use ($userIds, $bookingCodes) {
             $hasCondition = false;
-            if (!empty($userIds)) {
+            if (! empty($userIds)) {
                 $q->whereIn('user_id', $userIds);
                 $hasCondition = true;
             }
             foreach ($bookingCodes as $code) {
                 if ($hasCondition) {
-                    $q->orWhere('message', 'like', '%' . $code . '%')
-                        ->orWhere('link', 'like', '%' . $code . '%');
+                    $q->orWhere('message', 'like', '%'.$code.'%')
+                        ->orWhere('link', 'like', '%'.$code.'%');
                 } else {
-                    $q->where('message', 'like', '%' . $code . '%')
-                        ->orWhere('link', 'like', '%' . $code . '%');
+                    $q->where('message', 'like', '%'.$code.'%')
+                        ->orWhere('link', 'like', '%'.$code.'%');
                     $hasCondition = true;
                 }
             }
-            if (!$hasCondition) {
+            if (! $hasCondition) {
                 $q->whereRaw('1 = 0');
             }
         });
@@ -118,36 +119,38 @@ class BersihkanDataUji extends Command
             ];
         })->all();
 
-        if (!empty($samples)) {
+        if (! empty($samples)) {
             $this->info('Contoh kandidat booking (maks. 10 baris):');
             $this->table(['Kode Booking', 'Nama', 'Telepon', 'Tanggal Buat'], $samples);
         } else {
             $this->info('Tidak ada kandidat booking uji.');
         }
 
-        if (!$isDelete) {
+        if (! $isDelete) {
             $this->comment('Jalankan kembali dengan opsi --hapus untuk menghapus data kandidat di atas.');
+
             return self::SUCCESS;
         }
 
         DB::transaction(function () use ($bookingIds, $userIds, $activityLogQuery) {
-            if (!empty($bookingIds)) {
+            if (! empty($bookingIds)) {
                 DB::table('payments')->whereIn('booking_id', $bookingIds)->delete();
                 DB::table('booking_assignments')->whereIn('booking_id', $bookingIds)->delete();
             }
-            if (!empty($userIds)) {
+            if (! empty($userIds)) {
                 DB::table('reviews')->whereIn('user_id', $userIds)->delete();
             }
             $activityLogQuery->delete();
-            if (!empty($bookingIds)) {
+            if (! empty($bookingIds)) {
                 DB::table('bookings')->whereIn('id', $bookingIds)->delete();
             }
-            if (!empty($userIds)) {
+            if (! empty($userIds)) {
                 DB::table('users')->whereIn('id', $userIds)->delete();
             }
         });
 
         $this->info('Pembersihan data uji selesai dalam satu transaksi database.');
+
         return self::SUCCESS;
     }
 
@@ -158,8 +161,9 @@ class BersihkanDataUji extends Command
             return str_repeat('*', $len);
         }
         if ($len <= 6) {
-            return substr($phone, 0, 2) . str_repeat('*', $len - 4) . substr($phone, -2);
+            return substr($phone, 0, 2).str_repeat('*', $len - 4).substr($phone, -2);
         }
-        return substr($phone, 0, 4) . str_repeat('*', $len - 6) . substr($phone, -2);
+
+        return substr($phone, 0, 4).str_repeat('*', $len - 6).substr($phone, -2);
     }
 }

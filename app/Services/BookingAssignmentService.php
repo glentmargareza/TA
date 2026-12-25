@@ -2,11 +2,11 @@
 
 namespace App\Services;
 
+use App\Models\ActivityLog;
 use App\Models\Booking;
 use App\Models\BookingAssignment;
 use App\Models\Driver;
 use App\Models\Jeep;
-use App\Models\ActivityLog;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -18,9 +18,7 @@ class BookingAssignmentService
      * - Driver aktif yang memiliki jumlah penugasan terendah.
      * - Armada Jeep yang berstatus READY dan memiliki riwayat tugas terendah/seimbang.
      *
-     * @param Booking $booking
-     * @param bool $force Jika true, timpa penugasan sebelumnya
-     * @return BookingAssignment|null
+     * @param  bool  $force  Jika true, timpa penugasan sebelumnya
      */
     public static function autoAssign(Booking $booking, bool $force = false): ?BookingAssignment
     {
@@ -81,6 +79,7 @@ class BookingAssignmentService
             $count = min($availableJeeps->count(), $availableDrivers->count());
             if ($count === 0 && $existing->isEmpty()) {
                 Log::warning("AutoAssign: Data Jeep atau Driver tidak tersedia di database untuk booking #{$booking->booking_code}.");
+
                 return null;
             }
 
@@ -93,9 +92,9 @@ class BookingAssignmentService
                 $d = $availableDrivers[$i];
 
                 $assignment = BookingAssignment::create([
-                    'booking_id'  => $booking->id,
-                    'jeep_id'     => $j->id,
-                    'driver_id'   => $d->id,
+                    'booking_id' => $booking->id,
+                    'jeep_id' => $j->id,
+                    'driver_id' => $d->id,
                     'assigned_at' => now('Asia/Jakarta'),
                 ]);
 
@@ -106,13 +105,13 @@ class BookingAssignmentService
                 $newJeepNames[] = "{$j->model_name} [{$j->plate_number}]";
                 $newDriverNames[] = $d->full_name;
 
-                if (!$firstAssignment) {
+                if (! $firstAssignment) {
                     $firstAssignment = $assignment;
                 }
             }
 
             // Catat ke riwayat aktivitas operasional
-            if (!empty($newJeepNames)) {
+            if (! empty($newJeepNames)) {
                 try {
                     $jeepsText = implode(', ', $newJeepNames);
                     $driversText = implode(', ', $newDriverNames);
@@ -132,7 +131,7 @@ class BookingAssignmentService
                         ],
                     ]);
                 } catch (\Throwable $e) {
-                    Log::info("AutoAssign ActivityLog note: " . $e->getMessage());
+                    Log::info('AutoAssign ActivityLog note: '.$e->getMessage());
                 }
             }
 
@@ -162,4 +161,3 @@ class BookingAssignmentService
         return $count;
     }
 }
-

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\SlotAvailabilityService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -37,11 +38,11 @@ class Package extends Model
     protected static function booted()
     {
         static::saved(function () {
-            \App\Services\SlotAvailabilityService::clearCache();
+            SlotAvailabilityService::clearCache();
         });
 
         static::deleted(function () {
-            \App\Services\SlotAvailabilityService::clearCache();
+            SlotAvailabilityService::clearCache();
         });
     }
 
@@ -52,12 +53,12 @@ class Package extends Model
 
     public function getFormattedPriceAttribute()
     {
-        return 'Rp ' . number_format($this->price_per_jeep, 0, ',', '.');
+        return 'Rp '.number_format($this->price_per_jeep, 0, ',', '.');
     }
 
     public function getEffectiveDurationTextAttribute(): string
     {
-        if (!empty($this->duration_text)) {
+        if (! empty($this->duration_text)) {
             return $this->duration_text;
         }
 
@@ -75,7 +76,8 @@ class Package extends Model
         }
 
         $hours = round($this->duration_minutes / 60, 1);
-        return $hours . ' Jam';
+
+        return $hours.' Jam';
     }
 
     public function getRoutesArrayAttribute()
@@ -83,6 +85,7 @@ class Package extends Model
         if (is_array($this->routes_list) && count($this->routes_list) > 0) {
             return $this->routes_list;
         }
+
         return [];
     }
 
@@ -122,11 +125,14 @@ class Package extends Model
         }
 
         return array_map(function ($item) {
-            if (empty($item)) return '';
+            if (empty($item)) {
+                return '';
+            }
             if (str_starts_with($item, 'http://') || str_starts_with($item, 'https://')) {
                 return $item;
             }
             $cleaned = preg_replace('#^/?(public/)?#', '', $item);
+
             return asset($cleaned);
         }, $list);
     }
@@ -136,17 +142,14 @@ class Package extends Model
         return $this->effective_gallery;
     }
 
-    /**
-     * @param string|null $value
-     * @return string
-     */
     public function getCoverImageAttribute(?string $value = null): string
     {
-        if (!empty($value)) {
+        if (! empty($value)) {
             if (str_starts_with($value, 'http://') || str_starts_with($value, 'https://')) {
                 return $value;
             }
             $cleanPath = ltrim(preg_replace('#^/?(public/)?#', '', $value), '/');
+
             return asset($cleanPath);
         }
 

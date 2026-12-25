@@ -2,8 +2,8 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 return new class extends Migration
@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (!Schema::hasColumn('bookings', 'qr_token')) {
+        if (! Schema::hasColumn('bookings', 'qr_token')) {
             Schema::table('bookings', function (Blueprint $table) {
                 $table->string('qr_token', 64)->nullable()->unique()->after('booking_code');
             });
@@ -24,7 +24,7 @@ return new class extends Migration
                 DB::table('bookings')
                     ->where('id', $b->id)
                     ->update([
-                        'qr_token' => 'WKR-QR-' . strtoupper(Str::random(20)) . '-' . $b->id,
+                        'qr_token' => 'WKR-QR-'.strtoupper(Str::random(20)).'-'.$b->id,
                     ]);
             }
         }

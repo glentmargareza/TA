@@ -2,26 +2,32 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Booking;
-use App\Models\Payment;
-use App\Models\Jeep;
-use App\Models\Driver;
-use App\Models\BookingAssignment;
-use App\Models\User;
-use App\Models\Package;
-use App\Models\ScheduleSlot;
-use App\Models\Review;
 use App\Models\ActivityLog;
+use App\Models\Booking;
+use App\Models\BookingAssignment;
+use App\Models\Driver;
 use App\Models\Expense;
+use App\Models\Jeep;
+use App\Models\Package;
+use App\Models\Payment;
+use App\Models\Review;
+use App\Models\ScheduleSlot;
+use App\Models\User;
 use App\Services\BasecampService;
+use App\Services\BookingAssignmentService;
+use App\Services\BookingEmailService;
+use App\Services\SlotAvailabilityService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class AdminController extends Controller
 {
@@ -30,7 +36,7 @@ class AdminController extends Controller
         /** @var User|null $user */
         $user = Auth::user();
 
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin Paguyuban untuk membuka portal ini.');
         }
 
@@ -148,13 +154,13 @@ class AdminController extends Controller
         $heroBg = null;
         if (file_exists($settingsFile)) {
             $basecampSettings = json_decode(file_get_contents($settingsFile), true);
-            if (!empty($basecampSettings['hero_background'])) {
+            if (! empty($basecampSettings['hero_background'])) {
                 $heroBg = str_starts_with($basecampSettings['hero_background'], 'http')
                     ? $basecampSettings['hero_background']
                     : asset($basecampSettings['hero_background']);
             }
         }
-        if (!$heroBg) {
+        if (! $heroBg) {
             $heroBg = asset('img/beranda.webp');
         }
 
@@ -200,7 +206,7 @@ class AdminController extends Controller
         /** @var User|null $user */
         $user = Auth::user();
 
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin Paguyuban untuk membuka portal ini.');
         }
 
@@ -211,11 +217,11 @@ class AdminController extends Controller
         $status = $request->query('status', 'ALL');
 
         // Pastikan seluruh booking berstatus terbayar (DP/Lunas) telah otomatis dialokasikan driver & armada jeep
-        \App\Services\BookingAssignmentService::autoAssignUnassignedPaidBookings();
+        BookingAssignmentService::autoAssignUnassignedPaidBookings();
 
         $query = Booking::with(['package', 'slot', 'pickupZone', 'assignments.jeep', 'assignments.driver', 'payments']);
 
-        if (!empty($search)) {
+        if (! empty($search)) {
             $query->where(function ($q) use ($search) {
                 $q->where('booking_code', 'like', "%{$search}%")
                     ->orWhere('customer_name', 'like', "%{$search}%")
@@ -228,11 +234,11 @@ class AdminController extends Controller
             $query->whereDate('trip_date', $validTripDate->toDateString());
         }
 
-        if (!empty($packageId) && $packageId !== 'ALL') {
+        if (! empty($packageId) && $packageId !== 'ALL') {
             $query->where('package_id', $packageId);
         }
 
-        if (!empty($status) && $status !== 'ALL') {
+        if (! empty($status) && $status !== 'ALL') {
             $query->where('booking_status', $status);
         }
 
@@ -287,7 +293,7 @@ class AdminController extends Controller
         /** @var User|null $user */
         $user = Auth::user();
 
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin Paguyuban untuk membuka portal ini.');
         }
 
@@ -334,25 +340,25 @@ class AdminController extends Controller
         /** @var User|null $user */
         $user = Auth::user();
 
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin Paguyuban untuk membuka portal ini.');
         }
 
         $type = $request->query('type', 'ALL');
 
         $categoryMap = [
-            'PAYMENT_SUCCESS'   => ['PAYMENT_SUCCESS', 'BOOKING_PAYMENT', 'BOOKING_CASH'],
-            'AUTO_ASSIGN'       => ['AUTO_ASSIGN'],
-            'NOTIFICATION_WA'   => ['NOTIFICATION_WA'],
-            'ADMIN_ACTION'      => ['ADMIN_ACTION', 'EXPENSE'],
-            'BOOKING_NEW'       => ['BOOKING_NEW'],
+            'PAYMENT_SUCCESS' => ['PAYMENT_SUCCESS', 'BOOKING_PAYMENT', 'BOOKING_CASH'],
+            'AUTO_ASSIGN' => ['AUTO_ASSIGN'],
+            'NOTIFICATION_WA' => ['NOTIFICATION_WA'],
+            'ADMIN_ACTION' => ['ADMIN_ACTION', 'EXPENSE'],
+            'BOOKING_NEW' => ['BOOKING_NEW'],
             'BOOKING_CANCELLED' => ['BOOKING_CANCELLED'],
-            'SCHEDULE_FULL'     => ['SCHEDULE_FULL'],
+            'SCHEDULE_FULL' => ['SCHEDULE_FULL'],
         ];
 
         $query = ActivityLog::with('user')->orderBy('id', 'desc');
 
-        if ($type !== 'ALL' && !empty($type)) {
+        if ($type !== 'ALL' && ! empty($type)) {
             if (isset($categoryMap[$type])) {
                 $query->whereIn('type', $categoryMap[$type]);
             } else {
@@ -375,7 +381,7 @@ class AdminController extends Controller
                     break;
                 }
             }
-            if (!$matched) {
+            if (! $matched) {
                 $typeCounts['ADMIN_ACTION'] += (int) $count;
             }
         }
@@ -396,7 +402,7 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin.');
         }
 
@@ -417,16 +423,16 @@ class AdminController extends Controller
         // Query Rekapitulasi Kasir / Penjualan (Tab 1)
         $query = Booking::with(['package', 'slot']);
 
-        if (!empty($startDate)) {
+        if (! empty($startDate)) {
             $query->whereDate('trip_date', '>=', $startDate);
         }
-        if (!empty($endDate)) {
+        if (! empty($endDate)) {
             $query->whereDate('trip_date', '<=', $endDate);
         }
         if ($status && $status !== 'ALL') {
             $query->where('booking_status', $status);
         }
-        if (!empty($packageId)) {
+        if (! empty($packageId)) {
             $query->where('package_id', $packageId);
         }
 
@@ -451,7 +457,7 @@ class AdminController extends Controller
         if ($filterEnd) {
             $pnlQuery->whereDate('trip_date', '<=', $filterEnd->toDateString());
         }
-        if (!empty($packageId)) {
+        if (! empty($packageId)) {
             $pnlQuery->where('package_id', $packageId);
         }
 
@@ -569,14 +575,16 @@ class AdminController extends Controller
                 $chartLabels[] = $monthShortNames[$m];
                 $mBookings = $pnlBookings->filter(function ($b) use ($selectedYear, $m) {
                     $dt = Carbon::parse($b->trip_date);
-                    return (int)$dt->year === (int)$selectedYear && (int)$dt->month === $m;
+
+                    return (int) $dt->year === (int) $selectedYear && (int) $dt->month === $m;
                 });
                 $rev = (float) $mBookings->sum(function ($b) {
                     return $b->package_subtotal + $b->pickup_fee;
                 });
                 $mExp = (float) $periodExpenses->filter(function ($e) use ($selectedYear, $m) {
                     $dt = Carbon::parse($e->date);
-                    return (int)$dt->year === (int)$selectedYear && (int)$dt->month === $m;
+
+                    return (int) $dt->year === (int) $selectedYear && (int) $dt->month === $m;
                 })->sum('amount');
 
                 $chartRevenueData[] = $rev;
@@ -595,14 +603,16 @@ class AdminController extends Controller
                     $chartLabels[] = $curr->format('M Y');
                     $mBookings = $pnlBookings->filter(function ($b) use ($y, $m) {
                         $dt = Carbon::parse($b->trip_date);
-                        return (int)$dt->year === $y && (int)$dt->month === $m;
+
+                        return (int) $dt->year === $y && (int) $dt->month === $m;
                     });
                     $rev = (float) $mBookings->sum(function ($b) {
                         return $b->package_subtotal + $b->pickup_fee;
                     });
                     $mExp = (float) $periodExpenses->filter(function ($e) use ($y, $m) {
                         $dt = Carbon::parse($e->date);
-                        return (int)$dt->year === $y && (int)$dt->month === $m;
+
+                        return (int) $dt->year === $y && (int) $dt->month === $m;
                     })->sum('amount');
 
                     $chartRevenueData[] = $rev;
@@ -723,7 +733,7 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             abort(403);
         }
 
@@ -741,9 +751,15 @@ class AdminController extends Controller
         if ($activeTab === 'laba_rugi') {
 
             $pnlQuery = Booking::whereIn('booking_status', ['FULL_PAID', 'DP_PAID', 'COMPLETED']);
-            if ($filterStart) $pnlQuery->whereDate('trip_date', '>=', $filterStart->toDateString());
-            if ($filterEnd) $pnlQuery->whereDate('trip_date', '<=', $filterEnd->toDateString());
-            if (!empty($packageId)) $pnlQuery->where('package_id', $packageId);
+            if ($filterStart) {
+                $pnlQuery->whereDate('trip_date', '>=', $filterStart->toDateString());
+            }
+            if ($filterEnd) {
+                $pnlQuery->whereDate('trip_date', '<=', $filterEnd->toDateString());
+            }
+            if (! empty($packageId)) {
+                $pnlQuery->where('package_id', $packageId);
+            }
 
             $pnlBookings = $pnlQuery->get();
             $incomePackage = (float) $pnlBookings->sum('package_subtotal');
@@ -780,8 +796,12 @@ class AdminController extends Controller
 
             // Data Pengeluaran Operasional Aktual
             $expQuery = Expense::query();
-            if ($filterStart) $expQuery->whereDate('date', '>=', $filterStart->toDateString());
-            if ($filterEnd) $expQuery->whereDate('date', '<=', $filterEnd->toDateString());
+            if ($filterStart) {
+                $expQuery->whereDate('date', '>=', $filterStart->toDateString());
+            }
+            if ($filterEnd) {
+                $expQuery->whereDate('date', '<=', $filterEnd->toDateString());
+            }
             $periodExpenses = $expQuery->get();
             $totalOperationalExpenses = (float) $periodExpenses->sum('amount');
 
@@ -794,7 +814,7 @@ class AdminController extends Controller
             $netProfit = $grossIncome - $paymentGatewayFee - $totalOperationalExpenses;
             $netMargin = $grossIncome > 0 ? round(($netProfit / $grossIncome) * 100, 1) : 0;
 
-            $filename = 'Laporan_Laba_Rugi_Jeep_Wukirsari_' . date('Ymd_His') . '.csv';
+            $filename = 'Laporan_Laba_Rugi_Jeep_Wukirsari_'.date('Ymd_His').'.csv';
 
             $headers = [
                 'Content-Type' => 'text/csv; charset=UTF-8',
@@ -806,12 +826,12 @@ class AdminController extends Controller
 
             $callback = function () use ($periodLabel, $grossIncome, $incomePackage, $incomePickup, $paymentGatewayFee, $totalOperationalExpenses, $expensesByCategory, $totalExpenses, $netProfit, $netMargin, $pnlJeepsCount, $pnlOrdersCount) {
                 $handle = fopen('php://output', 'w');
-                fputs($handle, chr(0xEF) . chr(0xBB) . chr(0xBF));
+                fwrite($handle, chr(0xEF).chr(0xBB).chr(0xBF));
 
                 fputcsv($handle, ['PAGUYUBAN JEEP WUKIRSARI ADVENTURE TOUR']);
                 fputcsv($handle, ['LAPORAN LABA RUGI KOMPREHENSIF']);
                 fputcsv($handle, ['Periode Filter', $periodLabel]);
-                fputcsv($handle, ['Total Booking Berhasil', $pnlOrdersCount . ' Order (' . $pnlJeepsCount . ' Unit Jeep)']);
+                fputcsv($handle, ['Total Booking Berhasil', $pnlOrdersCount.' Order ('.$pnlJeepsCount.' Unit Jeep)']);
                 fputcsv($handle, []);
                 fputcsv($handle, ['KOMPONEN AKUN KEUANGAN', 'NOMINAL (RP)', 'PERSENTASE (%)']);
                 fputcsv($handle, ['I. PENDAPATAN USAHA (OMZET)', '', '']);
@@ -820,19 +840,19 @@ class AdminController extends Controller
                 fputcsv($handle, ['TOTAL PENDAPATAN', $grossIncome, '100%']);
                 fputcsv($handle, []);
                 fputcsv($handle, ['II. BIAYA TRANSAKSI & PAYMENT GATEWAY', '', '']);
-                fputcsv($handle, ['- Biaya Payment Gateway (Midtrans QRIS/VA/E-Wallet)', -$paymentGatewayFee, $grossIncome > 0 ? round(($paymentGatewayFee / $grossIncome) * 100, 1) . '%' : '0%']);
+                fputcsv($handle, ['- Biaya Payment Gateway (Midtrans QRIS/VA/E-Wallet)', -$paymentGatewayFee, $grossIncome > 0 ? round(($paymentGatewayFee / $grossIncome) * 100, 1).'%' : '0%']);
                 fputcsv($handle, []);
                 fputcsv($handle, ['III. BEBAN PENGELUARAN OPERASIONAL AKTUAL', '', '']);
                 foreach ($expensesByCategory as $catName => $catAmount) {
                     if ($catAmount > 0) {
-                        fputcsv($handle, ['- ' . $catName, -$catAmount, $grossIncome > 0 ? round(($catAmount / $grossIncome) * 100, 1) . '%' : '0%']);
+                        fputcsv($handle, ['- '.$catName, -$catAmount, $grossIncome > 0 ? round(($catAmount / $grossIncome) * 100, 1).'%' : '0%']);
                     }
                 }
-                fputcsv($handle, ['TOTAL PENGELUARAN OPERASIONAL', -$totalOperationalExpenses, $grossIncome > 0 ? round(($totalOperationalExpenses / $grossIncome) * 100, 1) . '%' : '0%']);
+                fputcsv($handle, ['TOTAL PENGELUARAN OPERASIONAL', -$totalOperationalExpenses, $grossIncome > 0 ? round(($totalOperationalExpenses / $grossIncome) * 100, 1).'%' : '0%']);
                 fputcsv($handle, []);
-                fputcsv($handle, ['TOTAL BIAYA & BEBAN (GATEWAY + OPERASIONAL)', -$totalExpenses, $grossIncome > 0 ? round(($totalExpenses / $grossIncome) * 100, 1) . '%' : '0%']);
+                fputcsv($handle, ['TOTAL BIAYA & BEBAN (GATEWAY + OPERASIONAL)', -$totalExpenses, $grossIncome > 0 ? round(($totalExpenses / $grossIncome) * 100, 1).'%' : '0%']);
                 fputcsv($handle, []);
-                fputcsv($handle, ['IV. LABA BERSIH PAGUYUBAN (NET PROFIT)', $netProfit, $netMargin . '%']);
+                fputcsv($handle, ['IV. LABA BERSIH PAGUYUBAN (NET PROFIT)', $netProfit, $netMargin.'%']);
                 fclose($handle);
             };
 
@@ -841,14 +861,22 @@ class AdminController extends Controller
 
         $query = Booking::with(['package', 'slot']);
 
-        if (!empty($startDate)) $query->whereDate('trip_date', '>=', $startDate);
-        if (!empty($endDate)) $query->whereDate('trip_date', '<=', $endDate);
-        if ($status && $status !== 'ALL') $query->where('booking_status', $status);
-        if (!empty($packageId)) $query->where('package_id', $packageId);
+        if (! empty($startDate)) {
+            $query->whereDate('trip_date', '>=', $startDate);
+        }
+        if (! empty($endDate)) {
+            $query->whereDate('trip_date', '<=', $endDate);
+        }
+        if ($status && $status !== 'ALL') {
+            $query->where('booking_status', $status);
+        }
+        if (! empty($packageId)) {
+            $query->where('package_id', $packageId);
+        }
 
         $bookings = $query->orderBy('trip_date', 'desc')->get();
 
-        $filename = 'Laporan_Penjualan_Jeep_Wukirsari_' . date('Ymd_His') . '.csv';
+        $filename = 'Laporan_Penjualan_Jeep_Wukirsari_'.date('Ymd_His').'.csv';
 
         $headers = [
             'Content-Type' => 'text/csv; charset=UTF-8',
@@ -861,7 +889,7 @@ class AdminController extends Controller
         $callback = function () use ($bookings) {
             $handle = fopen('php://output', 'w');
             // Menulis BOM agar Excel membuka dengan UTF-8
-            fputs($handle, chr(0xEF) . chr(0xBB) . chr(0xBF));
+            fwrite($handle, chr(0xEF).chr(0xBB).chr(0xBF));
 
             fputcsv($handle, [
                 'No',
@@ -880,10 +908,11 @@ class AdminController extends Controller
             ]);
 
             $safeCsv = static function ($value) {
-                if (!is_string($value)) {
+                if (! is_string($value)) {
                     return $value;
                 }
-                return preg_match('/^[=+\-@\t\r]/', $value) ? "'" . $value : $value;
+
+                return preg_match('/^[=+\-@\t\r]/', $value) ? "'".$value : $value;
             };
 
             foreach ($bookings as $idx => $b) {
@@ -916,11 +945,12 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin.');
         }
 
         $packages = Package::orderBy('id', 'asc')->get();
+
         return view('admin.packages', compact('packages'));
     }
 
@@ -940,22 +970,22 @@ class AdminController extends Controller
         ]);
 
         $routesList = [];
-        if (!empty($validated['routes_raw'])) {
+        if (! empty($validated['routes_raw'])) {
             $routesList = array_values(array_filter(array_map('trim', preg_split('/[\r\n,]+/', $validated['routes_raw']))));
         }
 
-        $slug = !empty($validated['slug']) ? Str::slug($validated['slug']) : Str::slug($validated['name']);
+        $slug = ! empty($validated['slug']) ? Str::slug($validated['slug']) : Str::slug($validated['name']);
 
         $coverImage = $validated['cover_image'] ?? 'img/beranda.webp';
         if ($request->hasFile('cover_image_file')) {
             $file = $request->file('cover_image_file');
-            $fileName = 'package_' . time() . '_' . Str::random(8) . '.' . strtolower($file->extension() ?: 'webp');
+            $fileName = 'package_'.time().'_'.Str::random(8).'.'.strtolower($file->extension() ?: 'webp');
             $destinationPath = public_path('uploads/packages');
-            if (!file_exists($destinationPath)) {
+            if (! file_exists($destinationPath)) {
                 mkdir($destinationPath, 0755, true);
             }
             $file->move($destinationPath, $fileName);
-            $coverImage = 'uploads/packages/' . $fileName;
+            $coverImage = 'uploads/packages/'.$fileName;
         }
 
         Package::create([
@@ -963,7 +993,7 @@ class AdminController extends Controller
             'slug' => $slug,
             'price_per_jeep' => $validated['price_per_jeep'],
             'duration_minutes' => $validated['duration_minutes'],
-            'duration_text' => $validated['duration_text'] ?? ($validated['duration_minutes'] . ' Menit'),
+            'duration_text' => $validated['duration_text'] ?? ($validated['duration_minutes'].' Menit'),
             'destinations_count' => count($routesList),
             'routes_list' => $routesList,
             'category_badge' => $validated['category_badge'] ?? 'Paket Pilihan',
@@ -981,7 +1011,7 @@ class AdminController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:150',
-            'slug' => 'nullable|string|max:150|unique:packages,slug,' . $id,
+            'slug' => 'nullable|string|max:150|unique:packages,slug,'.$id,
             'price_per_jeep' => 'required|numeric|min:0',
             'duration_minutes' => 'required|integer|min:10',
             'duration_text' => 'nullable|string|max:100',
@@ -993,23 +1023,23 @@ class AdminController extends Controller
         ]);
 
         $routesList = [];
-        if (!empty($validated['routes_raw'])) {
+        if (! empty($validated['routes_raw'])) {
             $routesList = array_values(array_filter(array_map('trim', preg_split('/[\r\n,]+/', $validated['routes_raw']))));
         }
 
-        $slug = !empty($validated['slug']) ? Str::slug($validated['slug']) : Str::slug($validated['name']);
+        $slug = ! empty($validated['slug']) ? Str::slug($validated['slug']) : Str::slug($validated['name']);
 
         // Determine cover image (file upload takes precedence over text input)
         $coverImage = $package->getRawOriginal('cover_image');
         if ($request->hasFile('cover_image_file')) {
             $file = $request->file('cover_image_file');
-            $fileName = 'package_' . time() . '_' . Str::random(8) . '.' . strtolower($file->extension() ?: 'webp');
+            $fileName = 'package_'.time().'_'.Str::random(8).'.'.strtolower($file->extension() ?: 'webp');
             $destinationPath = public_path('uploads/packages');
-            if (!file_exists($destinationPath)) {
+            if (! file_exists($destinationPath)) {
                 mkdir($destinationPath, 0755, true);
             }
             $file->move($destinationPath, $fileName);
-            $coverImage = 'uploads/packages/' . $fileName;
+            $coverImage = 'uploads/packages/'.$fileName;
 
             // Remove previous uploaded image if not default asset
             $oldRaw = $package->getRawOriginal('cover_image');
@@ -1045,7 +1075,7 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin Paguyuban.');
         }
 
@@ -1063,7 +1093,7 @@ class AdminController extends Controller
         ]);
 
         $destinationPath = public_path('uploads/packages');
-        if (!file_exists($destinationPath)) {
+        if (! file_exists($destinationPath)) {
             mkdir($destinationPath, 0755, true);
         }
 
@@ -1078,7 +1108,7 @@ class AdminController extends Controller
             $package->cover_image = Package::getDefaultCoverForSlug($package->slug);
         } elseif ($request->hasFile('cover_image_file')) {
             $file = $request->file('cover_image_file');
-            $fileName = 'cover_' . $package->id . '_' . time() . '_' . Str::random(6) . '.' . strtolower($file->extension() ?: 'webp');
+            $fileName = 'cover_'.$package->id.'_'.time().'_'.Str::random(6).'.'.strtolower($file->extension() ?: 'webp');
             $file->move($destinationPath, $fileName);
 
             $oldRaw = $package->getRawOriginal('cover_image');
@@ -1088,7 +1118,7 @@ class AdminController extends Controller
                     @unlink($oldFile);
                 }
             }
-            $package->cover_image = 'uploads/packages/' . $fileName;
+            $package->cover_image = 'uploads/packages/'.$fileName;
         } elseif ($request->filled('cover_image_url')) {
             $package->cover_image = trim($request->input('cover_image_url'));
         }
@@ -1096,7 +1126,7 @@ class AdminController extends Controller
         $defaultGallery = Package::getDefaultGalleryForSlug($package->slug);
         $currentGallery = is_array($package->gallery_images) ? $package->gallery_images : [];
         for ($i = 0; $i < 4; $i++) {
-            if (!isset($currentGallery[$i]) || empty($currentGallery[$i])) {
+            if (! isset($currentGallery[$i]) || empty($currentGallery[$i])) {
                 $currentGallery[$i] = $defaultGallery[$i] ?? 'img/7.webp';
             }
         }
@@ -1119,7 +1149,7 @@ class AdminController extends Controller
             } elseif ($request->hasFile("gallery_files.{$i}")) {
                 $file = $request->file("gallery_files.{$i}");
                 if ($file && $file->isValid()) {
-                    $fileName = 'gallery_' . $package->id . '_' . $i . '_' . time() . '_' . Str::random(6) . '.' . strtolower($file->extension() ?: 'webp');
+                    $fileName = 'gallery_'.$package->id.'_'.$i.'_'.time().'_'.Str::random(6).'.'.strtolower($file->extension() ?: 'webp');
                     $file->move($destinationPath, $fileName);
 
                     $oldVal = $currentGallery[$i] ?? null;
@@ -1129,7 +1159,7 @@ class AdminController extends Controller
                             @unlink($oldFile);
                         }
                     }
-                    $currentGallery[$i] = 'uploads/packages/' . $fileName;
+                    $currentGallery[$i] = 'uploads/packages/'.$fileName;
                 }
             } elseif (isset($galleryUrls[$i]) && trim($galleryUrls[$i]) !== '') {
                 $currentGallery[$i] = trim($galleryUrls[$i]);
@@ -1139,16 +1169,17 @@ class AdminController extends Controller
         $package->gallery_images = array_values($currentGallery);
         $package->save();
 
-        return redirect()->back()->with('success', 'Foto paket wisata "' . $package->name . '" berhasil diperbarui!');
+        return redirect()->back()->with('success', 'Foto paket wisata "'.$package->name.'" berhasil diperbarui!');
     }
 
     public function togglePackage(int $id)
     {
         $package = Package::findOrFail($id);
-        $package->is_active = !$package->is_active;
+        $package->is_active = ! $package->is_active;
         $package->save();
 
         $status = $package->is_active ? 'Diaktifkan' : 'Dinonaktifkan';
+
         return redirect()->back()->with('success', "Status paket {$package->name} berhasil {$status}!");
     }
 
@@ -1156,7 +1187,7 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin.');
         }
 
@@ -1165,7 +1196,7 @@ class AdminController extends Controller
 
         try {
             // Ubah slug agar slug lama bisa dipakai kembali jika admin membuat paket baru dengan nama yang sama
-            $package->slug = $package->slug . '-deleted-' . time();
+            $package->slug = $package->slug.'-deleted-'.time();
             $package->is_active = false;
             $package->save();
 
@@ -1173,9 +1204,10 @@ class AdminController extends Controller
 
             return redirect()->back()->with('success', "Paket wisata {$name} berhasil dihapus!");
         } catch (\Throwable $e) {
-            \Illuminate\Support\Facades\Log::error('Gagal menghapus paket wisata: ' . $e->getMessage());
+            Log::error('Gagal menghapus paket wisata: '.$e->getMessage());
+
             return redirect()->back()->withErrors([
-                "Gagal menghapus paket wisata {$name}: " . $e->getMessage()
+                "Gagal menghapus paket wisata {$name}: ".$e->getMessage(),
             ]);
         }
     }
@@ -1187,7 +1219,7 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin.');
         }
 
@@ -1199,10 +1231,10 @@ class AdminController extends Controller
         $sortBy = $request->query('sort_by', 'date');
         $sortOrder = $request->query('sort_order', 'desc');
 
-        if (!in_array($sortBy, ['date', 'amount', 'created_at', 'name'])) {
+        if (! in_array($sortBy, ['date', 'amount', 'created_at', 'name'])) {
             $sortBy = 'date';
         }
-        if (!in_array(strtolower($sortOrder), ['asc', 'desc'])) {
+        if (! in_array(strtolower($sortOrder), ['asc', 'desc'])) {
             $sortOrder = 'desc';
         }
 
@@ -1220,7 +1252,7 @@ class AdminController extends Controller
 
         $query = Expense::with('user');
 
-        if (!empty($search)) {
+        if (! empty($search)) {
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
                     ->orWhere('expense_number', 'like', "%{$search}%")
@@ -1228,14 +1260,14 @@ class AdminController extends Controller
             });
         }
 
-        if (!empty($category) && $category !== 'ALL') {
+        if (! empty($category) && $category !== 'ALL') {
             $query->where('category', $category);
         }
 
-        if (!empty($startDate)) {
+        if (! empty($startDate)) {
             $query->whereDate('date', '>=', $startDate);
         }
-        if (!empty($endDate)) {
+        if (! empty($endDate)) {
             $query->whereDate('date', '<=', $endDate);
         }
 
@@ -1280,13 +1312,13 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin.');
         }
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'category' => 'required|string|in:' . implode(',', array_keys(Expense::CATEGORIES)),
+            'category' => 'required|string|in:'.implode(',', array_keys(Expense::CATEGORIES)),
             'date' => 'required|date',
             'amount' => 'required|numeric|min:1',
             'description' => 'nullable|string|max:1000',
@@ -1308,7 +1340,7 @@ class AdminController extends Controller
             $file = $request->file('receipt_file');
             $receiptOriginalName = $file->getClientOriginalName();
             $ext = strtolower($file->extension() ?: 'bin');
-            $fileName = 'expense_' . time() . '_' . Str::random(8) . '.' . $ext;
+            $fileName = 'expense_'.time().'_'.Str::random(8).'.'.$ext;
             $receiptPath = Storage::disk('local')->putFileAs('expenses', $file, $fileName);
         }
 
@@ -1325,7 +1357,7 @@ class AdminController extends Controller
 
         if (class_exists(ActivityLog::class)) {
             ActivityLog::create([
-                'title' => 'Pengeluaran Dicatat: ' . $expense->name,
+                'title' => 'Pengeluaran Dicatat: '.$expense->name,
                 'description' => "Admin {$user->name} mencatat pengeluaran [{$expense->category}] sebesar {$expense->formatted_amount}.",
                 'type' => 'EXPENSE',
                 'is_read' => false,
@@ -1357,7 +1389,7 @@ class AdminController extends Controller
                 'is_receipt_image' => $expense->is_receipt_image,
                 'recorded_by' => $expense->user ? $expense->user->name : 'Administrator',
                 'created_at' => $expense->created_at ? $expense->created_at->translatedFormat('d M Y H:i') : null,
-            ]
+            ],
         ]);
     }
 
@@ -1371,7 +1403,7 @@ class AdminController extends Controller
 
         $privateBase = realpath(Storage::disk('local')->path(''));
         $privateFile = realpath(Storage::disk('local')->path($path));
-        if ($privateBase && $privateFile && str_starts_with($privateFile, $privateBase . DIRECTORY_SEPARATOR) && is_file($privateFile)) {
+        if ($privateBase && $privateFile && str_starts_with($privateFile, $privateBase.DIRECTORY_SEPARATOR) && is_file($privateFile)) {
             return response()->file($privateFile);
         }
 
@@ -1379,7 +1411,7 @@ class AdminController extends Controller
         if (str_starts_with($path, 'uploads/expenses/')) {
             $legacyBase = realpath(public_path('uploads/expenses'));
             $legacyFile = realpath(public_path($path));
-            if ($legacyBase && $legacyFile && str_starts_with($legacyFile, $legacyBase . DIRECTORY_SEPARATOR) && is_file($legacyFile)) {
+            if ($legacyBase && $legacyFile && str_starts_with($legacyFile, $legacyBase.DIRECTORY_SEPARATOR) && is_file($legacyFile)) {
                 return response()->file($legacyFile);
             }
         }
@@ -1391,7 +1423,7 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin.');
         }
 
@@ -1399,7 +1431,7 @@ class AdminController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'category' => 'required|string|in:' . implode(',', array_keys(Expense::CATEGORIES)),
+            'category' => 'required|string|in:'.implode(',', array_keys(Expense::CATEGORIES)),
             'date' => 'required|date',
             'amount' => 'required|numeric|min:1',
             'description' => 'nullable|string|max:1000',
@@ -1441,7 +1473,7 @@ class AdminController extends Controller
             $file = $request->file('receipt_file');
             $receiptOriginalName = $file->getClientOriginalName();
             $ext = strtolower($file->extension() ?: 'bin');
-            $fileName = 'expense_' . time() . '_' . Str::random(8) . '.' . $ext;
+            $fileName = 'expense_'.time().'_'.Str::random(8).'.'.$ext;
             $receiptPath = Storage::disk('local')->putFileAs('expenses', $file, $fileName);
         }
 
@@ -1462,7 +1494,7 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin.');
         }
 
@@ -1480,7 +1512,7 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin.');
         }
 
@@ -1488,7 +1520,7 @@ class AdminController extends Controller
         $slots = ScheduleSlot::withCount('bookings')->orderBy('start_time', 'asc')->get();
 
         foreach ($slots as $slot) {
-            $slot->day_booked = \App\Services\SlotAvailabilityService::getBookedJeeps($slot->id, $targetDate);
+            $slot->day_booked = SlotAvailabilityService::getBookedJeeps($slot->id, $targetDate);
             $slot->day_remaining = max(0, $slot->max_jeeps - $slot->day_booked);
         }
 
@@ -1500,17 +1532,17 @@ class AdminController extends Controller
      */
     private function parseValidYmdDate(mixed $value): ?Carbon
     {
-        if (!is_string($value)) {
+        if (! is_string($value)) {
             return null;
         }
 
         $trimmed = trim($value);
-        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $trimmed)) {
+        if (! preg_match('/^\d{4}-\d{2}-\d{2}$/', $trimmed)) {
             return null;
         }
 
         $parsed = Carbon::createFromFormat('Y-m-d', $trimmed);
-        if (!$parsed || $parsed->format('Y-m-d') !== $trimmed) {
+        if (! $parsed || $parsed->format('Y-m-d') !== $trimmed) {
             return null;
         }
 
@@ -1524,7 +1556,7 @@ class AdminController extends Controller
     {
         $now = Carbon::now();
         $period = $request->query('period', 'monthly');
-        if (!is_string($period) || !in_array($period, ['daily', 'monthly', 'yearly', 'custom'], true)) {
+        if (! is_string($period) || ! in_array($period, ['daily', 'monthly', 'yearly', 'custom'], true)) {
             $period = ($request->filled('start_date') || $request->filled('end_date')) ? 'custom' : 'monthly';
         }
 
@@ -1577,21 +1609,21 @@ class AdminController extends Controller
         if ($period === 'daily') {
             $filterStart = $parsedSelectedDate->copy()->startOfDay();
             $filterEnd = $parsedSelectedDate->copy()->endOfDay();
-            $periodLabel = 'Harian (' . $parsedSelectedDate->format('d/m/Y') . ')';
+            $periodLabel = 'Harian ('.$parsedSelectedDate->format('d/m/Y').')';
         } elseif ($period === 'monthly') {
             $filterStart = Carbon::createFromDate($selectedYear, $selectedMonth, 1)->startOfMonth();
             $filterEnd = Carbon::createFromDate($selectedYear, $selectedMonth, 1)->endOfMonth();
-            $periodLabel = 'Bulan ' . ($monthNames[$selectedMonth] ?? $selectedMonth) . ' ' . $selectedYear;
+            $periodLabel = 'Bulan '.($monthNames[$selectedMonth] ?? $selectedMonth).' '.$selectedYear;
         } elseif ($period === 'yearly') {
             $filterStart = Carbon::createFromDate($selectedYear, 1, 1)->startOfYear();
             $filterEnd = Carbon::createFromDate($selectedYear, 12, 31)->endOfYear();
-            $periodLabel = 'Tahun ' . $selectedYear;
+            $periodLabel = 'Tahun '.$selectedYear;
         } else {
             $filterStart = $parsedStart ? $parsedStart->copy()->startOfDay() : null;
             $filterEnd = $parsedEnd ? $parsedEnd->copy()->endOfDay() : null;
             $periodLabel = ($parsedStart ? $parsedStart->format('d/m/Y') : 'Awal')
-                . ' s/d '
-                . ($parsedEnd ? $parsedEnd->format('d/m/Y') : 'Sekarang');
+                .' s/d '
+                .($parsedEnd ? $parsedEnd->format('d/m/Y') : 'Sekarang');
         }
 
         return compact(
@@ -1615,9 +1647,9 @@ class AdminController extends Controller
         ScheduleSlot::create([
             'slot_label' => $validated['slot_label'],
             'start_time' => $validated['start_time'],
-            'end_time'   => $validated['end_time'],
-            'max_jeeps'  => $validated['max_jeeps'] ?? 20,
-            'is_active'  => true,
+            'end_time' => $validated['end_time'],
+            'max_jeeps' => $validated['max_jeeps'] ?? 20,
+            'is_active' => true,
         ]);
 
         return redirect()->back()->with('success', "Sesi jadwal {$validated['slot_label']} berhasil ditambahkan!");
@@ -1632,8 +1664,8 @@ class AdminController extends Controller
         $slot->update([
             'slot_label' => $validated['slot_label'],
             'start_time' => $validated['start_time'],
-            'end_time'   => $validated['end_time'],
-            'max_jeeps'  => $validated['max_jeeps'] ?? $slot->max_jeeps ?? 20,
+            'end_time' => $validated['end_time'],
+            'max_jeeps' => $validated['max_jeeps'] ?? $slot->max_jeeps ?? 20,
         ]);
 
         return redirect()->back()->with('success', "Jadwal sesi {$slot->slot_label} berhasil diperbarui!");
@@ -1649,16 +1681,16 @@ class AdminController extends Controller
         $validated = $request->validate([
             'slot_label' => 'required|string|max:100',
             'start_time' => ['required', 'string', "regex:{$timeRegex}"],
-            'end_time'   => ['required', 'string', "regex:{$timeRegex}"],
-            'max_jeeps'  => "nullable|integer|min:1|max:{$totalCapacity}",
+            'end_time' => ['required', 'string', "regex:{$timeRegex}"],
+            'max_jeeps' => "nullable|integer|min:1|max:{$totalCapacity}",
         ], [
             'start_time.regex' => 'Format jam mulai tidak valid. Gunakan format HH:MM (contoh: 08:00).',
-            'end_time.regex'   => 'Format jam selesai tidak valid. Gunakan format HH:MM (contoh: 10:30).',
-            'max_jeeps.max'    => "Jumlah kuota jeep per sesi tidak boleh melebihi total armada ({$totalCapacity} Jeep).",
+            'end_time.regex' => 'Format jam selesai tidak valid. Gunakan format HH:MM (contoh: 10:30).',
+            'max_jeeps.max' => "Jumlah kuota jeep per sesi tidak boleh melebihi total armada ({$totalCapacity} Jeep).",
         ]);
 
         if (substr($validated['start_time'], 0, 5) === substr($validated['end_time'], 0, 5)) {
-            throw \Illuminate\Validation\ValidationException::withMessages([
+            throw ValidationException::withMessages([
                 'end_time' => 'Jam selesai tidak boleh sama persis dengan jam mulai.',
             ]);
         }
@@ -1669,7 +1701,7 @@ class AdminController extends Controller
     public function toggleSchedule(Request $request, int $id)
     {
         $slot = ScheduleSlot::findOrFail($id);
-        $slot->is_active = !$slot->is_active;
+        $slot->is_active = ! $slot->is_active;
         $slot->save();
 
         $status = $slot->is_active ? 'Diaktifkan (Siaga)' : 'Dinonaktifkan (Libur)';
@@ -1704,7 +1736,7 @@ class AdminController extends Controller
         /** @var User|null $user */
         $user = Auth::user();
 
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin Paguyuban untuk membuka portal ini.');
         }
 
@@ -1714,10 +1746,10 @@ class AdminController extends Controller
         $query = Review::with(['user', 'package']);
 
         if ($rating) {
-            $query->where('rating', (int)$rating);
+            $query->where('rating', (int) $rating);
         }
 
-        if (!empty($search)) {
+        if (! empty($search)) {
             $query->where(function ($q) use ($search) {
                 $q->where('comment', 'like', "%{$search}%")
                     ->orWhere('city', 'like', "%{$search}%")
@@ -1742,6 +1774,52 @@ class AdminController extends Controller
         ));
     }
 
+    private function recordRemainingSettlement(
+        Booking $booking,
+        string $paymentType,
+        string $paymentMethodLabel,
+        string $orderPrefix,
+        string $transactionRef,
+        string $activityChannel,
+        ?string $adminLogTitle = null,
+        ?string $adminLogMessage = null,
+        ?string $adminLogLink = null
+    ): float {
+        $remaining = (float) $booking->remaining_amount;
+
+        Payment::create([
+            'booking_id' => $booking->id,
+            'order_id' => $orderPrefix.'-'.$booking->booking_code.'-'.time(),
+            'transaction_ref' => $transactionRef,
+            'payment_stage' => 'SETTLEMENT',
+            'base_amount' => $remaining,
+            'admin_fee' => 0.00,
+            'gross_amount' => $remaining,
+            'payment_type' => $paymentType,
+            'payment_method' => $paymentMethodLabel,
+            'payment_status' => 'SETTLED',
+            'paid_at' => now(),
+        ]);
+
+        $booking->update([
+            'booking_status' => 'FULL_PAID',
+            'paid_amount' => $booking->total_amount,
+            'remaining_amount' => 0.00,
+            'lock_expires_at' => null,
+        ]);
+
+        BookingAssignmentService::autoAssign($booking);
+        BookingEmailService::sendTicket($booking->fresh());
+
+        ActivityLog::logPaymentSuccess($booking, $remaining, $activityChannel);
+
+        if ($adminLogTitle !== null && $adminLogMessage !== null) {
+            ActivityLog::logAdmin($adminLogTitle, $adminLogMessage, 'payment', $adminLogLink);
+        }
+
+        return $remaining;
+    }
+
     public function settleDp(int $id)
     {
         return DB::transaction(function () use ($id) {
@@ -1752,36 +1830,15 @@ class AdminController extends Controller
             }
 
             $remaining = (float) $booking->remaining_amount;
-
-            Payment::create([
-                'booking_id' => $booking->id,
-                'order_id' => 'CASH-' . $booking->booking_code . '-' . time(),
-                'transaction_ref' => 'CASH-BASECAMP',
-                'payment_stage' => 'SETTLEMENT',
-                'base_amount' => $remaining,
-                'admin_fee' => 0.00,
-                'gross_amount' => $remaining,
-                'payment_type' => 'CASH_BASECAMP',
-                'payment_status' => 'SETTLED',
-                'paid_at' => now(),
-            ]);
-
-            $booking->update([
-                'booking_status' => 'FULL_PAID',
-                'paid_amount' => $booking->total_amount,
-                'remaining_amount' => 0.00,
-                'lock_expires_at' => null,
-            ]);
-
-            // Otomatis alokasikan Driver dan Armada Jeep saat pelunasan di loket
-            \App\Services\BookingAssignmentService::autoAssign($booking);
-
-            // Notifikasi & Riwayat Aktivitas: Pembayaran Berhasil & Aksi Admin
-            ActivityLog::logPaymentSuccess($booking, $remaining, 'Loket Kasir Basecamp');
-            ActivityLog::logAdmin(
+            $this->recordRemainingSettlement(
+                $booking,
+                'CASH_BASECAMP',
+                'Tunai di Loket',
+                'CASH',
+                'CASH-BASECAMP',
+                'Loket Kasir Basecamp',
                 'Pelunasan Sisa Tagihan di Loket',
-                "Menerima pelunasan sisa tagihan Rp " . number_format($remaining, 0, ',', '.') . " untuk booking #{$booking->booking_code} ({$booking->customer_name}).",
-                'payment',
+                'Menerima pelunasan sisa tagihan Rp '.number_format($remaining, 0, ',', '.')." untuk booking #{$booking->booking_code} ({$booking->customer_name}).",
                 route('admin.dashboard', ['search' => $booking->booking_code])
             );
 
@@ -1791,7 +1848,7 @@ class AdminController extends Controller
 
     public function assignDriver(Request $request, int $id)
     {
-        if (!$request->filled('driver_id') || $request->input('driver_id') === 'random') {
+        if (! $request->filled('driver_id') || $request->input('driver_id') === 'random') {
             $autoDriver = Driver::where('is_active', true)
                 ->withCount('assignments')
                 ->orderBy('assignments_count', 'asc')
@@ -1801,10 +1858,10 @@ class AdminController extends Controller
             $request->merge(['driver_id' => $autoDriver?->id]);
         }
 
-        if (!$request->filled('jeep_id') || $request->input('jeep_id') === 'random') {
+        if (! $request->filled('jeep_id') || $request->input('jeep_id') === 'random') {
             $existingAssign = BookingAssignment::where('booking_id', $id)->first();
             $jeepId = $existingAssign?->jeep_id;
-            if (!$jeepId) {
+            if (! $jeepId) {
                 $randomJeep = Jeep::where('status', 'READY')->inRandomOrder()->first() ?? Jeep::inRandomOrder()->first();
                 $jeepId = $randomJeep?->id;
             }
@@ -1813,14 +1870,14 @@ class AdminController extends Controller
 
         $validated = $request->validate([
             'driver_id' => 'required|exists:drivers,id',
-            'jeep_id'   => 'nullable|exists:jeeps,id',
+            'jeep_id' => 'nullable|exists:jeeps,id',
         ]);
 
         BookingAssignment::updateOrCreate(
             ['booking_id' => $id],
             [
-                'jeep_id'     => $validated['jeep_id'],
-                'driver_id'   => $validated['driver_id'],
+                'jeep_id' => $validated['jeep_id'],
+                'driver_id' => $validated['driver_id'],
                 'assigned_at' => now(),
             ]
         );
@@ -1849,10 +1906,10 @@ class AdminController extends Controller
      */
     public function storeJeep(Request $request)
     {
-        $numericPlates = Jeep::pluck('plate_number')->filter(fn($p) => is_numeric($p))->map(fn($p) => (int)$p);
+        $numericPlates = Jeep::pluck('plate_number')->filter(fn ($p) => is_numeric($p))->map(fn ($p) => (int) $p);
         $nextNumber = $numericPlates->isNotEmpty() ? $numericPlates->max() + 1 : (Jeep::count() + 1);
 
-        if (!$request->filled('plate_number')) {
+        if (! $request->filled('plate_number')) {
             $request->merge(['plate_number' => (string) $nextNumber]);
         }
 
@@ -1873,18 +1930,18 @@ class AdminController extends Controller
         $status = $validated['status'];
         $isActive = ($status === 'READY');
 
-        $phone = !empty($validated['driver_phone'])
+        $phone = ! empty($validated['driver_phone'])
             ? trim($validated['driver_phone'])
-            : '0812' . str_pad((string) (Driver::count() + 1), 8, '0', STR_PAD_LEFT);
+            : '0812'.str_pad((string) (Driver::count() + 1), 8, '0', STR_PAD_LEFT);
 
         $driver = Driver::create([
             'full_name' => $driverName,
             'phone_number' => $phone,
-            'license_number' => 'SIM-B1-' . (1000 + Driver::count() + 1),
+            'license_number' => 'SIM-B1-'.(1000 + Driver::count() + 1),
             'is_active' => $isActive,
         ]);
 
-        $modelName = !empty($validated['model_name'])
+        $modelName = ! empty($validated['model_name'])
             ? trim($validated['model_name'])
             : "Jeep #{$plateNumber} ({$driverName})";
 
@@ -1967,7 +2024,7 @@ class AdminController extends Controller
     public function toggleDriverStatus(Request $request, int $id)
     {
         $driver = Driver::findOrFail($id);
-        $newStatus = !$driver->is_active;
+        $newStatus = ! $driver->is_active;
         $driver->update(['is_active' => $newStatus]);
 
         // Sinkronkan status unit Jeep pasangannya
@@ -1975,7 +2032,7 @@ class AdminController extends Controller
         $jeep = Jeep::where('model_name', 'like', "%({$driver->full_name})%")->first()
             ?? Jeep::where('model_name', 'like', "%{$driver->full_name}%")->first();
 
-        if (!$jeep) {
+        if (! $jeep) {
             $allDrivers = Driver::orderBy('id')->pluck('id')->toArray();
             $idx = array_search($id, $allDrivers);
             if ($idx !== false) {
@@ -2013,7 +2070,7 @@ class AdminController extends Controller
         // Cek apakah driver memiliki riwayat penugasan booking
         if ($driver->assignments()->exists()) {
             return redirect()->back()->withErrors([
-                "Driver {$name} tidak dapat dihapus karena memiliki riwayat penugasan transaksi booking. Silakan gunakan tombol 'Nonaktifkan' agar driver tidak lagi ditugaskan pada trip baru."
+                "Driver {$name} tidak dapat dihapus karena memiliki riwayat penugasan transaksi booking. Silakan gunakan tombol 'Nonaktifkan' agar driver tidak lagi ditugaskan pada trip baru.",
             ]);
         }
 
@@ -2021,14 +2078,14 @@ class AdminController extends Controller
         $jeep = Jeep::where('model_name', 'like', "%({$name})%")->first()
             ?? Jeep::where('model_name', 'like', "%{$name}%")->first();
 
-        if (!$jeep && Jeep::count() > 0) {
+        if (! $jeep && Jeep::count() > 0) {
             $allDrivers = Driver::orderBy('id')->pluck('id')->toArray();
             $driverIdx = array_search($id, $allDrivers);
             if ($driverIdx !== false) {
                 $allJeeps = Jeep::orderBy('id')->get();
                 if (isset($allJeeps[$driverIdx])) {
                     $candidateJeep = $allJeeps[$driverIdx];
-                    if (!$candidateJeep->assignments()->exists()) {
+                    if (! $candidateJeep->assignments()->exists()) {
                         $jeep = $candidateJeep;
                     }
                 }
@@ -2037,7 +2094,7 @@ class AdminController extends Controller
 
         if ($jeep && $jeep->assignments()->exists()) {
             return redirect()->back()->withErrors([
-                "Armada {$jeep->model_name} memiliki riwayat penugasan transaksi booking sehingga tidak dapat dihapus."
+                "Armada {$jeep->model_name} memiliki riwayat penugasan transaksi booking sehingga tidak dapat dihapus.",
             ]);
         }
 
@@ -2066,7 +2123,7 @@ class AdminController extends Controller
 
         if ($jeep->assignments()->exists()) {
             return redirect()->back()->withErrors([
-                "Armada {$name} tidak dapat dihapus karena memiliki riwayat penugasan transaksi booking."
+                "Armada {$name} tidak dapat dihapus karena memiliki riwayat penugasan transaksi booking.",
             ]);
         }
 
@@ -2079,7 +2136,7 @@ class AdminController extends Controller
 
         if ($driver && $driver->assignments()->exists()) {
             return redirect()->back()->withErrors([
-                "Driver {$driver->full_name} memiliki riwayat transaksi booking sehingga tidak dapat dihapus."
+                "Driver {$driver->full_name} memiliki riwayat transaksi booking sehingga tidak dapat dihapus.",
             ]);
         }
 
@@ -2120,26 +2177,26 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin Paguyuban.');
         }
 
         $booking = Booking::with(['package', 'slot', 'assignments.jeep', 'assignments.driver'])->findOrFail($id);
 
         $validated = $request->validate([
-            'trip_date'  => 'required|date',
-            'slot_id'    => 'required|exists:schedule_slots,id',
-            'reason'     => 'nullable|string|max:255',
+            'trip_date' => 'required|date',
+            'slot_id' => 'required|exists:schedule_slots,id',
+            'reason' => 'nullable|string|max:255',
             'admin_note' => 'nullable|string|max:500',
-            'force'      => 'nullable|boolean',
+            'force' => 'nullable|boolean',
         ]);
 
         $newTripDate = $validated['trip_date'];
         $oldTripDate = $booking->trip_date ? $booking->trip_date->format('Y-m-d') : '-';
-        $oldSlotLabel = $booking->slot ? ($booking->slot->slot_label . ' (' . $booking->slot->start_time . ' - ' . $booking->slot->end_time . ' WIB)') : '-';
+        $oldSlotLabel = $booking->slot ? ($booking->slot->slot_label.' ('.$booking->slot->start_time.' - '.$booking->slot->end_time.' WIB)') : '-';
 
         // Cek apakah ada perubahan
-        if ($oldTripDate === $newTripDate && (int)$booking->slot_id === (int)$validated['slot_id']) {
+        if ($oldTripDate === $newTripDate && (int) $booking->slot_id === (int) $validated['slot_id']) {
             return redirect()->back()->with('info', "Jadwal booking {$booking->booking_code} tidak berubah (tanggal dan sesi waktu sama).");
         }
 
@@ -2152,24 +2209,24 @@ class AdminController extends Controller
                 $newSlot = ScheduleSlot::whereKey($validated['slot_id'])->lockForUpdate()->firstOrFail();
 
                 // Hitung sisa sesi tujuan dengan MENGECUALIKAN booking yang sedang diubah
-                $remaining = \App\Services\SlotAvailabilityService::getRemainingJeeps($newSlot->id, $newTripDate, $booking->id);
+                $remaining = SlotAvailabilityService::getRemainingJeeps($newSlot->id, $newTripDate, $booking->id);
 
-                if ($booking->jeep_quantity > $remaining && !$request->boolean('force')) {
-                    throw new \DomainException("Bentrok Jadwal / Kuota Penuh: Sesi {$newSlot->slot_label} pada tanggal " . date('d/m/Y', strtotime($newTripDate)) . " hanya tersisa {$remaining} Jeep (booking ini butuh {$booking->jeep_quantity} Jeep). Silakan pilih sesi lain atau centang 'Tetap Jadwalkan (Override Kuota Paguyuban)'.");
+                if ($booking->jeep_quantity > $remaining && ! $request->boolean('force')) {
+                    throw new \DomainException("Bentrok Jadwal / Kuota Penuh: Sesi {$newSlot->slot_label} pada tanggal ".date('d/m/Y', strtotime($newTripDate))." hanya tersisa {$remaining} Jeep (booking ini butuh {$booking->jeep_quantity} Jeep). Silakan pilih sesi lain atau centang 'Tetap Jadwalkan (Override Kuota Paguyuban)'.");
                 }
 
                 $booking->trip_date = $newTripDate;
                 $booking->slot_id = $newSlot->id;
 
                 // Catat log reschedule ke customer_notes untuk jejak audit
-                $rescheduleNote = "[Reschedule: " . date('d/m/Y H:i') . " oleh " . ($user->name ?? 'Admin') . " - {$reason}";
+                $rescheduleNote = '[Reschedule: '.date('d/m/Y H:i').' oleh '.($user->name ?? 'Admin')." - {$reason}";
                 if ($note) {
                     $rescheduleNote .= " ({$note})";
                 }
-                $rescheduleNote .= "]";
+                $rescheduleNote .= ']';
 
-                if (!empty($booking->customer_notes)) {
-                    $booking->customer_notes .= "\n" . $rescheduleNote;
+                if (! empty($booking->customer_notes)) {
+                    $booking->customer_notes .= "\n".$rescheduleNote;
                 } else {
                     $booking->customer_notes = $rescheduleNote;
                 }
@@ -2187,10 +2244,10 @@ class AdminController extends Controller
                                 ->where('booking_id', '!=', $booking->id)
                                 ->whereHas('booking', function ($q) {
                                     $q->whereDate('trip_date', now()->toDateString())
-                                      ->whereIn('booking_status', ['DP_PAID', 'FULL_PAID']);
+                                        ->whereIn('booking_status', ['DP_PAID', 'FULL_PAID']);
                                 })->exists();
 
-                            if (!$hasOtherTripToday) {
+                            if (! $hasOtherTripToday) {
                                 $assignment->jeep->update(['status' => 'READY']);
                             }
                         }
@@ -2210,7 +2267,8 @@ class AdminController extends Controller
         }
 
         $newSlot = ScheduleSlot::find($validated['slot_id']);
-        return redirect()->back()->with('success', "Jadwal booking {$booking->booking_code} berhasil diubah ke tanggal " . date('d F Y', strtotime($newTripDate)) . " ({$newSlot?->slot_label})!");
+
+        return redirect()->back()->with('success', "Jadwal booking {$booking->booking_code} berhasil diubah ke tanggal ".date('d F Y', strtotime($newTripDate))." ({$newSlot?->slot_label})!");
     }
 
     /**
@@ -2220,17 +2278,17 @@ class AdminController extends Controller
     {
         $rawDate = $request->query('date', date('Y-m-d'));
         $parsedDate = $this->parseValidYmdDate($rawDate);
-        if (!$parsedDate) {
+        if (! $parsedDate) {
             return response()->json(['error' => 'Format tanggal tidak valid. Gunakan format YYYY-MM-DD.'], 422);
         }
 
         $date = $parsedDate->toDateString();
         $excludeBookingId = (int) $request->query('exclude_booking_id', 0);
 
-        $result = \App\Services\SlotAvailabilityService::getSlotAvailability($date, 1, $excludeBookingId);
+        $result = SlotAvailabilityService::getSlotAvailability($date, 1, $excludeBookingId);
 
         return response()->json([
-            'date'  => $date,
+            'date' => $date,
             'slots' => $result['slots'],
         ]);
     }
@@ -2258,7 +2316,7 @@ class AdminController extends Controller
     public function markNotificationRead(Request $request, int $id)
     {
         $activity = ActivityLog::findOrFail($id);
-        if (!$activity->is_read) {
+        if (! $activity->is_read) {
             $activity->update(['is_read' => true]);
         }
 
@@ -2279,7 +2337,7 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             abort(403);
         }
 
@@ -2345,36 +2403,36 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             abort(403);
         }
 
         $validated = $request->validate([
             'name' => 'nullable|string|max:100',
-            'email' => 'nullable|email|max:100|unique:users,email,' . $user->id,
+            'email' => 'nullable|email|max:100|unique:users,email,'.$user->id,
             'phone' => 'nullable|string|max:25',
             'current_password' => 'nullable|string',
             'new_password' => 'nullable|string|min:6|confirmed',
         ]);
 
-        $emailChanged = !empty($validated['email']) && $validated['email'] !== $user->email;
-        if ($emailChanged && (empty($validated['current_password']) || !Hash::check($validated['current_password'], $user->password))) {
+        $emailChanged = ! empty($validated['email']) && $validated['email'] !== $user->email;
+        if ($emailChanged && (empty($validated['current_password']) || ! Hash::check($validated['current_password'], $user->password))) {
             return redirect()->back()->withErrors(['current_password' => 'Password saat ini wajib diisi dan benar untuk mengubah email admin.'])->withInput();
         }
 
         $passwordChanged = false;
-        if (!empty($validated['new_password'])) {
-            if (empty($validated['current_password']) || !Hash::check($validated['current_password'], $user->password)) {
+        if (! empty($validated['new_password'])) {
+            if (empty($validated['current_password']) || ! Hash::check($validated['current_password'], $user->password)) {
                 return redirect()->back()->withErrors(['current_password' => 'Password saat ini yang Anda masukkan salah.'])->withInput();
             }
             $user->password = Hash::make($validated['new_password']);
             $passwordChanged = true;
         }
 
-        if (!empty($validated['name'])) {
+        if (! empty($validated['name'])) {
             $user->name = $validated['name'];
         }
-        if (!empty($validated['email'])) {
+        if (! empty($validated['email'])) {
             $user->email = $validated['email'];
         }
         if (isset($validated['phone'])) {
@@ -2403,7 +2461,7 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             abort(403);
         }
 
@@ -2481,7 +2539,7 @@ class AdminController extends Controller
 
         // Folder upload background
         $destinationPath = public_path('uploads/hero');
-        if (!file_exists($destinationPath)) {
+        if (! file_exists($destinationPath)) {
             mkdir($destinationPath, 0755, true);
         }
 
@@ -2489,11 +2547,16 @@ class AdminController extends Controller
             unset($existing['hero_background']);
         } elseif ($request->hasFile('hero_background_file')) {
             $file = $request->file('hero_background_file');
-            $fileName = 'hero_bg_' . time() . '_' . Str::random(6) . '.' . $file->getClientOriginalExtension();
+            $ext = $file->guessExtension() ?: 'jpg';
+            $fileName = 'hero_bg_'.time().'_'.Str::random(6).'.'.$ext;
             $file->move($destinationPath, $fileName);
-            $existing['hero_background'] = 'uploads/hero/' . $fileName;
+            $existing['hero_background'] = 'uploads/hero/'.$fileName;
         } elseif ($request->filled('hero_background')) {
-            $existing['hero_background'] = $request->input('hero_background');
+            $bgVal = trim((string) $request->input('hero_background'));
+            if (! preg_match('/^(?:https?:\/\/|\/|uploads\/|img\/|images\/)/i', $bgVal)) {
+                return back()->withErrors(['hero_background' => 'URL gambar harus berupa http(s):// atau path lokal yang valid.']);
+            }
+            $existing['hero_background'] = $bgVal;
         }
 
         for ($i = 1; $i <= 4; $i++) {
@@ -2504,16 +2567,21 @@ class AdminController extends Controller
                 unset($existing[$textKey]);
             } elseif ($request->hasFile($fileKey)) {
                 $file = $request->file($fileKey);
-                $fileName = "hero_slide_{$i}_" . time() . '_' . Str::random(6) . '.' . $file->getClientOriginalExtension();
+                $ext = $file->guessExtension() ?: 'jpg';
+                $fileName = "hero_slide_{$i}_".time().'_'.Str::random(6).'.'.$ext;
                 $file->move($destinationPath, $fileName);
-                $existing[$textKey] = 'uploads/hero/' . $fileName;
+                $existing[$textKey] = 'uploads/hero/'.$fileName;
             } elseif ($request->filled($textKey)) {
-                $existing[$textKey] = $request->input($textKey);
+                $slideVal = trim((string) $request->input($textKey));
+                if (! preg_match('/^(?:https?:\/\/|\/|uploads\/|img\/|images\/)/i', $slideVal)) {
+                    return back()->withErrors([$textKey => 'URL gambar harus berupa http(s):// atau path lokal yang valid.']);
+                }
+                $existing[$textKey] = $slideVal;
             }
         }
 
         $galleryDestination = public_path('uploads/gallery');
-        if (!file_exists($galleryDestination)) {
+        if (! file_exists($galleryDestination)) {
             mkdir($galleryDestination, 0755, true);
         }
 
@@ -2527,11 +2595,16 @@ class AdminController extends Controller
                 unset($existing[$textKey]);
             } elseif ($request->hasFile($fileKey)) {
                 $file = $request->file($fileKey);
-                $fileName = "gallery_{$i}_" . time() . '_' . Str::random(6) . '.' . $file->getClientOriginalExtension();
+                $ext = $file->guessExtension() ?: 'jpg';
+                $fileName = "gallery_{$i}_".time().'_'.Str::random(6).'.'.$ext;
                 $file->move($galleryDestination, $fileName);
-                $existing[$textKey] = 'uploads/gallery/' . $fileName;
+                $existing[$textKey] = 'uploads/gallery/'.$fileName;
             } elseif ($request->filled($textKey)) {
-                $existing[$textKey] = $request->input($textKey);
+                $galVal = trim((string) $request->input($textKey));
+                if (! preg_match('/^(?:https?:\/\/|\/|uploads\/|img\/|images\/)/i', $galVal)) {
+                    return back()->withErrors([$textKey => 'URL gambar harus berupa http(s):// atau path lokal yang valid.']);
+                }
+                $existing[$textKey] = $galVal;
             }
 
             if ($request->has($captionKey)) {
@@ -2548,7 +2621,7 @@ class AdminController extends Controller
         }
 
         // Bersihkan objek UploadedFile dari $validated sebelum simpan
-        $cleanValidated = array_filter($validated, fn($val) => !($val instanceof \Illuminate\Http\UploadedFile));
+        $cleanValidated = array_filter($validated, fn ($val) => ! ($val instanceof UploadedFile));
         unset(
             $cleanValidated['hero_background_file'],
             $cleanValidated['hero_slide_1_file'],
@@ -2562,12 +2635,12 @@ class AdminController extends Controller
             $cleanValidated['gallery_image_5_file']
         );
 
-        $merged = array_merge($existing, array_filter($cleanValidated, fn($val) => $val !== null));
+        $merged = array_merge($existing, array_filter($cleanValidated, fn ($val) => $val !== null));
         file_put_contents($settingsFile, json_encode($merged, JSON_PRETTY_PRINT));
 
         ActivityLog::logAdmin(
             'Pembaruan Pengaturan Basecamp',
-            "Admin memperbarui konfigurasi sistem, operasional, atau kebijakan pangkalan.",
+            'Admin memperbarui konfigurasi sistem, operasional, atau kebijakan pangkalan.',
             'admin',
             route('admin.settings')
         );
@@ -2582,7 +2655,7 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin Paguyuban.');
         }
 
@@ -2603,7 +2676,7 @@ class AdminController extends Controller
                 ->lockForUpdate()
                 ->first();
 
-            if (!$payment) {
+            if (! $payment) {
                 return redirect()->back()->with('error', "Tidak ditemukan data bukti transfer pending untuk booking {$booking->booking_code}.");
             }
 
@@ -2650,13 +2723,13 @@ class AdminController extends Controller
             ActivityLog::logPaymentSuccess(
                 $booking,
                 (float) $grossInt,
-                "Transfer Manual Bank BPD DIY (Pengirim: " . ($payment->sender_name ?? '-') . " - " . ($payment->sender_bank ?? '-') . ")"
+                'Transfer Manual Bank BPD DIY (Pengirim: '.($payment->sender_name ?? ($existingPayload['sender_name'] ?? '-')).' - '.($payment->sender_bank ?? ($existingPayload['sender_bank'] ?? '-')).')'
             );
             // Otomatis alokasikan Driver dan Armada Jeep saat verifikasi transfer bank disetujui
-            \App\Services\BookingAssignmentService::autoAssign($booking);
-            \App\Services\BookingEmailService::sendTicket($booking->fresh());
+            BookingAssignmentService::autoAssign($booking);
+            BookingEmailService::sendTicket($booking->fresh());
 
-            return redirect()->back()->with('success', "Pembayaran transfer Bank BPD DIY sebesar Rp " . number_format($grossInt, 0, ',', '.') . " untuk booking {$booking->booking_code} berhasil disetujui ({$newBookingStatus})!");
+            return redirect()->back()->with('success', 'Pembayaran transfer Bank BPD DIY sebesar Rp '.number_format($grossInt, 0, ',', '.')." untuk booking {$booking->booking_code} berhasil disetujui ({$newBookingStatus})!");
         });
     }
 
@@ -2667,7 +2740,7 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin Paguyuban.');
         }
 
@@ -2731,8 +2804,8 @@ class AdminController extends Controller
             } else {
                 $payment = Payment::create([
                     'booking_id' => $booking->id,
-                    'order_id' => 'CASH-' . $booking->booking_code . '-' . strtoupper(Str::random(6)),
-                    'transaction_ref' => 'LOKET-' . strtoupper(Str::random(8)),
+                    'order_id' => 'CASH-'.$booking->booking_code.'-'.strtoupper(Str::random(6)),
+                    'transaction_ref' => 'LOKET-'.strtoupper(Str::random(8)),
                     'payment_stage' => $stage,
                     'payment_type' => 'CASH',
                     'payment_method' => 'cash_counter',
@@ -2758,10 +2831,10 @@ class AdminController extends Controller
             ]);
 
             // Otomatis alokasikan Driver dan Armada Jeep saat pembayaran tunai dikonfirmasi
-            \App\Services\BookingAssignmentService::autoAssign($booking);
-            \App\Services\BookingEmailService::sendTicket($booking->fresh());
+            BookingAssignmentService::autoAssign($booking);
+            BookingEmailService::sendTicket($booking->fresh());
 
-            return redirect()->back()->with('success', "Pembayaran tunai sebesar Rp " . number_format($grossInt, 0, ',', '.') . " untuk booking {$booking->booking_code} berhasil dikonfirmasi ({$newBookingStatus}) oleh {$user->name}. E-Tiket resmi telah aktif!");
+            return redirect()->back()->with('success', 'Pembayaran tunai sebesar Rp '.number_format($grossInt, 0, ',', '.')." untuk booking {$booking->booking_code} berhasil dikonfirmasi ({$newBookingStatus}) oleh {$user->name}. E-Tiket resmi telah aktif!");
         });
     }
 
@@ -2772,7 +2845,7 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin Paguyuban.');
         }
 
@@ -2817,7 +2890,7 @@ class AdminController extends Controller
             $tripDateStr = $booking->trip_date instanceof \DateTimeInterface
                 ? $booking->trip_date->format('Y-m-d')
                 : \Illuminate\Support\Carbon::parse($booking->trip_date)->format('Y-m-d');
-            $sessionDateTime = \Illuminate\Support\Carbon::parse($tripDateStr . ' ' . $slotStartTime);
+            $sessionDateTime = \Illuminate\Support\Carbon::parse($tripDateStr.' '.$slotStartTime);
             $reuploadExpiry = now()->addHours(2);
             if ($reuploadExpiry->greaterThan($sessionDateTime)) {
                 $reuploadExpiry = $sessionDateTime;
@@ -2840,7 +2913,7 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             abort(403, 'Akses ditolak. Berkas bukti pembayaran hanya dapat diakses oleh Admin Paguyuban.');
         }
 
@@ -2853,7 +2926,7 @@ class AdminController extends Controller
 
         $privateBase = realpath(Storage::disk('local')->path(''));
         $privateFile = realpath(Storage::disk('local')->path($proofPath));
-        if ($privateBase && $privateFile && str_starts_with($privateFile, $privateBase . DIRECTORY_SEPARATOR) && is_file($privateFile)) {
+        if ($privateBase && $privateFile && str_starts_with($privateFile, $privateBase.DIRECTORY_SEPARATOR) && is_file($privateFile)) {
             return response()->file($privateFile);
         }
 
@@ -2861,7 +2934,7 @@ class AdminController extends Controller
         if (str_starts_with($proofPath, 'uploads/proofs/')) {
             $legacyBase = realpath(public_path('uploads/proofs'));
             $legacyFile = realpath(public_path($proofPath));
-            if ($legacyBase && $legacyFile && str_starts_with($legacyFile, $legacyBase . DIRECTORY_SEPARATOR) && is_file($legacyFile)) {
+            if ($legacyBase && $legacyFile && str_starts_with($legacyFile, $legacyBase.DIRECTORY_SEPARATOR) && is_file($legacyFile)) {
                 return response()->file($legacyFile);
             }
         }
@@ -2876,7 +2949,7 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin untuk membuka QR Scanner.');
         }
 
@@ -2902,15 +2975,15 @@ class AdminController extends Controller
             return response()->json([
                 'status' => 'error',
                 'code' => 'EMPTY_INPUT',
-                'message' => 'Silakan pindai QR code atau masukkan kode tiket/booking terlebih dahulu.'
+                'message' => 'Silakan pindai QR code atau masukkan kode tiket/booking terlebih dahulu.',
             ], 400);
         }
 
-        if (!is_string($rawInput) || mb_strlen(trim($rawInput)) > 500) {
+        if (! is_string($rawInput) || mb_strlen(trim($rawInput)) > 500) {
             return response()->json([
                 'status' => 'error',
                 'code' => 'INVALID_INPUT',
-                'message' => 'Format atau panjang token QR / kode booking tidak valid.'
+                'message' => 'Format atau panjang token QR / kode booking tidak valid.',
             ], 422);
         }
 
@@ -2920,11 +2993,11 @@ class AdminController extends Controller
         $token = $rawQuery;
         if (filter_var($rawQuery, FILTER_VALIDATE_URL)) {
             $parsedUrl = parse_url($rawQuery);
-            if (!empty($parsedUrl['query'])) {
+            if (! empty($parsedUrl['query'])) {
                 parse_str($parsedUrl['query'], $queryParams);
-                if (!empty($queryParams['code']) && is_string($queryParams['code'])) {
+                if (! empty($queryParams['code']) && is_string($queryParams['code'])) {
                     $token = trim($queryParams['code']);
-                } elseif (!empty($queryParams['booking_code']) && is_string($queryParams['booking_code'])) {
+                } elseif (! empty($queryParams['booking_code']) && is_string($queryParams['booking_code'])) {
                     $token = trim($queryParams['booking_code']);
                 }
             } else {
@@ -2933,11 +3006,11 @@ class AdminController extends Controller
             }
         }
 
-        if ($token === '' || mb_strlen($token) > 100 || !preg_match('/^[A-Za-z0-9\-_]+$/', $token)) {
+        if ($token === '' || mb_strlen($token) > 100 || ! preg_match('/^[A-Za-z0-9\-_]+$/', $token)) {
             return response()->json([
                 'status' => 'error',
                 'code' => 'INVALID_INPUT',
-                'message' => 'Token QR atau kode booking tidak valid.'
+                'message' => 'Token QR atau kode booking tidak valid.',
             ], 422);
         }
 
@@ -2945,15 +3018,15 @@ class AdminController extends Controller
         $booking = Booking::with(['package', 'slot', 'payments' => function ($q) {
             $q->where('payment_status', 'SETTLED')->orderBy('created_at', 'asc');
         }])
-        ->where('qr_token', $token)
-        ->orWhere('booking_code', strtoupper($token))
-        ->first();
+            ->where('qr_token', $token)
+            ->orWhere('booking_code', strtoupper($token))
+            ->first();
 
-        if (!$booking) {
+        if (! $booking) {
             return response()->json([
                 'status' => 'error',
                 'code' => 'NOT_FOUND',
-                'message' => 'E-Tiket tidak ditemukan dalam sistem. Pastikan QR Code valid atau input kode booking dengan benar.'
+                'message' => 'E-Tiket tidak ditemukan dalam sistem. Pastikan QR Code valid atau input kode booking dengan benar.',
             ], 404);
         }
 
@@ -2982,9 +3055,9 @@ class AdminController extends Controller
             'total_amount' => $totalAmount,
             'paid_amount' => $paidAmount,
             'remaining_amount' => $remainingAmount,
-            'formatted_total' => 'Rp ' . number_format($totalAmount, 0, ',', '.'),
-            'formatted_paid' => 'Rp ' . number_format($paidAmount, 0, ',', '.'),
-            'formatted_remaining' => 'Rp ' . number_format($remainingAmount, 0, ',', '.'),
+            'formatted_total' => 'Rp '.number_format($totalAmount, 0, ',', '.'),
+            'formatted_paid' => 'Rp '.number_format($paidAmount, 0, ',', '.'),
+            'formatted_remaining' => 'Rp '.number_format($remainingAmount, 0, ',', '.'),
             'booking_status' => $booking->booking_status,
             'payment_mode' => $booking->payment_mode,
             'ticket_url' => route('ticket.check', ['code' => $booking->qr_token ?? $booking->booking_code]),
@@ -2996,7 +3069,7 @@ class AdminController extends Controller
                 'status' => 'error',
                 'code' => 'CANCELLED',
                 'message' => "Pemesanan #{$booking->booking_code} telah DIBATALKAN. Tidak dapat diproses pelunasan.",
-                'booking' => $bookingData
+                'booking' => $bookingData,
             ], 200);
         }
 
@@ -3011,12 +3084,12 @@ class AdminController extends Controller
                 'status' => 'warning',
                 'code' => 'PENDING',
                 'has_pending_cash' => (bool) $pendingCash,
-                'pending_cash_amount' => $pendingCash ? ('Rp ' . number_format((float) $pendingCash->gross_amount, 0, ',', '.')) : null,
+                'pending_cash_amount' => $pendingCash ? ('Rp '.number_format((float) $pendingCash->gross_amount, 0, ',', '.')) : null,
                 'admin_scan_url' => route('admin.scan', $booking->booking_code),
                 'message' => $pendingCash
-                    ? "Booking #{$booking->booking_code} menunggu pembayaran tunai di loket sebesar Rp " . number_format((float) $pendingCash->gross_amount, 0, ',', '.') . '.'
+                    ? "Booking #{$booking->booking_code} menunggu pembayaran tunai di loket sebesar Rp ".number_format((float) $pendingCash->gross_amount, 0, ',', '.').'.'
                     : "Booking #{$booking->booking_code} belum membayar DP/Uang Muka (Status: PENDING). Pelanggan harus menyelesaikan pembayaran DP terlebih dahulu.",
-                'booking' => $bookingData
+                'booking' => $bookingData,
             ], 200);
         }
 
@@ -3025,7 +3098,7 @@ class AdminController extends Controller
                 'status' => 'warning',
                 'code' => 'WAITING_CONFIRMATION',
                 'message' => "Booking #{$booking->booking_code} sedang menunggu konfirmasi pembayaran DP oleh admin.",
-                'booking' => $bookingData
+                'booking' => $bookingData,
             ], 200);
         }
 
@@ -3034,7 +3107,7 @@ class AdminController extends Controller
             $settleInfo = null;
             if ($settlePayment) {
                 $settleInfo = [
-                    'amount' => 'Rp ' . number_format((float) $settlePayment->gross_amount, 0, ',', '.'),
+                    'amount' => 'Rp '.number_format((float) $settlePayment->gross_amount, 0, ',', '.'),
                     'method' => $settlePayment->payment_method ?? $settlePayment->payment_type,
                     'paid_at' => $settlePayment->paid_at ? Carbon::parse($settlePayment->paid_at)->format('d/m/Y H:i') : ($settlePayment->created_at ? Carbon::parse($settlePayment->created_at)->format('d/m/Y H:i') : '-'),
                 ];
@@ -3043,9 +3116,9 @@ class AdminController extends Controller
             return response()->json([
                 'status' => 'info',
                 'code' => 'FULL_PAID',
-                'message' => "E-Tiket Valid & Booking sudah LUNAS! Tidak ada sisa tagihan yang perlu dilunasi.",
+                'message' => 'E-Tiket Valid & Booking sudah LUNAS! Tidak ada sisa tagihan yang perlu dilunasi.',
                 'booking' => $bookingData,
-                'settlement_info' => $settleInfo
+                'settlement_info' => $settleInfo,
             ], 200);
         }
 
@@ -3053,8 +3126,8 @@ class AdminController extends Controller
         return response()->json([
             'status' => 'success',
             'code' => 'DP_PAID',
-            'message' => "E-Tiket Valid! Booking berstatus DP. Sisa tagihan Rp " . number_format($remainingAmount, 0, ',', '.') . " siap dilunasi di loket.",
-            'booking' => $bookingData
+            'message' => 'E-Tiket Valid! Booking berstatus DP. Sisa tagihan Rp '.number_format($remainingAmount, 0, ',', '.').' siap dilunasi di loket.',
+            'booking' => $bookingData,
         ], 200);
     }
 
@@ -3074,11 +3147,11 @@ class AdminController extends Controller
                 // Lock row to prevent race condition / double settlement
                 $booking = Booking::with('package')->where('id', $request->booking_id)->lockForUpdate()->first();
 
-                if (!$booking) {
+                if (! $booking) {
                     return response()->json([
                         'status' => 'error',
                         'code' => 'NOT_FOUND',
-                        'message' => 'Data booking tidak ditemukan di sistem.'
+                        'message' => 'Data booking tidak ditemukan di sistem.',
                     ], 404);
                 }
 
@@ -3086,7 +3159,7 @@ class AdminController extends Controller
                     return response()->json([
                         'status' => 'error',
                         'code' => 'ALREADY_SETTLED',
-                        'message' => "Booking #{$booking->booking_code} sudah berstatus LUNAS sebelumnya. Pembayaran pelunasan ganda berhasil dicegah."
+                        'message' => "Booking #{$booking->booking_code} sudah berstatus LUNAS sebelumnya. Pembayaran pelunasan ganda berhasil dicegah.",
                     ], 422);
                 }
 
@@ -3094,7 +3167,7 @@ class AdminController extends Controller
                     return response()->json([
                         'status' => 'error',
                         'code' => 'INVALID_STATUS',
-                        'message' => "Booking #{$booking->booking_code} tidak dapat dilunasi (status saat ini: {$booking->booking_status})."
+                        'message' => "Booking #{$booking->booking_code} tidak dapat dilunasi (status saat ini: {$booking->booking_status}).",
                     ], 422);
                 }
 
@@ -3104,7 +3177,7 @@ class AdminController extends Controller
                     return response()->json([
                         'status' => 'error',
                         'code' => 'NO_REMAINING',
-                        'message' => 'Sisa tagihan untuk booking ini sudah Rp 0.'
+                        'message' => 'Sisa tagihan untuk booking ini sudah Rp 0.',
                     ], 422);
                 }
 
@@ -3113,58 +3186,43 @@ class AdminController extends Controller
                 $methodCode = $request->input('payment_method') === 'TRANSFER' ? 'TRANSFER_BASECAMP' : 'CASH_BASECAMP';
                 $methodLabel = $request->input('payment_method') === 'TRANSFER' ? 'Transfer Bank Langsung' : 'Tunai di Loket';
 
-                $payment = Payment::create([
-                    'booking_id' => $booking->id,
-                    'order_id' => 'SETTLE-' . $booking->booking_code . '-' . time(),
-                    'transaction_ref' => 'LOKET-' . strtoupper(Str::random(6)),
-                    'payment_stage' => 'SETTLEMENT',
-                    'gross_amount' => $remaining,
-                    'payment_type' => $methodCode,
-                    'payment_method' => $methodLabel,
-                    'payment_status' => 'SETTLED',
-                    'paid_at' => now(),
-                ]);
-
-                $booking->update([
-                    'booking_status' => 'FULL_PAID',
-                    'paid_amount' => $booking->total_amount,
-                    'remaining_amount' => 0.00,
-                ]);
-
-                \App\Services\BookingAssignmentService::autoAssign($booking);
-
-                ActivityLog::logPaymentSuccess($booking, $remaining, "Pelunasan ({$methodLabel})");
-                ActivityLog::logAdmin(
+                $this->recordRemainingSettlement(
+                    $booking,
+                    $methodCode,
+                    $methodLabel,
+                    'SETTLE',
+                    'LOKET-'.strtoupper(Str::random(6)),
+                    "Pelunasan ({$methodLabel})",
                     'Pelunasan QR E-Tiket Berhasil',
-                    "Admin {$adminName} menerima pelunasan sisa tagihan Rp " . number_format($remaining, 0, ',', '.') . " ({$methodLabel}) untuk booking #{$booking->booking_code} ({$booking->customer_name}).",
-                    'payment',
+                    "Admin {$adminName} menerima pelunasan sisa tagihan Rp ".number_format($remaining, 0, ',', '.')." ({$methodLabel}) untuk booking #{$booking->booking_code} ({$booking->customer_name}).",
                     route('admin.scanner')
                 );
 
                 return response()->json([
                     'status' => 'success',
-                    'message' => 'Pelunasan sebesar Rp ' . number_format($remaining, 0, ',', '.') . ' berhasil dikonfirmasi dan dicatat!',
+                    'message' => 'Pelunasan sebesar Rp '.number_format($remaining, 0, ',', '.').' berhasil dikonfirmasi dan dicatat!',
                     'data' => [
                         'booking_id' => $booking->id,
                         'booking_code' => $booking->booking_code,
                         'customer_name' => $booking->customer_name,
                         'package_name' => $booking->package?->name ?? 'Paket Trip Jeep Wukirsari',
                         'remaining_paid' => $remaining,
-                        'formatted_remaining_paid' => 'Rp ' . number_format($remaining, 0, ',', '.'),
+                        'formatted_remaining_paid' => 'Rp '.number_format($remaining, 0, ',', '.'),
                         'payment_method' => $methodLabel,
                         'admin_name' => $adminName,
                         'paid_at' => now()->translatedFormat('d F Y, H:i:s'),
                         'ticket_url' => route('ticket.check', ['code' => $booking->qr_token ?? $booking->booking_code]),
-                    ]
+                    ],
                 ]);
             });
         } catch (\Throwable $e) {
-            \Illuminate\Support\Facades\Log::error('scanQrSettle gagal: ' . $e->getMessage(), [
+            Log::error('scanQrSettle gagal: '.$e->getMessage(), [
                 'booking_id' => $request->input('booking_id'),
             ]);
+
             return response()->json([
                 'status' => 'error',
-                'message' => 'Terjadi kesalahan sistem saat memproses pelunasan. Silakan coba lagi.'
+                'message' => 'Terjadi kesalahan sistem saat memproses pelunasan. Silakan coba lagi.',
             ], 500);
         }
     }
@@ -3176,7 +3234,7 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin Paguyuban.');
         }
 
@@ -3204,7 +3262,7 @@ class AdminController extends Controller
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || $user->role !== 'admin') {
+        if (! $user || $user->role !== 'admin') {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin Paguyuban.');
         }
 
@@ -3218,29 +3276,14 @@ class AdminController extends Controller
                     ->with('info', "Booking #{$booking->booking_code} tidak memiliki sisa tagihan DP untuk dilunasi.");
             }
 
-            $remaining = (float) $booking->remaining_amount;
-            Payment::create([
-                'booking_id' => $booking->id,
-                'order_id' => 'CASH-' . $booking->booking_code . '-' . time(),
-                'transaction_ref' => 'CASH-BASECAMP',
-                'payment_stage' => 'SETTLEMENT',
-                'base_amount' => $remaining,
-                'admin_fee' => 0.00,
-                'gross_amount' => $remaining,
-                'payment_type' => 'CASH_BASECAMP',
-                'payment_status' => 'SETTLED',
-                'paid_at' => now(),
-            ]);
-
-            $booking->update([
-                'booking_status' => 'FULL_PAID',
-                'paid_amount' => $booking->total_amount,
-                'remaining_amount' => 0.00,
-                'lock_expires_at' => null,
-            ]);
-
-            \App\Services\BookingAssignmentService::autoAssign($booking);
-            ActivityLog::logPaymentSuccess($booking, $remaining, 'Loket Kasir Basecamp (QR Scan)');
+            $this->recordRemainingSettlement(
+                $booking,
+                'CASH_BASECAMP',
+                'Tunai di Loket',
+                'CASH',
+                'CASH-BASECAMP',
+                'Loket Kasir Basecamp (QR Scan)'
+            );
 
             return redirect()->route('admin.scan', $booking->booking_code)
                 ->with('success', "Pelunasan untuk booking #{$booking->booking_code} berhasil dikonfirmasi!");

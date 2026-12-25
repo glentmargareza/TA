@@ -27,7 +27,7 @@ class DemoDataSeeder extends Seeder
         $packages = Package::all()->keyBy('slug');
         $slots = ScheduleSlot::all();
         $sunriseSlot = $slots->first(fn ($s) => str_contains(strtolower($s->slot_label), 'sunrise')) ?? $slots->first();
-        $regularSlots = $slots->filter(fn ($s) => !str_contains(strtolower($s->slot_label), 'sunrise'))->values();
+        $regularSlots = $slots->filter(fn ($s) => ! str_contains(strtolower($s->slot_label), 'sunrise'))->values();
         if ($regularSlots->isEmpty()) {
             $regularSlots = $slots->values();
         }
@@ -127,7 +127,7 @@ class DemoDataSeeder extends Seeder
             // Payment record
             if ($item['status'] === 'WAITING_CONFIRMATION') {
                 Payment::updateOrCreate(
-                    ['order_id' => 'CASH-DEMO-' . $item['code']],
+                    ['order_id' => 'CASH-DEMO-'.$item['code']],
                     [
                         'booking_id' => $booking->id,
                         'payment_stage' => $item['mode'] === 'DP' ? 'DOWN_PAYMENT' : 'FULL_PAYMENT',
@@ -142,10 +142,10 @@ class DemoDataSeeder extends Seeder
             } elseif (in_array($item['status'], ['DP_PAID', 'FULL_PAID', 'COMPLETED'])) {
                 $channel = $idx % 2 === 0 ? 'bri_va' : 'qris';
                 Payment::updateOrCreate(
-                    ['order_id' => 'MID-DEMO-' . $item['code']],
+                    ['order_id' => 'MID-DEMO-'.$item['code']],
                     [
                         'booking_id' => $booking->id,
-                        'transaction_ref' => 'TX-' . $item['code'],
+                        'transaction_ref' => 'TX-'.$item['code'],
                         'payment_stage' => $item['status'] === 'DP_PAID' ? 'DOWN_PAYMENT' : 'FULL_PAYMENT',
                         'payment_type' => strtoupper($channel),
                         'payment_method' => $channel,
@@ -163,11 +163,11 @@ class DemoDataSeeder extends Seeder
                 $jeep = $readyJeeps[$idx % $readyJeeps->count()];
                 $driver = $activeDrivers[$idx % $activeDrivers->count()];
                 $existingAssignment = BookingAssignment::where('booking_id', $booking->id)->first();
-                if (!$existingAssignment) {
+                if (! $existingAssignment) {
                     BookingAssignment::create([
-                        'booking_id'  => $booking->id,
-                        'jeep_id'     => $jeep->id,
-                        'driver_id'   => $driver->id,
+                        'booking_id' => $booking->id,
+                        'jeep_id' => $jeep->id,
+                        'driver_id' => $driver->id,
                         'assigned_at' => $createdAt,
                     ]);
                 }

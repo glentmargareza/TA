@@ -4,6 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 
 class Booking extends Model
 {
@@ -38,15 +43,14 @@ class Booking extends Model
     protected static function booted()
     {
         static::creating(function ($booking) {
-            if (\Illuminate\Support\Facades\Schema::hasColumn('bookings', 'qr_token')) {
+            if (Schema::hasColumn('bookings', 'qr_token')) {
                 if (empty($booking->qr_token)) {
-                    $booking->qr_token = 'WKR-QR-' . strtoupper(\Illuminate\Support\Str::random(20)) . '-' . time();
+                    $booking->qr_token = 'WKR-QR-'.strtoupper(Str::random(20)).'-'.time();
                 }
             }
         });
     }
 
-    
     protected $casts = [
         'trip_date' => 'date',
         'package_subtotal' => 'float',
@@ -58,6 +62,7 @@ class Booking extends Model
     ];
 
     public const STATUS_PENDING_PAYMENT = ['PENDING', 'WAITING_CONFIRMATION'];
+
     public const STATUS_TICKET_ELIGIBLE = ['FULL_PAID', 'DP_PAID', 'COMPLETED'];
 
     public function isPendingPayment(): bool
@@ -80,7 +85,7 @@ class Booking extends Model
         return $this->booking_status === 'CANCELLED';
     }
 
-    public function allowsAccess(?\App\Models\User $user, \Illuminate\Http\Request $request, bool $allowQrToken = false): bool
+    public function allowsAccess(?User $user, Request $request, bool $allowQrToken = false): bool
     {
         if ($user && $user->isAdmin()) {
             return true;
@@ -89,7 +94,7 @@ class Booking extends Model
         if (
             $user &&
             $user->email_verified_at !== null &&
-            !empty($this->customer_email) &&
+            ! empty($this->customer_email) &&
             strcasecmp(trim((string) $user->email), trim((string) $this->customer_email)) === 0
         ) {
             return true;
@@ -105,7 +110,7 @@ class Booking extends Model
             }
         }
 
-        if ($allowQrToken && !empty($this->qr_token)) {
+        if ($allowQrToken && ! empty($this->qr_token)) {
             $token = (string) $request->query('token', '');
             if ($token !== '' && hash_equals((string) $this->qr_token, $token)) {
                 return true;
@@ -118,12 +123,14 @@ class Booking extends Model
     public function getMaskedCustomerNameAttribute(): string
     {
         $words = preg_split('/\s+/', trim((string) $this->customer_name)) ?: [];
+
         return implode(' ', array_map(static function (string $w): string {
             $len = mb_strlen($w);
             if ($len <= 2) {
-                return mb_substr($w, 0, 1) . str_repeat('*', max(1, $len - 1));
+                return mb_substr($w, 0, 1).str_repeat('*', max(1, $len - 1));
             }
-            return mb_substr($w, 0, 2) . str_repeat('*', $len - 2);
+
+            return mb_substr($w, 0, 2).str_repeat('*', $len - 2);
         }, array_filter($words)));
     }
 
@@ -137,7 +144,7 @@ class Booking extends Model
             $maxCashDate = now('Asia/Jakarta')->addDay()->format('Y-m-d');
             $tripDateStr = $this->trip_date instanceof \DateTimeInterface
                 ? $this->trip_date->format('Y-m-d')
-                : \Illuminate\Support\Carbon::parse($this->trip_date, 'Asia/Jakarta')->format('Y-m-d');
+                : Carbon::parse($this->trip_date, 'Asia/Jakarta')->format('Y-m-d');
             if ($tripDateStr > $maxCashDate) {
                 return 'Pembayaran tunai di loket hanya tersedia untuk jadwal hari H dan H-1. Silakan pilih pembayaran online (BRI VA / DANA).';
             }
@@ -158,11 +165,11 @@ class Booking extends Model
 
     public function canWriteReview(array $reviewedPackageIds = []): bool
     {
-        if (!$this->isCompleted()) {
+        if (! $this->isCompleted()) {
             return false;
         }
 
-        if (!\Illuminate\Support\Facades\Route::has('reviews.index')) {
+        if (! Route::has('reviews.index')) {
             return false;
         }
 
@@ -214,10 +221,11 @@ class Booking extends Model
     public function getProofUrlAttribute(): ?string
     {
         foreach ($this->payments as $payment) {
-            if (is_array($payment->payload_response) && !empty($payment->payload_response['proof_url'])) {
+            if (is_array($payment->payload_response) && ! empty($payment->payload_response['proof_url'])) {
                 return asset($payment->payload_response['proof_url']);
             }
         }
+
         return null;
     }
 
@@ -227,10 +235,11 @@ class Booking extends Model
     public function getSenderNameAttribute(): ?string
     {
         foreach ($this->payments as $payment) {
-            if (is_array($payment->payload_response) && !empty($payment->payload_response['sender_name'])) {
+            if (is_array($payment->payload_response) && ! empty($payment->payload_response['sender_name'])) {
                 return $payment->payload_response['sender_name'];
             }
         }
+
         return null;
     }
 
@@ -240,13 +249,14 @@ class Booking extends Model
     public function getSenderBankAttribute(): ?string
     {
         foreach ($this->payments as $payment) {
-            if (!empty($payment->sender_bank)) {
+            if (! empty($payment->sender_bank)) {
                 return $payment->sender_bank;
             }
-            if (is_array($payment->payload_response) && !empty($payment->payload_response['sender_bank'])) {
+            if (is_array($payment->payload_response) && ! empty($payment->payload_response['sender_bank'])) {
                 return $payment->payload_response['sender_bank'];
             }
         }
+
         return null;
     }
 
@@ -260,63 +270,122 @@ class Booking extends Model
 
         if ($payment) {
             // A. Cek sender_bank (Transfer manual / e-wallet pengirim)
-            $senderBank = $payment->sender_bank 
+            $senderBank = $payment->sender_bank
                 ?? ($payment->payload_response['sender_bank'] ?? null);
 
-            if ($senderBank && !empty(trim($senderBank))) {
+            if ($senderBank && ! empty(trim($senderBank))) {
                 $sb = trim($senderBank);
                 $upper = strtoupper($sb);
-                if (str_contains($upper, 'BCA')) return 'Bank BCA';
-                if (str_contains($upper, 'BRI')) return 'Bank BRI';
-                if (str_contains($upper, 'BNI')) return 'Bank BNI';
-                if (str_contains($upper, 'MANDIRI')) return 'Bank Mandiri';
-                if (str_contains($upper, 'BSI') || str_contains($upper, 'SYARIAH INDONESIA')) return 'Bank Syariah Indonesia (BSI)';
-                if (str_contains($upper, 'BPD')) return 'Bank BPD DIY';
-                if (str_contains($upper, 'CIMB')) return 'Bank CIMB Niaga';
-                if (str_contains($upper, 'PERMATA')) return 'Bank Permata';
-                if (str_contains($upper, 'DANA')) return 'DANA (E-Wallet)';
-                if (str_contains($upper, 'GOPAY')) return 'GoPay (E-Wallet)';
-                if (str_contains($upper, 'OVO')) return 'OVO (E-Wallet)';
-                if (str_contains($upper, 'SHOPEE')) return 'ShopeePay (E-Wallet)';
-                if (str_contains($upper, 'LINKAJA')) return 'LinkAja (E-Wallet)';
-                if (str_contains($upper, 'QRIS')) return 'QRIS';
+                if (str_contains($upper, 'BCA')) {
+                    return 'Bank BCA';
+                }
+                if (str_contains($upper, 'BRI')) {
+                    return 'Bank BRI';
+                }
+                if (str_contains($upper, 'BNI')) {
+                    return 'Bank BNI';
+                }
+                if (str_contains($upper, 'MANDIRI')) {
+                    return 'Bank Mandiri';
+                }
+                if (str_contains($upper, 'BSI') || str_contains($upper, 'SYARIAH INDONESIA')) {
+                    return 'Bank Syariah Indonesia (BSI)';
+                }
+                if (str_contains($upper, 'BPD')) {
+                    return 'Bank BPD DIY';
+                }
+                if (str_contains($upper, 'CIMB')) {
+                    return 'Bank CIMB Niaga';
+                }
+                if (str_contains($upper, 'PERMATA')) {
+                    return 'Bank Permata';
+                }
+                if (str_contains($upper, 'DANA')) {
+                    return 'DANA (E-Wallet)';
+                }
+                if (str_contains($upper, 'GOPAY')) {
+                    return 'GoPay (E-Wallet)';
+                }
+                if (str_contains($upper, 'OVO')) {
+                    return 'OVO (E-Wallet)';
+                }
+                if (str_contains($upper, 'SHOPEE')) {
+                    return 'ShopeePay (E-Wallet)';
+                }
+                if (str_contains($upper, 'LINKAJA')) {
+                    return 'LinkAja (E-Wallet)';
+                }
+                if (str_contains($upper, 'QRIS')) {
+                    return 'QRIS';
+                }
+
                 return ucwords(strtolower($sb));
             }
 
             // B. Cek payment_method atau payment_type
             $rawMethod = strtolower($payment->payment_method ?? $payment->payment_type ?? '');
 
-            if (str_contains($rawMethod, 'bri')) return 'Bank BRI (VA)';
-            if (str_contains($rawMethod, 'bca')) return 'Bank BCA (VA)';
-            if (str_contains($rawMethod, 'bni')) return 'Bank BNI (VA)';
-            if (str_contains($rawMethod, 'mandiri') || str_contains($rawMethod, 'echannel')) return 'Bank Mandiri';
-            if (str_contains($rawMethod, 'permata')) return 'Bank Permata (VA)';
-            if (str_contains($rawMethod, 'bpd')) return 'Bank BPD DIY';
-            if (str_contains($rawMethod, 'dana')) return 'DANA (E-Wallet)';
-            if (str_contains($rawMethod, 'gopay')) return 'GoPay (E-Wallet)';
-            if (str_contains($rawMethod, 'shopee')) return 'ShopeePay';
-            if (str_contains($rawMethod, 'qris')) return 'QRIS';
-            if (str_contains($rawMethod, 'cash') || str_contains($rawMethod, 'tunai')) return 'Tunai di Loket';
+            if (str_contains($rawMethod, 'bri')) {
+                return 'Bank BRI (VA)';
+            }
+            if (str_contains($rawMethod, 'bca')) {
+                return 'Bank BCA (VA)';
+            }
+            if (str_contains($rawMethod, 'bni')) {
+                return 'Bank BNI (VA)';
+            }
+            if (str_contains($rawMethod, 'mandiri') || str_contains($rawMethod, 'echannel')) {
+                return 'Bank Mandiri';
+            }
+            if (str_contains($rawMethod, 'permata')) {
+                return 'Bank Permata (VA)';
+            }
+            if (str_contains($rawMethod, 'bpd')) {
+                return 'Bank BPD DIY';
+            }
+            if (str_contains($rawMethod, 'dana')) {
+                return 'DANA (E-Wallet)';
+            }
+            if (str_contains($rawMethod, 'gopay')) {
+                return 'GoPay (E-Wallet)';
+            }
+            if (str_contains($rawMethod, 'shopee')) {
+                return 'ShopeePay';
+            }
+            if (str_contains($rawMethod, 'qris')) {
+                return 'QRIS';
+            }
+            if (str_contains($rawMethod, 'cash') || str_contains($rawMethod, 'tunai')) {
+                return 'Tunai di Loket';
+            }
 
             // C. Cek payload_response dari payment gateway Midtrans
             if (is_array($payment->payload_response)) {
                 $resp = $payment->payload_response;
-                if (!empty($resp['va_numbers'][0]['bank'])) {
-                    return 'Bank ' . strtoupper($resp['va_numbers'][0]['bank']) . ' (VA)';
+                if (! empty($resp['va_numbers'][0]['bank'])) {
+                    return 'Bank '.strtoupper($resp['va_numbers'][0]['bank']).' (VA)';
                 }
-                if (!empty($resp['bank'])) {
-                    return 'Bank ' . strtoupper($resp['bank']) . ' (VA)';
+                if (! empty($resp['bank'])) {
+                    return 'Bank '.strtoupper($resp['bank']).' (VA)';
                 }
-                if (!empty($resp['payment_type'])) {
+                if (! empty($resp['payment_type'])) {
                     $pt = strtolower($resp['payment_type']);
-                    if ($pt === 'qris') return 'QRIS';
-                    if ($pt === 'gopay') return 'GoPay';
-                    if ($pt === 'shopeepay') return 'ShopeePay';
-                    if ($pt === 'bank_transfer') return 'Transfer Bank';
+                    if ($pt === 'qris') {
+                        return 'QRIS';
+                    }
+                    if ($pt === 'gopay') {
+                        return 'GoPay';
+                    }
+                    if ($pt === 'shopeepay') {
+                        return 'ShopeePay';
+                    }
+                    if ($pt === 'bank_transfer') {
+                        return 'Transfer Bank';
+                    }
                 }
             }
 
-            if (!empty($payment->payment_method) && !str_starts_with($payment->payment_method, 'midtrans')) {
+            if (! empty($payment->payment_method) && ! str_starts_with($payment->payment_method, 'midtrans')) {
                 return ucwords(str_replace(['_', '-'], ' ', $payment->payment_method));
             }
         }

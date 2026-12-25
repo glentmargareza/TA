@@ -23,10 +23,10 @@ class BersihkanDataUjiTest extends TestCase
         $slot = ScheduleSlot::first();
 
         return Booking::create(array_merge([
-            'booking_code' => 'WKR-T' . strtoupper(Str::random(5)),
+            'booking_code' => 'WKR-T'.strtoupper(Str::random(5)),
             'customer_name' => 'Wisatawan E2E 999999',
             'customer_phone' => '081299999999',
-            'customer_email' => 'e2e.test.' . Str::random(5) . '@example.test',
+            'customer_email' => 'e2e.test.'.Str::random(5).'@example.test',
             'package_id' => $package->id,
             'slot_id' => $slot->id,
             'trip_date' => now('Asia/Jakarta')->addDays(5)->format('Y-m-d'),
@@ -48,7 +48,7 @@ class BersihkanDataUjiTest extends TestCase
         $booking = $this->makeBooking();
         $user = User::factory()->create([
             'name' => 'Wisatawan E2E 888888',
-            'email' => 'uji.dryrun.' . Str::random(5) . '@example.test',
+            'email' => 'uji.dryrun.'.Str::random(5).'@example.test',
             'role' => 'user',
         ]);
 
@@ -64,7 +64,7 @@ class BersihkanDataUjiTest extends TestCase
     {
         $testUser = User::factory()->create([
             'name' => 'Wisatawan dp 777777',
-            'email' => 'dp.777777.' . Str::random(4) . '@example.test',
+            'email' => 'dp.777777.'.Str::random(4).'@example.test',
             'role' => 'user',
         ]);
         $testBooking = $this->makeBooking([
@@ -73,7 +73,7 @@ class BersihkanDataUjiTest extends TestCase
         ]);
         $testPayment = Payment::create([
             'booking_id' => $testBooking->id,
-            'transaction_ref' => 'TRX-DEL-' . Str::random(5),
+            'transaction_ref' => 'TRX-DEL-'.Str::random(5),
             'payment_stage' => 'DOWN_PAYMENT',
             'payment_type' => 'bri_va',
             'gross_amount' => 120000,
@@ -89,12 +89,12 @@ class BersihkanDataUjiTest extends TestCase
             'user_id' => $testUser->id,
             'type' => 'BOOKING_NEW',
             'title' => 'Log Uji',
-            'message' => 'Booking #' . $testBooking->booking_code,
+            'message' => 'Booking #'.$testBooking->booking_code,
             'is_read' => false,
         ]);
 
         $demoBooking = $this->makeBooking([
-            'booking_code' => 'WKR-DM' . strtoupper(Str::random(3)),
+            'booking_code' => 'WKR-DM'.strtoupper(Str::random(3)),
             'customer_name' => 'Wisatawan E2E 666666',
             'customer_email' => 'demo.guard@example.test',
         ]);
@@ -110,7 +110,7 @@ class BersihkanDataUjiTest extends TestCase
 
         $adminUser = User::where('role', 'admin')->first() ?? User::factory()->create([
             'name' => 'Wisatawan E2E Admin',
-            'email' => 'admin.guard.' . Str::random(4) . '@example.test',
+            'email' => 'admin.guard.'.Str::random(4).'@example.test',
             'role' => 'admin',
         ]);
 

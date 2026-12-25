@@ -1,14 +1,15 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\BookingController;
-use App\Http\Controllers\TicketController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminSecurityController;
-use App\Http\Controllers\PaymentWebhookController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PaymentWebhookController;
+use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\TicketController;
+use Illuminate\Support\Facades\Route;
 
 // 1. Rute Publik Wisatawan
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -21,7 +22,7 @@ Route::get('/kebijakan-privasi', [HomeController::class, 'privacy'])->name('priv
 
 // 2. Alur Pemesanan (Booking)
 Route::get('/booking', [BookingController::class, 'create'])->name('booking.create');
-Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
+Route::post('/booking', [BookingController::class, 'store'])->middleware('throttle:15,1')->name('booking.store');
 Route::get('/booking/slot-availability', [BookingController::class, 'checkSlotAvailability'])->name('booking.slot_availability');
 Route::get('/booking/resolve-link', [BookingController::class, 'resolvePlace'])->name('booking.resolve');
 Route::match(['get', 'post'], '/api/resolve-place', [BookingController::class, 'resolvePlace'])->middleware('throttle:60,1')->name('places.resolve_place');
@@ -32,6 +33,7 @@ Route::get('/api/places/search', [BookingController::class, 'placesSearch'])->mi
 Route::get('/api/places/detail', [BookingController::class, 'placesDetail'])->middleware('throttle:60,1')->name('places.detail');
 Route::get('/booking/{code}/payment', [BookingController::class, 'payment'])->middleware('throttle:60,1')->name('booking.payment');
 Route::post('/booking/{code}/confirm-cash', [BookingController::class, 'confirmCash'])->middleware('throttle:15,1')->name('booking.confirm_cash');
+Route::post('/booking/{code}/cancel-pending', [BookingController::class, 'cancelPending'])->middleware('throttle:15,1')->name('booking.cancel_pending');
 Route::post('/booking/{code}/charge', [PaymentController::class, 'charge'])->middleware('throttle:20,1')->name('booking.charge');
 Route::get('/booking/{code}/status', [PaymentController::class, 'status'])->middleware('throttle:60,1')->name('booking.status');
 Route::get('/booking/{code}/active-payment', [PaymentController::class, 'activePayment'])->middleware('throttle:60,1')->name('booking.active_payment');
@@ -40,7 +42,7 @@ Route::get('/booking/finish', [PaymentController::class, 'finish'])->name('booki
 Route::get('/booking/{code}/success', [BookingController::class, 'success'])->middleware('throttle:30,1')->name('booking.success');
 Route::get('/lokasi-jemput', [BookingController::class, 'placesSearch'])->middleware('throttle:60,1')->name('booking.location');
 Route::get('/lokasi-jemput/reverse', [BookingController::class, 'reverseLocation'])->middleware('throttle:60,1')->name('booking.reverse');
-Route::get('/lokasi-jemput/nearby', [BookingController::class, 'nearbyLodging'])->name('booking.nearby');
+Route::get('/lokasi-jemput/nearby', [BookingController::class, 'nearbyLodging'])->middleware('throttle:30,1')->name('booking.nearby');
 
 // 3. Pelacakan Tiket Mandiri (Wajib Login untuk /cek-tiket)
 Route::get('/cek-tiket', [TicketController::class, 'check'])->middleware(['auth', 'throttle:30,1'])->name('ticket.check');
@@ -153,9 +155,7 @@ Route::put('/profile', [AuthController::class, 'updateProfile'])->name('profile.
 Route::post('/profile/claim-booking', [AuthController::class, 'claimBooking'])->middleware(['auth', 'throttle:15,1'])->name('booking.claim');
 
 // 7. Ulasan & Review Wisatawan (Wajib Login untuk menulis)
-Route::get('/ulasan', [\App\Http\Controllers\ReviewController::class, 'index'])->name('reviews.index');
-Route::post('/reviews', [\App\Http\Controllers\ReviewController::class, 'store'])->middleware(['auth', 'throttle:15,1'])->name('reviews.store');
-Route::put('/reviews/{id}', [\App\Http\Controllers\ReviewController::class, 'update'])->middleware(['auth', 'throttle:30,1'])->name('reviews.update');
-Route::delete('/reviews/{id}', [\App\Http\Controllers\ReviewController::class, 'destroy'])->middleware(['auth'])->name('reviews.destroy');
-
-
+Route::get('/ulasan', [ReviewController::class, 'index'])->name('reviews.index');
+Route::post('/reviews', [ReviewController::class, 'store'])->middleware(['auth', 'throttle:15,1'])->name('reviews.store');
+Route::put('/reviews/{id}', [ReviewController::class, 'update'])->middleware(['auth', 'throttle:30,1'])->name('reviews.update');
+Route::delete('/reviews/{id}', [ReviewController::class, 'destroy'])->middleware(['auth', 'throttle:20,1'])->name('reviews.destroy');

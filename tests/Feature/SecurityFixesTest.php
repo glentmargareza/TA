@@ -3,11 +3,14 @@
 namespace Tests\Feature;
 
 use App\Models\Booking;
+use App\Models\Expense;
 use App\Models\Payment;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -21,7 +24,7 @@ class SecurityFixesTest extends TestCase
         $slot = DB::table('schedule_slots')->first();
 
         return Booking::create(array_merge([
-            'booking_code' => 'WKR-' . strtoupper(Str::random(6)),
+            'booking_code' => 'WKR-'.strtoupper(Str::random(6)),
             'customer_name' => 'Wisatawan Uji',
             'customer_phone' => '081234567890',
             'customer_email' => 'owner@example.com',
@@ -84,7 +87,7 @@ class SecurityFixesTest extends TestCase
     {
         $admin = User::create([
             'name' => 'Admin Uji',
-            'email' => 'admin_sec_' . Str::random(4) . '@example.com',
+            'email' => 'admin_sec_'.Str::random(4).'@example.com',
             'phone' => '081200000001',
             'role' => 'admin',
             'password' => Hash::make('secret123'),
@@ -107,7 +110,7 @@ class SecurityFixesTest extends TestCase
     {
         $admin = User::create([
             'name' => 'Admin QR',
-            'email' => 'admin_qr_' . Str::random(4) . '@example.com',
+            'email' => 'admin_qr_'.Str::random(4).'@example.com',
             'phone' => '081200000002',
             'role' => 'admin',
             'password' => Hash::make('secret123'),
@@ -152,30 +155,30 @@ class SecurityFixesTest extends TestCase
 
         $this->assertEquals(1, Booking::where('customer_phone', '081234560001')->count());
         $created = Booking::where('customer_phone', '081234560001')->firstOrFail();
-        $this->assertFalse(\Illuminate\Support\Facades\Cache::has("ticket_mail_sent:{$created->id}:PENDING"));
+        $this->assertFalse(Cache::has("ticket_mail_sent:{$created->id}:PENDING"));
     }
 
     public function test_expense_receipt_route_requires_admin(): void
     {
         $admin = User::create([
             'name' => 'Admin Exp',
-            'email' => 'admin_exp_' . Str::random(4) . '@example.com',
+            'email' => 'admin_exp_'.Str::random(4).'@example.com',
             'phone' => '081200000003',
             'role' => 'admin',
             'password' => Hash::make('secret123'),
         ]);
         $customer = User::create([
             'name' => 'Cust Exp',
-            'email' => 'cust_exp_' . Str::random(4) . '@example.com',
+            'email' => 'cust_exp_'.Str::random(4).'@example.com',
             'phone' => '081200000004',
             'role' => 'user',
             'password' => Hash::make('secret123'),
         ]);
 
-        $relPath = 'expenses/test_receipt_' . Str::random(6) . '.txt';
-        \Illuminate\Support\Facades\Storage::disk('local')->put($relPath, 'nota');
+        $relPath = 'expenses/test_receipt_'.Str::random(6).'.txt';
+        Storage::disk('local')->put($relPath, 'nota');
         try {
-            $expense = \App\Models\Expense::create([
+            $expense = Expense::create([
                 'user_id' => $admin->id,
                 'name' => 'BBM Uji',
                 'category' => 'BBM',
@@ -190,7 +193,7 @@ class SecurityFixesTest extends TestCase
             $this->actingAs($customer)->get(route('admin.expenses.receipt', $expense->id))->assertStatus(403);
             $this->actingAs($admin)->get(route('admin.expenses.receipt', $expense->id))->assertStatus(200);
         } finally {
-            \Illuminate\Support\Facades\Storage::disk('local')->delete($relPath);
+            Storage::disk('local')->delete($relPath);
         }
     }
 
@@ -198,7 +201,7 @@ class SecurityFixesTest extends TestCase
     {
         $owner = User::create([
             'name' => 'Budi Santoso',
-            'email' => 'owner_url_' . Str::random(4) . '@example.com',
+            'email' => 'owner_url_'.Str::random(4).'@example.com',
             'phone' => '081244445555',
             'role' => 'user',
             'password' => Hash::make('secret123'),
@@ -207,7 +210,7 @@ class SecurityFixesTest extends TestCase
 
         $attacker = User::create([
             'name' => 'Penyerang',
-            'email' => 'attacker_url_' . Str::random(4) . '@example.com',
+            'email' => 'attacker_url_'.Str::random(4).'@example.com',
             'phone' => '081299998888',
             'role' => 'user',
             'password' => Hash::make('secret123'),
@@ -256,7 +259,7 @@ class SecurityFixesTest extends TestCase
     {
         $admin = User::create([
             'name' => 'Admin Loket',
-            'email' => 'admin_cash_' . Str::random(4) . '@example.com',
+            'email' => 'admin_cash_'.Str::random(4).'@example.com',
             'phone' => '081200000010',
             'role' => 'admin',
             'password' => Hash::make('secret123'),
@@ -301,7 +304,7 @@ class SecurityFixesTest extends TestCase
         $this->withSession(['allowed_booking_codes' => [$validCash->booking_code]])
             ->post(route('booking.confirm_cash', $validCash->booking_code))
             ->assertRedirect(route('booking.payment', $validCash->booking_code));
-        $this->assertTrue(\Illuminate\Support\Facades\Cache::has("ticket_mail_sent:{$validCash->id}:CASH_PENDING"));
+        $this->assertTrue(Cache::has("ticket_mail_sent:{$validCash->id}:CASH_PENDING"));
 
         $this->flushSession();
         $this->get(route('booking.payment', ['code' => $validCash->booking_code, 'token' => $validCash->qr_token]))
@@ -312,5 +315,66 @@ class SecurityFixesTest extends TestCase
             ->assertStatus(200)
             ->assertSee(route('admin.confirm_cash', $validCash->id), false)
             ->assertSee('Terima Pembayaran Tunai');
+    }
+
+    public function test_pending_booking_warning_blocks_duplicate_and_allows_self_cancel(): void
+    {
+        $owner = User::create([
+            'name' => 'Pemesan Lupa',
+            'email' => 'lupa_' . Str::random(4) . '@example.com',
+            'phone' => '081277770001',
+            'role' => 'user',
+            'password' => Hash::make('secret123'),
+        ]);
+        $owner->forceFill(['email_verified_at' => now()])->save();
+
+        $other = User::create([
+            'name' => 'User Lain',
+            'email' => 'lain_' . Str::random(4) . '@example.com',
+            'phone' => '081277770002',
+            'role' => 'user',
+            'password' => Hash::make('secret123'),
+        ]);
+        $other->forceFill(['email_verified_at' => now()])->save();
+
+        $pending = $this->makeBooking([
+            'customer_email' => $owner->email,
+            'customer_phone' => $owner->phone,
+            'booking_status' => 'PENDING',
+            'lock_expires_at' => now('Asia/Jakarta')->addMinutes(25),
+        ]);
+
+        // 1. Buka /booking -> banner pengingat & tombol Lanjutkan Pembayaran muncul
+        $this->actingAs($owner)->get(route('booking.create'))
+            ->assertStatus(200)
+            ->assertSee($pending->booking_code)
+            ->assertSee('Lanjutkan Pembayaran')
+            ->assertSee('Batalkan Pesanan');
+
+        // 2. Submit booking ke-2 saat PENDING aktif -> ditolak
+        $package = DB::table('packages')->where('is_active', true)->where('slug', 'not like', '%sunrise%')->first();
+        $slot = DB::table('schedule_slots')->where('is_active', true)->where('start_time', '!=', '04:30:00')->first();
+        $this->actingAs($owner)->post(route('booking.store'), [
+            'package_id' => $package->id,
+            'slot_id' => $slot->id,
+            'trip_date' => now('Asia/Jakarta')->addDays(3)->format('Y-m-d'),
+            'passenger_count' => 2,
+            'jeep_quantity' => 1,
+            'arrival_type' => 'self_drive',
+            'customer_name' => $owner->name,
+            'customer_phone' => $owner->phone,
+            'customer_email' => $owner->email,
+            'payment_mode' => 'FULL',
+        ])->assertSessionHasErrors('customer_phone')
+            ->assertSessionHas('pending_redirect_code', $pending->booking_code);
+
+        // 3. User lain tidak bisa membatalkan pesanan orang lain -> 403
+        $this->actingAs($other)->post(route('booking.cancel_pending', $pending->booking_code))->assertStatus(403);
+
+        // 4. Pemilik bisa membatalkan pesanan PENDING miliknya -> CANCELLED
+        $this->actingAs($owner)->post(route('booking.cancel_pending', $pending->booking_code))
+            ->assertRedirect(route('booking.create'))
+            ->assertSessionHas('success');
+        $this->assertEquals('CANCELLED', $pending->fresh()->booking_status);
     }
 }

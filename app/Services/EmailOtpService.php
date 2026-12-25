@@ -13,21 +13,24 @@ use Symfony\Component\HttpFoundation\Cookie as SymfonyCookie;
 class EmailOtpService
 {
     public const TTL_SECONDS = 300;        // 5 menit
+
     public const COOLDOWN_SECONDS = 60;    // 60 detik
+
     public const MAX_ATTEMPTS = 5;
+
     public const TRUSTED_DAYS = 30;
 
     public function send(User $user): bool
     {
-        if (!Cache::add($this->cooldownKey($user), true, self::COOLDOWN_SECONDS)) {
+        if (! Cache::add($this->cooldownKey($user), true, self::COOLDOWN_SECONDS)) {
             return false;
         }
 
         $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
 
         Cache::put($this->cacheKey($user), [
-            'hash'     => Hash::make($code),
-            'email'    => strtolower(trim((string) $user->email)),
+            'hash' => Hash::make($code),
+            'email' => strtolower(trim((string) $user->email)),
             'attempts' => 0,
         ], self::TTL_SECONDS);
 
@@ -46,12 +49,13 @@ class EmailOtpService
     public function verify(User $user, string $inputCode): bool
     {
         $data = Cache::get($this->cacheKey($user));
-        if (!is_array($data)) {
+        if (! is_array($data)) {
             return false;
         }
 
         if (($data['email'] ?? '') !== strtolower(trim((string) $user->email))) {
             Cache::forget($this->cacheKey($user));
+
             return false;
         }
 
@@ -79,18 +83,19 @@ class EmailOtpService
 
     public function deviceCookieName(User $user): string
     {
-        return 'trusted_device_' . $user->id;
+        return 'trusted_device_'.$user->id;
     }
 
     public function deviceToken(User $user): string
     {
         // Mengikat token ke password hash sehingga ganti password memutus semua device lama
-        return hash_hmac('sha256', $user->id . '|' . $user->password, (string) config('app.key'));
+        return hash_hmac('sha256', $user->id.'|'.$user->password, (string) config('app.key'));
     }
 
     public function isTrustedDevice(Request $request, User $user): bool
     {
         $cookie = (string) $request->cookie($this->deviceCookieName($user), '');
+
         return $cookie !== '' && hash_equals($this->deviceToken($user), $cookie);
     }
 
@@ -116,16 +121,17 @@ class EmailOtpService
             return $email;
         }
         $prefix = mb_substr($local, 0, min(2, mb_strlen($local)));
-        return $prefix . str_repeat('*', max(1, mb_strlen($local) - mb_strlen($prefix))) . '@' . $domain;
+
+        return $prefix.str_repeat('*', max(1, mb_strlen($local) - mb_strlen($prefix))).'@'.$domain;
     }
 
     public function cacheKey(User $user): string
     {
-        return 'email_otp:' . $user->id;
+        return 'email_otp:'.$user->id;
     }
 
     private function cooldownKey(User $user): string
     {
-        return 'email_otp_cd:' . $user->id;
+        return 'email_otp_cd:'.$user->id;
     }
 }

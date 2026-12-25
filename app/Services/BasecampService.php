@@ -8,14 +8,20 @@ use Illuminate\Support\Facades\Log;
 class BasecampService
 {
     private static ?string $customSettingsPath = null;
+
     // Koordinat dasar resmi Basecamp Paguyuban Jeep Wukirsari Adventure
     // Titik: Bedoyo / Sidorejo, Wukirsari, Cangkringan, Sleman, D.I. Yogyakarta 55583
-    public const DEFAULT_NAME    = 'Basecamp Jeep Wukirsari';
+    public const DEFAULT_NAME = 'Basecamp Jeep Wukirsari';
+
     public const DEFAULT_ADDRESS = 'Jl. Bebeng - Cangkringan, Wukirsari, Kapanewon Cangkringan, Kabupaten Sleman, D.I. Yogyakarta 55583';
-    public const DEFAULT_LAT     = -7.6437244;
-    public const DEFAULT_LNG     = 110.4338597;
-    public const FREE_KM         = 5.0;     // Batas jarak penjemputan gratis (km)
-    public const FEE_PER_JEEP    = 50000;   // Biaya tambahan per unit jeep jika jarak > FREE_KM
+
+    public const DEFAULT_LAT = -7.6437244;
+
+    public const DEFAULT_LNG = 110.4338597;
+
+    public const FREE_KM = 5.0;     // Batas jarak penjemputan gratis (km)
+
+    public const FEE_PER_JEEP = 50000;   // Biaya tambahan per unit jeep jika jarak > FREE_KM
 
     /**
      * Atur path kustom sementara untuk file konfigurasi basecamp (dipakai untuk isolasi tes).
@@ -53,19 +59,19 @@ class BasecampService
     public static function getSettings(): array
     {
         $default = [
-            'name'                 => self::DEFAULT_NAME,
-            'basecamp_address'     => self::DEFAULT_ADDRESS,
-            'basecamp_lat'         => self::DEFAULT_LAT,
-            'basecamp_lng'         => self::DEFAULT_LNG,
-            'cs_phone'             => '+62 812-2867-7843',
-            'operational_hours'    => '06:00 - 18:00 WIB',
-            'dp_percentage'        => 30,
-            'max_pax_per_jeep'     => 4,
+            'name' => self::DEFAULT_NAME,
+            'basecamp_address' => self::DEFAULT_ADDRESS,
+            'basecamp_lat' => self::DEFAULT_LAT,
+            'basecamp_lng' => self::DEFAULT_LNG,
+            'cs_phone' => '+62 812-2867-7843',
+            'operational_hours' => '06:00 - 18:00 WIB',
+            'dp_percentage' => 30,
+            'max_pax_per_jeep' => 4,
             'checkin_lead_minutes' => 30,
-            'google_maps_url'      => 'https://www.google.com/maps?q=' . self::DEFAULT_LAT . ',' . self::DEFAULT_LNG,
-            'hero_badge'           => 'Offroad Lereng Merapi',
-            'hero_headline'        => 'Jelajahi Keindahan Alam Merapi Bersama Jeep Wukirsari',
-            'hero_subtitle'        => 'Rasakan petualangan seru menyusuri jalur lava dan menikmati panorama Merapi bersama pemandu lokal berpengalaman.',
+            'google_maps_url' => 'https://www.google.com/maps?q='.self::DEFAULT_LAT.','.self::DEFAULT_LNG,
+            'hero_badge' => 'Offroad Lereng Merapi',
+            'hero_headline' => 'Jelajahi Keindahan Alam Merapi Bersama Jeep Wukirsari',
+            'hero_subtitle' => 'Rasakan petualangan seru menyusuri jalur lava dan menikmati panorama Merapi bersama pemandu lokal berpengalaman.',
         ];
 
         // Override dari file JSON jika ada
@@ -77,7 +83,7 @@ class BasecampService
                     $default = array_merge($default, $saved);
                 }
             } catch (\Throwable $e) {
-                Log::warning('BasecampService: Gagal membaca settings file: ' . $e->getMessage());
+                Log::warning('BasecampService: Gagal membaca settings file: '.$e->getMessage());
             }
         }
 
@@ -113,19 +119,21 @@ class BasecampService
                 $merged['basecamp_lat'] = (float) $data['basecamp_lat'];
                 $merged['basecamp_lng'] = (float) $data['basecamp_lng'];
                 if (empty($merged['google_maps_url']) || str_contains($merged['google_maps_url'], 'maps.google.com/?q=')) {
-                    $merged['google_maps_url'] = 'https://www.google.com/maps?q=' . $merged['basecamp_lat'] . ',' . $merged['basecamp_lng'];
+                    $merged['google_maps_url'] = 'https://www.google.com/maps?q='.$merged['basecamp_lat'].','.$merged['basecamp_lng'];
                 }
             }
 
             $dir = dirname(self::settingsFilePath());
-            if (!is_dir($dir)) {
+            if (! is_dir($dir)) {
                 mkdir($dir, 0755, true);
             }
 
             file_put_contents(self::settingsFilePath(), json_encode($merged, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+
             return true;
         } catch (\Throwable $e) {
-            Log::error('BasecampService: Gagal menyimpan settings: ' . $e->getMessage());
+            Log::error('BasecampService: Gagal menyimpan settings: '.$e->getMessage());
+
             return false;
         }
     }
@@ -136,12 +144,13 @@ class BasecampService
     public static function getBasecamp(): array
     {
         $settings = self::getSettings();
+
         return [
-            'name'            => $settings['name'] ?? self::DEFAULT_NAME,
-            'address'         => $settings['basecamp_address'] ?? self::DEFAULT_ADDRESS,
-            'lat'             => (float) ($settings['basecamp_lat'] ?? self::DEFAULT_LAT),
-            'lng'             => (float) ($settings['basecamp_lng'] ?? self::DEFAULT_LNG),
-            'google_maps_url' => $settings['google_maps_url'] ?? ('https://www.google.com/maps?q=' . self::DEFAULT_LAT . ',' . self::DEFAULT_LNG),
+            'name' => $settings['name'] ?? self::DEFAULT_NAME,
+            'address' => $settings['basecamp_address'] ?? self::DEFAULT_ADDRESS,
+            'lat' => (float) ($settings['basecamp_lat'] ?? self::DEFAULT_LAT),
+            'lng' => (float) ($settings['basecamp_lng'] ?? self::DEFAULT_LNG),
+            'google_maps_url' => $settings['google_maps_url'] ?? ('https://www.google.com/maps?q='.self::DEFAULT_LAT.','.self::DEFAULT_LNG),
         ];
     }
 
@@ -165,4 +174,3 @@ class BasecampService
         return self::getBasecamp()['address'];
     }
 }
-

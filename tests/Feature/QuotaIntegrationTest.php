@@ -2,13 +2,13 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
+use App\Models\Booking;
 use App\Models\Package;
 use App\Models\ScheduleSlot;
-use App\Models\Booking;
 use App\Models\User;
 use App\Services\SlotAvailabilityService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Tests\TestCase;
 
 class QuotaIntegrationTest extends TestCase
 {
@@ -92,6 +92,7 @@ class QuotaIntegrationTest extends TestCase
             'arrival_type' => 'self_drive',
             'customer_name' => 'Peserta Kuota Terakhir 1',
             'customer_phone' => '081299998881',
+            'customer_email' => 'kuota1@example.com',
             'payment_mode' => 'FULL',
         ];
 
@@ -127,8 +128,8 @@ class QuotaIntegrationTest extends TestCase
             ? 33
             : min(33, $readyCapacity);
 
-        $this->assertEquals($expectedCapacity, $target['max_jeeps']);;
-        }
+        $this->assertEquals($expectedCapacity, $target['max_jeeps']);
+    }
 
     /**
      * d) Admin menonaktifkan sesi: sesi hilang dari endpoint wisatawan.
@@ -304,12 +305,12 @@ class QuotaIntegrationTest extends TestCase
         $this->assertNotNull($slotPagi2);
         $this->assertEquals(1, $slotPagi2['booked_jeeps']);
         $slotModelPagi2 = ScheduleSlot::find(3);
-$expectedCapacity = SlotAvailabilityService::slotCapacity($slotModelPagi2);
+        $expectedCapacity = SlotAvailabilityService::slotCapacity($slotModelPagi2);
 
-$this->assertEquals(
-    max(0, $expectedCapacity - $slotPagi2['booked_jeeps']),
-    $slotPagi2['remaining']
-);
+        $this->assertEquals(
+            max(0, $expectedCapacity - $slotPagi2['booked_jeeps']),
+            $slotPagi2['remaining']
+        );
 
         // WKR-XW2UUY di Slot 4 (Sesi Siang) terhitung meskipun lock_expires_at sudah lewat di masa lalu
         $this->assertNotNull($slotSiang);

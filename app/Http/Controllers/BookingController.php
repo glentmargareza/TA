@@ -2,26 +2,35 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ActivityLog;
 use App\Models\Booking;
 use App\Models\Package;
-use App\Models\ScheduleSlot;
 use App\Models\Payment;
-use App\Models\ActivityLog;
+use App\Models\PickupZone;
+use App\Models\ScheduleSlot;
+use App\Services\BookingEmailService;
+use App\Services\SlotAvailabilityService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Midtrans\Config;
+use Midtrans\Snap;
 
 class BookingController extends Controller
 {
     // Koordinat basecamp: Bedoyo, Wukirsari, Cangkringan, Sleman, DIY
-    private const DEFAULT_LAT  = -7.6437244;
-    private const DEFAULT_LNG  = 110.4338597;
-    private const FREE_KM      = 5;        // Jarak jemput gratis (km)
+    private const DEFAULT_LAT = -7.6437244;
+
+    private const DEFAULT_LNG = 110.4338597;
+
+    private const FREE_KM = 5;        // Jarak jemput gratis (km)
+
     private const FEE_PER_JEEP = 50000;    // Biaya tambahan per jeep jika jarak > FREE_KM
 
     private function baseLat(): float
@@ -69,17 +78,17 @@ class BookingController extends Controller
         $slots = ScheduleSlot::where('is_active', true)->orderBy('start_time')->get();
 
         $now = now('Asia/Jakarta');
-        $isSunriseSelected = str_contains(strtolower($selectedPackage?->slug . ' ' . $selectedPackage?->name), 'sunrise');
+        $isSunriseSelected = str_contains(strtolower($selectedPackage?->slug.' '.$selectedPackage?->name), 'sunrise');
 
         // Otomatis tentukan tanggal kunjungan awal yang cerdas & tersedia
         $requestedDate = old('trip_date', $request->query('date', $request->query('trip_date')));
 
-        if (!$requestedDate) {
+        if (! $requestedDate) {
             $startDate = $now->copy();
             // Jika paket sunrise dan waktu saat ini >= 04:30 WIB, hari ini sudah tidak bisa -> mulai besok
             if ($isSunriseSelected && $now->format('H:i') >= '04:30') {
                 $startDate = $startDate->addDay();
-            } else if (!$isSunriseSelected && $now->format('H:i') >= '13:30') {
+            } elseif (! $isSunriseSelected && $now->format('H:i') >= '13:30') {
                 // Jika paket reguler dan waktu saat ini >= 13:30 WIB, semua sesi hari ini sudah selesai -> mulai besok
                 $startDate = $startDate->addDay();
             }
@@ -100,6 +109,7 @@ class BookingController extends Controller
                     if ($isToday && $time <= $now->format('H:i')) {
                         return false;
                     }
+
                     return true;
                 });
 
@@ -119,17 +129,39 @@ class BookingController extends Controller
         }
 
         $bookingData = [
-            'selectedId'   => $selectedPackage?->id,
-            'defaultDate'  => $defaultDate,
-            'oldSlotId'    => old('slot_id'),
-            'oldPax'       => old('passenger_count'),
-            'oldQty'       => old('jeep_quantity'),
-            'oldPay'       => old('payment_mode', 'FULL'),
-            'packages'     => \App\Services\SlotAvailabilityService::getActivePackages(),
-            'slots'        => \App\Services\SlotAvailabilityService::getActiveSlots(),
+            'selectedId' => $selectedPackage?->id,
+            'defaultDate' => $defaultDate,
+            'oldSlotId' => old('slot_id'),
+            'oldPax' => old('passenger_count'),
+            'oldQty' => old('jeep_quantity'),
+            'oldPay' => old('payment_mode', 'FULL'),
+            'packages' => SlotAvailabilityService::getActivePackages(),
+            'slots' => SlotAvailabilityService::getActiveSlots(),
         ];
 
-        return view('booking.create', compact('packages', 'selectedPackage', 'slots', 'bookingData', 'defaultDate'));
+        $user = Auth::user();
+        $allowedCodes = (array) $request->session()->get('allowed_booking_codes', []);
+        $activePendingBooking = null;
+
+        if (($user && $user->email_verified_at !== null) || ! empty($allowedCodes)) {
+            $activePendingBooking = Booking::with(['package', 'slot'])
+                ->where('booking_status', 'PENDING')
+                ->where(function ($q) {
+                    $q->whereNull('lock_expires_at')->orWhere('lock_expires_at', '>', now('Asia/Jakarta'));
+                })
+                ->where(function ($q) use ($user, $allowedCodes) {
+                    if ($user && $user->email_verified_at !== null) {
+                        $q->where('customer_email', $user->email);
+                    }
+                    if (! empty($allowedCodes)) {
+                        $q->orWhereIn('booking_code', $allowedCodes);
+                    }
+                })
+                ->latest('id')
+                ->first();
+        }
+
+        return view('booking.create', compact('packages', 'selectedPackage', 'slots', 'bookingData', 'defaultDate', 'activePendingBooking'));
     }
 
     /**
@@ -140,17 +172,17 @@ class BookingController extends Controller
         $date = $request->query('trip_date');
         $jeeps = min(50, max(1, (int) $request->query('jeep_quantity', 1)));
 
-        if (!is_string($date) || trim($date) === '') {
+        if (! is_string($date) || trim($date) === '') {
             return response()->json(['error' => 'Tanggal wajib disertakan'], 422);
         }
 
         $date = trim($date);
         $parsedDate = \DateTime::createFromFormat('Y-m-d', $date);
-        if (!$parsedDate || $parsedDate->format('Y-m-d') !== $date) {
+        if (! $parsedDate || $parsedDate->format('Y-m-d') !== $date) {
             return response()->json(['error' => 'Format tanggal tidak valid. Gunakan format YYYY-MM-DD.'], 422);
         }
 
-        $result = \App\Services\SlotAvailabilityService::getSlotAvailability($date, $jeeps);
+        $result = SlotAvailabilityService::getSlotAvailability($date, $jeeps);
 
         return response()->json($result)
             ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
@@ -158,32 +190,33 @@ class BookingController extends Controller
 
     public function store(Request $request)
     {
-        if (!$request->has('jeep_quantity') || empty($request->input('jeep_quantity'))) {
+        if (! $request->has('jeep_quantity') || empty($request->input('jeep_quantity'))) {
             $passengerCount = (int) $request->input('passenger_count', 4);
             $request->merge(['jeep_quantity' => max(1, (int) ceil($passengerCount / 4))]);
         }
-        if (!$request->has('payment_mode') || empty($request->input('payment_mode'))) {
+        if (! $request->has('payment_mode') || empty($request->input('payment_mode'))) {
             $request->merge(['payment_mode' => 'FULL']);
         }
-        if (Auth::check() && !$request->filled('customer_email')) {
+        if (Auth::check() && ! $request->filled('customer_email')) {
             $request->merge(['customer_email' => Auth::user()->email]);
         }
 
         // Cegah duplikasi booking akibat double-submit / retry jaringan
         $idempotencyKey = trim((string) $request->input('idempotency_key', ''));
-        if ($idempotencyKey !== '' && !Cache::add('booking_idem:' . sha1($idempotencyKey), true, 120)) {
+        if ($idempotencyKey !== '' && ! Cache::add('booking_idem:'.sha1($idempotencyKey), true, 120)) {
             $pendingCode = session('pending_booking_code');
             if ($pendingCode) {
                 return redirect()->route('booking.payment', $pendingCode)
                     ->with('info', 'Pesanan Anda sedang diproses.');
             }
+
             return back()->with('info', 'Permintaan pemesanan sedang diproses, mohon tunggu sebentar.');
         }
 
         // Antar-jemput dinonaktifkan: semua booking datang sendiri ke basecamp
         $request->merge(['arrival_type' => 'self_drive']);
 
-        $needsCoords = $request->input('arrival_type') === 'pickup' && !$request->boolean('pickup_manual');
+        $needsCoords = $request->input('arrival_type') === 'pickup' && ! $request->boolean('pickup_manual');
 
         $validated = $request->validate([
             'package_id' => 'required|exists:packages,id',
@@ -226,18 +259,18 @@ class BookingController extends Controller
         $slot = ScheduleSlot::findOrFail($validated['slot_id']);
 
         // Validasi Aturan Khusus Paket Sunrise vs Sesi Jam Keberangkatan
-        $isSunrisePackage = str_contains(strtolower($package->slug . ' ' . $package->name), 'sunrise');
+        $isSunrisePackage = str_contains(strtolower($package->slug.' '.$package->name), 'sunrise');
         $isSunriseSlot = str_contains(strtolower($slot->slot_label), 'sunrise') || substr((string) $slot->start_time, 0, 5) === '04:30';
 
-        if ($isSunrisePackage && !$isSunriseSlot) {
+        if ($isSunrisePackage && ! $isSunriseSlot) {
             return back()->withInput()->withErrors([
-                'slot_id' => 'Paket Sunrise Trip khusus beroperasi pada sesi Sunrise (04:30 WIB).'
+                'slot_id' => 'Paket Sunrise Trip khusus beroperasi pada sesi Sunrise (04:30 WIB).',
             ]);
         }
 
-        if (!$isSunrisePackage && $isSunriseSlot) {
+        if (! $isSunrisePackage && $isSunriseSlot) {
             return back()->withInput()->withErrors([
-                'slot_id' => 'Sesi 04:30 WIB (Sunrise) khusus berlaku untuk Paket Sunrise Trip. Silakan pilih sesi reguler (08:00, 10:30, atau 13:30 WIB).'
+                'slot_id' => 'Sesi 04:30 WIB (Sunrise) khusus berlaku untuk Paket Sunrise Trip. Silakan pilih sesi reguler (08:00, 10:30, atau 13:30 WIB).',
             ]);
         }
 
@@ -249,7 +282,7 @@ class BookingController extends Controller
             $nowTime = $nowWib->format('H:i');
             if ($slotTime <= $nowTime) {
                 return back()->withInput()->withErrors([
-                    'slot_id' => "Sesi {$slot->slot_label} untuk hari ini sudah lewat. Silakan pilih sesi jadwal lain atau tanggal besok."
+                    'slot_id' => "Sesi {$slot->slot_label} untuk hari ini sudah lewat. Silakan pilih sesi jadwal lain atau tanggal besok.",
                 ]);
             }
         }
@@ -257,23 +290,30 @@ class BookingController extends Controller
         $pax = (int) $validated['passenger_count'];
         $childCount = (int) ($validated['child_count'] ?? 0);
 
-        // Anti-spam hoarding: batasi maksimal 2 booking PENDING aktif per nomor HP / email
-        $activePendingCount = Booking::where('booking_status', 'PENDING')
+        // Batasi maksimal 1 booking PENDING aktif per nomor HP / email agar tidak terjadi booking ganda
+        $existingPending = Booking::where('booking_status', 'PENDING')
             ->where(function ($q) {
                 $q->whereNull('lock_expires_at')->orWhere('lock_expires_at', '>', now('Asia/Jakarta'));
             })
             ->where(function ($q) use ($validated) {
                 $q->where('customer_phone', $validated['customer_phone']);
-                if (!empty($validated['customer_email'])) {
+                if (! empty($validated['customer_email'])) {
                     $q->orWhere('customer_email', $validated['customer_email']);
                 }
             })
-            ->count();
+            ->latest('id')
+            ->first();
 
-        if ($activePendingCount >= 2) {
-            return back()->withInput()->withErrors([
-                'customer_phone' => 'Anda masih memiliki 2 pesanan yang menunggu pembayaran. Selesaikan atau tunggu kedaluwarsa pesanan sebelumnya.',
+        if ($existingPending) {
+            $canLink = $existingPending->allowsAccess(Auth::user(), $request);
+            $redirect = back()->withInput()->withErrors([
+                'customer_phone' => 'Anda masih memiliki 1 pesanan yang menunggu pembayaran. Selesaikan atau batalkan pesanan sebelumnya terlebih dahulu.',
             ]);
+            if ($canLink) {
+                $redirect->with('pending_redirect_code', $existingPending->booking_code);
+            }
+
+            return $redirect;
         }
 
         $minJeeps = ($pax === 5 && $childCount >= 1) ? 1 : (int) ceil($pax / 4);
@@ -281,25 +321,25 @@ class BookingController extends Controller
 
         $packageSubtotal = $package->price_per_jeep * $jeepQuantity;
 
-        $arrivalType   = $validated['arrival_type'] ?? 'self_drive';
-        $address       = $validated['pickup_address'] ?? null;
-        $pickupFee     = 0.00;
-        $pickupKm      = null;
-        $pickupLat     = null;
-        $pickupLng     = null;
-        $pickupZoneId  = null;
+        $arrivalType = $validated['arrival_type'] ?? 'self_drive';
+        $address = $validated['pickup_address'] ?? null;
+        $pickupFee = 0.00;
+        $pickupKm = null;
+        $pickupLat = null;
+        $pickupLng = null;
+        $pickupZoneId = null;
 
         if ($arrivalType === 'pickup') {
             if ($request->boolean('pickup_manual')) {
-                $address = trim(($address ?? '') . ' [Biaya jemput menunggu konfirmasi admin]');
+                $address = trim(($address ?? '').' [Biaya jemput menunggu konfirmasi admin]');
             } else {
                 $pickupLat = (float) $validated['pickup_lat'];
                 $pickupLng = (float) $validated['pickup_lng'];
-                $pickupKm  = $this->routeDistance($pickupLat, $pickupLng)['km'];
+                $pickupKm = $this->routeDistance($pickupLat, $pickupLng)['km'];
 
                 // Hitung biaya pickup: Tarif Zona x Jumlah Jeep
                 if ($request->filled('pickup_zone_id')) {
-                    $zone = \App\Models\PickupZone::find($request->input('pickup_zone_id'));
+                    $zone = PickupZone::find($request->input('pickup_zone_id'));
                     if ($zone) {
                         $pickupZoneId = $zone->id;
                         $pickupFee = (float) ($zone->additional_fee * $jeepQuantity);
@@ -324,7 +364,7 @@ class BookingController extends Controller
             $pickupZoneId = 1; // Datang Sendiri ke Basecamp Wukirsari
         }
 
-        $customerNotes = !empty($validated['notes']) ? trim($validated['notes']) : null;
+        $customerNotes = ! empty($validated['notes']) ? trim($validated['notes']) : null;
 
         $totalAmount = $packageSubtotal + $pickupFee;
 
@@ -336,7 +376,7 @@ class BookingController extends Controller
             $remainingAmount = $totalAmount - $payableAmount;
         }
 
-        $bookingCode = 'WKR-' . strtoupper(Str::random(6));
+        $bookingCode = 'WKR-'.strtoupper(Str::random(6));
 
         // Anti Overbooking: Lock baris ScheduleSlot dan simpan booking di dalam DB::transaction
         try {
@@ -347,7 +387,7 @@ class BookingController extends Controller
             ) {
                 $lockedSlot = ScheduleSlot::whereKey($validated['slot_id'])->lockForUpdate()->firstOrFail();
 
-                if (!$lockedSlot->isAvailableFor($validated['trip_date'], $jeepQuantity)) {
+                if (! $lockedSlot->isAvailableFor($validated['trip_date'], $jeepQuantity)) {
                     $remaining = $lockedSlot->remainingJeepsFor($validated['trip_date']);
                     throw new \DomainException("Mohon maaf, kuota armada untuk sesi {$lockedSlot->slot_label} pada tanggal {$validated['trip_date']} tersisa {$remaining} Jeep. Silakan pilih sesi jadwal lain.");
                 }
@@ -387,10 +427,10 @@ class BookingController extends Controller
         // Panggilan Midtrans dilakukan setelah transaksi database selesai
         $snapToken = null;
         try {
-            \Midtrans\Config::$serverKey = config('services.midtrans.server_key');
-            \Midtrans\Config::$isProduction = config('services.midtrans.is_production', false);
-            \Midtrans\Config::$isSanitized = config('services.midtrans.is_sanitized', true);
-            \Midtrans\Config::$is3ds = config('services.midtrans.is_3ds', true);
+            Config::$serverKey = config('services.midtrans.server_key');
+            Config::$isProduction = config('services.midtrans.is_production', false);
+            Config::$isSanitized = config('services.midtrans.is_sanitized', true);
+            Config::$is3ds = config('services.midtrans.is_3ds', true);
 
             $params = [
                 'transaction_details' => [
@@ -407,25 +447,25 @@ class BookingController extends Controller
                         'id' => $package->id,
                         'price' => (int) $payableAmount,
                         'quantity' => 1,
-                        'name' => ($validated['payment_mode'] === 'DP' ? 'DP (30%) ' : 'Lunas (100%) ') . substr($package->name, 0, 30),
-                    ]
-                ]
+                        'name' => ($validated['payment_mode'] === 'DP' ? 'DP (30%) ' : 'Lunas (100%) ').substr($package->name, 0, 30),
+                    ],
+                ],
             ];
 
-            $snapToken = \Midtrans\Snap::getSnapToken($params);
+            $snapToken = Snap::getSnapToken($params);
             if ($snapToken) {
                 $booking->update(['snap_token' => $snapToken]);
             }
         } catch (\Exception $e) {
-            Log::warning('Midtrans Snap Token skipped: ' . $e->getMessage());
+            Log::warning('Midtrans Snap Token skipped: '.$e->getMessage());
         }
 
         $allowed = (array) session('allowed_booking_codes', []);
-        if (!in_array($booking->booking_code, $allowed, true)) {
+        if (! in_array($booking->booking_code, $allowed, true)) {
             $allowed[] = $booking->booking_code;
         }
         session([
-            'pending_booking_code'  => $booking->booking_code,
+            'pending_booking_code' => $booking->booking_code,
             'allowed_booking_codes' => $allowed,
         ]);
 
@@ -435,8 +475,8 @@ class BookingController extends Controller
     public function payment(Request $request, string $code)
     {
         $booking = Booking::with(['package', 'slot', 'pickupZone', 'payments' => function ($q) {
-                $q->orderBy('id', 'desc');
-            }])
+            $q->orderBy('id', 'desc');
+        }])
             ->where('booking_code', $code)
             ->firstOrFail();
 
@@ -444,7 +484,7 @@ class BookingController extends Controller
 
         // Jika booking sudah selesai dibayar dan sah secara finansial, alihkan ke e-tiket
         // Proteksi loop: Jangan redirect jika halaman payment dibuka dengan pesan error/peringatan
-        if (in_array($booking->booking_status, ['FULL_PAID', 'DP_PAID']) && !session()->has('error')) {
+        if (in_array($booking->booking_status, ['FULL_PAID', 'DP_PAID']) && ! session()->has('error')) {
             $hasSettled = $booking->payments->where('payment_status', 'SETTLED')->isNotEmpty();
             if ($hasSettled || $booking->payments->isEmpty()) {
                 return redirect()->route('booking.success', $booking->booking_code);
@@ -458,11 +498,12 @@ class BookingController extends Controller
                 ->whereNotNull('order_id')
                 ->first();
 
-            if ($activeOnlinePayment && !empty($activeOnlinePayment->order_id)) {
+            if ($activeOnlinePayment && ! empty($activeOnlinePayment->order_id)) {
                 try {
                     $syncResult = PaymentWebhookController::syncOrder($activeOnlinePayment->order_id);
                     if ($syncResult['success'] && in_array($syncResult['status'] ?? '', ['settled', 'already_settled'])) {
                         $booking->refresh();
+
                         return redirect()->route('booking.success', $booking->booking_code);
                     }
                 } catch (\Exception $e) {
@@ -490,23 +531,56 @@ class BookingController extends Controller
     /**
      * Menghitung batas waktu pembayaran tunai di loket basecamp (default: 30 menit sebelum jadwal trip).
      */
-    private function calculateCashDeadline(Booking $booking): \Illuminate\Support\Carbon
+    private function calculateCashDeadline(Booking $booking): Carbon
     {
         $booking->loadMissing('slot');
         $slotStartTime = $booking->slot ? (string) $booking->slot->start_time : '08:00:00';
         $tripDateStr = $booking->trip_date instanceof \DateTimeInterface
             ? $booking->trip_date->format('Y-m-d')
-            : \Illuminate\Support\Carbon::parse($booking->trip_date, 'Asia/Jakarta')->format('Y-m-d');
+            : Carbon::parse($booking->trip_date, 'Asia/Jakarta')->format('Y-m-d');
 
         $leadMinutes = max(0, (int) config('payment_fees.cash_payment_lead_minutes', 30));
 
-        return \Illuminate\Support\Carbon::parse($tripDateStr . ' ' . $slotStartTime, 'Asia/Jakarta')
+        return Carbon::parse($tripDateStr.' '.$slotStartTime, 'Asia/Jakarta')
             ->subMinutes($leadMinutes);
     }
 
     /**
      * Konfirmasi opsi bayar tunai langsung di Loket Basecamp (menunggu verifikasi kasir)
      */
+    /**
+     * Pembatalan mandiri pesanan PENDING oleh pemilik untuk melepas kuota jeep
+     */
+    public function cancelPending(Request $request, string $code)
+    {
+        $booking = Booking::where('booking_code', strtoupper(trim($code)))->firstOrFail();
+        abort_unless($booking->allowsAccess(Auth::user(), $request), 403, 'Anda tidak memiliki akses ke pesanan ini.');
+
+        return DB::transaction(function () use ($booking, $request) {
+            $locked = Booking::where('id', $booking->id)->lockForUpdate()->firstOrFail();
+
+            if ($locked->booking_status !== 'PENDING') {
+                return redirect()->route('booking.create')
+                    ->with('error', "Pesanan #{$locked->booking_code} tidak dapat dibatalkan karena statusnya sudah {$locked->booking_status}.");
+            }
+
+            $locked->update(['booking_status' => 'CANCELLED']);
+            $locked->payments()->where('payment_status', 'PENDING')->update(['payment_status' => 'EXPIRED']);
+
+            $allowed = array_values(array_filter(
+                (array) $request->session()->get('allowed_booking_codes', []),
+                static fn ($c) => $c !== $locked->booking_code
+            ));
+            $request->session()->put('allowed_booking_codes', $allowed);
+            if ($request->session()->get('pending_booking_code') === $locked->booking_code) {
+                $request->session()->forget('pending_booking_code');
+            }
+
+            return redirect()->route('booking.create')
+                ->with('success', "Pesanan #{$locked->booking_code} berhasil dibatalkan. Silakan buat pesanan baru.");
+        });
+    }
+
     public function confirmCash(Request $request, string $code)
     {
         $booking = Booking::with(['package', 'slot'])->where('booking_code', $code)->firstOrFail();
@@ -543,7 +617,7 @@ class BookingController extends Controller
             $leadMinutes = max(0, (int) config('payment_fees.cash_payment_lead_minutes', 30));
 
             return redirect()->route('booking.create')
-                ->with('error', 'Batas waktu pembayaran tunai di loket (' . $leadMinutes . ' menit sebelum jadwal keberangkatan) telah berakhir. Silakan buat reservasi baru.');
+                ->with('error', 'Batas waktu pembayaran tunai di loket ('.$leadMinutes.' menit sebelum jadwal keberangkatan) telah berakhir. Silakan buat reservasi baru.');
         }
 
         return DB::transaction(function () use ($booking, $cashDeadline, $nowWib) {
@@ -576,11 +650,11 @@ class BookingController extends Controller
                     $lockedBooking->payments()->where('payment_status', 'PENDING')->update(['payment_status' => 'EXPIRED']);
 
                     return redirect()->route('booking.create')
-                        ->with('error', 'Batas waktu pembayaran tunai untuk reservasi ' . $lockedBooking->booking_code . ' telah berakhir. Silakan buat reservasi baru.');
+                        ->with('error', 'Batas waktu pembayaran tunai untuk reservasi '.$lockedBooking->booking_code.' telah berakhir. Silakan buat reservasi baru.');
                 }
 
                 return redirect()->route('booking.payment', $lockedBooking->booking_code)
-                    ->with('info', 'Pembayaran tunai di loket sudah tercatat dan menunggu konfirmasi kasir. Tunjukkan kode booking ' . $lockedBooking->booking_code . ' saat tiba di basecamp.');
+                    ->with('info', 'Pembayaran tunai di loket sudah tercatat dan menunggu konfirmasi kasir. Tunjukkan kode booking '.$lockedBooking->booking_code.' saat tiba di basecamp.');
             }
 
             // Jika lock awal pembayaran online sudah lewat sebelum memilih tunai, gagalkan reservasi
@@ -589,7 +663,7 @@ class BookingController extends Controller
                 $lockedBooking->payments()->where('payment_status', 'PENDING')->update(['payment_status' => 'EXPIRED']);
 
                 return redirect()->route('booking.create')
-                    ->with('error', 'Batas waktu pembayaran untuk reservasi ' . $lockedBooking->booking_code . ' telah berakhir. Silakan buat reservasi baru.');
+                    ->with('error', 'Batas waktu pembayaran untuk reservasi '.$lockedBooking->booking_code.' telah berakhir. Silakan buat reservasi baru.');
             }
 
             $payableAmount = (float) $lockedBooking->paid_amount;
@@ -603,8 +677,8 @@ class BookingController extends Controller
 
             Payment::create([
                 'booking_id' => $lockedBooking->id,
-                'order_id' => 'CASH-' . $lockedBooking->booking_code . '-' . strtoupper(Str::random(4)),
-                'transaction_ref' => 'LOKET-CASH-' . date('YmdHis'),
+                'order_id' => 'CASH-'.$lockedBooking->booking_code.'-'.strtoupper(Str::random(4)),
+                'transaction_ref' => 'LOKET-CASH-'.date('YmdHis'),
                 'payment_stage' => $stage,
                 'payment_type' => 'CASH',
                 'payment_method' => 'cash_counter',
@@ -627,7 +701,7 @@ class BookingController extends Controller
                 'lock_expires_at' => $cashDeadline,
             ]);
 
-            \App\Services\BookingEmailService::sendTicket($lockedBooking->fresh(), true);
+            BookingEmailService::sendTicket($lockedBooking->fresh(), true);
 
             ActivityLog::create([
                 'user_id' => Auth::id() ?? $lockedBooking->user_id,
@@ -647,7 +721,7 @@ class BookingController extends Controller
             ]);
 
             return redirect()->route('booking.payment', $lockedBooking->booking_code)
-                ->with('success', 'Pilihan bayar tunai di loket berhasil dicatat! Silakan datang paling lambat ' . $cashDeadline->format('d M Y, H:i') . ' WIB dan tunjukkan kode booking ' . $lockedBooking->booking_code . ' ke kasir.');
+                ->with('success', 'Pilihan bayar tunai di loket berhasil dicatat! Silakan datang paling lambat '.$cashDeadline->format('d M Y, H:i').' WIB dan tunjukkan kode booking '.$lockedBooking->booking_code.' ke kasir.');
         });
     }
 
@@ -660,7 +734,7 @@ class BookingController extends Controller
         abort_unless($booking->allowsAccess(Auth::user(), $request, true), 403, 'Anda tidak memiliki akses ke pesanan ini.');
 
         // 1. Guard Status Booking: Hanya izinkan tiket diakses jika sudah lunas atau DP
-        if (!in_array($booking->booking_status, ['FULL_PAID', 'DP_PAID'])) {
+        if (! in_array($booking->booking_status, ['FULL_PAID', 'DP_PAID'])) {
             if ($booking->booking_status === 'WAITING_CONFIRMATION') {
                 return redirect()->route('booking.payment', $booking->booking_code)
                     ->with('info', 'Pembayaran Anda sedang dalam antrean verifikasi Admin Loket. E-Tiket resmi akan segera terbit setelah disetujui.');
@@ -677,14 +751,15 @@ class BookingController extends Controller
 
         // 2. Guard Finansial: Verifikasi Silang Akumulasi Pembayaran Sah (SETTLED) di Basis Data
         $totalAmountInt = (int) round($booking->total_amount);
-        $paidAmountInt  = (int) round($booking->paid_amount);
-        $remainingInt   = (int) round($booking->remaining_amount);
+        $paidAmountInt = (int) round($booking->paid_amount);
+        $remainingInt = (int) round($booking->remaining_amount);
 
         $settledPayments = $booking->payments->where('payment_status', 'SETTLED');
         $accumulatedSettledInt = (int) round($settledPayments->sum(function ($p) {
-            if ($p->base_amount !== null && (float)$p->base_amount > 0) {
+            if ($p->base_amount !== null && (float) $p->base_amount > 0) {
                 return (float) $p->base_amount;
             }
+
             return (float) ($p->gross_amount - ($p->admin_fee ?? 0));
         }));
 
@@ -693,6 +768,7 @@ class BookingController extends Controller
                 // Skenario Lunas (Lunas Online ATAU DP Online + Pelunasan Kasir Basecamp)
                 if ($settledPayments->isEmpty() || $remainingInt !== 0 || $accumulatedSettledInt < $totalAmountInt) {
                     Log::warning("Inkonsistensi finansial pada tiket FULL_PAID: {$booking->booking_code}. Akumulasi: {$accumulatedSettledInt}, Total: {$totalAmountInt}");
+
                     return redirect()->route('booking.payment', $booking->booking_code)
                         ->with('error', 'Pembayaran sah belum terverifikasi secara lengkap oleh sistem.');
                 }
@@ -700,6 +776,7 @@ class BookingController extends Controller
                 // Skenario DP (Uang Muka Sah Online)
                 if ($settledPayments->isEmpty() || $remainingInt <= 0 || $accumulatedSettledInt < $paidAmountInt) {
                     Log::warning("Inkonsistensi finansial pada tiket DP_PAID: {$booking->booking_code}. Akumulasi: {$accumulatedSettledInt}, Paid: {$paidAmountInt}");
+
                     return redirect()->route('booking.payment', $booking->booking_code)
                         ->with('error', 'Pembayaran uang muka sah belum terverifikasi oleh sistem.');
                 }
@@ -708,7 +785,7 @@ class BookingController extends Controller
 
         $booking->loadMissing(['assignments.driver', 'assignments.jeep']);
 
-        if (!Auth::check()) {
+        if (! Auth::check()) {
             session(['pending_booking_code' => $booking->booking_code]);
         }
 
@@ -739,29 +816,29 @@ class BookingController extends Controller
         $test = $this->routeDistance(-7.7828, 110.3670);
 
         $todo = [];
-        if (!$this->browserKey()) {
+        if (! $this->browserKey()) {
             $todo[] = 'GOOGLE_MAPS_BROWSER_KEY opsional/kosong: sistem otomatis memakai Leaflet + Photon & OpenStreetMap gratis.';
         }
-        if (!config('services.google.maps_server_key') && !config('services.google.maps_browser_key')) {
+        if (! config('services.google.maps_server_key') && ! config('services.google.maps_browser_key')) {
             $todo[] = 'GOOGLE_MAPS_SERVER_KEY opsional/kosong: jarak dihitung via OSRM rute gratis / estimasi Haversine.';
         }
         if ($placeholder) {
             $todo[] = 'BASECAMP_LAT / BASECAMP_LNG di .env belum diisi: jarak dihitung dari titik CONTOH, bukan basecamp Anda.';
         }
         if (($test['source'] ?? '') !== 'google') {
-            $todo[] = 'Jarak belum dari Google (sumber: ' . ($test['source'] ?? '?') . '). Pesan dari Google: ' . ($test['error'] ?? 'kunci server kosong');
+            $todo[] = 'Jarak belum dari Google (sumber: '.($test['source'] ?? '?').'). Pesan dari Google: '.($test['error'] ?? 'kunci server kosong');
         }
-        if (!$todo) {
+        if (! $todo) {
             $todo[] = 'Semua pengaturan sudah benar.';
         }
 
         return response()->json([
-            'kunci_browser'           => $this->browserKey() ? 'TERISI' : 'KOSONG',
-            'kunci_server'            => $this->serverKey() ? 'TERISI' : 'KOSONG',
-            'basecamp'               => ['lat' => $lat, 'lng' => $lng],
-            'basecamp_masih_contoh'  => $placeholder,
+            'kunci_browser' => $this->browserKey() ? 'TERISI' : 'KOSONG',
+            'kunci_server' => $this->serverKey() ? 'TERISI' : 'KOSONG',
+            'basecamp' => ['lat' => $lat, 'lng' => $lng],
+            'basecamp_masih_contoh' => $placeholder,
             'tes_jarak_ke_tugu_jogja' => $test,
-            'yang_perlu_diperbaiki'  => $todo,
+            'yang_perlu_diperbaiki' => $todo,
         ], 200, [], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
 
@@ -773,26 +850,27 @@ class BookingController extends Controller
         if ($key) {
             try {
                 $res = Http::timeout(8)->withHeaders([
-                    'X-Goog-Api-Key'   => $key,
+                    'X-Goog-Api-Key' => $key,
                     'X-Goog-FieldMask' => 'routes.distanceMeters',
                 ])->post('https://routes.googleapis.com/directions/v2:computeRoutes', [
-                    'origin'            => ['location' => ['latLng' => ['latitude' => $this->baseLat(), 'longitude' => $this->baseLng()]]],
-                    'destination'       => ['location' => ['latLng' => ['latitude' => $lat, 'longitude' => $lng]]],
-                    'travelMode'        => 'DRIVE',
+                    'origin' => ['location' => ['latLng' => ['latitude' => $this->baseLat(), 'longitude' => $this->baseLng()]]],
+                    'destination' => ['location' => ['latLng' => ['latitude' => $lat, 'longitude' => $lng]]],
+                    'travelMode' => 'DRIVE',
                     'routingPreference' => 'TRAFFIC_UNAWARE',
-                    'units'             => 'METRIC',
+                    'units' => 'METRIC',
                 ]);
 
                 if ($res->ok() && $res->json('routes.0') !== null) {
                     $meters = (float) ($res->json('routes.0.distanceMeters') ?? 0);
+
                     return ['km' => round($meters / 1000, 1), 'approx' => false, 'source' => 'google'];
                 }
 
-                $error = $res->json('error.message') ?: ('HTTP ' . $res->status());
-                Log::warning('Google Routes gagal: ' . $res->status() . ' ' . $res->body());
+                $error = $res->json('error.message') ?: ('HTTP '.$res->status());
+                Log::warning('Google Routes gagal: '.$res->status().' '.$res->body());
             } catch (\Throwable $e) {
                 $error = $e->getMessage();
-                Log::warning('Google Routes error: ' . $e->getMessage());
+                Log::warning('Google Routes error: '.$e->getMessage());
             }
         }
 
@@ -806,14 +884,14 @@ class BookingController extends Controller
                 return ['km' => round(((float) $res->json('routes.0.distance')) / 1000, 1), 'approx' => false, 'source' => 'osrm', 'error' => $error];
             }
         } catch (\Throwable $e) {
-            Log::warning('OSRM gagal: ' . $e->getMessage());
+            Log::warning('OSRM gagal: '.$e->getMessage());
         }
 
         return [
-            'km'     => round($this->haversineKm($this->baseLat(), $this->baseLng(), $lat, $lng) * 1.3, 1),
+            'km' => round($this->haversineKm($this->baseLat(), $this->baseLng(), $lat, $lng) * 1.3, 1),
             'approx' => true,
             'source' => 'estimate',
-            'error'  => $error,
+            'error' => $error,
         ];
     }
 
@@ -823,6 +901,7 @@ class BookingController extends Controller
         $dLat = deg2rad($lat2 - $lat1);
         $dLng = deg2rad($lng2 - $lng1);
         $a = sin($dLat / 2) ** 2 + cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * sin($dLng / 2) ** 2;
+
         return 2 * $r * asin(sqrt($a));
     }
 
@@ -848,8 +927,8 @@ class BookingController extends Controller
         } else {
             // Input adalah link URL
             $url = $raw;
-            if (!preg_match('#^https?://#i', $url)) {
-                $url = 'https://' . $url;
+            if (! preg_match('#^https?://#i', $url)) {
+                $url = 'https://'.$url;
             }
 
             $host = strtolower((string) parse_url($url, PHP_URL_HOST));
@@ -866,15 +945,15 @@ class BookingController extends Controller
 
             $hostMatch = false;
             foreach ($allowedHosts as $allowed) {
-                if ($host === $allowed || str_ends_with($host, '.' . $allowed)) {
+                if ($host === $allowed || str_ends_with($host, '.'.$allowed)) {
                     $hostMatch = true;
                     break;
                 }
             }
 
-            if (!$hostMatch) {
+            if (! $hostMatch) {
                 return response()->json([
-                    'ok'      => false,
+                    'ok' => false,
                     'message' => 'Domain link tidak didukung. Gunakan link resmi Google Maps atau koordinat.',
                 ], 422);
             }
@@ -896,10 +975,10 @@ class BookingController extends Controller
 
                     if (in_array($res->status(), [301, 302, 303, 307, 308])) {
                         $loc = $res->header('Location');
-                        if (!empty($loc)) {
+                        if (! empty($loc)) {
                             if (str_starts_with($loc, '/')) {
                                 $parsed = parse_url($current);
-                                $loc = ($parsed['scheme'] ?? 'https') . '://' . ($parsed['host'] ?? 'www.google.com') . $loc;
+                                $loc = ($parsed['scheme'] ?? 'https').'://'.($parsed['host'] ?? 'www.google.com').$loc;
                             }
                             $locScheme = strtolower((string) parse_url($loc, PHP_URL_SCHEME));
                             $locHost = strtolower((string) parse_url($loc, PHP_URL_HOST));
@@ -907,7 +986,7 @@ class BookingController extends Controller
                             if ($locAllowed) {
                                 $locAllowed = false;
                                 foreach ($allowedHosts as $allowed) {
-                                    if ($locHost === $allowed || str_ends_with($locHost, '.' . $allowed)) {
+                                    if ($locHost === $allowed || str_ends_with($locHost, '.'.$allowed)) {
                                         $locAllowed = true;
                                         break;
                                     }
@@ -917,7 +996,7 @@ class BookingController extends Controller
                                 $resolvedIp = gethostbyname($locHost);
                                 $locAllowed = filter_var($resolvedIp, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false;
                             }
-                            if (!$locAllowed) {
+                            if (! $locAllowed) {
                                 Log::warning('Blocked unsafe redirect target in resolvePlace', ['host' => $locHost]);
                                 break;
                             }
@@ -927,12 +1006,13 @@ class BookingController extends Controller
                             if (str_contains($loc, '/place/') && (str_contains($loc, '!3d') || str_contains($loc, '@'))) {
                                 break;
                             }
+
                             continue;
                         }
                     }
                     break;
                 } catch (\Throwable $e) {
-                    Log::warning('Redirect follow exception: ' . $e->getMessage());
+                    Log::warning('Redirect follow exception: '.$e->getMessage());
                     break;
                 }
             }
@@ -943,12 +1023,12 @@ class BookingController extends Controller
             // Ekstrak nama tempat: pola /maps/place/NAMA/@lat,lng atau /place/NAMA/ atau ?q=NAMA
             if (preg_match('#/maps/place/([^/@?]+)#i', $decoded, $m) || preg_match('#/place/([^/@?]+)#i', $decoded, $m)) {
                 $cand = trim(str_replace('+', ' ', $m[1]));
-                if (!preg_match('#^-?\d{1,2}\.\d+#', $cand)) {
+                if (! preg_match('#^-?\d{1,2}\.\d+#', $cand)) {
                     $nameFromUrl = $cand;
                 }
             } elseif (preg_match('#[?&]q=([^&@]+)#i', $decoded, $m)) {
                 $cand = trim(str_replace('+', ' ', $m[1]));
-                if (!preg_match('#^-?\d{1,2}\.\d+#', $cand)) {
+                if (! preg_match('#^-?\d{1,2}\.\d+#', $cand)) {
                     $nameFromUrl = $cand;
                 }
             }
@@ -966,17 +1046,17 @@ class BookingController extends Controller
         $source = 'none';
 
         // c. Jika ada nama dan key tersedia: panggil Places API (New) Text Search, dibias ke koordinat (radius 200 m)
-        if ($apiKey && !empty($nameFromUrl)) {
+        if ($apiKey && ! empty($nameFromUrl)) {
             try {
                 $payload = [
-                    'textQuery'    => $nameFromUrl,
+                    'textQuery' => $nameFromUrl,
                     'languageCode' => 'id',
                 ];
                 if ($coords) {
                     $payload['locationBias'] = [
                         'circle' => [
                             'center' => [
-                                'latitude'  => $coords['lat'],
+                                'latitude' => $coords['lat'],
                                 'longitude' => $coords['lng'],
                             ],
                             'radius' => 200.0,
@@ -985,14 +1065,14 @@ class BookingController extends Controller
                 }
 
                 $resText = Http::timeout(5)->withHeaders([
-                    'X-Goog-Api-Key'   => $apiKey,
+                    'X-Goog-Api-Key' => $apiKey,
                     'X-Goog-FieldMask' => 'places.displayName,places.formattedAddress,places.location',
-                    'Content-Type'     => 'application/json',
+                    'Content-Type' => 'application/json',
                 ])->post('https://places.googleapis.com/v1/places:searchText', $payload);
 
                 if ($resText->ok()) {
                     $places = $resText->json('places') ?? [];
-                    if (!empty($places)) {
+                    if (! empty($places)) {
                         $top = $places[0];
                         $name = $top['displayName']['text'] ?? $nameFromUrl;
                         $address = $top['formattedAddress'] ?? '';
@@ -1005,38 +1085,38 @@ class BookingController extends Controller
                     }
                 }
             } catch (\Throwable $e) {
-                Log::warning('Google Places Text Search error: ' . $e->getMessage());
+                Log::warning('Google Places Text Search error: '.$e->getMessage());
             }
         }
 
         // d. Jika hanya koordinat (atau text search belum dapat): panggil Nearby Search, includedTypes lodging, radius 50 m
-        if ($apiKey && !$placeFound && $coords) {
+        if ($apiKey && ! $placeFound && $coords) {
             try {
                 $payload = [
-                    'includedTypes'       => ['lodging'],
+                    'includedTypes' => ['lodging'],
                     'locationRestriction' => [
                         'circle' => [
                             'center' => [
-                                'latitude'  => $coords['lat'],
+                                'latitude' => $coords['lat'],
                                 'longitude' => $coords['lng'],
                             ],
                             'radius' => 50.0,
                         ],
                     ],
-                    'rankPreference'      => 'DISTANCE',
-                    'languageCode'        => 'id',
-                    'maxResultCount'      => 5,
+                    'rankPreference' => 'DISTANCE',
+                    'languageCode' => 'id',
+                    'maxResultCount' => 5,
                 ];
 
                 $resNear = Http::timeout(5)->withHeaders([
-                    'X-Goog-Api-Key'   => $apiKey,
+                    'X-Goog-Api-Key' => $apiKey,
                     'X-Goog-FieldMask' => 'places.displayName,places.formattedAddress,places.location',
-                    'Content-Type'     => 'application/json',
+                    'Content-Type' => 'application/json',
                 ])->post('https://places.googleapis.com/v1/places:searchNearby', $payload);
 
                 if ($resNear->ok()) {
                     $places = $resNear->json('places') ?? [];
-                    if (!empty($places)) {
+                    if (! empty($places)) {
                         $top = $places[0];
                         $name = $top['displayName']['text'] ?? null;
                         $address = $top['formattedAddress'] ?? '';
@@ -1049,13 +1129,13 @@ class BookingController extends Controller
                     }
                 }
             } catch (\Throwable $e) {
-                Log::warning('Google Places Nearby Search error: ' . $e->getMessage());
+                Log::warning('Google Places Nearby Search error: '.$e->getMessage());
             }
         }
 
         // f. Jika Places tidak menemukan apa pun: fallback ke nama dari URL, lalu reverse geocoding (Nominatim / Photon)
-        if (!$placeFound) {
-            if (!empty($nameFromUrl)) {
+        if (! $placeFound) {
+            if (! empty($nameFromUrl)) {
                 $name = $nameFromUrl;
                 $source = 'url_name';
             }
@@ -1066,32 +1146,32 @@ class BookingController extends Controller
                     $address = $rev['address'] ?? '';
                 }
                 if (empty($name)) {
-                    $name = !empty($rev['name']) ? $rev['name'] : (!empty($address) ? $address : ('Titik Koordinat (' . round($lat, 4) . ', ' . round($lng, 4) . ')'));
+                    $name = ! empty($rev['name']) ? $rev['name'] : (! empty($address) ? $address : ('Titik Koordinat ('.round($lat, 4).', '.round($lng, 4).')'));
                     $source = 'osm_reverse';
                 }
             }
         }
 
         if (empty($name)) {
-            $name = 'Titik Penjemputan (' . round($lat, 4) . ', ' . round($lng, 4) . ')';
+            $name = 'Titik Penjemputan ('.round($lat, 4).', '.round($lng, 4).')';
         }
 
         if ($lat === null || $lng === null) {
             return response()->json([
-                'ok'      => false,
+                'ok' => false,
                 'message' => 'Koordinat titik penjemputan tidak ditemukan dalam link tersebut.',
-                'url'     => $finalUrl,
+                'url' => $finalUrl,
             ], 422);
         }
 
         return response()->json([
-            'ok'      => true,
-            'name'    => $name,
+            'ok' => true,
+            'name' => $name,
             'address' => $address,
-            'lat'     => (float) $lat,
-            'lng'     => (float) $lng,
-            'source'  => $source,
-            'url'     => $finalUrl,
+            'lat' => (float) $lat,
+            'lng' => (float) $lng,
+            'source' => $source,
+            'url' => $finalUrl,
         ]);
     }
 
@@ -1127,23 +1207,23 @@ class BookingController extends Controller
             return response()->json(['ok' => true, 'results' => [], 'source' => 'none']);
         }
 
-        $cacheKey = 'places_search_v4_' . md5(mb_strtolower($query));
+        $cacheKey = 'places_search_v4_'.md5(mb_strtolower($query));
         if (Cache::has($cacheKey)) {
             return response()->json(Cache::get($cacheKey));
         }
 
         // 1. Coba Google Places jika key tersedia di backend (lewati diam-diam jika kosong atau gagal)
         $key = $this->apiKey();
-        if (!empty($key)) {
+        if (! empty($key)) {
             try {
                 $body = [
-                    'textQuery'    => $query,
+                    'textQuery' => $query,
                     'languageCode' => 'id',
-                    'regionCode'   => 'ID',
+                    'regionCode' => 'ID',
                     'locationBias' => [
                         'circle' => [
                             'center' => [
-                                'latitude'  => -7.6000,
+                                'latitude' => -7.6000,
                                 'longitude' => 110.4300,
                             ],
                             'radius' => 30000.0,
@@ -1152,9 +1232,9 @@ class BookingController extends Controller
                 ];
 
                 $res = Http::withHeaders([
-                    'X-Goog-Api-Key'   => $key,
+                    'X-Goog-Api-Key' => $key,
                     'X-Goog-FieldMask' => 'places.id,places.displayName,places.formattedAddress,places.location',
-                    'Content-Type'     => 'application/json',
+                    'Content-Type' => 'application/json',
                 ])->timeout(4)->post('https://places.googleapis.com/v1/places:searchText', $body);
 
                 if ($res->ok()) {
@@ -1167,9 +1247,9 @@ class BookingController extends Controller
                         if (mb_strlen($cleaned) >= 3 && mb_strtolower($cleaned) !== mb_strtolower($query)) {
                             $body['textQuery'] = $cleaned;
                             $resRetry = Http::withHeaders([
-                                'X-Goog-Api-Key'   => $key,
+                                'X-Goog-Api-Key' => $key,
                                 'X-Goog-FieldMask' => 'places.id,places.displayName,places.formattedAddress,places.location',
-                                'Content-Type'     => 'application/json',
+                                'Content-Type' => 'application/json',
                             ])->timeout(4)->post('https://places.googleapis.com/v1/places:searchText', $body);
                             if ($resRetry->ok()) {
                                 $places = $resRetry->json('places') ?? [];
@@ -1177,7 +1257,7 @@ class BookingController extends Controller
                         }
                     }
 
-                    if (!empty($places)) {
+                    if (! empty($places)) {
                         $results = [];
                         foreach ($places as $p) {
                             $name = $p['displayName']['text'] ?? 'Lokasi';
@@ -1186,65 +1266,71 @@ class BookingController extends Controller
                             $lng = isset($p['location']['longitude']) ? (float) $p['location']['longitude'] : null;
 
                             $results[] = [
-                                'id'         => $p['id'] ?? null,
-                                'name'       => $name,
-                                'address'    => $address,
-                                'full_label' => trim($name . ($address ? ', ' . $address : '')),
-                                'lat'        => $lat,
-                                'lng'        => $lng,
-                                'source'     => 'google',
+                                'id' => $p['id'] ?? null,
+                                'name' => $name,
+                                'address' => $address,
+                                'full_label' => trim($name.($address ? ', '.$address : '')),
+                                'lat' => $lat,
+                                'lng' => $lng,
+                                'source' => 'google',
                             ];
-                            if (count($results) >= 5) break;
+                            if (count($results) >= 5) {
+                                break;
+                            }
                         }
 
-                        if (!empty($results)) {
+                        if (! empty($results)) {
                             $data = ['ok' => true, 'results' => $results, 'source' => 'google'];
                             Cache::put($cacheKey, $data, 60);
+
                             return response()->json($data);
                         }
                     }
                 }
             } catch (\Throwable $e) {
                 // Lewati Google secara diam-diam
-                Log::info('Google Places skipped: ' . $e->getMessage());
+                Log::info('Google Places skipped: '.$e->getMessage());
             }
         }
 
         // 2a. Sumber pencarian utama tanpa key: File hotels.json lokal
         $localHotels = $this->searchHotelsJson($query);
-        if (!empty($localHotels)) {
+        if (! empty($localHotels)) {
             $data = [
-                'ok'      => true,
+                'ok' => true,
                 'results' => array_slice($localHotels, 0, 5),
-                'source'  => 'local_json',
+                'source' => 'local_json',
             ];
             Cache::put($cacheKey, $data, 60);
+
             return response()->json($data);
         }
 
         // 2b. Sumber cadangan: Photon Komoot API
         try {
             $photonResults = $this->searchPhoton($query);
-            if (!empty($photonResults)) {
+            if (! empty($photonResults)) {
                 $data = [
-                    'ok'      => true,
+                    'ok' => true,
                     'results' => array_slice($photonResults, 0, 5),
-                    'source'  => 'photon',
+                    'source' => 'photon',
                 ];
                 Cache::put($cacheKey, $data, 60);
+
                 return response()->json($data);
             }
         } catch (\Throwable $e) {
-            Log::info('Photon search skipped: ' . $e->getMessage());
+            Log::info('Photon search skipped: '.$e->getMessage());
         }
 
         // 2c. Jika kosong: return data kosong tanpa error teknis
         $data = [
-            'ok'      => true,
+            'ok' => true,
             'results' => [],
-            'source'  => 'none',
+            'source' => 'none',
         ];
         Cache::put($cacheKey, $data, 60);
+
         return response()->json($data);
     }
 
@@ -1269,13 +1355,13 @@ class BookingController extends Controller
             }
         }
 
-        if (!$filePath) {
+        if (! $filePath) {
             return [];
         }
 
         $json = @file_get_contents($filePath);
         $hotels = json_decode($json, true);
-        if (!is_array($hotels)) {
+        if (! is_array($hotels)) {
             return [];
         }
 
@@ -1283,6 +1369,7 @@ class BookingController extends Controller
             $str = mb_strtolower($str);
             $str = preg_replace('/[^\p{L}\p{N}\s]/u', ' ', $str);
             $str = preg_replace('/\b(yogyakarta|jogja|yogya|diy|d\.i\.y|sleman|cangkringan|pakem|indonesia)\b/u', ' ', $str);
+
             return trim(preg_replace('/\s+/', ' ', $str));
         };
 
@@ -1294,24 +1381,26 @@ class BookingController extends Controller
             return [];
         }
 
-        $queryWords = array_values(array_filter(explode(' ', $cleanQuery), fn($w) => mb_strlen($w) >= 2));
+        $queryWords = array_values(array_filter(explode(' ', $cleanQuery), fn ($w) => mb_strlen($w) >= 2));
 
         // Kata umum yang tidak dipakai untuk membedakan hotel
-        $generic = ['hotel','villa','vila','resort','homestay','penginapan','guest','house',
-                    'the','spa','and','resto','hostel','inn','lodge','cottage','kaliurang','merapi'];
+        $generic = ['hotel', 'villa', 'vila', 'resort', 'homestay', 'penginapan', 'guest', 'house',
+            'the', 'spa', 'and', 'resto', 'hostel', 'inn', 'lodge', 'cottage', 'kaliurang', 'merapi'];
         $queryDistinct = array_values(array_diff($queryWords, $generic)) ?: $queryWords;
 
         $matched = [];
 
         foreach ($hotels as $item) {
             $name = $item['nama'] ?? ($item['name'] ?? '');
-            if (empty($name)) continue;
+            if (empty($name)) {
+                continue;
+            }
 
             $aliases = $item['alias'] ?? ($item['aliases'] ?? []);
             if (is_string($aliases)) {
                 $aliases = array_map('trim', explode(',', $aliases));
             }
-            if (!is_array($aliases)) {
+            if (! is_array($aliases)) {
                 $aliases = [];
             }
 
@@ -1319,7 +1408,9 @@ class BookingController extends Controller
             $lat = isset($item['lat']) ? (float) $item['lat'] : (isset($item['latitude']) ? (float) $item['latitude'] : null);
             $lng = isset($item['lng']) ? (float) $item['lng'] : (isset($item['longitude']) ? (float) $item['longitude'] : null);
 
-            if ($lat === null || $lng === null) continue;
+            if ($lat === null || $lng === null) {
+                continue;
+            }
 
             $candidates = array_merge([$name], $aliases);
             $matchedThis = false;
@@ -1327,7 +1418,9 @@ class BookingController extends Controller
 
             foreach ($candidates as $cand) {
                 $cleanCand = $normalize($cand);
-                if (empty($cleanCand)) continue;
+                if (empty($cleanCand)) {
+                    continue;
+                }
 
                 // exact match
                 if ($cleanCand === $cleanQuery) {
@@ -1336,40 +1429,53 @@ class BookingController extends Controller
                     break;
                 }
 
-                $candWords    = array_values(array_filter(explode(' ', $cleanCand), fn($w) => mb_strlen($w) >= 2));
+                $candWords = array_values(array_filter(explode(' ', $cleanCand), fn ($w) => mb_strlen($w) >= 2));
                 $candDistinct = array_values(array_diff($candWords, $generic)) ?: $candWords;
 
                 // semua kata pembeda dari query harus ada di nama/alias
-                $all = !empty($queryDistinct);
+                $all = ! empty($queryDistinct);
                 foreach ($queryDistinct as $qw) {
                     $found = false;
                     foreach ($candDistinct as $cw) {
-                        if (str_contains($cw, $qw) || str_contains($qw, $cw)) { $found = true; break; }
+                        if (str_contains($cw, $qw) || str_contains($qw, $cw)) {
+                            $found = true;
+                            break;
+                        }
                         $len = max(mb_strlen($qw), mb_strlen($cw));
-                        if ($len >= 4 && levenshtein($qw, $cw) <= ($len >= 7 ? 2 : 1)) { $found = true; break; }
+                        if ($len >= 4 && levenshtein($qw, $cw) <= ($len >= 7 ? 2 : 1)) {
+                            $found = true;
+                            break;
+                        }
                     }
-                    if (!$found) { $all = false; break; }
+                    if (! $found) {
+                        $all = false;
+                        break;
+                    }
                 }
-                if ($all) { $matchedThis = true; $score = max($score, 85); }
+                if ($all) {
+                    $matchedThis = true;
+                    $score = max($score, 85);
+                }
             }
 
             if ($matchedThis) {
                 $matched[] = [
                     'score' => $score,
-                    'item'  => [
-                        'id'         => null,
-                        'name'       => $name,
-                        'address'    => $address,
-                        'full_label' => trim($name . ($address ? ', ' . $address : '')),
-                        'lat'        => $lat,
-                        'lng'        => $lng,
-                        'source'     => 'local_json',
+                    'item' => [
+                        'id' => null,
+                        'name' => $name,
+                        'address' => $address,
+                        'full_label' => trim($name.($address ? ', '.$address : '')),
+                        'lat' => $lat,
+                        'lng' => $lng,
+                        'source' => 'local_json',
                     ],
                 ];
             }
         }
 
-        usort($matched, fn($a, $b) => $b['score'] <=> $a['score']);
+        usort($matched, fn ($a, $b) => $b['score'] <=> $a['score']);
+
         return array_column($matched, 'item');
     }
 
@@ -1381,15 +1487,15 @@ class BookingController extends Controller
     {
         $headers = [
             'User-Agent' => 'JeepWukirsari/1.0 (info@jeepwukirsari.id)',
-            'Accept'     => 'application/json',
+            'Accept' => 'application/json',
         ];
 
         $callPhoton = function (string $text) use ($headers) {
             return Http::withHeaders($headers)->timeout(4)->get('https://photon.komoot.io/api/', [
-                'q'     => $text,
+                'q' => $text,
                 'limit' => 5,
-                'lat'   => -7.6,
-                'lon'   => 110.43,
+                'lat' => -7.6,
+                'lon' => 110.43,
             ]);
         };
 
@@ -1410,9 +1516,11 @@ class BookingController extends Controller
 
         $results = [];
         foreach ($features as $f) {
-            $props  = $f['properties'] ?? [];
+            $props = $f['properties'] ?? [];
             $coords = $f['geometry']['coordinates'] ?? null;
-            if (!$coords || count($coords) < 2) continue;
+            if (! $coords || count($coords) < 2) {
+                continue;
+            }
 
             $lng = (float) $coords[0];
             $lat = (float) $coords[1];
@@ -1425,21 +1533,23 @@ class BookingController extends Controller
                 $props['state'] ?? null,
             ]);
             $address = implode(', ', $parts);
-            if (empty($address) && !empty($props['country'])) {
+            if (empty($address) && ! empty($props['country'])) {
                 $address = $props['country'];
             }
 
             $results[] = [
-                'id'         => null,
-                'name'       => $name,
-                'address'    => $address,
-                'full_label' => trim($name . ($address ? ', ' . $address : '')),
-                'lat'        => $lat,
-                'lng'        => $lng,
-                'source'     => 'photon',
+                'id' => null,
+                'name' => $name,
+                'address' => $address,
+                'full_label' => trim($name.($address ? ', '.$address : '')),
+                'lat' => $lat,
+                'lng' => $lng,
+                'source' => 'photon',
             ];
 
-            if (count($results) >= 5) break;
+            if (count($results) >= 5) {
+                break;
+            }
         }
 
         return $results;
@@ -1467,23 +1577,23 @@ class BookingController extends Controller
         }
 
         $key = $this->apiKey();
-        if (!$key) {
+        if (! $key) {
             return response()->json(['ok' => false, 'message' => 'Layanan Google Places belum aktif'], 503);
         }
 
         $cleanId = str_replace('places/', '', $placeId);
-        $cacheKey = 'places_detail_' . md5($cleanId);
+        $cacheKey = 'places_detail_'.md5($cleanId);
 
         $data = Cache::remember($cacheKey, 3600, function () use ($cleanId, $sessionToken, $key) {
             try {
                 $url = "https://places.googleapis.com/v1/places/{$cleanId}";
                 $params = [];
-                if (!empty($sessionToken)) {
+                if (! empty($sessionToken)) {
                     $params['sessionToken'] = $sessionToken;
                 }
 
                 $res = Http::withHeaders([
-                    'X-Goog-Api-Key'   => $key,
+                    'X-Goog-Api-Key' => $key,
                     'X-Goog-FieldMask' => 'id,displayName,formattedAddress,location',
                 ])->timeout(5)->get($url, $params);
 
@@ -1496,19 +1606,19 @@ class BookingController extends Controller
 
                     if ($lat !== null && $lng !== null) {
                         return [
-                            'ok'      => true,
-                            'lat'     => (float) $lat,
-                            'lng'     => (float) $lng,
-                            'name'    => $name,
+                            'ok' => true,
+                            'lat' => (float) $lat,
+                            'lng' => (float) $lng,
+                            'name' => $name,
                             'address' => $address,
-                            'source'  => 'google',
+                            'source' => 'google',
                         ];
                     }
                 } else {
-                    Log::info('Google Place Details error: ' . $res->status() . ' ' . $res->body());
+                    Log::info('Google Place Details error: '.$res->status().' '.$res->body());
                 }
             } catch (\Throwable $e) {
-                Log::warning('Google Place Details exception: ' . $e->getMessage());
+                Log::warning('Google Place Details exception: '.$e->getMessage());
             }
 
             return ['ok' => false, 'message' => 'Detail lokasi tidak ditemukan'];
@@ -1518,9 +1628,9 @@ class BookingController extends Controller
     }
 
     /**
- * Reverse geocoding (lat, lng -> nama hotel / alamat)
- * Prioritas: Google Places Nearby (hotel terdekat) -> Photon/Nominatim
- */
+     * Reverse geocoding (lat, lng -> nama hotel / alamat)
+     * Prioritas: Google Places Nearby (hotel terdekat) -> Photon/Nominatim
+     */
     /**
      * Reverse geocoding (lat, lng -> nama hotel / alamat)
      * Prioritas: Google Places Nearby (hotel terdekat) -> Photon/Nominatim
@@ -1531,11 +1641,11 @@ class BookingController extends Controller
         $lng = (float) $request->query('lng');
         $acc = (float) $request->query('accuracy', 0);
 
-        if (!$lat || !$lng || $lat < -11.5 || $lat > 6.5 || $lng < 94 || $lng > 141.5) {
+        if (! $lat || ! $lng || $lat < -11.5 || $lat > 6.5 || $lng < 94 || $lng > 141.5) {
             return response()->json(['ok' => false, 'name' => null, 'address' => null, 'places' => []], 422);
         }
 
-        $cacheKey = 'geo_rev_v4_' . round($lat, 4) . '_' . round($lng, 4) . '_' . (int) min($acc, 300);
+        $cacheKey = 'geo_rev_v4_'.round($lat, 4).'_'.round($lng, 4).'_'.(int) min($acc, 300);
         if ($cached = Cache::get($cacheKey)) {
             return response()->json($cached);
         }
@@ -1557,19 +1667,20 @@ class BookingController extends Controller
         $rev = $this->lookupReverseName($lat, $lng);
 
         $data = [
-            'ok'            => true,
-            'lat'           => $lat,          // koordinat ASLI user, jangan ditimpa
-            'lng'           => $lng,
-            'accuracy'      => $acc,
-            'confident'     => $confident,
-            'name'          => $confident ? $best['name'] : null,
-            'address'       => $confident ? $best['address'] : ($rev['address'] ?? null),
-            'places'        => array_slice($places, 0, 5), // saran untuk dipilih user
-            'source'        => $confident ? 'google' : ($rev['source'] ?? 'none'),
-            'attribution'   => '© OpenStreetMap contributors',
+            'ok' => true,
+            'lat' => $lat,          // koordinat ASLI user, jangan ditimpa
+            'lng' => $lng,
+            'accuracy' => $acc,
+            'confident' => $confident,
+            'name' => $confident ? $best['name'] : null,
+            'address' => $confident ? $best['address'] : ($rev['address'] ?? null),
+            'places' => array_slice($places, 0, 5), // saran untuk dipilih user
+            'source' => $confident ? 'google' : ($rev['source'] ?? 'none'),
+            'attribution' => '© OpenStreetMap contributors',
         ];
 
         Cache::put($cacheKey, $data, now()->addHours(6));
+
         return response()->json($data);
     }
 
@@ -1579,17 +1690,19 @@ class BookingController extends Controller
     private function nearbyPlaces(float $lat, float $lng, float $radius = 100.0): array
     {
         $key = $this->apiKey();
-        if (!$key) return [];
+        if (! $key) {
+            return [];
+        }
 
         try {
             $res = Http::timeout(6)->withHeaders([
-                'X-Goog-Api-Key'   => $key,
+                'X-Goog-Api-Key' => $key,
                 'X-Goog-FieldMask' => 'places.id,places.displayName,places.formattedAddress,places.location',
             ])->post('https://places.googleapis.com/v1/places:searchNearby', [
-                'includedTypes'       => ['lodging'],
-                'maxResultCount'      => 10,
-                'rankPreference'      => 'DISTANCE',
-                'languageCode'        => 'id',
+                'includedTypes' => ['lodging'],
+                'maxResultCount' => 10,
+                'rankPreference' => 'DISTANCE',
+                'languageCode' => 'id',
                 'locationRestriction' => ['circle' => [
                     'center' => ['latitude' => $lat, 'longitude' => $lng],
                     'radius' => $radius,
@@ -1597,7 +1710,7 @@ class BookingController extends Controller
             ]);
             $found = $res->ok() ? ($res->json('places') ?? []) : [];
         } catch (\Throwable $e) {
-            Log::info('Nearby error: ' . $e->getMessage());
+            Log::info('Nearby error: '.$e->getMessage());
             $found = [];
         }
 
@@ -1606,11 +1719,15 @@ class BookingController extends Controller
             $name = $p['displayName']['text'] ?? null;
             $plat = $p['location']['latitude'] ?? null;
             $plng = $p['location']['longitude'] ?? null;
-            if (!$name || $plat === null || $plng === null) continue;
+            if (! $name || $plat === null || $plng === null) {
+                continue;
+            }
             $places[] = ['name' => $name, 'address' => $p['formattedAddress'] ?? '', 'lat' => (float) $plat, 'lng' => (float) $plng];
         }
+
         return $places;
     }
+
     /**
      * Helper: Ekstrak nama tempat dari URL Google Maps (e.g. /place/Mas+Dedi+Servis+HP)
      */
@@ -1619,16 +1736,17 @@ class BookingController extends Controller
         $decoded = urldecode($url);
         if (preg_match('#/place/([^/@?]+)#', $decoded, $m)) {
             $name = trim(str_replace('+', ' ', $m[1]));
-            if (!empty($name) && !preg_match('#^-?\d+\.\d+#', $name)) {
+            if (! empty($name) && ! preg_match('#^-?\d+\.\d+#', $name)) {
                 return $name;
             }
         }
         if (preg_match('#[?&]q=([^&@]+)#', $decoded, $m)) {
             $name = trim(str_replace('+', ' ', $m[1]));
-            if (!empty($name) && !preg_match('#^-?\d+\.\d+#', $name)) {
+            if (! empty($name) && ! preg_match('#^-?\d+\.\d+#', $name)) {
                 return $name;
             }
         }
+
         return null;
     }
 
@@ -1667,7 +1785,8 @@ class BookingController extends Controller
      */
     private function lookupReverseName(float $lat, float $lng): array
     {
-        $cacheKey = 'rev_lookup_' . round($lat, 4) . '_' . round($lng, 4);
+        $cacheKey = 'rev_lookup_'.round($lat, 4).'_'.round($lng, 4);
+
         return Cache::remember($cacheKey, now()->addHour(), function () use ($lat, $lng) {
             $lodging = ['hotel', 'guest_house', 'hostel', 'motel', 'apartment', 'chalet', 'resort', 'villa', 'homestay'];
             $headers = ['User-Agent' => 'JeepWukirsari/1.0 (info@jeepwukirsari.id)', 'Accept' => 'application/json'];
@@ -1675,7 +1794,7 @@ class BookingController extends Controller
             // 1. Photon Reverse
             try {
                 $res = Http::withHeaders($headers)->timeout(3)->get('https://photon.komoot.io/reverse', ['lat' => $lat, 'lon' => $lng]);
-                if ($res->ok() && !empty($res->json('features'))) {
+                if ($res->ok() && ! empty($res->json('features'))) {
                     $props = $res->json('features.0.properties') ?? [];
                     $isLodging = ($props['osm_key'] ?? '') === 'tourism' && in_array($props['osm_value'] ?? '', $lodging, true);
                     $area = implode(', ', array_filter([
@@ -1684,14 +1803,15 @@ class BookingController extends Controller
                         $props['city'] ?? ($props['county'] ?? null),
                     ]));
 
-                    if ($isLodging && !empty($props['name'])) {
-                        return ['name' => $props['name'], 'address' => trim($props['name'] . ($area ? ', ' . $area : '')), 'source' => 'photon'];
+                    if ($isLodging && ! empty($props['name'])) {
+                        return ['name' => $props['name'], 'address' => trim($props['name'].($area ? ', '.$area : '')), 'source' => 'photon'];
                     }
                     if ($area !== '') {
                         return ['name' => $props['name'] ?? null, 'address' => $area, 'source' => 'photon'];
                     }
                 }
-            } catch (\Throwable $e) {}
+            } catch (\Throwable $e) {
+            }
 
             // 2. Fallback Nominatim Reverse
             try {
@@ -1708,50 +1828,56 @@ class BookingController extends Controller
                         $addr['county'] ?? ($addr['city'] ?? null),
                     ]));
 
-                    if ($isLodging && !empty($d['name'])) {
-                        return ['name' => $d['name'], 'address' => trim($d['name'] . ($area ? ', ' . $area : '')), 'source' => 'nominatim'];
+                    if ($isLodging && ! empty($d['name'])) {
+                        return ['name' => $d['name'], 'address' => trim($d['name'].($area ? ', '.$area : '')), 'source' => 'nominatim'];
                     }
                     if ($area !== '') {
                         return ['name' => $d['name'] ?? null, 'address' => $area, 'source' => 'nominatim'];
                     }
                 }
-            } catch (\Throwable $e) {}
+            } catch (\Throwable $e) {
+            }
 
             return ['name' => null, 'address' => null, 'source' => 'none'];
         });
     }
 
     public function nearbyLodging(Request $request)
-{
-    $lat = (float) $request->query('lat');
-    $lng = (float) $request->query('lng');
-    if (!$lat || !$lng) return response()->json(['places' => []]);
-
-    $cacheKey = 'nearby_lodging_osm_' . round($lat, 2) . '_' . round($lng, 2);
-    if ($cached = Cache::get($cacheKey)) {
-        return response()->json(['places' => $cached]);
-    }
-
-    $places = [];
-    try {
-        $q = '[out:json][timeout:10];nwr(around:3000,' . $lat . ',' . $lng . ')'
-           . '[tourism~"hotel|guest_house|hostel|motel|apartment|chalet"][name];out center 40;';
-        $res = Http::timeout(12)->asForm()->post('https://overpass-api.de/api/interpreter', ['data' => $q]);
-
-        foreach (($res->json('elements') ?? []) as $e) {
-            $plat = $e['lat'] ?? ($e['center']['lat'] ?? null);
-            $plng = $e['lon'] ?? ($e['center']['lon'] ?? null);
-            $name = $e['tags']['name'] ?? null;
-            if (!$name || $plat === null || $plng === null) continue;
-            $places[] = ['name' => $name, 'address' => '', 'lat' => (float) $plat, 'lng' => (float) $plng];
+    {
+        $lat = (float) $request->query('lat');
+        $lng = (float) $request->query('lng');
+        if (! $lat || ! $lng) {
+            return response()->json(['places' => []]);
         }
-    } catch (\Throwable $e) {
-        Log::info('Overpass lodging error: ' . $e->getMessage());
+
+        $cacheKey = 'nearby_lodging_osm_'.round($lat, 2).'_'.round($lng, 2);
+        if ($cached = Cache::get($cacheKey)) {
+            return response()->json(['places' => $cached]);
+        }
+
+        $places = [];
+        try {
+            $q = '[out:json][timeout:10];nwr(around:3000,'.$lat.','.$lng.')'
+               .'[tourism~"hotel|guest_house|hostel|motel|apartment|chalet"][name];out center 40;';
+            $res = Http::timeout(12)->asForm()->post('https://overpass-api.de/api/interpreter', ['data' => $q]);
+
+            foreach (($res->json('elements') ?? []) as $e) {
+                $plat = $e['lat'] ?? ($e['center']['lat'] ?? null);
+                $plng = $e['lon'] ?? ($e['center']['lon'] ?? null);
+                $name = $e['tags']['name'] ?? null;
+                if (! $name || $plat === null || $plng === null) {
+                    continue;
+                }
+                $places[] = ['name' => $name, 'address' => '', 'lat' => (float) $plat, 'lng' => (float) $plng];
+            }
+        } catch (\Throwable $e) {
+            Log::info('Overpass lodging error: '.$e->getMessage());
+        }
+
+        if ($places) {
+            Cache::put($cacheKey, $places, now()->addHours(12));
+        }
+
+        return response()->json(['places' => $places]);
     }
-
-    if ($places) Cache::put($cacheKey, $places, now()->addHours(12));
-
-    return response()->json(['places' => $places]);
-}
-    
 }

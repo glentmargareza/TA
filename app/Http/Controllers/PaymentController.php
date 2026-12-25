@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Booking;
 use App\Models\Payment;
+use App\Services\BasecampService;
 use App\Services\MidtransCoreApiService;
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
@@ -46,10 +48,10 @@ class PaymentController extends Controller
         // 2. Proteksi Concurrency & Double Request (Atomic Lock)
         $lock = Cache::lock("charge_lock_{$booking->id}", 10);
 
-        if (!$lock->get()) {
+        if (! $lock->get()) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Transaksi sedang diproses. Mohon tunggu beberapa detik sebelum mencoba kembali.'
+                'message' => 'Transaksi sedang diproses. Mohon tunggu beberapa detik sebelum mencoba kembali.',
             ], 429);
         }
 
@@ -66,13 +68,15 @@ class PaymentController extends Controller
                 'data' => $paymentData,
             ], 201);
         } catch (ValidationException $e) {
-            Log::error("PaymentController Charge Validation Error [Booking {$code}]: " . $e->getMessage(), ['errors' => $e->errors()]);
+            Log::error("PaymentController Charge Validation Error [Booking {$code}]: ".$e->getMessage(), ['errors' => $e->errors()]);
+
             return response()->json([
                 'status' => 'validation_error',
                 'message' => $this->friendlyChargeErrorMessage(),
             ], 422);
         } catch (\Exception $e) {
-            Log::error("PaymentController Charge Exception [Booking {$code}]: " . $e->getMessage(), ['exception' => $e]);
+            Log::error("PaymentController Charge Exception [Booking {$code}]: ".$e->getMessage(), ['exception' => $e]);
+
             return response()->json([
                 'status' => 'error',
                 'message' => $this->friendlyChargeErrorMessage(),
@@ -87,7 +91,7 @@ class PaymentController extends Controller
      */
     private function friendlyChargeErrorMessage(): string
     {
-        $phone = trim((string) (\App\Services\BasecampService::getSettings()['cs_phone'] ?? ''));
+        $phone = trim((string) (BasecampService::getSettings()['cs_phone'] ?? ''));
 
         return $phone !== ''
             ? "Pembayaran belum bisa diproses. Silakan coba lagi, pilih metode lain, atau hubungi basecamp di {$phone}."
@@ -103,10 +107,19 @@ class PaymentController extends Controller
 
         abort_unless($booking->allowsAccess($request->user(), $request), 403, 'Anda tidak memiliki akses ke pesanan ini.');
 
-        // Auto-expire jika booking PENDING telah melewati batas waktu lock
+        // Auto-expire secara atomik jika booking PENDING telah melewati batas waktu lock
         if ($booking->booking_status === 'PENDING' && $booking->lock_expires_at && $booking->lock_expires_at->isPast()) {
-            $booking->update(['booking_status' => 'CANCELLED']);
-            $booking->payments()->where('payment_status', 'PENDING')->update(['payment_status' => 'EXPIRED']);
+            DB::transaction(function () use ($booking) {
+                $locked = Booking::where('id', $booking->id)->lockForUpdate()->first();
+                if ($locked && $locked->booking_status === 'PENDING' && $locked->lock_expires_at && $locked->lock_expires_at->isPast()) {
+                    $hasSettled = $locked->payments()->where('payment_status', 'SETTLED')->lockForUpdate()->exists();
+                    if (! $hasSettled) {
+                        $locked->update(['booking_status' => 'CANCELLED']);
+                        $locked->payments()->where('payment_status', 'PENDING')->update(['payment_status' => 'EXPIRED']);
+                    }
+                }
+            });
+            $booking->refresh();
         }
 
         // Auto-sync dengan Midtrans jika booking masih PENDING dan memiliki transaksi online aktif
@@ -117,14 +130,14 @@ class PaymentController extends Controller
                 ->latest()
                 ->first();
 
-            if ($activePayment && !empty($activePayment->order_id) && Cache::add("status_sync:{$activePayment->order_id}", true, 10)) {
+            if ($activePayment && ! empty($activePayment->order_id) && Cache::add("status_sync:{$activePayment->order_id}", true, 10)) {
                 try {
                     $syncResult = PaymentWebhookController::syncOrder($activePayment->order_id);
                     if ($syncResult['success'] && in_array($syncResult['status'] ?? '', ['settled', 'already_settled'])) {
                         $booking->refresh();
                     }
                 } catch (\Exception $e) {
-                    Log::warning("Status polling auto-sync error for {$activePayment->order_id}: " . $e->getMessage());
+                    Log::warning("Status polling auto-sync error for {$activePayment->order_id}: ".$e->getMessage());
                 }
             }
         }
@@ -142,8 +155,8 @@ class PaymentController extends Controller
             'is_paid' => in_array($booking->booking_status, ['FULL_PAID', 'DP_PAID']),
             'is_waiting_confirmation' => $booking->booking_status === 'WAITING_CONFIRMATION',
             'is_cancelled' => in_array($booking->booking_status, ['CANCELLED']),
-            'redirect_url' => in_array($booking->booking_status, ['FULL_PAID', 'DP_PAID']) 
-                ? route('booking.success', $booking->booking_code) 
+            'redirect_url' => in_array($booking->booking_status, ['FULL_PAID', 'DP_PAID'])
+                ? route('booking.success', $booking->booking_code)
                 : null,
             'latest_payment' => $latestPayment ? [
                 'order_id' => $latestPayment->order_id ?? $latestPayment->transaction_ref,
@@ -170,7 +183,7 @@ class PaymentController extends Controller
             ->latest()
             ->first();
 
-        if (!$activePayment) {
+        if (! $activePayment) {
             return response()->json([
                 'status' => 'none',
                 'data' => null,
@@ -189,7 +202,7 @@ class PaymentController extends Controller
     public function finish(Request $request)
     {
         $orderId = $request->query('order_id');
-        if (!$orderId) {
+        if (! $orderId) {
             return redirect()->route('booking.create');
         }
 
@@ -197,19 +210,19 @@ class PaymentController extends Controller
         try {
             PaymentWebhookController::syncOrder($orderId);
         } catch (\Exception $e) {
-            Log::warning("Finish redirect sync error for {$orderId}: " . $e->getMessage());
+            Log::warning("Finish redirect sync error for {$orderId}: ".$e->getMessage());
         }
 
         // Ekstrak kode booking
         $codeCandidate = explode('-TRX-', $orderId)[0];
         $booking = Booking::where('booking_code', $codeCandidate)->orWhere('booking_code', $orderId)->first();
 
-        if (!$booking) {
+        if (! $booking) {
             return redirect()->route('booking.create')->with('info', 'Transaksi Anda telah diproses.');
         }
 
         $allowed = (array) $request->session()->get('allowed_booking_codes', []);
-        if (!in_array($booking->booking_code, $allowed, true)) {
+        if (! in_array($booking->booking_code, $allowed, true)) {
             $allowed[] = $booking->booking_code;
         }
         $request->session()->put('allowed_booking_codes', $allowed);

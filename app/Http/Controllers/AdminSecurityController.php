@@ -19,8 +19,7 @@ class AdminSecurityController extends Controller
 {
     public function __construct(
         private readonly SecurityMaintenanceService $securityService
-    ) {
-    }
+    ) {}
 
     /**
      * Memastikan hanya Admin berwenang yang dapat mengakses fitur Manajemen Keamanan.
@@ -30,7 +29,7 @@ class AdminSecurityController extends Controller
         /** @var User|null $user */
         $user = Auth::user();
 
-        if (!$user || !$user->isAdmin()) {
+        if (! $user || ! $user->isAdmin()) {
             return redirect()->route('login')
                 ->with('info', 'Silakan masuk dengan akun Admin Paguyuban untuk membuka portal ini.');
         }
@@ -96,19 +95,19 @@ class AdminSecurityController extends Controller
                 'Backup Database Berhasil',
                 "Membuat backup database ({$result['filename']}, ukuran {$result['size_human']}) ke penyimpanan privat.",
                 'admin',
-                route('admin.security') . '#backup',
+                route('admin.security').'#backup',
                 ['filename' => $result['filename'], 'size_bytes' => $result['size_bytes']],
                 false
             );
 
-            return redirect()->to(route('admin.security') . '#backup')
+            return redirect()->to(route('admin.security').'#backup')
                 ->with('success', "Backup database berhasil dibuat: {$result['filename']} ({$result['size_human']}).");
         } catch (\Throwable $e) {
             Log::error('Backup database gagal dibuat.', [
                 'error' => $e->getMessage(),
             ]);
 
-            return redirect()->to(route('admin.security') . '#backup')
+            return redirect()->to(route('admin.security').'#backup')
                 ->with('error', $this->securityService->resolveFriendlyBackupError($e));
         }
     }
@@ -132,7 +131,7 @@ class AdminSecurityController extends Controller
                 'error' => $e->getMessage(),
             ]);
 
-            return redirect()->to(route('admin.security') . '#backup')
+            return redirect()->to(route('admin.security').'#backup')
                 ->with('error', 'File backup tidak ditemukan.');
         }
 
@@ -140,7 +139,7 @@ class AdminSecurityController extends Controller
             'Unduh File Backup Database',
             "Mengunduh salinan backup database ({$filename}).",
             'admin',
-            route('admin.security') . '#backup',
+            route('admin.security').'#backup',
             ['filename' => $filename],
             false
         );
@@ -169,15 +168,15 @@ class AdminSecurityController extends Controller
                 'error' => $e->getMessage(),
             ]);
 
-            return redirect()->to(route('admin.security') . '#backup')
+            return redirect()->to(route('admin.security').'#backup')
                 ->with('error', 'File backup tidak ditemukan.');
         }
 
         /** @var User|null $admin */
         $admin = Auth::user();
         $password = (string) $request->input('password', '');
-        if ($password === '' || !$admin || !Hash::check($password, (string) $admin->password)) {
-            return redirect()->to(route('admin.security') . '#backup')
+        if ($password === '' || ! $admin || ! Hash::check($password, (string) $admin->password)) {
+            return redirect()->to(route('admin.security').'#backup')
                 ->with('error', 'Kata sandi admin tidak valid. Penghapusan file backup dibatalkan.');
         }
 
@@ -188,12 +187,12 @@ class AdminSecurityController extends Controller
                 'Hapus File Backup Database',
                 "Menghapus arsip backup database ({$filename}) dari penyimpanan privat.",
                 'admin',
-                route('admin.security') . '#backup',
+                route('admin.security').'#backup',
                 ['filename' => $filename],
                 false
             );
 
-            return redirect()->to(route('admin.security') . '#backup')
+            return redirect()->to(route('admin.security').'#backup')
                 ->with('success', "File backup {$filename} berhasil dihapus.");
         } catch (InvalidArgumentException $e) {
             abort(404, 'File backup tidak valid.');
@@ -203,7 +202,7 @@ class AdminSecurityController extends Controller
                 'error' => $e->getMessage(),
             ]);
 
-            return redirect()->to(route('admin.security') . '#backup')
+            return redirect()->to(route('admin.security').'#backup')
                 ->with('error', 'File backup gagal dihapus. Silakan coba lagi.');
         }
     }
@@ -221,14 +220,14 @@ class AdminSecurityController extends Controller
         $admin = Auth::user();
         $password = (string) $request->input('password', '');
 
-        if ($password === '' || !$admin || !Hash::check($password, (string) $admin->password)) {
-            return redirect()->to(route('admin.security') . '#backup')
+        if ($password === '' || ! $admin || ! Hash::check($password, (string) $admin->password)) {
+            return redirect()->to(route('admin.security').'#backup')
                 ->with('error', 'Kata sandi admin tidak valid. Unggahan file backup dibatalkan.');
         }
 
         $file = $request->file('backup_file');
-        if (!$file) {
-            return redirect()->to(route('admin.security') . '#backup')
+        if (! $file) {
+            return redirect()->to(route('admin.security').'#backup')
                 ->with('error', "File backup (.sql) tidak ditemukan atau melebihi batas ukuran maksimum ({$this->securityService->getMaxUploadSizeHuman()}).");
         }
 
@@ -239,22 +238,22 @@ class AdminSecurityController extends Controller
                 'Unggah File Backup Database',
                 "Mengunggah arsip backup database ({$result['filename']}, ukuran {$result['size_human']}) ke penyimpanan privat.",
                 'admin',
-                route('admin.security') . '#backup',
+                route('admin.security').'#backup',
                 ['filename' => $result['filename'], 'size_bytes' => $result['size_bytes']],
                 false
             );
 
-            return redirect()->to(route('admin.security') . '#backup')
+            return redirect()->to(route('admin.security').'#backup')
                 ->with('success', "File backup berhasil diunggah dan tersimpan sebagai {$result['filename']} ({$result['size_human']}).");
         } catch (InvalidArgumentException $e) {
-            return redirect()->to(route('admin.security') . '#backup')
+            return redirect()->to(route('admin.security').'#backup')
                 ->with('error', $e->getMessage());
         } catch (\Throwable $e) {
             Log::error('Unggah file backup gagal diproses.', [
                 'error' => $e->getMessage(),
             ]);
 
-            return redirect()->to(route('admin.security') . '#backup')
+            return redirect()->to(route('admin.security').'#backup')
                 ->with('error', 'File backup gagal diunggah. Silakan periksa format file dan coba lagi.');
         }
     }
@@ -278,20 +277,20 @@ class AdminSecurityController extends Controller
                 'error' => $e->getMessage(),
             ]);
 
-            return redirect()->to(route('admin.security') . '#backup')
+            return redirect()->to(route('admin.security').'#backup')
                 ->with('error', 'File backup tidak ditemukan.');
         }
 
         if (trim((string) $request->input('confirmation', '')) !== 'RESTORE') {
-            return redirect()->to(route('admin.security') . '#backup')
+            return redirect()->to(route('admin.security').'#backup')
                 ->with('error', 'Konfirmasi restore tidak valid. Ketik kata RESTORE untuk melanjutkan.');
         }
 
         /** @var User|null $adminBeforeRestore */
         $adminBeforeRestore = Auth::user();
         $password = (string) $request->input('password', '');
-        if ($password === '' || !$adminBeforeRestore || !Hash::check($password, (string) $adminBeforeRestore->password)) {
-            return redirect()->to(route('admin.security') . '#backup')
+        if ($password === '' || ! $adminBeforeRestore || ! Hash::check($password, (string) $adminBeforeRestore->password)) {
+            return redirect()->to(route('admin.security').'#backup')
                 ->with('error', 'Kata sandi admin tidak valid. Restore database dibatalkan.');
         }
         $adminName = $adminBeforeRestore?->name ?? 'Admin Loket';
@@ -308,7 +307,7 @@ class AdminSecurityController extends Controller
                 'title' => ActivityLog::cleanTitle('Restore Database Berhasil'),
                 'message' => "{$adminName}: Memulihkan database dari file backup ({$filename}) dengan backup pengaman ({$safetyFilename}).",
                 'icon_type' => 'admin',
-                'link' => route('admin.security') . '#backup',
+                'link' => route('admin.security').'#backup',
                 'is_read' => false,
                 'metadata' => [
                     'filename' => $filename,
@@ -317,7 +316,7 @@ class AdminSecurityController extends Controller
             ];
 
             $logged = ActivityLog::create($logPayload);
-            if (!ActivityLog::whereKey($logged->id)->exists()) {
+            if (! ActivityLog::whereKey($logged->id)->exists()) {
                 ActivityLog::create($logPayload);
             }
 
@@ -335,7 +334,7 @@ class AdminSecurityController extends Controller
                 'error' => $e->getMessage(),
             ]);
 
-            return redirect()->to(route('admin.security') . '#backup')
+            return redirect()->to(route('admin.security').'#backup')
                 ->with('error', 'Restore database belum berhasil dijalankan. Data sebelumnya tetap aman. Silakan coba lagi.');
         }
     }
@@ -359,24 +358,24 @@ class AdminSecurityController extends Controller
                     ? "Menjalankan Composer & NPM audit: ditemukan {$total} kerentanan."
                     : 'Menjalankan Composer & NPM audit dengan kendala pembacaan tool.',
                 'admin',
-                route('admin.security') . '#audit',
+                route('admin.security').'#audit',
                 ['total' => $total, 'has_error' => $report['has_error']]
             );
 
-            if ($report['has_error'] && !$report['any_success']) {
-                return redirect()->to(route('admin.security') . '#audit')
+            if ($report['has_error'] && ! $report['any_success']) {
+                return redirect()->to(route('admin.security').'#audit')
                     ->with('error', 'Audit dependensi gagal dijalankan pada Composer dan NPM. Periksa rincian error di bawah.');
             }
 
             if ($report['has_error']) {
-                return redirect()->to(route('admin.security') . '#audit')
+                return redirect()->to(route('admin.security').'#audit')
                     ->with('error', 'Audit selesai sebagian, namun terdapat error pada salah satu tool audit. Periksa rincian di tab Audit Dependensi.');
             }
 
-            return redirect()->to(route('admin.security') . '#audit')
+            return redirect()->to(route('admin.security').'#audit')
                 ->with('success', "Audit dependensi selesai dijalankan: ditemukan {$total} kerentanan.");
         } catch (\Throwable $e) {
-            return redirect()->to(route('admin.security') . '#audit')
+            return redirect()->to(route('admin.security').'#audit')
                 ->with('error', $e->getMessage());
         }
     }
@@ -397,19 +396,19 @@ class AdminSecurityController extends Controller
                 'Pemeriksaan Security Headers',
                 "Memeriksa ulang status Security Headers (terdeteksi {$report['active_count']} dari {$report['total_checked']} header aktif).",
                 'admin',
-                route('admin.security') . '#headers',
+                route('admin.security').'#headers',
                 ['active_count' => $report['active_count'], 'total_checked' => $report['total_checked']]
             );
 
             if ($report['http_error']) {
-                return redirect()->to(route('admin.security') . '#headers')
-                    ->with('error', 'Pemeriksaan HTTP Security Headers mengalami kendala: ' . $report['http_error']);
+                return redirect()->to(route('admin.security').'#headers')
+                    ->with('error', 'Pemeriksaan HTTP Security Headers mengalami kendala: '.$report['http_error']);
             }
 
-            return redirect()->to(route('admin.security') . '#headers')
+            return redirect()->to(route('admin.security').'#headers')
                 ->with('success', "Pemeriksaan Security Headers selesai: {$report['active_count']} dari {$report['total_checked']} header aktif pada respons aplikasi.");
         } catch (\Throwable $e) {
-            return redirect()->to(route('admin.security') . '#headers')
+            return redirect()->to(route('admin.security').'#headers')
                 ->with('error', $e->getMessage());
         }
     }
