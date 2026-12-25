@@ -1742,6 +1742,52 @@ class AdminController extends Controller
         ));
     }
 
+    private function recordRemainingSettlement(
+        Booking $booking,
+        string $paymentType,
+        string $paymentMethodLabel,
+        string $orderPrefix,
+        string $transactionRef,
+        string $activityChannel,
+        ?string $adminLogTitle = null,
+        ?string $adminLogMessage = null,
+        ?string $adminLogLink = null
+    ): float {
+        $remaining = (float) $booking->remaining_amount;
+
+        Payment::create([
+            'booking_id' => $booking->id,
+            'order_id' => $orderPrefix . '-' . $booking->booking_code . '-' . time(),
+            'transaction_ref' => $transactionRef,
+            'payment_stage' => 'SETTLEMENT',
+            'base_amount' => $remaining,
+            'admin_fee' => 0.00,
+            'gross_amount' => $remaining,
+            'payment_type' => $paymentType,
+            'payment_method' => $paymentMethodLabel,
+            'payment_status' => 'SETTLED',
+            'paid_at' => now(),
+        ]);
+
+        $booking->update([
+            'booking_status' => 'FULL_PAID',
+            'paid_amount' => $booking->total_amount,
+            'remaining_amount' => 0.00,
+            'lock_expires_at' => null,
+        ]);
+
+        \App\Services\BookingAssignmentService::autoAssign($booking);
+        \App\Services\BookingEmailService::sendTicket($booking->fresh());
+
+        ActivityLog::logPaymentSuccess($booking, $remaining, $activityChannel);
+
+        if ($adminLogTitle !== null && $adminLogMessage !== null) {
+            ActivityLog::logAdmin($adminLogTitle, $adminLogMessage, 'payment', $adminLogLink);
+        }
+
+        return $remaining;
+    }
+
     public function settleDp(int $id)
     {
         return DB::transaction(function () use ($id) {
@@ -1752,37 +1798,15 @@ class AdminController extends Controller
             }
 
             $remaining = (float) $booking->remaining_amount;
-
-            Payment::create([
-                'booking_id' => $booking->id,
-                'order_id' => 'CASH-' . $booking->booking_code . '-' . time(),
-                'transaction_ref' => 'CASH-BASECAMP',
-                'payment_stage' => 'SETTLEMENT',
-                'base_amount' => $remaining,
-                'admin_fee' => 0.00,
-                'gross_amount' => $remaining,
-                'payment_type' => 'CASH_BASECAMP',
-                'payment_status' => 'SETTLED',
-                'paid_at' => now(),
-            ]);
-
-            $booking->update([
-                'booking_status' => 'FULL_PAID',
-                'paid_amount' => $booking->total_amount,
-                'remaining_amount' => 0.00,
-                'lock_expires_at' => null,
-            ]);
-
-            // Otomatis alokasikan Driver dan Armada Jeep saat pelunasan di loket
-            \App\Services\BookingAssignmentService::autoAssign($booking);
-            \App\Services\BookingEmailService::sendTicket($booking->fresh());
-
-            // Notifikasi & Riwayat Aktivitas: Pembayaran Berhasil & Aksi Admin
-            ActivityLog::logPaymentSuccess($booking, $remaining, 'Loket Kasir Basecamp');
-            ActivityLog::logAdmin(
+            $this->recordRemainingSettlement(
+                $booking,
+                'CASH_BASECAMP',
+                'Tunai di Loket',
+                'CASH',
+                'CASH-BASECAMP',
+                'Loket Kasir Basecamp',
                 'Pelunasan Sisa Tagihan di Loket',
                 "Menerima pelunasan sisa tagihan Rp " . number_format($remaining, 0, ',', '.') . " untuk booking #{$booking->booking_code} ({$booking->customer_name}).",
-                'payment',
                 route('admin.dashboard', ['search' => $booking->booking_code])
             );
 
@@ -3129,35 +3153,15 @@ class AdminController extends Controller
                 $methodCode = $request->input('payment_method') === 'TRANSFER' ? 'TRANSFER_BASECAMP' : 'CASH_BASECAMP';
                 $methodLabel = $request->input('payment_method') === 'TRANSFER' ? 'Transfer Bank Langsung' : 'Tunai di Loket';
 
-                $payment = Payment::create([
-                    'booking_id' => $booking->id,
-                    'order_id' => 'SETTLE-' . $booking->booking_code . '-' . time(),
-                    'transaction_ref' => 'LOKET-' . strtoupper(Str::random(6)),
-                    'payment_stage' => 'SETTLEMENT',
-                    'base_amount' => $remaining,
-                    'admin_fee' => 0.00,
-                    'gross_amount' => $remaining,
-                    'payment_type' => $methodCode,
-                    'payment_method' => $methodLabel,
-                    'payment_status' => 'SETTLED',
-                    'paid_at' => now(),
-                ]);
-
-                $booking->update([
-                    'booking_status' => 'FULL_PAID',
-                    'paid_amount' => $booking->total_amount,
-                    'remaining_amount' => 0.00,
-                    'lock_expires_at' => null,
-                ]);
-
-                \App\Services\BookingAssignmentService::autoAssign($booking);
-                \App\Services\BookingEmailService::sendTicket($booking->fresh());
-
-                ActivityLog::logPaymentSuccess($booking, $remaining, "Pelunasan ({$methodLabel})");
-                ActivityLog::logAdmin(
+                $this->recordRemainingSettlement(
+                    $booking,
+                    $methodCode,
+                    $methodLabel,
+                    'SETTLE',
+                    'LOKET-' . strtoupper(Str::random(6)),
+                    "Pelunasan ({$methodLabel})",
                     'Pelunasan QR E-Tiket Berhasil',
                     "Admin {$adminName} menerima pelunasan sisa tagihan Rp " . number_format($remaining, 0, ',', '.') . " ({$methodLabel}) untuk booking #{$booking->booking_code} ({$booking->customer_name}).",
-                    'payment',
                     route('admin.scanner')
                 );
 
@@ -3238,30 +3242,14 @@ class AdminController extends Controller
                     ->with('info', "Booking #{$booking->booking_code} tidak memiliki sisa tagihan DP untuk dilunasi.");
             }
 
-            $remaining = (float) $booking->remaining_amount;
-            Payment::create([
-                'booking_id' => $booking->id,
-                'order_id' => 'CASH-' . $booking->booking_code . '-' . time(),
-                'transaction_ref' => 'CASH-BASECAMP',
-                'payment_stage' => 'SETTLEMENT',
-                'base_amount' => $remaining,
-                'admin_fee' => 0.00,
-                'gross_amount' => $remaining,
-                'payment_type' => 'CASH_BASECAMP',
-                'payment_status' => 'SETTLED',
-                'paid_at' => now(),
-            ]);
-
-            $booking->update([
-                'booking_status' => 'FULL_PAID',
-                'paid_amount' => $booking->total_amount,
-                'remaining_amount' => 0.00,
-                'lock_expires_at' => null,
-            ]);
-
-            \App\Services\BookingAssignmentService::autoAssign($booking);
-            \App\Services\BookingEmailService::sendTicket($booking->fresh());
-            ActivityLog::logPaymentSuccess($booking, $remaining, 'Loket Kasir Basecamp (QR Scan)');
+            $this->recordRemainingSettlement(
+                $booking,
+                'CASH_BASECAMP',
+                'Tunai di Loket',
+                'CASH',
+                'CASH-BASECAMP',
+                'Loket Kasir Basecamp (QR Scan)'
+            );
 
             return redirect()->route('admin.scan', $booking->booking_code)
                 ->with('success', "Pelunasan untuk booking #{$booking->booking_code} berhasil dikonfirmasi!");
