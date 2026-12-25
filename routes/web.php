@@ -21,7 +21,7 @@ Route::get('/kebijakan-privasi', [HomeController::class, 'privacy'])->name('priv
 
 // 2. Alur Pemesanan (Booking)
 Route::get('/booking', [BookingController::class, 'create'])->name('booking.create');
-Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
+Route::post('/booking', [BookingController::class, 'store'])->middleware('throttle:15,1')->name('booking.store');
 Route::get('/booking/slot-availability', [BookingController::class, 'checkSlotAvailability'])->name('booking.slot_availability');
 Route::get('/booking/resolve-link', [BookingController::class, 'resolvePlace'])->name('booking.resolve');
 Route::match(['get', 'post'], '/api/resolve-place', [BookingController::class, 'resolvePlace'])->middleware('throttle:60,1')->name('places.resolve_place');
@@ -40,7 +40,7 @@ Route::get('/booking/finish', [PaymentController::class, 'finish'])->name('booki
 Route::get('/booking/{code}/success', [BookingController::class, 'success'])->middleware('throttle:30,1')->name('booking.success');
 Route::get('/lokasi-jemput', [BookingController::class, 'placesSearch'])->middleware('throttle:60,1')->name('booking.location');
 Route::get('/lokasi-jemput/reverse', [BookingController::class, 'reverseLocation'])->middleware('throttle:60,1')->name('booking.reverse');
-Route::get('/lokasi-jemput/nearby', [BookingController::class, 'nearbyLodging'])->name('booking.nearby');
+Route::get('/lokasi-jemput/nearby', [BookingController::class, 'nearbyLodging'])->middleware('throttle:30,1')->name('booking.nearby');
 
 // 3. Pelacakan Tiket Mandiri (Wajib Login untuk /cek-tiket)
 Route::get('/cek-tiket', [TicketController::class, 'check'])->middleware(['auth', 'throttle:30,1'])->name('ticket.check');
@@ -156,6 +156,6 @@ Route::post('/profile/claim-booking', [AuthController::class, 'claimBooking'])->
 Route::get('/ulasan', [\App\Http\Controllers\ReviewController::class, 'index'])->name('reviews.index');
 Route::post('/reviews', [\App\Http\Controllers\ReviewController::class, 'store'])->middleware(['auth', 'throttle:15,1'])->name('reviews.store');
 Route::put('/reviews/{id}', [\App\Http\Controllers\ReviewController::class, 'update'])->middleware(['auth', 'throttle:30,1'])->name('reviews.update');
-Route::delete('/reviews/{id}', [\App\Http\Controllers\ReviewController::class, 'destroy'])->middleware(['auth'])->name('reviews.destroy');
+Route::delete('/reviews/{id}', [\App\Http\Controllers\ReviewController::class, 'destroy'])->middleware(['auth', 'throttle:20,1'])->name('reviews.destroy');
 
 

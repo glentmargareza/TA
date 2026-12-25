@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('title', 'Gangguan Server')
+@section('code', '500')
+@section('heading', 'Terjadi kendala pada server')
+@section('message', 'Permintaan Anda belum bisa diproses saat ini. Tim kami dapat memeriksanya dari log server. Silakan coba lagi beberapa saat lagi.')

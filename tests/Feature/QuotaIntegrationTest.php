@@ -92,6 +92,7 @@ class QuotaIntegrationTest extends TestCase
             'arrival_type' => 'self_drive',
             'customer_name' => 'Peserta Kuota Terakhir 1',
             'customer_phone' => '081299998881',
+            'customer_email' => 'kuota1@example.com',
             'payment_mode' => 'FULL',
         ];
 

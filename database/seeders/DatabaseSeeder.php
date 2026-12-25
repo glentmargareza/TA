@@ -265,46 +265,58 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // 6. Seed Akun Default (Admin Paguyuban & Wisatawan)
-        \App\Models\User::updateOrCreate(
-            ['email' => 'admin@wukirsari.com'],
-            [
-                'name' => 'Admin Jeep Wukirsari',
-                'password' => \Illuminate\Support\Facades\Hash::make('admin123'),
-                'role' => 'admin',
-                'phone' => '081234567890',
-            ]
-        );
+        // 6. Seed Akun Default (Admin Paguyuban & Wisatawan) — dilewati di production tanpa env eksplisit
+        if (!app()->environment('production')) {
+            \App\Models\User::updateOrCreate(
+                ['email' => 'admin@wukirsari.com'],
+                [
+                    'name' => 'Admin Jeep Wukirsari',
+                    'password' => \Illuminate\Support\Facades\Hash::make(env('SEED_ADMIN_PASSWORD', 'admin123')),
+                    'role' => 'admin',
+                    'phone' => '081234567890',
+                ]
+            );
 
-        $wisatawan = \App\Models\User::updateOrCreate(
-            ['email' => 'user@gmail.com'],
-            [
-                'name' => 'Budi Santoso',
-                'password' => \Illuminate\Support\Facades\Hash::make('user123'),
-                'role' => 'user',
-                'phone' => '089876543210',
-            ]
-        );
+            $wisatawan = \App\Models\User::updateOrCreate(
+                ['email' => 'user@gmail.com'],
+                [
+                    'name' => 'Budi Santoso',
+                    'password' => \Illuminate\Support\Facades\Hash::make(env('SEED_USER_PASSWORD', 'user123')),
+                    'role' => 'user',
+                    'phone' => '089876543210',
+                ]
+            );
 
-        $userAndi = \App\Models\User::updateOrCreate(
-            ['email' => 'andi.pratama@gmail.com'],
-            ['name' => 'Andi Pratama', 'password' => \Illuminate\Support\Facades\Hash::make('user123'), 'role' => 'user', 'phone' => '081299887766']
-        );
+            $userAndi = \App\Models\User::updateOrCreate(
+                ['email' => 'andi.pratama@gmail.com'],
+                ['name' => 'Andi Pratama', 'password' => \Illuminate\Support\Facades\Hash::make(env('SEED_USER_PASSWORD', 'user123')), 'role' => 'user', 'phone' => '081299887766']
+            );
 
-        $userSiti = \App\Models\User::updateOrCreate(
-            ['email' => 'siti.nurhaliza@gmail.com'],
-            ['name' => 'Siti Nurhaliza', 'password' => \Illuminate\Support\Facades\Hash::make('user123'), 'role' => 'user', 'phone' => '081322334455']
-        );
+            $userSiti = \App\Models\User::updateOrCreate(
+                ['email' => 'siti.nurhaliza@gmail.com'],
+                ['name' => 'Siti Nurhaliza', 'password' => \Illuminate\Support\Facades\Hash::make(env('SEED_USER_PASSWORD', 'user123')), 'role' => 'user', 'phone' => '081322334455']
+            );
 
-        $userRizky = \App\Models\User::updateOrCreate(
-            ['email' => 'rizky.maulana@gmail.com'],
-            ['name' => 'Rizky Maulana', 'password' => \Illuminate\Support\Facades\Hash::make('user123'), 'role' => 'user', 'phone' => '081544556677']
-        );
+            $userRizky = \App\Models\User::updateOrCreate(
+                ['email' => 'rizky.maulana@gmail.com'],
+                ['name' => 'Rizky Maulana', 'password' => \Illuminate\Support\Facades\Hash::make(env('SEED_USER_PASSWORD', 'user123')), 'role' => 'user', 'phone' => '081544556677']
+            );
 
-        $userDewi = \App\Models\User::updateOrCreate(
-            ['email' => 'dewi.lestari@gmail.com'],
-            ['name' => 'Dewi Lestari', 'password' => \Illuminate\Support\Facades\Hash::make('user123'), 'role' => 'user', 'phone' => '081788990011']
-        );
+            $userDewi = \App\Models\User::updateOrCreate(
+                ['email' => 'dewi.lestari@gmail.com'],
+                ['name' => 'Dewi Lestari', 'password' => \Illuminate\Support\Facades\Hash::make(env('SEED_USER_PASSWORD', 'user123')), 'role' => 'user', 'phone' => '081788990011']
+            );
+        } elseif (!empty(env('SEED_ADMIN_PASSWORD'))) {
+            \App\Models\User::updateOrCreate(
+                ['email' => env('SEED_ADMIN_EMAIL', 'admin@wukirsari.com')],
+                [
+                    'name' => 'Admin Jeep Wukirsari',
+                    'password' => \Illuminate\Support\Facades\Hash::make((string) env('SEED_ADMIN_PASSWORD')),
+                    'role' => 'admin',
+                    'phone' => env('SEED_ADMIN_PHONE', '081234567890'),
+                ]
+            );
+        }
 
         // 7. Seed Review Awal dari Berbagai Wisatawan
         $packagesList = Package::all();

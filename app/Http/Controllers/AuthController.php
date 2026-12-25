@@ -404,10 +404,8 @@ public function login(Request $request, EmailOtpService $otpService)
         // Keamanan: Validasi bahwa pemesan memang pemilik data (harus cocok nomor HP atau email)
         if (!$phoneMatch) {
             Log::warning('Booking claim ditolak: data kontak tidak cocok', [
-                'user_id'       => $user->id,
-                'booking_code'  => $code,
-                'booking_phone' => $booking->customer_phone,
-                'user_phone'    => $user->phone,
+                'user_id'      => $user->id,
+                'booking_code' => $code,
             ]);
 
             return redirect()->route('profile')
@@ -454,7 +452,7 @@ public function login(Request $request, EmailOtpService $otpService)
             $phoneMatch = $this->phonesMatch($booking->customer_phone, $user->phone);
             $emailBelongsToOther = !empty($booking->customer_email) && User::where('email', $booking->customer_email)->where('id', '!=', $user->id)->exists();
 
-            if (($phoneMatch || empty($booking->customer_email)) && !$emailBelongsToOther) {
+            if ($phoneMatch && !$emailBelongsToOther) {
                 $booking->customer_email = $user->email;
                 if (empty($booking->customer_phone) && !empty($user->phone)) {
                     $booking->customer_phone = $user->phone;

@@ -1775,6 +1775,7 @@ class AdminController extends Controller
 
             // Otomatis alokasikan Driver dan Armada Jeep saat pelunasan di loket
             \App\Services\BookingAssignmentService::autoAssign($booking);
+            \App\Services\BookingEmailService::sendTicket($booking->fresh());
 
             // Notifikasi & Riwayat Aktivitas: Pembayaran Berhasil & Aksi Admin
             ActivityLog::logPaymentSuccess($booking, $remaining, 'Loket Kasir Basecamp');
@@ -2489,11 +2490,16 @@ class AdminController extends Controller
             unset($existing['hero_background']);
         } elseif ($request->hasFile('hero_background_file')) {
             $file = $request->file('hero_background_file');
-            $fileName = 'hero_bg_' . time() . '_' . Str::random(6) . '.' . $file->getClientOriginalExtension();
+            $ext = $file->guessExtension() ?: 'jpg';
+            $fileName = 'hero_bg_' . time() . '_' . Str::random(6) . '.' . $ext;
             $file->move($destinationPath, $fileName);
             $existing['hero_background'] = 'uploads/hero/' . $fileName;
         } elseif ($request->filled('hero_background')) {
-            $existing['hero_background'] = $request->input('hero_background');
+            $bgVal = trim((string) $request->input('hero_background'));
+            if (!preg_match('/^(?:https?:\/\/|\/|uploads\/|img\/|images\/)/i', $bgVal)) {
+                return back()->withErrors(['hero_background' => 'URL gambar harus berupa http(s):// atau path lokal yang valid.']);
+            }
+            $existing['hero_background'] = $bgVal;
         }
 
         for ($i = 1; $i <= 4; $i++) {
@@ -2504,11 +2510,16 @@ class AdminController extends Controller
                 unset($existing[$textKey]);
             } elseif ($request->hasFile($fileKey)) {
                 $file = $request->file($fileKey);
-                $fileName = "hero_slide_{$i}_" . time() . '_' . Str::random(6) . '.' . $file->getClientOriginalExtension();
+                $ext = $file->guessExtension() ?: 'jpg';
+                $fileName = "hero_slide_{$i}_" . time() . '_' . Str::random(6) . '.' . $ext;
                 $file->move($destinationPath, $fileName);
                 $existing[$textKey] = 'uploads/hero/' . $fileName;
             } elseif ($request->filled($textKey)) {
-                $existing[$textKey] = $request->input($textKey);
+                $slideVal = trim((string) $request->input($textKey));
+                if (!preg_match('/^(?:https?:\/\/|\/|uploads\/|img\/|images\/)/i', $slideVal)) {
+                    return back()->withErrors([$textKey => 'URL gambar harus berupa http(s):// atau path lokal yang valid.']);
+                }
+                $existing[$textKey] = $slideVal;
             }
         }
 
@@ -2527,11 +2538,16 @@ class AdminController extends Controller
                 unset($existing[$textKey]);
             } elseif ($request->hasFile($fileKey)) {
                 $file = $request->file($fileKey);
-                $fileName = "gallery_{$i}_" . time() . '_' . Str::random(6) . '.' . $file->getClientOriginalExtension();
+                $ext = $file->guessExtension() ?: 'jpg';
+                $fileName = "gallery_{$i}_" . time() . '_' . Str::random(6) . '.' . $ext;
                 $file->move($galleryDestination, $fileName);
                 $existing[$textKey] = 'uploads/gallery/' . $fileName;
             } elseif ($request->filled($textKey)) {
-                $existing[$textKey] = $request->input($textKey);
+                $galVal = trim((string) $request->input($textKey));
+                if (!preg_match('/^(?:https?:\/\/|\/|uploads\/|img\/|images\/)/i', $galVal)) {
+                    return back()->withErrors([$textKey => 'URL gambar harus berupa http(s):// atau path lokal yang valid.']);
+                }
+                $existing[$textKey] = $galVal;
             }
 
             if ($request->has($captionKey)) {
@@ -2650,7 +2666,7 @@ class AdminController extends Controller
             ActivityLog::logPaymentSuccess(
                 $booking,
                 (float) $grossInt,
-                "Transfer Manual Bank BPD DIY (Pengirim: " . ($payment->sender_name ?? '-') . " - " . ($payment->sender_bank ?? '-') . ")"
+                "Transfer Manual Bank BPD DIY (Pengirim: " . ($payment->sender_name ?? ($existingPayload['sender_name'] ?? '-')) . " - " . ($payment->sender_bank ?? ($existingPayload['sender_bank'] ?? '-')) . ")"
             );
             // Otomatis alokasikan Driver dan Armada Jeep saat verifikasi transfer bank disetujui
             \App\Services\BookingAssignmentService::autoAssign($booking);
@@ -3118,6 +3134,8 @@ class AdminController extends Controller
                     'order_id' => 'SETTLE-' . $booking->booking_code . '-' . time(),
                     'transaction_ref' => 'LOKET-' . strtoupper(Str::random(6)),
                     'payment_stage' => 'SETTLEMENT',
+                    'base_amount' => $remaining,
+                    'admin_fee' => 0.00,
                     'gross_amount' => $remaining,
                     'payment_type' => $methodCode,
                     'payment_method' => $methodLabel,
@@ -3129,9 +3147,11 @@ class AdminController extends Controller
                     'booking_status' => 'FULL_PAID',
                     'paid_amount' => $booking->total_amount,
                     'remaining_amount' => 0.00,
+                    'lock_expires_at' => null,
                 ]);
 
                 \App\Services\BookingAssignmentService::autoAssign($booking);
+                \App\Services\BookingEmailService::sendTicket($booking->fresh());
 
                 ActivityLog::logPaymentSuccess($booking, $remaining, "Pelunasan ({$methodLabel})");
                 ActivityLog::logAdmin(
@@ -3240,6 +3260,7 @@ class AdminController extends Controller
             ]);
 
             \App\Services\BookingAssignmentService::autoAssign($booking);
+            \App\Services\BookingEmailService::sendTicket($booking->fresh());
             ActivityLog::logPaymentSuccess($booking, $remaining, 'Loket Kasir Basecamp (QR Scan)');
 
             return redirect()->route('admin.scan', $booking->booking_code)

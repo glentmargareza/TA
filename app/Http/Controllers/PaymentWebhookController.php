@@ -21,7 +21,12 @@ class PaymentWebhookController extends Controller
     public function handle(Request $request)
     {
         $payload = $request->all();
-        Log::info('Midtrans Webhook Received: ', $payload);
+        Log::info('Midtrans Webhook Received', [
+            'order_id' => $payload['order_id'] ?? null,
+            'transaction_status' => $payload['transaction_status'] ?? null,
+            'status_code' => $payload['status_code'] ?? null,
+            'payment_type' => $payload['payment_type'] ?? null,
+        ]);
 
         $orderId = $payload['order_id'] ?? null;
         if (!is_string($orderId) || trim($orderId) === '') {
@@ -264,6 +269,27 @@ class PaymentWebhookController extends Controller
                     'code'    => 404,
                 ];
             }
+
+            // Re-lock payment di dalam transaksi agar idempoten terhadap webhook/polling konkuren
+            $lockedPayment = $payment
+                ? Payment::where('id', $payment->id)->lockForUpdate()->first()
+                : (Schema::hasColumn('payments', 'order_id')
+                    ? Payment::where('order_id', $orderId)->lockForUpdate()->first()
+                    : null);
+
+            if ($lockedPayment && $lockedPayment->payment_status === 'SETTLED' && in_array($transactionStatus, ['settlement', 'capture'], true)) {
+                Log::info("Midtrans syncOrder: Transaksi {$orderId} sudah diselesaikan sebelumnya (Idempotent inside tx).");
+                return [
+                    'success' => true,
+                    'status'  => 'already_settled',
+                    'message' => 'Transaksi sudah diselesaikan sebelumnya.',
+                    'booking' => $lockedBooking,
+                    'payment' => $lockedPayment,
+                    'code'    => 200,
+                ];
+            }
+
+            $payment = $lockedPayment;
 
             // A. Penanganan Pembayaran Berhasil (settlement / capture)
             if ($transactionStatus === 'capture' || $transactionStatus === 'settlement') {

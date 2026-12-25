@@ -103,10 +103,19 @@ class PaymentController extends Controller
 
         abort_unless($booking->allowsAccess($request->user(), $request), 403, 'Anda tidak memiliki akses ke pesanan ini.');
 
-        // Auto-expire jika booking PENDING telah melewati batas waktu lock
+        // Auto-expire secara atomik jika booking PENDING telah melewati batas waktu lock
         if ($booking->booking_status === 'PENDING' && $booking->lock_expires_at && $booking->lock_expires_at->isPast()) {
-            $booking->update(['booking_status' => 'CANCELLED']);
-            $booking->payments()->where('payment_status', 'PENDING')->update(['payment_status' => 'EXPIRED']);
+            \Illuminate\Support\Facades\DB::transaction(function () use ($booking) {
+                $locked = Booking::where('id', $booking->id)->lockForUpdate()->first();
+                if ($locked && $locked->booking_status === 'PENDING' && $locked->lock_expires_at && $locked->lock_expires_at->isPast()) {
+                    $hasSettled = $locked->payments()->where('payment_status', 'SETTLED')->lockForUpdate()->exists();
+                    if (!$hasSettled) {
+                        $locked->update(['booking_status' => 'CANCELLED']);
+                        $locked->payments()->where('payment_status', 'PENDING')->update(['payment_status' => 'EXPIRED']);
+                    }
+                }
+            });
+            $booking->refresh();
         }
 
         // Auto-sync dengan Midtrans jika booking masih PENDING dan memiliki transaksi online aktif

@@ -507,7 +507,7 @@
                                         <button type="button" onclick="copyDetailText('detail_customer_phone', this)" class="btn-icon rounded-lg inline-flex items-center justify-center text-merapiText-muted hover:text-emerald-700 hover:bg-wukirsari-sage text-xs transition cursor-pointer" title="Salin HP" aria-label="Salin nomor WhatsApp">
                                             <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                         </button>
-                                        <a id="btnQuickWa" href="#" target="_blank" class="btn-sm inline-flex items-center justify-center gap-1.5 min-w-10 sm:min-w-0 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white transition">
+                                        <a id="btnQuickWa" href="#" target="_blank" rel="noopener noreferrer" class="btn-sm inline-flex items-center justify-center gap-1.5 min-w-10 sm:min-w-0 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white transition">
                                             <span>WhatsApp</span>
                                         </a>
                                     </div>
@@ -626,7 +626,7 @@
                     <!-- Footer: Bersih & Fungsional -->
                     <div class="px-6 py-3.5 border-t border-wukirsari-border bg-wukirsari-cream/50 flex items-center justify-between shrink-0">
                         <div class="flex items-center gap-3">
-                            <a id="btnWhatsappCustomer" href="#" target="_blank" class="btn-sm inline-flex items-center gap-1.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white transition">
+                            <a id="btnWhatsappCustomer" href="#" target="_blank" rel="noopener noreferrer" class="btn-sm inline-flex items-center gap-1.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white transition">
                                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
                                 <span>Hubungi WhatsApp</span>
                             </a>
