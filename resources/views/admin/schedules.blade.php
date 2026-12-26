@@ -361,7 +361,7 @@
                 }, 150);
             }
 
-            // Auto-refresh jadwal & kuota setiap 25 detik saat tab aktif
+            // Auto-refresh jadwal & kuota setiap 120 detik saat tab aktif
             setInterval(() => {
                 if (document.visibilityState === 'visible') {
                     const modalCreate = document.getElementById('modalCreateSchedule');
@@ -372,7 +372,7 @@
                         window.location.reload();
                     }
                 }
-            }, 25000);
+            }, 120000);
 
             // Close on ESC
             document.addEventListener('keydown', function(e) {

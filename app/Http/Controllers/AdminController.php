@@ -40,26 +40,43 @@ class AdminController extends Controller
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin Paguyuban untuk membuka portal ini.');
         }
 
-        $totalRevenue = Booking::whereIn('booking_status', ['FULL_PAID', 'DP_PAID'])->sum('paid_amount');
-        $totalCustomersCount = Booking::distinct('customer_phone')->count('customer_phone');
-
-        // Monitoring Armada Jeep Counts
-        $readyJeepsCount = Jeep::where('status', 'READY')->count();
-        $onTripJeepsCount = Jeep::where('status', 'ON_TRIP')->count();
-        $maintenanceJeepsCount = Jeep::where('status', 'MAINTENANCE')->count();
-        $totalJeepsCount = Jeep::count();
-
-        // Statistik Operasional Booking Riil
+        // Agregasi statistik dashboard dalam sedikit query (tanpa loop query per hari)
         $today = now()->toDateString();
+        $todayStart = now()->startOfDay();
+        $todayEnd = now()->endOfDay();
         $yesterday = now()->subDay()->toDateString();
+        $yesterdayStart = now()->subDay()->startOfDay();
+        $yesterdayEnd = now()->subDay()->endOfDay();
 
-        $todayBookingsCount = Booking::where(function ($q) use ($today) {
-            $q->whereDate('trip_date', $today)->orWhereDate('created_at', $today);
-        })->where('booking_status', '!=', 'CANCELLED')->count();
+        $jeepStats = Jeep::selectRaw("
+            COUNT(*) as total_count,
+            SUM(CASE WHEN status = 'READY' THEN 1 ELSE 0 END) as ready_count,
+            SUM(CASE WHEN status = 'ON_TRIP' THEN 1 ELSE 0 END) as on_trip_count,
+            SUM(CASE WHEN status = 'MAINTENANCE' THEN 1 ELSE 0 END) as maintenance_count
+        ")->first();
 
-        $yesterdayBookingsCount = Booking::where(function ($q) use ($yesterday) {
-            $q->whereDate('trip_date', $yesterday)->orWhereDate('created_at', $yesterday);
-        })->where('booking_status', '!=', 'CANCELLED')->count();
+        $readyJeepsCount = (int) ($jeepStats->ready_count ?? 0);
+        $onTripJeepsCount = (int) ($jeepStats->on_trip_count ?? 0);
+        $maintenanceJeepsCount = (int) ($jeepStats->maintenance_count ?? 0);
+        $totalJeepsCount = (int) ($jeepStats->total_count ?? 0);
+
+        $bookingStats = Booking::selectRaw("
+            COUNT(*) as all_count,
+            COUNT(DISTINCT customer_phone) as customer_count,
+            COALESCE(SUM(CASE WHEN booking_status IN ('FULL_PAID', 'DP_PAID') THEN paid_amount ELSE 0 END), 0) as total_revenue,
+            SUM(CASE WHEN (trip_date = ? OR (created_at BETWEEN ? AND ?)) AND booking_status != 'CANCELLED' THEN 1 ELSE 0 END) as today_count,
+            SUM(CASE WHEN (trip_date = ? OR (created_at BETWEEN ? AND ?)) AND booking_status != 'CANCELLED' THEN 1 ELSE 0 END) as yesterday_count,
+            SUM(CASE WHEN trip_date > ? AND booking_status IN ('PENDING', 'DP_PAID', 'FULL_PAID') THEN 1 ELSE 0 END) as upcoming_count,
+            SUM(CASE WHEN booking_status = 'COMPLETED' OR (trip_date < ? AND booking_status IN ('FULL_PAID', 'DP_PAID')) THEN 1 ELSE 0 END) as completed_count,
+            SUM(CASE WHEN booking_status = 'CANCELLED' THEN 1 ELSE 0 END) as cancelled_count,
+            SUM(CASE WHEN booking_status IN ('FULL_PAID', 'DP_PAID', 'COMPLETED') THEN 1 ELSE 0 END) as paid_count,
+            SUM(CASE WHEN booking_status = 'PENDING' THEN 1 ELSE 0 END) as pending_count
+        ", [$today, $todayStart, $todayEnd, $yesterday, $yesterdayStart, $yesterdayEnd, $today, $today])->first();
+
+        $totalRevenue = (float) ($bookingStats->total_revenue ?? 0);
+        $totalCustomersCount = (int) ($bookingStats->customer_count ?? 0);
+        $todayBookingsCount = (int) ($bookingStats->today_count ?? 0);
+        $yesterdayBookingsCount = (int) ($bookingStats->yesterday_count ?? 0);
 
         if ($yesterdayBookingsCount > 0) {
             $todayPercentChange = (int) round((($todayBookingsCount - $yesterdayBookingsCount) / $yesterdayBookingsCount) * 100);
@@ -67,23 +84,14 @@ class AdminController extends Controller
             $todayPercentChange = $todayBookingsCount > 0 ? 100 : 0;
         }
 
-        $upcomingBookingsCount = Booking::whereDate('trip_date', '>', $today)
-            ->whereIn('booking_status', ['PENDING', 'DP_PAID', 'FULL_PAID'])
-            ->count();
-
-        $completedBookingsCount = Booking::where('booking_status', 'COMPLETED')
-            ->orWhere(function ($q) use ($today) {
-                $q->whereDate('trip_date', '<', $today)
-                    ->whereIn('booking_status', ['FULL_PAID', 'DP_PAID']);
-            })
-            ->count();
-
-        $cancelledBookingsCount = Booking::where('booking_status', 'CANCELLED')->count();
+        $upcomingBookingsCount = (int) ($bookingStats->upcoming_count ?? 0);
+        $completedBookingsCount = (int) ($bookingStats->completed_count ?? 0);
+        $cancelledBookingsCount = (int) ($bookingStats->cancelled_count ?? 0);
 
         // Status Distribusi Pembayaran
-        $allBookingsCount = Booking::count();
-        $paidCount = Booking::whereIn('booking_status', ['FULL_PAID', 'DP_PAID', 'COMPLETED'])->count();
-        $pendingCount = Booking::where('booking_status', 'PENDING')->count();
+        $allBookingsCount = (int) ($bookingStats->all_count ?? 0);
+        $paidCount = (int) ($bookingStats->paid_count ?? 0);
+        $pendingCount = (int) ($bookingStats->pending_count ?? 0);
         $cancelCount = $cancelledBookingsCount;
 
         if ($allBookingsCount > 0) {
@@ -101,23 +109,31 @@ class AdminController extends Controller
             $completedPercentage = 0;
         }
 
-        // Data Grafik Omzet & Booking (Dukungan Rentang 7, 14, dan 30 Hari Terakhir)
+        // Data Grafik Omzet & Booking (Dukungan Rentang 7, 14, dan 30 Hari Terakhir) — 1 query GROUP BY
         $chartData = [
             '7' => ['days' => [], 'revenue' => [], 'bookings' => []],
             '14' => ['days' => [], 'revenue' => [], 'bookings' => []],
             '30' => ['days' => [], 'revenue' => [], 'bookings' => []],
         ];
 
+        $dailyRows = Booking::selectRaw("
+            DATE(created_at) as day,
+            COUNT(*) as booking_count,
+            COALESCE(SUM(CASE WHEN booking_status IN ('FULL_PAID', 'DP_PAID') THEN paid_amount ELSE 0 END), 0) as revenue
+        ")
+            ->where('created_at', '>=', now()->subDays(29)->startOfDay())
+            ->groupByRaw('DATE(created_at)')
+            ->get()
+            ->keyBy('day');
+
         for ($i = 29; $i >= 0; $i--) {
             $dt = now()->subDays($i);
             $dateStr = $dt->toDateString();
             $dayLabel = $dt->translatedFormat('d M');
 
-            $rev = (int) Booking::whereIn('booking_status', ['FULL_PAID', 'DP_PAID'])
-                ->whereDate('created_at', $dateStr)
-                ->sum('paid_amount');
-
-            $bCount = (int) Booking::whereDate('created_at', $dateStr)->count();
+            $row = $dailyRows->get($dateStr);
+            $rev = (int) ($row->revenue ?? 0);
+            $bCount = (int) ($row->booking_count ?? 0);
 
             if ($i < 7) {
                 $chartData['7']['days'][] = $dayLabel;
@@ -139,7 +155,7 @@ class AdminController extends Controller
         $chartBookings = $chartData['7']['bookings'];
 
         // 5 Booking Terkini untuk Tampilan Widget Cepat
-        $recentBookings = Booking::with(['package', 'slot', 'assignments.jeep', 'assignments.driver', 'payments'])
+        $recentBookings = Booking::with(['package', 'slot', 'pickupZone', 'assignments.jeep', 'assignments.driver', 'payments'])
             ->orderBy('id', 'desc')
             ->take(5)
             ->get();
@@ -216,9 +232,6 @@ class AdminController extends Controller
         $packageId = $request->query('package_id');
         $status = $request->query('status', 'ALL');
 
-        // Pastikan seluruh booking berstatus terbayar (DP/Lunas) telah otomatis dialokasikan driver & armada jeep
-        BookingAssignmentService::autoAssignUnassignedPaidBookings();
-
         $query = Booking::with(['package', 'slot', 'pickupZone', 'assignments.jeep', 'assignments.driver', 'payments']);
 
         if (! empty($search)) {
@@ -231,7 +244,7 @@ class AdminController extends Controller
         }
 
         if ($validTripDate) {
-            $query->whereDate('trip_date', $validTripDate->toDateString());
+            $query->where('trip_date', $validTripDate->toDateString());
         }
 
         if (! empty($packageId) && $packageId !== 'ALL') {
@@ -272,14 +285,7 @@ class AdminController extends Controller
      */
     private function getTotalCapacity(): int
     {
-        if (Schema::hasTable('jeeps') && Schema::hasColumn('jeeps', 'is_active')) {
-            $count = (int) Jeep::where('is_active', true)->count();
-            if ($count > 0) {
-                return $count;
-            }
-        }
-
-        // Sumber (b): nilai kuota sesi terbesar dari sesi aktif (max_jeeps tertinggi)
+        // Nilai kuota sesi terbesar dari sesi aktif (tabel jeeps tidak memiliki kolom is_active)
         $maxSlotJeeps = (int) ScheduleSlot::where('is_active', true)->max('max_jeeps');
 
         return $maxSlotJeeps > 0 ? $maxSlotJeeps : 20;
@@ -424,10 +430,10 @@ class AdminController extends Controller
         $query = Booking::with(['package', 'slot']);
 
         if (! empty($startDate)) {
-            $query->whereDate('trip_date', '>=', $startDate);
+            $query->where('trip_date', '>=', $startDate);
         }
         if (! empty($endDate)) {
-            $query->whereDate('trip_date', '<=', $endDate);
+            $query->where('trip_date', '<=', $endDate);
         }
         if ($status && $status !== 'ALL') {
             $query->where('booking_status', $status);
@@ -452,10 +458,10 @@ class AdminController extends Controller
             ->whereIn('booking_status', ['FULL_PAID', 'DP_PAID', 'COMPLETED']);
 
         if ($filterStart) {
-            $pnlQuery->whereDate('trip_date', '>=', $filterStart->toDateString());
+            $pnlQuery->where('trip_date', '>=', $filterStart->toDateString());
         }
         if ($filterEnd) {
-            $pnlQuery->whereDate('trip_date', '<=', $filterEnd->toDateString());
+            $pnlQuery->where('trip_date', '<=', $filterEnd->toDateString());
         }
         if (! empty($packageId)) {
             $pnlQuery->where('package_id', $packageId);
@@ -497,10 +503,10 @@ class AdminController extends Controller
 
         $expenseQuery = Expense::query();
         if ($filterStart) {
-            $expenseQuery->whereDate('date', '>=', $filterStart->toDateString());
+            $expenseQuery->where('date', '>=', $filterStart->toDateString());
         }
         if ($filterEnd) {
-            $expenseQuery->whereDate('date', '<=', $filterEnd->toDateString());
+            $expenseQuery->where('date', '<=', $filterEnd->toDateString());
         }
         $periodExpenses = $expenseQuery->orderBy('date', 'asc')->get();
         $totalOperationalExpenses = (float) $periodExpenses->sum('amount');
@@ -797,10 +803,10 @@ class AdminController extends Controller
             // Data Pengeluaran Operasional Aktual
             $expQuery = Expense::query();
             if ($filterStart) {
-                $expQuery->whereDate('date', '>=', $filterStart->toDateString());
+                $expQuery->where('date', '>=', $filterStart->toDateString());
             }
             if ($filterEnd) {
-                $expQuery->whereDate('date', '<=', $filterEnd->toDateString());
+                $expQuery->where('date', '<=', $filterEnd->toDateString());
             }
             $periodExpenses = $expQuery->get();
             $totalOperationalExpenses = (float) $periodExpenses->sum('amount');
@@ -862,10 +868,10 @@ class AdminController extends Controller
         $query = Booking::with(['package', 'slot']);
 
         if (! empty($startDate)) {
-            $query->whereDate('trip_date', '>=', $startDate);
+            $query->where('trip_date', '>=', $startDate);
         }
         if (! empty($endDate)) {
-            $query->whereDate('trip_date', '<=', $endDate);
+            $query->where('trip_date', '<=', $endDate);
         }
         if ($status && $status !== 'ALL') {
             $query->where('booking_status', $status);
@@ -1265,17 +1271,17 @@ class AdminController extends Controller
         }
 
         if (! empty($startDate)) {
-            $query->whereDate('date', '>=', $startDate);
+            $query->where('date', '>=', $startDate);
         }
         if (! empty($endDate)) {
-            $query->whereDate('date', '<=', $endDate);
+            $query->where('date', '<=', $endDate);
         }
 
         // Ringkasan Pengeluaran (Cards)
-        $totalThisMonth = Expense::whereMonth('date', Carbon::now()->month)
-            ->whereYear('date', Carbon::now()->year)
-            ->sum('amount');
-        $totalToday = Expense::whereDate('date', Carbon::today()->toDateString())->sum('amount');
+        $monthStart = Carbon::now()->startOfMonth()->toDateString();
+        $monthEnd = Carbon::now()->endOfMonth()->toDateString();
+        $totalThisMonth = Expense::whereBetween('date', [$monthStart, $monthEnd])->sum('amount');
+        $totalToday = Expense::where('date', Carbon::today()->toDateString())->sum('amount');
         $totalTransactions = Expense::count();
         $largestExpense = Expense::orderBy('amount', 'desc')->first();
 
@@ -2243,7 +2249,7 @@ class AdminController extends Controller
                             $hasOtherTripToday = BookingAssignment::where('jeep_id', $assignment->jeep_id)
                                 ->where('booking_id', '!=', $booking->id)
                                 ->whereHas('booking', function ($q) {
-                                    $q->whereDate('trip_date', now()->toDateString())
+                                    $q->where('trip_date', now()->toDateString())
                                         ->whereIn('booking_status', ['DP_PAID', 'FULL_PAID']);
                                 })->exists();
 

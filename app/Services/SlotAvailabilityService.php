@@ -44,21 +44,7 @@ class SlotAvailabilityService
      */
     public static function readyJeepCapacity(): ?int
     {
-        if (! Schema::hasTable('jeeps')) {
-            return null;
-        }
-
-        $query = Jeep::query();
-
-        if (Schema::hasColumn('jeeps', 'status')) {
-            $query->where('status', '!=', 'MAINTENANCE');
-        } elseif (Schema::hasColumn('jeeps', 'is_active')) {
-            $query->where('is_active', true);
-        } else {
-            return null;
-        }
-
-        return (int) $query->count();
+        return (int) Jeep::where('status', '!=', 'MAINTENANCE')->count();
     }
 
     /**
@@ -78,7 +64,7 @@ class SlotAvailabilityService
     public static function getBookedJeeps(int $slotId, string $date, ?int $excludeBookingId = null): int
     {
         $query = Booking::where('slot_id', $slotId)
-            ->whereDate('trip_date', $date);
+            ->where('trip_date', $date);
 
         if ($excludeBookingId !== null && $excludeBookingId > 0) {
             $query->where('id', '!=', $excludeBookingId);

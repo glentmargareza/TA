@@ -315,10 +315,6 @@ class MidtransCoreApiService
      */
     protected function persistPaymentRecord(Booking $booking, array $normalizedData, string $paymentStage): Payment
     {
-        $hasOrderIdCol = Schema::hasColumn('payments', 'order_id');
-        $hasBaseCol = Schema::hasColumn('payments', 'base_amount');
-        $hasFeeCol = Schema::hasColumn('payments', 'admin_fee');
-
         $baseAmount = $normalizedData['base_amount'] ?? $normalizedData['gross_amount'];
         $adminFee = $normalizedData['admin_fee'] ?? 0;
 
@@ -326,60 +322,27 @@ class MidtransCoreApiService
             'fee_breakdown' => $normalizedData['fee_breakdown'] ?? [],
         ]);
 
-        if ($hasOrderIdCol) {
-            $attributes = [
-                'booking_id' => $booking->id,
-                'order_id' => $normalizedData['order_id'],
-                'transaction_ref' => $normalizedData['transaction_id'] ?? $normalizedData['order_id'],
-                'payment_stage' => $paymentStage,
-                'payment_type' => $normalizedData['payment_method'],
-                'payment_method' => $normalizedData['payment_method'],
-                'va_number' => $normalizedData['va_number'],
-                'biller_code' => $normalizedData['biller_code'],
-                'bill_key' => $normalizedData['bill_key'],
-                'qr_url' => $normalizedData['qr_url'],
-                'qr_string' => $normalizedData['qr_string'],
-                'deeplink_url' => $normalizedData['deeplink_url'],
-                'gross_amount' => $normalizedData['gross_amount'],
-                'payment_status' => 'PENDING',
-                'expires_at' => $normalizedData['expires_at'],
-                'payload_response' => $payloadResponse,
-                'paid_at' => null,
-            ];
-
-            if ($hasBaseCol) {
-                $attributes['base_amount'] = $baseAmount;
-            }
-            if ($hasFeeCol) {
-                $attributes['admin_fee'] = $adminFee;
-            }
-
-            return Payment::create($attributes);
-        } else {
-            // Skema sebelum migrasi dijalankan: simpan ke kolom yang ada & simpan cache
-            $attributes = [
-                'booking_id' => $booking->id,
-                'transaction_ref' => $normalizedData['order_id'],
-                'payment_stage' => $paymentStage,
-                'payment_type' => $normalizedData['payment_method'],
-                'gross_amount' => $normalizedData['gross_amount'],
-                'payment_status' => 'PENDING',
-                'paid_at' => null,
-            ];
-
-            if ($hasBaseCol) {
-                $attributes['base_amount'] = $baseAmount;
-            }
-            if ($hasFeeCol) {
-                $attributes['admin_fee'] = $adminFee;
-            }
-
-            $payment = Payment::create($attributes);
-
-            Cache::put("payment_payload_{$normalizedData['order_id']}", $normalizedData, 1800);
-
-            return $payment;
-        }
+        return Payment::create([
+            'booking_id' => $booking->id,
+            'order_id' => $normalizedData['order_id'],
+            'transaction_ref' => $normalizedData['transaction_id'] ?? $normalizedData['order_id'],
+            'payment_stage' => $paymentStage,
+            'payment_type' => $normalizedData['payment_method'],
+            'payment_method' => $normalizedData['payment_method'],
+            'va_number' => $normalizedData['va_number'],
+            'biller_code' => $normalizedData['biller_code'],
+            'bill_key' => $normalizedData['bill_key'],
+            'qr_url' => $normalizedData['qr_url'],
+            'qr_string' => $normalizedData['qr_string'],
+            'deeplink_url' => $normalizedData['deeplink_url'],
+            'gross_amount' => $normalizedData['gross_amount'],
+            'base_amount' => $baseAmount,
+            'admin_fee' => $adminFee,
+            'payment_status' => 'PENDING',
+            'expires_at' => $normalizedData['expires_at'],
+            'payload_response' => $payloadResponse,
+            'paid_at' => null,
+        ]);
     }
 
     /**
@@ -387,25 +350,15 @@ class MidtransCoreApiService
      */
     protected function getActivePendingPayment(int $bookingId, string $paymentMethod): ?Payment
     {
-        $hasOrderIdCol = Schema::hasColumn('payments', 'order_id');
-
-        if ($hasOrderIdCol) {
-            return Payment::where('booking_id', $bookingId)
-                ->where('payment_status', 'PENDING')
-                ->where('payment_method', $paymentMethod)
-                ->where(function ($query) {
-                    $query->whereNull('expires_at')
-                        ->orWhere('expires_at', '>', now());
-                })
-                ->latest()
-                ->first();
-        } else {
-            return Payment::where('booking_id', $bookingId)
-                ->where('payment_status', 'PENDING')
-                ->where('payment_type', $paymentMethod)
-                ->latest()
-                ->first();
-        }
+        return Payment::where('booking_id', $bookingId)
+            ->where('payment_status', 'PENDING')
+            ->where('payment_method', $paymentMethod)
+            ->where(function ($query) {
+                $query->whereNull('expires_at')
+                    ->orWhere('expires_at', '>', now());
+            })
+            ->latest()
+            ->first();
     }
 
     /**
@@ -413,12 +366,10 @@ class MidtransCoreApiService
      */
     public function formatPaymentResponse(Payment $payment): array
     {
-        $hasOrderIdCol = Schema::hasColumn('payments', 'order_id');
-
         $baseAmount = (int) round($payment->base_amount ?? ($payment->gross_amount - ($payment->admin_fee ?? 0)));
         $adminFee = (int) round($payment->admin_fee ?? 0);
 
-        if ($hasOrderIdCol && ! empty($payment->order_id)) {
+        if (! empty($payment->order_id)) {
             return [
                 'order_id' => $payment->order_id,
                 'transaction_id' => $payment->transaction_ref,

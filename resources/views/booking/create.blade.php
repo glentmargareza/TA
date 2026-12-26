@@ -1311,12 +1311,12 @@ renderInteractiveCalendar();
 renderSessions();
 update();
 
-// Auto-refresh data kuota & sesi secara berkala (setiap 20 detik saat tab aktif)
+// Auto-refresh data kuota & sesi secara berkala (setiap 60 detik saat tab aktif)
 setInterval(() => {
   if (document.visibilityState === 'visible' && dateEl && dateEl.value) {
     fetchSlotAvailability(dateEl.value, state.qty, true);
   }
-}, 20000);
+}, 60000);
 
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && dateEl && dateEl.value) {

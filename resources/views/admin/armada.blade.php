@@ -388,7 +388,7 @@
                 dateEl.addEventListener('change', load);
 
                 load();
-                setInterval(() => { if (document.visibilityState === 'visible') load(); }, 15000);
+                setInterval(() => { if (document.visibilityState === 'visible') load(); }, 60000);
             })();
         </script>
     </x-slot:scripts>

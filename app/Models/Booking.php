@@ -43,10 +43,8 @@ class Booking extends Model
     protected static function booted()
     {
         static::creating(function ($booking) {
-            if (Schema::hasColumn('bookings', 'qr_token')) {
-                if (empty($booking->qr_token)) {
-                    $booking->qr_token = 'WKR-QR-'.strtoupper(Str::random(20)).'-'.time();
-                }
+            if (empty($booking->qr_token)) {
+                $booking->qr_token = 'WKR-QR-'.strtoupper(Str::random(20)).'-'.time();
             }
         });
     }

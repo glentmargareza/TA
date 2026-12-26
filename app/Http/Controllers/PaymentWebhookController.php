@@ -206,10 +206,7 @@ class PaymentWebhookController extends Controller
         $receivedGrossInt = (int) explode('.', (string) $verifiedGrossAmount)[0];
 
         // 6. Pencocokan Record Transaksi & Booking di Database
-        $payment = null;
-        if (Schema::hasColumn('payments', 'order_id')) {
-            $payment = Payment::with('booking')->where('order_id', $orderId)->first();
-        }
+        $payment = Payment::with('booking')->where('order_id', $orderId)->first();
 
         $codeCandidate = explode('-TRX-', $orderId)[0];
         $booking = Booking::where('booking_code', $codeCandidate)->orWhere('booking_code', $orderId)->first();
@@ -287,9 +284,7 @@ class PaymentWebhookController extends Controller
             // Re-lock payment di dalam transaksi agar idempoten terhadap webhook/polling konkuren
             $lockedPayment = $payment
                 ? Payment::where('id', $payment->id)->lockForUpdate()->first()
-                : (Schema::hasColumn('payments', 'order_id')
-                    ? Payment::where('order_id', $orderId)->lockForUpdate()->first()
-                    : null);
+                : Payment::where('order_id', $orderId)->lockForUpdate()->first();
 
             if ($lockedPayment && $lockedPayment->payment_status === 'SETTLED' && in_array($transactionStatus, ['settlement', 'capture'], true)) {
                 Log::info("Midtrans syncOrder: Transaksi {$orderId} sudah diselesaikan sebelumnya (Idempotent inside tx).");
