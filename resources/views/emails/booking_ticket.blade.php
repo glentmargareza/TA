@@ -14,9 +14,6 @@
                         <td style="background-color:#1E3F20; padding:24px 28px; text-align:center;">
                             @php
                                 $logoPath = public_path('img/logo-email.png');
-                                if (!file_exists($logoPath)) {
-                                    $logoPath = base_path('backup-images/img/logo.png');
-                                }
                                 $logoSrc = (isset($message) && file_exists($logoPath))
                                     ? $message->embed($logoPath)
                                     : asset('img/logo-email.png');

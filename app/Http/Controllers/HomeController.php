@@ -62,38 +62,6 @@ class HomeController extends Controller
         return view('home', compact('packages', 'reviews', 'totalReviewsCount', 'avgRating', 'homeSettings'));
     }
 
-    public function packagesIndex(Request $request)
-    {
-        $category = $request->query('category', 'all');
-        $search = $request->query('search', '');
-
-        $query = Package::where('is_active', true);
-
-        if ($category && $category !== 'all') {
-            if ($category === 'short') {
-                $query->where('slug', 'short-trip');
-            } elseif ($category === 'medium') {
-                $query->whereIn('slug', ['medium-trip-a', 'medium-trip-b']);
-            } elseif ($category === 'long') {
-                $query->where('slug', 'long-trip');
-            } elseif ($category === 'sunrise') {
-                $query->where('slug', 'sunrise-trip');
-            }
-        }
-
-        if (! empty($search)) {
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('description', 'like', "%{$search}%");
-            });
-        }
-
-        $packages = $query->orderBy('price_per_jeep', 'asc')->get();
-        $allCount = Package::where('is_active', true)->count();
-
-        return view('packages.index', compact('packages', 'allCount', 'category', 'search'));
-    }
-
     public function showPackage(string $slug)
     {
         $package = Package::where('slug', $slug)->firstOrFail();

@@ -666,21 +666,24 @@
 .option-card.sel .po-check { opacity: 1 !important; }
 </style>
 
-<script type="application/json" id="payment-config">@json([
-    'bookingCode' => $booking->booking_code,
-    'chargeUrl' => route('booking.charge', $booking->booking_code),
-    'statusUrl' => route('booking.status', $booking->booking_code),
-    'activePaymentUrl' => route('booking.active_payment', $booking->booking_code),
-    'successUrl' => route('booking.success', $booking->booking_code),
-    'csrfToken' => csrf_token(),
-    'basePayAmount' => (int) round($booking->paid_amount),
-    'feeRates' => $frontendFeeRates,
-    'paymentErrorMessage' => $paymentErrorMsg,
-    'initialBriVa' => $initialBriVaPayload,
-    'hasBriVa' => (bool) $hasBriVa,
-    'isCashActive' => (bool) $isCashActive,
-    'briAdminFee' => (int) $briFee['admin_fee'],
-])</script>
+@php
+    $paymentConfig = [
+        'bookingCode' => $booking->booking_code,
+        'chargeUrl' => route('booking.charge', $booking->booking_code),
+        'statusUrl' => route('booking.status', $booking->booking_code),
+        'activePaymentUrl' => route('booking.active_payment', $booking->booking_code),
+        'successUrl' => route('booking.success', $booking->booking_code),
+        'csrfToken' => csrf_token(),
+        'basePayAmount' => (int) round($booking->paid_amount),
+        'feeRates' => $frontendFeeRates,
+        'paymentErrorMessage' => $paymentErrorMsg,
+        'initialBriVa' => $initialBriVaPayload,
+        'hasBriVa' => (bool) $hasBriVa,
+        'isCashActive' => (bool) $isCashActive,
+        'briAdminFee' => (int) $briFee['admin_fee'],
+    ];
+@endphp
+<script type="application/json" id="payment-config">@json($paymentConfig)</script>
 
 <script>
     var PAYMENT_CONFIG        = JSON.parse(document.getElementById('payment-config').textContent || '{}');
