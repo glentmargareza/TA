@@ -110,7 +110,7 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
     Route::put('/pengaturan/profile', [AdminController::class, 'updateAdminProfile'])->name('settings.profile');
     Route::post('/pengaturan/basecamp', [AdminController::class, 'updateBasecampSettings'])->name('settings.basecamp');
 
-    // Manajemen Keamanan (Prioritas 6)
+    // Backup Database
     Route::get('/keamanan', [AdminSecurityController::class, 'index'])->name('security');
     Route::post('/keamanan/backup', [AdminSecurityController::class, 'createBackup'])->name('security.backup.create');
     Route::post('/keamanan/backup/upload', [AdminSecurityController::class, 'uploadBackup'])
@@ -127,8 +127,6 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
         ->where('filename', '[A-Za-z0-9._-]+')
         ->middleware('throttle:10,5')
         ->name('security.backup.restore');
-    Route::post('/keamanan/audit', [AdminSecurityController::class, 'runAudit'])->name('security.audit.run');
-    Route::post('/keamanan/headers/check', [AdminSecurityController::class, 'checkHeaders'])->name('security.headers.check');
 });
 
 // 5. Payment Gateway Webhook (Midtrans)
