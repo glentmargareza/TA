@@ -146,7 +146,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 
                 <!-- Card 1: Grafik Omzet & Booking (lg:col-span-6) -->
-                <div class="lg:col-span-6 bg-white p-5 sm:p-6 rounded-2xl border border-wukirsari-border/80 shadow-xs flex flex-col justify-between">
+                <div class="lg:col-span-6 min-w-0 bg-white p-5 sm:p-6 rounded-2xl border border-wukirsari-border/80 shadow-xs flex flex-col justify-between">
                     <div>
                         <!-- Header Bar with Title, Metric Switcher, Chart Type & Period -->
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
@@ -199,7 +199,7 @@
                 </div>
 
                 <!-- Card 2: Status Pembayaran (lg:col-span-3) - Side-by-side Donut & Legend -->
-                <div class="lg:col-span-3 bg-white p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs flex flex-col justify-between">
+                <div class="lg:col-span-3 min-w-0 bg-white p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-2 mb-3">
                             
@@ -240,7 +240,7 @@
                 </div>
 
                 <!-- Card 3: Armada Jeep (lg:col-span-3) - Side-by-side Donut & Legend + Total Box -->
-                <div class="lg:col-span-3 bg-white p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs flex flex-col justify-between">
+                <div class="lg:col-span-3 min-w-0 bg-white p-5 rounded-2xl border border-wukirsari-border/80 shadow-xs flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <div class="flex items-center gap-2">

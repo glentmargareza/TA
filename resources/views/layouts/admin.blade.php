@@ -8,6 +8,13 @@
     <title>@yield('title', $title ?? 'Admin Panel | Jeep Wukirsari')</title>
     <link rel="icon" type="image/webp" href="{{ asset('img/logo.webp') }}">
     <link rel="apple-touch-icon" href="{{ asset('img/logo.webp') }}">
+    <script>
+        try {
+            if (localStorage.getItem('wukirsari.adminSidebar') === 'collapsed') {
+                document.documentElement.dataset.sidebar = 'collapsed';
+            }
+        } catch (e) {}
+    </script>
 
     @include('partials.design-tokens')
     @stack('styles')
