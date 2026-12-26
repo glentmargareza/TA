@@ -76,7 +76,7 @@ class AdminSecurityTest extends TestCase
         $response->assertSee('Backup Database');
         $response->assertSee('Audit Dependensi');
         $response->assertSee('Security Headers');
-        $response->assertSee('Security Scan');
+        $response->assertDontSee('Security Scan');
         $response->assertSee('storage/app/private/backups/');
         $response->assertSee(route('admin.security'), false);
     }
@@ -191,12 +191,15 @@ class AdminSecurityTest extends TestCase
             $page->assertSee('Status mysql (restore)');
             $page->assertDontSee('<th class="py-3 px-4">Lokasi Penyimpanan</th>', false);
 
-            // 4. Unduh sebagai attachment
+            // 4. Unduh sebagai attachment dengan header no-store private
             $download = $this->actingAs($admin)->get('/admin/keamanan/backup/'.$expected1.'/download');
             $download->assertStatus(200);
             $disposition = (string) $download->headers->get('content-disposition');
             $this->assertStringContainsString('attachment', $disposition);
             $this->assertStringContainsString($expected1, $disposition);
+            $cacheControl = strtolower((string) $download->headers->get('cache-control'));
+            $this->assertStringContainsString('no-store', $cacheControl);
+            $this->assertStringContainsString('private', $cacheControl);
 
             // 5. Hapus file backup (wajib password admin)
             $deleteFail = $this->actingAs($admin)->delete('/admin/keamanan/backup/'.$expected2, ['password' => 'wrong']);

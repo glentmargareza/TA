@@ -1,9 +1,9 @@
 <x-admin-layout title="Manajemen Keamanan | Admin Jeep Wukirsari">
 
     <!-- Header Banner -->
-    <x-admin.header title="Manajemen Keamanan & Pemeliharaan" subtitle="Kelola backup database MySQL, audit kerentanan dependensi, status security headers, dan laporan pemindaian OWASP ZAP.">
+    <x-admin.header title="Manajemen Keamanan & Pemeliharaan" subtitle="Kelola backup dan pemulihan database, audit keamanan dependensi, dan status header keamanan aplikasi.">
         <x-slot:actions>
-            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border border-slate-200 hover:bg-slate-50 active:scale-95 text-slate-700 text-xs font-bold transition-all shadow-2xs">
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border border-slate-200 hover:bg-slate-50 active:scale-95 text-slate-700 text-xs font-bold transition-colors shadow-2xs">
                 <x-icon name="home" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700 shrink-0" />
                 <span>Lihat Beranda</span>
             </a>
@@ -111,7 +111,7 @@
         @endphp
 
         <!-- RINGKASAN STATUS KEAMANAN -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5">
             <x-stat-card
                 label="Backup Database"
                 :value="$backupCount"
@@ -135,80 +135,79 @@
                 :subtext="$headersCardSubtext"
                 icon="shield-check"
                 :variant="$headersHasError ? 'rose' : ($headersActiveCount > 0 ? 'sky' : 'amber')" />
-
-            <x-stat-card
-                label="Security Scan (ZAP)"
-                value="Belum Scan"
-                subtext="Laporan OWASP ZAP (Tahap 5)"
-                icon="eye"
-                variant="slate" />
         </div>
 
         <!-- NAVIGASI TAB MANAJEMEN KEAMANAN -->
         <div class="relative">
             <div role="tablist" aria-label="Kategori keamanan" data-scroll="tabs" class="bg-white p-1.5 rounded-2xl border border-wukirsari-border shadow-2xs flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth pr-6">
-            <button type="button" role="tab" aria-selected="true" onclick="switchSecurityTab('backup')" id="tab-btn-backup"
-                    class="security-tab-btn min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
+            <button type="button" role="tab" aria-selected="true" aria-controls="tab-content-backup" onclick="switchSecurityTab('backup')" id="tab-btn-backup"
+                    class="security-tab-btn min-h-[44px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-colors shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
                 <x-icon name="database" class="w-4 h-4 shrink-0" />
                 <span>Backup Database</span>
             </button>
 
-            <button type="button" role="tab" aria-selected="false" onclick="switchSecurityTab('audit')" id="tab-btn-audit"
-                    class="security-tab-btn min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
+            <button type="button" role="tab" aria-selected="false" aria-controls="tab-content-audit" onclick="switchSecurityTab('audit')" id="tab-btn-audit"
+                    class="security-tab-btn min-h-[44px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-colors shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
                 <x-icon name="clipboard-check" class="w-4 h-4 shrink-0" />
                 <span>Audit Dependensi</span>
             </button>
 
-            <button type="button" role="tab" aria-selected="false" onclick="switchSecurityTab('headers')" id="tab-btn-headers"
-                    class="security-tab-btn min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
+            <button type="button" role="tab" aria-selected="false" aria-controls="tab-content-headers" onclick="switchSecurityTab('headers')" id="tab-btn-headers"
+                    class="security-tab-btn min-h-[44px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-colors shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
                 <x-icon name="shield-check" class="w-4 h-4 shrink-0" />
                 <span>Security Headers</span>
-            </button>
-
-            <button type="button" role="tab" aria-selected="false" onclick="switchSecurityTab('scan')" id="tab-btn-scan"
-                    class="security-tab-btn min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
-                <x-icon name="eye" class="w-4 h-4 shrink-0" />
-                <span>Security Scan</span>
             </button>
             </div>
             <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white via-white/80 to-transparent rounded-r-2xl md:hidden"></div>
         </div>
 
         <!-- TAB 1: BACKUP DATABASE -->
-        <div id="tab-content-backup" class="security-tab-content space-y-4 sm:space-y-6">
+        <div id="tab-content-backup" role="tabpanel" aria-labelledby="tab-btn-backup" class="security-tab-content space-y-4 sm:space-y-6">
             <div class="bg-white rounded-2xl border border-wukirsari-border shadow-2xs overflow-hidden">
                 <div class="p-4 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-wukirsari-cream/50">
-                    <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center font-bold shrink-0">
-                            <x-icon name="database" class="w-5 h-5 text-emerald-800" />
-                        </div>
+                    <div class="flex items-start gap-2.5">
+                        <x-icon name="database" class="w-5 h-5 text-emerald-800 shrink-0 mt-0.5" />
                         <div>
                             <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Backup Database MySQL</h2>
-                            <p class="text-xs text-merapiText-secondary">Salinan penuh database (.sql) dibuat menggunakan mysqldump dan disimpan di folder privat.</p>
+                            <p class="text-xs text-merapiText-secondary">Salinan database (.sql) disimpan di folder privat server dan tidak dapat diakses publik.</p>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
                         <button type="button"
                                 id="btnOpenUploadBackup"
-                                onclick="openUploadBackupModal()"
-                                class="btn-md inline-flex items-center justify-center gap-2 px-4 rounded-xl border border-wukirsari-primary bg-white hover:bg-wukirsari-sage text-wukirsari-primary transition-all cursor-pointer active:scale-95">
+                                onclick="openUploadBackupModal(this)"
+                                class="btn-md w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 rounded-xl border border-wukirsari-primary bg-white hover:bg-wukirsari-sage text-wukirsari-primary transition-colors cursor-pointer active:scale-95">
                             <x-icon name="upload" class="w-4 h-4 shrink-0" />
-                            <span>Unggah File Backup (.sql)</span>
+                            <span>Unggah Backup (.sql)</span>
                         </button>
 
-                        <form id="createBackupForm" action="{{ route('admin.security.backup.create') }}" method="POST">
+                        <form id="createBackupForm" action="{{ route('admin.security.backup.create') }}" method="POST" class="w-full sm:w-auto">
                             @csrf
                             <button type="submit"
                                     id="btnCreateBackup"
                                     @if(!$dbSummary['is_supported'] || !$dbSummary['mysqldump_path']) disabled @endif
-                                    class="btn-md inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover disabled:opacity-50 disabled:cursor-not-allowed text-white shadow-xs transition-all cursor-pointer active:scale-95">
+                                    class="btn-md w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover disabled:opacity-50 disabled:cursor-not-allowed text-white shadow-xs transition-colors cursor-pointer active:scale-95">
                                 <x-icon name="plus" class="w-4 h-4 shrink-0" />
                                 <span id="btnCreateBackupLabel">Buat Backup</span>
                             </button>
                         </form>
                     </div>
                 </div>
+
+                @if(!$dbSummary['is_supported'])
+                    <div class="px-4 sm:px-6 py-3 border-b border-wukirsari-border bg-amber-50/70 text-xs text-amber-900 font-medium">
+                        Tombol Buat Backup dinonaktifkan karena koneksi database saat ini ({{ strtoupper($dbSummary['driver']) }}) belum didukung.
+                    </div>
+                @elseif(!$dbSummary['mysqldump_path'])
+                    <div class="px-4 sm:px-6 py-3 border-b border-wukirsari-border bg-amber-50/70 text-xs text-amber-900 font-medium">
+                        Tombol Buat Backup dinonaktifkan karena perintah mysqldump belum terdeteksi di server.
+                    </div>
+                @elseif(empty($dbSummary['mysql_path']))
+                    <div class="px-4 sm:px-6 py-3 border-b border-wukirsari-border bg-amber-50/70 text-xs text-amber-900 font-medium">
+                        Tombol Restore dinonaktifkan karena perintah mysql belum terdeteksi di server. Unduh dan hapus backup tetap bisa dilakukan.
+                    </div>
+                @endif
 
                 <!-- Informasi Lingkungan Backup (Tanpa Kredensial Rahasia) -->
                 <div class="p-4 sm:p-6 border-b border-wukirsari-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-wukirsari-cream/30 text-xs">
@@ -280,7 +279,9 @@
                                         data-filename="{{ $backup['filename'] }}"
                                         data-action="{{ route('admin.security.backup.restore', $backup['filename']) }}"
                                         onclick="openRestoreBackupModal(this)"
-                                        title="Restore database" />
+                                        :disabled="empty($dbSummary['mysql_path'])"
+                                        class="disabled:opacity-40 disabled:cursor-not-allowed"
+                                        :title="empty($dbSummary['mysql_path']) ? 'Restore tidak tersedia: mysql tidak ditemukan' : 'Restore database'" />
                                     <x-action-button type="delete"
                                         data-filename="{{ $backup['filename'] }}"
                                         data-action="{{ route('admin.security.backup.delete', $backup['filename']) }}"
@@ -328,7 +329,9 @@
                                     data-filename="{{ $backup['filename'] }}"
                                     data-action="{{ route('admin.security.backup.restore', $backup['filename']) }}"
                                     onclick="openRestoreBackupModal(this)"
-                                    title="Restore database" />
+                                    :disabled="empty($dbSummary['mysql_path'])"
+                                    class="disabled:opacity-40 disabled:cursor-not-allowed"
+                                    :title="empty($dbSummary['mysql_path']) ? 'Restore tidak tersedia: mysql tidak ditemukan' : 'Restore database'" />
                                 <x-action-button type="delete"
                                     data-filename="{{ $backup['filename'] }}"
                                     data-action="{{ route('admin.security.backup.delete', $backup['filename']) }}"
@@ -355,34 +358,34 @@
         </div>
 
         <!-- TAB 2: AUDIT DEPENDENSI -->
-        <div id="tab-content-audit" class="security-tab-content hidden space-y-4 sm:space-y-6">
+        <div id="tab-content-audit" role="tabpanel" aria-labelledby="tab-btn-audit" class="security-tab-content hidden space-y-4 sm:space-y-6">
             <div class="bg-white rounded-2xl border border-wukirsari-border shadow-2xs overflow-hidden">
                 <div class="p-4 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-wukirsari-cream/50">
                     @php
-                        $auditHeaderBoxClass = match ($auditUiState) {
-                            'clean' => 'bg-emerald-50 text-emerald-800',
-                            'vulnerable' => 'bg-rose-50 text-rose-700',
-                            'failed' => 'bg-amber-50 text-amber-800',
-                            default => 'bg-wukirsari-sage text-merapiText-primary',
+                        $auditIconClass = match ($auditUiState) {
+                            'clean' => 'text-emerald-800',
+                            'vulnerable' => 'text-rose-700',
+                            'failed' => 'text-amber-800',
+                            default => 'text-merapiText-primary',
                         };
+                        $auditActionLabel = $auditReport === null ? 'Jalankan Audit' : 'Jalankan Audit Ulang';
                     @endphp
-                    <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl {{ $auditHeaderBoxClass }} flex items-center justify-center font-bold shrink-0">
-                            <x-icon name="clipboard-check" class="w-5 h-5" />
-                        </div>
+                    <div class="flex items-start gap-2.5">
+                        <x-icon name="clipboard-check" class="w-5 h-5 shrink-0 mt-0.5 {{ $auditIconClass }}" />
                         <div>
                             <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Audit Dependensi (Composer & NPM)</h2>
-                            <p class="text-xs text-merapiText-secondary">Menjalankan <code class="font-display font-semibold text-merapiText-primary">composer audit</code> dan <code class="font-display font-semibold text-merapiText-primary">npm.cmd audit</code> langsung tanpa memperbarui dependensi.</p>
+                            <p class="text-xs text-merapiText-secondary">Memeriksa celah keamanan paket PHP dan JavaScript yang terpasang tanpa mengubah versi paket.</p>
                         </div>
                     </div>
 
-                    <form action="{{ route('admin.security.audit.run') }}" method="POST">
+                    <form id="auditRunForm" action="{{ route('admin.security.audit.run') }}" method="POST" class="w-full sm:w-auto">
                         @csrf
                         <button type="submit"
+                                id="btnRunAudit"
                                 data-loading-text="Mengaudit..."
-                                class="btn-md inline-flex items-center gap-2 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover disabled:opacity-60 disabled:cursor-wait text-white shadow-xs transition-all cursor-pointer active:scale-95">
+                                class="btn-md w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover disabled:opacity-60 disabled:cursor-wait text-white shadow-xs transition-colors cursor-pointer active:scale-95">
                             <x-icon name="chart-bar" class="w-4 h-4 shrink-0" />
-                            <span>Jalankan Audit Ulang</span>
+                            <span id="btnRunAuditLabel">{{ $auditActionLabel }}</span>
                         </button>
                     </form>
                 </div>
@@ -391,10 +394,15 @@
                     <div class="p-6 sm:p-8 text-center space-y-2">
                         <p class="text-sm font-bold text-merapiText-primary">Audit Dependensi Belum Pernah Dijalankan</p>
                         <p class="text-xs text-merapiText-secondary max-w-xl mx-auto leading-relaxed">
-                            Klik tombol <strong>Jalankan Audit Ulang</strong> di atas untuk menjalankan pemeriksaan riil menggunakan <code class="font-display font-semibold text-merapiText-primary">composer audit --format=json</code> dan <code class="font-display font-semibold text-merapiText-primary">npm.cmd audit --json</code>. Hasil snapshot akan disimpan di <code class="font-display font-semibold text-merapiText-primary">storage/app/private/security/audit_report.json</code>.
+                            Klik tombol <strong>Jalankan Audit</strong> di atas untuk memeriksa paket aplikasi dan menyimpan ringkasan hasilnya ke folder privat server.
                         </p>
                     </div>
                 @else
+                    @if(!empty($auditReport['has_error']) && !empty($auditReport['any_success']))
+                        <div class="p-4 sm:p-6 border-b border-wukirsari-border bg-amber-50/60 text-xs text-amber-900 font-medium">
+                            Hasil audit belum lengkap: salah satu pemeriksaan gagal dijalankan. Periksa status tiap pemeriksaan di bawah ini.
+                        </div>
+                    @endif
                     <!-- Metadata Audit -->
                     <div class="p-4 sm:p-6 border-b border-wukirsari-border grid grid-cols-1 sm:grid-cols-3 gap-3 bg-wukirsari-cream/30 text-xs">
                         <div class="p-3 rounded-xl bg-white border border-wukirsari-border">
@@ -406,7 +414,7 @@
                             @if($auditUiState === 'clean')
                                 <span class="font-bold text-emerald-700 mt-0.5 block">Aman (0 Kerentanan)</span>
                             @elseif($auditUiState === 'vulnerable')
-                                <span class="font-bold text-rose-700 mt-0.5 block">Ada temuan ({{ $auditTotal }} Kerentanan)</span>
+                                <span class="font-bold text-rose-700 mt-0.5 block">Ada temuan ({{ $auditTotal }} Kerentanan){{ !empty($auditReport['has_error']) ? ' - sebagian gagal' : '' }}</span>
                             @elseif($auditUiState === 'unavailable')
                                 <span class="font-bold text-merapiText-secondary mt-0.5 block">Belum tersedia: Perintah audit belum tersedia di server ini.</span>
                             @else
@@ -422,31 +430,31 @@
                     <!-- Ringkasan Jumlah Kerentanan per Severity -->
                     @if(is_array($auditCounts))
                     <div class="p-4 sm:p-6 border-b border-wukirsari-border space-y-3">
-                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-merapiText-secondary">Ringkasan Kerentanan Berdasarkan Tingkat Risiko</h3>
+                        <h3 class="text-xs font-bold text-merapiText-secondary">Ringkasan kerentanan berdasarkan tingkat risiko</h3>
                         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 text-center">
                             <div class="p-3 rounded-xl border {{ $auditCounts['critical'] > 0 ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-wukirsari-cream border-wukirsari-border text-merapiText-primary' }}">
                                 <span class="text-xs font-bold block">Critical</span>
-                                <span class="text-xl font-black font-display block mt-0.5">{{ $auditCounts['critical'] }}</span>
+                                <span class="text-xl font-bold font-display block mt-0.5">{{ $auditCounts['critical'] }}</span>
                             </div>
                             <div class="p-3 rounded-xl border {{ $auditCounts['high'] > 0 ? 'bg-orange-50 border-orange-200 text-orange-800' : 'bg-wukirsari-cream border-wukirsari-border text-merapiText-primary' }}">
                                 <span class="text-xs font-bold block">High</span>
-                                <span class="text-xl font-black font-display block mt-0.5">{{ $auditCounts['high'] }}</span>
+                                <span class="text-xl font-bold font-display block mt-0.5">{{ $auditCounts['high'] }}</span>
                             </div>
                             <div class="p-3 rounded-xl border {{ $auditCounts['moderate'] > 0 ? 'bg-amber-50 border-amber-200 text-amber-800' : 'bg-wukirsari-cream border-wukirsari-border text-merapiText-primary' }}">
                                 <span class="text-xs font-bold block">Moderate / Medium</span>
-                                <span class="text-xl font-black font-display block mt-0.5">{{ $auditCounts['moderate'] }}</span>
+                                <span class="text-xl font-bold font-display block mt-0.5">{{ $auditCounts['moderate'] }}</span>
                             </div>
                             <div class="p-3 rounded-xl border {{ $auditCounts['low'] > 0 ? 'bg-sky-50 border-sky-200 text-sky-800' : 'bg-wukirsari-cream border-wukirsari-border text-merapiText-primary' }}">
                                 <span class="text-xs font-bold block">Low</span>
-                                <span class="text-xl font-black font-display block mt-0.5">{{ $auditCounts['low'] }}</span>
+                                <span class="text-xl font-bold font-display block mt-0.5">{{ $auditCounts['low'] }}</span>
                             </div>
                             <div class="p-3 rounded-xl border {{ $auditCounts['informational'] > 0 ? 'bg-slate-100 border-slate-300 text-slate-800' : 'bg-wukirsari-cream border-wukirsari-border text-merapiText-primary' }}">
                                 <span class="text-xs font-bold block">Informational</span>
-                                <span class="text-xl font-black font-display block mt-0.5">{{ $auditCounts['informational'] }}</span>
+                                <span class="text-xl font-bold font-display block mt-0.5">{{ $auditCounts['informational'] }}</span>
                             </div>
                             <div class="p-3 rounded-xl border {{ $auditCounts['total'] > 0 ? 'bg-rose-100 border-rose-300 text-rose-900' : 'bg-emerald-50 border-emerald-200 text-emerald-800' }}">
                                 <span class="text-xs font-bold block">Total</span>
-                                <span class="text-xl font-black font-display block mt-0.5">{{ $auditCounts['total'] }}</span>
+                                <span class="text-xl font-bold font-display block mt-0.5">{{ $auditCounts['total'] }}</span>
                             </div>
                         </div>
                     </div>
@@ -539,7 +547,7 @@
                             </td>
                             <td class="py-3 px-4">
                                 <span class="font-semibold text-merapiText-primary block">{{ $pkg['title'] ?? '-' }}</span>
-                                @if(!empty($pkg['link']))
+                                @if(!empty($pkg['link']) && preg_match('/^https?:\/\//i', (string) $pkg['link']))
                                     <a href="{{ $pkg['link'] }}" target="_blank" rel="noopener noreferrer" class="text-xs text-emerald-700 hover:underline font-display break-all">
                                         {{ $pkg['link'] }}
                                     </a>
@@ -559,9 +567,11 @@
                                     <p class="text-xs font-bold text-merapiText-secondary">Data paket belum tersedia karena perintah audit belum tersedia di server ini.</p>
                                 @elseif($auditUiState === 'failed')
                                     <p class="text-xs font-bold text-amber-700">Data paket belum tersedia karena pemeriksaan audit gagal dijalankan.</p>
+                                @elseif($auditUiState === 'vulnerable')
+                                    <p class="text-xs font-bold text-rose-700">Terdeteksi {{ $auditTotal }} temuan, namun rincian daftar paket tidak tersedia pada snapshot ini.</p>
                                 @else
                                     <p class="text-sm font-bold text-emerald-800">Tidak ada paket terdampak kerentanan (0 kerentanan)</p>
-                                    <p class="text-xs text-merapiText-secondary mt-1">Berdasarkan hasil langsung dari <code class="font-display font-semibold">composer audit</code> dan <code class="font-display font-semibold">npm.cmd audit</code> pada pemeriksaan terakhir.</p>
+                                    <p class="text-xs text-merapiText-secondary mt-1">Berdasarkan hasil pemeriksaan Composer dan NPM terakhir.</p>
                                 @endif
                             </td>
                         </tr>
@@ -572,25 +582,24 @@
         </div>
 
         <!-- TAB 3: SECURITY HEADERS -->
-        <div id="tab-content-headers" class="security-tab-content hidden space-y-4 sm:space-y-6">
+        <div id="tab-content-headers" role="tabpanel" aria-labelledby="tab-btn-headers" class="security-tab-content hidden space-y-4 sm:space-y-6">
             <div class="bg-white rounded-2xl border border-wukirsari-border shadow-2xs overflow-hidden">
                 <div class="p-4 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-wukirsari-cream/50">
-                    <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sky-50 text-sky-800 flex items-center justify-center font-bold shrink-0">
-                            <x-icon name="shield-check" class="w-5 h-5 text-sky-700" />
-                        </div>
+                    <div class="flex items-start gap-2.5">
+                        <x-icon name="shield-check" class="w-5 h-5 text-sky-700 shrink-0 mt-0.5" />
                         <div>
                             <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Status Konfigurasi Security Headers</h2>
-                            <p class="text-xs text-merapiText-secondary">Pemeriksaan <em>read-only</em> terhadap middleware <code class="font-display font-semibold text-merapiText-primary">SecurityHeaders.php</code>, pendaftaran <code class="font-display font-semibold text-merapiText-primary">bootstrap/app.php</code>, dan respons HTTP aplikasi.</p>
+                            <p class="text-xs text-merapiText-secondary">Pemeriksaan <em>read-only</em> terhadap header keamanan yang dikirim pada respons aplikasi.</p>
                         </div>
                     </div>
 
-                    <form action="{{ route('admin.security.headers.check') }}" method="POST">
+                    <form id="checkHeadersForm" action="{{ route('admin.security.headers.check') }}" method="POST" class="w-full sm:w-auto">
                         @csrf
                         <button type="submit"
-                                class="btn-md inline-flex items-center gap-2 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-xs transition-all cursor-pointer active:scale-95">
+                                id="btnCheckHeaders"
+                                class="btn-md w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover disabled:opacity-60 disabled:cursor-wait text-white shadow-xs transition-colors cursor-pointer active:scale-95">
                             <x-icon name="check" class="w-4 h-4 shrink-0" />
-                            <span>Periksa Ulang Headers</span>
+                            <span id="btnCheckHeadersLabel">Periksa Ulang Headers</span>
                         </button>
                     </form>
                 </div>
@@ -678,12 +687,20 @@
                         <td class="py-3.5 px-4 font-display text-xs">
                             @if($header['is_active'])
                                 <code class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200/70 break-all">{{ $header['value'] }}</code>
+                            @elseif(!empty($header['report_only_value']))
+                                <div class="space-y-1">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-sky-50 text-sky-800 border border-sky-200 font-semibold text-xs">Mode pantau (Report-Only)</span>
+                                    <code class="block px-2 py-1 rounded-lg bg-wukirsari-cream text-merapiText-secondary border border-wukirsari-border break-all">{{ $header['report_only_value'] }}</code>
+                                </div>
                             @else
                                 <span class="text-merapiText-muted italic">Tidak terpasang pada respons HTTP</span>
                             @endif
                         </td>
                         <td class="py-3.5 px-4 text-merapiText-secondary">
                             {{ $header['description'] }}
+                            @if(!empty($header['report_only_value']))
+                                <span class="block mt-1 text-sky-800 font-medium">Saat ini berjalan sebagai Report-Only (mencatat pelanggaran tanpa memblokir).</span>
+                            @endif
                         </td>
                     </tr>
                     @endforeach
@@ -691,48 +708,19 @@
             </div>
         </div>
 
-        <!-- TAB 4: SECURITY SCAN (OWASP ZAP) -->
-        <div id="tab-content-scan" class="security-tab-content hidden space-y-4 sm:space-y-6">
-            <div class="bg-white rounded-2xl border border-wukirsari-border shadow-2xs overflow-hidden">
-                <div class="p-4 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-wukirsari-cream/50">
-                    <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold shrink-0">
-                            <x-icon name="eye" class="w-5 h-5" />
-                        </div>
-                        <div>
-                            <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Security Scan (OWASP ZAP)</h2>
-                            <p class="text-xs text-merapiText-secondary">Ringkasan laporan pengujian kerentanan aplikasi web menggunakan OWASP ZAP.</p>
-                        </div>
-                    </div>
-                    <x-badge status="INACTIVE" label="Belum Scan" :dot="true" />
-                </div>
-                <div class="p-6 sm:p-10 text-center space-y-3">
-                    <div class="w-12 h-12 rounded-2xl bg-wukirsari-sage border border-wukirsari-border flex items-center justify-center mx-auto text-wukirsari-primary">
-                        <x-icon name="eye" class="w-6 h-6" />
-                    </div>
-                    <h3 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Belum Ada Laporan Pemindaian OWASP ZAP</h3>
-                    <p class="text-sm text-merapiText-secondary max-w-2xl mx-auto leading-relaxed">
-                        Laporan OWASP ZAP berfungsi merangkum hasil pemindaian keamanan dinamis pada aplikasi yang sedang berjalan (seperti celah XSS, injeksi SQL, atau konfigurasi header yang kurang aman). Untuk menambahkan hasil pemindaian, jalankan Baseline atau Full Scan di aplikasi OWASP ZAP terhadap URL situs, lalu ekspor laporannya dalam format JSON atau HTML ke penyimpanan privat <span class="font-display font-semibold text-merapiText-primary">storage/app/private/</span> saat modul laporan Tahap 5 diaktifkan.
-                    </p>
-                </div>
-            </div>
-        </div>
-
     </main>
 
     <!-- MODAL KONFIRMASI RESTORE DATABASE -->
-    <div id="modalRestoreBackup" role="dialog" aria-modal="true" aria-label="Konfirmasi Restore Database" onclick="if(event.target === this) closeRestoreBackupModal()" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
-        <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-wukirsari-border space-y-4">
+    <div id="modalRestoreBackup" role="dialog" aria-modal="true" aria-labelledby="restoreModalTitle" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
+        <div class="relative bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-wukirsari-border space-y-4">
             <button type="button" onclick="closeRestoreBackupModal()" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup modal restore">
                 <x-icon name="x-mark" class="w-4 h-4" />
             </button>
 
-            <div class="flex items-center gap-3 pr-8">
-                <div class="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 flex items-center justify-center shrink-0">
-                    <x-icon name="restore" class="w-5 h-5" />
-                </div>
+            <div class="flex items-start gap-2.5 pr-8">
+                <x-icon name="restore" class="w-5 h-5 text-rose-700 shrink-0 mt-0.5" />
                 <div>
-                    <h2 class="text-base sm:text-lg font-black text-merapiText-primary font-display">Restore Database</h2>
+                    <h2 id="restoreModalTitle" class="text-base sm:text-lg font-bold text-merapiText-primary font-display">Restore Database</h2>
                     <p id="restoreModalFilename" class="text-xs font-display font-bold text-merapiText-secondary break-all">-</p>
                 </div>
             </div>
@@ -749,26 +737,32 @@
                 @csrf
                 <div>
                     <label for="restoreConfirmInput" class="block text-xs font-bold text-merapiText-primary mb-1.5">
-                        Ketik kata <span class="text-rose-700 font-black">RESTORE</span> untuk mengaktifkan tombol
+                        Ketik kata <span class="text-rose-700 font-bold">RESTORE</span> untuk mengaktifkan tombol
                     </label>
                     <input id="restoreConfirmInput" name="confirmation" type="text" autocomplete="off" placeholder="Ketik RESTORE"
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:ring-2 focus:ring-rose-500">
+                           class="w-full min-h-11 px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:ring-2 focus:ring-rose-500">
                 </div>
 
                 <div>
                     <label for="restoreAdminPassword" class="block text-xs font-bold text-merapiText-primary mb-1.5">
                         Kata Sandi Admin
                     </label>
-                    <input id="restoreAdminPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi admin"
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:ring-2 focus:ring-rose-500">
+                    <div class="relative">
+                        <input id="restoreAdminPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi admin"
+                               class="w-full min-h-11 pl-3.5 pr-11 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:ring-2 focus:ring-rose-500">
+                        <button type="button" onclick="togglePasswordVisibility(this, 'restoreAdminPassword')" class="btn-icon w-10 h-10 absolute inset-y-0 right-1 my-auto rounded-full flex items-center justify-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" aria-label="Tampilkan kata sandi">
+                            <span class="icon-eye flex items-center"><x-icon name="eye" class="w-4 h-4" /></span>
+                            <span class="icon-eye-slash hidden flex items-center"><x-icon name="eye-slash" class="w-4 h-4 text-wukirsari-primary" /></span>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="flex items-center gap-3 pt-1">
-                    <button type="button" onclick="closeRestoreBackupModal()" class="btn-sm flex-1 px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition-all cursor-pointer">
+                    <button type="button" onclick="closeRestoreBackupModal()" class="btn-sm flex-1 px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition-colors cursor-pointer">
                         Batal
                     </button>
                     <button type="submit" id="btnRestoreSubmit" disabled
-                            class="btn-sm flex-1 px-4 rounded-xl bg-rose-700 hover:bg-rose-800 disabled:opacity-50 disabled:cursor-not-allowed text-white transition-all cursor-pointer">
+                            class="btn-sm flex-1 px-4 rounded-xl bg-rose-700 hover:bg-rose-800 disabled:opacity-50 disabled:cursor-not-allowed text-white transition-colors cursor-pointer">
                         Restore Database
                     </button>
                 </div>
@@ -777,14 +771,14 @@
     </div>
 
     <!-- MODAL KONFIRMASI HAPUS FILE BACKUP -->
-    <div id="modalDeleteBackup" role="dialog" aria-modal="true" aria-label="Hapus File Backup" onclick="if(event.target === this) closeDeleteBackupModal()" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
-        <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-wukirsari-border space-y-4">
+    <div id="modalDeleteBackup" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
+        <div class="relative bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-wukirsari-border space-y-4">
             <button type="button" onclick="closeDeleteBackupModal()" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup modal hapus">
                 <x-icon name="x-mark" class="w-4 h-4" />
             </button>
 
             <div class="pr-8">
-                <h2 class="text-base sm:text-lg font-black text-merapiText-primary font-display">Hapus File Backup</h2>
+                <h2 id="deleteModalTitle" class="text-base sm:text-lg font-bold text-merapiText-primary font-display">Hapus File Backup</h2>
                 <p id="deleteModalFilename" class="text-xs font-display font-bold text-merapiText-secondary break-all">-</p>
             </div>
 
@@ -797,30 +791,34 @@
                 @method('DELETE')
                 <div>
                     <label for="deleteAdminPassword" class="block text-xs font-bold text-merapiText-primary mb-1.5">Kata Sandi Admin</label>
-                    <input id="deleteAdminPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi admin"
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:ring-2 focus:ring-rose-500">
+                    <div class="relative">
+                        <input id="deleteAdminPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi admin"
+                               class="w-full min-h-11 pl-3.5 pr-11 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:ring-2 focus:ring-rose-500">
+                        <button type="button" onclick="togglePasswordVisibility(this, 'deleteAdminPassword')" class="btn-icon w-10 h-10 absolute inset-y-0 right-1 my-auto rounded-full flex items-center justify-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" aria-label="Tampilkan kata sandi">
+                            <span class="icon-eye flex items-center"><x-icon name="eye" class="w-4 h-4" /></span>
+                            <span class="icon-eye-slash hidden flex items-center"><x-icon name="eye-slash" class="w-4 h-4 text-wukirsari-primary" /></span>
+                        </button>
+                    </div>
                 </div>
                 <div class="flex items-center gap-3 pt-1">
-                    <button type="button" onclick="closeDeleteBackupModal()" class="btn-sm flex-1 px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition-all cursor-pointer">Batal</button>
-                    <button type="submit" id="btnDeleteBackupSubmit" class="btn-sm flex-1 px-4 rounded-xl bg-rose-700 hover:bg-rose-800 disabled:opacity-50 disabled:cursor-not-allowed text-white transition-all cursor-pointer">Ya, Hapus File</button>
+                    <button type="button" onclick="closeDeleteBackupModal()" class="btn-sm flex-1 px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition-colors cursor-pointer">Batal</button>
+                    <button type="submit" id="btnDeleteBackupSubmit" class="btn-sm flex-1 px-4 rounded-xl bg-rose-700 hover:bg-rose-800 disabled:opacity-50 disabled:cursor-not-allowed text-white transition-colors cursor-pointer">Ya, Hapus File</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- MODAL UNGGAH FILE BACKUP (.sql) -->
-    <div id="modalUploadBackup" role="dialog" aria-modal="true" aria-label="Unggah File Backup" onclick="if(event.target === this) closeUploadBackupModal()" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
-        <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-wukirsari-border space-y-4">
+    <div id="modalUploadBackup" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
+        <div class="relative bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-wukirsari-border space-y-4">
             <button type="button" onclick="closeUploadBackupModal()" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup modal unggah">
                 <x-icon name="x-mark" class="w-4 h-4" />
             </button>
 
-            <div class="flex items-center gap-3 pr-8">
-                <div class="w-11 h-11 rounded-2xl bg-wukirsari-sage border border-wukirsari-border text-wukirsari-primary flex items-center justify-center shrink-0">
-                    <x-icon name="upload" class="w-5 h-5" />
-                </div>
+            <div class="flex items-start gap-2.5 pr-8">
+                <x-icon name="upload" class="w-5 h-5 text-wukirsari-primary shrink-0 mt-0.5" />
                 <div>
-                    <h2 class="text-base sm:text-lg font-black text-merapiText-primary font-display">Unggah File Backup (.sql)</h2>
+                    <h2 id="uploadModalTitle" class="text-base sm:text-lg font-bold text-merapiText-primary font-display">Unggah File Backup (.sql)</h2>
                     <p class="text-xs text-merapiText-secondary">Simpan arsip SQL ke folder privat tanpa memulihkan otomatis</p>
                 </div>
             </div>
@@ -836,7 +834,7 @@
                         Pilih File Backup (.sql)
                     </label>
                     <input id="uploadBackupFile" name="backup_file" type="file" accept=".sql" required
-                           class="w-full min-h-11 px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm text-merapiText-primary file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-wukirsari-border file:text-xs file:font-semibold file:bg-wukirsari-sage file:text-merapiText-primary hover:file:bg-wukirsari-cream cursor-pointer">
+                           class="w-full min-h-11 px-3 py-2 rounded-xl border border-[#5C6B5F] bg-white text-xs sm:text-sm text-merapiText-primary file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-[#5C6B5F] file:text-xs file:font-semibold file:bg-wukirsari-sage file:text-merapiText-primary hover:file:bg-wukirsari-cream cursor-pointer">
                     <p class="text-xs text-merapiText-secondary mt-1.5">
                         Batas ukuran maksimum: <strong class="text-merapiText-primary">{{ $maxUploadSizeHuman ?? '2 MB' }}</strong> (sesuai batas server PHP).
                     </p>
@@ -849,7 +847,7 @@
                     <div class="relative">
                         <input id="uploadAdminPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi admin Anda"
                                class="w-full min-h-11 pl-3.5 pr-11 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm text-merapiText-primary focus:ring-2 focus:ring-wukirsari-primary">
-                        <button type="button" onclick="toggleUploadPasswordVisibility(this)" class="btn-icon w-10 h-10 absolute inset-y-0 right-1 my-auto rounded-full flex items-center justify-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" aria-label="Tampilkan kata sandi">
+                        <button type="button" onclick="togglePasswordVisibility(this, 'uploadAdminPassword')" class="btn-icon w-10 h-10 absolute inset-y-0 right-1 my-auto rounded-full flex items-center justify-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" aria-label="Tampilkan kata sandi">
                             <span class="icon-eye flex items-center"><x-icon name="eye" class="w-4 h-4" /></span>
                             <span class="icon-eye-slash hidden flex items-center"><x-icon name="eye-slash" class="w-4 h-4 text-wukirsari-primary" /></span>
                         </button>
@@ -857,11 +855,11 @@
                 </div>
 
                 <div class="flex items-center gap-3 pt-1">
-                    <button type="button" onclick="closeUploadBackupModal()" class="btn-sm flex-1 px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition-all cursor-pointer">
+                    <button type="button" onclick="closeUploadBackupModal()" class="btn-sm flex-1 px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition-colors cursor-pointer">
                         Batal
                     </button>
                     <button type="submit" id="btnUploadSubmit"
-                            class="btn-sm flex-1 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover disabled:opacity-60 disabled:cursor-wait text-white transition-all cursor-pointer">
+                            class="btn-sm flex-1 px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover disabled:opacity-60 disabled:cursor-wait text-white transition-colors cursor-pointer">
                         Unggah Backup
                     </button>
                 </div>
@@ -870,20 +868,44 @@
     </div>
 
     <script>
-        function openUploadBackupModal() {
+        let lastSecurityModalTrigger = null;
+
+        function resetPasswordToggle(inputId) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            input.type = 'password';
+            const btn = input.parentElement ? input.parentElement.querySelector('button[aria-label*="kata sandi"]') : null;
+            if (!btn) return;
+            const eye = btn.querySelector('.icon-eye');
+            const eyeSlash = btn.querySelector('.icon-eye-slash');
+            if (eye && eyeSlash) {
+                eye.classList.remove('hidden');
+                eyeSlash.classList.add('hidden');
+            }
+            btn.setAttribute('aria-label', 'Tampilkan kata sandi');
+        }
+
+        function restoreModalTriggerFocus() {
+            if (lastSecurityModalTrigger && typeof lastSecurityModalTrigger.focus === 'function') {
+                lastSecurityModalTrigger.focus();
+            }
+            lastSecurityModalTrigger = null;
+        }
+
+        function openUploadBackupModal(triggerBtn) {
             const modal = document.getElementById('modalUploadBackup');
             const form = document.getElementById('uploadBackupForm');
             const fileInput = document.getElementById('uploadBackupFile');
-            const passInput = document.getElementById('uploadAdminPassword');
             const submitBtn = document.getElementById('btnUploadSubmit');
             if (!modal || !form) return;
 
+            lastSecurityModalTrigger = triggerBtn || document.activeElement;
             if (modal.parentElement !== document.body) {
                 document.body.appendChild(modal);
             }
 
             form.reset();
-            if (passInput) passInput.type = 'password';
+            resetPasswordToggle('uploadAdminPassword');
             if (submitBtn) {
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Unggah Backup';
@@ -894,11 +916,14 @@
 
         function closeUploadBackupModal() {
             const modal = document.getElementById('modalUploadBackup');
-            if (modal) modal.classList.add('hidden');
+            if (modal && !modal.classList.contains('hidden')) {
+                modal.classList.add('hidden');
+                restoreModalTriggerFocus();
+            }
         }
 
-        function toggleUploadPasswordVisibility(btn) {
-            const input = document.getElementById('uploadAdminPassword');
+        function togglePasswordVisibility(btn, inputId) {
+            const input = document.getElementById(inputId);
             if (!input) return;
             const show = input.type === 'password';
             input.type = show ? 'text' : 'password';
@@ -910,6 +935,7 @@
             }
             btn.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
         }
+
         function openRestoreBackupModal(triggerBtn) {
             const modal = document.getElementById('modalRestoreBackup');
             const form = document.getElementById('restoreBackupForm');
@@ -919,6 +945,7 @@
             const submitBtn = document.getElementById('btnRestoreSubmit');
             if (!modal || !form || !input || !submitBtn) return;
 
+            lastSecurityModalTrigger = triggerBtn || document.activeElement;
             if (modal.parentElement !== document.body) {
                 document.body.appendChild(modal);
             }
@@ -927,6 +954,7 @@
             if (fileLabel) fileLabel.textContent = triggerBtn.getAttribute('data-filename') || '';
             input.value = '';
             if (passInput) passInput.value = '';
+            resetPasswordToggle('restoreAdminPassword');
             submitBtn.disabled = true;
             submitBtn.textContent = 'Restore Database';
             modal.classList.remove('hidden');
@@ -935,7 +963,10 @@
 
         function closeRestoreBackupModal() {
             const modal = document.getElementById('modalRestoreBackup');
-            if (modal) modal.classList.add('hidden');
+            if (modal && !modal.classList.contains('hidden')) {
+                modal.classList.add('hidden');
+                restoreModalTriggerFocus();
+            }
         }
 
         function openDeleteBackupModal(triggerBtn) {
@@ -946,6 +977,7 @@
             const submitBtn = document.getElementById('btnDeleteBackupSubmit');
             if (!modal || !form || !passInput || !submitBtn) return;
 
+            lastSecurityModalTrigger = triggerBtn || document.activeElement;
             if (modal.parentElement !== document.body) {
                 document.body.appendChild(modal);
             }
@@ -953,6 +985,7 @@
             form.action = triggerBtn.getAttribute('data-action') || '';
             if (fileLabel) fileLabel.textContent = triggerBtn.getAttribute('data-filename') || '';
             passInput.value = '';
+            resetPasswordToggle('deleteAdminPassword');
             submitBtn.disabled = false;
             submitBtn.textContent = 'Ya, Hapus File';
             modal.classList.remove('hidden');
@@ -961,8 +994,12 @@
 
         function closeDeleteBackupModal() {
             const modal = document.getElementById('modalDeleteBackup');
-            if (modal) modal.classList.add('hidden');
+            if (modal && !modal.classList.contains('hidden')) {
+                modal.classList.add('hidden');
+                restoreModalTriggerFocus();
+            }
         }
+
         function switchSecurityTab(tabName) {
             document.querySelectorAll('.security-tab-content').forEach(el => el.classList.add('hidden'));
 
@@ -996,13 +1033,34 @@
 
         function syncSecurityTabFromHash() {
             const hash = window.location.hash.replace('#', '');
-            const validTabs = ['backup', 'audit', 'headers', 'scan'];
+            const validTabs = ['backup', 'audit', 'headers'];
             switchSecurityTab(validTabs.includes(hash) ? hash : 'backup');
         }
         window.addEventListener('hashchange', syncSecurityTabFromHash);
 
         document.addEventListener('DOMContentLoaded', function() {
             syncSecurityTabFromHash();
+
+            const tablist = document.querySelector('[role="tablist"]');
+            if (tablist) {
+                const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+                tablist.addEventListener('keydown', function(e) {
+                    const currentIdx = tabs.indexOf(document.activeElement);
+                    if (currentIdx === -1) return;
+                    let nextIdx = null;
+                    if (e.key === 'ArrowRight') nextIdx = (currentIdx + 1) % tabs.length;
+                    else if (e.key === 'ArrowLeft') nextIdx = (currentIdx - 1 + tabs.length) % tabs.length;
+                    else if (e.key === 'Home') nextIdx = 0;
+                    else if (e.key === 'End') nextIdx = tabs.length - 1;
+                    if (nextIdx !== null) {
+                        e.preventDefault();
+                        const nextTab = tabs[nextIdx];
+                        const name = nextTab.id.replace('tab-btn-', '');
+                        switchSecurityTab(name);
+                        nextTab.focus();
+                    }
+                });
+            }
 
             const createForm = document.getElementById('createBackupForm');
             const createBtn = document.getElementById('btnCreateBackup');
@@ -1011,6 +1069,26 @@
                 createForm.addEventListener('submit', function() {
                     createBtn.disabled = true;
                     createLabel.textContent = 'Membuat backup...';
+                });
+            }
+
+            const auditForm = document.getElementById('auditRunForm');
+            const auditBtn = document.getElementById('btnRunAudit');
+            const auditLabel = document.getElementById('btnRunAuditLabel');
+            if (auditForm && auditBtn && auditLabel) {
+                auditForm.addEventListener('submit', function() {
+                    auditBtn.disabled = true;
+                    auditLabel.textContent = auditBtn.getAttribute('data-loading-text') || 'Mengaudit...';
+                });
+            }
+
+            const headersForm = document.getElementById('checkHeadersForm');
+            const headersBtn = document.getElementById('btnCheckHeaders');
+            const headersLabel = document.getElementById('btnCheckHeadersLabel');
+            if (headersForm && headersBtn && headersLabel) {
+                headersForm.addEventListener('submit', function() {
+                    headersBtn.disabled = true;
+                    headersLabel.textContent = 'Memeriksa...';
                 });
             }
 
@@ -1078,6 +1156,9 @@
                 if (e.key === 'Escape') {
                     if (restoreModal && !restoreModal.classList.contains('hidden')) {
                         closeRestoreBackupModal();
+                    }
+                    if (deleteModal && !deleteModal.classList.contains('hidden')) {
+                        closeDeleteBackupModal();
                     }
                     if (uploadModal && !uploadModal.classList.contains('hidden')) {
                         closeUploadBackupModal();

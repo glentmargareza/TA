@@ -998,6 +998,37 @@ class SecurityMaintenanceService
         return null;
     }
 
+    private function buildAuditProcessEnvironment(): array
+    {
+        if (DIRECTORY_SEPARATOR !== '\\') {
+            return [];
+        }
+
+        $env = $this->backupRunner->buildProcessEnvironment();
+
+        // Teruskan variabel profil Windows agar composer/npm/node dapat membaca cache & config
+        foreach (['USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'HOMEDRIVE', 'HOMEPATH', 'COMPOSER_HOME', 'ProgramFiles', 'ProgramFiles(x86)'] as $key) {
+            $value = getenv($key);
+            if ($value === false || $value === '') {
+                $value = $_SERVER[$key] ?? $_ENV[$key] ?? '';
+            }
+            if (is_string($value) && $value !== '') {
+                $env[$key] = $value;
+            }
+        }
+
+        // Pastikan direktori php.exe (PHP_BINARY) selalu ada di PATH agar composer.bat bisa memanggil php
+        $phpDir = dirname(PHP_BINARY);
+        if ($phpDir !== '' && is_dir($phpDir)) {
+            $currentPath = (string) ($env['PATH'] ?? '');
+            if ($currentPath === '' || stripos($currentPath, $phpDir) === false) {
+                $env['PATH'] = $phpDir.($currentPath !== '' ? ';'.$currentPath : '');
+            }
+        }
+
+        return $env;
+    }
+
     private function runComposerAudit(): array
     {
         $binary = $this->detectComposerPath();
@@ -1020,7 +1051,7 @@ class SecurityMaintenanceService
         $process = new Process(
             [$binary, 'audit', '--format=json', '--no-interaction'],
             base_path(),
-            null,
+            $this->buildAuditProcessEnvironment(),
             null,
             120
         );
@@ -1065,7 +1096,7 @@ class SecurityMaintenanceService
             ? ['cmd', '/c', $binary, 'audit', '--json']
             : [$binary, 'audit', '--json'];
 
-        $process = new Process($command, base_path(), null, null, 120);
+        $process = new Process($command, base_path(), $this->buildAuditProcessEnvironment(), null, 120);
 
         try {
             $process->run();
@@ -1348,6 +1379,14 @@ class SecurityMaintenanceService
         foreach ($targetHeaders as $headerName => $description) {
             $actualValue = $responseHeaders ? $responseHeaders->get($headerName) : null;
             $isActive = is_string($actualValue) && trim($actualValue) !== '';
+            $reportOnlyValue = null;
+
+            if ($headerName === 'Content-Security-Policy' && ! $isActive && $responseHeaders) {
+                $ro = $responseHeaders->get('Content-Security-Policy-Report-Only');
+                if (is_string($ro) && trim($ro) !== '') {
+                    $reportOnlyValue = $ro;
+                }
+            }
 
             if ($isActive) {
                 $activeCount++;
@@ -1356,6 +1395,7 @@ class SecurityMaintenanceService
             $items[] = [
                 'name' => $headerName,
                 'value' => $isActive ? $actualValue : null,
+                'report_only_value' => $reportOnlyValue,
                 'is_active' => $isActive,
                 'status_label' => $responseHeaders === null
                     ? 'Gagal Diperiksa'

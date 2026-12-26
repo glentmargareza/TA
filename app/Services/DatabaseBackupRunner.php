@@ -252,7 +252,7 @@ class DatabaseBackupRunner
      *
      * @return array<string, string>
      */
-    private function buildProcessEnvironment(): array
+    public function buildProcessEnvironment(): array
     {
         if (DIRECTORY_SEPARATOR !== '\\') {
             return [];

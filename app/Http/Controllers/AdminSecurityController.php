@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
@@ -64,7 +65,11 @@ class AdminSecurityController extends Controller
         ))->withQueryString()->fragment('backup');
 
         $auditReport = $this->securityService->getLatestAuditReport();
-        $headersReport = $this->securityService->inspectSecurityHeaders();
+        $headersReport = Cache::remember(
+            'security_headers_report',
+            300,
+            fn () => $this->securityService->inspectSecurityHeaders()
+        );
         $maxUploadSizeHuman = $dbSummary['max_upload_size_human'] ?? '2.00 MB';
 
         return view('admin.security', compact(
@@ -144,9 +149,13 @@ class AdminSecurityController extends Controller
             false
         );
 
-        return response()->download($path, basename($path), [
+        $response = response()->download($path, basename($path), [
             'Content-Type' => 'application/sql; charset=UTF-8',
+            'Pragma' => 'no-cache',
         ], 'attachment');
+        $response->headers->set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+
+        return $response;
     }
 
     /**
@@ -335,7 +344,7 @@ class AdminSecurityController extends Controller
             ]);
 
             return redirect()->to(route('admin.security').'#backup')
-                ->with('error', 'Restore database belum berhasil dijalankan. Data sebelumnya tetap aman. Silakan coba lagi.');
+                ->with('error', 'Restore database belum berhasil dijalankan. Backup pengaman otomatis tersimpan sebelum proses dijalankan. Silakan coba lagi.');
         }
     }
 
@@ -391,6 +400,7 @@ class AdminSecurityController extends Controller
 
         try {
             $report = $this->securityService->inspectSecurityHeaders();
+            Cache::put('security_headers_report', $report, 300);
 
             ActivityLog::logAdmin(
                 'Pemeriksaan Security Headers',
