@@ -353,10 +353,6 @@
                                             <x-icon name="info" class="w-3.5 h-3.5 text-merapiText-muted shrink-0" />
                                             <span class="truncate">{{ $b->customer_notes }}</span>
                                         </div>
-                                        @elseif($assign->driver?->phone_number)
-                                        <div class="text-xs text-merapiText-secondary truncate max-w-[190px]">
-                                            HP: {{ $assign->driver->phone_number }}
-                                        </div>
                                         @endif
                                     </div>
                                     @else
@@ -666,7 +662,7 @@
                                 <select name="driver_id" id="assign_driver_select" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:ring-2 focus:ring-emerald-500 font-semibold cursor-pointer">
                                     <option value="random">Auto-Alokasi Paguyuban (Acak / Giliran Driver)</option>
                                     @foreach($drivers as $d)
-                                    <option value="{{ $d->id }}">{{ $d->full_name }} (HP: {{ $d->phone_number }})</option>
+                                    <option value="{{ $d->id }}">{{ $d->full_name }}</option>
                                     @endforeach
                                 </select>
                                 <span class="text-xs text-merapiText-muted block mt-1">*Jika pemesan me-request driver tertentu, pilih langsung namanya dari daftar di atas.</span>

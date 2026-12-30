@@ -2245,7 +2245,6 @@ class AdminController extends Controller
         $validated = $request->validate([
             'plate_number' => 'required|string|max:20|unique:jeeps,plate_number',
             'driver_name' => 'required|string|max:100',
-            'driver_phone' => 'nullable|string|max:20',
             'model_name' => 'nullable|string|max:100',
             'status' => 'required|in:READY,MAINTENANCE',
         ], [
@@ -2259,13 +2258,9 @@ class AdminController extends Controller
         $status = $validated['status'];
         $isActive = ($status === 'READY');
 
-        $phone = ! empty($validated['driver_phone'])
-            ? trim($validated['driver_phone'])
-            : '0812'.str_pad((string) (Driver::count() + 1), 8, '0', STR_PAD_LEFT);
-
         $driver = Driver::create([
             'full_name' => $driverName,
-            'phone_number' => $phone,
+            'phone_number' => '-',
             'license_number' => 'SIM-B1-'.(1000 + Driver::count() + 1),
             'is_active' => $isActive,
         ]);

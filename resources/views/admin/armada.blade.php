@@ -216,15 +216,7 @@
                         <span class="text-xs text-merapiText-muted mt-1 block">Nama driver yang diketik akan otomatis ditambahkan ke daftar driver paguyuban.</span>
                     </div>
 
-                    <!-- 3. Nomor Telepon / WhatsApp Driver -->
-                    <div>
-                        <label for="jeep_driver_phone" class="block font-bold text-merapiText-primary mb-1.5 text-xs">
-                            Nomor Telepon / WhatsApp Driver <span class="text-merapiText-muted font-normal">(Opsional)</span>
-                        </label>
-                        <input type="tel" inputmode="tel" autocomplete="tel" name="driver_phone" id="jeep_driver_phone" placeholder="Contoh: 081228677843" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary font-semibold focus:ring-2 focus:ring-emerald-500">
-                    </div>
-
-                    <!-- 4. Format Nama / Identitas Kendaraan -->
+                    <!-- 3. Format Nama / Identitas Kendaraan -->
                     <div>
                         <label for="jeep_model_name" class="block font-bold text-merapiText-primary mb-1.5 text-xs">
                             Format Nama / Identitas Armada
@@ -233,7 +225,7 @@
                         <span class="text-xs text-merapiText-muted mt-1 block">Otomatis terformat menjadi Jeep #{{ $nextJeepNo }} (Nama Driver).</span>
                     </div>
 
-                    <!-- 5. Status Awal -->
+                    <!-- 4. Status Awal -->
                     <div>
                         <label for="jeep_status" class="block font-bold text-merapiText-primary mb-1.5 text-xs">
                             Status Awal Operasional <span class="text-rose-700">*</span>
