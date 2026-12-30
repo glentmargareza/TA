@@ -512,6 +512,94 @@
                     </div>
                 </section>
             </form>
+
+            <!-- Gambar Halaman Autentikasi (Login, Daftar & OTP) -->
+            @php
+                $authImgFallback = !empty($basecamp['hero_background'])
+                    ? (preg_match('/^https?:\/\//i', $basecamp['hero_background']) ? $basecamp['hero_background'] : asset(ltrim($basecamp['hero_background'], '/')))
+                    : asset('img/beranda.webp');
+                $authImgCurrent = !empty($basecamp['auth_background'])
+                    ? (preg_match('/^https?:\/\//i', $basecamp['auth_background']) ? $basecamp['auth_background'] : asset(ltrim($basecamp['auth_background'], '/')))
+                    : $authImgFallback;
+            @endphp
+            <form action="{{ route('admin.settings.basecamp') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <input type="hidden" name="expected_settings_updated_at" value="{{ $basecamp['updated_at'] ?? '' }}">
+
+                <section class="bg-white rounded-2xl border border-wukirsari-border shadow-2xs overflow-hidden">
+                    <div class="p-4 sm:p-6 border-b border-wukirsari-border bg-wukirsari-cream/50">
+                        <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Gambar Halaman Autentikasi</h2>
+                        <p class="text-xs text-merapiText-secondary">Foto latar panel visual pada halaman Masuk, Daftar Akun, dan Verifikasi OTP. Jika kosong, otomatis memakai foto beranda.</p>
+                    </div>
+
+                    <div class="p-4 sm:p-6">
+                        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+                            <div class="lg:col-span-5 space-y-2.5">
+                                <h3 class="text-xs sm:text-sm font-bold text-merapiText-primary">Pratinjau Panel Visual Auth</h3>
+                                <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/5] max-h-80 rounded-xl overflow-hidden bg-[#142B16] border border-wukirsari-border">
+                                    <img id="preview_auth_bg"
+                                         src="{{ $authImgCurrent }}"
+                                         alt="Preview Gambar Halaman Autentikasi"
+                                         width="480" height="600"
+                                         onerror="this.classList.add('opacity-0')"
+                                         class="w-full h-full object-cover object-center transition-opacity">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-[#142B16]/95 via-[#142B16]/40 to-[#142B16]/55 flex flex-col justify-between p-4 text-white pointer-events-none">
+                                        <div class="flex items-center gap-2">
+                                            <img src="{{ asset('img/logo.webp') }}" alt="" width="28" height="28" class="w-7 h-7 object-contain">
+                                            <span class="text-xs font-bold font-display">Jeep Wukirsari</span>
+                                        </div>
+                                        <div>
+                                            <span class="block text-xs italic font-accent text-emerald-200 mb-0.5">Lereng Merapi, Wukirsari</span>
+                                            <span class="block text-sm font-extrabold font-display leading-snug">Kembali ke Akun Wisatawan Anda</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-7 space-y-4">
+                                <div class="space-y-2">
+                                    <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                                        <label for="input_auth_bg_file" class="btn-md w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 rounded-xl border border-wukirsari-primary bg-white hover:bg-wukirsari-sage active:scale-95 text-wukirsari-primary cursor-pointer transition-colors shadow-2xs">
+                                            <x-icon name="upload" class="w-4 h-4 shrink-0" />
+                                            <span>Upload dari Perangkat (HP/PC)</span>
+                                        </label>
+                                        <input type="file" id="input_auth_bg_file" name="auth_background_file" accept="image/png, image/jpeg, image/jpg, image/webp, image/avif" class="hidden" onchange="previewAuthBgFile(this)">
+
+                                        <button type="button" id="btn_reset_auth_bg_file" onclick="cancelAuthBgFile()" class="hidden btn-sm px-3.5 text-rose-700 hover:bg-rose-50 border border-rose-300 rounded-xl transition-colors cursor-pointer self-start sm:self-auto">
+                                            Batal File
+                                        </button>
+                                    </div>
+                                    <p id="label_auth_bg_filename" class="text-xs text-merapiText-secondary">Format didukung: JPG, PNG, WEBP, AVIF (Maksimal 5 MB). Disarankan rasio potret atau lanskap tajam.</p>
+                                    <p id="err_auth_bg_file" role="alert" class="hidden text-xs font-semibold text-rose-700"></p>
+                                </div>
+
+                                <div class="pt-3 border-t border-wukirsari-border space-y-2.5">
+                                    <div>
+                                        <label for="input_auth_bg_url" class="block text-xs font-semibold text-merapiText-secondary mb-1">URL gambar online atau path lokal (opsional)</label>
+                                        <input type="text" name="auth_background" id="input_auth_bg_url" value="{{ old('auth_background', $basecamp['auth_background'] ?? '') }}" placeholder="https://example.com/merapi.webp atau img/sunrise_trip.webp" oninput="previewAuthBgUrl(this.value)" class="w-full min-h-11 px-3 py-2 text-xs sm:text-sm rounded-xl border border-wukirsari-border bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    </div>
+
+                                    @if(!empty($basecamp['auth_background']))
+                                    <div>
+                                        <label class="min-h-11 lg:min-h-0 inline-flex items-center gap-2.5 text-xs text-merapiText-secondary font-medium cursor-pointer">
+                                            <input type="checkbox" name="reset_auth_background" value="1" onchange="toggleResetAuthBg(this)" class="w-5 h-5 rounded border-wukirsari-border accent-wukirsari-primary focus:ring-wukirsari-primary cursor-pointer shrink-0">
+                                            <span>Kembalikan ke foto default beranda saat disimpan</span>
+                                        </label>
+                                    </div>
+                                    @endif
+                                </div>
+
+                                <div class="pt-3 border-t border-wukirsari-border flex justify-end">
+                                    <button type="submit" class="btn-md w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover active:scale-95 text-white shadow-xs transition-colors cursor-pointer">
+                                        <x-icon name="check" class="w-4 h-4 shrink-0" />
+                                        <span>Simpan Gambar Autentikasi</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </form>
         </div>
 
         <!-- TAB 4: OPERASIONAL TRIP -->
@@ -1106,6 +1194,63 @@
                 previewImg.src = checkbox.checked ? "{{ asset('img') }}/" + index + ".webp" : defaultGallerySrcs[index];
                 previewImg.classList.remove('hidden');
             }
+        }
+
+        // Gambar Halaman Autentikasi
+        const authBgFallbackSrc = "{{ $authImgFallback }}";
+        const defaultAuthBgSrc = "{{ $authImgCurrent }}";
+
+        function previewAuthBgFile(input) {
+            const file = input.files?.[0];
+            if (!file) return;
+            if (!validateImageFile(file, document.getElementById('err_auth_bg_file'))) {
+                input.value = '';
+                return;
+            }
+            const img = document.getElementById('preview_auth_bg');
+            if (img) img.classList.remove('opacity-0');
+            setPreviewObjectUrl('auth_bg', img, file);
+            document.getElementById('btn_reset_auth_bg_file')?.classList.remove('hidden');
+            const labelName = document.getElementById('label_auth_bg_filename');
+            if (labelName) labelName.textContent = 'File dipilih: ' + file.name;
+        }
+
+        function cancelAuthBgFile() {
+            const input = document.getElementById('input_auth_bg_file');
+            const urlInput = document.getElementById('input_auth_bg_url');
+            const previewImg = document.getElementById('preview_auth_bg');
+            if (input) input.value = '';
+            revokePreviewObjectUrl('auth_bg');
+            document.getElementById('btn_reset_auth_bg_file')?.classList.add('hidden');
+            document.getElementById('err_auth_bg_file')?.classList.add('hidden');
+            const labelName = document.getElementById('label_auth_bg_filename');
+            if (labelName) labelName.textContent = 'Format didukung: JPG, PNG, WEBP, AVIF (Maksimal 5 MB). Disarankan rasio potret atau lanskap tajam.';
+            if (previewImg) {
+                previewImg.classList.remove('opacity-0');
+                previewImg.src = (urlInput && urlInput.value.trim().length > 5) ? urlInput.value.trim() : defaultAuthBgSrc;
+            }
+        }
+
+        function previewAuthBgUrl(url) {
+            if (document.getElementById('input_auth_bg_file')?.files?.length) return;
+            const previewImg = document.getElementById('preview_auth_bg');
+            if (!previewImg) return;
+            previewImg.classList.remove('opacity-0');
+            const val = (url || '').trim();
+            if (!val) {
+                previewImg.src = defaultAuthBgSrc;
+            } else if (/^https?:\/\//i.test(val)) {
+                previewImg.src = val;
+            } else if (val.length > 5) {
+                previewImg.src = "{{ url('/') }}/" + val.replace(/^\/+/, '');
+            }
+        }
+
+        function toggleResetAuthBg(checkbox) {
+            const previewImg = document.getElementById('preview_auth_bg');
+            if (!previewImg) return;
+            previewImg.classList.remove('opacity-0');
+            previewImg.src = checkbox.checked ? authBgFallbackSrc : defaultAuthBgSrc;
         }
     </script>
 </x-admin-layout>

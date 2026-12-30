@@ -1,107 +1,127 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('title', 'Masuk ke Akun | Jeep Wukirsari Adventure')
+@section('visual_heading', 'Lanjutkan Rencana Trip Merapi Anda')
+@section('visual_description', 'Akses riwayat reservasi, status pembayaran, dan QR e-tiket yang siap dipindai di loket Basecamp Wukirsari.')
+
+@section('top_right_link')
+    <a href="{{ route('register') }}" class="min-h-[44px] inline-flex items-center text-sm font-semibold text-wukirsari-primary hover:underline">
+        Belum punya akun? Daftar
+    </a>
+@endsection
 
 @section('content')
-<div class="py-12 sm:py-16 bg-wukirsari-cream min-h-[calc(100dvh-64px)] sm:min-h-[calc(100dvh-80px)] flex items-center">
-    <div class="max-w-md w-full mx-auto px-4 sm:px-6">
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-wukirsari-primary">Portal Akun</p>
+        <h1 class="text-2xl sm:text-[30px] font-extrabold text-merapiText-primary font-display leading-tight">
+            Masuk ke Akun
+        </h1>
+        <p class="text-sm text-merapiText-secondary leading-relaxed">
+            Gunakan email dan kata sandi Anda untuk melihat pesanan atau melanjutkan reservasi.
+        </p>
+    </header>
 
-        <!-- Card Container -->
-        <div class="bg-white rounded-3xl border border-wukirsari-border p-6 sm:p-8 shadow-sm space-y-6">
-            
-            <!-- Header Brand -->
-            <div class="text-center space-y-2">
-                <img src="{{ asset('img/logo.webp') }}" alt="Logo Jeep Wukirsari" width="64" height="50" class="w-16 h-16 mx-auto object-contain">
-                <h1 class="text-2xl sm:text-[30px] font-extrabold text-merapiText-primary font-display">
-                    Masuk ke Akun
-                </h1>
-                <p class="text-xs text-merapiText-secondary">
-                    Masukkan email dan kata sandi Anda untuk melanjutkan
-                </p>
-            </div>
+    @if(session('success'))
+    <div class="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-sm font-medium flex items-start gap-2.5" role="status">
+        <x-icon name="check" class="w-4 h-4 shrink-0 mt-0.5 text-emerald-700" />
+        <span>{{ session('success') }}</span>
+    </div>
+    @endif
 
-            @if(session('success'))
-            <div class="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg text-xs font-medium" role="alert">
-                <span>{{ session('success') }}</span>
-            </div>
-            @endif
+    @if(session('info'))
+    <div class="p-3.5 bg-sky-50 border border-sky-200 text-sky-800 rounded-xl text-sm font-medium flex items-start gap-2.5" role="status">
+        <x-icon name="info" class="w-4 h-4 shrink-0 mt-0.5 text-sky-700" />
+        <span>{{ session('info') }}</span>
+    </div>
+    @endif
 
-            @if($errors->any())
-            <div class="p-3.5 bg-rose-50 border border-rose-200 text-rose-800 rounded-lg text-xs flex flex-col gap-1 h-auto" role="alert">
-                <span class="font-bold">Gagal Masuk</span>
-                <span>{{ $errors->first() }}</span>
-            </div>
-            @endif
+    @if(session('error'))
+    <div class="p-3.5 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-sm font-medium flex items-start gap-2.5" role="alert">
+        <x-icon name="warning" class="w-4 h-4 shrink-0 mt-0.5 text-rose-700" />
+        <span>{{ session('error') }}</span>
+    </div>
+    @endif
 
-            <!-- Form Login Tunggal -->
-            <form action="{{ route('login.post') }}" method="POST" class="space-y-4">
-                @csrf
+    @if($errors->any())
+    <div class="p-3.5 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-sm flex items-start gap-2.5" role="alert">
+        <x-icon name="warning" class="w-4 h-4 shrink-0 mt-0.5 text-rose-700" />
+        <div class="space-y-0.5">
+            <span class="block font-bold">Gagal Masuk</span>
+            <span class="block">{{ $errors->first() }}</span>
+        </div>
+    </div>
+    @endif
 
-                <div>
-                    <label for="email" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Alamat Email</label>
-                    <input type="email" name="email" id="email" required value="{{ old('email') }}" placeholder="nama@email.com" autocomplete="email" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
-                </div>
+    <form action="{{ route('login.post') }}" method="POST" class="space-y-4">
+        @csrf
 
-                <div>
-                    <label for="password" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Kata Sandi</label>
-                    <div class="relative">
-                        <input type="password" name="password" id="password" required value="" placeholder="Masukkan kata sandi..." autocomplete="current-password" class="w-full pl-3.5 pr-11 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
-                        <button type="button" onclick="togglePasswordVisibility('password', this)" class="btn-icon rounded-full justify-center absolute inset-y-0 right-0 my-auto mr-1 flex items-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" title="Lihat / Sembunyikan Kata Sandi" aria-label="Lihat atau sembunyikan kata sandi" aria-pressed="false">
-                            <span class="icon-eye flex items-center">
-                                <x-icon name="eye" class="w-4 h-4" />
-                            </span>
-                            <span class="icon-eye-slash hidden flex items-center">
-                                <x-icon name="eye-slash" class="w-4 h-4 text-wukirsari-primary" />
-                            </span>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="flex items-center justify-between text-xs">
-                    <label class="min-h-[44px] sm:min-h-0 inline-flex items-center gap-2.5 cursor-pointer text-merapiText-secondary select-none">
-                        <input type="checkbox" name="remember" class="sr-only peer">
-                        <span class="w-4 h-4 rounded-lg border border-wukirsari-border bg-white peer-checked:bg-wukirsari-primary peer-checked:border-wukirsari-primary peer-focus-visible:ring-2 peer-focus-visible:ring-wukirsari-primary/30 flex items-center justify-center transition-colors">
-                            <svg class="w-3 h-3 text-white opacity-0 peer-checked:opacity-100" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                        </span>
-                        <span>Ingat saya</span>
-                    </label>
-                    <span class="text-xs text-merapiText-muted">Sistem Wukirsari Merapi</span>
-                </div>
-
-                <button type="submit" id="btnSubmitLogin" class="btn-md w-full rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-md shadow-wukirsari-primary/20 transition-all flex items-center justify-center cursor-pointer active:scale-95">
-                    <span>Masuk Sekarang</span>
-                </button>
-            </form>
-
-            <!-- Footer Pendaftaran -->
-            <div class="text-center pt-2 border-t border-wukirsari-border">
-                <p class="text-xs text-merapiText-secondary">
-                    Belum punya akun wisatawan? 
-                    <a href="{{ route('register') }}" class="min-h-[44px] sm:min-h-0 inline-flex items-center font-bold text-wukirsari-primary hover:underline">Daftar sekarang</a>
-                </p>
-            </div>
-
+        <div>
+            <label for="email" class="block text-sm font-semibold text-merapiText-primary mb-1.5">Alamat Email</label>
+            <input type="email"
+                   name="email"
+                   id="email"
+                   required
+                   value="{{ old('email') }}"
+                   placeholder="nama@email.com"
+                   autocomplete="email"
+                   inputmode="email"
+                   class="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm text-merapiText-primary placeholder:text-merapiText-muted focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-colors">
         </div>
 
+        <div>
+            <label for="password" class="block text-sm font-semibold text-merapiText-primary mb-1.5">Kata Sandi</label>
+            <div class="relative">
+                <input type="password"
+                       name="password"
+                       id="password"
+                       required
+                       value=""
+                       placeholder="Masukkan kata sandi"
+                       autocomplete="current-password"
+                       class="w-full min-h-[44px] pl-4 pr-12 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm text-merapiText-primary placeholder:text-merapiText-muted focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/15 transition-colors">
+                <button type="button"
+                        onclick="togglePasswordVisibility('password', this)"
+                        class="btn-icon rounded-xl absolute inset-y-0 right-0 my-auto mr-0.5 inline-flex items-center justify-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer"
+                        title="Lihat kata sandi"
+                        aria-label="Lihat kata sandi"
+                        aria-pressed="false">
+                    <span class="icon-eye flex items-center">
+                        <x-icon name="eye" class="w-4 h-4 shrink-0" />
+                    </span>
+                    <span class="icon-eye-slash hidden flex items-center">
+                        <x-icon name="eye-slash" class="w-4 h-4 shrink-0 text-wukirsari-primary" />
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+            <label for="remember" class="min-h-[44px] inline-flex items-center gap-2.5 cursor-pointer text-sm text-merapiText-secondary select-none">
+                <input type="checkbox"
+                       id="remember"
+                       name="remember"
+                       {{ old('remember') ? 'checked' : '' }}
+                       class="w-4 h-4 rounded accent-wukirsari-primary border-merapiText-muted cursor-pointer">
+                <span>Ingat saya di perangkat ini</span>
+            </label>
+        </div>
+
+        <button type="submit"
+                id="btnSubmitLogin"
+                data-loading-text="Memeriksa akun..."
+                class="btn-md w-full rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer">
+            <span>Masuk Sekarang</span>
+        </button>
+    </form>
+
+    <div class="pt-5 border-t border-wukirsari-border text-center lg:text-left">
+        <p class="text-sm text-merapiText-secondary">
+            Belum punya akun wisatawan?
+            <a href="{{ route('register') }}" class="min-h-[44px] inline-flex items-center font-bold text-wukirsari-primary hover:underline ml-1">
+                Daftar sekarang
+            </a>
+        </p>
     </div>
 </div>
-
-<script>
-    function togglePasswordVisibility(inputId, btn) {
-        const input = document.getElementById(inputId);
-        if (!input) return;
-        const isPass = input.type === 'password';
-        input.type = isPass ? 'text' : 'password';
-        
-        const eyeIcon = btn.querySelector('.icon-eye');
-        const eyeSlashIcon = btn.querySelector('.icon-eye-slash');
-        if (eyeIcon && eyeSlashIcon) {
-            eyeIcon.classList.toggle('hidden', isPass);
-            eyeSlashIcon.classList.toggle('hidden', !isPass);
-        }
-        
-        btn.setAttribute('title', isPass ? 'Sembunyikan Kata Sandi' : 'Lihat Kata Sandi');
-        btn.setAttribute('aria-pressed', isPass ? 'true' : 'false');
-    }
-</script>
 @endsection

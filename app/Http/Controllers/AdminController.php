@@ -2680,6 +2680,7 @@ class AdminController extends Controller
             'qris_info' => 'QRIS Dinamis Otomatis via Midtrans / QRIS Statis Loket Pangkalan',
             'bank_account_info' => 'Bank Mandiri: 137-00-1234567-8 a/n Paguyuban Jeep Wukirsari',
             'hero_background' => null,
+            'auth_background' => null,
             'hero_location_0' => 'Susur Kali Gendol',
             'hero_slide_1' => null,
             'hero_location_1' => 'Spot Sunrise',
@@ -2821,6 +2822,9 @@ class AdminController extends Controller
             'hero_background' => 'nullable|string|max:500',
             'hero_background_file' => 'nullable|image|mimes:jpeg,png,jpg,webp,avif|max:5120',
             'reset_hero_background' => 'nullable',
+            'auth_background' => 'nullable|string|max:500',
+            'auth_background_file' => 'nullable|image|mimes:jpeg,png,jpg,webp,avif|max:5120',
+            'reset_auth_background' => 'nullable',
             'hero_location_0' => 'nullable|string|max:100',
             'hero_slide_1' => 'nullable|string|max:500',
             'hero_slide_1_file' => 'nullable|image|mimes:jpeg,png,jpg,webp,avif|max:5120',
@@ -2891,6 +2895,22 @@ class AdminController extends Controller
             $existing['hero_background'] = $bgVal;
         }
 
+        if ($request->boolean('reset_auth_background')) {
+            unset($existing['auth_background']);
+        } elseif ($request->hasFile('auth_background_file')) {
+            $file = $request->file('auth_background_file');
+            $ext = $file->guessExtension() ?: 'jpg';
+            $fileName = 'auth_bg_'.time().'_'.Str::random(6).'.'.$ext;
+            $file->move($destinationPath, $fileName);
+            $existing['auth_background'] = 'uploads/hero/'.$fileName;
+        } elseif ($request->filled('auth_background')) {
+            $authBgVal = trim((string) $request->input('auth_background'));
+            if (! preg_match('/^(?:https?:\/\/|\/|uploads\/|img\/|images\/)/i', $authBgVal)) {
+                return back()->withErrors(['auth_background' => 'URL gambar harus berupa http(s):// atau path lokal yang valid.']);
+            }
+            $existing['auth_background'] = $authBgVal;
+        }
+
         for ($i = 1; $i <= 4; $i++) {
             $resetKey = "reset_hero_slide_{$i}";
             $fileKey = "hero_slide_{$i}_file";
@@ -2956,6 +2976,7 @@ class AdminController extends Controller
         $cleanValidated = array_filter($validated, fn ($val) => ! ($val instanceof UploadedFile));
         unset(
             $cleanValidated['hero_background_file'],
+            $cleanValidated['auth_background_file'],
             $cleanValidated['hero_slide_1_file'],
             $cleanValidated['hero_slide_2_file'],
             $cleanValidated['hero_slide_3_file'],

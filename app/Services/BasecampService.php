@@ -72,6 +72,7 @@ class BasecampService
             'hero_badge' => 'Offroad Lereng Merapi',
             'hero_headline' => 'Jelajahi Keindahan Alam Merapi Bersama Jeep Wukirsari',
             'hero_subtitle' => 'Rasakan petualangan seru menyusuri jalur lava dan menikmati panorama Merapi bersama pemandu lokal berpengalaman.',
+            'auth_background' => null,
         ];
 
         // Override dari file JSON jika ada
@@ -177,5 +178,27 @@ class BasecampService
     public static function address(): string
     {
         return self::getBasecamp()['address'];
+    }
+
+    /**
+     * URL gambar latar untuk halaman autentikasi (Login, Register, OTP).
+     * Fallback: auth_background -> hero_background -> img/beranda.webp.
+     */
+    public static function authImageUrl(): string
+    {
+        $settings = self::getSettings();
+        $candidate = ! empty($settings['auth_background'])
+            ? (string) $settings['auth_background']
+            : (! empty($settings['hero_background']) ? (string) $settings['hero_background'] : '');
+
+        if ($candidate === '') {
+            return asset('img/beranda.webp');
+        }
+
+        if (preg_match('/^https?:\/\//i', $candidate)) {
+            return $candidate;
+        }
+
+        return asset(ltrim($candidate, '/'));
     }
 }
