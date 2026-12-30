@@ -213,7 +213,7 @@
                 <!-- Mobile Header Actions & Hamburger Toggle (lg:hidden) -->
                 <div class="flex items-center gap-2 lg:hidden shrink-0">
                     <a href="{{ $globalCsWaUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp CS" class="hidden sm:inline-flex btn-icon items-center justify-center rounded-full border {{ request()->routeIs('home') ? 'border-white/25 text-emerald-300 hover:bg-white/10' : 'border-wukirsari-border text-wukirsari-primary hover:bg-wukirsari-sage/40' }} transition-colors" title="Chat WhatsApp CS">
-                        <svg class="w-4 h-4 fill-none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        <x-icon name="whatsapp" class="w-4 h-4 shrink-0" />
                     </a>
 
                     @unless(request()->routeIs('home'))
@@ -372,7 +372,7 @@
             </a>
 
             <a href="{{ $globalCsWaUrl }}" target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] py-2.5 px-4 rounded-full border border-wukirsari-border bg-white text-merapiText-primary text-xs font-semibold flex items-center justify-center gap-2 hover:bg-wukirsari-sage/40 transition-colors">
-                <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                <x-icon name="whatsapp" class="w-4 h-4 text-emerald-700 shrink-0" />
                 <span>Bantuan CS WhatsApp</span>
             </a>
 
@@ -546,7 +546,7 @@
                             </a>
                             <!-- WhatsApp -->
                             <a href="{{ $globalCsWaUrl }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Jeep Wukirsari" class="btn-icon rounded-full bg-white/5 hover:bg-emerald-800 hover:text-white border border-white/10 flex items-center justify-center text-white/80 transition-colors shadow-sm" title="WhatsApp">
-                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.004 2C6.48 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.37L2.1 21.9l4.67-1.42A9.95 9.95 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12.004 2zm5.82 14.28c-.24.68-1.2 1.25-1.68 1.33-.45.07-1.04.1-3.03-.72-2.54-1.05-4.18-3.64-4.31-3.81-.13-.17-1.03-1.37-1.03-2.61s.65-1.85.88-2.1c.23-.25.5-.31.67-.31.17 0 .34 0 .49.01.15.01.36-.06.56.43.21.5.72 1.76.78 1.89.06.13.1.28.02.45-.09.17-.13.28-.26.43-.13.15-.27.33-.39.45-.13.13-.27.27-.12.53.15.26.68 1.12 1.46 1.81 1 .89 1.84 1.17 2.1 1.3.26.13.41.11.56-.06.15-.17.65-.76.82-1.02.17-.26.35-.22.59-.13.24.09 1.52.72 1.78.85.26.13.43.2.49.31.06.11.06.64-.18 1.32z"/></svg>
+                                <x-icon name="whatsapp" class="w-4 h-4 shrink-0" />
                             </a>
                         </div>
                     </div>
