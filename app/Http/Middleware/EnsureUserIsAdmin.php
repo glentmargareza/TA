@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 
 class EnsureUserIsAdmin
@@ -55,6 +56,13 @@ class EnsureUserIsAdmin
             }
 
             abort(403, 'Akses ditolak. Anda tidak memiliki izin untuk mengakses halaman Admin.');
+        }
+
+        // Catat kehadiran admin (throttled 1 menit, tanpa mengubah updated_at agar optimistic lock aman)
+        if ($user->last_seen_at === null || $user->last_seen_at->lt(now()->subMinute())) {
+            $now = now();
+            DB::table('users')->where('id', $user->id)->update(['last_seen_at' => $now]);
+            $user->last_seen_at = $now;
         }
 
         return $next($request);

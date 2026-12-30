@@ -2716,8 +2716,9 @@ class AdminController extends Controller
 
         $adminAccounts = User::where('role', 'admin')
             ->orderByDesc('is_active')
+            ->orderByDesc('last_seen_at')
             ->orderBy('name')
-            ->get(['id', 'name', 'email', 'phone', 'is_active', 'created_at', 'updated_at']);
+            ->get(['id', 'name', 'email', 'phone', 'is_active', 'last_seen_at', 'created_at', 'updated_at']);
 
         return view('admin.settings', compact('user', 'basecamp', 'adminAccounts'));
     }

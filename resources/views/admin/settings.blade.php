@@ -86,17 +86,12 @@
 
             <!-- Card 1: Profil Admin -->
             <section class="bg-white rounded-2xl border border-wukirsari-border shadow-2xs overflow-hidden">
-                <div class="p-4 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-wukirsari-cream/50">
-                    <div class="flex items-start gap-2.5">
-                        <x-icon name="user" class="w-5 h-5 text-emerald-800 shrink-0 mt-0.5" />
-                        <div>
-                            <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Profil Administrator</h2>
-                            <p class="text-xs text-merapiText-secondary">Kelola identitas akun dan kontak admin yang bertugas.</p>
-                        </div>
+                <div class="p-4 sm:p-6 border-b border-wukirsari-border flex items-start gap-2.5 bg-wukirsari-cream/50">
+                    <x-icon name="user" class="w-5 h-5 text-emerald-800 shrink-0 mt-0.5" />
+                    <div>
+                        <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Profil Administrator</h2>
+                        <p class="text-xs text-merapiText-secondary">Kelola identitas akun dan kontak admin yang bertugas.</p>
                     </div>
-                    <span class="px-2.5 py-0.5 sm:py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 self-start sm:self-auto">
-                        Admin Paguyuban
-                    </span>
                 </div>
 
                 <form action="{{ route('admin.settings.profile') }}" method="POST" class="p-4 sm:p-6">
@@ -282,14 +277,9 @@
                 @csrf
 
                 <section class="bg-white rounded-2xl border border-wukirsari-border shadow-2xs overflow-hidden">
-                    <div class="p-4 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-wukirsari-cream/50">
-                        <div>
-                            <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Banner Beranda</h2>
-                            <p class="text-xs text-merapiText-secondary">Teks utama, foto latar (Slide 01), dan slide destinasi tambahan (02 &ndash; 05).</p>
-                        </div>
-                        <span class="px-2.5 py-0.5 sm:py-1 rounded-full text-xs font-bold self-start sm:self-auto {{ !empty($basecamp['hero_background']) ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-emerald-50 text-emerald-800 border border-emerald-200' }}">
-                            {{ !empty($basecamp['hero_background']) ? 'Foto Kustom Aktif' : 'Foto Default' }}
-                        </span>
+                    <div class="p-4 sm:p-6 border-b border-wukirsari-border bg-wukirsari-cream/50">
+                        <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Banner Beranda</h2>
+                        <p class="text-xs text-merapiText-secondary">Teks utama, foto latar (Slide 01), dan slide destinasi tambahan (02 &ndash; 05).</p>
                     </div>
 
                     <div class="p-4 sm:p-6 space-y-6">
@@ -709,17 +699,26 @@
             </section>
         </div>
 
-    </main>
-
         <!-- TAB 6: KELOLA AKUN ADMIN (MULTI-ADMIN & SOFT-DISABLE) -->
+        @php
+            $adminAccountsList = $adminAccounts ?? collect();
+            $activeAdminCount = $adminAccountsList->filter(fn($a) => (bool) ($a->is_active ?? true))->count();
+            $inactiveAdminCount = $adminAccountsList->count() - $activeAdminCount;
+            $onlineAdminCount = $adminAccountsList->filter(fn($a) => (bool) ($a->is_active ?? true) && $a->isOnline())->count();
+        @endphp
         <div id="tab-content-admin" role="tabpanel" aria-labelledby="tab-btn-admin" class="settings-tab-content space-y-4 sm:space-y-6 hidden">
             <section class="bg-white rounded-2xl border border-wukirsari-border shadow-2xs overflow-hidden">
-                <div class="p-4 sm:p-6 border-b border-wukirsari-border bg-wukirsari-cream/50 flex items-start gap-2.5">
-                    <x-icon name="users" class="w-5 h-5 text-emerald-800 shrink-0 mt-0.5" />
-                    <div>
-                        <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Daftar Akun Administrator</h2>
-                        <p class="text-xs text-merapiText-secondary">Nonaktifkan akun admin yang tidak lagi bertugas agar akses langsung dicabut tanpa menghapus riwayat audit log.</p>
+                <div class="p-4 sm:p-6 border-b border-wukirsari-border bg-wukirsari-cream/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div class="flex items-start gap-2.5">
+                        <x-icon name="users" class="w-5 h-5 text-emerald-800 shrink-0 mt-0.5" />
+                        <div>
+                            <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Daftar Akun Administrator</h2>
+                            <p class="text-xs text-merapiText-secondary">Online bila aktif dalam 5 menit terakhir. Nonaktifkan akun untuk mencabut akses tanpa menghapus log.</p>
+                        </div>
                     </div>
+                    <p class="text-xs font-semibold text-merapiText-secondary tabular-nums shrink-0 sm:text-right">
+                        {{ $onlineAdminCount }} online &middot; {{ $activeAdminCount }} aktif &middot; {{ $inactiveAdminCount }} nonaktif
+                    </p>
                 </div>
 
                 <div class="divide-y divide-wukirsari-border">
@@ -738,14 +737,30 @@
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-2 flex-wrap">
                                         <span class="font-bold text-sm text-merapiText-primary truncate">{{ $adm->name }}</span>
-                                        @if($isSelf)
-                                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200">Akun Anda</span>
+                                        @if($admActive)
+                                            @if($adm->isOnline())
+                                                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true"></span>
+                                                    Online
+                                                </span>
+                                            @else
+                                                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-wukirsari-sage text-merapiText-secondary border border-wukirsari-border">
+                                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400" aria-hidden="true"></span>
+                                                    Offline
+                                                </span>
+                                            @endif
+                                        @else
+                                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200">
+                                                Nonaktif
+                                            </span>
                                         @endif
-                                        <span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $admActive ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200' }}">
-                                            {{ $admActive ? 'Aktif' : 'Nonaktif' }}
-                                        </span>
                                     </div>
-                                    <p class="text-xs text-merapiText-secondary truncate">{{ $adm->email }}{{ $adm->phone ? ' · '.$adm->phone : '' }}</p>
+                                    <p class="text-xs text-merapiText-secondary truncate">
+                                        {{ $adm->email }}{{ $adm->phone ? ' · '.$adm->phone : '' }}
+                                        @if($admActive && ! $adm->isOnline() && $adm->last_seen_at)
+                                            · Aktif {{ \App\Models\ActivityLog::relativeTime($adm->last_seen_at) }}
+                                        @endif
+                                    </p>
                                 </div>
                             </div>
 
@@ -763,7 +778,7 @@
                                           data-confirm-cancel="Batal">
                                         @csrf
                                         <input type="hidden" name="expected_updated_at" value="{{ $adm->updated_at?->toISOString() }}">
-                                        <button type="submit" class="min-h-11 sm:min-h-[38px] px-4 rounded-xl text-xs font-bold border transition-colors cursor-pointer {{ $admActive ? 'border-rose-200 bg-rose-50 text-rose-800 hover:bg-rose-100' : 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100' }}">
+                                        <button type="submit" class="w-full sm:w-auto min-h-11 sm:min-h-[38px] px-4 rounded-xl text-xs font-bold border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 {{ $admActive ? 'border-rose-200 bg-rose-50 text-rose-800 hover:bg-rose-100 focus-visible:ring-rose-500' : 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 focus-visible:ring-emerald-600' }}">
                                             {{ $admActive ? 'Nonaktifkan' : 'Aktifkan' }}
                                         </button>
                                     </form>
@@ -823,6 +838,8 @@
                 </form>
             </section>
         </div>
+
+    </main>
 
     <!-- SCRIPT TAB NAVIGATION & IMAGE PREVIEWS -->
     <script>

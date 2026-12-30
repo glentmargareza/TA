@@ -329,6 +329,45 @@ class MultiAdminConcurrencyTest extends TestCase
             'email' => $emailB,
             'password' => 'secret123',
         ])->assertSessionHasErrors('email');
+
+        // Re-enable second admin restores access
+        $this->actingAs($adminA)
+            ->post(route('admin.settings.admins.toggle', $adminB->id))
+            ->assertSessionHas('success');
+        $this->assertTrue((bool) $adminB->fresh()->is_active);
+    }
+
+    public function test_cannot_disable_last_active_admin_even_from_another_actor(): void
+    {
+        // Nonaktifkan seluruh admin aktif lain di dalam transaksi test
+        User::where('role', 'admin')->update(['is_active' => false]);
+        $onlyAdmin = $this->makeAdmin('Admin Terakhir', true);
+
+        // Guard self & last active admin
+        $this->actingAs($onlyAdmin)
+            ->post(route('admin.settings.admins.toggle', $onlyAdmin->id))
+            ->assertSessionHas('error');
+
+        $this->assertTrue((bool) $onlyAdmin->fresh()->is_active);
+        $this->assertSame(1, User::where('role', 'admin')->where('is_active', true)->count());
+    }
+
+    public function test_admin_online_offline_presence_updates_and_clears_on_logout(): void
+    {
+        $admin = $this->makeAdmin('Admin Hadir', true);
+        $this->assertFalse($admin->isOnline());
+
+        // Mengakses halaman admin memperbarui last_seen_at menjadi Online tanpa mengubah updated_at
+        $originalUpdatedAt = $admin->updated_at->getTimestamp();
+        $this->actingAs($admin)->get(route('admin.settings'))->assertOk();
+        $admin->refresh();
+
+        $this->assertTrue($admin->isOnline());
+        $this->assertSame($originalUpdatedAt, $admin->updated_at->getTimestamp());
+
+        // Logout langsung mengubah status menjadi Offline
+        $this->actingAs($admin)->post(route('logout'))->assertRedirect(route('home'));
+        $this->assertFalse($admin->fresh()->isOnline());
     }
 
     public function test_backup_respects_mutex_lock_when_another_admin_runs_maintenance(): void
