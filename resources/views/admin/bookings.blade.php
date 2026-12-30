@@ -98,6 +98,7 @@
                             'jeep_name' => $assignM?->jeep?->model_name ?? 'Belum Ditugaskan',
                             'driver_name' => $assignM?->driver?->full_name ?? 'Dialokasikan Otomatis',
                             'customer_notes' => $b->customer_notes ?? '',
+                            'admin_history' => $bookingAdminHistories[$b->id] ?? [],
                         ];
                         $pendingCashM = $b->payments->where('payment_type', 'CASH')->where('payment_status', 'PENDING')->first();
                         $cleanSlotTimeM = $b->slot ? substr((string)$b->slot->start_time, 0, 5) : '09:00';
@@ -256,6 +257,7 @@
                                     'jeep_name' => $b->assignments->first()?->jeep?->model_name ?? 'Belum Ditugaskan',
                                     'driver_name' => $b->assignments->first()?->driver?->full_name ?? 'Dialokasikan Otomatis',
                                     'customer_notes' => $b->customer_notes ?? '',
+                                    'admin_history' => $bookingAdminHistories[$b->id] ?? [],
                                     'raw_trip_date' => $b->trip_date ? $b->trip_date->format('Y-m-d') : date('Y-m-d'),
                                     'slot_id' => $b->slot_id,
                                 ];
@@ -349,10 +351,6 @@
                                         <div class="text-xs text-merapiText-secondary flex items-center gap-1 max-w-[190px]" title="{{ $b->customer_notes }}">
                                             <x-icon name="info" class="w-3.5 h-3.5 text-merapiText-muted shrink-0" />
                                             <span class="truncate">{{ $b->customer_notes }}</span>
-                                        </div>
-                                        @elseif($assign->driver?->phone_number)
-                                        <div class="text-xs text-merapiText-secondary truncate max-w-[190px]">
-                                            HP: {{ $assign->driver->phone_number }}
                                         </div>
                                         @endif
                                     </div>
@@ -468,10 +466,10 @@
                 @endif
             </x-admin.table>
 
-            <div id="modalBookingDetail" role="dialog" aria-modal="true" aria-labelledby="detail_booking_code" onclick="if(event.target === this) closeBookingDetailModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 sm:p-6 hidden transition-opacity duration-200">
-                <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90dvh] flex flex-col shadow-2xl border border-wukirsari-border overflow-hidden text-merapiText-primary">
+            <div id="modalBookingDetail" role="dialog" aria-modal="true" aria-labelledby="detail_booking_code" onclick="if(event.target === this) closeBookingDetailModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-6 hidden transition-opacity duration-200">
+                <div data-modal-card class="bg-white rounded-t-3xl sm:rounded-3xl max-w-xl w-full flex flex-col shadow-2xl border border-wukirsari-border overflow-hidden text-merapiText-primary">
                     
-                    <div class="px-6 py-4 border-b border-wukirsari-border flex items-center justify-between bg-wukirsari-cream/80 shrink-0">
+                    <div class="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-wukirsari-border flex items-center justify-between gap-3 bg-wukirsari-cream/80 shrink-0">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="text-xs text-merapiText-muted font-medium">Reservasi</span>
@@ -489,7 +487,7 @@
                     </div>
 
                     <!-- Modal Body (Bersih, Berjarak Nyaman, Mudah Dipindai) -->
-                    <div class="p-6 space-y-5 overflow-y-auto">
+                    <div data-modal-body class="p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto flex-1 min-h-0">
 
                         <!-- 1. Kontak & Pemesan -->
                         <div>
@@ -549,39 +547,7 @@
                             </div>
                         </div>
 
-                        <!-- 3. Titik Kumpul / Kedatangan -->
-                        <div>
-                            <h2 class="text-xs font-bold text-merapiText-muted uppercase tracking-wider mb-2">Lokasi Kedatangan</h2>
-                            <span id="detail_arrival_type" class="hidden"></span>
-
-                            <!-- Kondisi A: Antar-Jemput -->
-                            <div id="detail_pickup_container" class="hidden p-3.5 bg-amber-50/70 rounded-xl border border-amber-200/80 text-xs space-y-1">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-bold text-amber-950">Layanan Antar-Jemput (Pickup Hotel / Alamat)</span>
-                                    <a id="detail_pickup_maps_btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden font-semibold text-emerald-700 hover:text-emerald-900 text-xs hover:underline">
-                                        <span class="inline-flex items-center gap-1">Buka Google Maps <x-icon name="arrow-right" class="w-3 h-3 shrink-0" /></span>
-                                    </a>
-                                </div>
-                                <p class="text-merapiText-primary">
-                                    <strong id="detail_pickup_zone" class="text-merapiText-primary font-semibold"></strong> &bull; <span id="detail_pickup_address"></span>
-                                </p>
-                            </div>
-
-                            <!-- Kondisi B: Datang Sendiri ke Basecamp -->
-                            <div id="detail_basecamp_container" class="hidden p-3.5 bg-wukirsari-cream rounded-xl border border-wukirsari-border text-xs space-y-1">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-bold text-merapiText-primary">Datang Sendiri ke Basecamp Paguyuban</span>
-                                    <a href="https://maps.google.com/?q=Basecamp+Jeep+Wukirsari+Adventure+Cangkringan+Sleman" target="_blank" rel="noopener noreferrer" class="min-h-11 sm:min-h-0 inline-flex items-center font-semibold text-emerald-700 hover:text-emerald-900 text-xs hover:underline">
-                                        <span class="inline-flex items-center gap-1">Buka Rute Basecamp <x-icon name="arrow-right" class="w-3 h-3 shrink-0" /></span>
-                                    </a>
-                                </div>
-                                <p class="text-merapiText-secondary">
-                                    Basecamp Jeep Wukirsari: Dusun Pusung, Wukirsari, Cangkringan, Sleman. Wisatawan berkumpul langsung di meeting point.
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- 4. Rincian Tagihan & Kasir Loket -->
+                        <!-- 3. Rincian Tagihan & Kasir Loket -->
                         <div>
                             <div class="flex items-center justify-between mb-2">
                                 <h2 class="text-xs font-bold text-merapiText-muted uppercase tracking-wider">Pembayaran & Status Kasir</h2>
@@ -619,21 +585,27 @@
                             </div>
                         </div>
 
+                        <!-- 4. Riwayat Penanganan Admin -->
+                        <div id="detail_admin_history_section" class="hidden">
+                            <h2 class="text-xs font-bold text-merapiText-muted uppercase tracking-wider mb-2">Riwayat Penanganan Admin</h2>
+                            <div id="detail_admin_history_list" class="border border-wukirsari-border rounded-xl overflow-hidden divide-y divide-wukirsari-border text-xs bg-white"></div>
+                        </div>
+
                     </div>
 
                     <!-- Footer: Bersih & Fungsional -->
-                    <div class="px-6 py-3.5 border-t border-wukirsari-border bg-wukirsari-cream/50 flex items-center justify-between shrink-0">
-                        <div class="flex items-center gap-3">
-                            <a id="btnWhatsappCustomer" href="#" target="_blank" rel="noopener noreferrer" class="btn-sm inline-flex items-center gap-1.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white transition">
+                    <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-wukirsari-border bg-wukirsari-cream/50 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5 shrink-0">
+                        <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
+                            <a id="btnWhatsappCustomer" href="#" target="_blank" rel="noopener noreferrer" class="min-h-11 sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition whitespace-nowrap">
                                 <x-icon name="whatsapp" class="w-3.5 h-3.5 shrink-0" />
-                                <span>Hubungi WhatsApp</span>
+                                <span>WhatsApp</span>
                             </a>
-                            <button type="button" id="btnDetailReschedule" onclick="openRescheduleFromDetail()" class="min-h-11 sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-medium text-xs transition cursor-pointer">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <button type="button" id="btnDetailReschedule" onclick="openRescheduleFromDetail()" class="min-h-11 sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-semibold text-xs transition cursor-pointer whitespace-nowrap">
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                 <span>Ubah Jadwal</span>
                             </button>
                         </div>
-                        <button type="button" onclick="closeBookingDetailModal()" class="btn-sm px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary transition cursor-pointer inline-flex items-center justify-center">
+                        <button type="button" onclick="closeBookingDetailModal()" class="min-h-11 sm:min-h-[38px] w-full sm:w-auto px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary text-xs font-semibold transition cursor-pointer inline-flex items-center justify-center">
                             Tutup
                         </button>
                     </div>
@@ -641,19 +613,19 @@
             </div>
 
             <!-- MODAL PILIH / UBAH DRIVER & JEEP SECARA MANUAL -->
-            <div id="modalAssignDriver" role="dialog" aria-modal="true" aria-label="Pilih Driver dan Jeep" onclick="if(event.target === this) closeAssignModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
-                <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-wukirsari-border transform transition-all animate-in fade-in zoom-in-95">
-                    <form id="formAssignDriver" action="" method="POST">
+            <div id="modalAssignDriver" role="dialog" aria-modal="true" aria-label="Pilih Driver dan Jeep" onclick="if(event.target === this) closeAssignModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden transition-opacity duration-200">
+                <div data-modal-card class="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-wukirsari-border flex flex-col transform transition-all animate-in fade-in zoom-in-95">
+                    <form id="formAssignDriver" action="" method="POST" class="flex flex-col flex-1 min-h-0">
                         @csrf
                         <!-- Modal Header -->
-                        <div class="p-5 sm:p-6 border-b border-wukirsari-border flex items-center justify-between bg-wukirsari-cream/80">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
+                        <div class="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-wukirsari-border flex items-center justify-between gap-3 bg-wukirsari-cream/80 shrink-0">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shrink-0">
                                     <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                                 </div>
-                                <div>
-                                    <h2 class="font-bold text-merapiText-primary text-base">Atur / Ganti Driver Paguyuban</h2>
-                                    <p class="text-xs text-merapiText-secondary">Sistem otomatis menugaskan driver secara bergiliran. Pilih manual jika ada permintaan khusus wisatawan.</p>
+                                <div class="min-w-0">
+                                    <h2 class="font-bold text-merapiText-primary text-base truncate">Atur / Ganti Driver Paguyuban</h2>
+                                    <p class="text-xs text-merapiText-secondary">Sistem otomatis menugaskan driver secara bergiliran. Pilih manual jika ada permintaan khusus.</p>
                                 </div>
                             </div>
                             <button type="button" onclick="closeAssignModal()" class="btn-icon rounded-xl hover:bg-slate-200 text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer shrink-0 transition-colors" aria-label="Tutup Modal">
@@ -662,7 +634,7 @@
                         </div>
 
                         <!-- Modal Body -->
-                        <div class="p-6 space-y-4 text-xs">
+                        <div data-modal-body class="p-4 sm:p-6 space-y-4 text-xs overflow-y-auto flex-1 min-h-0">
                             <!-- Info Booking -->
                             <div class="p-3.5 bg-wukirsari-cream rounded-2xl border border-wukirsari-border/80 flex items-center justify-between">
                                 <div>
@@ -689,7 +661,7 @@
                                 <select name="driver_id" id="assign_driver_select" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary focus:ring-2 focus:ring-emerald-500 font-semibold cursor-pointer">
                                     <option value="random">Auto-Alokasi Paguyuban (Acak / Giliran Driver)</option>
                                     @foreach($drivers as $d)
-                                    <option value="{{ $d->id }}">{{ $d->full_name }} (HP: {{ $d->phone_number }})</option>
+                                    <option value="{{ $d->id }}">{{ $d->full_name }}</option>
                                     @endforeach
                                 </select>
                                 <span class="text-xs text-merapiText-muted block mt-1">*Jika pemesan me-request driver tertentu, pilih langsung namanya dari daftar di atas.</span>
@@ -697,11 +669,11 @@
                         </div>
 
                         <!-- Modal Footer -->
-                        <div class="p-5 border-t border-wukirsari-border bg-wukirsari-cream flex items-center justify-end gap-2.5">
-                            <button type="button" onclick="closeAssignModal()" class="btn-sm px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary cursor-pointer inline-flex items-center justify-center">
+                        <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-wukirsari-border bg-wukirsari-cream flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-2.5 shrink-0">
+                            <button type="button" onclick="closeAssignModal()" class="min-h-11 sm:min-h-[38px] px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary text-xs font-semibold cursor-pointer inline-flex items-center justify-center">
                                 Batal
                             </button>
-                            <button type="submit" class="btn-sm px-5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white shadow-sm hover:shadow transition-all cursor-pointer inline-flex items-center justify-center">
+                            <button type="submit" class="min-h-11 sm:min-h-[38px] px-5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold shadow-sm hover:shadow transition-all cursor-pointer inline-flex items-center justify-center">
                                 Simpan & Tetapkan Driver
                             </button>
                         </div>
@@ -710,19 +682,19 @@
             </div>
 
             <!-- MODAL UBAH JADWAL BOOKING (RESCHEDULE / SELESAIKAN BENTROK) -->
-            <div id="modalRescheduleBooking" role="dialog" aria-modal="true" aria-label="Ubah Jadwal Booking" onclick="if(event.target === this) closeRescheduleModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
-                <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-wukirsari-border transform transition-all animate-in fade-in zoom-in-95">
-                    <form id="formRescheduleBooking" action="" method="POST">
+            <div id="modalRescheduleBooking" role="dialog" aria-modal="true" aria-label="Ubah Jadwal Booking" onclick="if(event.target === this) closeRescheduleModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden transition-opacity duration-200">
+                <div data-modal-card class="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-wukirsari-border flex flex-col transform transition-all animate-in fade-in zoom-in-95">
+                    <form id="formRescheduleBooking" action="" method="POST" class="flex flex-col flex-1 min-h-0">
                         @csrf
                         <!-- Modal Header: Bersih & Nyaman Dilihat -->
-                        <div class="px-6 py-5 border-b border-wukirsari-border flex items-center justify-between bg-white">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center font-bold">
+                        <div class="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-wukirsari-border flex items-center justify-between gap-3 bg-white shrink-0">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center font-bold shrink-0">
                                     <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                 </div>
-                                <div>
-                                    <h2 class="font-bold text-merapiText-primary text-base">Ubah Jadwal Booking (Reschedule)</h2>
-                                    <p class="text-xs text-merapiText-secondary">Pindahkan sesi tanggal & jam tanpa ribet</p>
+                                <div class="min-w-0">
+                                    <h2 class="font-bold text-merapiText-primary text-base truncate">Ubah Jadwal Booking (Reschedule)</h2>
+                                    <p class="text-xs text-merapiText-secondary truncate">Pindahkan sesi tanggal & jam tanpa ribet</p>
                                 </div>
                             </div>
                             <button type="button" onclick="closeRescheduleModal()" class="btn-icon rounded-xl hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
@@ -731,7 +703,7 @@
                         </div>
 
                         <!-- Modal Body -->
-                        <div class="p-6 space-y-4 text-xs">
+                        <div data-modal-body class="p-4 sm:p-6 space-y-4 text-xs overflow-y-auto flex-1 min-h-0">
                             <!-- Card Info Booking Saat Ini: Rapi, Terstruktur 2 Kolom -->
                             <div class="p-4 bg-wukirsari-cream rounded-2xl border border-wukirsari-border/80 space-y-3">
                                 <div class="flex items-center justify-between pb-2.5 border-b border-wukirsari-border/60">
@@ -828,11 +800,11 @@
                         </div>
 
                         <!-- Modal Footer -->
-                        <div class="px-6 py-4 border-t border-wukirsari-border bg-wukirsari-cream flex items-center justify-end gap-2.5">
-                            <button type="button" onclick="closeRescheduleModal()" class="btn-sm px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition-colors cursor-pointer shadow-2xs inline-flex items-center justify-center">
+                        <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-wukirsari-border bg-wukirsari-cream flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-2.5 shrink-0">
+                            <button type="button" onclick="closeRescheduleModal()" class="min-h-11 sm:min-h-[38px] px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary text-xs font-semibold transition-colors cursor-pointer shadow-2xs inline-flex items-center justify-center">
                                 Batal
                             </button>
-                            <button type="submit" id="btnSubmitReschedule" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs shadow-xs hover:shadow transition-all cursor-pointer">
+                            <button type="submit" id="btnSubmitReschedule" class="min-h-11 sm:min-h-[38px] px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs shadow-xs hover:shadow transition-all cursor-pointer inline-flex items-center justify-center">
                                 Simpan Jadwal Baru
                             </button>
                         </div>
@@ -913,35 +885,6 @@
                     document.getElementById('detail_armada_pax').textContent = (data.jeep_quantity || 1) + ' Unit Jeep • ' + (data.passenger_count || 4) + ' Orang Penumpang';
                     document.getElementById('detail_jeep_name').textContent = data.jeep_name || 'Belum Ditugaskan';
                     document.getElementById('detail_driver_name').textContent = data.driver_name || 'Dialokasikan Otomatis';
-
-                    // Logistik Kedatangan (Basecamp vs Pickup)
-                    const isPickup = Boolean(data.is_pickup);
-                    const pickupContainer = document.getElementById('detail_pickup_container');
-                    const basecampContainer = document.getElementById('detail_basecamp_container');
-                    const mapsBtn = document.getElementById('detail_pickup_maps_btn');
-
-                    if (isPickup) {
-                        if (pickupContainer) pickupContainer.classList.remove('hidden');
-                        if (basecampContainer) basecampContainer.classList.add('hidden');
-
-                        const zoneEl = document.getElementById('detail_pickup_zone');
-                        if (zoneEl) zoneEl.textContent = data.pickup_zone || 'Layanan Antar-Jemput';
-
-                        const addrEl = document.getElementById('detail_pickup_address');
-                        if (addrEl) addrEl.textContent = (data.pickup_address && data.pickup_address !== '-') ? data.pickup_address : 'Alamat hotel / villa belum diisi';
-
-                        if (mapsBtn) {
-                            if (data.maps_link) {
-                                mapsBtn.href = data.maps_link;
-                                mapsBtn.classList.remove('hidden');
-                            } else {
-                                mapsBtn.classList.add('hidden');
-                            }
-                        }
-                    } else {
-                        if (pickupContainer) pickupContainer.classList.add('hidden');
-                        if (basecampContainer) basecampContainer.classList.remove('hidden');
-                    }
 
                     // Rincian Pembayaran & Status Kasir
                     const modeBadge = document.getElementById('detail_payment_mode_badge');
@@ -1036,6 +979,43 @@
                     } else {
                         if (waBtn) waBtn.classList.add('hidden');
                         if (quickWaBtn) quickWaBtn.classList.add('hidden');
+                    }
+
+                    // Riwayat Penanganan Admin
+                    const historySection = document.getElementById('detail_admin_history_section');
+                    const historyList = document.getElementById('detail_admin_history_list');
+                    if (historySection && historyList) {
+                        historyList.textContent = '';
+                        const items = Array.isArray(data.admin_history) ? data.admin_history : [];
+                        if (items.length > 0) {
+                            items.forEach((item) => {
+                                const row = document.createElement('div');
+                                row.className = 'flex items-center justify-between gap-3 p-3 bg-white';
+
+                                const left = document.createElement('div');
+                                left.className = 'min-w-0';
+
+                                const actionEl = document.createElement('span');
+                                actionEl.className = 'font-semibold text-merapiText-primary block';
+                                actionEl.textContent = item.action || 'Tindakan Admin';
+
+                                const adminEl = document.createElement('span');
+                                adminEl.className = 'text-merapiText-secondary block mt-0.5';
+                                adminEl.textContent = 'Oleh: ' + (item.admin || 'Admin Loket');
+
+                                left.append(actionEl, adminEl);
+
+                                const timeEl = document.createElement('span');
+                                timeEl.className = 'text-merapiText-muted text-right shrink-0 tabular-nums';
+                                timeEl.textContent = item.time || '-';
+
+                                row.append(left, timeEl);
+                                historyList.appendChild(row);
+                            });
+                            historySection.classList.remove('hidden');
+                        } else {
+                            historySection.classList.add('hidden');
+                        }
                     }
 
                     // Tombol Reschedule dari Detail (jika status cancelled, sembunyikan)

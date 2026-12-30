@@ -164,7 +164,7 @@
                 </div>
 
                 <!-- Input Periode Bulanan -->
-                <div id="period-sec-monthly" class="{{ $period === 'monthly' ? '' : 'hidden' }} grid grid-cols-2 gap-2">
+                <div id="period-sec-monthly" class="{{ $period === 'monthly' ? '' : 'hidden' }} grid grid-cols-1 min-[420px]:grid-cols-2 gap-2.5 sm:gap-2">
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Bulan</label>
                         <select name="month" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">
@@ -203,7 +203,7 @@
                 </div>
 
                 <!-- Input Periode Rentang Tanggal -->
-                <div id="period-sec-custom" class="{{ $period === 'custom' ? '' : 'hidden' }} grid grid-cols-2 gap-2">
+                <div id="period-sec-custom" class="{{ $period === 'custom' ? '' : 'hidden' }} grid grid-cols-1 min-[420px]:grid-cols-2 gap-2.5 sm:gap-2">
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Dari Tanggal</label>
                         <input type="date" name="start_date" aria-label="Tanggal Mulai" value="{{ $startDate }}" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-wukirsari-border text-xs font-semibold focus:ring-2 focus:ring-emerald-500 bg-white shadow-2xs">

@@ -22,7 +22,7 @@ class EmailOtpService
 
     public function send(User $user): bool
     {
-        if (! Cache::add($this->cooldownKey($user), true, self::COOLDOWN_SECONDS)) {
+        if (! Cache::add($this->cooldownKey($user), now()->addSeconds(self::COOLDOWN_SECONDS)->timestamp, self::COOLDOWN_SECONDS)) {
             return false;
         }
 
@@ -81,6 +81,24 @@ class EmailOtpService
         return false;
     }
 
+    public function hasActiveOtp(User $user): bool
+    {
+        $data = Cache::get($this->cacheKey($user));
+
+        return is_array($data)
+            && ($data['email'] ?? '') === strtolower(trim((string) $user->email));
+    }
+
+    public function cooldownRemaining(User $user): int
+    {
+        $until = Cache::get($this->cooldownKey($user));
+        if (! is_numeric($until)) {
+            return 0;
+        }
+
+        return max(0, (int) $until - now()->timestamp);
+    }
+
     public function deviceCookieName(User $user): string
     {
         return 'trusted_device_'.$user->id;
@@ -101,16 +119,21 @@ class EmailOtpService
 
     public function makeTrustedCookie(User $user, Request $request): SymfonyCookie
     {
+        $secure = config('session.secure');
+        $isSecure = $secure === null
+            ? ($request->isSecure() || app()->environment('production'))
+            : ((bool) $secure || $request->isSecure());
+
         return Cookie::make(
             $this->deviceCookieName($user),
             $this->deviceToken($user),
             self::TRUSTED_DAYS * 24 * 60,
-            '/',
-            null,
-            $request->isSecure(),
-            true,
+            (string) config('session.path', '/'),
+            config('session.domain'),
+            $isSecure,
+            (bool) config('session.http_only', true),
             false,
-            'lax'
+            (string) (config('session.same_site') ?: 'lax')
         );
     }
 

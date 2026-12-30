@@ -234,7 +234,10 @@
             <x-slot:mobile>
                 <div id="settlementsMobileList" class="space-y-3">
                     @forelse($recentSettlements as $st)
-                        @php $b = $st->booking; @endphp
+                        @php
+                            $b = $st->booking;
+                            $settledByAdmin = $st->payload_response['settled_by_admin_name'] ?? 'Admin Loket';
+                        @endphp
                         <div class="p-4 space-y-3 bg-white rounded-2xl border border-wukirsari-border shadow-2xs">
                             <div class="flex items-start justify-between gap-2">
                                 <div class="min-w-0">
@@ -243,7 +246,10 @@
                                 </div>
                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 shrink-0">LUNAS</span>
                             </div>
-                            <div class="text-base font-bold text-emerald-800 font-display money">Rp {{ number_format($st->gross_amount, 0, ',', '.') }}</div>
+                            <div class="flex items-baseline justify-between gap-2">
+                                <div class="text-base font-bold text-emerald-800 font-display money">Rp {{ number_format($st->gross_amount, 0, ',', '.') }}</div>
+                                <span class="text-xs text-merapiText-secondary truncate">Kasir: {{ $settledByAdmin }}</span>
+                            </div>
                             <div class="pt-2.5 border-t border-wukirsari-border/70 flex items-center justify-between gap-2">
                                 <span class="text-xs text-merapiText-muted min-w-0 truncate">{{ $b?->package?->name ?? 'Paket Trip Jeep' }}</span>
                                 @if($b)
@@ -274,12 +280,16 @@
                     <th class="py-3 px-4">Paket Wisata</th>
                     <th class="py-3 px-4 text-right whitespace-nowrap">Nominal Pelunasan</th>
                     <th class="py-3 px-4">Metode</th>
+                    <th class="py-3 px-4">Kasir</th>
                     <th class="py-3 px-4">Status</th>
                     <th class="py-3 px-4 text-right whitespace-nowrap">Aksi</th>
                 </tr>
             </x-slot:head>
             @forelse($recentSettlements as $st)
-                @php $b = $st->booking; @endphp
+                @php
+                    $b = $st->booking;
+                    $settledByAdmin = $st->payload_response['settled_by_admin_name'] ?? 'Admin Loket';
+                @endphp
                 <tr class="hover:bg-wukirsari-cream/70 transition-colors">
                     <td class="py-3.5 px-4 text-merapiText-secondary whitespace-nowrap">
                         {{ $st->created_at ? $st->created_at->format('d/m/Y H:i') : '-' }}
@@ -301,6 +311,9 @@
                             {{ $st->payment_method ?? ($st->payment_type === 'TRANSFER_BASECAMP' ? 'Transfer Bank' : 'Tunai Loket') }}
                         </span>
                     </td>
+                    <td class="py-3.5 px-4 font-semibold text-merapiText-primary whitespace-nowrap">
+                        {{ $settledByAdmin }}
+                    </td>
                     <td class="py-3.5 px-4">
                         <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
                             <svg aria-hidden="true" class="w-3 h-3 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
@@ -320,7 +333,7 @@
                 </tr>
             @empty
                 <tr id="emptySettlementsRow">
-                    <td colspan="8">
+                    <td colspan="9">
                         <x-empty-state
                             title="Belum ada riwayat pelunasan"
                             description="Transaksi pelunasan sisa tagihan DP di loket akan tampil di sini."
@@ -333,26 +346,24 @@
     </main>
 
     <!-- Modal Verifikasi E-Tiket & Konfirmasi Pelunasan -->
-    <div id="bookingModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modalBookingCode" role="dialog" aria-modal="true">
-        <div class="fixed inset-0 bg-wukirsari-dark/65 transition-opacity" onclick="closeModal()"></div>
+    <div id="bookingModal" onclick="if(event.target === this) closeModal()" class="fixed inset-0 z-50 bg-slate-900/60 hidden flex items-end sm:items-center justify-center p-0 sm:p-4" aria-labelledby="modalBookingCode" role="dialog" aria-modal="true">
+        <div data-modal-card class="relative overflow-hidden rounded-t-3xl sm:rounded-3xl bg-white text-left shadow-2xl transition-all w-full max-w-lg border border-wukirsari-border flex flex-col">
 
-        <div class="flex min-h-full items-center justify-center p-3 sm:p-4 text-center">
-            <div class="relative transform overflow-hidden rounded-2xl sm:rounded-3xl bg-white text-left shadow-2xl transition-all sm:my-8 w-full max-w-lg border border-wukirsari-border">
-
-                <div class="px-4 sm:px-6 py-4 sm:py-5 bg-wukirsari-dark text-white flex items-center justify-between gap-3">
+                <div class="px-4 py-3.5 sm:px-6 sm:py-4 bg-wukirsari-dark text-white flex items-center justify-between gap-3 shrink-0">
                     <div class="min-w-0">
                         <div class="flex items-center gap-2 flex-wrap">
                             <span class="text-xs font-bold text-emerald-200 font-display tracking-wider uppercase">Verifikasi E-Tiket</span>
                             <span id="modalStatusBadge" class="px-2 py-0.5 rounded-full text-xs font-extrabold uppercase"></span>
                         </div>
-                        <h3 class="text-lg font-black font-display text-white mt-0.5 truncate" id="modalBookingCode"></h3>
+                        <h3 class="text-base sm:text-lg font-black font-display text-white mt-0.5 truncate" id="modalBookingCode"></h3>
                     </div>
-                    <button type="button" onclick="closeModal()" aria-label="Tutup modal verifikasi e-tiket" class="btn-icon rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors shrink-0">
+                    <button type="button" onclick="closeModal()" aria-label="Tutup modal verifikasi e-tiket" class="btn-icon rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
 
-                <div class="p-4 sm:p-6 space-y-4 max-h-[70vh] overflow-y-auto">
+                <!-- Modal Body -->
+                <div data-modal-body class="p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto flex-1 min-h-0">
 
                     <!-- Informasi Pelanggan -->
                     <div class="bg-wukirsari-cream rounded-2xl p-4 border border-wukirsari-border space-y-2.5">
@@ -468,12 +479,12 @@
                 </div>
 
                 <!-- Footer Modal (reflow vertikal di 360px) -->
-                <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-wukirsari-cream border-t border-wukirsari-border flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                <div data-modal-footer class="px-4 sm:px-6 py-3.5 sm:py-4 bg-wukirsari-cream border-t border-wukirsari-border flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5 shrink-0">
                     <div class="flex items-center gap-2">
-                        <button type="button" onclick="closeModal()" class="min-h-11 flex-1 sm:flex-none px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary text-xs font-bold transition-colors">
+                        <button type="button" onclick="closeModal()" class="min-h-11 flex-1 sm:flex-none px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary text-xs font-bold transition-colors cursor-pointer">
                             Tutup
                         </button>
-                        <button type="button" id="btnRescan" onclick="rescanFromModal()" class="min-h-11 flex-1 sm:flex-none px-4 rounded-xl border border-wukirsari-primary/40 bg-white hover:bg-wukirsari-sage text-wukirsari-primary text-xs font-bold transition-colors whitespace-nowrap">
+                        <button type="button" id="btnRescan" onclick="rescanFromModal()" class="min-h-11 flex-1 sm:flex-none px-4 rounded-xl border border-wukirsari-primary/40 bg-white hover:bg-wukirsari-sage text-wukirsari-primary text-xs font-bold transition-colors whitespace-nowrap cursor-pointer">
                             Scan Ulang
                         </button>
                     </div>
@@ -488,14 +499,13 @@
                             type="button"
                             id="btnConfirmSettle"
                             onclick="submitSettlement()"
-                            class="min-h-11 inline-flex items-center justify-center gap-2 px-5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors shadow-xs"
+                            class="min-h-11 inline-flex items-center justify-center gap-2 px-5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors shadow-xs cursor-pointer"
                         >
                             <svg aria-hidden="true" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                             <span id="btnConfirmText">Ya, Pelunasan Diterima</span>
                         </button>
                     </div>
                 </div>
-            </div>
         </div>
     </div>
 
@@ -1114,9 +1124,14 @@
                 badge.className = 'px-2 py-0.5 rounded-full text-xs font-extrabold uppercase bg-emerald-300 text-emerald-950';
                 badge.textContent = 'LUNAS';
                 alreadyPaidSection.classList.remove('hidden');
-                document.getElementById('settleInfoDetails').textContent = lookupResponse.settlement_info
-                    ? `Pelunasan tercatat: ${lookupResponse.settlement_info.amount} via ${lookupResponse.settlement_info.method} pada ${lookupResponse.settlement_info.paid_at}`
-                    : '';
+                if (lookupResponse.settlement_info) {
+                    const si = lookupResponse.settlement_info;
+                    const adminText = si.admin_name ? ` oleh ${si.admin_name}` : '';
+                    document.getElementById('settleInfoDetails').textContent =
+                        `Pelunasan tercatat: ${si.amount} via ${si.method}${adminText} pada ${si.paid_at}`;
+                } else {
+                    document.getElementById('settleInfoDetails').textContent = '';
+                }
             } else {
                 const isPendingCash = Boolean(lookupResponse.has_pending_cash && lookupResponse.admin_scan_url);
                 badge.className = isPendingCash
@@ -1251,8 +1266,9 @@
                     document.getElementById('settlementActionSection').classList.add('hidden');
                     setInlineFlexVisible(btnConfirm, false);
                     document.getElementById('alreadyPaidSection').classList.remove('hidden');
+                    const settleAdminText = resData.data.admin_name ? ` oleh ${resData.data.admin_name}` : '';
                     document.getElementById('settleInfoDetails').textContent =
-                        `Pelunasan tercatat: ${resData.data.formatted_remaining_paid} via ${resData.data.payment_method} pada ${resData.data.paid_at}`;
+                        `Pelunasan tercatat: ${resData.data.formatted_remaining_paid} via ${resData.data.payment_method}${settleAdminText} pada ${resData.data.paid_at}`;
 
                     prependSettlementRow(resData.data);
                 } else {
@@ -1342,6 +1358,10 @@
                 methodBadge.textContent = data.payment_method || '-';
                 tdMethod.appendChild(methodBadge);
 
+                const tdAdmin = document.createElement('td');
+                tdAdmin.className = 'py-3.5 px-4 font-semibold text-merapiText-primary whitespace-nowrap';
+                tdAdmin.textContent = data.admin_name || 'Admin Loket';
+
                 const tdStatus = document.createElement('td');
                 tdStatus.className = 'py-3.5 px-4';
                 const statusBadge = document.createElement('span');
@@ -1366,7 +1386,7 @@
                 ticketLink.appendChild(ticketText);
                 tdAction.appendChild(ticketLink);
 
-                tr.append(tdTime, tdCode, tdCustomer, tdPackage, tdAmount, tdMethod, tdStatus, tdAction);
+                tr.append(tdTime, tdCode, tdCustomer, tdPackage, tdAmount, tdMethod, tdAdmin, tdStatus, tdAction);
                 tbody.insertBefore(tr, tbody.firstChild);
 
                 setTimeout(() => tr.classList.remove('bg-emerald-50/50'), 3000);

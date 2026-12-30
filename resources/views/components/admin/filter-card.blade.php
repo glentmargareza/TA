@@ -11,40 +11,85 @@
     'liveSearch' => true,
     'tableTarget' => null,
     'paginationTarget' => null,
+    'mobileOpen' => false,
 ])
 
 @php
-    $queryParams = request()->except(['page']);
+    $queryParams = request()->except(['page', 'tab']);
     $activeFilters = array_filter($queryParams, fn($val) => $val !== null && $val !== '' && $val !== 'ALL' && $val !== 'all');
     $activeFilterCount = count($activeFilters);
     $isFiltered = $hasReset || ($resetUrl && $activeFilterCount > 0);
+    $isMobileOpen = filter_var($mobileOpen, FILTER_VALIDATE_BOOLEAN);
     $isLiveSearch = filter_var($attributes->get('live-search', $liveSearch), FILTER_VALIDATE_BOOLEAN);
     $filterBodyId = 'filter-body-' . substr(md5($action . ($tableTarget ?? '') . uniqid('', true)), 0, 6);
 @endphp
 
-<div {{ $attributes->except(['live-search', 'table-target', 'pagination-target'])->merge(['class' => 'bg-white rounded-3xl border border-wukirsari-border/80 shadow-xs p-3.5 sm:p-5 mb-5 sm:mb-6 filter-card-web']) }} data-filter-card="true">
+@once('filter-card-styles')
+<style>
+    @media (max-width: 639px) {
+        .filter-collapse-wrap {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            visibility: hidden;
+            transition: grid-template-rows 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, visibility 0s linear 220ms;
+        }
+        .filter-collapse-wrap[data-open="true"] {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            visibility: visible;
+            transition: grid-template-rows 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, visibility 0s linear 0s;
+        }
+        .filter-collapse-wrap > .filter-collapse-inner {
+            min-height: 0;
+            overflow: hidden;
+        }
+        .filter-collapse-wrap[data-open="true"] > .filter-collapse-inner {
+            padding-top: 0.75rem;
+        }
+    }
+    [data-filter-toggle][aria-expanded="true"] [data-filter-chevron] {
+        transform: rotate(180deg);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .filter-collapse-wrap,
+        .filter-collapse-wrap[data-open="true"],
+        [data-filter-chevron] {
+            transition: none !important;
+        }
+    }
+</style>
+@endonce
+
+<div {{ $attributes->except(['live-search', 'table-target', 'pagination-target', 'mobile-open'])->merge(['class' => 'bg-white rounded-3xl border border-wukirsari-border/80 shadow-xs p-3.5 sm:p-5 mb-5 sm:mb-6 filter-card-web']) }} data-filter-card="true">
     <div class="sm:hidden flex items-center justify-between gap-2">
         <button type="button"
-                aria-expanded="{{ $isFiltered ? 'true' : 'false' }}"
+                data-filter-toggle="true"
+                data-has-active="{{ $isFiltered ? 'true' : 'false' }}"
+                aria-expanded="{{ $isMobileOpen ? 'true' : 'false' }}"
                 aria-controls="{{ $filterBodyId }}"
-                onclick="var b=document.getElementById('{{ $filterBodyId }}'); var open=b.classList.toggle('hidden')===false; this.setAttribute('aria-expanded', open?'true':'false'); var t=this.querySelector('[data-toggle-label]'); if(t) t.textContent=open?'Tutup Filter':'Filter Data';"
-                class="btn-sm flex-1 px-3.5 rounded-xl border border-wukirsari-border bg-wukirsari-cream/70 hover:bg-wukirsari-sage text-merapiText-primary inline-flex items-center justify-center gap-2 cursor-pointer transition-colors">
-            <x-icon name="search" class="w-4 h-4 shrink-0" />
-            <span data-toggle-label>{{ $isFiltered ? 'Tutup Filter' : 'Filter Data' }}</span>
-            @if($activeFilterCount > 0)
-                <span class="px-1.5 py-0.5 rounded-full bg-wukirsari-primary text-white text-xs font-bold leading-none tabular-nums">{{ $activeFilterCount }}</span>
-            @endif
+                class="btn-sm flex-1 min-w-0 px-3.5 rounded-xl border inline-flex items-center justify-between gap-2 cursor-pointer transition-colors {{ $isFiltered ? 'border-wukirsari-primary/40 bg-wukirsari-sage/45 hover:bg-wukirsari-sage text-merapiText-primary' : 'border-wukirsari-border bg-wukirsari-cream/70 hover:bg-wukirsari-sage text-merapiText-primary' }}">
+            <span class="inline-flex items-center gap-2 min-w-0">
+                <x-icon name="search" class="w-4 h-4 shrink-0 text-wukirsari-primary" />
+                <span data-toggle-label class="truncate">{{ $isMobileOpen ? 'Tutup Filter' : 'Filter Data' }}</span>
+                <span data-filter-count class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-wukirsari-primary text-white text-xs font-bold leading-none tabular-nums {{ $activeFilterCount > 0 ? '' : 'hidden' }}">{{ $activeFilterCount }}</span>
+            </span>
+            <x-icon name="chevron-down" data-filter-chevron="true" class="w-4 h-4 shrink-0 text-merapiText-secondary transition-transform duration-200" />
         </button>
-        @if($resetUrl && $isFiltered)
+        @if($resetUrl)
             <a href="{{ $resetUrl }}"
                data-role="clear-filter-mobile"
-               class="btn-sm px-3.5 rounded-xl border border-wukirsari-border bg-white text-merapiText-secondary hover:text-rose-700 inline-flex items-center justify-center whitespace-nowrap">
-                Reset
+               aria-label="Reset filter"
+               class="btn-sm shrink-0 px-3.5 rounded-xl border border-wukirsari-border bg-white hover:bg-rose-50 text-merapiText-secondary hover:text-rose-700 inline-flex items-center justify-center gap-1 whitespace-nowrap transition-colors {{ $isFiltered ? '' : 'hidden' }}">
+                <x-icon name="x-mark" class="w-3.5 h-3.5 shrink-0" />
+                <span>Reset</span>
             </a>
         @endif
     </div>
 
     <form id="{{ $filterBodyId }}"
+          data-filter-form="true"
+          data-open="{{ $isMobileOpen ? 'true' : 'false' }}"
           method="{{ strtoupper($method) === 'POST' ? 'POST' : 'GET' }}"
           action="{{ $action }}"
           @if($isLiveSearch)
@@ -53,7 +98,8 @@
               @if($tableTarget) data-table-target="{{ $tableTarget }}" @endif
               @if($paginationTarget) data-pagination-target="{{ $paginationTarget }}" @endif
           @endif
-          class="{{ $isFiltered ? 'mt-3' : 'hidden' }} sm:block sm:mt-0 space-y-4">
+          class="filter-collapse-wrap sm:block sm:mt-0">
+        <div class="filter-collapse-inner space-y-4">
         @if(strtoupper($method) === 'POST')
             @csrf
         @endif
@@ -109,8 +155,38 @@
                 @endif
             </div>
         @endif
+        </div>
     </form>
 </div>
+
+@once('filter-card-toggle-script')
+<script>
+(function() {
+    'use strict';
+
+    document.addEventListener('click', function(e) {
+        var toggleBtn = e.target.closest('[data-filter-toggle="true"]');
+        if (!toggleBtn) return;
+
+        var card = toggleBtn.closest('[data-filter-card="true"]');
+        var targetId = toggleBtn.getAttribute('aria-controls');
+        var form = targetId ? document.getElementById(targetId) : (card ? card.querySelector('form[data-filter-form="true"]') : null);
+        if (!form) return;
+
+        var isCurrentlyOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+        var nextOpen = !isCurrentlyOpen;
+
+        form.setAttribute('data-open', nextOpen ? 'true' : 'false');
+        toggleBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+
+        var labelEl = toggleBtn.querySelector('[data-toggle-label]');
+        if (labelEl) {
+            labelEl.textContent = nextOpen ? 'Tutup Filter' : 'Filter Data';
+        }
+    });
+})();
+</script>
+@endonce
 
 @if($isLiveSearch)
 @once('card-filter-live-search')
@@ -135,25 +211,65 @@
         return params.toString();
     }
 
-    function updateClearButtonState(form) {
-        var clearBtn = form.querySelector('[data-role="clear-filter"]');
-        if (!clearBtn) return;
-        var hasValue = false;
+    function countActiveFilters(form) {
+        var count = 0;
         var inputs = form.querySelectorAll('input:not([type="hidden"]), select, textarea');
         inputs.forEach(function(input) {
-            if (input.type === 'checkbox' || input.type === 'radio') {
-                if (input.checked) hasValue = true;
-            } else {
-                var val = (input.value || '').trim();
-                if (val !== '' && val !== 'ALL' && val !== 'all') {
-                    hasValue = true;
+            if (input.disabled) return;
+            if (input.type === 'radio') {
+                if (input.checked) {
+                    var radioVal = (input.value || '').trim();
+                    if (radioVal !== '' && radioVal !== 'ALL' && radioVal !== 'all') {
+                        count++;
+                    }
                 }
+                return;
             }
+            if (input.type === 'checkbox') {
+                if (input.checked) count++;
+                return;
+            }
+            if (input.closest('.hidden')) return;
+
+            var val = (input.value || '').trim();
+            if (val === '' || val === 'ALL' || val === 'all') return;
+            if (input.tagName === 'SELECT' && (input.name === 'sort_by' || input.name === 'sort_order') && input.selectedIndex === 0) {
+                return;
+            }
+            count++;
         });
-        if (hasValue) {
-            clearBtn.classList.remove('hidden');
-        } else {
-            clearBtn.classList.add('hidden');
+        return count;
+    }
+
+    function updateClearButtonState(form) {
+        var activeCount = countActiveFilters(form);
+        var hasValue = activeCount > 0;
+        var clearBtn = form.querySelector('[data-role="clear-filter"]');
+        if (clearBtn) {
+            clearBtn.classList.toggle('hidden', !hasValue);
+        }
+
+        var card = form.closest('[data-filter-card="true"]');
+        if (!card) return;
+
+        var mobileResetBtn = card.querySelector('[data-role="clear-filter-mobile"]');
+        if (mobileResetBtn) {
+            mobileResetBtn.classList.toggle('hidden', !hasValue);
+        }
+
+        var countBadge = card.querySelector('[data-filter-count]');
+        if (countBadge) {
+            countBadge.textContent = String(activeCount);
+            countBadge.classList.toggle('hidden', !hasValue);
+        }
+
+        var toggleBtn = card.querySelector('[data-filter-toggle="true"]');
+        if (toggleBtn) {
+            toggleBtn.setAttribute('data-has-active', hasValue ? 'true' : 'false');
+            toggleBtn.classList.toggle('border-wukirsari-primary/40', hasValue);
+            toggleBtn.classList.toggle('bg-wukirsari-sage/45', hasValue);
+            toggleBtn.classList.toggle('border-wukirsari-border', !hasValue);
+            toggleBtn.classList.toggle('bg-wukirsari-cream/70', !hasValue);
         }
     }
 
@@ -352,22 +468,27 @@
         triggerSearch(form, true);
     });
 
-    // Clear / Reset button click
+    // Clear / Reset button click (desktop inside form + mobile header)
     document.addEventListener('click', function(e) {
-        var clearBtn = e.target.closest('form[data-live-filter="true"] [data-role="clear-filter"]');
+        var clearBtn = e.target.closest('[data-role="clear-filter"], [data-role="clear-filter-mobile"]');
         if (!clearBtn) return;
-        var form = clearBtn.closest('form[data-live-filter="true"]');
+
+        var card = clearBtn.closest('[data-filter-card="true"]');
+        var form = clearBtn.closest('form[data-live-filter="true"]')
+            || (card ? card.querySelector('form[data-live-filter="true"]') : null);
         if (!form) return;
 
         e.preventDefault();
         form.querySelectorAll('input:not([type="hidden"]), textarea').forEach(function(el) {
-            el.value = '';
+            if (el.type === 'checkbox' || el.type === 'radio') {
+                el.checked = false;
+            } else {
+                el.value = '';
+            }
         });
         form.querySelectorAll('select').forEach(function(el) {
             el.selectedIndex = 0;
-        });
-        form.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(function(el) {
-            el.checked = false;
+            el.dispatchEvent(new Event('change', { bubbles: false }));
         });
         var defaultRadio = form.querySelector('input[type="radio"][value=""]');
         if (defaultRadio) {

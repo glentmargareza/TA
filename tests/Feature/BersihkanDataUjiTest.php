@@ -79,12 +79,13 @@ class BersihkanDataUjiTest extends TestCase
             'gross_amount' => 120000,
             'payment_status' => 'PENDING',
         ]);
-        $testReview = Review::create([
+        $testReview = (new Review)->forceFill([
             'user_id' => $testUser->id,
             'package_id' => $testBooking->package_id,
             'rating' => 5,
             'comment' => 'Ulasan data uji',
         ]);
+        $testReview->save();
         $testLog = ActivityLog::create([
             'user_id' => $testUser->id,
             'type' => 'BOOKING_NEW',

@@ -135,4 +135,49 @@ class EmailOtpTest extends TestCase
         $this->assertStringContainsString('5 menit', $html);
         $this->assertStringNotContainsString('<script', $html);
     }
+
+    public function test_midtrans_demo_email_skips_otp_only_for_verified_regular_user(): void
+    {
+        Mail::fake();
+        config(['services.midtrans.demo_email' => 'demo.midtrans@wukirsari.com']);
+
+        $demoUser = User::create([
+            'name' => 'Reviewer Midtrans',
+            'email' => 'demo.midtrans@wukirsari.com',
+            'phone' => '081200009999',
+            'role' => 'user',
+            'password' => Hash::make('secret123'),
+        ]);
+        $demoUser->forceFill(['email_verified_at' => now()])->save();
+
+        // Login dari perangkat baru (tanpa cookie) langsung masuk tanpa OTP
+        $res = $this->post(route('login.post'), [
+            'email' => 'demo.midtrans@wukirsari.com',
+            'password' => 'secret123',
+        ]);
+        $res->assertRedirect(route('home'));
+        $this->assertAuthenticatedAs($demoUser);
+
+        $this->post(route('logout'));
+        $this->assertGuest();
+
+        // Admin tidak boleh bypass OTP meskipun email disamakan dengan MIDTRANS_DEMO_EMAIL
+        $admin = User::create([
+            'name' => 'Admin Test',
+            'email' => 'admin.bypass@wukirsari.com',
+            'phone' => '081200008888',
+            'role' => 'admin',
+            'password' => Hash::make('secret123'),
+        ]);
+        $admin->forceFill(['email_verified_at' => now()])->save();
+
+        config(['services.midtrans.demo_email' => 'admin.bypass@wukirsari.com']);
+
+        $adminRes = $this->post(route('login.post'), [
+            'email' => 'admin.bypass@wukirsari.com',
+            'password' => 'secret123',
+        ]);
+        $adminRes->assertRedirect(route('otp.show'));
+        $this->assertGuest();
+    }
 }

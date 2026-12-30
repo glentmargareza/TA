@@ -91,12 +91,13 @@
 
         <form action="{{ route('otp.resend') }}" method="POST">
             @csrf
+            @php $cooldownLeft = max(0, (int) ($cooldownSeconds ?? 60)); @endphp
             <button type="submit"
                     id="btnResendOtp"
-                    disabled
+                    {{ $cooldownLeft > 0 ? 'disabled' : '' }}
                     data-loading-text="Mengirim..."
                     class="min-h-[44px] inline-flex items-center font-bold text-wukirsari-primary hover:underline cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed tabular-nums">
-                Kirim Ulang (60d)
+                {{ $cooldownLeft > 0 ? "Kirim Ulang ({$cooldownLeft}d)" : 'Kirim Ulang Kode' }}
             </button>
         </form>
     </div>
@@ -199,17 +200,22 @@
 
     const resendBtn = document.getElementById('btnResendOtp');
     if (resendBtn) {
-        let left = 60;
-        const timer = setInterval(() => {
-            left -= 1;
-            if (left <= 0) {
-                clearInterval(timer);
-                resendBtn.disabled = false;
-                resendBtn.textContent = 'Kirim Ulang Kode';
-            } else {
-                resendBtn.textContent = `Kirim Ulang (${left}d)`;
-            }
-        }, 1000);
+        let left = {{ max(0, (int) ($cooldownSeconds ?? 60)) }};
+        if (left <= 0) {
+            resendBtn.disabled = false;
+            resendBtn.textContent = 'Kirim Ulang Kode';
+        } else {
+            const timer = setInterval(() => {
+                left -= 1;
+                if (left <= 0) {
+                    clearInterval(timer);
+                    resendBtn.disabled = false;
+                    resendBtn.textContent = 'Kirim Ulang Kode';
+                } else {
+                    resendBtn.textContent = `Kirim Ulang (${left}d)`;
+                }
+            }, 1000);
+        }
     }
 })();
 </script>

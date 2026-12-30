@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
@@ -269,30 +270,47 @@ class AdminSecurityController extends Controller
             $result = $this->securityService->restoreDatabaseBackup($filename);
             $safetyFilename = $result['safety_backup']['filename'] ?? '-';
 
-            // Catat log aktivitas SETELAH restore selesai agar tidak tertimpa isi backup
-            $logPayload = [
-                'user_id' => ($adminId && User::whereKey($adminId)->exists()) ? $adminId : null,
-                'type' => 'ADMIN_ACTION',
-                'title' => ActivityLog::cleanTitle('Restore Database Berhasil'),
-                'message' => "{$adminName}: Memulihkan database dari file backup ({$filename}) dengan backup pengaman ({$safetyFilename}).",
-                'icon_type' => 'admin',
-                'link' => route('admin.security'),
-                'is_read' => false,
-                'metadata' => [
-                    'filename' => $filename,
-                    'safety_backup' => $safetyFilename,
-                ],
-            ];
+            // Catat log aktivitas SETELAH restore selesai agar tidak tertimpa isi backup.
+            // Bungkus terpisah agar error log/skema lama setelah DB tertimpa tidak dilaporkan sebagai gagal restore.
+            try {
+                DB::reconnect();
+                $logPayload = [
+                    'user_id' => ($adminId && User::whereKey($adminId)->exists()) ? $adminId : null,
+                    'type' => 'ADMIN_ACTION',
+                    'title' => ActivityLog::cleanTitle('Restore Database Berhasil'),
+                    'message' => "{$adminName}: Memulihkan database dari file backup ({$filename}) dengan backup pengaman ({$safetyFilename}).",
+                    'icon_type' => 'admin',
+                    'link' => route('admin.security'),
+                    'is_read' => false,
+                    'metadata' => [
+                        'filename' => $filename,
+                        'safety_backup' => $safetyFilename,
+                        'admin_id' => $adminId,
+                        'admin_name' => $adminName,
+                    ],
+                ];
 
-            $logged = ActivityLog::create($logPayload);
-            if (! ActivityLog::whereKey($logged->id)->exists()) {
-                ActivityLog::create($logPayload);
+                $logged = ActivityLog::create($logPayload);
+                if (! ActivityLog::whereKey($logged->id)->exists()) {
+                    ActivityLog::create($logPayload);
+                }
+            } catch (\Throwable $logEx) {
+                Log::warning('Restore database berhasil, tetapi gagal mencatat riwayat ActivityLog.', [
+                    'filename' => $filename,
+                    'error' => $logEx->getMessage(),
+                ]);
             }
 
-            Auth::logout();
-            if ($request->hasSession()) {
-                $request->session()->invalidate();
-                $request->session()->regenerateToken();
+            try {
+                Auth::logout();
+                if ($request->hasSession()) {
+                    $request->session()->invalidate();
+                    $request->session()->regenerateToken();
+                }
+            } catch (\Throwable $logoutEx) {
+                Log::warning('Restore database berhasil, tetapi pembersihan sesi memunculkan peringatan.', [
+                    'error' => $logoutEx->getMessage(),
+                ]);
             }
 
             return redirect()->route('login')

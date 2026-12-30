@@ -1,5 +1,5 @@
-<div id="globalCustomConfirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" class="fixed inset-0 z-[9999] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
-    <div id="globalCustomConfirmCard" class="relative bg-white rounded-3xl max-w-sm sm:max-w-md w-full p-6 sm:p-7 shadow-2xl border border-wukirsari-border transform transition-[transform,opacity] duration-200 scale-95 opacity-0 text-center">
+<div id="globalCustomConfirmModal" data-modal-centered role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" class="fixed inset-0 z-[9999] bg-slate-900/60 flex items-center justify-center p-3 sm:p-4 hidden transition-opacity duration-200 select-none">
+    <div id="globalCustomConfirmCard" data-modal-card class="relative bg-white rounded-2xl sm:rounded-3xl max-w-sm sm:max-w-md w-full p-5 sm:p-7 shadow-2xl border border-wukirsari-border transform transition-[transform,opacity] duration-200 scale-95 opacity-0 text-center overflow-y-auto overscroll-contain">
         
         <button type="button" onclick="closeConfirmModal()" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>

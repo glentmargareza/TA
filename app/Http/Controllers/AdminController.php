@@ -159,6 +159,7 @@ class AdminController extends Controller
             ->orderBy('id', 'desc')
             ->take(5)
             ->get();
+        $bookingAdminHistories = ActivityLog::bookingAdminHistoryMap($recentBookings);
 
         // Notifikasi dan Riwayat Aktivitas
         $recentActivities = ActivityLog::with('user')->orderBy('id', 'desc')->take(4)->get();
@@ -200,6 +201,7 @@ class AdminController extends Controller
             'cancelCount',
             'allBookingsCount',
             'recentBookings',
+            'bookingAdminHistories',
             'chartDays',
             'chartRevenue',
             'chartBookings',
@@ -257,6 +259,7 @@ class AdminController extends Controller
 
         $bookings = $query->orderBy('id', 'desc')->paginate(15)->withQueryString();
         $allBookingsCount = Booking::count();
+        $bookingAdminHistories = ActivityLog::bookingAdminHistoryMap($bookings->getCollection());
 
         $packages = Package::all();
         $jeeps = Jeep::all();
@@ -267,6 +270,7 @@ class AdminController extends Controller
         return view('admin.bookings', compact(
             'bookings',
             'allBookingsCount',
+            'bookingAdminHistories',
             'packages',
             'jeeps',
             'drivers',
@@ -1951,25 +1955,40 @@ class AdminController extends Controller
         /** @var User|null $user */
         $user = Auth::user();
 
-        if (! $user || $user->role !== 'admin') {
+        if (! $user || ! $user->isAdmin()) {
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin Paguyuban untuk membuka portal ini.');
         }
 
-        $rating = $request->query('rating');
-        $search = $request->query('search');
+        $rawRating = $request->query('rating');
+        $rating = (is_scalar($rawRating) && in_array((int) $rawRating, [1, 2, 3, 4, 5], true))
+            ? (string) ((int) $rawRating)
+            : null;
+
+        $rawStatus = $request->query('status');
+        $status = in_array($rawStatus, ['approved', 'hidden'], true) ? $rawStatus : null;
+
+        $rawSearch = $request->query('search');
+        $search = is_string($rawSearch) ? Review::sanitizeText(mb_substr($rawSearch, 0, 100)) : null;
 
         $query = Review::with(['user', 'package']);
 
-        if ($rating) {
+        if ($rating !== null) {
             $query->where('rating', (int) $rating);
         }
 
-        if (! empty($search)) {
-            $query->where(function ($q) use ($search) {
-                $q->where('comment', 'like', "%{$search}%")
-                    ->orWhere('city', 'like', "%{$search}%")
-                    ->orWhereHas('user', function ($uq) use ($search) {
-                        $uq->where('name', 'like', "%{$search}%");
+        if ($status === 'approved') {
+            $query->where('is_approved', true);
+        } elseif ($status === 'hidden') {
+            $query->where('is_approved', false);
+        }
+
+        if ($search !== null) {
+            $escapedSearch = Review::escapeLike($search);
+            $query->where(function ($q) use ($escapedSearch) {
+                $q->where('comment', 'like', "%{$escapedSearch}%")
+                    ->orWhere('city', 'like', "%{$escapedSearch}%")
+                    ->orWhereHas('user', function ($uq) use ($escapedSearch) {
+                        $uq->where('name', 'like', "%{$escapedSearch}%");
                     });
             });
         }
@@ -1985,8 +2004,46 @@ class AdminController extends Controller
             'avgRating',
             'fiveStarCount',
             'rating',
+            'status',
             'search'
         ));
+    }
+
+    /**
+     * Tampilkan atau sembunyikan ulasan dari halaman publik (moderasi admin)
+     */
+    public function toggleReviewApproval(int $id)
+    {
+        /** @var User|null $actor */
+        $actor = Auth::user();
+        if (! $actor || ! $actor->isAdmin()) {
+            abort(403);
+        }
+
+        $result = DB::transaction(function () use ($id) {
+            $review = Review::with('user')->where('id', $id)->lockForUpdate()->firstOrFail();
+            $review->is_approved = ! (bool) $review->is_approved;
+            $review->save();
+
+            $reviewerName = $review->user?->name ?? 'Wisatawan';
+            $statusLabel = $review->is_approved ? 'ditampilkan di publik' : 'disembunyikan dari publik';
+
+            ActivityLog::logAdmin(
+                'Moderasi Status Ulasan',
+                "Ulasan #{$review->id} milik {$reviewerName} kini {$statusLabel}.",
+                'admin',
+                route('admin.reviews'),
+                ['review_id' => $review->id, 'is_approved' => (bool) $review->is_approved],
+                false
+            );
+
+            return [
+                'is_approved' => (bool) $review->is_approved,
+                'statusLabel' => $statusLabel,
+            ];
+        });
+
+        return redirect()->back()->with('success', "Ulasan berhasil {$result['statusLabel']}.");
     }
 
     private function recordRemainingSettlement(
@@ -1996,11 +2053,22 @@ class AdminController extends Controller
         string $orderPrefix,
         string $transactionRef,
         string $activityChannel,
-        ?string $adminLogTitle = null,
-        ?string $adminLogMessage = null,
-        ?string $adminLogLink = null
+        ?string $notes = null,
+        string $source = 'settle'
     ): float {
         $remaining = (float) $booking->remaining_amount;
+        $admin = Auth::user();
+        $adminName = $admin ? $admin->name : 'Admin Loket';
+        $payload = [
+            'settled_by_admin_id' => $admin?->id,
+            'settled_by_admin_name' => $adminName,
+            'settled_at' => now()->toDateTimeString(),
+            'method' => $paymentMethodLabel,
+            'source' => $source,
+        ];
+        if (is_string($notes) && trim($notes) !== '') {
+            $payload['notes'] = trim($notes);
+        }
 
         Payment::create([
             'booking_id' => $booking->id,
@@ -2014,6 +2082,7 @@ class AdminController extends Controller
             'payment_method' => $paymentMethodLabel,
             'payment_status' => 'SETTLED',
             'paid_at' => now(),
+            'payload_response' => $payload,
         ]);
 
         $booking->update([
@@ -2026,11 +2095,9 @@ class AdminController extends Controller
         BookingAssignmentService::autoAssign($booking);
         BookingEmailService::sendTicket($booking->fresh());
 
-        ActivityLog::logPaymentSuccess($booking, $remaining, $activityChannel);
-
-        if ($adminLogTitle !== null && $adminLogMessage !== null) {
-            ActivityLog::logAdmin($adminLogTitle, $adminLogMessage, 'payment', $adminLogLink);
-        }
+        ActivityLog::logPaymentSuccess($booking, $remaining, $activityChannel, [
+            'source' => $source,
+        ]);
 
         return $remaining;
     }
@@ -2044,17 +2111,15 @@ class AdminController extends Controller
                 return redirect()->back()->with('error', "Booking {$booking->booking_code} tidak dalam status DP atau sudah lunas.");
             }
 
-            $remaining = (float) $booking->remaining_amount;
             $this->recordRemainingSettlement(
                 $booking,
                 'CASH_BASECAMP',
                 'Tunai di Loket',
                 'CASH',
                 'CASH-BASECAMP',
-                'Loket Kasir Basecamp',
-                'Pelunasan Sisa Tagihan di Loket',
-                'Menerima pelunasan sisa tagihan Rp '.number_format($remaining, 0, ',', '.')." untuk booking #{$booking->booking_code} ({$booking->customer_name}).",
-                route('admin.dashboard', ['search' => $booking->booking_code])
+                'Pelunasan di Loket Kasir Basecamp',
+                null,
+                'settle_dp'
             );
 
             return redirect()->back()->with('success', "Pelunasan untuk booking {$booking->booking_code} berhasil diterima!");
@@ -2155,7 +2220,7 @@ class AdminController extends Controller
                     "Menugaskan Driver Paguyuban: {$driver->full_name} untuk booking #{$booking->booking_code} ({$booking->customer_name}).",
                     'admin',
                     route('admin.dashboard', ['search' => $booking->booking_code]),
-                    ['booking_id' => $booking->id, 'driver_id' => $driver->id, 'jeep_id' => $jeep?->id]
+                    ['booking_id' => $booking->id, 'booking_code' => $booking->booking_code, 'driver_id' => $driver->id, 'jeep_id' => $jeep?->id]
                 );
 
                 return $driver->full_name;
@@ -2182,7 +2247,6 @@ class AdminController extends Controller
         $validated = $request->validate([
             'plate_number' => 'required|string|max:20|unique:jeeps,plate_number',
             'driver_name' => 'required|string|max:100',
-            'driver_phone' => 'nullable|string|max:20',
             'model_name' => 'nullable|string|max:100',
             'status' => 'required|in:READY,MAINTENANCE',
         ], [
@@ -2196,13 +2260,9 @@ class AdminController extends Controller
         $status = $validated['status'];
         $isActive = ($status === 'READY');
 
-        $phone = ! empty($validated['driver_phone'])
-            ? trim($validated['driver_phone'])
-            : '0812'.str_pad((string) (Driver::count() + 1), 8, '0', STR_PAD_LEFT);
-
         $driver = Driver::create([
             'full_name' => $driverName,
-            'phone_number' => $phone,
+            'phone_number' => '-',
             'license_number' => 'SIM-B1-'.(1000 + Driver::count() + 1),
             'is_active' => $isActive,
         ]);
@@ -2580,7 +2640,8 @@ class AdminController extends Controller
                     'Perubahan Jadwal Booking (Reschedule)',
                     "Mengubah jadwal booking #{$booking->booking_code} ({$booking->customer_name}) dari {$oldTripDate} ({$oldSlotLabel}) menjadi {$newTripDate} sesi {$newSlot->slot_label} ({$newSlot->start_time} - {$newSlot->end_time} WIB). Alasan: {$reason}.",
                     'schedule',
-                    route('admin.bookings', ['search' => $booking->booking_code])
+                    route('admin.bookings', ['search' => $booking->booking_code]),
+                    ['booking_id' => $booking->id, 'booking_code' => $booking->booking_code, 'old_trip_date' => $oldTripDate, 'new_trip_date' => $newTripDate, 'new_slot_id' => $newSlot->id, 'reason' => $reason]
                 );
             });
         } catch (\DomainException $de) {
@@ -2784,7 +2845,15 @@ class AdminController extends Controller
             route('admin.settings')
         );
 
-        return redirect()->back()->with('success', 'Profil dan kredensial akun admin berhasil diperbarui!');
+        $redirect = redirect()->back()->with('success', 'Profil dan kredensial akun admin berhasil diperbarui!');
+        if ($passwordChanged && ! $emailChanged && $user->email_verified_at !== null) {
+            $freshUser = $user->fresh();
+            if ($freshUser) {
+                $redirect->withCookie(app(\App\Services\EmailOtpService::class)->makeTrustedCookie($freshUser, $request));
+            }
+        }
+
+        return $redirect;
     }
 
     /**
@@ -3173,7 +3242,7 @@ class AdminController extends Controller
 
             $adminVerificationMeta = [
                 'verified_by_admin_id' => $user->id,
-                'verified_by_admin_name' => $user->full_name ?? $user->name,
+                'verified_by_admin_name' => $user->name,
                 'verified_at' => now()->toDateTimeString(),
                 'method' => 'Bank BPD DIY Manual Transfer Verification',
             ];
@@ -3267,7 +3336,7 @@ class AdminController extends Controller
 
             $adminConfirmationMeta = [
                 'confirmed_by_admin_id' => $user->id,
-                'confirmed_by_admin_name' => $user->full_name ?? $user->name,
+                'confirmed_by_admin_name' => $user->name,
                 'confirmed_at' => now()->toDateTimeString(),
                 'location' => 'Loket Kasir Basecamp Jeep Wukirsari',
             ];
@@ -3361,7 +3430,7 @@ class AdminController extends Controller
                     'rejection_reason' => $validated['rejection_reason'],
                     'payload_response' => array_merge($existingPayload, [
                         'rejected_by_admin_id' => $user->id,
-                        'rejected_by_admin_name' => $user->full_name ?? $user->name,
+                        'rejected_by_admin_name' => $user->name,
                         'rejected_at' => now()->toDateTimeString(),
                         'rejection_reason' => $validated['rejection_reason'],
                     ]),
@@ -3390,7 +3459,7 @@ class AdminController extends Controller
                 "Menolak bukti transfer booking #{$booking->booking_code} ({$booking->customer_name}). Alasan: {$validated['rejection_reason']}.",
                 'payment',
                 route('admin.bookings', ['search' => $booking->booking_code]),
-                ['booking_id' => $booking->id, 'reason' => $validated['rejection_reason']],
+                ['booking_id' => $booking->id, 'booking_code' => $booking->booking_code, 'reason' => $validated['rejection_reason']],
                 false
             );
 
@@ -3606,6 +3675,7 @@ class AdminController extends Controller
                 $settleInfo = [
                     'amount' => 'Rp '.number_format((float) $settlePayment->gross_amount, 0, ',', '.'),
                     'method' => $settlePayment->payment_method ?? $settlePayment->payment_type,
+                    'admin_name' => $settlePayment->payload_response['settled_by_admin_name'] ?? null,
                     'paid_at' => $settlePayment->paid_at ? Carbon::parse($settlePayment->paid_at)->format('d/m/Y H:i') : ($settlePayment->created_at ? Carbon::parse($settlePayment->created_at)->format('d/m/Y H:i') : '-'),
                 ];
             }
@@ -3689,10 +3759,9 @@ class AdminController extends Controller
                     $methodLabel,
                     'SETTLE',
                     'LOKET-'.strtoupper(Str::random(6)),
-                    "Pelunasan ({$methodLabel})",
-                    'Pelunasan QR E-Tiket Berhasil',
-                    "Admin {$adminName} menerima pelunasan sisa tagihan Rp ".number_format($remaining, 0, ',', '.')." ({$methodLabel}) untuk booking #{$booking->booking_code} ({$booking->customer_name}).",
-                    route('admin.scanner')
+                    "Pelunasan QR ({$methodLabel})",
+                    $request->input('notes'),
+                    'scan_qr_settle'
                 );
 
                 return response()->json([
@@ -3783,7 +3852,9 @@ class AdminController extends Controller
                 'Tunai di Loket',
                 'CASH',
                 'CASH-BASECAMP',
-                'Loket Kasir Basecamp (QR Scan)'
+                'Pelunasan Loket Kasir Basecamp (QR Scan)',
+                null,
+                'settle_ticket'
             );
 
             return redirect()->route('admin.scan', $booking->booking_code)

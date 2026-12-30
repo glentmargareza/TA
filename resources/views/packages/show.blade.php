@@ -644,23 +644,23 @@
 
 @if(auth()->check() && auth()->user()->role === 'admin')
 <!-- Modal Kelola & Ubah Foto Paket (Admin) -->
-<div id="modalEditPackagePhotos" role="dialog" aria-modal="true" aria-labelledby="editPkgPhotosTitle" class="fixed inset-0 z-50 bg-slate-950/75 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div id="modalEditPackagePhotosCard" class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[90dvh]">
+<div id="modalEditPackagePhotos" role="dialog" aria-modal="true" aria-labelledby="editPkgPhotosTitle" onclick="if(event.target === this) closePackagePhotosModal()" class="fixed inset-0 z-50 bg-slate-950/75 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="modalEditPackagePhotosCard" data-modal-card class="bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-w-4xl w-full border border-wukirsari-border overflow-hidden transform transition-all duration-200 scale-95 opacity-0 flex flex-col">
         
-        <div class="p-5 sm:p-6 bg-wukirsari-cream/80 border-b border-wukirsari-border text-merapiText-primary flex items-center justify-between gap-4 shrink-0">
-            <div class="flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-800 shrink-0">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <div class="px-4 py-3.5 sm:px-6 sm:py-4 bg-wukirsari-cream/80 border-b border-wukirsari-border text-merapiText-primary flex items-center justify-between gap-3 shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-800 shrink-0">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
                 </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h2 id="editPkgPhotosTitle" class="text-base sm:text-lg font-bold font-display leading-tight text-merapiText-primary">Kelola Foto Paket: {{ $package->name }}</h2>
-                        <span class="px-2 py-0.5 rounded-full bg-wukirsari-sage text-wukirsari-primary border border-wukirsari-border text-xs font-extrabold uppercase tracking-wider">Admin</span>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 id="editPkgPhotosTitle" class="text-sm sm:text-lg font-bold font-display leading-tight text-merapiText-primary truncate">Kelola Foto Paket: {{ $package->name }}</h2>
+                        <span class="px-2 py-0.5 rounded-full bg-wukirsari-sage text-wukirsari-primary border border-wukirsari-border text-xs font-extrabold uppercase tracking-wider shrink-0">Admin</span>
                     </div>
-                    <p class="text-xs text-merapiText-secondary mt-0.5">Ubah foto cover utama dan 4 foto thumbnail galeri paket wisata ini.</p>
+                    <p class="text-xs text-merapiText-secondary mt-0.5 truncate">Ubah foto cover utama dan 4 foto thumbnail galeri paket wisata ini.</p>
                 </div>
             </div>
             <button type="button" onclick="closePackagePhotosModal()" class="btn-icon rounded-xl hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-primary flex items-center justify-center transition-colors cursor-pointer shrink-0" title="Tutup Modal" aria-label="Tutup Modal">
@@ -669,20 +669,22 @@
         </div>
 
         <!-- Segmented Tab Header -->
-        <div class="px-5 sm:px-6 pt-3 bg-wukirsari-sage/90 border-b border-wukirsari-border flex items-center gap-2 shrink-0 overflow-x-auto">
-            <button type="button" onclick="switchPhotoModalTab('cover')" id="tabBtnCover" class="px-4 py-2.5 rounded-t-2xl font-bold text-xs sm:text-sm border-b-2 border-emerald-700 text-emerald-900 bg-white shadow-2xs transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer">
+        <div class="px-4 sm:px-6 pt-3 bg-wukirsari-sage/90 border-b border-wukirsari-border flex items-center gap-2 shrink-0 overflow-x-auto no-scrollbar">
+            <button type="button" onclick="switchPhotoModalTab('cover')" id="tabBtnCover" class="min-h-11 sm:min-h-0 px-4 py-2.5 rounded-t-2xl font-bold text-xs sm:text-sm border-b-2 border-emerald-700 text-emerald-900 bg-white shadow-2xs transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer">
                 <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                 <span>1. Foto Utama (Cover)</span>
             </button>
-            <button type="button" onclick="switchPhotoModalTab('gallery')" id="tabBtnGallery" class="px-4 py-2.5 rounded-t-2xl font-bold text-xs sm:text-sm border-b-2 border-transparent text-merapiText-secondary hover:text-merapiText-primary hover:bg-white/60 transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer">
+            <button type="button" onclick="switchPhotoModalTab('gallery')" id="tabBtnGallery" class="min-h-11 sm:min-h-0 px-4 py-2.5 rounded-t-2xl font-bold text-xs sm:text-sm border-b-2 border-transparent text-merapiText-secondary hover:text-merapiText-primary hover:bg-white/60 transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer">
                 <svg class="w-4 h-4 text-merapiText-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                 <span>2. Galeri Wisata (4 Foto)</span>
             </button>
         </div>
 
         <!-- Form Content -->
-        <form id="formEditPackagePhotos" action="{{ route('admin.packages.updatePhotos', $package->id) }}" method="POST" enctype="multipart/form-data" class="overflow-y-auto flex-1 p-5 sm:p-6 space-y-6">
+        <form id="formEditPackagePhotos" action="{{ route('admin.packages.updatePhotos', $package->id) }}" method="POST" enctype="multipart/form-data" class="flex flex-col flex-1 min-h-0">
             @csrf
+
+            <div data-modal-body class="overflow-y-auto flex-1 min-h-0 p-4 sm:p-6 space-y-6">
 
             <!-- TAB 1: FOTO UTAMA (COVER) -->
             <div id="photoTabCover" class="space-y-4">
@@ -773,12 +775,14 @@
                 </div>
             </div>
 
+            </div>
+
             <!-- Modal Footer -->
-            <div class="pt-4 border-t border-wukirsari-border flex items-center justify-between gap-3">
-                <button type="button" onclick="closePackagePhotosModal()" class="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary font-semibold text-xs sm:text-sm transition-all cursor-pointer">
+            <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-wukirsari-border bg-wukirsari-cream/50 flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-between gap-2.5 shrink-0">
+                <button type="button" onclick="closePackagePhotosModal()" class="min-h-11 inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary font-semibold text-xs sm:text-sm transition-all cursor-pointer">
                     Batal
                 </button>
-                <button type="submit" id="btnSubmitPhotos" class="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all cursor-pointer">
+                <button type="submit" id="btnSubmitPhotos" class="min-h-11 inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                     <span id="btnSubmitPhotosText">Simpan Perubahan Foto</span>
                 </button>
@@ -802,7 +806,6 @@
         if (!modal || !card) return;
 
         modal.classList.remove('hidden');
-        document.body.classList.add('overflow-hidden');
 
         requestAnimationFrame(() => {
             card.classList.remove('scale-95', 'opacity-0');
@@ -838,7 +841,6 @@
 
         setTimeout(() => {
             modal.classList.add('hidden');
-            document.body.classList.remove('overflow-hidden');
         }, 150);
     }
 

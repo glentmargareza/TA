@@ -26,18 +26,6 @@
 
     <main class="p-3.5 sm:p-6 md:p-8 space-y-4 sm:space-y-6 flex-1 w-full min-w-0">
 
-        @if(session('success'))
-            <x-alert type="success" :message="session('success')" />
-        @endif
-
-        @if(session('error'))
-            <x-alert type="danger" :message="session('error')" />
-        @endif
-
-        @if($errors->any())
-            <x-alert type="danger" :message="$errors->first()" />
-        @endif
-
         <!-- NAVIGASI TAB UTAMA (SWIPEABLE HORIZONTAL DI MOBILE) -->
         <div class="relative">
             <div role="tablist" aria-label="Kategori pengaturan" data-scroll="tabs" class="bg-white p-1.5 rounded-2xl border border-wukirsari-border shadow-2xs flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth pr-6">

@@ -104,6 +104,10 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
 
     // Manajemen Ulasan
     Route::get('/ulasan', [AdminController::class, 'reviews'])->name('reviews');
+    Route::post('/ulasan/{id}/toggle', [AdminController::class, 'toggleReviewApproval'])
+        ->whereNumber('id')
+        ->middleware('throttle:30,1')
+        ->name('reviews.toggle');
 
     // Pengaturan Sistem & Operasional Basecamp
     Route::get('/pengaturan', [AdminController::class, 'settings'])->name('settings');
@@ -149,6 +153,6 @@ Route::post('/profile/claim-booking', [AuthController::class, 'claimBooking'])->
 
 // 7. Ulasan & Review Wisatawan (Wajib Login untuk menulis)
 Route::get('/ulasan', [ReviewController::class, 'index'])->name('reviews.index');
-Route::post('/reviews', [ReviewController::class, 'store'])->middleware(['auth', 'throttle:15,1'])->name('reviews.store');
-Route::put('/reviews/{id}', [ReviewController::class, 'update'])->middleware(['auth', 'throttle:30,1'])->name('reviews.update');
-Route::delete('/reviews/{id}', [ReviewController::class, 'destroy'])->middleware(['auth', 'throttle:20,1'])->name('reviews.destroy');
+Route::post('/reviews', [ReviewController::class, 'store'])->middleware(['auth', 'throttle:5,1'])->name('reviews.store');
+Route::put('/reviews/{id}', [ReviewController::class, 'update'])->whereNumber('id')->middleware(['auth', 'throttle:10,1'])->name('reviews.update');
+Route::delete('/reviews/{id}', [ReviewController::class, 'destroy'])->whereNumber('id')->middleware(['auth', 'throttle:10,1'])->name('reviews.destroy');

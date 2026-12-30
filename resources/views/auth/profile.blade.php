@@ -327,34 +327,36 @@
     </div>
 </div>
 
-<div id="claimBookingModal" role="dialog" aria-modal="true" aria-labelledby="claimBookingModalTitle" onclick="if(event.target === this) closeClaimModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-wukirsari-border">
-        <div class="p-5 sm:p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white z-10 rounded-t-3xl">
-            <div>
+<div id="claimBookingModal" role="dialog" aria-modal="true" aria-labelledby="claimBookingModalTitle" onclick="if(event.target === this) closeClaimModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
+    <div data-modal-card class="bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full shadow-2xl border border-wukirsari-border flex flex-col overflow-hidden">
+        <div class="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-wukirsari-border flex items-center justify-between gap-3 bg-white shrink-0">
+            <div class="min-w-0">
                 <h2 id="claimBookingModalTitle" class="text-base font-bold text-merapiText-primary font-display">Klaim Booking Saya</h2>
                 <p class="text-xs text-merapiText-secondary">Hubungkan tiket booking ke akun profil Anda</p>
             </div>
-            <button type="button" onclick="closeClaimModal()" class="min-h-[44px] px-3 py-1.5 rounded-full hover:bg-wukirsari-sage text-merapiText-secondary hover:text-merapiText-primary text-xs font-semibold transition-colors cursor-pointer">
-                Tutup
+            <button type="button" onclick="closeClaimModal()" class="btn-icon rounded-full hover:bg-wukirsari-sage text-merapiText-secondary hover:text-merapiText-primary inline-flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup modal">
+                <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
             </button>
         </div>
 
-        <form action="{{ route('booking.claim') }}" method="POST" class="p-5 sm:p-6 space-y-4">
+        <form action="{{ route('booking.claim') }}" method="POST" class="flex flex-col flex-1 min-h-0">
             @csrf
-            <div>
-                <label for="claimBookingCode" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Kode Booking *</label>
-                <input type="text" id="claimBookingCode" name="booking_code" required placeholder="Contoh: WKR-XXXXXXXX" maxlength="20"
-                    class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs font-display tracking-widest uppercase focus:border-wukirsari-primary tabular-nums"
-                    oninput="this.value = this.value.toUpperCase()">
-                <p class="text-xs text-merapiText-muted mt-1.5 leading-relaxed">
-                    Kode booking tercantum di halaman konfirmasi atau pesan WhatsApp yang Anda terima saat memesan.
-                </p>
+            <div data-modal-body class="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1 min-h-0">
+                <div>
+                    <label for="claimBookingCode" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Kode Booking *</label>
+                    <input type="text" id="claimBookingCode" name="booking_code" required placeholder="Contoh: WKR-XXXXXXXX" maxlength="20"
+                        class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs font-display tracking-widest uppercase focus:border-wukirsari-primary tabular-nums"
+                        oninput="this.value = this.value.toUpperCase()">
+                    <p class="text-xs text-merapiText-muted mt-1.5 leading-relaxed">
+                        Kode booking tercantum di halaman konfirmasi atau pesan WhatsApp yang Anda terima saat memesan.
+                    </p>
+                </div>
             </div>
-            <div class="flex items-center justify-end gap-2.5 pt-2">
-                <button type="button" onclick="closeClaimModal()" class="min-h-[44px] px-5 py-2.5 rounded-full border border-wukirsari-border text-merapiText-secondary hover:bg-wukirsari-cream text-xs font-semibold transition-all cursor-pointer">
+            <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-wukirsari-border bg-wukirsari-cream/50 flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-2.5 shrink-0">
+                <button type="button" onclick="closeClaimModal()" class="min-h-11 px-5 py-2.5 rounded-full border border-wukirsari-border bg-white text-merapiText-secondary hover:bg-wukirsari-cream text-xs font-semibold transition-all cursor-pointer">
                     Batal
                 </button>
-                <button type="submit" class="min-h-[44px] px-6 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95">
+                <button type="submit" class="min-h-11 px-6 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95">
                     Klaim Booking
                 </button>
             </div>
@@ -362,63 +364,64 @@
     </div>
 </div>
 
-<div id="editProfileModal" role="dialog" aria-modal="true" aria-labelledby="editProfileModalTitle" onclick="if(event.target === this) closeEditProfileModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 {{ $errors->any() ? '' : 'hidden' }}">
-    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90dvh] overflow-y-auto shadow-2xl border border-wukirsari-border animate-in fade-in zoom-in-95 duration-200">
-        <div class="p-5 sm:p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white z-10 rounded-t-3xl">
-            <div>
+<div id="editProfileModal" role="dialog" aria-modal="true" aria-labelledby="editProfileModalTitle" onclick="if(event.target === this) closeEditProfileModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4 {{ $errors->any() ? '' : 'hidden' }}">
+    <div data-modal-card class="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full shadow-2xl border border-wukirsari-border flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+        <div class="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-wukirsari-border flex items-center justify-between gap-3 bg-white shrink-0">
+            <div class="min-w-0">
                 <h2 id="editProfileModalTitle" class="text-base font-bold text-merapiText-primary font-display">Ubah Profil Saya</h2>
                 <p class="text-xs text-merapiText-secondary">Perbarui informasi data diri atau kata sandi akun</p>
             </div>
-            <button type="button" onclick="closeEditProfileModal()" class="min-h-[44px] px-3 py-1.5 rounded-full hover:bg-wukirsari-sage text-merapiText-secondary hover:text-merapiText-primary text-xs font-semibold transition-colors cursor-pointer">
-                Tutup
+            <button type="button" onclick="closeEditProfileModal()" class="btn-icon rounded-full hover:bg-wukirsari-sage text-merapiText-secondary hover:text-merapiText-primary inline-flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup modal">
+                <x-icon name="x-mark" class="w-4 h-4 shrink-0" />
             </button>
         </div>
 
-        <form action="{{ route('profile.update') }}" method="POST" class="p-5 sm:p-6 space-y-4">
+        <form action="{{ route('profile.update') }}" method="POST" class="flex flex-col flex-1 min-h-0">
             @csrf
             @method('PUT')
-
-            <div>
-                <label for="profileEditName" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Nama Lengkap *</label>
-                <input type="text" id="profileEditName" name="name" value="{{ old('name', $user->name) }}" required class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div data-modal-body class="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1 min-h-0">
                 <div>
-                    <label for="profileEditEmail" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Alamat Email *</label>
-                    <input type="email" id="profileEditEmail" name="email" value="{{ old('email', $user->email) }}" required class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
+                    <label for="profileEditName" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Nama Lengkap *</label>
+                    <input type="text" id="profileEditName" name="name" value="{{ old('name', $user->name) }}" required class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
                 </div>
-                <div>
-                    <label for="profileEditPhone" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Nomor WhatsApp / HP *</label>
-                    <input type="tel" inputmode="tel" autocomplete="tel" id="profileEditPhone" name="phone" value="{{ old('phone', $user->phone) }}" required placeholder="Contoh: 081228677843" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs tabular-nums focus:border-wukirsari-primary">
-                </div>
-            </div>
-
-            <div class="pt-2 border-t border-wukirsari-border/70">
-                <span class="block text-xs font-bold text-merapiText-primary mb-1">Ganti Kata Sandi (Opsional)</span>
-                <p class="text-xs text-merapiText-muted mb-3">Kosongkan jika tidak ingin mengganti kata sandi.</p>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="profileNewPassword" class="block text-xs font-medium text-merapiText-secondary mb-1">Kata Sandi Baru</label>
-                        <input type="password" name="password" id="profileNewPassword" placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
+                        <label for="profileEditEmail" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Alamat Email *</label>
+                        <input type="email" id="profileEditEmail" name="email" value="{{ old('email', $user->email) }}" required class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
                     </div>
                     <div>
-                        <label for="profileConfirmPassword" class="block text-xs font-medium text-merapiText-secondary mb-1">Konfirmasi Sandi Baru</label>
-                        <input type="password" name="password_confirmation" id="profileConfirmPassword" placeholder="Ketik ulang sandi" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
+                        <label for="profileEditPhone" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Nomor WhatsApp / HP *</label>
+                        <input type="tel" inputmode="tel" autocomplete="tel" id="profileEditPhone" name="phone" value="{{ old('phone', $user->phone) }}" required placeholder="Contoh: 081228677843" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs tabular-nums focus:border-wukirsari-primary">
                     </div>
                 </div>
-                <div class="mt-3">
-                    <label for="profileCurrentPassword" class="block text-xs font-medium text-merapiText-secondary mb-1">Kata Sandi Saat Ini (wajib jika mengganti email)</label>
-                    <input type="password" name="current_password" id="profileCurrentPassword" autocomplete="current-password" placeholder="Masukkan kata sandi saat ini" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
+
+                <div class="pt-2 border-t border-wukirsari-border/70">
+                    <span class="block text-xs font-bold text-merapiText-primary mb-1">Ganti Kata Sandi (Opsional)</span>
+                    <p class="text-xs text-merapiText-muted mb-3">Kosongkan jika tidak ingin mengganti kata sandi.</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="profileNewPassword" class="block text-xs font-medium text-merapiText-secondary mb-1">Kata Sandi Baru</label>
+                            <input type="password" name="password" id="profileNewPassword" autocomplete="new-password" placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
+                        </div>
+                        <div>
+                            <label for="profileConfirmPassword" class="block text-xs font-medium text-merapiText-secondary mb-1">Konfirmasi Sandi Baru</label>
+                            <input type="password" name="password_confirmation" id="profileConfirmPassword" autocomplete="new-password" placeholder="Ketik ulang sandi" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <label for="profileCurrentPassword" class="block text-xs font-medium text-merapiText-secondary mb-1">Kata Sandi Saat Ini (wajib jika mengganti email)</label>
+                        <input type="password" name="current_password" id="profileCurrentPassword" autocomplete="current-password" placeholder="Masukkan kata sandi saat ini" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
+                    </div>
                 </div>
             </div>
 
-            <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-wukirsari-border">
-                <button type="button" onclick="closeEditProfileModal()" class="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-wukirsari-border text-merapiText-secondary hover:bg-wukirsari-cream text-xs font-semibold transition-all cursor-pointer">
+            <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-wukirsari-border bg-wukirsari-cream/50 flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-2.5 shrink-0">
+                <button type="button" onclick="closeEditProfileModal()" class="min-h-11 inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-wukirsari-border bg-white text-merapiText-secondary hover:bg-wukirsari-cream text-xs font-semibold transition-all cursor-pointer">
                     Batal
                 </button>
-                <button type="submit" class="min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95">
+                <button type="submit" class="min-h-11 inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95">
                     Simpan Perubahan
                 </button>
             </div>

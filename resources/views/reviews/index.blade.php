@@ -71,8 +71,8 @@
                 <div class="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-white via-white/80 to-transparent sm:hidden"></div>
             </div>
 
-            <div class="shrink-0">
-                <select name="package" aria-label="Filter berdasarkan paket wisata" class="min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-semibold bg-wukirsari-sage text-merapiText-primary border border-wukirsari-border focus:border-wukirsari-primary cursor-pointer shadow-2xs">
+            <div class="w-full sm:w-auto shrink-0">
+                <select name="package" aria-label="Filter berdasarkan paket wisata" class="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto px-3.5 py-1.5 rounded-full text-xs font-semibold bg-wukirsari-sage text-merapiText-primary border border-wukirsari-border focus:border-wukirsari-primary cursor-pointer shadow-2xs">
                     <option value="">Semua Paket Wisata</option>
                     @foreach($packages as $pkg)
                     <option value="{{ $pkg->slug }}" {{ $packageFilter === $pkg->slug ? 'selected' : '' }}>
@@ -82,14 +82,14 @@
                 </select>
             </div>
 
-            <div class="flex-1 sm:w-56 min-w-[180px]">
-                <input type="text" name="search" value="{{ $search ?? '' }}" aria-label="Cari ulasan, kota, atau nama" placeholder="Cari ulasan, kota, nama..." class="min-h-[44px] sm:min-h-[36px] w-full px-3.5 py-1.5 rounded-full border border-wukirsari-border text-xs focus:border-wukirsari-primary bg-wukirsari-cream text-merapiText-primary shadow-2xs">
+            <div class="w-full sm:w-56 sm:flex-1 min-w-0 sm:min-w-[180px]">
+                <input type="text" name="search" value="{{ $search ?? '' }}" maxlength="100" aria-label="Cari ulasan, kota, atau nama" placeholder="Cari ulasan, kota, nama..." class="min-h-[44px] sm:min-h-[36px] w-full px-3.5 py-1.5 rounded-full border border-wukirsari-border text-xs focus:border-wukirsari-primary bg-wukirsari-cream text-merapiText-primary shadow-2xs">
             </div>
 
             <!-- Slot Aksi & CTA Tulis Ulasan -->
             <x-slot:actions>
-                <div class="flex items-center gap-2 ml-auto w-full sm:w-auto justify-between sm:justify-end">
-                    <button type="submit" class="btn-sm px-4 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <div class="flex flex-wrap items-center gap-2 sm:ml-auto w-full sm:w-auto sm:justify-end">
+                    <button type="submit" class="btn-sm flex-1 sm:flex-none px-4 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                         <x-icon name="search" class="w-3.5 h-3.5 shrink-0" />
                         <span>Cari</span>
                     </button>
@@ -99,25 +99,39 @@
                     @endphp
                     <a href="{{ route('reviews.index') }}"
                        data-role="clear-filter"
-                       class="btn-sm px-4 rounded-full border border-wukirsari-border bg-white hover:bg-rose-50 text-merapiText-secondary hover:text-rose-700 transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-2xs {{ $isFiltered ? '' : 'hidden' }}"
+                       class="btn-sm flex-1 sm:flex-none px-4 rounded-full border border-wukirsari-border bg-white hover:bg-rose-50 text-merapiText-secondary hover:text-rose-700 transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-2xs {{ $isFiltered ? '' : 'hidden' }}"
                        title="Reset filter pencarian">
                         <x-icon name="x-mark" class="w-3.5 h-3.5 shrink-0" />
                         <span>Reset</span>
                     </a>
 
                     @auth
-                    <button type="button" onclick="openCreateReviewModal()" class="btn-sm w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-xs shadow-wukirsari-primary/20 transition-all cursor-pointer whitespace-nowrap">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    <button type="button" onclick="openCreateReviewModal()" class="btn-sm hidden sm:inline-flex items-center justify-center gap-2 px-4 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-xs shadow-wukirsari-primary/20 transition-all cursor-pointer whitespace-nowrap">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                         <span>Tulis Ulasan Saya</span>
                     </button>
                     @else
-                    <a href="{{ route('login', ['redirect' => route('reviews.index', ['action' => 'write'])]) }}" class="btn-sm w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 rounded-full border border-wukirsari-primary text-wukirsari-primary hover:bg-wukirsari-sage transition-all whitespace-nowrap">
+                    <a href="{{ route('login', ['redirect' => route('reviews.index', ['action' => 'write'])]) }}" class="btn-sm hidden sm:inline-flex items-center justify-center gap-2 px-4 rounded-full border border-wukirsari-primary text-wukirsari-primary hover:bg-wukirsari-sage transition-all whitespace-nowrap">
                         <span>Masuk untuk Tulis Ulasan</span>
                     </a>
                     @endauth
                 </div>
             </x-slot:actions>
         </x-card-filter>
+
+        <!-- CTA Tulis Ulasan Mobile (selalu terlihat tanpa harus membuka panel filter) -->
+        <div class="sm:hidden -mt-5">
+            @auth
+            <button type="button" onclick="openCreateReviewModal()" class="btn-md w-full inline-flex items-center justify-center gap-2 px-4 rounded-2xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-xs shadow-wukirsari-primary/20 transition-all cursor-pointer whitespace-nowrap">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                <span>Tulis Ulasan Saya</span>
+            </button>
+            @else
+            <a href="{{ route('login', ['redirect' => route('reviews.index', ['action' => 'write'])]) }}" class="btn-md w-full inline-flex items-center justify-center gap-2 px-4 rounded-2xl border border-wukirsari-primary bg-white text-wukirsari-primary hover:bg-wukirsari-sage transition-all whitespace-nowrap">
+                <span>Masuk untuk Tulis Ulasan</span>
+            </a>
+            @endauth
+        </div>
 
         <!-- Grid Kartu Ulasan Wisatawan Lain -->
         <div id="reviews-grid-container" data-table-container="true" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -191,7 +205,7 @@
 
                 <div class="pt-3 border-t border-wukirsari-border flex items-center justify-between text-xs text-merapiText-muted">
                     @php
-                        $isVerified = $review->user && in_array($review->user->email, $verifiedEmails ?? []);
+                        $isVerified = !empty($verifiedUserIds[(int) $review->user_id]);
                     @endphp
                     @if($isVerified)
                     <span class="text-emerald-700 font-semibold flex items-center gap-1">
@@ -250,16 +264,16 @@
 
 @auth
 <!-- MODAL TULIS ULASAN BARU -->
-<div id="createReviewModal" role="dialog" aria-modal="true" aria-labelledby="createReviewModalTitle" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-wukirsari-border relative transition-all" onclick="event.stopPropagation()">
-        <div class="flex items-center justify-between pb-4 border-b border-wukirsari-border">
-            <div class="flex items-center gap-2.5">
+<div id="createReviewModal" role="dialog" aria-modal="true" aria-labelledby="createReviewModalTitle" class="fixed inset-0 z-50 hidden bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div data-modal-card class="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full shadow-2xl border border-wukirsari-border relative flex flex-col overflow-hidden transition-all" onclick="event.stopPropagation()">
+        <div class="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-wukirsari-border flex items-center justify-between gap-3 shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-10 h-10 rounded-lg bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold shrink-0">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                 </div>
-                <div>
-                    <h2 id="createReviewModalTitle" class="text-base font-bold text-merapiText-primary font-display">Tulis Ulasan & Pengalaman</h2>
-                    <p class="text-xs text-merapiText-muted">Bagikan cerita trip offroad Anda di Merapi</p>
+                <div class="min-w-0">
+                    <h2 id="createReviewModalTitle" class="text-base font-bold text-merapiText-primary font-display truncate">Tulis Ulasan & Pengalaman</h2>
+                    <p class="text-xs text-merapiText-muted truncate">Bagikan cerita trip offroad Anda di Merapi</p>
                 </div>
             </div>
             <button type="button" onclick="closeCreateReviewModal()" class="btn-icon rounded-full bg-wukirsari-sage hover:bg-slate-200 text-merapiText-secondary inline-flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup Modal">
@@ -267,55 +281,57 @@
             </button>
         </div>
 
-        <form id="createReviewForm" method="POST" action="{{ route('reviews.store') }}" class="space-y-4 pt-4" onsubmit="handleCreateReviewSubmit(event)">
+        <form id="createReviewForm" method="POST" action="{{ route('reviews.store') }}" class="flex flex-col flex-1 min-h-0" onsubmit="handleCreateReviewSubmit(event)">
             @csrf
 
-            <div>
-                <label for="createPackageId" class="block text-xs font-semibold text-merapiText-primary mb-1">Paket Wisata yang Diikuti</label>
-                <select id="createPackageId" name="package_id" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary bg-white cursor-pointer">
-                    <option value="">Ulasan Umum Paguyuban Jeep Wukirsari</option>
-                    @foreach($packages as $pkg)
-                    <option value="{{ $pkg->id }}" {{ ($selectedPackage && $selectedPackage->id === $pkg->id) ? 'selected' : '' }}>
-                        {{ $pkg->name }}
-                    </option>
-                    @endforeach
-                </select>
-            </div>
+            <div data-modal-body class="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1 min-h-0">
+                <div>
+                    <label for="createPackageId" class="block text-xs font-semibold text-merapiText-primary mb-1">Paket Wisata yang Diikuti</label>
+                    <select id="createPackageId" name="package_id" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary bg-white cursor-pointer">
+                        <option value="">Ulasan Umum Paguyuban Jeep Wukirsari</option>
+                        @foreach($packages as $pkg)
+                        <option value="{{ $pkg->id }}" {{ ($selectedPackage && $selectedPackage->id === $pkg->id) ? 'selected' : '' }}>
+                            {{ $pkg->name }}
+                        </option>
+                        @endforeach
+                    </select>
+                </div>
 
-            <div>
-                <span class="block text-xs font-semibold text-merapiText-primary mb-1.5">Penilaian Bintang *</span>
-                <input type="hidden" name="rating" id="createRatingInput" value="{{ old('rating', 5) }}">
-                
-                <div class="flex items-center gap-2">
-                    <div class="flex items-center gap-0.5" id="createStarContainer">
-                        @for($s = 1; $s <= 5; $s++)
-                        <button type="button" onclick="setCreateRating({{ $s }})" data-star="{{ $s }}" aria-label="Beri {{ $s }} bintang" class="create-star-btn min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-amber-700 hover:text-amber-800 transition-colors cursor-pointer">
-                            <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        </button>
-                        @endfor
+                <div>
+                    <span class="block text-xs font-semibold text-merapiText-primary mb-1.5">Penilaian Bintang *</span>
+                    <input type="hidden" name="rating" id="createRatingInput" value="{{ old('rating', 5) }}">
+                    
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <div class="flex items-center gap-0.5" id="createStarContainer">
+                            @for($s = 1; $s <= 5; $s++)
+                            <button type="button" onclick="setCreateRating({{ $s }})" data-star="{{ $s }}" aria-label="Beri {{ $s }} bintang" class="create-star-btn min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-amber-700 hover:text-amber-800 transition-colors cursor-pointer">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </button>
+                            @endfor
+                        </div>
+                        <span id="createRatingLabel" class="text-xs font-bold text-wukirsari-primary ml-1 tabular-nums">5 Bintang (Sangat Puas)</span>
                     </div>
-                    <span id="createRatingLabel" class="text-xs font-bold text-wukirsari-primary ml-1 tabular-nums">5 Bintang (Sangat Puas)</span>
+                </div>
+
+                <div>
+                    <label for="createCityInput" class="block text-xs font-semibold text-merapiText-primary mb-1">Kota / Daerah Asal (Opsional)</label>
+                    <input type="text" id="createCityInput" name="city" value="{{ old('city') }}" maxlength="100" placeholder="Contoh: Jakarta / Solo / Bandung" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label for="createCommentTextarea" class="block text-xs font-semibold text-merapiText-primary">Cerita Pengalaman Anda *</label>
+                        <span id="createCharCounter" class="text-xs text-merapiText-muted font-display tabular-nums tracking-wide">0 / 1000</span>
+                    </div>
+                    <textarea name="comment" id="createCommentTextarea" rows="4" required minlength="3" maxlength="1000" oninput="updateCreateCharCount(this)" placeholder="Ceritakan rute, driver, dan petualangan Anda bersama Jeep Wukirsari..." class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">{{ old('comment') }}</textarea>
                 </div>
             </div>
 
-            <div>
-                <label for="createCityInput" class="block text-xs font-semibold text-merapiText-primary mb-1">Kota / Daerah Asal (Opsional)</label>
-                <input type="text" id="createCityInput" name="city" value="{{ old('city') }}" maxlength="100" placeholder="Contoh: Jakarta / Solo / Bandung" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">
-            </div>
-
-            <div>
-                <div class="flex items-center justify-between mb-1">
-                    <label for="createCommentTextarea" class="block text-xs font-semibold text-merapiText-primary">Cerita Pengalaman Anda *</label>
-                    <span id="createCharCounter" class="text-xs text-merapiText-muted font-display tabular-nums tracking-wide">0 / 1000</span>
-                </div>
-                <textarea name="comment" id="createCommentTextarea" rows="4" required minlength="3" maxlength="1000" oninput="updateCreateCharCount(this)" placeholder="Ceritakan rute, driver, dan petualangan Anda bersama Jeep Wukirsari..." class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs focus:border-wukirsari-primary">{{ old('comment') }}</textarea>
-            </div>
-
-            <div class="flex items-center justify-end gap-2 pt-2">
-                <button type="button" onclick="closeCreateReviewModal()" class="min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-wukirsari-border text-merapiText-secondary hover:bg-wukirsari-cream text-xs font-semibold transition-all">
+            <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-wukirsari-border bg-wukirsari-cream/50 flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-2.5 shrink-0">
+                <button type="button" onclick="closeCreateReviewModal()" class="min-h-11 inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-wukirsari-border bg-white text-merapiText-secondary hover:bg-wukirsari-cream text-xs font-semibold transition-all">
                     Batal
                 </button>
-                <button type="submit" id="btnCreateReviewSubmit" class="min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-sm gap-1.5">
+                <button type="submit" id="btnCreateReviewSubmit" class="min-h-11 inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-sm gap-1.5">
                     <span>Kirim Ulasan Sekarang</span>
                 </button>
             </div>
