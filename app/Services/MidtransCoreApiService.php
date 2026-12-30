@@ -31,6 +31,12 @@ class MidtransCoreApiService
         Config::$isProduction = (bool) config('services.midtrans.is_production', false);
         Config::$isSanitized = (bool) config('services.midtrans.is_sanitized', true);
         Config::$is3ds = (bool) config('services.midtrans.is_3ds', true);
+        // Set timeout eksplisit agar request PHP tidak hang; sertakan CURLOPT_HTTPHEADER agar kompatibel dengan ApiRequestor v2.6.2 di PHP 8.2+
+        Config::$curlOptions = [
+            CURLOPT_HTTPHEADER => [],
+            CURLOPT_CONNECTTIMEOUT => 10,
+            CURLOPT_TIMEOUT => 15,
+        ];
     }
 
     /**

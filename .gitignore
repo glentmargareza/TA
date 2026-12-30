@@ -35,6 +35,7 @@ graphify-out/
 # Local scratch scripts & backup patches
 scratch/
 *.patch
+todo_mobile_view.md
 
 # Backup original images before WebP conversion
 /backup-images/

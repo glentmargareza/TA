@@ -100,8 +100,9 @@ class QuotaIntegrationTest extends TestCase
         $res1 = $this->post('/booking', $postData);
         $res1->assertSessionHasNoErrors();
 
-        // Booking kedua pada slot yang sudah habis ditolak
+        // Booking kedua oleh wisatawan berbeda pada slot yang sudah habis ditolak
         $postData['customer_phone'] = '081299998882';
+        $postData['customer_email'] = 'kuota2@example.com';
         $res2 = $this->post('/booking', $postData);
         $res2->assertSessionHasErrors(['slot_id']);
     }
