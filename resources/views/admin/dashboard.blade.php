@@ -210,9 +210,9 @@
                         <div class="flex flex-wrap min-[380px]:flex-nowrap items-center justify-between gap-3 my-3">
                             <!-- Donut with Center Text Overlay -->
                             <div class="relative w-[104px] h-[104px] sm:w-[125px] sm:h-[125px] shrink-0 flex items-center justify-center">
-                                <canvas id="chartPaymentStatus"></canvas>
-                                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                                    <span class="text-xl font-black text-merapiText-primary leading-none">{{ $paidPercentage }}%</span>
+                                <canvas id="chartPaymentStatus" class="relative z-10"></canvas>
+                                <div class="absolute inset-0 z-0 flex flex-col items-center justify-center pointer-events-none">
+                                    <span class="text-xl font-black text-merapiText-primary leading-none tabular-nums">{{ $paidPercentage }}%</span>
                                     <span class="text-xs font-semibold text-merapiText-secondary mt-1">Berhasil</span>
                                 </div>
                             </div>
@@ -257,8 +257,8 @@
                         <div class="flex flex-wrap min-[380px]:flex-nowrap items-center justify-between gap-3 my-2">
                             <!-- Donut with Center Car Icon -->
                             <div class="relative w-[104px] h-[104px] sm:w-[125px] sm:h-[125px] shrink-0 flex items-center justify-center">
-                                <canvas id="chartJeepFleet"></canvas>
-                                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <canvas id="chartJeepFleet" class="relative z-10"></canvas>
+                                <div class="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
                                     <div class="w-7 h-7 rounded-full bg-wukirsari-sage flex items-center justify-center text-merapiText-primary">
                                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.04 3H5.81l1.04-3zM19 17H5v-4.66l.12-.34h13.77l.11.34V17z"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="16.5" cy="14.5" r="1.5"/></svg>
                                     </div>
@@ -1160,6 +1160,7 @@
                                 plugins: {
                                     legend: { display: false },
                                     tooltip: {
+                                        backgroundColor: '#19231A',
                                         callbacks: {
                                             label: function(context) {
                                                 return ' ' + context.label + ': ' + context.parsed + '%';
@@ -1196,6 +1197,7 @@
                                 plugins: {
                                     legend: { display: false },
                                     tooltip: {
+                                        backgroundColor: '#19231A',
                                         callbacks: {
                                             label: function(context) {
                                                 return ' ' + context.label + ': ' + context.parsed + ' Jeep';
