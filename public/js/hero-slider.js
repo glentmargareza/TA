@@ -6,6 +6,7 @@
 let currentHeroSlide = 0;
 const totalHeroSlides = 5;
 let heroSlideTimer = null;
+let heroPrevCleanupTimer = null;
 let isHeroAutoPaused = false;
 
 const heroPrefersReducedMotion = typeof window !== 'undefined'
@@ -32,25 +33,48 @@ function goToHeroSlide(index) {
     if (index === currentHeroSlide) return;
 
     const prevSlide = document.getElementById('heroSlide-' + currentHeroSlide);
-    if (prevSlide) {
-        prevSlide.classList.remove('opacity-100', 'z-10');
-        prevSlide.classList.add('opacity-0', 'z-0');
+    const nextSlide = document.getElementById('heroSlide-' + index);
+
+    // Bersihkan sisa state transisi cepat agar crossfade tetap mulus tanpa kedip
+    document.querySelectorAll('#heroSliderContainer .hero-slide').forEach(function (el) {
+        if (el !== prevSlide && el !== nextSlide) {
+            el.classList.remove('is-active', 'is-prev');
+        }
+    });
+    if (heroPrevCleanupTimer) {
+        clearTimeout(heroPrevCleanupTimer);
+        heroPrevCleanupTimer = null;
     }
 
-    const nextSlide = document.getElementById('heroSlide-' + index);
-    if (nextSlide) {
-        nextSlide.classList.remove('opacity-0', 'z-0');
-        nextSlide.classList.add('opacity-100', 'z-10');
+    if (prevSlide) {
+        prevSlide.classList.remove('is-active');
+        prevSlide.classList.add('is-prev');
     }
+
+    if (nextSlide) {
+        // Trigger reflow ringan agar scale drift selalu mulai mulus dari awal
+        void nextSlide.offsetWidth;
+        nextSlide.classList.remove('is-prev');
+        nextSlide.classList.add('is-active');
+    }
+
+    heroPrevCleanupTimer = setTimeout(function () {
+        if (prevSlide) prevSlide.classList.remove('is-prev');
+    }, 1200);
 
     const indicators = document.querySelectorAll('#heroSlideButtons .hero-indicator');
     indicators.forEach(function (btn, i) {
+        const dot = btn.querySelector('.hero-dot');
         if (i === index) {
-            btn.className = 'hero-indicator min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white border-b-2 border-emerald-400 pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums';
             btn.setAttribute('aria-selected', 'true');
+            if (dot) {
+                dot.className = 'hero-dot block w-2.5 h-2.5 rounded-full transition-[opacity,background-color,transform] duration-300 bg-white opacity-100 scale-115 shadow-[0_0_8px_rgba(255,255,255,0.75)]';
+            }
         } else {
-            btn.className = 'hero-indicator min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white/80 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums';
             btn.setAttribute('aria-selected', 'false');
+            if (dot) {
+                dot.className = 'hero-dot block w-2.5 h-2.5 rounded-full transition-[opacity,background-color,transform] duration-300 bg-white/40 opacity-65 hover:bg-white/80';
+            }
         }
     });
 
@@ -128,6 +152,27 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     } else {
         restartHeroAutoSlide();
+    }
+
+    // Dukungan swipe sentuh pada hero section di HP
+    const heroSection = document.getElementById('heroSection');
+    if (heroSection) {
+        let touchStartX = 0;
+        let touchStartY = 0;
+        heroSection.addEventListener('touchstart', function (e) {
+            if (!e.touches || !e.touches.length) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        heroSection.addEventListener('touchend', function (e) {
+            if (!e.changedTouches || !e.changedTouches.length) return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+                if (dx < 0) nextHeroSlide();
+                else prevHeroSlide();
+            }
+        }, { passive: true });
     }
 });
 

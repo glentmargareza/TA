@@ -59,7 +59,7 @@
     @hasSection('header')
         @yield('header')
     @else
-    <header id="mainNavbar" class="{{ request()->routeIs('home') ? 'sticky top-0 z-50 bg-wukirsari-dark/95 backdrop-blur-md border-b border-wukirsari-primary/60 text-white shadow-md transition-all' : 'sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-wukirsari-border text-merapiText-secondary shadow-xs transition-all' }}">
+    <header id="mainNavbar" class="{{ request()->routeIs('home') ? 'sticky top-0 z-50 bg-wukirsari-dark/95 backdrop-blur-md border-b border-wukirsari-primary/60 text-white shadow-md transition-colors' : 'sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-wukirsari-border text-merapiText-secondary shadow-xs transition-colors' }}">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20 gap-3 xl:gap-6">
                 
@@ -216,9 +216,11 @@
                         <svg class="w-4 h-4 fill-none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                     </a>
 
-                    <a href="{{ route('booking.create') }}" class="btn-sm inline-flex items-center px-4 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-sm {{ request()->routeIs('home') ? 'border border-white/20' : 'border border-transparent' }} transition-colors shrink-0 active:scale-95">
+                    @unless(request()->routeIs('home'))
+                    <a href="{{ route('booking.create') }}" class="btn-sm inline-flex items-center px-4 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white shadow-sm border border-transparent transition-colors shrink-0 active:scale-95">
                         Booking
                     </a>
+                    @endunless
 
                     <!-- Hamburger Button -->
                     <button type="button" id="btnMobileMenuToggle" aria-label="Buka Menu Navigasi" aria-expanded="false" aria-controls="mobileNavDrawer" class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3 inline-flex items-center justify-center gap-1.5 rounded-xl border {{ request()->routeIs('home') ? 'border-white/25 text-white hover:bg-white/10' : 'border-wukirsari-border text-merapiText-primary hover:bg-wukirsari-sage/50' }} active:scale-95 transition-all cursor-pointer shrink-0">
