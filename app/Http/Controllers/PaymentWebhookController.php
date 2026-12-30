@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ActivityLog;
 use App\Models\Booking;
 use App\Models\Payment;
+use App\Models\ScheduleSlot;
 use App\Services\BookingAssignmentService;
 use App\Services\BookingEmailService;
 use Illuminate\Http\Request;
@@ -333,6 +335,70 @@ class PaymentWebhookController extends Controller
 
                 if ($isFraudAcceptable) {
                     $totalAmountInt = (int) round($lockedBooking->total_amount);
+
+                    // Cegah overbooking bila pembayaran masuk terlambat setelah booking kedaluwarsa/dibatalkan
+                    if (in_array($lockedBooking->booking_status, ['CANCELLED', 'EXPIRED'], true)) {
+                        $lockedSlot = ScheduleSlot::whereKey($lockedBooking->slot_id)->lockForUpdate()->first();
+                        $tripDateStr = $lockedBooking->trip_date instanceof \DateTimeInterface
+                            ? $lockedBooking->trip_date->format('Y-m-d')
+                            : (string) $lockedBooking->trip_date;
+                        $slotStillAvailable = $lockedSlot
+                            && $lockedSlot->is_active
+                            && $lockedSlot->isAvailableFor($tripDateStr, (int) $lockedBooking->jeep_quantity);
+
+                        if (! $slotStillAvailable) {
+                            if ($payment) {
+                                $paymentUpdate = [
+                                    'payment_status' => 'SETTLED',
+                                    'paid_at' => now(),
+                                ];
+                                if (! empty($verifiedTransactionId)) {
+                                    $paymentUpdate['transaction_ref'] = $verifiedTransactionId;
+                                }
+                                $payment->update($paymentUpdate);
+                            } else {
+                                $payment = Payment::create([
+                                    'booking_id' => $lockedBooking->id,
+                                    'order_id' => $orderId,
+                                    'transaction_ref' => $verifiedTransactionId ?? $orderId,
+                                    'payment_stage' => ($lockedBooking->payment_mode === 'DP') ? 'DOWN_PAYMENT' : 'FULL_PAYMENT',
+                                    'gross_amount' => $receivedGrossInt,
+                                    'payment_type' => strtoupper($paymentType),
+                                    'payment_status' => 'SETTLED',
+                                    'paid_at' => now(),
+                                ]);
+                            }
+
+                            Log::warning("Late Payment diterima untuk booking {$lockedBooking->booking_code} yang sudah {$lockedBooking->booking_status}, namun kuota slot {$lockedBooking->slot_id} tanggal {$tripDateStr} sudah penuh. Perlu refund atau reschedule manual.");
+
+                            ActivityLog::create([
+                                'user_id' => null,
+                                'type' => 'PAYMENT_CONFLICT',
+                                'title' => 'Pembayaran Terlambat - Kuota Penuh',
+                                'message' => "Pembayaran Rp ".number_format($receivedGrossInt, 0, ',', '.')." masuk untuk booking #{$lockedBooking->booking_code} ({$lockedBooking->customer_name}) yang sudah {$lockedBooking->booking_status}, namun kuota tanggal {$tripDateStr} sudah penuh. Segera hubungi wisatawan untuk reschedule atau refund.",
+                                'icon_type' => 'payment',
+                                'link' => route('admin.bookings', ['search' => $lockedBooking->booking_code]),
+                                'is_read' => false,
+                                'metadata' => [
+                                    'booking_id' => $lockedBooking->id,
+                                    'booking_code' => $lockedBooking->booking_code,
+                                    'order_id' => $orderId,
+                                    'amount' => $receivedGrossInt,
+                                    'conflict' => 'LATE_PAYMENT_SLOT_FULL',
+                                ],
+                            ]);
+
+                            return [
+                                'success' => true,
+                                'status' => 'late_payment_conflict',
+                                'booking_status' => $lockedBooking->booking_status,
+                                'booking' => $lockedBooking,
+                                'payment' => $payment,
+                                'code' => 200,
+                                'message' => 'Pembayaran terlambat dicatat; slot sudah penuh dan menunggu tindak lanjut admin.',
+                            ];
+                        }
+                    }
 
                     // Akumulasi pembayaran yang sudah sah sebelumnya (mencegah salah kalkulasi pelunasan)
                     $previousSettled = $lockedBooking->payments()

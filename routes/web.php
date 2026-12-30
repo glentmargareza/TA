@@ -23,14 +23,14 @@ Route::get('/kebijakan-privasi', [HomeController::class, 'privacy'])->name('priv
 // 2. Alur Pemesanan (Booking)
 Route::get('/booking', [BookingController::class, 'create'])->name('booking.create');
 Route::post('/booking', [BookingController::class, 'store'])->middleware('throttle:15,1')->name('booking.store');
-Route::get('/booking/slot-availability', [BookingController::class, 'checkSlotAvailability'])->name('booking.slot_availability');
+Route::get('/booking/slot-availability', [BookingController::class, 'checkSlotAvailability'])->middleware('throttle:60,1')->name('booking.slot_availability');
 Route::get('/booking/{code}/payment', [BookingController::class, 'payment'])->middleware('throttle:60,1')->name('booking.payment');
 Route::post('/booking/{code}/confirm-cash', [BookingController::class, 'confirmCash'])->middleware('throttle:15,1')->name('booking.confirm_cash');
 Route::post('/booking/{code}/cancel-pending', [BookingController::class, 'cancelPending'])->middleware('throttle:15,1')->name('booking.cancel_pending');
 Route::post('/booking/{code}/charge', [PaymentController::class, 'charge'])->middleware('throttle:20,1')->name('booking.charge');
 Route::get('/booking/{code}/status', [PaymentController::class, 'status'])->middleware('throttle:60,1')->name('booking.status');
 Route::get('/booking/{code}/active-payment', [PaymentController::class, 'activePayment'])->middleware('throttle:60,1')->name('booking.active_payment');
-Route::get('/booking/finish', [PaymentController::class, 'finish'])->name('booking.finish');
+Route::get('/booking/finish', [PaymentController::class, 'finish'])->middleware('throttle:20,1')->name('booking.finish');
 Route::get('/booking/{code}/success', [BookingController::class, 'success'])->middleware('throttle:30,1')->name('booking.success');
 
 // 3. Pelacakan Tiket Mandiri (Wajib Login untuk /cek-tiket)

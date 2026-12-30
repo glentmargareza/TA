@@ -1308,6 +1308,17 @@ if (state.pay) {
 }
  
 renderInteractiveCalendar();
+
+// Reset state tombol submit bila user menekan tombol Back di browser (bfcache HP)
+window.addEventListener('pageshow', () => {
+  const f = $('#bookForm');
+  const btn = $('#submit');
+  if (f) f.dataset.submitted = '0';
+  if (btn && btn.disabled) {
+    btn.disabled = false;
+    btn.textContent = 'Lanjut ke Pembayaran';
+  }
+});
 renderSessions();
 update();
 

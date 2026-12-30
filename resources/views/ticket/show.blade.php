@@ -105,7 +105,8 @@
                     <span class="font-semibold text-[#19231A] tabular-nums">{{ $booking->jeep_quantity }} Unit</span>
                 </div>
 
-                {{-- Ringkasan Pembayaran --}}
+                {{-- Ringkasan Pembayaran (hanya tampil untuk pemilik / QR token resmi) --}}
+                @if($canOpenFullTicket)
                 <div class="border-t border-[#E2EAE3] pt-3 mt-1 space-y-2 tabular-nums">
                     <div class="flex items-center justify-between text-xs">
                         <span class="text-merapiText-muted">Total Tagihan</span>
@@ -122,6 +123,7 @@
                     </div>
                     @endif
                 </div>
+                @endif
             </div>
 
             {{-- Status Footer --}}
@@ -140,7 +142,11 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
                 <p class="text-xs text-amber-800 font-medium tabular-nums">
-                    Harap lunasi sisa tagihan sebesar <strong>Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }}</strong> di loket kasir basecamp sebelum berangkat.
+                    @if($canOpenFullTicket)
+                        Harap lunasi sisa tagihan sebesar <strong>Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }}</strong> di loket kasir basecamp sebelum berangkat.
+                    @else
+                        Tiket DP terverifikasi. Pelunasan sisa tagihan dilakukan oleh pemesan di loket kasir basecamp sebelum berangkat.
+                    @endif
                 </p>
             </div>
             @endif

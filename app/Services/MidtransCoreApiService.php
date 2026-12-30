@@ -38,10 +38,16 @@ class MidtransCoreApiService
      */
     public function charge(Booking $booking, string $paymentMethod, ?int $customAmount = null): array
     {
-        // 1. Guard: Booking harus berstatus PENDING
+        // 1. Guard: Booking harus berstatus PENDING dan lock belum kedaluwarsa
         if ($booking->booking_status !== 'PENDING') {
             throw ValidationException::withMessages([
                 'booking' => 'Reservasi ini sudah terbayar atau tidak dalam status menunggu pembayaran.',
+            ]);
+        }
+
+        if ($booking->lock_expires_at && $booking->lock_expires_at->isPast()) {
+            throw ValidationException::withMessages([
+                'booking' => 'Batas waktu pemesanan sudah berakhir. Silakan buat pesanan baru.',
             ]);
         }
 

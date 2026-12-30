@@ -45,8 +45,22 @@ class PaymentController extends Controller
             ], 400);
         }
 
-        // 2. Proteksi Concurrency & Double Request (Atomic Lock)
-        $lock = Cache::lock("charge_lock_{$booking->id}", 10);
+        if ($booking->booking_status === 'CANCELLED') {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Waktu pemesanan sudah berakhir atau pesanan telah dibatalkan. Silakan buat pesanan baru.',
+            ], 409);
+        }
+
+        if ($booking->booking_status === 'PENDING' && $booking->lock_expires_at && $booking->lock_expires_at->isPast()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Batas waktu pemesanan sudah berakhir. Silakan buat pesanan baru.',
+            ], 409);
+        }
+
+        // 2. Proteksi Concurrency & Double Request (Atomic Lock bersama dengan confirmCash)
+        $lock = Cache::lock("booking_payment_lock_{$booking->id}", 10);
 
         if (! $lock->get()) {
             return response()->json([
@@ -56,6 +70,20 @@ class PaymentController extends Controller
         }
 
         try {
+            $booking->refresh();
+            if ($booking->booking_status !== 'PENDING') {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Status pesanan baru saja berubah. Silakan muat ulang halaman.',
+                ], 409);
+            }
+            if ($booking->lock_expires_at && $booking->lock_expires_at->isPast()) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Batas waktu pemesanan sudah berakhir. Silakan buat pesanan baru.',
+                ], 409);
+            }
+
             $paymentData = $paymentService->charge(
                 $booking,
                 $validated['payment_method'],
@@ -207,25 +235,36 @@ class PaymentController extends Controller
         }
 
         // Sinkronkan status transaksi jika orderId tersedia
+        $syncResult = ['success' => false];
         try {
-            PaymentWebhookController::syncOrder($orderId);
+            $syncResult = PaymentWebhookController::syncOrder((string) $orderId);
         } catch (\Exception $e) {
             Log::warning("Finish redirect sync error for {$orderId}: ".$e->getMessage());
         }
 
-        // Ekstrak kode booking
-        $codeCandidate = explode('-TRX-', $orderId)[0];
+        // Hanya izinkan pencarian booking via order_id yang benar-benar tercatat atau hasil sync sah
+        $paymentExists = Payment::where('order_id', $orderId)->exists();
+        $codeCandidate = explode('-TRX-', (string) $orderId)[0];
         $booking = Booking::where('booking_code', $codeCandidate)->orWhere('booking_code', $orderId)->first();
 
         if (! $booking) {
             return redirect()->route('booking.create')->with('info', 'Transaksi Anda telah diproses.');
         }
 
-        $allowed = (array) $request->session()->get('allowed_booking_codes', []);
-        if (! in_array($booking->booking_code, $allowed, true)) {
-            $allowed[] = $booking->booking_code;
+        $hasSessionAccess = $booking->allowsAccess($request->user(), $request, true);
+        if (! $hasSessionAccess && $paymentExists && ! empty($syncResult['success'])) {
+            $allowed = (array) $request->session()->get('allowed_booking_codes', []);
+            if (! in_array($booking->booking_code, $allowed, true)) {
+                $allowed[] = $booking->booking_code;
+            }
+            $request->session()->put('allowed_booking_codes', $allowed);
+            $hasSessionAccess = true;
         }
-        $request->session()->put('allowed_booking_codes', $allowed);
+
+        if (! $hasSessionAccess) {
+            return redirect()->route('ticket.show', $booking->booking_code)
+                ->with('info', 'Untuk melihat detail E-Tiket lengkap, silakan buka tautan dari email atau masuk ke akun Anda.');
+        }
 
         if (in_array($booking->booking_status, ['FULL_PAID', 'DP_PAID'])) {
             return redirect()->route('booking.success', $booking->booking_code)

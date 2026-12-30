@@ -163,12 +163,14 @@ class BookingController extends Controller
             $request->merge(['customer_email' => Auth::user()->email]);
         }
 
-        // Cegah duplikasi booking akibat double-submit / retry jaringan
+        // Cegah duplikasi booking akibat double-submit / retry jaringan (idempotency per submission)
         $idempotencyKey = trim((string) $request->input('idempotency_key', ''));
-        if ($idempotencyKey !== '' && ! Cache::add('booking_idem:'.sha1($idempotencyKey), true, 120)) {
-            $pendingCode = session('pending_booking_code');
-            if ($pendingCode) {
-                return redirect()->route('booking.payment', $pendingCode)
+        $idemCacheKey = $idempotencyKey !== '' ? 'booking_idem:'.sha1($idempotencyKey) : null;
+        if ($idemCacheKey !== null && ! Cache::add($idemCacheKey, '__PROCESSING__', 120)) {
+            $cached = Cache::get($idemCacheKey);
+            $targetCode = (is_string($cached) && $cached !== '__PROCESSING__') ? $cached : session('pending_booking_code');
+            if ($targetCode) {
+                return redirect()->route('booking.payment', $targetCode)
                     ->with('info', 'Pesanan Anda sedang diproses.');
             }
 
@@ -180,7 +182,8 @@ class BookingController extends Controller
 
         $needsCoords = $request->input('arrival_type') === 'pickup' && ! $request->boolean('pickup_manual');
 
-        $validated = $request->validate([
+        try {
+            $validated = $request->validate([
             'package_id' => 'required|exists:packages,id',
             'slot_id' => 'required|exists:schedule_slots,id',
             'trip_date' => 'required|date|after_or_equal:today',
@@ -215,7 +218,13 @@ class BookingController extends Controller
             'pickup_address.required_if' => 'Nama hotel / alamat penjemputan wajib diisi.',
             'pickup_lat.required' => 'Lokasi penjemputan belum ditentukan. Pilih hotel dari daftar atau bagikan lokasi.',
             'pickup_lng.required' => 'Lokasi penjemputan belum ditentukan. Pilih hotel dari daftar atau bagikan lokasi.',
-        ]);
+            ]);
+        } catch (\Throwable $e) {
+            if ($idemCacheKey !== null) {
+                Cache::forget($idemCacheKey);
+            }
+            throw $e;
+        }
 
         $package = Package::findOrFail($validated['package_id']);
         $slot = ScheduleSlot::findOrFail($validated['slot_id']);
@@ -267,6 +276,9 @@ class BookingController extends Controller
             ->first();
 
         if ($existingPending) {
+            if ($idemCacheKey !== null) {
+                Cache::forget($idemCacheKey);
+            }
             $canLink = $existingPending->allowsAccess(Auth::user(), $request);
             $redirect = back()->withInput()->withErrors([
                 'customer_phone' => 'Anda masih memiliki 1 pesanan yang menunggu pembayaran. Selesaikan atau batalkan pesanan sebelumnya terlebih dahulu.',
@@ -348,7 +360,15 @@ class BookingController extends Controller
                 ]);
             });
         } catch (\DomainException $de) {
+            if ($idemCacheKey !== null) {
+                Cache::forget($idemCacheKey);
+            }
+
             return back()->withInput()->withErrors(['slot_id' => $de->getMessage()]);
+        }
+
+        if ($idemCacheKey !== null) {
+            Cache::put($idemCacheKey, $booking->booking_code, 120);
         }
 
         // Panggilan Midtrans dilakukan setelah transaksi database selesai
@@ -439,17 +459,28 @@ class BookingController extends Controller
             }
         }
 
-        // Auto-expire jika booking PENDING telah melewati batas waktu lock (mencegah slot tertahan tanpa batas)
+        // Auto-expire secara atomik jika booking PENDING telah melewati batas waktu lock
         if ($booking->booking_status === 'PENDING' && $booking->lock_expires_at && $booking->lock_expires_at->isPast()) {
-            $booking->update([
-                'booking_status' => 'CANCELLED',
-            ]);
-            $booking->payments()->where('payment_status', 'PENDING')->update([
-                'payment_status' => 'EXPIRED',
-            ]);
+            $expired = DB::transaction(function () use ($booking) {
+                $locked = Booking::where('id', $booking->id)->lockForUpdate()->first();
+                if ($locked && $locked->booking_status === 'PENDING' && $locked->lock_expires_at && $locked->lock_expires_at->isPast()) {
+                    $hasSettled = $locked->payments()->where('payment_status', 'SETTLED')->lockForUpdate()->exists();
+                    if (! $hasSettled) {
+                        $locked->update(['booking_status' => 'CANCELLED']);
+                        $locked->payments()->where('payment_status', 'PENDING')->update(['payment_status' => 'EXPIRED']);
 
-            return redirect()->route('booking.create')
-                ->with('info', 'Waktu pemesanan sudah habis. Silakan buat pesanan baru.');
+                        return true;
+                    }
+                }
+
+                return false;
+            });
+
+            if ($expired) {
+                return redirect()->route('booking.create')
+                    ->with('info', 'Waktu pemesanan sudah habis. Silakan buat pesanan baru.');
+            }
+            $booking->refresh();
         }
 
         return view('booking.payment', compact('booking'));
@@ -547,7 +578,15 @@ class BookingController extends Controller
                 ->with('error', 'Batas waktu pembayaran tunai di loket ('.$leadMinutes.' menit sebelum jadwal keberangkatan) telah berakhir. Silakan buat reservasi baru.');
         }
 
-        return DB::transaction(function () use ($booking, $cashDeadline, $nowWib) {
+        // Gunakan mutex bersama dengan PaymentController@charge agar Bayar Tunai & Online tidak bentrok
+        $paymentLock = Cache::lock("booking_payment_lock_{$booking->id}", 10);
+        if (! $paymentLock->get()) {
+            return redirect()->route('booking.payment', $booking->booking_code)
+                ->with('warning', 'Transaksi sedang diproses. Mohon tunggu beberapa detik sebelum mencoba kembali.');
+        }
+
+        try {
+            return DB::transaction(function () use ($booking, $cashDeadline, $nowWib) {
             /** @var Booking $lockedBooking */
             $lockedBooking = Booking::with('slot')->where('id', $booking->id)->lockForUpdate()->firstOrFail();
 
@@ -649,7 +688,10 @@ class BookingController extends Controller
 
             return redirect()->route('booking.payment', $lockedBooking->booking_code)
                 ->with('success', 'Pilihan bayar tunai di loket berhasil dicatat! Silakan datang paling lambat '.$cashDeadline->format('d M Y, H:i').' WIB dan tunjukkan kode booking '.$lockedBooking->booking_code.' ke kasir.');
-        });
+            });
+        } finally {
+            $paymentLock->release();
+        }
     }
 
     public function success(Request $request, string $code)
