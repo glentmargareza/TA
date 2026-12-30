@@ -75,7 +75,8 @@
         </div>
 
         <!-- PANEL UTAMA BACKUP DATABASE -->
-        <section aria-labelledby="backup-section-title" class="bg-white rounded-2xl border border-wukirsari-border shadow-2xs overflow-hidden">
+        <section aria-labelledby="backup-section-title" class="lg:bg-white lg:rounded-2xl lg:border lg:border-wukirsari-border lg:shadow-2xs lg:overflow-hidden">
+            <div class="bg-white rounded-2xl border border-wukirsari-border shadow-2xs overflow-hidden mb-3 lg:mb-0 lg:bg-transparent lg:rounded-none lg:border-0 lg:shadow-none">
             <div class="p-4 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-wukirsari-cream/50">
                 <div class="flex items-start gap-2.5">
                     <x-icon name="database" class="w-5 h-5 text-emerald-800 shrink-0 mt-0.5" />
@@ -163,15 +164,16 @@
                     <span class="font-bold text-merapiText-primary mt-0.5 block font-display truncate">{{ $dbSummary['storage_path_display'] }}</span>
                 </div>
             </div>
+            </div>
 
             <!-- Tabel Riwayat Backup (Desktop Tabel + Mobile Kartu) -->
             <x-admin.table class="!rounded-none !border-0 !shadow-none" tableClass="w-full text-left text-xs min-w-[640px] tabular-nums" emptyText="Belum Ada Riwayat Backup">
                 <x-slot:mobile>
                     @forelse($backups as $backup)
-                    <div class="p-4 space-y-2.5">
+                    <div class="p-4 space-y-3 bg-white rounded-2xl border border-wukirsari-border shadow-2xs">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0 space-y-1">
-                                <div class="font-display font-bold text-sm text-merapiText-primary break-all">{{ $backup['filename'] }}</div>
+                                <div class="font-display font-bold text-sm text-merapiText-primary break-all leading-snug">{{ $backup['filename'] }}</div>
                                 @if(!empty($backup['is_uploaded']) || str_starts_with($backup['filename'], 'upload_'))
                                     <span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-sky-50 text-sky-800 border border-sky-200 font-semibold text-xs whitespace-nowrap">Diunggah</span>
                                 @endif
@@ -180,12 +182,9 @@
                                 {{ $backup['size_human'] }}
                             </span>
                         </div>
-                        <div class="flex items-baseline justify-between gap-2 text-xs text-merapiText-secondary">
-                            <span class="text-merapiText-muted shrink-0">Tanggal Dibuat:</span>
-                            <span class="text-merapiText-primary font-medium text-right">{{ $backup['created_at_formatted'] }}</span>
-                        </div>
-                        <div class="flex items-center justify-end pt-1">
-                            <x-admin.action-group>
+                        <div class="pt-3 border-t border-wukirsari-border/70 flex items-center justify-between gap-2">
+                            <span class="text-xs text-merapiText-muted tabular-nums min-w-0 truncate">{{ $backup['created_at_formatted'] }}</span>
+                            <x-admin.action-group class="shrink-0">
                                 <x-action-button type="download" as="a" :href="route('admin.security.backup.download', $backup['filename'])" title="Simpan ke perangkat" />
                                 <x-action-button type="restore"
                                     data-filename="{{ $backup['filename'] }}"
@@ -203,7 +202,7 @@
                         </div>
                     </div>
                     @empty
-                    <x-empty-state title="Belum Ada Riwayat Backup" description="Klik tombol Buat Backup di atas untuk membuat salinan database pertama ke penyimpanan privat." icon="database" />
+                    <x-empty-state class="bg-white rounded-2xl border border-wukirsari-border shadow-2xs" title="Belum Ada Riwayat Backup" description="Klik tombol Buat Backup di atas untuk membuat salinan database pertama ke penyimpanan privat." icon="database" />
                     @endforelse
                 </x-slot:mobile>
 

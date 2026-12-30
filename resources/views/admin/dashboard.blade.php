@@ -352,29 +352,29 @@
                                 ];
                                 [$statusLabel, $statusClass] = $statusMap[$rb->booking_status] ?? ['Menunggu Pembayaran', 'bg-amber-100 text-amber-900'];
                             @endphp
-                            <div class="p-4 space-y-2">
+                            <div class="p-4 space-y-2.5 bg-white rounded-2xl border border-wukirsari-border shadow-2xs">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="font-display tabular-nums tracking-wide font-bold text-sm text-merapiText-primary whitespace-nowrap">{{ $rb->booking_code }}</span>
                                     <span class="px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 {{ $statusClass }}">{{ $statusLabel }}</span>
                                 </div>
-                                <div class="flex items-center gap-1.5 flex-wrap text-sm font-semibold text-merapiText-primary">
-                                    <span>{{ $rb->customer_name }}</span>
-                                    @if(strtolower((string)$rb->arrival_type) === 'pickup')
-                                    <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">Pickup</span>
-                                    @endif
-                                </div>
-                                <div class="flex items-end justify-between gap-2 pt-0.5">
-                                    <div class="text-xs text-merapiText-secondary space-y-0.5 min-w-0">
-                                        <div class="font-medium text-merapiText-primary">Paket: {{ $rb->package?->name ?? 'Paket' }}</div>
-                                        <div class="tabular-nums">Tanggal: {{ $rb->trip_date ? $rb->trip_date->translatedFormat('d M Y') : '-' }} &bull; {{ $rb->slot?->start_time ?? '09.00' }}</div>
+                                <div class="space-y-0.5">
+                                    <div class="flex items-center gap-1.5 flex-wrap text-sm font-bold text-merapiText-primary leading-snug">
+                                        <span>{{ $rb->customer_name }}</span>
+                                        @if(strtolower((string)$rb->arrival_type) === 'pickup')
+                                        <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">Pickup</span>
+                                        @endif
                                     </div>
-                                    <button type="button" data-booking='@json($rbCardDetail)' onclick="openBookingDetailModal(this)" class="btn-icon shrink-0 inline-flex items-center justify-center rounded-xl border border-wukirsari-border bg-white hover:bg-emerald-50 hover:border-emerald-300 text-merapiText-secondary hover:text-emerald-700 shadow-2xs transition-all cursor-pointer" title="Lihat Detail Pesanan" aria-label="Lihat detail {{ $rb->booking_code }}">
+                                    <div class="text-xs text-merapiText-secondary">{{ $rb->package?->name ?? 'Paket' }}</div>
+                                </div>
+                                <div class="pt-2.5 border-t border-wukirsari-border/70 flex items-center justify-between gap-2">
+                                    <span class="text-xs text-merapiText-muted tabular-nums">{{ $rb->trip_date ? $rb->trip_date->translatedFormat('d M Y') : '-' }} &middot; {{ $rb->slot?->start_time ?? '09.00' }}</span>
+                                    <button type="button" data-booking='@json($rbCardDetail)' onclick="openBookingDetailModal(this)" class="btn-icon shrink-0 inline-flex items-center justify-center rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 hover:border-sky-400 text-sky-700 shadow-2xs transition-colors cursor-pointer" title="Lihat Detail Pesanan" aria-label="Lihat detail {{ $rb->booking_code }}">
                                         <x-icon name="eye" class="w-4 h-4" />
                                     </button>
                                 </div>
                             </div>
                             @empty
-                            <div class="py-10 px-4 text-center text-merapiText-muted">
+                            <div class="py-10 px-4 text-center text-merapiText-muted bg-white rounded-2xl border border-wukirsari-border shadow-2xs">
                                 <p class="text-xs font-semibold text-merapiText-secondary">Belum ada booking terbaru</p>
                                 <p class="text-xs text-merapiText-muted mt-0.5">Semua reservasi booking yang masuk akan ditampilkan di sini.</p>
                             </div>

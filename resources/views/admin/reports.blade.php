@@ -662,19 +662,19 @@
     </div>
 
     <!-- 3. TABEL DAFTAR TRANSAKSI TRIP PERIODE INI (MOBILE & DESKTOP FRIENDLY) -->
-    <div class="bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden no-print">
-        <div class="p-4 sm:p-6 border-b border-wukirsari-border flex items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
+    <div class="lg:bg-white lg:rounded-3xl lg:border lg:border-wukirsari-border/80 lg:shadow-xs lg:overflow-hidden no-print">
+        <div class="p-4 sm:p-6 bg-white rounded-2xl border border-wukirsari-border/80 shadow-2xs mb-3 lg:mb-0 lg:rounded-none lg:border-0 lg:border-b lg:border-wukirsari-border lg:shadow-none flex items-center justify-between gap-3 lg:bg-gradient-to-r lg:from-slate-50 lg:to-white">
             <div>
                 <h2 class="text-base font-bold text-merapiText-primary">Daftar Transaksi Trip Sukses Periode Ini</h2>
                 <p class="text-xs text-merapiText-secondary mt-0.5">Rincian booking terverifikasi yang membentuk omzet dan laba periode ini.</p>
             </div>
-            <span class="text-xs font-bold text-merapiText-secondary bg-wukirsari-sage px-3 py-1 rounded-full">
+            <span class="text-xs font-bold text-merapiText-secondary bg-wukirsari-sage px-3 py-1 rounded-full shrink-0">
                 {{ $pnlBookings->count() }} Transaksi
             </span>
         </div>
 
         <!-- Tampilan Mobile & Tablet (Kartu) -->
-        <div class="block lg:hidden print:hidden divide-y divide-wukirsari-border">
+        <div class="block lg:hidden print:hidden space-y-3">
             @forelse($pnlBookings as $idx => $pb)
             @php
             $bRev = (float)($pb->package_subtotal + $pb->pickup_fee);
@@ -683,7 +683,7 @@
             $bExp = $bCogs + $bOpex;
             $bNet = $bRev - $bExp;
             @endphp
-            <div class="p-4 space-y-2 hover:bg-wukirsari-cream/70 transition-colors">
+            <div class="p-4 space-y-2.5 bg-white rounded-2xl border border-wukirsari-border shadow-2xs">
                 <div class="flex items-center justify-between">
                     <span class="font-display tabular-nums tracking-wide font-bold text-xs text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-100">
                         {{ $pb->booking_code }}
@@ -712,7 +712,7 @@
                 </div>
             </div>
             @empty
-            <div class="p-8 text-center text-merapiText-muted text-xs">
+            <div class="p-8 text-center text-merapiText-muted text-xs bg-white rounded-2xl border border-wukirsari-border shadow-2xs">
                 Tidak ada transaksi trip pada periode ini.
             </div>
             @endforelse
@@ -830,8 +830,8 @@
     </div>
 
     <!-- DAFTAR TRANSAKSI PENJUALAN -->
-    <div class="bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden">
-        <div class="p-4 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white no-print">
+    <div class="lg:bg-white lg:rounded-3xl lg:border lg:border-wukirsari-border/80 lg:shadow-xs lg:overflow-hidden">
+        <div class="p-4 sm:p-6 bg-white rounded-2xl border border-wukirsari-border/80 shadow-2xs mb-3 lg:mb-0 lg:rounded-none lg:border-0 lg:border-b lg:border-wukirsari-border lg:shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-3 lg:bg-gradient-to-r lg:from-slate-50 lg:to-white no-print">
             <div>
                 <h2 class="text-base font-bold text-merapiText-primary">Rincian Transaksi Penjualan</h2>
                 <p class="text-xs text-merapiText-secondary mt-0.5">Daftar transaksi pesanan tiket Jeep, nominal kas terbayar, dan sisa pelunasan.</p>
@@ -839,9 +839,9 @@
         </div>
 
         <!-- 1. TAMPILAN MOBILE: KARTU TRANSAKSI (SANGAT MUDAH DIBACA DI HP, NO HORIZONTAL SCROLL) -->
-        <div class="block lg:hidden divide-y divide-wukirsari-border no-print">
+        <div class="block lg:hidden space-y-3 no-print">
             @forelse($bookings as $idx => $b)
-            <div class="p-3.5 sm:p-4 space-y-2.5 hover:bg-wukirsari-cream/70 transition-colors">
+            <div class="p-4 space-y-2.5 bg-white rounded-2xl border border-wukirsari-border shadow-2xs">
                 <!-- Header Kartu: Kode & Status -->
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5">
@@ -906,7 +906,7 @@
                 </div>
             </div>
             @empty
-            <div class="py-10 text-center text-merapiText-muted px-4">
+            <div class="py-10 text-center text-merapiText-muted px-4 bg-white rounded-2xl border border-wukirsari-border shadow-2xs">
                 <p class="font-bold text-merapiText-primary text-sm">Tidak ada data transaksi</p>
                 <p class="text-xs text-merapiText-secondary mt-1">Tidak ditemukan transaksi penjualan yang sesuai dengan filter.</p>
             </div>

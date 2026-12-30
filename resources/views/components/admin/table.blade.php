@@ -33,9 +33,9 @@
     }
 @endphp
 
-<div {{ $attributes->merge(['class' => 'bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden transition-opacity aria-busy:opacity-60 aria-busy:pointer-events-none']) }}>
+<div {{ $attributes->merge(['class' => ($hasMobileMode ? 'lg:bg-white lg:rounded-3xl lg:border lg:border-wukirsari-border/80 lg:shadow-xs lg:overflow-hidden' : 'bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden') . ' transition-opacity aria-busy:opacity-60 aria-busy:pointer-events-none']) }}>
     @if($title || isset($headerActions))
-    <div class="p-4 sm:p-5 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-wukirsari-cream/50">
+    <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 {{ $hasMobileMode ? 'bg-white rounded-2xl border border-wukirsari-border/80 shadow-2xs mb-3 lg:mb-0 lg:rounded-none lg:border-0 lg:border-b lg:border-wukirsari-border lg:bg-wukirsari-cream/50 lg:shadow-none' : 'border-b border-wukirsari-border bg-wukirsari-cream/50' }}">
         <div>
             @if($title)
             <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display tracking-tight">{{ $title }}</h2>
@@ -54,12 +54,12 @@
 
     @if($hasMobileMode)
     <!-- Mode Kartu Mobile & Tablet (< 1024px) -->
-    <div class="lg:hidden divide-y divide-wukirsari-border">
+    <div class="lg:hidden space-y-3">
         @if(isset($mobile))
             {{ $mobile }}
         @else
             @forelse($resolvedCards as $card)
-            <div class="p-4 space-y-2.5">
+            <div class="p-4 space-y-2.5 bg-white rounded-2xl border border-wukirsari-border shadow-2xs">
                 <div class="flex items-start justify-between gap-2">
                     <div class="font-bold text-sm text-merapiText-primary min-w-0">{!! $card['title'] !!}</div>
                     @if(!empty($card['status']))
@@ -128,7 +128,7 @@
     </div>
 
     @if(isset($footer))
-    <div class="p-4 border-t border-wukirsari-border bg-wukirsari-cream/60">
+    <div class="p-4 {{ $hasMobileMode ? 'mt-3 bg-white rounded-2xl border border-wukirsari-border/80 shadow-2xs lg:mt-0 lg:rounded-none lg:border-0 lg:border-t lg:border-wukirsari-border lg:bg-wukirsari-cream/60 lg:shadow-none' : 'border-t border-wukirsari-border bg-wukirsari-cream/60' }}">
         {{ $footer }}
     </div>
     @endif

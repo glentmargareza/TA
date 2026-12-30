@@ -277,8 +277,8 @@
             </div>
 
             <!-- Bottom Section: Riwayat Pelunasan Terakhir (Tabel Sesi Ini) -->
-            <div class="bg-white rounded-3xl border border-wukirsari-border/90 shadow-sm overflow-hidden">
-                <div class="p-5 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="lg:bg-white lg:rounded-3xl lg:border lg:border-wukirsari-border/90 lg:shadow-sm lg:overflow-hidden">
+                <div class="p-4 sm:p-6 bg-white rounded-2xl border border-wukirsari-border/80 shadow-2xs mb-3 lg:mb-0 lg:rounded-none lg:border-0 lg:border-b lg:border-wukirsari-border lg:shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <h3 class="text-base font-black text-merapiText-primary tracking-tight font-display">
                             Riwayat Pelunasan E-Tiket Loket
@@ -297,27 +297,28 @@
                     <x-slot:mobile>
                         @forelse($recentSettlements as $st)
                             @php $b = $st->booking; @endphp
-                            <div class="p-4 space-y-2">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="font-display tabular-nums tracking-wide font-bold text-sm text-merapiText-primary whitespace-nowrap">{{ $b?->booking_code ?? '-' }}</span>
-                                    <div class="flex items-center gap-2 shrink-0">
-                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">LUNAS</span>
-                                        @if($b)
-                                        <a href="{{ route('ticket.check', ['code' => $b->qr_token ?? $b->booking_code]) }}" target="_blank" class="btn-sm inline-flex items-center gap-1 px-2.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors whitespace-nowrap">
-                                            <x-icon name="eye" class="w-3.5 h-3.5 shrink-0" />
-                                            <span>E-Tiket</span>
-                                        </a>
-                                        @endif
+                            <div class="p-4 space-y-3 bg-white rounded-2xl border border-wukirsari-border shadow-2xs">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <span class="font-display tabular-nums tracking-wide font-bold text-sm text-merapiText-primary block whitespace-nowrap">{{ $b?->booking_code ?? '-' }}</span>
+                                        <span class="text-xs font-semibold text-merapiText-secondary block truncate">{{ $b?->customer_name ?? 'Pelanggan Loket' }}</span>
                                     </div>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 shrink-0">LUNAS</span>
                                 </div>
-                                <div class="text-xs text-merapiText-secondary space-y-1">
-                                    <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Wisatawan:</span><span class="font-semibold text-merapiText-primary text-right">{{ $b?->customer_name ?? 'Pelanggan Loket' }}</span></div>
-                                    <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Paket:</span><span class="text-merapiText-primary text-right">{{ $b?->package?->name ?? 'Paket Trip Jeep' }}</span></div>
-                                    <div class="flex justify-between gap-2"><span class="text-merapiText-muted">Pelunasan:</span><span class="font-bold text-emerald-700 money">Rp {{ number_format($st->gross_amount, 0, ',', '.') }}</span></div>
+                                <div class="text-base font-bold text-emerald-800 font-display money">Rp {{ number_format($st->gross_amount, 0, ',', '.') }}</div>
+                                <div class="pt-2.5 border-t border-wukirsari-border/70 flex items-center justify-between gap-2">
+                                    <span class="text-xs text-merapiText-muted min-w-0 truncate">{{ $b?->package?->name ?? 'Paket Trip Jeep' }}</span>
+                                    @if($b)
+                                    <a href="{{ route('ticket.check', ['code' => $b->qr_token ?? $b->booking_code]) }}" target="_blank" class="btn-sm inline-flex items-center gap-1.5 px-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 hover:bg-emerald-100 transition-colors whitespace-nowrap shrink-0">
+                                        <x-icon name="eye" class="w-4 h-4 shrink-0" />
+                                        <span>E-Tiket</span>
+                                    </a>
+                                    @endif
                                 </div>
                             </div>
                         @empty
                             <x-empty-state
+                                class="bg-white rounded-2xl border border-wukirsari-border shadow-2xs"
                                 title="Belum ada riwayat pelunasan"
                                 description="Transaksi pelunasan sisa tagihan DP di loket akan tampil di sini."
                                 icon="cash" />

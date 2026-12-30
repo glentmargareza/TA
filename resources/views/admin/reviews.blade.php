@@ -53,8 +53,8 @@
         </x-admin.filter-card>
 
         <!-- TABEL DAFTAR ULASAN -->
-        <div class="bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden table-custom-container" data-table-container="true">
-            <div class="p-4 sm:p-5 border-b border-wukirsari-border flex items-center justify-between">
+        <div class="lg:bg-white lg:rounded-3xl lg:border lg:border-wukirsari-border/80 lg:shadow-xs lg:overflow-hidden table-custom-container" data-table-container="true">
+            <div class="p-4 sm:p-5 bg-white rounded-2xl border border-wukirsari-border/80 shadow-2xs mb-3 lg:mb-0 lg:rounded-none lg:border-0 lg:border-b lg:border-wukirsari-border lg:shadow-none flex items-center justify-between">
                 <div>
                     <h2 class="font-bold text-merapiText-primary text-sm font-display">Daftar Seluruh Ulasan Masuk</h2>
                     <p class="text-xs text-merapiText-muted mt-0.5">Total ditampilkan: <span data-summary-badge="true">{{ $reviews->total() }}</span> ulasan wisatawan</p>
@@ -64,27 +64,21 @@
             <x-admin.table table-class="w-full text-left text-xs min-w-[680px]">
                 <x-slot:mobile>
                     @forelse($reviews as $rev)
-                    <div class="p-4 space-y-2.5">
+                    <div class="p-4 space-y-3 bg-white rounded-2xl border border-wukirsari-border shadow-2xs">
                         <div class="flex items-start justify-between gap-2">
-                            <div class="font-bold text-sm text-merapiText-primary min-w-0">{{ $rev->user->name ?? 'Wisatawan' }}</div>
+                            <div class="min-w-0">
+                                <div class="font-bold text-sm text-merapiText-primary leading-snug">{{ $rev->user->name ?? 'Wisatawan' }}</div>
+                                <div class="text-xs text-merapiText-secondary mt-0.5">{{ $rev->package->name ?? 'Tour Jeep Merapi' }}</div>
+                            </div>
                             <span class="inline-flex items-center justify-center gap-1 text-amber-700 font-bold leading-none bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200 text-xs tabular-nums shrink-0">
                                 <x-icon name="star" class="w-3.5 h-3.5 text-amber-700 shrink-0" />
                                 <span>{{ $rev->rating }}.0</span>
                             </span>
                         </div>
-                        <div class="space-y-1 text-xs text-merapiText-secondary">
-                            <div class="flex items-baseline justify-between gap-2">
-                                <span class="text-merapiText-muted shrink-0">Paket:</span>
-                                <span class="text-merapiText-primary font-medium text-right">{{ $rev->package->name ?? 'Tour Jeep Merapi' }}</span>
-                            </div>
-                            <div class="flex items-baseline justify-between gap-2">
-                                <span class="text-merapiText-muted shrink-0">Waktu:</span>
-                                <span class="text-merapiText-primary tabular-nums">{{ $rev->created_at->format('d/m/Y H:i') }}</span>
-                            </div>
-                            <p class="text-merapiText-secondary italic pt-1 break-words">"{{ $rev->comment }}"</p>
-                        </div>
-                        <div class="flex items-center justify-end pt-1">
-                            <x-admin.action-group>
+                        <p class="text-xs text-merapiText-secondary leading-relaxed break-words">"{{ $rev->comment }}"</p>
+                        <div class="pt-3 border-t border-wukirsari-border/70 flex items-center justify-between gap-2">
+                            <span class="text-xs text-merapiText-muted tabular-nums">{{ $rev->created_at->format('d/m/Y H:i') }}</span>
+                            <x-admin.action-group class="shrink-0">
                                 <x-action-button type="edit" onclick="handleAdminEditReview(this)" data-id="{{ $rev->id }}" data-rating="{{ $rev->rating }}" data-city="{{ $rev->city }}" data-comment="{{ $rev->comment }}" title="Edit Ulasan" />
                                 <form action="{{ route('reviews.destroy', $rev->id) }}" method="POST" class="inline-flex"
                                       data-confirm-title="Hapus Ulasan"
@@ -98,7 +92,7 @@
                         </div>
                     </div>
                     @empty
-                    <div class="py-10 px-4 text-center text-xs text-merapiText-muted">Tidak Ada Ulasan yang Sesuai.</div>
+                    <div class="py-10 px-4 text-center text-xs text-merapiText-muted bg-white rounded-2xl border border-wukirsari-border shadow-2xs">Tidak Ada Ulasan yang Sesuai.</div>
                     @endforelse
                 </x-slot:mobile>
 

@@ -148,6 +148,17 @@
             </x-admin.filter-card>
 
             <!-- C. TABEL DATA PENGELUARAN -->
+            @php
+                $expenseCategoryStyles = [
+                    'BBM' => 'bg-amber-50 text-amber-800 border-amber-200',
+                    'Perawatan dan Servis Jeep' => 'bg-rose-50 text-rose-800 border-rose-200',
+                    'Perlengkapan Wisata' => 'bg-emerald-50 text-emerald-800 border-emerald-200',
+                    'Operasional Pos' => 'bg-sky-50 text-sky-800 border-sky-200',
+                    'Kebersihan' => 'bg-teal-50 text-teal-800 border-teal-200',
+                    'Listrik dan Air' => 'bg-cyan-50 text-cyan-800 border-cyan-200',
+                    'Konsumsi' => 'bg-orange-50 text-orange-800 border-orange-200',
+                ];
+            @endphp
             <x-admin.table class="table-custom-container" data-table-container="true" table-class="w-full text-left text-xs border-collapse min-w-[680px]">
                 <x-slot:mobile>
                     @forelse($expenses as $expense)
@@ -163,28 +174,20 @@
                             'receipt_url' => $expense->receipt_url,
                             'receipt_original_name' => $expense->receipt_original_name,
                         ];
+                        $badgeStyleM = $expenseCategoryStyles[$expense->category] ?? 'bg-wukirsari-sage text-merapiText-primary border-wukirsari-border';
                     @endphp
-                    <div class="p-4 space-y-2.5">
+                    <div class="p-4 space-y-3 bg-white rounded-2xl border border-wukirsari-border shadow-2xs">
                         <div class="flex flex-col items-start gap-1.5">
-                            <div class="font-extrabold text-sm text-merapiText-primary font-display min-w-0 break-words w-full">{{ $expense->name }}</div>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border max-w-full bg-wukirsari-sage text-merapiText-primary border-wukirsari-border">{{ $expense->category }}</span>
+                            <div class="font-bold text-sm leading-snug text-merapiText-primary font-display min-w-0 break-words w-full">{{ $expense->name }}</div>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border max-w-full {{ $badgeStyleM }}">{{ $expense->category }}</span>
                         </div>
-                        <div class="space-y-1 text-xs text-merapiText-secondary">
-                            <div class="flex items-baseline justify-between gap-2">
-                                <span class="text-merapiText-muted shrink-0">Nominal:</span>
-                                <span class="font-bold text-sm text-merapiText-primary font-display money">{{ $expense->formatted_amount }}</span>
+                        <div class="text-lg font-bold text-merapiText-primary font-display money leading-tight">{{ $expense->formatted_amount }}</div>
+                        <div class="pt-3 border-t border-wukirsari-border/70 flex items-center justify-between gap-2">
+                            <div class="min-w-0 text-xs text-merapiText-muted tabular-nums leading-snug">
+                                <span class="font-semibold text-merapiText-secondary block truncate">{{ $expense->expense_number }}</span>
+                                <span>{{ $expense->date->translatedFormat('d M Y') }}</span>
                             </div>
-                            <div class="flex items-baseline justify-between gap-2">
-                                <span class="text-merapiText-muted shrink-0">Tanggal:</span>
-                                <span class="text-merapiText-primary tabular-nums">{{ $expense->date->translatedFormat('d M Y') }}</span>
-                            </div>
-                            <div class="flex items-baseline justify-between gap-2">
-                                <span class="text-merapiText-muted shrink-0">Nomor:</span>
-                                <span class="font-display tabular-nums text-merapiText-primary">{{ $expense->expense_number }}</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-end pt-1">
-                            <x-admin.action-group>
+                            <x-admin.action-group class="shrink-0">
                                 <x-action-button type="view" data-id="{{ $expense->id }}" onclick="openDetailExpenseModal(this.dataset.id)" title="Lihat Rincian Pengeluaran" />
                                 <x-action-button type="edit" title="Edit Data Pengeluaran" :data-expense="json_encode($editDataM)" onclick="openEditExpenseModal(this)" />
                                 <form action="{{ route('admin.expenses.destroy', $expense->id) }}" method="POST" class="inline-flex"
@@ -199,7 +202,7 @@
                         </div>
                     </div>
                     @empty
-                    <x-empty-state title="Belum Ada Data Pengeluaran" description="Belum ada pengeluaran operasional yang cocok atau tercatat." icon="cash" />
+                    <x-empty-state class="bg-white rounded-2xl border border-wukirsari-border shadow-2xs" title="Belum Ada Data Pengeluaran" description="Belum ada pengeluaran operasional yang cocok atau tercatat." icon="cash" />
                     @endforelse
                 </x-slot:mobile>
 
@@ -216,32 +219,7 @@
                 </x-slot:head>
                             @forelse($expenses as $expense)
                             @php
-                                $badgeStyle = 'bg-wukirsari-sage text-merapiText-primary border-wukirsari-border';
-                                switch($expense->category) {
-                                    case 'BBM':
-                                        $badgeStyle = 'bg-amber-50 text-amber-800 border-amber-200';
-                                        break;
-                                    case 'Perawatan dan Servis Jeep':
-                                        $badgeStyle = 'bg-rose-50 text-rose-800 border-rose-200';
-                                        break;
-                                    case 'Perlengkapan Wisata':
-                                        $badgeStyle = 'bg-emerald-50 text-emerald-800 border-emerald-200';
-                                        break;
-                                    case 'Operasional Pos':
-                                        $badgeStyle = 'bg-sky-50 text-sky-800 border-sky-200';
-                                        break;
-                                    case 'Kebersihan':
-                                        $badgeStyle = 'bg-teal-50 text-teal-800 border-teal-200';
-                                        break;
-                                    case 'Listrik dan Air':
-                                        $badgeStyle = 'bg-cyan-50 text-cyan-800 border-cyan-200';
-                                        break;
-                                    case 'Konsumsi':
-                                        $badgeStyle = 'bg-orange-50 text-orange-800 border-orange-200';
-                                        break;
-                                    default:
-                                        $badgeStyle = 'bg-wukirsari-sage text-merapiText-primary border-wukirsari-border';
-                                }
+                                $badgeStyle = $expenseCategoryStyles[$expense->category] ?? 'bg-wukirsari-sage text-merapiText-primary border-wukirsari-border';
                             @endphp
                             <tr class="hover:bg-wukirsari-cream/70 transition-colors">
                                 <!-- Tanggal -->

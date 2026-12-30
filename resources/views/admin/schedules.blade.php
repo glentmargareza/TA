@@ -25,8 +25,8 @@
         </div>
 
         <!-- TABEL DAFTAR SESI JADWAL -->
-        <div class="bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden">
-            <div class="p-4 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
+        <div class="lg:bg-white lg:rounded-3xl lg:border lg:border-wukirsari-border/80 lg:shadow-xs lg:overflow-hidden">
+            <div class="p-4 sm:p-6 bg-white rounded-2xl border border-wukirsari-border/80 shadow-2xs mb-3 lg:mb-0 lg:rounded-none lg:border-0 lg:border-b lg:border-wukirsari-border lg:shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-3 lg:bg-gradient-to-r lg:from-slate-50 lg:to-white">
                 <div>
                     <h2 class="text-base font-bold text-merapiText-primary font-display">Daftar Slot Waktu Keberangkatan</h2>
                     <p class="text-xs text-merapiText-secondary mt-0.5">Wisatawan hanya dapat memilih sesi yang berstatus aktif saat melakukan pemesanan tiket.</p>
@@ -40,9 +40,9 @@
                             $startTimeFormatted = date('H:i', strtotime($slot->start_time));
                             $endTimeFormatted = date('H:i', strtotime($slot->end_time));
                         @endphp
-                        <div class="p-4 space-y-2.5 {{ !$slot->is_active ? 'bg-wukirsari-cream/50' : '' }}">
+                        <div class="p-4 space-y-3 rounded-2xl border shadow-2xs {{ !$slot->is_active ? 'bg-wukirsari-cream/70 border-wukirsari-border/90' : 'bg-white border-wukirsari-border' }}">
                             <div class="flex items-start justify-between gap-2">
-                                <div class="font-bold text-sm text-merapiText-primary min-w-0">{{ $slot->slot_label }}</div>
+                                <div class="font-bold text-sm text-merapiText-primary min-w-0 leading-snug">{{ $slot->slot_label }}</div>
                                 <form action="{{ route('admin.schedules.toggle', $slot->id) }}" method="POST" class="shrink-0"
                                       data-confirm-title="{{ $slot->is_active ? 'Tutup Sesi Jadwal' : 'Buka Sesi Jadwal' }}"
                                       data-confirm-message="Ubah status operasional sesi keberangkatan <strong class='text-merapiText-primary font-bold'>{{ $slot->slot_label }}</strong> menjadi <strong class='{{ $slot->is_active ? 'text-amber-700' : 'text-emerald-700' }} font-bold'>{{ $slot->is_active ? 'TUTUP (LIBUR)' : 'BUKA (AKTIF)' }}</strong>?"
@@ -55,18 +55,10 @@
                                     </button>
                                 </form>
                             </div>
-                            <div class="space-y-1 text-xs text-merapiText-secondary">
-                                <div class="flex items-baseline justify-between gap-2">
-                                    <span class="text-merapiText-muted shrink-0">Rentang Waktu:</span>
-                                    <span class="font-bold text-merapiText-primary font-display tabular-nums">{{ $startTimeFormatted }} &ndash; {{ $endTimeFormatted }} WIB</span>
-                                </div>
-                                <div class="flex items-baseline justify-between gap-2">
-                                    <span class="text-merapiText-muted shrink-0">Total Reservasi:</span>
-                                    <span class="text-merapiText-primary font-semibold tabular-nums">{{ $slot->bookings_count ?? 0 }} Tiket</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-end pt-1">
-                                <x-admin.action-group>
+                            <div class="text-lg font-bold text-merapiText-primary font-display tabular-nums leading-tight">{{ $startTimeFormatted }} &ndash; {{ $endTimeFormatted }} WIB</div>
+                            <div class="pt-3 border-t border-wukirsari-border/70 flex items-center justify-between gap-2">
+                                <span class="text-xs font-semibold text-merapiText-secondary tabular-nums">{{ $slot->bookings_count ?? 0 }} Tiket Reservasi</span>
+                                <x-admin.action-group class="shrink-0">
                                     <x-action-button
                                         type="edit"
                                         title="Edit Sesi Jadwal"
@@ -90,7 +82,7 @@
                             </div>
                         </div>
                     @empty
-                        <div class="py-10 px-4 text-center text-xs text-merapiText-muted">Belum ada sesi keberangkatan dibuat.</div>
+                        <div class="py-10 px-4 text-center text-xs text-merapiText-muted bg-white rounded-2xl border border-wukirsari-border shadow-2xs">Belum ada sesi keberangkatan dibuat.</div>
                     @endforelse
                 </x-slot:mobile>
 

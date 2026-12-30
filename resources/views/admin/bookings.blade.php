@@ -123,32 +123,31 @@
                         ];
                         [$bStatText, $bStatCls] = $bStatusMap[$b->booking_status] ?? ['MENUNGGU', 'bg-amber-100 text-amber-900'];
                     @endphp
-                    <div class="p-4 space-y-2.5">
-                        <div class="flex items-start justify-between gap-2">
+                    <div class="p-4 space-y-3 bg-white rounded-2xl border border-wukirsari-border shadow-2xs">
+                        <div class="flex items-center justify-between gap-2">
                             <button type="button" data-booking="{{ json_encode($detailDataM) }}" onclick="openBookingDetailModal(this)" class="min-h-11 lg:min-h-0 inline-flex items-center font-display tabular-nums tracking-wide font-bold text-sm text-merapiText-primary hover:text-emerald-700 text-left whitespace-nowrap cursor-pointer">
                                 {{ $b->booking_code }}
                             </button>
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 {{ $bStatCls }}">{{ $bStatText }}</span>
                         </div>
-                        <div class="space-y-1 text-xs text-merapiText-secondary">
-                            <div class="flex items-baseline justify-between gap-2">
-                                <span class="text-merapiText-muted shrink-0">Pemesan:</span>
-                                <span class="font-semibold text-merapiText-primary text-right min-w-0 break-words">{{ $b->customer_name }} ({{ $b->customer_phone }})</span>
+                        <div class="space-y-1">
+                            <div class="text-sm font-bold text-merapiText-primary leading-snug">
+                                {{ $b->customer_name }}
+                                <span class="text-xs font-medium text-merapiText-muted tabular-nums ml-1">{{ $b->customer_phone }}</span>
                             </div>
-                            <div class="flex items-baseline justify-between gap-2">
-                                <span class="text-merapiText-muted shrink-0">Paket &amp; Trip:</span>
-                                <span class="text-merapiText-primary text-right min-w-0 break-words">{{ $b->package?->name ?? 'Paket' }} &bull; {{ $b->trip_date ? $b->trip_date->translatedFormat('d/m/Y') : '-' }} {{ $cleanSlotTimeM }}</span>
-                            </div>
-                            <div class="flex items-baseline justify-between gap-2">
-                                <span class="text-merapiText-muted shrink-0">Armada/Driver:</span>
-                                <span class="text-merapiText-primary text-right min-w-0 break-words">{{ $b->jeep_quantity }} Jeep ({{ $b->passenger_count }} Org) &bull; {{ $assignM?->driver?->full_name ?? 'Belum ada' }}</span>
+                            <div class="text-xs text-merapiText-secondary tabular-nums leading-snug">
+                                {{ $b->package?->name ?? 'Paket' }} &middot; {{ $b->trip_date ? $b->trip_date->translatedFormat('d M Y') : '-' }}, {{ $cleanSlotTimeM }}
                             </div>
                         </div>
-                        <div class="flex items-center justify-end pt-1">
+                        <div class="pt-3 border-t border-wukirsari-border/70 flex flex-col min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between gap-2.5">
+                            <div class="min-w-0 text-xs text-merapiText-muted leading-snug">
+                                <span class="font-semibold text-merapiText-secondary block tabular-nums">{{ $b->jeep_quantity }} Jeep &middot; {{ $b->passenger_count }} Org</span>
+                                <span class="block truncate">{{ $assignM?->driver?->full_name ?? 'Driver belum diatur' }}</span>
+                            </div>
                             @php
                                 $hasPaymentActionM = ($b->booking_status === 'PENDING' && $pendingCashM) || $b->booking_status === 'DP_PAID';
                             @endphp
-                            <x-admin.action-group>
+                            <x-admin.action-group class="shrink-0 self-end min-[420px]:self-auto">
                                 <x-action-button type="view" :data-booking="json_encode($detailDataM)" onclick="openBookingDetailModal(this)" title="Lihat detail" />
 
                                 @if($b->booking_status === 'PENDING' && $pendingCashM)
@@ -201,7 +200,7 @@
                         </div>
                     </div>
                     @empty
-                    <x-empty-state title="Tidak Ada Transaksi Ditemukan" description="Coba ubah kata kunci pencarian atau reset filter di atas." />
+                    <x-empty-state class="bg-white rounded-2xl border border-wukirsari-border shadow-2xs" title="Tidak Ada Transaksi Ditemukan" description="Coba ubah kata kunci pencarian atau reset filter di atas." />
                     @endforelse
                 </x-slot:mobile>
 

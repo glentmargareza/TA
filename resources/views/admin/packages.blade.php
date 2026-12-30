@@ -27,8 +27,8 @@
         </div>
 
             <!-- TABEL DAFTAR PAKET WISATA -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs overflow-hidden">
-                <div class="p-4 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
+            <div class="lg:bg-white lg:rounded-3xl lg:border lg:border-wukirsari-border/80 lg:shadow-xs lg:overflow-hidden">
+                <div class="p-4 sm:p-6 bg-white rounded-2xl border border-wukirsari-border/80 shadow-2xs mb-3 lg:mb-0 lg:rounded-none lg:border-0 lg:border-b lg:border-wukirsari-border lg:shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-3 lg:bg-gradient-to-r lg:from-slate-50 lg:to-white">
                     <div class="flex items-center gap-3">
                         
                         <div>
@@ -46,9 +46,9 @@
                             $pkgRoutes = is_array($pkg->routes_list) ? $pkg->routes_list : [];
                             $pkgRoutesRawText = implode(', ', $pkgRoutes);
                         @endphp
-                        <div class="p-4 space-y-2.5 {{ !$pkg->is_active ? 'bg-wukirsari-cream/50' : '' }}">
+                        <div class="p-4 space-y-3 rounded-2xl border shadow-2xs {{ !$pkg->is_active ? 'bg-wukirsari-cream/70 border-wukirsari-border/90' : 'bg-white border-wukirsari-border' }}">
                             <div class="flex items-start justify-between gap-2">
-                                <div class="font-extrabold text-sm text-merapiText-primary font-display min-w-0">{{ $pkg->name }}</div>
+                                <div class="font-bold text-sm text-merapiText-primary font-display min-w-0 leading-snug">{{ $pkg->name }}</div>
                                 <form action="{{ route('admin.packages.toggle', $pkg->id) }}" method="POST" class="shrink-0"
                                       data-confirm-title="{{ $pkg->is_active ? 'Nonaktifkan Paket' : 'Aktifkan Paket' }}"
                                       data-confirm-message="Ubah status paket wisata <strong class='text-merapiText-primary font-bold'>{{ $pkg->name }}</strong> menjadi <strong class='{{ $pkg->is_active ? 'text-amber-700' : 'text-emerald-700' }} font-bold'>{{ $pkg->is_active ? 'DRAFT (NONAKTIF)' : 'AKTIF' }}</strong>?"
@@ -61,24 +61,12 @@
                                     </button>
                                 </form>
                             </div>
-                            <div class="space-y-1 text-xs text-merapiText-secondary">
-                                <div class="flex items-baseline justify-between gap-2">
-                                    <span class="text-merapiText-muted shrink-0">Tarif / Jeep:</span>
-                                    <span class="font-bold text-merapiText-primary tabular-nums">Rp {{ number_format($pkg->price_per_jeep, 0, ',', '.') }}</span>
+                            <div class="text-lg font-bold text-merapiText-primary font-display money leading-tight">Rp {{ number_format($pkg->price_per_jeep, 0, ',', '.') }}<span class="text-xs font-medium text-merapiText-muted"> / Jeep</span></div>
+                            <div class="pt-3 border-t border-wukirsari-border/70 flex items-center justify-between gap-2">
+                                <div class="text-xs text-merapiText-muted min-w-0 leading-snug">
+                                    {{ $pkg->duration_text ?: ($pkg->duration_minutes . ' Menit') }}@if(count($pkgRoutes)) &middot; {{ count($pkgRoutes) }} Destinasi @endif
                                 </div>
-                                <div class="flex items-baseline justify-between gap-2">
-                                    <span class="text-merapiText-muted shrink-0">Durasi:</span>
-                                    <span class="text-merapiText-primary font-medium">{{ $pkg->duration_text ?: ($pkg->duration_minutes . ' Menit') }}</span>
-                                </div>
-                                @if(count($pkgRoutes))
-                                <div class="flex items-baseline justify-between gap-2">
-                                    <span class="text-merapiText-muted shrink-0">Destinasi:</span>
-                                    <span class="text-merapiText-primary text-right min-w-0 break-words">{{ count($pkgRoutes) }} Destinasi</span>
-                                </div>
-                                @endif
-                            </div>
-                            <div class="flex items-center justify-end pt-1">
-                                <x-admin.action-group>
+                                <x-admin.action-group class="shrink-0">
                                     <x-action-button type="photo" as="a" href="{{ route('packages.show', $pkg->slug) }}" target="_blank" title="Buka Detail & Kelola Foto Paket" />
                                     <x-action-button
                                         type="edit"
@@ -108,7 +96,7 @@
                             </div>
                         </div>
                     @empty
-                        <div class="py-10 px-4 text-center text-xs text-merapiText-muted">Belum ada paket wisata terdaftar.</div>
+                        <div class="py-10 px-4 text-center text-xs text-merapiText-muted bg-white rounded-2xl border border-wukirsari-border shadow-2xs">Belum ada paket wisata terdaftar.</div>
                     @endforelse
                 </x-slot:mobile>
 
