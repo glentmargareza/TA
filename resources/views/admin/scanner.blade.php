@@ -45,9 +45,6 @@
         <div class="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
             <div class="flex items-center justify-between gap-2 w-full sm:w-auto">
                 <div class="min-w-0">
-                    <span class="sm:hidden text-xs font-extrabold uppercase tracking-wider text-emerald-800 block leading-tight">
-                        CHECK-IN &amp; PELUNASAN
-                    </span>
                     <div class="flex items-center gap-2.5 flex-wrap">
                         <h1 class="text-2xl sm:text-[30px] font-black text-merapiText-primary tracking-tight font-display leading-tight">
                             QR Scanner <span class="whitespace-nowrap">E&#8209;Tiket</span>

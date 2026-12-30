@@ -3,7 +3,6 @@
     <x-admin.header
         title="Manajemen Pengeluaran"
         subtitle="Catat dan pantau seluruh beban biaya operasional, BBM, armada jeep, dan utilitas basecamp secara akurat."
-        badge="Operasional"
     >
         <x-slot:actions>
             <a href="{{ route('admin.reports', ['tab' => 'laba_rugi']) }}" class="btn-sm inline-flex items-center gap-1.5 px-3.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary shadow-2xs transition-all cursor-pointer">

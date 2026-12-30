@@ -203,7 +203,7 @@
 
         if (tableContainer && tableContainer.nextElementSibling) {
             var next = tableContainer.nextElementSibling;
-            if (next.matches && (next.matches('.pagination-container, nav[role="navigation"], nav[aria-label]') || next.querySelector('nav[role="navigation"], .pagination'))) {
+            if (next.matches && (next.matches('.pagination-container, nav[role="navigation"]') || next.querySelector('nav[role="navigation"], .pagination'))) {
                 return next;
             }
         }
@@ -381,9 +381,11 @@
 
     // Pagination link clicks (smooth AJAX paging)
     document.addEventListener('click', function(e) {
-        var pageLink = e.target.closest('nav[role="navigation"] a, .pagination a, nav[aria-label] a, .pagination-container a');
+        var pageLink = e.target.closest('nav[role="navigation"] a, .pagination a, .pagination-container a');
         if (!pageLink || !pageLink.href) return;
         if (pageLink.origin !== window.location.origin) return;
+        if (pageLink.pathname !== window.location.pathname) return;
+        if (pageLink.closest('#adminSidebar, header, footer')) return;
 
         var form = document.querySelector('form[data-live-filter="true"]');
         if (!form) return;

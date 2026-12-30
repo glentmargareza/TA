@@ -17,7 +17,7 @@
         @php
             $topbarUnreadCount = $unreadNotificationsCount ?? \App\Models\ActivityLog::unread()->count();
         @endphp
-        <a href="{{ route('admin.notifications') }}" aria-label="Notifikasi Sistem" class="btn-icon relative rounded-xl text-emerald-200 hover:text-white hover:bg-white/10 transition inline-flex items-center justify-center" title="Notifikasi Sistem">
+        <a href="{{ route('admin.notifications') }}" aria-label="Notifikasi Sistem" @if(request()->routeIs('admin.notifications*')) aria-current="page" @endif class="btn-icon relative rounded-xl {{ request()->routeIs('admin.notifications*') ? 'bg-emerald-800 text-white border border-emerald-400/50' : 'text-emerald-200 hover:text-white hover:bg-white/10' }} transition inline-flex items-center justify-center" title="Notifikasi Sistem">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
             @if($topbarUnreadCount > 0)
             <span class="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-600 text-white text-xs font-extrabold leading-none shadow-xs tabular-nums">
@@ -73,50 +73,53 @@
         </div>
 
         <nav aria-label="Menu utama admin" class="space-y-1.5">
-            <a href="{{ route('admin.dashboard') }}" data-sidebar-label="Dashboard & Omzet" class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.dashboard') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+            @php
+                $isScannerActive = request()->routeIs('admin.scanner*', 'admin.scan', 'admin.settle_ticket');
+            @endphp
+            <a href="{{ route('admin.dashboard') }}" data-sidebar-label="Dashboard & Omzet" @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.dashboard') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                 <div class="flex items-center gap-3 min-w-0">
                     <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.dashboard') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
                     <span class="sidebar-label truncate">Dashboard & Omzet</span>
                 </div>
             </a>
 
-            <a href="{{ route('admin.bookings') }}" data-sidebar-label="Manajemen Booking" class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.bookings*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+            <a href="{{ route('admin.bookings') }}" data-sidebar-label="Manajemen Booking" @if(request()->routeIs('admin.bookings*')) aria-current="page" @endif class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.bookings*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                 <div class="flex items-center gap-3 min-w-0">
                     <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.bookings*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     <span class="sidebar-label truncate">Manajemen Booking</span>
                 </div>
             </a>
 
-            <a href="{{ route('admin.scanner') }}" data-sidebar-label="QR Scanner" class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.scanner*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+            <a href="{{ route('admin.scanner') }}" data-sidebar-label="QR Scanner" @if($isScannerActive) aria-current="page" @endif class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ $isScannerActive ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                 <div class="flex items-center gap-3 min-w-0">
-                    <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.scanner*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+                    <svg class="w-4 h-4 shrink-0 {{ $isScannerActive ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
                     <span class="sidebar-label truncate">QR Scanner</span>
                 </div>
                 <span class="sidebar-scan-badge px-1.5 py-0.5 leading-none rounded-lg text-xs font-bold bg-emerald-950/60 text-emerald-200 border border-emerald-400/30 shrink-0">Scan</span>
             </a>
 
-            <a href="{{ route('admin.armada') }}" data-sidebar-label="Monitoring Armada" class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.armada*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+            <a href="{{ route('admin.armada') }}" data-sidebar-label="Monitoring Armada" @if(request()->routeIs('admin.armada*')) aria-current="page" @endif class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.armada*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                 <div class="flex items-center gap-3 min-w-0">
                     <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.armada*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 17a2 2 0 100-4 2 2 0 000 4zm8 0a2 2 0 100-4 2 2 0 000 4zM4 11h16M4 11l2-6h12l2 6M4 11v6a1 1 0 001 1h1m10 0h1a1 1 0 001-1v-6"/></svg>
                     <span class="sidebar-label truncate">Monitoring Armada</span>
                 </div>
             </a>
 
-            <a href="{{ route('admin.packages') }}" data-sidebar-label="Kelola Paket Wisata" class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.packages*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+            <a href="{{ route('admin.packages') }}" data-sidebar-label="Kelola Paket Wisata" @if(request()->routeIs('admin.packages*')) aria-current="page" @endif class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.packages*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                 <div class="flex items-center gap-3 min-w-0">
                     <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.packages*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                     <span class="sidebar-label truncate">Kelola Paket Wisata</span>
                 </div>
             </a>
 
-            <a href="{{ route('admin.schedules') }}" data-sidebar-label="Kelola Jadwal Sesi" class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.schedules*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+            <a href="{{ route('admin.schedules') }}" data-sidebar-label="Kelola Jadwal Sesi" @if(request()->routeIs('admin.schedules*')) aria-current="page" @endif class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.schedules*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                 <div class="flex items-center gap-3 min-w-0">
                     <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.schedules*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     <span class="sidebar-label truncate">Kelola Jadwal Sesi</span>
                 </div>
             </a>
 
-            <a href="{{ route('admin.expenses') }}" data-sidebar-label="Pengeluaran" class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.expenses*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+            <a href="{{ route('admin.expenses') }}" data-sidebar-label="Pengeluaran" @if(request()->routeIs('admin.expenses*')) aria-current="page" @endif class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.expenses*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                 <div class="flex items-center gap-3 min-w-0">
                     <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.expenses*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
@@ -125,16 +128,16 @@
                 </div>
             </a>
 
-            <a href="{{ route('admin.reports') }}" data-sidebar-label="Laporan & Laba Rugi" class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.reports*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+            <a href="{{ route('admin.reports') }}" data-sidebar-label="Laporan & Laba Rugi" @if(request()->routeIs('admin.reports*')) aria-current="page" @endif class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.reports*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                 <div class="flex items-center gap-3 min-w-0">
                     <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.reports*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                     <span class="sidebar-label truncate">Laporan & Laba Rugi</span>
                 </div>
             </a>
 
-            <a href="{{ route('admin.reviews') }}" data-sidebar-label="Manajemen Ulasan" class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.reviews*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+            <a href="{{ route('admin.reviews') }}" data-sidebar-label="Manajemen Ulasan" @if(request()->routeIs('admin.reviews*')) aria-current="page" @endif class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.reviews*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                 <div class="flex items-center gap-3 min-w-0">
-                    <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.reviews*') ? 'text-yellow-300' : 'text-sunrise-gold' }}" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.reviews*') ? 'text-white' : 'text-sunrise-gold' }}" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                     <span class="sidebar-label truncate">Manajemen Ulasan</span>
                 </div>
             </a>
@@ -142,7 +145,7 @@
             @php
                 $sidebarUnreadCount = $unreadNotificationsCount ?? \App\Models\ActivityLog::unread()->count();
             @endphp
-            <a href="{{ route('admin.notifications') }}" data-sidebar-label="Notifikasi{{ $sidebarUnreadCount > 0 ? ' (' . $sidebarUnreadCount . ' belum dibaca)' : '' }}" class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.notifications*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+            <a href="{{ route('admin.notifications') }}" data-sidebar-label="Notifikasi{{ $sidebarUnreadCount > 0 ? ' (' . $sidebarUnreadCount . ' belum dibaca)' : '' }}" @if(request()->routeIs('admin.notifications*')) aria-current="page" @endif class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.notifications*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                 <div class="flex items-center gap-3 min-w-0">
                     <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.notifications*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                     <span class="sidebar-label truncate">Notifikasi</span>
@@ -155,14 +158,14 @@
                 @endif
             </a>
 
-            <a href="{{ route('admin.settings') }}" data-sidebar-label="Pengaturan" class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.settings*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+            <a href="{{ route('admin.settings') }}" data-sidebar-label="Pengaturan" @if(request()->routeIs('admin.settings*')) aria-current="page" @endif class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.settings*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                 <div class="flex items-center gap-3 min-w-0">
                     <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.settings*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                     <span class="sidebar-label truncate">Pengaturan</span>
                 </div>
             </a>
 
-            <a href="{{ route('admin.security') }}" data-sidebar-label="Backup Database" class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.security*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+            <a href="{{ route('admin.security') }}" data-sidebar-label="Backup Database" @if(request()->routeIs('admin.security*')) aria-current="page" @endif class="sidebar-nav-item h-11 min-h-11 max-h-11 whitespace-nowrap flex items-center justify-between px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.security*') ? 'bg-emerald-800 text-white shadow-md border border-emerald-400/50' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                 <div class="flex items-center gap-3 min-w-0">
                     <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.security*') ? 'text-white' : 'text-emerald-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
                     <span class="sidebar-label truncate">Backup Database</span>
