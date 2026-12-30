@@ -31,6 +31,12 @@ class AdminSecurityController extends Controller
         $allBackups = $this->securityService->listBackups();
         $backupCount = count($allBackups);
         $latestBackup = $allBackups[0] ?? null;
+        $totalSizeBytes = array_sum(array_map(static fn (array $b): int => (int) ($b['size_bytes'] ?? 0), $allBackups));
+        $totalSizeHuman = match (true) {
+            $totalSizeBytes >= 1048576 => number_format($totalSizeBytes / 1048576, 2, ',', '.').' MB',
+            $totalSizeBytes >= 1024 => number_format($totalSizeBytes / 1024, 1, ',', '.').' KB',
+            default => $totalSizeBytes.' B',
+        };
 
         $perPage = 20;
         $currentPage = max(1, (int) $request->query('page', 1));
@@ -43,6 +49,7 @@ class AdminSecurityController extends Controller
             ['path' => route('admin.security')]
         ))->withQueryString();
 
+        $maxUploadSizeBytes = $this->securityService->getMaxUploadSizeBytes();
         $maxUploadSizeHuman = $dbSummary['max_upload_size_human'] ?? '2.00 MB';
 
         return view('admin.security', compact(
@@ -51,6 +58,8 @@ class AdminSecurityController extends Controller
             'backups',
             'backupCount',
             'latestBackup',
+            'totalSizeHuman',
+            'maxUploadSizeBytes',
             'maxUploadSizeHuman'
         ));
     }

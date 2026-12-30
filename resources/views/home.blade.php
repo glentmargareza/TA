@@ -258,11 +258,11 @@
                                 <span class="text-xs text-merapiText-secondary font-medium">/ jeep</span>
                             </div>
 
-                            <div class="grid grid-cols-2 gap-2.5">
-                                <a href="{{ route('packages.show', $pkg->slug) }}" class="btn-sm inline-flex items-center justify-center px-3 rounded-full border border-wukirsari-border text-merapiText-primary hover:border-wukirsari-primary hover:text-wukirsari-primary text-center transition-all">
+                            <div class="flex flex-col-reverse xl:grid xl:grid-cols-2 gap-2.5">
+                                <a href="{{ route('packages.show', $pkg->slug) }}" class="btn-sm inline-flex items-center justify-center px-3 rounded-full border border-wukirsari-border text-merapiText-primary hover:border-wukirsari-primary hover:text-wukirsari-primary text-center whitespace-nowrap transition-colors">
                                     Lihat Detail
                                 </a>
-                                <a href="{{ route('booking.create', ['package' => $pkg->slug]) }}" class="btn-sm inline-flex items-center justify-center px-3 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-center transition-all shadow-sm">
+                                <a href="{{ route('booking.create', ['package' => $pkg->slug]) }}" class="btn-sm inline-flex items-center justify-center px-3 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-center whitespace-nowrap transition-colors shadow-sm">
                                     Booking Sekarang
                                 </a>
                             </div>
@@ -271,7 +271,6 @@
                 </div>
                 @endforeach
                 </div>
-                <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#F7F7F2] via-[#F7F7F2]/80 to-transparent sm:hidden"></div>
             </div>
         </div>
     </section>
