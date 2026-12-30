@@ -214,10 +214,11 @@ class DemoDataSeeder extends Seeder
         ];
 
         foreach ($extraReviews as $rev) {
-            Review::updateOrCreate(
-                ['user_id' => $rev['user_id'], 'comment' => $rev['comment']],
-                $rev
-            );
+            $review = Review::firstOrNew([
+                'user_id' => $rev['user_id'],
+                'comment' => $rev['comment'],
+            ]);
+            $review->forceFill($rev)->save();
         }
 
         // Pengeluaran Operasional (Expenses)

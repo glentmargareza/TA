@@ -276,10 +276,13 @@
                     </span>
                 </div>
 
-                <x-admin.table class="!rounded-none !border-0 !shadow-none" tbody-id="settlementsTableBody" table-class="w-full text-left text-xs min-w-[720px] tabular-nums">
+                <x-admin.table class="!rounded-none !border-0 !shadow-none" tbody-id="settlementsTableBody" table-class="w-full text-left text-xs min-w-[780px] tabular-nums">
                     <x-slot:mobile>
                         @forelse($recentSettlements as $st)
-                            @php $b = $st->booking; @endphp
+                            @php
+                                $b = $st->booking;
+                                $settledByAdmin = $st->payload_response['settled_by_admin_name'] ?? 'Admin Loket';
+                            @endphp
                             <div class="p-4 space-y-3 bg-white rounded-2xl border border-wukirsari-border shadow-2xs">
                                 <div class="flex items-start justify-between gap-2">
                                     <div class="min-w-0">
@@ -288,7 +291,10 @@
                                     </div>
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 shrink-0">LUNAS</span>
                                 </div>
-                                <div class="text-base font-bold text-emerald-800 font-display money">Rp {{ number_format($st->gross_amount, 0, ',', '.') }}</div>
+                                <div class="flex items-baseline justify-between gap-2">
+                                    <div class="text-base font-bold text-emerald-800 font-display money">Rp {{ number_format($st->gross_amount, 0, ',', '.') }}</div>
+                                    <span class="text-xs text-merapiText-secondary truncate">Kasir: {{ $settledByAdmin }}</span>
+                                </div>
                                 <div class="pt-2.5 border-t border-wukirsari-border/70 flex items-center justify-between gap-2">
                                     <span class="text-xs text-merapiText-muted min-w-0 truncate">{{ $b?->package?->name ?? 'Paket Trip Jeep' }}</span>
                                     @if($b)
@@ -316,6 +322,7 @@
                             <th class="py-3 px-4">Paket Wisata</th>
                             <th class="py-3 px-4 text-right whitespace-nowrap">Nominal Pelunasan</th>
                             <th class="py-3 px-4">Metode</th>
+                            <th class="py-3 px-4">Kasir</th>
                             <th class="py-3 px-4">Status</th>
                             <th class="py-3 px-4 text-right whitespace-nowrap">Aksi</th>
                         </tr>
@@ -323,6 +330,7 @@
                     @forelse($recentSettlements as $st)
                         @php
                             $b = $st->booking;
+                            $settledByAdmin = $st->payload_response['settled_by_admin_name'] ?? 'Admin Loket';
                         @endphp
                         <tr class="hover:bg-wukirsari-cream/70 transition-colors">
                             <td class="py-3.5 px-4 text-merapiText-secondary whitespace-nowrap">
@@ -345,6 +353,9 @@
                                     {{ $st->payment_method ?? ($st->payment_type === 'TRANSFER_BASECAMP' ? 'Transfer Bank' : 'Tunai Loket') }}
                                 </span>
                             </td>
+                            <td class="py-3.5 px-4 font-semibold text-merapiText-primary whitespace-nowrap">
+                                {{ $settledByAdmin }}
+                            </td>
                             <td class="py-3.5 px-4">
                                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
                                     <svg class="w-3 h-3 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
@@ -364,7 +375,7 @@
                         </tr>
                     @empty
                         <tr id="emptySettlementsRow">
-                            <td colspan="8">
+                            <td colspan="9">
                                 <x-empty-state
                                     title="Belum ada riwayat pelunasan"
                                     description="Transaksi pelunasan sisa tagihan DP di loket akan tampil di sini."
@@ -378,27 +389,24 @@
         </main>
     </div>
 
-    <div id="bookingModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-        <div class="fixed inset-0 bg-slate-900/60 transition-opacity" onclick="closeModal()"></div>
-
-        <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
-            <div class="relative transform overflow-hidden rounded-3xl bg-white text-left shadow-2xl transition-all sm:my-8 w-full max-w-lg border border-wukirsari-border">
+    <div id="bookingModal" onclick="if(event.target === this) closeModal()" class="fixed inset-0 z-50 bg-slate-900/60 hidden flex items-end sm:items-center justify-center p-0 sm:p-4" aria-labelledby="modalBookingCode" role="dialog" aria-modal="true">
+        <div data-modal-card class="relative overflow-hidden rounded-t-3xl sm:rounded-3xl bg-white text-left shadow-2xl transition-all w-full max-w-lg border border-wukirsari-border flex flex-col">
                 
-                <div class="px-6 py-5 bg-gradient-to-r from-wukirsari-dark to-wukirsari-primary text-white flex items-center justify-between">
-                    <div>
-                        <div class="flex items-center gap-2">
+                <div class="px-4 py-3.5 sm:px-6 sm:py-4 bg-gradient-to-r from-wukirsari-dark to-wukirsari-primary text-white flex items-center justify-between gap-3 shrink-0">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
                             <span class="text-xs font-bold text-emerald-300 font-display tracking-wider uppercase">Verifikasi E-Tiket</span>
                             <span id="modalStatusBadge" class="px-2 py-0.5 rounded-full text-xs font-extrabold uppercase"></span>
                         </div>
-                        <h3 class="text-lg font-black font-display text-white mt-0.5" id="modalBookingCode"></h3>
+                        <h3 class="text-base sm:text-lg font-black font-display text-white mt-0.5 truncate" id="modalBookingCode"></h3>
                     </div>
-                    <button type="button" onclick="closeModal()" aria-label="Tutup modal verifikasi e-tiket" class="btn-icon rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-all cursor-pointer">
+                    <button type="button" onclick="closeModal()" aria-label="Tutup modal verifikasi e-tiket" class="btn-icon rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-all cursor-pointer shrink-0">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
 
                 <!-- Modal Body -->
-                <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+                <div data-modal-body class="p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto flex-1 min-h-0">
 
                     <!-- Customer Info Section -->
                     <div class="bg-wukirsari-cream rounded-2xl p-4 border border-wukirsari-border/80 space-y-2.5">
@@ -465,7 +473,7 @@
                     <!-- Pilihan Metode Pembayaran (Hanya tampil jika belum lunas) -->
                     <div id="settlementActionSection" class="space-y-3">
                         <label class="block text-xs font-bold text-merapiText-primary">Pilih Metode Pembayaran Pelunasan:</label>
-                        <div class="grid grid-cols-2 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <label class="relative flex flex-col p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50/40 cursor-pointer transition-all hover:bg-emerald-50/70" id="labelMethodCash">
                                 <input type="radio" name="payment_method" value="CASH" checked onchange="togglePaymentMethod(this)" class="sr-only">
                                 <div class="flex items-center justify-between mb-1">
@@ -521,13 +529,13 @@
                 </div>
 
                 <!-- Modal Footer -->
-                <div class="px-6 py-4 bg-wukirsari-cream border-t border-wukirsari-border flex items-center justify-between gap-3">
-                    <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary text-xs font-bold transition-all cursor-pointer">
+                <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 bg-wukirsari-cream border-t border-wukirsari-border flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5 shrink-0">
+                    <button type="button" onclick="closeModal()" class="min-h-11 sm:min-h-[38px] w-full sm:w-auto px-4 py-2 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary text-xs font-bold transition-all cursor-pointer inline-flex items-center justify-center">
                         Tutup
                     </button>
 
-                    <div class="flex items-center gap-2">
-                        <a id="btnViewETicket" href="#" target="_blank" rel="noopener noreferrer" class="hidden btn-md inline-flex items-center gap-1.5 px-4 rounded-xl border border-wukirsari-primary bg-white hover:bg-wukirsari-sage text-wukirsari-primary transition-all cursor-pointer">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+                        <a id="btnViewETicket" href="#" target="_blank" rel="noopener noreferrer" class="hidden min-h-11 sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-wukirsari-primary bg-white hover:bg-wukirsari-sage text-wukirsari-primary text-xs font-bold transition-all cursor-pointer">
                             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                             <span>Lihat E-Tiket</span>
                         </a>
@@ -536,7 +544,7 @@
                             type="button" 
                             id="btnConfirmSettle" 
                             onclick="submitSettlement()" 
-                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-md shadow-emerald-950/20 cursor-pointer active:scale-95"
+                            class="min-h-11 sm:min-h-[38px] inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-md shadow-emerald-950/20 cursor-pointer active:scale-95"
                         >
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                             <span id="btnConfirmText">Ya, Pelunasan Diterima</span>
@@ -544,7 +552,6 @@
                     </div>
                 </div>
 
-            </div>
         </div>
     </div>
 
@@ -846,8 +853,9 @@
                 alreadyPaidSection.classList.remove('hidden');
                 if (lookupResponse.settlement_info) {
                     const si = lookupResponse.settlement_info;
-                    document.getElementById('settleInfoDetails').textContent = 
-                        `Pelunasan tercatat: ${si.amount} via ${si.method} pada ${si.paid_at}`;
+                    const adminText = si.admin_name ? ` oleh ${si.admin_name}` : '';
+                    document.getElementById('settleInfoDetails').textContent =
+                        `Pelunasan tercatat: ${si.amount} via ${si.method}${adminText} pada ${si.paid_at}`;
                 }
             } else {
                 // Cancelled atau Pending
@@ -954,8 +962,9 @@
                     document.getElementById('settlementActionSection').classList.add('hidden');
                     document.getElementById('btnConfirmSettle').classList.add('hidden');
                     document.getElementById('alreadyPaidSection').classList.remove('hidden');
-                    document.getElementById('settleInfoDetails').textContent = 
-                        `Pelunasan tercatat: ${resData.data.formatted_remaining_paid} via ${resData.data.payment_method} pada ${resData.data.paid_at}`;
+                    const settleAdminText = resData.data.admin_name ? ` oleh ${resData.data.admin_name}` : '';
+                    document.getElementById('settleInfoDetails').textContent =
+                        `Pelunasan tercatat: ${resData.data.formatted_remaining_paid} via ${resData.data.payment_method}${settleAdminText} pada ${resData.data.paid_at}`;
 
                     // Tambahkan baris transaksi baru ke tabel riwayat loket di bawah
                     prependSettlementRow(resData.data);
@@ -1044,6 +1053,10 @@
             methodBadge.textContent = data.payment_method || '-';
             tdMethod.appendChild(methodBadge);
 
+            const tdAdmin = document.createElement('td');
+            tdAdmin.className = 'py-3.5 px-4 font-semibold text-merapiText-primary whitespace-nowrap';
+            tdAdmin.textContent = data.admin_name || 'Admin Loket';
+
             const tdStatus = document.createElement('td');
             tdStatus.className = 'py-3.5 px-4';
             const statusBadge = document.createElement('span');
@@ -1068,7 +1081,7 @@
             ticketLink.appendChild(ticketText);
             tdAction.appendChild(ticketLink);
 
-            tr.append(tdTime, tdCode, tdCustomer, tdPackage, tdAmount, tdMethod, tdStatus, tdAction);
+            tr.append(tdTime, tdCode, tdCustomer, tdPackage, tdAmount, tdMethod, tdAdmin, tdStatus, tdAction);
             tbody.insertBefore(tr, tbody.firstChild);
 
             setTimeout(() => {

@@ -130,14 +130,14 @@
                         <div class="text-xs text-merapiText-secondary">
                             Menampilkan hasil filter: <strong class="text-merapiText-primary">{{ $expenses->total() }}</strong> transaksi (Total: <strong class="text-emerald-800 money">Rp {{ number_format($filteredTotal, 0, ',', '.') }}</strong>)
                         </div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                             @if($search || ($category && $category !== 'ALL') || $period !== 'all' || $startDate || $endDate)
-                            <a href="{{ route('admin.expenses') }}" class="px-3.5 py-2 rounded-xl border border-wukirsari-border hover:bg-wukirsari-cream text-merapiText-secondary hover:text-rose-700 text-xs font-semibold transition-all shadow-2xs">
+                            <a href="{{ route('admin.expenses') }}" data-role="clear-filter" class="btn-sm flex-1 sm:flex-none px-3.5 rounded-xl border border-wukirsari-border hover:bg-wukirsari-cream text-merapiText-secondary hover:text-rose-700 inline-flex items-center justify-center transition-all shadow-2xs whitespace-nowrap">
                                 Reset Filter
                             </a>
                             @endif
-                            <button type="submit" class="btn-sm px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center gap-1.5">
-                                <x-icon name="search" class="w-3.5 h-3.5" />
+                            <button type="submit" class="btn-sm flex-1 sm:flex-none px-4 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover text-white transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                                <x-icon name="search" class="w-3.5 h-3.5 shrink-0" />
                                 <span>Terapkan Filter</span>
                             </button>
                         </div>
@@ -365,17 +365,17 @@
         </main>
     </div>
 
-    <div id="modalCreateExpense" role="dialog" aria-modal="true" aria-label="Tambah Catatan Pengeluaran" onclick="if(event.target === this) closeCreateExpenseModal()" class="fixed inset-0 z-50 bg-slate-900/60 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-        <div id="modalCreateExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-xl w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[90dvh]">
+    <div id="modalCreateExpense" role="dialog" aria-modal="true" aria-label="Tambah Catatan Pengeluaran" onclick="if(event.target === this) closeCreateExpenseModal()" class="fixed inset-0 z-50 bg-slate-900/60 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div id="modalCreateExpenseCard" data-modal-card class="bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-w-xl w-full border border-wukirsari-border overflow-hidden transform transition-all duration-200 scale-95 opacity-0 flex flex-col">
             
-            <div class="p-5 sm:p-6 bg-wukirsari-cream/80 border-b border-wukirsari-border text-merapiText-primary flex items-center justify-between gap-4 shrink-0">
-                <div class="flex items-center gap-3">
+            <div class="px-4 py-3.5 sm:px-6 sm:py-4 bg-wukirsari-cream/80 border-b border-wukirsari-border text-merapiText-primary flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
                     <div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-800 shrink-0">
                         <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                     </div>
-                    <div>
-                        <h3 class="text-base sm:text-lg font-bold font-display leading-tight text-merapiText-primary">Catat Pengeluaran Baru</h3>
-                        <p class="text-xs text-merapiText-secondary mt-0.5">Input biaya operasional, BBM, armada jeep, pos, atau utilitas.</p>
+                    <div class="min-w-0">
+                        <h3 class="text-base sm:text-lg font-bold font-display leading-tight text-merapiText-primary truncate">Catat Pengeluaran Baru</h3>
+                        <p class="text-xs text-merapiText-secondary mt-0.5 truncate">Input biaya operasional, BBM, armada jeep, pos, atau utilitas.</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeCreateExpenseModal()" class="btn-icon rounded-xl hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-primary flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup modal">
@@ -384,8 +384,10 @@
             </div>
 
             <!-- Modal Form Body -->
-            <form action="{{ route('admin.expenses.store') }}" method="POST" enctype="multipart/form-data" class="overflow-y-auto flex-1 p-5 sm:p-6 space-y-4">
+            <form action="{{ route('admin.expenses.store') }}" method="POST" enctype="multipart/form-data" class="flex flex-col flex-1 min-h-0">
                 @csrf
+
+                <div data-modal-body class="overflow-y-auto flex-1 min-h-0 p-4 sm:p-6 space-y-4">
 
                 <!-- Nama Pengeluaran -->
                 <div>
@@ -447,13 +449,14 @@
                     <input type="file" id="create_receipt_file" name="receipt_file" accept="image/jpeg,image/png,image/jpg,image/webp,application/pdf" class="w-full text-xs text-merapiText-secondary file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 file:cursor-pointer cursor-pointer">
                     <p class="text-xs text-merapiText-secondary">Mendukung format JPG, PNG, WEBP, atau PDF (Ukuran maksimal 5 MB).</p>
                 </div>
+                </div>
 
                 <!-- Footer Buttons -->
-                <div class="pt-4 border-t border-wukirsari-border flex items-center justify-end gap-3">
-                    <button type="button" onclick="closeCreateExpenseModal()" class="px-5 py-2.5 rounded-xl border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary font-semibold text-xs transition cursor-pointer">
+                <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-wukirsari-border bg-wukirsari-cream/50 flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-2.5 shrink-0">
+                    <button type="button" onclick="closeCreateExpenseModal()" class="min-h-11 sm:min-h-[38px] px-5 py-2 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary font-semibold text-xs transition cursor-pointer">
                         Batal
                     </button>
-                    <button type="submit" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-md transition cursor-pointer">
+                    <button type="submit" class="min-h-11 sm:min-h-[38px] inline-flex items-center justify-center gap-2 px-6 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-md transition cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                         <span>Simpan Pengeluaran</span>
                     </button>
@@ -462,20 +465,20 @@
         </div>
     </div>
 
-    <div id="modalEditExpense" role="dialog" aria-modal="true" aria-label="Edit Catatan Pengeluaran" onclick="if(event.target === this) closeEditExpenseModal()" class="fixed inset-0 z-50 bg-slate-900/60 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-        <div id="modalEditExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-xl w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[90dvh]">
+    <div id="modalEditExpense" role="dialog" aria-modal="true" aria-label="Edit Catatan Pengeluaran" onclick="if(event.target === this) closeEditExpenseModal()" class="fixed inset-0 z-50 bg-slate-900/60 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div id="modalEditExpenseCard" data-modal-card class="bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-w-xl w-full border border-wukirsari-border overflow-hidden transform transition-all duration-200 scale-95 opacity-0 flex flex-col">
             
-            <div class="p-5 sm:p-6 bg-wukirsari-cream/80 border-b border-wukirsari-border text-merapiText-primary flex items-center justify-between gap-4 shrink-0">
-                <div class="flex items-center gap-3">
+            <div class="px-4 py-3.5 sm:px-6 sm:py-4 bg-wukirsari-cream/80 border-b border-wukirsari-border text-merapiText-primary flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
                     <div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-800 shrink-0">
                         <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                     </div>
-                    <div>
-                        <div class="flex items-center gap-2">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
                             <h3 class="text-base sm:text-lg font-bold font-display leading-tight text-merapiText-primary">Edit Data Pengeluaran</h3>
                             <span id="edit_badge_number" class="px-2 py-0.5 rounded-lg bg-wukirsari-sage text-merapiText-primary text-xs font-sans tabular-nums tracking-wide border border-wukirsari-border">EXP-...</span>
                         </div>
-                        <p class="text-xs text-merapiText-secondary mt-0.5">Perbarui rincian atau bukti kuitansi pengeluaran.</p>
+                        <p class="text-xs text-merapiText-secondary mt-0.5 truncate">Perbarui rincian atau bukti kuitansi pengeluaran.</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeEditExpenseModal()" class="btn-icon rounded-xl hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-primary flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup modal">
@@ -484,10 +487,12 @@
             </div>
 
             <!-- Modal Form Body -->
-            <form id="formEditExpense" action="" method="POST" enctype="multipart/form-data" class="overflow-y-auto flex-1 p-5 sm:p-6 space-y-4">
+            <form id="formEditExpense" action="" method="POST" enctype="multipart/form-data" class="flex flex-col flex-1 min-h-0">
                 @csrf
                 @method('PUT')
                 <input type="hidden" id="edit_expense_expected_updated_at" name="expected_updated_at" value="">
+
+                <div data-modal-body class="overflow-y-auto flex-1 min-h-0 p-4 sm:p-6 space-y-4">
 
                 <!-- Nama Pengeluaran -->
                 <div>
@@ -565,16 +570,17 @@
                     <div>
                         <label class="block text-xs font-semibold text-merapiText-secondary mb-1">Unggah File Pengganti (Opsional):</label>
                         <input type="file" id="edit_receipt_file" name="receipt_file" accept="image/jpeg,image/png,image/jpg,image/webp,application/pdf" class="w-full text-xs text-merapiText-secondary file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 file:cursor-pointer cursor-pointer">
-                        <p class="text-xs text-merapiText-secondary mt-1">Kosongkan jika tidak ingin mengubah file bukti pengeluaran.</p>
+                    <p class="text-xs text-merapiText-secondary mt-1">Kosongkan jika tidak ingin mengubah file bukti pengeluaran.</p>
                     </div>
+                </div>
                 </div>
 
                 <!-- Footer Buttons -->
-                <div class="pt-4 border-t border-wukirsari-border flex items-center justify-end gap-3">
-                    <button type="button" onclick="closeEditExpenseModal()" class="px-5 py-2.5 rounded-xl border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary font-semibold text-xs transition cursor-pointer">
+                <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-wukirsari-border bg-wukirsari-cream/50 flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-2.5 shrink-0">
+                    <button type="button" onclick="closeEditExpenseModal()" class="min-h-11 sm:min-h-[38px] px-5 py-2 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary font-semibold text-xs transition cursor-pointer">
                         Batal
                     </button>
-                    <button type="submit" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-md transition cursor-pointer">
+                    <button type="submit" class="min-h-11 sm:min-h-[38px] inline-flex items-center justify-center gap-2 px-6 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-md transition cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                         <span>Simpan Perubahan</span>
                     </button>
@@ -583,20 +589,20 @@
         </div>
     </div>
 
-    <div id="modalDetailExpense" role="dialog" aria-modal="true" aria-label="Rincian Pengeluaran" onclick="if(event.target === this) closeDetailExpenseModal()" class="fixed inset-0 z-50 bg-slate-900/60 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-        <div id="modalDetailExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-lg w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[90dvh]">
+    <div id="modalDetailExpense" role="dialog" aria-modal="true" aria-label="Rincian Pengeluaran" onclick="if(event.target === this) closeDetailExpenseModal()" class="fixed inset-0 z-50 bg-slate-900/60 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div id="modalDetailExpenseCard" data-modal-card class="bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-w-lg w-full border border-wukirsari-border overflow-hidden transform transition-all duration-200 scale-95 opacity-0 flex flex-col">
             
-            <div class="p-5 sm:p-6 bg-wukirsari-cream/80 border-b border-wukirsari-border text-merapiText-primary flex items-center justify-between gap-4 shrink-0">
-                <div class="flex items-center gap-3">
+            <div class="px-4 py-3.5 sm:px-6 sm:py-4 bg-wukirsari-cream/80 border-b border-wukirsari-border text-merapiText-primary flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
                     <div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-800 shrink-0">
                         <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     </div>
-                    <div>
-                        <div class="flex items-center gap-2">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
                             <h3 class="text-base sm:text-lg font-bold font-display leading-tight text-merapiText-primary">Detail Pengeluaran</h3>
                             <span id="detail_expense_number" class="px-2 py-0.5 rounded-lg bg-wukirsari-sage text-merapiText-primary text-xs font-sans tabular-nums tracking-wide border border-wukirsari-border">EXP-...</span>
                         </div>
-                        <p class="text-xs text-merapiText-secondary mt-0.5">Rincian audit dan lampiran nota pembayaran.</p>
+                        <p class="text-xs text-merapiText-secondary mt-0.5 truncate">Rincian audit dan lampiran nota pembayaran.</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeDetailExpenseModal()" class="btn-icon rounded-xl hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-primary flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup modal">
@@ -605,7 +611,7 @@
             </div>
 
             <!-- Detail Content -->
-            <div class="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
+            <div data-modal-body class="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1 min-h-0">
                 
                 <!-- Nominal Header Card -->
                 <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/90 text-center">
@@ -652,22 +658,22 @@
             </div>
 
             <!-- Modal Footer -->
-            <div class="p-4 bg-wukirsari-cream border-t border-wukirsari-border flex justify-end">
-                <button type="button" onclick="closeDetailExpenseModal()" class="btn-md px-5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition cursor-pointer">
+            <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 bg-wukirsari-cream border-t border-wukirsari-border flex justify-end shrink-0">
+                <button type="button" onclick="closeDetailExpenseModal()" class="min-h-11 sm:min-h-[38px] w-full sm:w-auto px-5 py-2 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary text-xs font-semibold transition cursor-pointer inline-flex items-center justify-center">
                     Tutup
                 </button>
             </div>
         </div>
     </div>
 
-    <div id="modalReceiptLightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Bukti Pengeluaran" onclick="if(event.target === this) closeLightbox()" class="fixed inset-0 z-50 bg-black/90 hidden flex items-center justify-center p-4">
-        <div class="relative max-w-4xl max-h-[90dvh] flex flex-col items-center">
-            <button type="button" onclick="closeLightbox()" class="absolute -top-12 right-0 min-h-[40px] inline-flex items-center gap-1.5 text-white hover:text-white px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold transition cursor-pointer">
+    <div id="modalReceiptLightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Bukti Pengeluaran" onclick="if(event.target === this) closeLightbox()" class="fixed inset-0 z-[60] bg-black/90 hidden flex items-center justify-center p-3 sm:p-4">
+        <div class="relative max-w-4xl w-full max-h-[90dvh] flex flex-col items-center">
+            <button type="button" onclick="closeLightbox()" class="self-end mb-2.5 min-h-11 inline-flex items-center gap-1.5 text-white px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold transition cursor-pointer" aria-label="Tutup pratinjau">
                 <x-icon name="x-mark" class="w-4 h-4" />
                 <span>Tutup</span>
             </button>
-            <img id="lightboxImage" alt="Bukti Pengeluaran" class="hidden max-w-full max-h-[82vh] rounded-2xl object-contain border border-white/20 shadow-2xl">
-            <span id="lightboxCaption" class="mt-3 text-xs text-slate-300 font-semibold tracking-wide"></span>
+            <img id="lightboxImage" alt="Bukti Pengeluaran" class="hidden max-w-full max-h-[78dvh] rounded-2xl object-contain border border-white/20 shadow-2xl">
+            <span id="lightboxCaption" class="mt-3 text-xs text-slate-300 font-semibold tracking-wide text-center"></span>
         </div>
     </div>
 
@@ -716,7 +722,6 @@
             if (!modal || !card) return;
 
             modal.classList.remove('hidden');
-            document.body.classList.add('overflow-hidden');
 
             requestAnimationFrame(() => {
                 card.classList.remove('scale-95', 'opacity-0');
@@ -734,7 +739,6 @@
 
             setTimeout(() => {
                 modal.classList.add('hidden');
-                document.body.classList.remove('overflow-hidden');
             }, 150);
         }
 
@@ -790,7 +794,6 @@
             }
 
             modal.classList.remove('hidden');
-            document.body.classList.add('overflow-hidden');
 
             requestAnimationFrame(() => {
                 card.classList.remove('scale-95', 'opacity-0');
@@ -808,7 +811,6 @@
 
             setTimeout(() => {
                 modal.classList.add('hidden');
-                document.body.classList.remove('overflow-hidden');
             }, 150);
         }
 
@@ -965,7 +967,6 @@
 
             setTimeout(() => {
                 modal.classList.add('hidden');
-                document.body.classList.remove('overflow-hidden');
             }, 150);
         }
 

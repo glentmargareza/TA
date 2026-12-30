@@ -11,6 +11,7 @@
     'liveSearch' => true,
     'tableTarget' => null,
     'paginationTarget' => null,
+    'mobileOpen' => false,
 ])
 
 {{-- Alias universal untuk <x-admin.filter-card /> --}}
@@ -27,6 +28,7 @@
     :liveSearch="$liveSearch"
     :tableTarget="$tableTarget"
     :paginationTarget="$paginationTarget"
+    :mobileOpen="$mobileOpen"
     {{ $attributes }}>
     @if(isset($header))
         <x-slot:header>

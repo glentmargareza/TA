@@ -342,6 +342,7 @@
                                     'jeep_name' => $rb->assignments->first()?->jeep?->model_name ?? 'Belum Ditugaskan',
                                     'driver_name' => $rb->assignments->first()?->driver?->full_name ?? 'Dialokasikan Otomatis',
                                     'customer_notes' => $rb->customer_notes ?? '',
+                                    'admin_history' => $bookingAdminHistories[$rb->id] ?? [],
                                 ];
                                 $statusMap = [
                                     'FULL_PAID' => ['Dikonfirmasi', 'bg-emerald-100 text-emerald-800'],
@@ -421,6 +422,7 @@
                                             'jeep_name' => $rb->assignments->first()?->jeep?->model_name ?? 'Belum Ditugaskan',
                                             'driver_name' => $rb->assignments->first()?->driver?->full_name ?? 'Dialokasikan Otomatis',
                                             'customer_notes' => $rb->customer_notes ?? '',
+                                            'admin_history' => $bookingAdminHistories[$rb->id] ?? [],
                                         ];
                                     @endphp
                                     <tr class="hover:bg-wukirsari-cream/70 transition-colors">
@@ -549,10 +551,10 @@
 
             </div>
 
-            <div id="modalBookingDetail" role="dialog" aria-modal="true" aria-labelledby="detail_booking_code" onclick="if(event.target === this) closeBookingDetailModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 sm:p-6 hidden transition-opacity duration-200">
-                <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90dvh] flex flex-col shadow-2xl border border-wukirsari-border overflow-hidden text-merapiText-primary">
+            <div id="modalBookingDetail" role="dialog" aria-modal="true" aria-labelledby="detail_booking_code" onclick="if(event.target === this) closeBookingDetailModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-6 hidden transition-opacity duration-200">
+                <div data-modal-card class="bg-white rounded-t-3xl sm:rounded-3xl max-w-xl w-full flex flex-col shadow-2xl border border-wukirsari-border overflow-hidden text-merapiText-primary">
                     
-                    <div class="px-6 py-4 border-b border-wukirsari-border flex items-center justify-between bg-wukirsari-cream/80 shrink-0">
+                    <div class="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-wukirsari-border flex items-center justify-between gap-3 bg-wukirsari-cream/80 shrink-0">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="text-xs text-merapiText-muted font-medium">Reservasi</span>
@@ -570,7 +572,7 @@
                     </div>
 
                     <!-- Modal Body (Bersih, Berjarak Nyaman, Mudah Dipindai) -->
-                    <div class="p-6 space-y-5 overflow-y-auto">
+                    <div data-modal-body class="p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto flex-1 min-h-0">
 
                         <!-- 1. Kontak & Pemesan -->
                         <div>
@@ -630,39 +632,7 @@
                             </div>
                         </div>
 
-                        <!-- 3. Titik Kumpul / Kedatangan -->
-                        <div>
-                            <h4 class="text-xs font-bold text-merapiText-muted uppercase tracking-wider mb-2">Lokasi Kedatangan</h4>
-                            <span id="detail_arrival_type" class="hidden"></span>
-
-                            <!-- Kondisi A: Antar-Jemput -->
-                            <div id="detail_pickup_container" class="hidden p-3.5 bg-amber-50/70 rounded-xl border border-amber-200/80 text-xs space-y-1">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-bold text-amber-950">Layanan Antar-Jemput (Pickup Hotel / Alamat)</span>
-                                    <a id="detail_pickup_maps_btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden font-semibold text-emerald-700 hover:text-emerald-900 text-xs hover:underline">
-                                        <span class="inline-flex items-center gap-1">Buka Google Maps <x-icon name="arrow-right" class="w-3 h-3 shrink-0" /></span>
-                                    </a>
-                                </div>
-                                <p class="text-merapiText-primary">
-                                    <strong id="detail_pickup_zone" class="text-merapiText-primary font-semibold"></strong> &bull; <span id="detail_pickup_address"></span>
-                                </p>
-                            </div>
-
-                            <!-- Kondisi B: Datang Sendiri ke Basecamp -->
-                            <div id="detail_basecamp_container" class="hidden p-3.5 bg-wukirsari-cream rounded-xl border border-wukirsari-border text-xs space-y-1">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-bold text-merapiText-primary">Datang Sendiri ke Basecamp Paguyuban</span>
-                                    <a href="https://maps.google.com/?q=Basecamp+Jeep+Wukirsari+Adventure+Cangkringan+Sleman" target="_blank" rel="noopener noreferrer" class="font-semibold text-emerald-700 hover:text-emerald-900 text-xs hover:underline">
-                                        <span class="inline-flex items-center gap-1">Buka Rute Basecamp <x-icon name="arrow-right" class="w-3 h-3 shrink-0" /></span>
-                                    </a>
-                                </div>
-                                <p class="text-merapiText-secondary">
-                                    Basecamp Jeep Wukirsari: Dusun Pusung, Wukirsari, Cangkringan, Sleman. Wisatawan berkumpul langsung di meeting point.
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- 4. Rincian Tagihan & Kasir Loket -->
+                        <!-- 3. Rincian Tagihan & Kasir Loket -->
                         <div>
                             <div class="flex items-center justify-between mb-2">
                                 <h4 class="text-xs font-bold text-merapiText-muted uppercase tracking-wider">Pembayaran & Status Kasir</h4>
@@ -700,15 +670,21 @@
                             </div>
                         </div>
 
+                        <!-- 4. Riwayat Penanganan Admin -->
+                        <div id="detail_admin_history_section" class="hidden">
+                            <h4 class="text-xs font-bold text-merapiText-muted uppercase tracking-wider mb-2">Riwayat Penanganan Admin</h4>
+                            <div id="detail_admin_history_list" class="border border-wukirsari-border rounded-xl overflow-hidden divide-y divide-wukirsari-border text-xs bg-white"></div>
+                        </div>
+
                     </div>
 
                     <!-- Footer: Bersih & Fungsional -->
-                    <div class="px-6 py-3.5 border-t border-wukirsari-border bg-wukirsari-cream/50 flex items-center justify-between shrink-0">
-                        <a id="btnWhatsappCustomer" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-700 text-white font-medium text-xs transition">
-                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                    <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-wukirsari-border bg-wukirsari-cream/50 flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-between gap-2.5 shrink-0">
+                        <a id="btnWhatsappCustomer" href="#" target="_blank" rel="noopener noreferrer" class="min-h-11 sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs transition">
+                            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
                             <span>Hubungi via WhatsApp</span>
                         </a>
-                        <button type="button" onclick="closeBookingDetailModal()" class="px-4 py-2 rounded-lg border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary font-medium text-xs transition cursor-pointer">
+                        <button type="button" onclick="closeBookingDetailModal()" class="min-h-11 sm:min-h-[38px] px-4 py-2 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary font-semibold text-xs transition cursor-pointer inline-flex items-center justify-center">
                             Tutup
                         </button>
                     </div>
@@ -785,35 +761,6 @@
                     document.getElementById('detail_jeep_name').textContent = data.jeep_name || 'Belum Ditugaskan';
                     document.getElementById('detail_driver_name').textContent = data.driver_name || 'Dialokasikan Otomatis';
 
-                    // Logistik Kedatangan (Basecamp vs Pickup)
-                    const isPickup = Boolean(data.is_pickup);
-                    const pickupContainer = document.getElementById('detail_pickup_container');
-                    const basecampContainer = document.getElementById('detail_basecamp_container');
-                    const mapsBtn = document.getElementById('detail_pickup_maps_btn');
-
-                    if (isPickup) {
-                        if (pickupContainer) pickupContainer.classList.remove('hidden');
-                        if (basecampContainer) basecampContainer.classList.add('hidden');
-
-                        const zoneEl = document.getElementById('detail_pickup_zone');
-                        if (zoneEl) zoneEl.textContent = data.pickup_zone || 'Layanan Antar-Jemput';
-
-                        const addrEl = document.getElementById('detail_pickup_address');
-                        if (addrEl) addrEl.textContent = (data.pickup_address && data.pickup_address !== '-') ? data.pickup_address : 'Alamat hotel / villa belum diisi';
-
-                        if (mapsBtn) {
-                            if (data.maps_link) {
-                                mapsBtn.href = data.maps_link;
-                                mapsBtn.classList.remove('hidden');
-                            } else {
-                                mapsBtn.classList.add('hidden');
-                            }
-                        }
-                    } else {
-                        if (pickupContainer) pickupContainer.classList.add('hidden');
-                        if (basecampContainer) basecampContainer.classList.remove('hidden');
-                    }
-
                     // Rincian Pembayaran & Status Kasir
                     const modeBadge = document.getElementById('detail_payment_mode_badge');
                     if (modeBadge) {
@@ -884,6 +831,43 @@
                             badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">Dibatalkan</span>';
                         } else {
                             badgeContainer.innerHTML = '<span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-wukirsari-sage text-merapiText-primary border border-wukirsari-border">Menunggu</span>';
+                        }
+                    }
+
+                    // Riwayat Penanganan Admin
+                    const historySection = document.getElementById('detail_admin_history_section');
+                    const historyList = document.getElementById('detail_admin_history_list');
+                    if (historySection && historyList) {
+                        historyList.textContent = '';
+                        const items = Array.isArray(data.admin_history) ? data.admin_history : [];
+                        if (items.length > 0) {
+                            items.forEach((item) => {
+                                const row = document.createElement('div');
+                                row.className = 'flex items-center justify-between gap-3 p-3 bg-white';
+
+                                const left = document.createElement('div');
+                                left.className = 'min-w-0';
+
+                                const actionEl = document.createElement('span');
+                                actionEl.className = 'font-semibold text-merapiText-primary block';
+                                actionEl.textContent = item.action || 'Tindakan Admin';
+
+                                const adminEl = document.createElement('span');
+                                adminEl.className = 'text-merapiText-secondary block mt-0.5';
+                                adminEl.textContent = 'Oleh: ' + (item.admin || 'Admin Loket');
+
+                                left.append(actionEl, adminEl);
+
+                                const timeEl = document.createElement('span');
+                                timeEl.className = 'text-merapiText-muted text-right shrink-0 tabular-nums';
+                                timeEl.textContent = item.time || '-';
+
+                                row.append(left, timeEl);
+                                historyList.appendChild(row);
+                            });
+                            historySection.classList.remove('hidden');
+                        } else {
+                            historySection.classList.add('hidden');
                         }
                     }
 

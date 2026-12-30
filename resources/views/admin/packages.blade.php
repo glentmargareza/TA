@@ -244,16 +244,16 @@
     </div>
 
     <!-- MODAL: Tambah Paket Baru -->
-    <div id="modalCreatePackage" role="dialog" aria-modal="true" aria-labelledby="modalCreatePkgTitle" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
-        <div id="modalCreatePackageCard" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90dvh] overflow-y-auto shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0">
-            <div class="p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white z-10">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shadow-xs">
+    <div id="modalCreatePackage" role="dialog" aria-modal="true" aria-labelledby="modalCreatePkgTitle" class="fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden transition-opacity duration-200 select-none">
+        <div id="modalCreatePackageCard" data-modal-card class="bg-white rounded-t-3xl sm:rounded-3xl max-w-2xl w-full shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0 flex flex-col overflow-hidden">
+            <div class="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-wukirsari-border flex items-center justify-between gap-3 bg-white shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shadow-xs shrink-0">
                         <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                     </div>
-                    <div>
-                        <h2 id="modalCreatePkgTitle" class="font-extrabold text-merapiText-primary text-base font-display">Tambah Paket Wisata Baru</h2>
-                        <p class="text-xs text-merapiText-secondary">Lengkapi informasi tarif, durasi, dan rute destinasi Jeep</p>
+                    <div class="min-w-0">
+                        <h2 id="modalCreatePkgTitle" class="font-extrabold text-merapiText-primary text-base font-display truncate">Tambah Paket Wisata Baru</h2>
+                        <p class="text-xs text-merapiText-secondary truncate">Lengkapi informasi tarif, durasi, dan rute destinasi Jeep</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeCreatePackageModal()" class="btn-icon rounded-full hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
@@ -261,8 +261,9 @@
                 </button>
             </div>
 
-            <form action="{{ route('admin.packages.store') }}" method="POST" enctype="multipart/form-data" class="p-6 space-y-4">
+            <form action="{{ route('admin.packages.store') }}" method="POST" enctype="multipart/form-data" class="flex flex-col flex-1 min-h-0">
                 @csrf
+                <div data-modal-body class="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1 min-h-0">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label for="create_pkg_name" class="block text-xs font-bold text-merapiText-primary mb-1.5">Nama Paket <span class="text-rose-700">*</span></label>
@@ -331,12 +332,13 @@
                     <label for="create_pkg_description" class="block text-xs font-bold text-merapiText-primary mb-1.5">Deskripsi Lengkap Paket <span class="text-rose-700">*</span></label>
                     <textarea id="create_pkg_description" name="description" rows="3" required placeholder="Jelaskan daya tarik, keunggulan paket, dan pengalaman yang didapatkan wisatawan..." class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
+                </div>
 
-                <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-wukirsari-border">
-                    <button type="button" onclick="closeCreatePackageModal()" class="px-4 py-2.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary text-xs font-bold transition-colors cursor-pointer">
+                <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-2.5 border-t border-wukirsari-border bg-wukirsari-cream/50 shrink-0">
+                    <button type="button" onclick="closeCreatePackageModal()" class="min-h-11 sm:min-h-[38px] px-4 py-2 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary text-xs font-bold transition-colors cursor-pointer">
                         Batal
                     </button>
-                    <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-xs hover:shadow cursor-pointer">
+                    <button type="submit" class="min-h-11 sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-xs hover:shadow cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                         <span>Simpan Paket Wisata</span>
                     </button>
@@ -346,16 +348,16 @@
     </div>
 
     <!-- MODAL: Edit Paket Wisata -->
-    <div id="modalEditPackage" role="dialog" aria-modal="true" aria-labelledby="modalEditPkgTitle" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
-        <div id="modalEditPackageCard" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90dvh] overflow-y-auto shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0">
-            <div class="p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white z-10">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shadow-xs">
+    <div id="modalEditPackage" role="dialog" aria-modal="true" aria-labelledby="modalEditPkgTitle" class="fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden transition-opacity duration-200 select-none">
+        <div id="modalEditPackageCard" data-modal-card class="bg-white rounded-t-3xl sm:rounded-3xl max-w-2xl w-full shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0 flex flex-col overflow-hidden">
+            <div class="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-wukirsari-border flex items-center justify-between gap-3 bg-white shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shadow-xs shrink-0">
                         <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                     </div>
-                    <div>
-                        <h2 class="font-extrabold text-merapiText-primary text-base font-display">Edit Informasi Paket</h2>
-                        <p class="text-xs text-merapiText-secondary">Perbarui rincian tarif, durasi, atau daftar destinasi paket</p>
+                    <div class="min-w-0">
+                        <h2 id="modalEditPkgTitle" class="font-extrabold text-merapiText-primary text-base font-display truncate">Edit Informasi Paket</h2>
+                        <p class="text-xs text-merapiText-secondary truncate">Perbarui rincian tarif, durasi, atau daftar destinasi paket</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeEditPackageModal()" class="btn-icon rounded-full hover:bg-wukirsari-sage text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
@@ -363,10 +365,11 @@
                 </button>
             </div>
 
-            <form id="editPackageForm" action="" method="POST" enctype="multipart/form-data" class="p-6 space-y-4">
+            <form id="editPackageForm" action="" method="POST" enctype="multipart/form-data" class="flex flex-col flex-1 min-h-0">
                 @csrf
                 @method('PUT')
                 <input type="hidden" id="edit_package_expected_updated_at" name="expected_updated_at" value="">
+                <div data-modal-body class="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1 min-h-0">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Nama Paket <span class="text-rose-700">*</span></label>
@@ -447,12 +450,13 @@
                     <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Deskripsi Lengkap Paket <span class="text-rose-700">*</span></label>
                     <textarea id="edit_description" name="description" rows="3" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
+                </div>
 
-                <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-wukirsari-border">
-                    <button type="button" onclick="closeEditPackageModal()" class="px-4 py-2.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary text-xs font-bold transition-colors cursor-pointer">
+                <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-2.5 border-t border-wukirsari-border bg-wukirsari-cream/50 shrink-0">
+                    <button type="button" onclick="closeEditPackageModal()" class="min-h-11 sm:min-h-[38px] px-4 py-2 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary text-xs font-bold transition-colors cursor-pointer">
                         Batal
                     </button>
-                    <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-xs hover:shadow cursor-pointer">
+                    <button type="submit" class="min-h-11 sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-xs hover:shadow cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                         <span>Simpan Perubahan</span>
                     </button>

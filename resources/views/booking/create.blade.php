@@ -379,9 +379,9 @@
     </a>
 </div>
 
-<div id="pkgConfirm" class="fixed inset-0 z-[60] hidden items-end sm:items-center justify-center p-4">
+<div id="pkgConfirm" role="dialog" aria-modal="true" aria-labelledby="pkgConfirmTitle" class="fixed inset-0 z-[60] hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div id="pkgConfirmBackdrop" class="absolute inset-0 bg-black/50"></div>
-    <div class="relative bg-white rounded-3xl shadow-2xl border border-wukirsari-border w-full max-w-sm p-5 sm:p-6 space-y-4 mb-20 sm:mb-0" role="dialog" aria-modal="true" aria-labelledby="pkgConfirmTitle">
+    <div data-modal-card data-modal-footer class="relative bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-wukirsari-border w-full max-w-sm p-4 sm:p-6 space-y-4">
         <div class="space-y-1">
             <h3 id="pkgConfirmTitle" class="text-base sm:text-lg font-bold text-merapiText-primary font-display">Yakin ingin pindah paket?</h3>
             <p class="text-xs text-merapiText-secondary">Pastikan paket yang dipilih sudah sesuai.</p>
@@ -405,10 +405,10 @@
         <p id="pkgConfirmWarn" class="hidden text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2"></p>
 
         <div class="grid grid-cols-2 gap-2.5 pt-1">
-            <button type="button" id="pkgConfirmNo" class="py-3 rounded-full border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary text-sm font-bold transition-all cursor-pointer">
+            <button type="button" id="pkgConfirmNo" data-modal-close class="min-h-11 py-3 rounded-full border border-wukirsari-border bg-white hover:bg-wukirsari-cream text-merapiText-primary text-sm font-bold transition-all cursor-pointer">
                 Batal
             </button>
-            <button type="button" id="pkgConfirmYes" class="py-3 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-sm font-bold shadow-md transition-all cursor-pointer active:scale-[0.98]">
+            <button type="button" id="pkgConfirmYes" class="min-h-11 py-3 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-sm font-bold shadow-md transition-all cursor-pointer active:scale-[0.98]">
                 Ya, Pindah
             </button>
         </div>

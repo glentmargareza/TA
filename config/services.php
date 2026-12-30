@@ -41,6 +41,8 @@ return [
         'is_production' => env('MIDTRANS_IS_PRODUCTION', false),
         'is_sanitized' => true,
         'is_3ds' => true,
+        // Email akun demo sementara untuk review Midtrans (skip OTP di perangkat baru, kosongkan setelah disetujui)
+        'demo_email' => env('MIDTRANS_DEMO_EMAIL'),
     ],
 
     'bpd_diy' => [

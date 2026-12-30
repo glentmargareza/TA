@@ -367,10 +367,11 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($sampleReviews as $rev) {
-            Review::updateOrCreate(
-                ['user_id' => $rev['user_id'], 'comment' => $rev['comment']],
-                $rev
-            );
+            $review = Review::firstOrNew([
+                'user_id' => $rev['user_id'],
+                'comment' => $rev['comment'],
+            ]);
+            $review->forceFill($rev)->save();
         }
     }
 }

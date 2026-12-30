@@ -176,19 +176,19 @@
     @php
         $nextJeepNo = $totalJeepsCount + 1;
     @endphp
-    <div id="modalAddJeep" role="dialog" aria-modal="true" aria-label="Tambah Unit Armada Jeep" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
-        <div id="modalAddJeepCard" class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0">
-            <form action="{{ route('admin.jeeps.store') }}" method="POST">
+    <div id="modalAddJeep" role="dialog" aria-modal="true" aria-label="Tambah Unit Armada Jeep" class="fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden transition-opacity duration-200 select-none">
+        <div id="modalAddJeepCard" data-modal-card class="bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0 flex flex-col">
+            <form action="{{ route('admin.jeeps.store') }}" method="POST" class="flex flex-col flex-1 min-h-0">
                 @csrf
                 <!-- Modal Header -->
-                <div class="p-5 sm:p-6 border-b border-wukirsari-border flex items-center justify-between bg-wukirsari-cream/80">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shadow-xs">
+                <div class="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-wukirsari-border flex items-center justify-between gap-3 bg-wukirsari-cream/80 shrink-0">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shadow-xs shrink-0">
                             <x-icon name="car" class="w-5 h-5 text-emerald-700" />
                         </div>
-                        <div>
-                            <h2 class="font-extrabold text-merapiText-primary text-base font-display">Tambah Kendaraan Baru</h2>
-                            <p class="text-xs text-merapiText-secondary">Nomor plat / unit diurutkan otomatis dari 1</p>
+                        <div class="min-w-0">
+                            <h2 class="font-extrabold text-merapiText-primary text-base font-display truncate">Tambah Kendaraan Baru</h2>
+                            <p class="text-xs text-merapiText-secondary truncate">Nomor plat / unit diurutkan otomatis dari 1</p>
                         </div>
                     </div>
                     <button type="button" onclick="closeAddJeepModal()" class="btn-icon rounded-full hover:bg-slate-200 text-merapiText-muted hover:text-merapiText-primary inline-flex items-center justify-center cursor-pointer transition-colors shrink-0" aria-label="Tutup Modal">
@@ -197,7 +197,7 @@
                 </div>
 
                 <!-- Modal Body Form -->
-                <div class="p-6 space-y-4 text-xs">
+                <div data-modal-body class="p-4 sm:p-6 space-y-4 text-xs overflow-y-auto flex-1 min-h-0">
                     <!-- 1. Nomor Armada / Plat -->
                     <div>
                         <label for="jeep_plate_number" class="block font-bold text-merapiText-primary mb-1.5 text-xs">
@@ -246,11 +246,11 @@
                 </div>
 
                 <!-- Modal Footer -->
-                <div class="p-5 sm:p-6 border-t border-wukirsari-border bg-wukirsari-cream flex items-center justify-end gap-2.5">
-                    <button type="button" onclick="closeAddJeepModal()" class="px-4 py-2.5 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary font-bold text-xs transition-colors cursor-pointer">
+                <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-wukirsari-border bg-wukirsari-cream flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-2.5 shrink-0">
+                    <button type="button" onclick="closeAddJeepModal()" class="min-h-11 sm:min-h-[38px] px-4 py-2 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary font-bold text-xs transition-colors cursor-pointer">
                         Batal
                     </button>
-                    <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs hover:shadow transition-all cursor-pointer">
+                    <button type="submit" class="min-h-11 sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs hover:shadow transition-all cursor-pointer">
                         <x-icon name="check" class="w-4 h-4" />
                         <span>Simpan Kendaraan</span>
                     </button>

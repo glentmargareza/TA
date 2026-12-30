@@ -5,18 +5,6 @@
 
     <main class="p-3.5 sm:p-6 md:p-8 space-y-4 sm:space-y-6 flex-1 w-full min-w-0">
 
-        @if(session('success'))
-            <x-alert type="success" :message="session('success')" />
-        @endif
-
-        @if(session('error'))
-            <x-alert type="danger" :message="session('error')" />
-        @endif
-
-        @if($errors->any())
-            <x-alert type="danger" :message="$errors->first()" />
-        @endif
-
         @php
             $backupCount = $backupCount ?? ($backups instanceof \Illuminate\Pagination\AbstractPaginator ? $backups->total() : count($backups));
             $latestBackup = $latestBackup ?? ($backups instanceof \Illuminate\Pagination\AbstractPaginator ? $backups->first() : ($backups[0] ?? null));
@@ -25,8 +13,11 @@
             $isSupported = !empty($dbSummary['is_supported']);
             $hasMysqldump = !empty($dbSummary['mysqldump_path']);
             $hasMysql = !empty($dbSummary['mysql_path']);
-            $canCreateBackup = $isSupported && $hasMysqldump;
-            $needsServerAttention = !$canCreateBackup || !$hasMysql;
+            $canBackupPdo = !empty($dbSummary['can_backup_via_pdo']);
+            $canRestorePdo = !empty($dbSummary['can_restore_via_pdo']);
+            $canCreateBackup = $isSupported && ($hasMysqldump || $canBackupPdo);
+            $canRestoreBackup = $isSupported && ($hasMysql || $canRestorePdo);
+            $needsServerAttention = !$canCreateBackup || !$canRestoreBackup;
 
             $latestTs = $latestBackup['timestamp'] ?? null;
             $latestCarbon = $latestTs ? \Carbon\Carbon::createFromTimestamp((int) $latestTs, 'Asia/Jakarta')->locale('id') : null;
@@ -34,18 +25,19 @@
             $isBackupStale = $latestTs ? (time() - (int) $latestTs) > (7 * 86400) : false;
 
             $readinessValue = match (true) {
-                $canCreateBackup && $hasMysql => 'Siap',
+                $canCreateBackup && $canRestoreBackup => 'Siap',
                 $canCreateBackup => 'Terbatas',
                 default => 'Perlu Cek',
             };
             $readinessSubtext = match (true) {
                 !$isSupported => 'Driver database belum didukung',
-                !$hasMysqldump => 'mysqldump tidak ditemukan',
-                !$hasMysql => 'Buat aktif, restore nonaktif',
+                !$canCreateBackup => 'mysqldump & PDO MySQL tidak tersedia',
+                !$canRestoreBackup => 'Buat aktif, restore nonaktif',
+                $canBackupPdo || $canRestorePdo => 'Siap (Mode PDO Fallback)',
                 default => 'Buat & restore tersedia',
             };
             $readinessVariant = match (true) {
-                $canCreateBackup && $hasMysql => 'emerald',
+                $canCreateBackup && $canRestoreBackup => 'emerald',
                 $canCreateBackup => 'amber',
                 default => 'rose',
             };
@@ -127,13 +119,13 @@
                     <div class="px-4 sm:px-6 py-3 border-b border-wukirsari-border bg-amber-50/70 text-xs text-amber-900 font-medium">
                         Tombol Buat Backup dinonaktifkan karena koneksi database saat ini ({{ strtoupper($dbSummary['driver']) }}) belum didukung.
                     </div>
-                @elseif(!$hasMysqldump)
+                @elseif(!$canCreateBackup)
                     <div class="px-4 sm:px-6 py-3 border-b border-wukirsari-border bg-amber-50/70 text-xs text-amber-900 font-medium">
-                        Tombol Buat Backup dinonaktifkan karena perintah mysqldump belum terdeteksi di server.
+                        Tombol Buat Backup dinonaktifkan karena perintah mysqldump maupun ekstensi PDO MySQL belum terdeteksi di server.
                     </div>
-                @elseif(!$hasMysql)
+                @elseif(!$canRestoreBackup)
                     <div class="px-4 sm:px-6 py-3 border-b border-wukirsari-border bg-amber-50/70 text-xs text-amber-900 font-medium">
-                        Tombol Restore dinonaktifkan karena perintah mysql belum terdeteksi di server. Unduh dan hapus backup tetap bisa dilakukan.
+                        Tombol Restore dinonaktifkan karena perintah mysql maupun ekstensi PDO MySQL belum terdeteksi di server. Unduh dan hapus backup tetap bisa dilakukan.
                     </div>
                 @endif
 
@@ -161,11 +153,15 @@
                         </div>
                         <div>
                             <dt class="text-merapiText-muted font-medium">Status mysqldump</dt>
-                            <dd class="font-bold mt-0.5 {{ $hasMysqldump ? 'text-emerald-700' : 'text-rose-700' }}">{{ $hasMysqldump ? 'Terdeteksi' : 'Tidak Ditemukan' }}</dd>
+                            <dd class="font-bold mt-0.5 {{ ($hasMysqldump || $canBackupPdo) ? 'text-emerald-700' : 'text-rose-700' }}">
+                                {{ $hasMysqldump ? 'Terdeteksi (CLI)' : ($canBackupPdo ? 'Mode PDO Fallback' : 'Tidak Ditemukan') }}
+                            </dd>
                         </div>
                         <div>
                             <dt class="text-merapiText-muted font-medium">Status mysql (restore)</dt>
-                            <dd class="font-bold mt-0.5 {{ $hasMysql ? 'text-emerald-700' : 'text-rose-700' }}">{{ $hasMysql ? 'Terdeteksi' : 'Tidak Ditemukan' }}</dd>
+                            <dd class="font-bold mt-0.5 {{ ($hasMysql || $canRestorePdo) ? 'text-emerald-700' : 'text-rose-700' }}">
+                                {{ $hasMysql ? 'Terdeteksi (CLI)' : ($canRestorePdo ? 'Mode PDO Fallback' : 'Tidak Ditemukan') }}
+                            </dd>
                         </div>
                         <div>
                             <dt class="text-merapiText-muted font-medium">Lokasi Penyimpanan Privat</dt>
@@ -210,8 +206,8 @@
                                     data-filename="{{ $backup['filename'] }}"
                                     data-action="{{ route('admin.security.backup.restore', $backup['filename']) }}"
                                     onclick="openBackupModal('modalRestoreBackup', this, 'restoreConfirmInput')"
-                                    @if(!$hasMysql) disabled @endif
-                                    title="{{ !$hasMysql ? 'Restore tidak tersedia: mysql tidak ditemukan' : 'Restore database' }}"
+                                    @if(!$canRestoreBackup) disabled @endif
+                                    title="{{ !$canRestoreBackup ? 'Restore tidak tersedia: mysql & PDO MySQL tidak ditemukan' : 'Restore database' }}"
                                     class="btn-sm flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 px-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 hover:bg-amber-100 hover:border-amber-400 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer">
                                 <x-icon name="restore" class="w-4 h-4 shrink-0" />
                                 <span>Restore</span>
@@ -270,9 +266,9 @@
                                 data-filename="{{ $backup['filename'] }}"
                                 data-action="{{ route('admin.security.backup.restore', $backup['filename']) }}"
                                 onclick="openBackupModal('modalRestoreBackup', this, 'restoreConfirmInput')"
-                                :disabled="!$hasMysql"
+                                :disabled="!$canRestoreBackup"
                                 class="disabled:opacity-40 disabled:cursor-not-allowed"
-                                :title="!$hasMysql ? 'Restore tidak tersedia: mysql tidak ditemukan' : 'Restore database'" />
+                                :title="!$canRestoreBackup ? 'Restore tidak tersedia: mysql & PDO MySQL tidak ditemukan' : 'Restore database'" />
                             <x-action-button type="delete"
                                 data-filename="{{ $backup['filename'] }}"
                                 data-action="{{ route('admin.security.backup.delete', $backup['filename']) }}"
@@ -300,53 +296,56 @@
     </main>
 
     <!-- MODAL KONFIRMASI RESTORE DATABASE -->
-    <div id="modalRestoreBackup" data-backup-modal role="dialog" aria-modal="true" aria-labelledby="restoreModalTitle" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
-        <div class="relative bg-white rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-6 shadow-2xl border border-wukirsari-border space-y-4">
-            <button type="button" data-modal-close onclick="closeBackupModal('modalRestoreBackup')" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup modal restore">
-                <x-icon name="x-mark" class="w-4 h-4" />
-            </button>
-
-            <div class="flex items-start gap-2.5 pr-8">
-                <x-icon name="restore" class="w-5 h-5 text-rose-700 shrink-0 mt-0.5" />
-                <div class="min-w-0">
-                    <h2 id="restoreModalTitle" class="text-base sm:text-lg font-bold text-merapiText-primary font-display">Restore Database</h2>
-                    <p id="restoreModalFilename" class="text-xs font-display font-bold text-merapiText-secondary break-words [overflow-wrap:anywhere]">-</p>
+    <div id="modalRestoreBackup" data-backup-modal role="dialog" aria-modal="true" aria-labelledby="restoreModalTitle" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden transition-opacity duration-200">
+        <div data-modal-card class="relative bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full shadow-2xl border border-wukirsari-border flex flex-col overflow-hidden">
+            <div class="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-wukirsari-border flex items-start justify-between gap-3 bg-wukirsari-cream/80 shrink-0">
+                <div class="flex items-start gap-2.5 min-w-0">
+                    <x-icon name="restore" class="w-5 h-5 text-rose-700 shrink-0 mt-0.5" />
+                    <div class="min-w-0">
+                        <h2 id="restoreModalTitle" class="text-base sm:text-lg font-bold text-merapiText-primary font-display">Restore Database</h2>
+                        <p id="restoreModalFilename" class="text-xs font-display font-bold text-merapiText-secondary break-words [overflow-wrap:anywhere]">-</p>
+                    </div>
                 </div>
+                <button type="button" data-modal-close onclick="closeBackupModal('modalRestoreBackup')" class="btn-icon rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer shrink-0" title="Tutup" aria-label="Tutup modal restore">
+                    <x-icon name="x-mark" class="w-4 h-4" />
+                </button>
             </div>
 
-            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-semibold leading-relaxed">
-                Semua data saat ini akan diganti dengan isi backup ini dan tidak dapat dibatalkan.
-            </div>
-
-            <p class="text-xs text-merapiText-secondary leading-relaxed">
-                Sebelum memulihkan, sistem akan membuat backup pengaman otomatis (<span class="font-display font-semibold">pre-restore_{...}.sql</span>) di folder privat. Setelah restore selesai, Anda akan keluar otomatis dan perlu masuk kembali.
-            </p>
-
-            <form id="restoreBackupForm" action="" method="POST" class="space-y-4">
+            <form id="restoreBackupForm" action="" method="POST" class="flex flex-col flex-1 min-h-0">
                 @csrf
-                <div>
-                    <label for="restoreConfirmInput" class="block text-xs font-bold text-merapiText-primary mb-1.5">
-                        Ketik kata <span class="text-rose-700 font-bold">RESTORE</span> untuk mengaktifkan tombol
-                    </label>
-                    <input id="restoreConfirmInput" name="confirmation" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ketik RESTORE"
-                           class="w-full min-h-11 px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-rose-500">
-                </div>
+                <div data-modal-body class="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1 min-h-0">
+                    <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-semibold leading-relaxed">
+                        Semua data saat ini akan diganti dengan isi backup ini dan tidak dapat dibatalkan.
+                    </div>
 
-                <div>
-                    <label for="restoreAdminPassword" class="block text-xs font-bold text-merapiText-primary mb-1.5">
-                        Kata Sandi Admin
-                    </label>
-                    <div class="relative">
-                        <input id="restoreAdminPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi admin"
-                               class="w-full min-h-11 pl-3.5 pr-12 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-rose-500">
-                        <button type="button" onclick="togglePasswordVisibility(this, 'restoreAdminPassword')" class="btn-icon absolute inset-y-0 right-1 my-auto rounded-full flex items-center justify-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" aria-label="Tampilkan kata sandi">
-                            <span class="icon-eye flex items-center"><x-icon name="eye" class="w-4 h-4" /></span>
-                            <span class="icon-eye-slash hidden flex items-center"><x-icon name="eye-slash" class="w-4 h-4 text-wukirsari-primary" /></span>
-                        </button>
+                    <p class="text-xs text-merapiText-secondary leading-relaxed">
+                        Sebelum memulihkan, sistem akan membuat backup pengaman otomatis (<span class="font-display font-semibold">pre-restore_{...}.sql</span>) di folder privat. Setelah restore selesai, Anda akan keluar otomatis dan perlu masuk kembali.
+                    </p>
+
+                    <div>
+                        <label for="restoreConfirmInput" class="block text-xs font-bold text-merapiText-primary mb-1.5">
+                            Ketik kata <span class="text-rose-700 font-bold">RESTORE</span> untuk mengaktifkan tombol
+                        </label>
+                        <input id="restoreConfirmInput" name="confirmation" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ketik RESTORE"
+                               class="w-full min-h-11 px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    </div>
+
+                    <div>
+                        <label for="restoreAdminPassword" class="block text-xs font-bold text-merapiText-primary mb-1.5">
+                            Kata Sandi Admin
+                        </label>
+                        <div class="relative">
+                            <input id="restoreAdminPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi admin"
+                                   class="w-full min-h-11 pl-3.5 pr-12 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-rose-500">
+                            <button type="button" onclick="togglePasswordVisibility(this, 'restoreAdminPassword')" class="btn-icon absolute inset-y-0 right-1 my-auto rounded-full flex items-center justify-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" aria-label="Tampilkan kata sandi">
+                                <span class="icon-eye flex items-center"><x-icon name="eye" class="w-4 h-4" /></span>
+                                <span class="icon-eye-slash hidden flex items-center"><x-icon name="eye-slash" class="w-4 h-4 text-wukirsari-primary" /></span>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
+                <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-wukirsari-border bg-wukirsari-cream/50 flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
                     <button type="button" onclick="closeBackupModal('modalRestoreBackup')" class="btn-sm flex-1 px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition-colors cursor-pointer">
                         Batal
                     </button>
@@ -360,36 +359,39 @@
     </div>
 
     <!-- MODAL KONFIRMASI HAPUS FILE BACKUP -->
-    <div id="modalDeleteBackup" data-backup-modal role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
-        <div class="relative bg-white rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-6 shadow-2xl border border-wukirsari-border space-y-4">
-            <button type="button" data-modal-close onclick="closeBackupModal('modalDeleteBackup')" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup modal hapus">
-                <x-icon name="x-mark" class="w-4 h-4" />
-            </button>
-
-            <div class="pr-8">
-                <h2 id="deleteModalTitle" class="text-base sm:text-lg font-bold text-merapiText-primary font-display">Hapus File Backup</h2>
-                <p id="deleteModalFilename" class="text-xs font-display font-bold text-merapiText-secondary break-words [overflow-wrap:anywhere]">-</p>
+    <div id="modalDeleteBackup" data-backup-modal role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden transition-opacity duration-200">
+        <div data-modal-card class="relative bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full shadow-2xl border border-wukirsari-border flex flex-col overflow-hidden">
+            <div class="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-wukirsari-border flex items-start justify-between gap-3 bg-wukirsari-cream/80 shrink-0">
+                <div class="min-w-0">
+                    <h2 id="deleteModalTitle" class="text-base sm:text-lg font-bold text-merapiText-primary font-display">Hapus File Backup</h2>
+                    <p id="deleteModalFilename" class="text-xs font-display font-bold text-merapiText-secondary break-words [overflow-wrap:anywhere]">-</p>
+                </div>
+                <button type="button" data-modal-close onclick="closeBackupModal('modalDeleteBackup')" class="btn-icon rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer shrink-0" title="Tutup" aria-label="Tutup modal hapus">
+                    <x-icon name="x-mark" class="w-4 h-4" />
+                </button>
             </div>
 
-            <p class="text-xs text-merapiText-secondary leading-relaxed">
-                Masukkan kata sandi admin untuk menghapus file backup ini dari penyimpanan server. Database asli tidak akan terpengaruh.
-            </p>
-
-            <form id="deleteBackupForm" action="" method="POST" class="space-y-4">
+            <form id="deleteBackupForm" action="" method="POST" class="flex flex-col flex-1 min-h-0">
                 @csrf
                 @method('DELETE')
-                <div>
-                    <label for="deleteAdminPassword" class="block text-xs font-bold text-merapiText-primary mb-1.5">Kata Sandi Admin</label>
-                    <div class="relative">
-                        <input id="deleteAdminPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi admin"
-                               class="w-full min-h-11 pl-3.5 pr-12 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-rose-500">
-                        <button type="button" onclick="togglePasswordVisibility(this, 'deleteAdminPassword')" class="btn-icon absolute inset-y-0 right-1 my-auto rounded-full flex items-center justify-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" aria-label="Tampilkan kata sandi">
-                            <span class="icon-eye flex items-center"><x-icon name="eye" class="w-4 h-4" /></span>
-                            <span class="icon-eye-slash hidden flex items-center"><x-icon name="eye-slash" class="w-4 h-4 text-wukirsari-primary" /></span>
-                        </button>
+                <div data-modal-body class="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1 min-h-0">
+                    <p class="text-xs text-merapiText-secondary leading-relaxed">
+                        Masukkan kata sandi admin untuk menghapus file backup ini dari penyimpanan server. Database asli tidak akan terpengaruh.
+                    </p>
+
+                    <div>
+                        <label for="deleteAdminPassword" class="block text-xs font-bold text-merapiText-primary mb-1.5">Kata Sandi Admin</label>
+                        <div class="relative">
+                            <input id="deleteAdminPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi admin"
+                                   class="w-full min-h-11 pl-3.5 pr-12 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-rose-500">
+                            <button type="button" onclick="togglePasswordVisibility(this, 'deleteAdminPassword')" class="btn-icon absolute inset-y-0 right-1 my-auto rounded-full flex items-center justify-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" aria-label="Tampilkan kata sandi">
+                                <span class="icon-eye flex items-center"><x-icon name="eye" class="w-4 h-4" /></span>
+                                <span class="icon-eye-slash hidden flex items-center"><x-icon name="eye-slash" class="w-4 h-4 text-wukirsari-primary" /></span>
+                            </button>
+                        </div>
                     </div>
                 </div>
-                <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
+                <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-wukirsari-border bg-wukirsari-cream/50 flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
                     <button type="button" onclick="closeBackupModal('modalDeleteBackup')" class="btn-sm flex-1 px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition-colors cursor-pointer">Batal</button>
                     <button type="submit" id="btnDeleteBackupSubmit" class="btn-sm flex-1 px-4 rounded-xl bg-rose-700 hover:bg-rose-800 disabled:opacity-50 disabled:cursor-not-allowed text-white transition-colors cursor-pointer">Ya, Hapus File</button>
                 </div>
@@ -398,53 +400,56 @@
     </div>
 
     <!-- MODAL UNGGAH FILE BACKUP (.sql) -->
-    <div id="modalUploadBackup" data-backup-modal role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
-        <div class="relative bg-white rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-6 shadow-2xl border border-wukirsari-border space-y-4">
-            <button type="button" data-modal-close onclick="closeBackupModal('modalUploadBackup')" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup modal unggah">
-                <x-icon name="x-mark" class="w-4 h-4" />
-            </button>
-
-            <div class="flex items-start gap-2.5 pr-8">
-                <x-icon name="upload" class="w-5 h-5 text-wukirsari-primary shrink-0 mt-0.5" />
-                <div>
-                    <h2 id="uploadModalTitle" class="text-base sm:text-lg font-bold text-merapiText-primary font-display">Unggah File Backup (.sql)</h2>
-                    <p class="text-xs text-merapiText-secondary">Simpan arsip SQL ke folder privat tanpa memulihkan otomatis</p>
+    <div id="modalUploadBackup" data-backup-modal role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden transition-opacity duration-200">
+        <div data-modal-card class="relative bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full shadow-2xl border border-wukirsari-border flex flex-col overflow-hidden">
+            <div class="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-wukirsari-border flex items-start justify-between gap-3 bg-wukirsari-cream/80 shrink-0">
+                <div class="flex items-start gap-2.5 min-w-0">
+                    <x-icon name="upload" class="w-5 h-5 text-wukirsari-primary shrink-0 mt-0.5" />
+                    <div class="min-w-0">
+                        <h2 id="uploadModalTitle" class="text-base sm:text-lg font-bold text-merapiText-primary font-display">Unggah File Backup (.sql)</h2>
+                        <p class="text-xs text-merapiText-secondary">Simpan arsip SQL ke folder privat tanpa memulihkan otomatis</p>
+                    </div>
                 </div>
+                <button type="button" data-modal-close onclick="closeBackupModal('modalUploadBackup')" class="btn-icon rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer shrink-0" title="Tutup" aria-label="Tutup modal unggah">
+                    <x-icon name="x-mark" class="w-4 h-4" />
+                </button>
             </div>
 
-            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-medium leading-relaxed">
-                Hanya unggah file backup yang dibuat dari sistem ini. File dari sumber lain dapat merusak atau mengubah data.
-            </div>
-
-            <form id="uploadBackupForm" action="{{ route('admin.security.backup.upload') }}" method="POST" enctype="multipart/form-data" class="space-y-4" data-max-bytes="{{ $maxUploadSizeBytes }}">
+            <form id="uploadBackupForm" action="{{ route('admin.security.backup.upload') }}" method="POST" enctype="multipart/form-data" class="flex flex-col flex-1 min-h-0" data-max-bytes="{{ $maxUploadSizeBytes }}">
                 @csrf
-                <div>
-                    <label for="uploadBackupFile" class="block text-xs font-bold text-merapiText-primary mb-1.5">
-                        Pilih File Backup (.sql)
-                    </label>
-                    <input id="uploadBackupFile" name="backup_file" type="file" accept=".sql" required
-                           class="w-full min-h-11 px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm text-merapiText-primary file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-wukirsari-border file:text-xs file:font-semibold file:bg-wukirsari-sage file:text-merapiText-primary hover:file:bg-wukirsari-cream focus:outline-none focus:ring-2 focus:ring-wukirsari-primary cursor-pointer">
-                    <p class="text-xs text-merapiText-secondary mt-1.5">
-                        Batas ukuran maksimum: <strong class="text-merapiText-primary">{{ $maxUploadSizeHuman ?? '2 MB' }}</strong> (sesuai batas server PHP).
-                    </p>
-                    <p id="uploadFileError" role="alert" class="hidden text-xs font-semibold text-rose-700 mt-1.5"></p>
-                </div>
+                <div data-modal-body class="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1 min-h-0">
+                    <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-medium leading-relaxed">
+                        Hanya unggah file backup yang dibuat dari sistem ini. File dari sumber lain dapat merusak atau mengubah data.
+                    </div>
 
-                <div>
-                    <label for="uploadAdminPassword" class="block text-xs font-bold text-merapiText-primary mb-1.5">
-                        Kata Sandi Admin (Konfirmasi)
-                    </label>
-                    <div class="relative">
-                        <input id="uploadAdminPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi admin Anda"
-                               class="w-full min-h-11 pl-3.5 pr-12 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-wukirsari-primary">
-                        <button type="button" onclick="togglePasswordVisibility(this, 'uploadAdminPassword')" class="btn-icon absolute inset-y-0 right-1 my-auto rounded-full flex items-center justify-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" aria-label="Tampilkan kata sandi">
-                            <span class="icon-eye flex items-center"><x-icon name="eye" class="w-4 h-4" /></span>
-                            <span class="icon-eye-slash hidden flex items-center"><x-icon name="eye-slash" class="w-4 h-4 text-wukirsari-primary" /></span>
-                        </button>
+                    <div>
+                        <label for="uploadBackupFile" class="block text-xs font-bold text-merapiText-primary mb-1.5">
+                            Pilih File Backup (.sql)
+                        </label>
+                        <input id="uploadBackupFile" name="backup_file" type="file" accept=".sql" required
+                               class="w-full min-h-11 px-3 py-2 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm text-merapiText-primary file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-wukirsari-border file:text-xs file:font-semibold file:bg-wukirsari-sage file:text-merapiText-primary hover:file:bg-wukirsari-cream focus:outline-none focus:ring-2 focus:ring-wukirsari-primary cursor-pointer">
+                        <p class="text-xs text-merapiText-secondary mt-1.5">
+                            Batas ukuran maksimum: <strong class="text-merapiText-primary">{{ $maxUploadSizeHuman ?? '2 MB' }}</strong> (sesuai batas server PHP).
+                        </p>
+                        <p id="uploadFileError" role="alert" class="hidden text-xs font-semibold text-rose-700 mt-1.5"></p>
+                    </div>
+
+                    <div>
+                        <label for="uploadAdminPassword" class="block text-xs font-bold text-merapiText-primary mb-1.5">
+                            Kata Sandi Admin (Konfirmasi)
+                        </label>
+                        <div class="relative">
+                            <input id="uploadAdminPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi admin Anda"
+                                   class="w-full min-h-11 pl-3.5 pr-12 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm text-merapiText-primary focus:outline-none focus:ring-2 focus:ring-wukirsari-primary">
+                            <button type="button" onclick="togglePasswordVisibility(this, 'uploadAdminPassword')" class="btn-icon absolute inset-y-0 right-1 my-auto rounded-full flex items-center justify-center text-merapiText-muted hover:text-wukirsari-primary transition-colors cursor-pointer" aria-label="Tampilkan kata sandi">
+                                <span class="icon-eye flex items-center"><x-icon name="eye" class="w-4 h-4" /></span>
+                                <span class="icon-eye-slash hidden flex items-center"><x-icon name="eye-slash" class="w-4 h-4 text-wukirsari-primary" /></span>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
+                <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-wukirsari-border bg-wukirsari-cream/50 flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
                     <button type="button" onclick="closeBackupModal('modalUploadBackup')" class="btn-sm flex-1 px-4 rounded-xl border border-wukirsari-border bg-white hover:bg-wukirsari-sage text-merapiText-primary transition-colors cursor-pointer">
                         Batal
                     </button>

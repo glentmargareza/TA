@@ -45,6 +45,10 @@ class SecurityMaintenanceService
         $config = (array) config("database.connections.{$connectionName}", []);
         $driver = strtolower((string) ($config['driver'] ?? 'unknown'));
         $isSupported = in_array($driver, ['mysql', 'mariadb'], true);
+        $canSpawn = DatabaseBackupRunner::canSpawnProcess();
+        $hasPdoMysql = $isSupported && extension_loaded('pdo_mysql');
+        $mysqldumpPath = $canSpawn ? $this->detectMysqldumpPath() : null;
+        $mysqlPath = $canSpawn ? $this->detectMysqlPath() : null;
 
         return [
             'connection' => $connectionName,
@@ -53,15 +57,19 @@ class SecurityMaintenanceService
             'host' => (string) ($config['host'] ?? '127.0.0.1'),
             'port' => (string) ($config['port'] ?? '3306'),
             'is_supported' => $isSupported,
-            'mysqldump_path' => $this->detectMysqldumpPath(),
-            'mysql_path' => $this->detectMysqlPath(),
+            'can_spawn_process' => $canSpawn,
+            'has_pdo_mysql' => $hasPdoMysql,
+            'mysqldump_path' => $mysqldumpPath,
+            'mysql_path' => $mysqlPath,
+            'can_backup_via_pdo' => $hasPdoMysql && (! $canSpawn || $mysqldumpPath === null),
+            'can_restore_via_pdo' => $hasPdoMysql && (! $canSpawn || $mysqlPath === null),
             'storage_path_display' => 'storage/app/private/backups/',
             'max_upload_size_human' => $this->getMaxUploadSizeHuman(),
         ];
     }
 
     /**
-     * Deteksi otomatis lokasi binary mysqldump melalui PATH dan fallback XAMPP.
+     * Deteksi otomatis lokasi binary mysqldump melalui PATH dan fallback XAMPP/cPanel.
      */
     public function detectMysqldumpPath(): ?string
     {
@@ -70,11 +78,13 @@ class SecurityMaintenanceService
             'D:\\xampp\\mysql\\bin\\mysqldump.exe',
             '/usr/bin/mysqldump',
             '/usr/local/bin/mysqldump',
+            '/usr/bin/mariadb-dump',
+            '/usr/local/bin/mariadb-dump',
         ]);
     }
 
     /**
-     * Deteksi otomatis lokasi binary mysql client untuk proses restore melalui PATH dan fallback XAMPP.
+     * Deteksi otomatis lokasi binary mysql client untuk proses restore melalui PATH dan fallback XAMPP/cPanel.
      */
     public function detectMysqlPath(): ?string
     {
@@ -83,19 +93,24 @@ class SecurityMaintenanceService
             'D:\\xampp\\mysql\\bin\\mysql.exe',
             '/usr/bin/mysql',
             '/usr/local/bin/mysql',
+            '/usr/bin/mariadb',
+            '/usr/local/bin/mariadb',
         ]);
     }
 
     private function detectBinaryPath(string $binaryName, array $fallbacks): ?string
     {
-        $finder = new ExecutableFinder;
-        $found = $finder->find($binaryName);
-        if ($found && is_file($found)) {
-            return $found;
+        try {
+            $finder = new ExecutableFinder;
+            $found = $finder->find($binaryName);
+            if ($found && @is_file($found)) {
+                return $found;
+            }
+        } catch (\Throwable) {
         }
 
         foreach ($fallbacks as $candidate) {
-            if (is_file($candidate)) {
+            if (@is_file($candidate)) {
                 return $candidate;
             }
         }
@@ -152,9 +167,13 @@ class SecurityMaintenanceService
             throw new RuntimeException('Konfigurasi nama database atau username database tidak lengkap.');
         }
 
-        $binary = $this->detectMysqldumpPath();
+        $binary = DatabaseBackupRunner::canSpawnProcess() ? $this->detectMysqldumpPath() : null;
         if ($binary === null) {
-            throw new RuntimeException('mysqldump tidak ditemukan di PATH maupun di C:\\xampp\\mysql\\bin\\mysqldump.exe.');
+            if (extension_loaded('pdo_mysql')) {
+                $binary = 'pdo';
+            } else {
+                throw new RuntimeException('mysqldump tidak ditemukan di PATH maupun di C:\\xampp\\mysql\\bin\\mysqldump.exe.');
+            }
         }
 
         $backupDir = $this->getBackupDirectory();
@@ -289,9 +308,13 @@ class SecurityMaintenanceService
             throw new RuntimeException('Konfigurasi nama database atau username database tidak lengkap.');
         }
 
-        $mysqlBinary = $this->detectMysqlPath();
+        $mysqlBinary = DatabaseBackupRunner::canSpawnProcess() ? $this->detectMysqlPath() : null;
         if ($mysqlBinary === null) {
-            throw new RuntimeException('Binary mysql client tidak ditemukan di PATH maupun di C:\\xampp\\mysql\\bin\\mysql.exe.');
+            if (extension_loaded('pdo_mysql')) {
+                $mysqlBinary = 'pdo';
+            } else {
+                throw new RuntimeException('Binary mysql client tidak ditemukan di PATH maupun di C:\\xampp\\mysql\\bin\\mysql.exe.');
+            }
         }
 
         $lock = Cache::lock('db-maintenance-lock', 360);
@@ -303,12 +326,25 @@ class SecurityMaintenanceService
             // 1. Wajib membuat backup pengaman terlebih dahulu sebelum mengubah database aktif
             $safetyBackup = $this->runDatabaseBackupUnlocked('pre-restore');
 
-            // 2. Aktifkan mode pemeliharaan selama restore dan matikan kembali di blok finally
+            // 2. Aktifkan mode pemeliharaan selama restore dan matikan kembali di blok finally / shutdown
             $enteredMaintenance = false;
+            $maintenanceShuttleActive = false;
             if (! app()->isDownForMaintenance()) {
                 try {
-                    Artisan::call('down');
+                    Artisan::call('down', [
+                        '--retry' => 15,
+                        '--secret' => bin2hex(random_bytes(16)),
+                    ]);
                     $enteredMaintenance = true;
+                    $maintenanceShuttleActive = true;
+                    register_shutdown_function(static function () use (&$maintenanceShuttleActive): void {
+                        if ($maintenanceShuttleActive && app()->isDownForMaintenance()) {
+                            try {
+                                Artisan::call('up');
+                            } catch (\Throwable) {
+                            }
+                        }
+                    });
                 } catch (\Throwable $e) {
                     Log::warning('Gagal mengaktifkan mode pemeliharaan sebelum restore.', [
                         'error' => $this->sanitizeSensitiveText($e->getMessage(), $password),
@@ -318,10 +354,17 @@ class SecurityMaintenanceService
 
             try {
                 $this->backupRunner->restore($config, $mysqlBinary, $path);
+                // Segarkan koneksi PDO setelah subprocess mysql menimpa skema/tabel
+                try {
+                    DB::purge($connectionName);
+                    DB::reconnect($connectionName);
+                } catch (\Throwable) {
+                }
             } catch (\Throwable $e) {
                 throw new RuntimeException($this->sanitizeSensitiveText($e->getMessage(), $password), 0, $e);
             } finally {
                 if ($enteredMaintenance) {
+                    $maintenanceShuttleActive = false;
                     try {
                         Artisan::call('up');
                     } catch (\Throwable $upException) {
@@ -332,7 +375,10 @@ class SecurityMaintenanceService
                 }
             }
         } finally {
-            $lock->release();
+            try {
+                $lock->release();
+            } catch (\Throwable) {
+            }
         }
 
         return [
@@ -598,8 +644,8 @@ class SecurityMaintenanceService
                     $hasBookingsTable = true;
                 }
 
-                // Hapus isi string literal '...' agar pengecekan perintah berbahaya tidak salah mendeteksi isi data
-                $sanitizedForScan = preg_replace("/'(?:\\\\.|''|[^'\\\\])*'/s", "''", $candidateSql) ?? $candidateSql;
+                // Hapus isi string literal secara O(N) tanpa regex backtracking (aman untuk baris INSERT >1MB)
+                $sanitizedForScan = $this->stripSqlStringLiterals($candidateSql);
 
                 if (preg_match('/\bINTO\s+(OUTFILE|DUMPFILE)\b/i', $sanitizedForScan, $outfileMatch)) {
                     $kw = strtoupper($outfileMatch[1]);
@@ -607,7 +653,7 @@ class SecurityMaintenanceService
                 }
 
                 // Periksa awal baris maupun pernyataan setelah ';' pada baris yang sama
-                $segments = preg_split('/;\s*/', $sanitizedForScan) ?: [$sanitizedForScan];
+                $segments = explode(';', $sanitizedForScan);
                 foreach ($segments as $segment) {
                     $seg = ltrim($segment);
                     if ($seg === '' || str_starts_with($seg, '--') || str_starts_with($seg, '#')) {
@@ -644,7 +690,7 @@ class SecurityMaintenanceService
             '/^ALTER\s+USER(?:\s|$)/i' => 'ALTER USER',
             '/^DROP\s+USER(?:\s|$)/i' => 'DROP USER',
             '/^SET\s+PASSWORD(?:\s|=|$)/i' => 'SET PASSWORD',
-            '/^SET\s+GLOBAL(?:\s|$)/i' => 'SET GLOBAL',
+            '/^SET\s+(?:GLOBAL|@@GLOBAL\.)/i' => 'SET GLOBAL',
             '/^LOAD\s+DATA(?:\s|$)/i' => 'LOAD DATA',
             '/^INSTALL\s+PLUGIN(?:\s|$)/i' => 'INSTALL PLUGIN',
             '/^CREATE\s+(?:DEFINER\s*=\s*\S+\s+)?FUNCTION(?:\s|$)/i' => 'CREATE FUNCTION',
@@ -659,6 +705,47 @@ class SecurityMaintenanceService
         }
 
         return null;
+    }
+
+    /**
+     * Menghapus isi string literal '...' dalam SQL secara linear (tanpa PCRE backtracking).
+     */
+    private function stripSqlStringLiterals(string $sql): string
+    {
+        if (! str_contains($sql, "'")) {
+            return $sql;
+        }
+
+        $out = '';
+        $len = strlen($sql);
+        $inString = false;
+
+        for ($i = 0; $i < $len; $i++) {
+            $ch = $sql[$i];
+            if (! $inString) {
+                if ($ch === "'") {
+                    $inString = true;
+                    $out .= "''";
+                } else {
+                    $out .= $ch;
+                }
+                continue;
+            }
+
+            if ($ch === '\\') {
+                $i++;
+                continue;
+            }
+            if ($ch === "'") {
+                if ($i + 1 < $len && $sql[$i + 1] === "'") {
+                    $i++;
+                } else {
+                    $inString = false;
+                }
+            }
+        }
+
+        return $out;
     }
 
     /**

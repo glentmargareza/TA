@@ -572,16 +572,16 @@
         <!-- FLASH TOAST NOTIFICATIONS ditangani terpusat oleh <x-toast /> -->
 
     <!-- MODAL EDIT ULASAN WISATAWAN -->
-    <div id="editReviewModal" role="dialog" aria-modal="true" aria-labelledby="editReviewModalTitle" class="fixed inset-0 z-50 hidden bg-black/65 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-wukirsari-border relative transition-all" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between pb-4 border-b border-wukirsari-border">
-                <div class="flex items-center gap-2.5">
+    <div id="editReviewModal" role="dialog" aria-modal="true" aria-labelledby="editReviewModalTitle" class="fixed inset-0 z-50 hidden bg-black/65 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div data-modal-card class="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full shadow-2xl border border-wukirsari-border relative flex flex-col overflow-hidden transition-all" onclick="event.stopPropagation()">
+            <div class="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-wukirsari-border flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
                     <div class="w-10 h-10 rounded-2xl bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold shrink-0" aria-hidden="true">
                         <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
                     </div>
-                    <div>
-                        <h2 id="editReviewModalTitle" class="text-base font-bold text-merapiText-primary font-display">Edit Ulasan Wisatawan</h2>
-                        <p class="text-xs text-merapiText-muted">Perbarui rating bintang dan cerita pengalaman Anda</p>
+                    <div class="min-w-0">
+                        <h2 id="editReviewModalTitle" class="text-base font-bold text-merapiText-primary font-display truncate">Edit Ulasan Wisatawan</h2>
+                        <p class="text-xs text-merapiText-muted truncate">Perbarui rating bintang dan cerita pengalaman Anda</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeEditReviewModal()" class="btn-icon rounded-full bg-wukirsari-sage hover:bg-slate-200 text-merapiText-secondary inline-flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup Modal">
@@ -589,47 +589,49 @@
                 </button>
             </div>
 
-            <form id="editReviewForm" method="POST" action="" class="space-y-4 pt-4" onsubmit="handleEditReviewSubmit(event)">
+            <form id="editReviewForm" method="POST" action="" class="flex flex-col flex-1 min-h-0" onsubmit="handleEditReviewSubmit(event)">
                 @csrf
                 @method('PUT')
 
-                <!-- Rating Bintang Interaktif -->
-                <div>
-                    <span class="block text-xs font-semibold text-merapiText-primary mb-1.5">Penilaian Bintang *</span>
-                    <input type="hidden" name="rating" id="editRatingInput" value="5">
-                    
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <div class="flex items-center gap-1" id="editStarContainer" role="group" aria-label="Pilih jumlah bintang">
-                            @for($s = 1; $s <= 5; $s++)
-                            <button type="button" onclick="setEditRating({{ $s }})" data-star="{{ $s }}" aria-label="Beri {{ $s }} bintang" class="edit-star-btn min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-amber-700 transition-colors cursor-pointer">
-                                <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                            </button>
-                            @endfor
+                <div data-modal-body class="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1 min-h-0">
+                    <!-- Rating Bintang Interaktif -->
+                    <div>
+                        <span class="block text-xs font-semibold text-merapiText-primary mb-1.5">Penilaian Bintang *</span>
+                        <input type="hidden" name="rating" id="editRatingInput" value="5">
+                        
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <div class="flex items-center gap-1" id="editStarContainer" role="group" aria-label="Pilih jumlah bintang">
+                                @for($s = 1; $s <= 5; $s++)
+                                <button type="button" onclick="setEditRating({{ $s }})" data-star="{{ $s }}" aria-label="Beri {{ $s }} bintang" class="edit-star-btn min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-amber-700 transition-colors cursor-pointer">
+                                    <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                </button>
+                                @endfor
+                            </div>
+                            <span id="editRatingLabel" class="text-xs font-bold text-wukirsari-primary ml-1 tabular-nums">5 Bintang (Sangat Puas)</span>
                         </div>
-                        <span id="editRatingLabel" class="text-xs font-bold text-wukirsari-primary ml-1 tabular-nums">5 Bintang (Sangat Puas)</span>
+                    </div>
+
+                    <!-- Kota Asal -->
+                    <div>
+                        <label for="editCityInput" class="block text-xs font-semibold text-merapiText-primary mb-1">Kota / Daerah Asal (Opsional)</label>
+                        <input type="text" name="city" id="editCityInput" maxlength="100" placeholder="Contoh: Jakarta / Sleman" class="w-full px-3.5 py-2.5 rounded-lg border border-merapiText-muted text-xs focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/20">
+                    </div>
+
+                    <!-- Komentar -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label for="editCommentTextarea" class="block text-xs font-semibold text-merapiText-primary">Komentar / Pengalaman *</label>
+                            <span id="editCharCounter" class="text-xs text-merapiText-muted font-display tabular-nums tracking-wide">0 / 1000</span>
+                        </div>
+                        <textarea name="comment" id="editCommentTextarea" rows="4" required minlength="3" maxlength="1000" oninput="updateEditCharCount(this)" placeholder="Ceritakan pengalaman seru Anda..." class="w-full px-3.5 py-2.5 rounded-lg border border-merapiText-muted text-xs focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/20"></textarea>
                     </div>
                 </div>
 
-                <!-- Kota Asal -->
-                <div>
-                    <label for="editCityInput" class="block text-xs font-semibold text-merapiText-primary mb-1">Kota / Daerah Asal (Opsional)</label>
-                    <input type="text" name="city" id="editCityInput" maxlength="100" placeholder="Contoh: Jakarta / Sleman" class="w-full px-3.5 py-2.5 rounded-lg border border-merapiText-muted text-xs focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/20">
-                </div>
-
-                <!-- Komentar -->
-                <div>
-                    <div class="flex items-center justify-between mb-1">
-                        <label for="editCommentTextarea" class="block text-xs font-semibold text-merapiText-primary">Komentar / Pengalaman *</label>
-                        <span id="editCharCounter" class="text-xs text-merapiText-muted font-display tabular-nums tracking-wide">0 / 1000</span>
-                    </div>
-                    <textarea name="comment" id="editCommentTextarea" rows="4" required minlength="3" maxlength="1000" oninput="updateEditCharCount(this)" placeholder="Ceritakan pengalaman seru Anda..." class="w-full px-3.5 py-2.5 rounded-lg border border-merapiText-muted text-xs focus:border-wukirsari-primary focus:ring-2 focus:ring-wukirsari-primary/20"></textarea>
-                </div>
-
-                <div class="flex items-center justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeEditReviewModal()" class="btn-md px-4 rounded-full border border-wukirsari-border text-merapiText-secondary hover:bg-wukirsari-cream text-xs font-semibold transition-all">
+                <div data-modal-footer class="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-wukirsari-border bg-wukirsari-cream/50 flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-2.5 shrink-0">
+                    <button type="button" onclick="closeEditReviewModal()" class="btn-md px-4 rounded-full border border-wukirsari-border bg-white text-merapiText-secondary hover:bg-wukirsari-cream text-xs font-semibold transition-all inline-flex items-center justify-center">
                         Batal
                     </button>
-                    <button type="submit" id="btnEditReviewSubmit" class="btn-md px-6 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5">
+                    <button type="submit" id="btnEditReviewSubmit" class="btn-md px-6 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-sm inline-flex items-center justify-center gap-1.5">
                         <span>Simpan Perubahan</span>
                     </button>
                 </div>
@@ -707,7 +709,10 @@
 
             if (!modal || !form) return;
 
-            form.action = "{{ url('/reviews') }}/" + id;
+            const numericId = parseInt(id, 10);
+            if (!numericId) return;
+
+            form.action = "{{ url('/reviews') }}/" + numericId;
             setEditRating(rating);
             if (cityInput) cityInput.value = city;
             if (commentText) {
