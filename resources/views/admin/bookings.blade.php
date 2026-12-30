@@ -1,13 +1,7 @@
 <x-admin-layout title="Manajemen Booking Wisatawan | Jeep Wukirsari">
 
     <!-- Header Banner -->
-    <x-admin.header title="Manajemen Booking Wisatawan" subtitle="Kelola reservasi, verifikasi pembayaran loket, penugasan armada & driver, serta detail pemesan.">
-        <x-slot:actions>
-            <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-2xs" data-summary-badge="true">
-                Total: {{ $bookings->total() }} Booking Terdaftar
-            </span>
-        </x-slot:actions>
-    </x-admin.header>
+    <x-admin.header title="Manajemen Booking Wisatawan" subtitle="Kelola reservasi, verifikasi pembayaran loket, penugasan armada & driver, serta detail pemesan." />
 
     <main class="p-4 sm:p-8 space-y-5 sm:space-y-6 flex-1">
 
@@ -58,7 +52,12 @@
             </x-admin.filter-card>
 
             <!-- TABEL DATA LENGKAP BOOKING -->
-            <x-admin.table class="table-custom-container" data-table-container="true" table-class="w-full text-left text-xs min-w-[820px]">
+            <x-admin.table title="Daftar Booking" subtitle="Badge menampilkan total seluruh booking di sistem dan tidak berubah saat filter digunakan." class="table-custom-container" data-table-container="true" table-class="w-full text-left text-xs min-w-[820px]">
+                <x-slot:headerActions>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 tabular-nums whitespace-nowrap" data-summary-badge="true">
+                        Total Semua Booking: {{ number_format($allBookingsCount, 0, ',', '.') }}
+                    </span>
+                </x-slot:headerActions>
                 <x-slot:mobile>
                     @forelse($bookings as $b)
                     @php

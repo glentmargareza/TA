@@ -256,6 +256,7 @@ class AdminController extends Controller
         }
 
         $bookings = $query->orderBy('id', 'desc')->paginate(15)->withQueryString();
+        $allBookingsCount = Booking::count();
 
         $packages = Package::all();
         $jeeps = Jeep::all();
@@ -265,6 +266,7 @@ class AdminController extends Controller
 
         return view('admin.bookings', compact(
             'bookings',
+            'allBookingsCount',
             'packages',
             'jeeps',
             'drivers',
