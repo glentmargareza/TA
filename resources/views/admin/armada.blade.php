@@ -19,29 +19,6 @@
             <x-stat-card class="col-span-2 sm:col-span-1" label="Driver Nonaktif" :value="$inactiveDriversCount" unit="Driver" subtext="Nonaktif / Libur" icon="users" variant="amber" />
         </div>
 
-        <!-- PANEL: PEMAKAIAN ARMADA PER SESI (SINKRON DENGAN BOOKING) -->
-        <div class="bg-white rounded-2xl border border-wukirsari-border/80 shadow-xs overflow-hidden">
-            <div class="p-5 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
-                <div>
-                    <h2 class="text-base font-bold text-merapiText-primary font-display">Pemakaian Armada per Sesi</h2>
-                    <p class="text-xs text-merapiText-secondary mt-0.5" id="quotaSub">Data langsung dari sistem booking. Berkurang otomatis saat ada pesanan.</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" id="quotaPrev" class="btn-icon rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage inline-flex items-center justify-center cursor-pointer text-merapiText-primary" aria-label="Tanggal Sebelumnya">
-                        <svg aria-hidden="true" class="w-4 h-4 -translate-x-px shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-                    </button>
-                    <input type="date" id="quotaDate" aria-label="Tanggal Kuota Armada" class="flex-1 min-w-[140px] sm:flex-none px-3 py-1.5 rounded-xl border border-wukirsari-border text-xs font-bold text-merapiText-primary tabular-nums focus:ring-2 focus:ring-emerald-500 cursor-pointer">
-                    <button type="button" id="quotaNext" class="btn-icon rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage inline-flex items-center justify-center cursor-pointer text-merapiText-primary" aria-label="Tanggal Berikutnya">
-                        <svg aria-hidden="true" class="w-4 h-4 translate-x-px shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                    </button>
-                    <button type="button" id="quotaToday" class="btn-sm px-3 rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary cursor-pointer inline-flex items-center justify-center">Hari Ini</button>
-                </div>
-            </div>
-            <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 tabular-nums" id="quotaGrid">
-                <div class="col-span-full text-xs text-merapiText-muted">Memuat data kuota...</div>
-            </div>
-        </div>
-
         <!-- PANEL: MONITORING DRIVER PAGUYUBAN (1 BAGIAN DENGAN 2 KOLOM) -->
         <div class="bg-white rounded-2xl border border-wukirsari-border/80 shadow-xs overflow-hidden">
             <div class="p-5 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
@@ -314,84 +291,6 @@
                     }
                 });
             }
-
-            // Script Kuota Armada per Sesi
-            (function () {
-                const URL_AVAIL = "{{ route('booking.slot_availability') }}";
-                const dateEl = document.getElementById('quotaDate');
-                const grid   = document.getElementById('quotaGrid');
-                const sub    = document.getElementById('quotaSub');
-
-                if (!dateEl || !grid) return;
-
-                const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-                const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-                const fmt = s => {
-                    const [y, m, d] = s.split('-').map(Number);
-                    return new Date(y, m - 1, d).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-                };
-
-                dateEl.value = iso(new Date());
-
-                async function load() {
-                    const date = dateEl.value;
-                    if (!date) return;
-                    try {
-                        const res = await fetch(`${URL_AVAIL}?trip_date=${encodeURIComponent(date)}&jeep_quantity=1`, { cache: 'no-store' });
-                        if (!res.ok) return;
-                        const data = await res.json();
-                        if (date !== dateEl.value || !Array.isArray(data.slots)) return;
-
-                        if (sub) sub.textContent = 'Jadwal ' + fmt(date) + ' • diperbarui ' + new Date().toLocaleTimeString('id-ID');
-
-                        grid.innerHTML = data.slots.map(s => {
-                            const max    = Number(s.max_jeeps ?? 0);
-                            const booked = Number(s.booked_jeeps ?? 0);
-                            const sisa   = Math.max(typeof s.remaining === 'number' ? s.remaining : max - booked, 0);
-                            const pct    = max > 0 ? Math.min(Math.round(booked / max * 100), 100) : 0;
-                            const full   = sisa <= 0;
-                            const bar    = full ? 'bg-rose-500' : (booked > 0 ? 'bg-amber-500' : 'bg-emerald-500');
-                            const box    = full ? 'border-rose-200 bg-rose-50/50'
-                                         : booked > 0 ? 'border-amber-300 bg-amber-50'
-                                         : 'border-wukirsari-border bg-white';
-                            return `
-                            <div class="p-4 rounded-2xl border ${box} space-y-3 ${s.passed ? 'bg-wukirsari-cream' : ''}">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="font-bold text-sm text-merapiText-primary">${esc(s.label)}</span>
-                                    ${s.passed ? '<span class="text-xs font-bold text-merapiText-secondary">Sudah lewat</span>'
-                                      : full ? '<span class="text-xs font-bold text-rose-700">PENUH</span>' : ''}
-                                </div>
-                                <div class="h-2 rounded-full bg-wukirsari-sage overflow-hidden">
-                                    <div class="h-full ${bar} transition-all" style="width:${pct}%"></div>
-                                </div>
-                                <div class="grid grid-cols-3 gap-2 text-center">
-                                    <div><span class="block text-lg font-extrabold text-merapiText-primary">${max}</span><span class="text-xs text-merapiText-secondary">Kuota</span></div>
-                                    <div><span class="block text-lg font-extrabold text-amber-700">${booked}</span><span class="text-xs text-merapiText-secondary">Dipesan</span></div>
-                                    <div><span class="block text-lg font-extrabold ${full ? 'text-rose-700' : 'text-emerald-700'}">${sisa}</span><span class="text-xs text-merapiText-secondary">Sisa</span></div>
-                                </div>
-                            </div>`;
-                        }).join('') || '<div class="col-span-full text-xs text-merapiText-muted">Tidak ada sesi.</div>';
-                    } catch (e) {
-                        grid.innerHTML = '<div class="col-span-full p-4 rounded-xl border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-800">Gagal memuat data kuota sesi terbaru. Silakan periksa koneksi atau muat ulang halaman.</div>';
-                    }
-                }
-
-                const shift = n => {
-                    const [y, m, d] = dateEl.value.split('-').map(Number);
-                    dateEl.value = iso(new Date(y, m - 1, d + n));
-                    load();
-                };
-                const prevBtn = document.getElementById('quotaPrev');
-                const nextBtn = document.getElementById('quotaNext');
-                const todayBtn = document.getElementById('quotaToday');
-                if (prevBtn) prevBtn.onclick = () => shift(-1);
-                if (nextBtn) nextBtn.onclick = () => shift(1);
-                if (todayBtn) todayBtn.onclick = () => { dateEl.value = iso(new Date()); load(); };
-                dateEl.addEventListener('change', load);
-
-                load();
-                setInterval(() => { if (document.visibilityState === 'visible') load(); }, 60000);
-            })();
         </script>
     </x-slot:scripts>
 

@@ -24,6 +24,42 @@
             <x-stat-card class="col-span-2 sm:col-span-1" label="Sesi Tutup" :value="$inactiveSlots" unit="Sesi" subtext="Nonaktif / Libur" icon="x-mark" iconWrapper="bg-amber-100 text-amber-800" />
         </div>
 
+        <!-- PANEL: PEMAKAIAN ARMADA PER SESI (DIPINDAH DARI ARMADA, LIPAT DEFAULT DI HP) -->
+        <details id="quotaDetails" class="group bg-white rounded-2xl border border-wukirsari-border shadow-xs overflow-hidden">
+            <summary class="min-h-11 p-4 sm:p-5 flex items-center justify-between gap-3 bg-wukirsari-cream/50 list-none [&::-webkit-details-marker]:hidden">
+                <div class="min-w-0">
+                    <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Pemakaian Armada per Sesi</h2>
+                    <p class="text-xs text-merapiText-secondary mt-0.5 truncate" id="quotaSub">Cek kuota terpesan & sisa unit jeep per tanggal (WIB).</p>
+                </div>
+                <x-icon name="chevron-down" class="w-4 h-4 text-merapiText-secondary transition-transform group-open:rotate-180 shrink-0" />
+            </summary>
+
+            <div class="border-t border-wukirsari-border">
+                <div class="p-4 sm:px-5 sm:py-3.5 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2 w-full sm:w-auto">
+                        <button type="button" id="quotaPrev" class="btn-icon rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage inline-flex items-center justify-center text-merapiText-primary shrink-0" aria-label="Tanggal Sebelumnya">
+                            <svg aria-hidden="true" class="w-4 h-4 -translate-x-px shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <input type="date" id="quotaDate" aria-label="Tanggal Kuota Armada" value="{{ now('Asia/Jakarta')->toDateString() }}" class="flex-1 min-w-0 sm:w-44 min-h-11 sm:min-h-[36px] px-3 py-1.5 rounded-xl border border-wukirsari-border bg-white text-xs font-bold text-merapiText-primary tabular-nums focus:ring-2 focus:ring-emerald-600">
+                        <button type="button" id="quotaNext" class="btn-icon rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage inline-flex items-center justify-center text-merapiText-primary shrink-0" aria-label="Tanggal Berikutnya">
+                            <svg aria-hidden="true" class="w-4 h-4 translate-x-px shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2 w-full sm:w-auto">
+                        <button type="button" id="quotaToday" class="btn-sm flex-1 sm:flex-none px-3.5 rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary inline-flex items-center justify-center whitespace-nowrap">Hari Ini</button>
+                        <a id="quotaBookingsLink" href="{{ route('admin.bookings', ['trip_date' => now('Asia/Jakarta')->toDateString()]) }}" class="btn-sm flex-1 sm:flex-none px-3.5 rounded-xl bg-emerald-50 border border-emerald-300 hover:bg-emerald-100 text-emerald-800 inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                            <span>Lihat Booking</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 tabular-nums" id="quotaGrid" aria-live="polite">
+                    <div class="col-span-full text-xs text-merapiText-secondary">Memuat data kuota...</div>
+                </div>
+            </div>
+        </details>
+
         <!-- TABEL DAFTAR SESI JADWAL -->
         <div class="lg:bg-white lg:rounded-3xl lg:border lg:border-wukirsari-border/80 lg:shadow-xs lg:overflow-hidden">
             <div class="p-4 sm:p-6 bg-white rounded-2xl border border-wukirsari-border/80 shadow-2xs mb-3 lg:mb-0 lg:rounded-none lg:border-0 lg:border-b lg:border-wukirsari-border lg:shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-3 lg:bg-gradient-to-r lg:from-slate-50 lg:to-white">
@@ -178,6 +214,7 @@
                             </tr>
                         @endforelse
             </x-admin.table>
+        </div>
     </main>
 
     <!-- MODAL: Tambah Sesi Baru -->
@@ -358,18 +395,167 @@
                 }, 150);
             }
 
-            // Auto-refresh jadwal & kuota setiap 120 detik saat tab aktif
+            // Auto-refresh jadwal & kuota setiap 120 detik saat tab aktif (kecuali sedang melihat tanggal lain)
             setInterval(() => {
                 if (document.visibilityState === 'visible') {
                     const modalCreate = document.getElementById('modalCreateSchedule');
                     const modalEdit = document.getElementById('modalEditSchedule');
+                    const quotaDateEl = document.getElementById('quotaDate');
+                    const isViewingOtherDate = quotaDateEl && quotaDateEl.value && quotaDateEl.value !== @json(now('Asia/Jakarta')->toDateString());
                     const isModalOpen = (modalCreate && !modalCreate.classList.contains('hidden')) ||
                                         (modalEdit && !modalEdit.classList.contains('hidden'));
-                    if (!isModalOpen) {
+                    if (!isModalOpen && !isViewingOtherDate) {
                         window.location.reload();
                     }
                 }
             }, 120000);
+
+            // Panel Pemakaian Armada per Sesi (endpoint admin, bebas rate-limit publik)
+            (function () {
+                const URL_AVAIL = @json(route('admin.slot-availability'));
+                const URL_BOOKINGS = @json(route('admin.bookings'));
+                const TODAY_WIB = @json(now('Asia/Jakarta')->toDateString());
+                const details = document.getElementById('quotaDetails');
+                const dateEl = document.getElementById('quotaDate');
+                const grid = document.getElementById('quotaGrid');
+                const sub = document.getElementById('quotaSub');
+                const bookingsLink = document.getElementById('quotaBookingsLink');
+
+                if (!details || !dateEl || !grid) return;
+
+                if (window.matchMedia('(min-width: 1024px)').matches) {
+                    details.open = true;
+                }
+
+                const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+                const addDays = (ymd, delta) => {
+                    const [y, m, d] = ymd.split('-').map(Number);
+                    const dt = new Date(Date.UTC(y, m - 1, d + delta));
+                    return dt.toISOString().slice(0, 10);
+                };
+                const fmtDate = ymd => {
+                    const [y, m, d] = ymd.split('-').map(Number);
+                    return new Date(y, m - 1, d).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+                };
+                const updateBookingsLink = date => {
+                    if (bookingsLink) {
+                        bookingsLink.href = `${URL_BOOKINGS}?trip_date=${encodeURIComponent(date)}`;
+                    }
+                };
+                const renderError = msg => {
+                    grid.innerHTML = '';
+                    const box = document.createElement('div');
+                    box.setAttribute('role', 'alert');
+                    box.className = 'col-span-full p-4 rounded-xl border border-rose-200 bg-rose-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5';
+                    const text = document.createElement('span');
+                    text.className = 'text-xs font-semibold text-rose-800';
+                    text.textContent = msg;
+                    const retry = document.createElement('button');
+                    retry.type = 'button';
+                    retry.className = 'btn-sm px-3.5 rounded-xl bg-white border border-rose-300 text-rose-800 hover:bg-rose-100 whitespace-nowrap shrink-0';
+                    retry.textContent = 'Muat Ulang';
+                    retry.addEventListener('click', load);
+                    box.append(text, retry);
+                    grid.appendChild(box);
+                };
+
+                dateEl.value = TODAY_WIB;
+                updateBookingsLink(TODAY_WIB);
+
+                let hasLoaded = false;
+
+                async function load() {
+                    const date = dateEl.value;
+                    if (!date) return;
+                    updateBookingsLink(date);
+                    grid.setAttribute('aria-busy', 'true');
+
+                    try {
+                        const res = await fetch(`${URL_AVAIL}?date=${encodeURIComponent(date)}`, {
+                            headers: { 'Accept': 'application/json' },
+                            cache: 'no-store'
+                        });
+
+                        if (date !== dateEl.value) return;
+
+                        if (!res.ok) {
+                            const msg = res.status === 419
+                                ? 'Sesi login berakhir (419). Muat ulang halaman lalu coba lagi.'
+                                : (res.status === 401 || res.status === 403)
+                                    ? 'Akses ditolak. Pastikan Anda masih masuk sebagai Admin aktif.'
+                                    : res.status === 429
+                                        ? 'Terlalu banyak permintaan (429). Tunggu sebentar lalu coba lagi.'
+                                        : `Gagal memuat kuota sesi (HTTP ${res.status}).`;
+                            renderError(msg);
+                            return;
+                        }
+
+                        const data = await res.json().catch(() => null);
+                        if (date !== dateEl.value) return;
+                        if (!data || !Array.isArray(data.slots)) {
+                            renderError('Respons data kuota tidak valid. Silakan muat ulang.');
+                            return;
+                        }
+
+                        hasLoaded = true;
+                        const nowTime = new Date().toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' });
+                        if (sub) sub.textContent = `Jadwal ${fmtDate(date)}, diperbarui ${nowTime} WIB`;
+
+                        grid.innerHTML = data.slots.map(s => {
+                            const max = Number(s.max_jeeps ?? 0);
+                            const booked = Number(s.booked_jeeps ?? 0);
+                            const sisa = Math.max(typeof s.remaining === 'number' ? s.remaining : max - booked, 0);
+                            const pct = max > 0 ? Math.min(Math.round(booked / max * 100), 100) : 0;
+                            const full = sisa <= 0;
+                            const passed = Boolean(s.passed);
+                            const bar = passed ? 'bg-slate-400' : (full ? 'bg-rose-600' : (booked > 0 ? 'bg-amber-500' : 'bg-emerald-600'));
+                            const box = passed
+                                ? 'border-wukirsari-border bg-wukirsari-cream'
+                                : (full ? 'border-rose-300 bg-rose-50' : (booked > 0 ? 'border-amber-300 bg-amber-50' : 'border-wukirsari-border bg-white'));
+                            const badgeHtml = passed
+                                ? '<span class="text-xs font-semibold text-merapiText-secondary whitespace-nowrap">Lewat</span>'
+                                : (full ? '<span class="text-xs font-bold text-rose-800 whitespace-nowrap">PENUH</span>' : '');
+                            return `
+                            <div class="p-3.5 rounded-xl border ${box} space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-bold text-xs sm:text-sm text-merapiText-primary min-w-0 truncate">${esc(s.label)}</span>
+                                    ${badgeHtml}
+                                </div>
+                                <div class="h-1.5 rounded-full bg-wukirsari-sage overflow-hidden">
+                                    <div class="h-full ${bar} transition-all" style="width:${pct}%"></div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 text-center">
+                                    <div><span class="block text-base font-extrabold text-merapiText-primary">${max}</span><span class="text-xs text-merapiText-secondary">Kuota</span></div>
+                                    <div><span class="block text-base font-extrabold text-amber-800">${booked}</span><span class="text-xs text-merapiText-secondary">Dipesan</span></div>
+                                    <div><span class="block text-base font-extrabold ${passed ? 'text-merapiText-secondary' : (full ? 'text-rose-800' : 'text-emerald-800')}">${sisa}</span><span class="text-xs text-merapiText-secondary">Sisa</span></div>
+                                </div>
+                            </div>`;
+                        }).join('') || '<div class="col-span-full text-xs text-merapiText-secondary">Belum ada sesi aktif pada tanggal ini.</div>';
+                    } catch (e) {
+                        if (date !== dateEl.value) return;
+                        renderError('Gagal memuat data kuota sesi. Periksa koneksi internet lalu tekan Muat Ulang.');
+                    } finally {
+                        grid.removeAttribute('aria-busy');
+                    }
+                }
+
+                const shift = n => {
+                    dateEl.value = addDays(dateEl.value || TODAY_WIB, n);
+                    load();
+                };
+                document.getElementById('quotaPrev')?.addEventListener('click', () => shift(-1));
+                document.getElementById('quotaNext')?.addEventListener('click', () => shift(1));
+                document.getElementById('quotaToday')?.addEventListener('click', () => { dateEl.value = TODAY_WIB; load(); });
+                dateEl.addEventListener('change', load);
+                details.addEventListener('toggle', () => {
+                    if (details.open && !hasLoaded) load();
+                });
+
+                if (details.open) load();
+                setInterval(() => {
+                    if (document.visibilityState === 'visible' && details.open) load();
+                }, 60000);
+            })();
 
             // Close on ESC
             document.addEventListener('keydown', function(e) {
