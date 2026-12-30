@@ -19,133 +19,155 @@
             <x-stat-card class="col-span-2 sm:col-span-1" label="Driver Nonaktif" :value="$inactiveDriversCount" unit="Driver" subtext="Nonaktif / Libur" icon="users" variant="amber" />
         </div>
 
-        <!-- PANEL: MONITORING DRIVER PAGUYUBAN (1 BAGIAN DENGAN 2 KOLOM) -->
-        <div class="bg-white rounded-2xl border border-wukirsari-border/80 shadow-xs overflow-hidden">
-            <div class="p-5 sm:p-6 border-b border-wukirsari-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
-                <div>
-                    <h2 class="text-base font-bold text-merapiText-primary font-display tabular-nums">Status & Kesiapan Driver ({{ $totalDriversCount }} Driver)</h2>
-                    <p class="text-xs text-merapiText-secondary mt-0.5">Daftar driver yang siap ditugaskan melayani wisatawan dan driver yang sedang libur/tidak aktif.</p>
-                </div>
+        <!-- PANEL: MONITORING DRIVER PAGUYUBAN (1 LAPIS KARTU, 2 TAB MOBILE / 2 KOLOM DESKTOP) -->
+        <section class="bg-white rounded-2xl border border-wukirsari-border shadow-xs overflow-hidden">
+            <div class="p-4 sm:p-6 border-b border-wukirsari-border bg-wukirsari-cream/50">
+                <h2 class="text-base font-bold text-merapiText-primary font-display tabular-nums">Status &amp; Kesiapan Driver ({{ $totalDriversCount }} Driver)</h2>
+                <p class="text-xs text-merapiText-secondary mt-0.5">Daftar driver siap bertugas dan driver yang sedang libur atau tidak aktif.</p>
             </div>
 
-            <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- KOLOM 1: DAFTAR DRIVER YANG AKTIF (SEBELAH KIRI) -->
-                <div class="bg-[#F8FAF9] rounded-3xl border border-emerald-200/80 p-5 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between pb-3 mb-4 border-b border-emerald-200/70">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                                <h3 class="text-sm font-extrabold text-merapiText-primary tracking-tight font-display">Daftar Driver yang Aktif</h3>
-                                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold font-display tabular-nums tracking-wide">{{ $activeDriversCount }}</span>
-                            </div>
-                        </div>
+            <!-- Tab Mobile & Tablet (< 1024px) -->
+            <div role="tablist" aria-label="Filter status driver" class="flex lg:hidden border-b border-wukirsari-border bg-wukirsari-cream/30">
+                <button type="button"
+                        role="tab"
+                        id="tab-drivers-active"
+                        aria-selected="true"
+                        aria-controls="panel-drivers-active"
+                        tabindex="0"
+                        data-driver-tab="active"
+                        class="flex-1 min-h-11 px-3 py-2.5 text-xs font-bold border-b-2 border-emerald-700 text-emerald-800 bg-white inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap">
+                    <span>Aktif</span>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold tabular-nums">{{ $activeDriversCount }}</span>
+                </button>
+                <button type="button"
+                        role="tab"
+                        id="tab-drivers-inactive"
+                        aria-selected="false"
+                        aria-controls="panel-drivers-inactive"
+                        tabindex="-1"
+                        data-driver-tab="inactive"
+                        class="flex-1 min-h-11 px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-merapiText-secondary hover:text-merapiText-primary inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap">
+                    <span>Tidak Aktif</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tabular-nums">{{ $inactiveDriversCount }}</span>
+                </button>
+            </div>
 
-                        <div class="space-y-2 tabular-nums">
-                            @forelse($activeDrivers as $index => $d)
-                            <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-wukirsari-border/90 hover:border-emerald-300 hover:shadow-xs transition-all">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs flex items-center justify-center shrink-0">
-                                        {{ $index + 1 }}
-                                    </span>
-                                    <div class="min-w-0">
-                                        <span class="font-bold text-merapiText-primary text-xs sm:text-sm block capitalize truncate">
-                                            {{ $d->full_name }}
-                                        </span>
-                                        <span class="text-xs text-merapiText-muted block font-display tabular-nums tracking-wide">
-                                            ID: #DRV-{{ str_pad($d->id, 2, '0', STR_PAD_LEFT) }} @if($d->license_number) &bull; {{ $d->license_number }} @endif
-                                        </span>
-                                    </div>
-                                </div>
-                                <x-admin.action-group class="shrink-0">
-                                    <form action="{{ route('admin.drivers.status', $d->id) }}" method="POST" class="inline"
-                                          data-confirm-title="Nonaktifkan Driver"
-                                          data-confirm-message="Ubah status driver <strong class='text-merapiText-primary font-bold'>{{ $d->full_name }}</strong> menjadi <strong class='text-amber-700 font-bold'>TIDAK AKTIF</strong>? Driver sementara tidak akan dialokasikan ke booking."
-                                          data-confirm-type="warning"
-                                          data-confirm-text="Ya, Nonaktifkan"
-                                          data-confirm-cancel="Batal">
-                                        @csrf
-                                        <x-action-button type="edit" icon="pause" as="submit" title="Nonaktifkan driver" aria-label="Nonaktifkan driver" />
-                                    </form>
-                                    <form action="{{ route('admin.drivers.destroy', $d->id) }}" method="POST" class="inline-flex"
-                                          data-confirm-title="Hapus Driver"
-                                          data-confirm-message="Apakah Anda yakin ingin menghapus data driver <strong class='text-merapiText-primary font-bold'>{{ $d->full_name }}</strong> secara permanen dari sistem?"
-                                          data-confirm-type="danger"
-                                          data-confirm-text="Ya, Hapus Driver"
-                                          data-confirm-cancel="Batal">
-                                        @csrf
-                                        @method('DELETE')
-                                        <x-action-button type="delete" as="submit" title="Hapus driver" aria-label="Hapus driver {{ $d->full_name }}" />
-                                    </form>
-                                </x-admin.action-group>
-                            </div>
-                            @empty
-                            <div class="p-6 text-center text-merapiText-muted text-xs italic">
-                                Tidak ada driver aktif saat ini.
-                            </div>
-                            @endforelse
+            <div class="lg:grid lg:grid-cols-2 lg:divide-x lg:divide-wukirsari-border">
+                <!-- KOLOM / TAB 1: DRIVER AKTIF -->
+                <div id="panel-drivers-active" data-driver-panel="active" role="region" aria-labelledby="tab-drivers-active" class="min-w-0 lg:block">
+                    <div class="hidden lg:flex items-center justify-between px-6 py-3 bg-wukirsari-cream/30 border-b border-wukirsari-border">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-600" aria-hidden="true"></span>
+                            <h3 class="text-sm font-bold text-merapiText-primary font-display">Driver Aktif</h3>
                         </div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold tabular-nums">{{ $activeDriversCount }}</span>
+                    </div>
+
+                    <div class="divide-y divide-wukirsari-border/70 tabular-nums">
+                        @forelse($activeDrivers as $index => $d)
+                        <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 hover:bg-wukirsari-cream/40 transition-colors">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">
+                                    {{ $index + 1 }}
+                                </span>
+                                <div class="min-w-0">
+                                    <span class="font-bold text-merapiText-primary text-sm block capitalize truncate">
+                                        {{ $d->full_name }}
+                                    </span>
+                                    <span class="text-xs text-merapiText-muted block font-display tabular-nums tracking-wide truncate">
+                                        #DRV-{{ str_pad($d->id, 2, '0', STR_PAD_LEFT) }}@if($d->license_number) &bull; {{ $d->license_number }}@endif
+                                    </span>
+                                </div>
+                            </div>
+                            <x-admin.action-group class="shrink-0">
+                                <form action="{{ route('admin.drivers.status', $d->id) }}" method="POST" class="inline-flex"
+                                      data-confirm-title="Nonaktifkan Driver"
+                                      data-confirm-message="Ubah status driver <strong class='text-merapiText-primary font-bold'>{{ $d->full_name }}</strong> menjadi <strong class='text-amber-700 font-bold'>TIDAK AKTIF</strong>? Driver sementara tidak akan dialokasikan ke booking."
+                                      data-confirm-type="warning"
+                                      data-confirm-text="Ya, Nonaktifkan"
+                                      data-confirm-cancel="Batal">
+                                    @csrf
+                                    <x-action-button type="edit" icon="pause" as="submit" title="Nonaktifkan {{ $d->full_name }}" aria-label="Nonaktifkan {{ $d->full_name }}" />
+                                </form>
+                                <form action="{{ route('admin.drivers.destroy', $d->id) }}" method="POST" class="inline-flex"
+                                      data-confirm-title="Hapus Driver"
+                                      data-confirm-message="Apakah Anda yakin ingin menghapus data driver <strong class='text-merapiText-primary font-bold'>{{ $d->full_name }}</strong> secara permanen dari sistem?"
+                                      data-confirm-type="danger"
+                                      data-confirm-text="Ya, Hapus Driver"
+                                      data-confirm-cancel="Batal">
+                                    @csrf
+                                    @method('DELETE')
+                                    <x-action-button type="delete" as="submit" title="Hapus {{ $d->full_name }}" aria-label="Hapus driver {{ $d->full_name }}" />
+                                </form>
+                            </x-admin.action-group>
+                        </div>
+                        @empty
+                        <x-empty-state
+                            title="Belum ada driver aktif"
+                            description="Aktifkan driver dari tab Tidak Aktif atau tambahkan kendaraan baru."
+                            icon="user" />
+                        @endforelse
                     </div>
                 </div>
 
-                <!-- KOLOM 2: DAFTAR DRIVER YANG TIDAK AKTIF (SEBELAH KANAN) -->
-                <div class="bg-wukirsari-cream rounded-3xl border border-wukirsari-border p-5 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between pb-3 mb-4 border-b border-wukirsari-border">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                                <h3 class="text-sm font-extrabold text-merapiText-primary tracking-tight font-display">Daftar Driver yang Tidak Aktif</h3>
-                                <span class="px-2 py-0.5 rounded-full bg-slate-200 text-merapiText-primary text-xs font-bold font-display tabular-nums tracking-wide">{{ $inactiveDriversCount }}</span>
-                            </div>
+                <!-- KOLOM / TAB 2: DRIVER TIDAK AKTIF -->
+                <div id="panel-drivers-inactive" data-driver-panel="inactive" role="region" aria-labelledby="tab-drivers-inactive" class="hidden lg:block min-w-0">
+                    <div class="hidden lg:flex items-center justify-between px-6 py-3 bg-wukirsari-cream/30 border-b border-wukirsari-border">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-amber-600" aria-hidden="true"></span>
+                            <h3 class="text-sm font-bold text-merapiText-primary font-display">Driver Tidak Aktif</h3>
                         </div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tabular-nums">{{ $inactiveDriversCount }}</span>
+                    </div>
 
-                        <div class="space-y-2 tabular-nums">
-                            @forelse($inactiveDrivers as $index => $d)
-                            <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-wukirsari-border/90 hover:border-wukirsari-border transition-all">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <span class="w-6 h-6 rounded-full bg-wukirsari-sage text-merapiText-secondary font-extrabold text-xs flex items-center justify-center shrink-0">
-                                        {{ $index + 1 }}
+                    <div class="divide-y divide-wukirsari-border/70 tabular-nums">
+                        @forelse($inactiveDrivers as $index => $d)
+                        <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 hover:bg-wukirsari-cream/40 transition-colors">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center shrink-0">
+                                    {{ $index + 1 }}
+                                </span>
+                                <div class="min-w-0">
+                                    <span class="font-bold text-merapiText-primary text-sm block capitalize truncate">
+                                        {{ $d->full_name }}
                                     </span>
-                                    <div class="min-w-0">
-                                        <span class="font-bold text-merapiText-primary text-xs sm:text-sm block capitalize truncate">
-                                            {{ $d->full_name }}
-                                        </span>
-                                        <span class="text-xs text-merapiText-muted block font-display tabular-nums tracking-wide">
-                                            ID: #DRV-{{ str_pad($d->id, 2, '0', STR_PAD_LEFT) }} @if($d->license_number) &bull; {{ $d->license_number }} @endif
-                                        </span>
-                                    </div>
+                                    <span class="text-xs text-merapiText-muted block font-display tabular-nums tracking-wide truncate">
+                                        #DRV-{{ str_pad($d->id, 2, '0', STR_PAD_LEFT) }}@if($d->license_number) &bull; {{ $d->license_number }}@endif
+                                    </span>
                                 </div>
-                                <x-admin.action-group class="shrink-0">
-                                    <form action="{{ route('admin.drivers.status', $d->id) }}" method="POST" class="inline"
-                                          data-confirm-title="Aktifkan Kembali Driver"
-                                          data-confirm-message="Aktifkan kembali driver <strong class='text-merapiText-primary font-bold'>{{ $d->full_name }}</strong> untuk jadwal rotasi penugasan armada?"
-                                          data-confirm-type="success"
-                                          data-confirm-text="Ya, Aktifkan"
-                                          data-confirm-cancel="Batal">
-                                        @csrf
-                                        <x-action-button type="toggle" icon="check" as="submit" title="Aktifkan driver" aria-label="Aktifkan driver" />
-                                    </form>
-                                    <form action="{{ route('admin.drivers.destroy', $d->id) }}" method="POST" class="inline-flex"
-                                          data-confirm-title="Hapus Driver"
-                                          data-confirm-message="Apakah Anda yakin ingin menghapus data driver <strong class='text-merapiText-primary font-bold'>{{ $d->full_name }}</strong> secara permanen dari sistem?"
-                                          data-confirm-type="danger"
-                                          data-confirm-text="Ya, Hapus Driver"
-                                          data-confirm-cancel="Batal">
-                                        @csrf
-                                        @method('DELETE')
-                                        <x-action-button type="delete" as="submit" title="Hapus driver" aria-label="Hapus driver {{ $d->full_name }}" />
-                                    </form>
-                                </x-admin.action-group>
                             </div>
-                            @empty
-                            <div class="p-6 text-center text-merapiText-muted text-xs italic">
-                                Semua driver saat ini berstatus aktif.
-                            </div>
-                            @endforelse
+                            <x-admin.action-group class="shrink-0">
+                                <form action="{{ route('admin.drivers.status', $d->id) }}" method="POST" class="inline-flex"
+                                      data-confirm-title="Aktifkan Kembali Driver"
+                                      data-confirm-message="Aktifkan kembali driver <strong class='text-merapiText-primary font-bold'>{{ $d->full_name }}</strong> untuk jadwal rotasi penugasan armada?"
+                                      data-confirm-type="success"
+                                      data-confirm-text="Ya, Aktifkan"
+                                      data-confirm-cancel="Batal">
+                                    @csrf
+                                    <x-action-button type="toggle" icon="check" as="submit" title="Aktifkan {{ $d->full_name }}" aria-label="Aktifkan {{ $d->full_name }}" />
+                                </form>
+                                <form action="{{ route('admin.drivers.destroy', $d->id) }}" method="POST" class="inline-flex"
+                                      data-confirm-title="Hapus Driver"
+                                      data-confirm-message="Apakah Anda yakin ingin menghapus data driver <strong class='text-merapiText-primary font-bold'>{{ $d->full_name }}</strong> secara permanen dari sistem?"
+                                      data-confirm-type="danger"
+                                      data-confirm-text="Ya, Hapus Driver"
+                                      data-confirm-cancel="Batal">
+                                    @csrf
+                                    @method('DELETE')
+                                    <x-action-button type="delete" as="submit" title="Hapus {{ $d->full_name }}" aria-label="Hapus driver {{ $d->full_name }}" />
+                                </form>
+                            </x-admin.action-group>
                         </div>
+                        @empty
+                        <x-empty-state
+                            title="Semua driver aktif"
+                            description="Tidak ada driver yang sedang libur atau nonaktif saat ini."
+                            icon="check" />
+                        @endforelse
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
     </main>
 
@@ -291,6 +313,58 @@
                     }
                 });
             }
+
+            // Tab Mobile Driver Aktif / Tidak Aktif (dengan ARIA keyboard & sessionStorage)
+            (function () {
+                const STORAGE_KEY = 'wukirsari.armadaDriverTab';
+                const tabs = [...document.querySelectorAll('[data-driver-tab]')];
+                const panels = [...document.querySelectorAll('[data-driver-panel]')];
+                if (!tabs.length || !panels.length) return;
+
+                const activeTabCls = ['border-emerald-700', 'text-emerald-800', 'bg-white'];
+                const idleTabCls = ['border-transparent', 'text-merapiText-secondary', 'hover:text-merapiText-primary'];
+
+                function selectTab(key, focusTab = false) {
+                    const targetKey = key === 'inactive' ? 'inactive' : 'active';
+                    tabs.forEach(tab => {
+                        const isSelected = tab.getAttribute('data-driver-tab') === targetKey;
+                        tab.setAttribute('aria-selected', String(isSelected));
+                        tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+                        tab.classList.remove(...(isSelected ? idleTabCls : activeTabCls));
+                        tab.classList.add(...(isSelected ? activeTabCls : idleTabCls));
+                        if (isSelected && focusTab) tab.focus();
+                    });
+                    panels.forEach(panel => {
+                        const isSelected = panel.getAttribute('data-driver-panel') === targetKey;
+                        panel.classList.toggle('hidden', !isSelected);
+                    });
+                    try {
+                        sessionStorage.setItem(STORAGE_KEY, targetKey);
+                    } catch (e) {}
+                }
+
+                tabs.forEach((tab, idx) => {
+                    tab.addEventListener('click', () => selectTab(tab.getAttribute('data-driver-tab')));
+                    tab.addEventListener('keydown', e => {
+                        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                            e.preventDefault();
+                            const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+                            selectTab(tabs[nextIdx].getAttribute('data-driver-tab'), true);
+                        } else if (e.key === 'Home') {
+                            e.preventDefault();
+                            selectTab(tabs[0].getAttribute('data-driver-tab'), true);
+                        } else if (e.key === 'End') {
+                            e.preventDefault();
+                            selectTab(tabs[tabs.length - 1].getAttribute('data-driver-tab'), true);
+                        }
+                    });
+                });
+
+                try {
+                    const saved = sessionStorage.getItem(STORAGE_KEY);
+                    if (saved === 'inactive') selectTab('inactive');
+                } catch (e) {}
+            })();
         </script>
     </x-slot:scripts>
 
