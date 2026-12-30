@@ -192,8 +192,7 @@ input[type="time"] {
     html[data-sidebar="collapsed"] #adminSidebar .sidebar-logo-box {
         width: 2.75rem;
         height: 2.75rem;
-        padding: 0.375rem;
-        border-radius: 0.75rem;
+        padding: 0;
         margin-bottom: 0;
     }
     html[data-sidebar="collapsed"] #adminSidebar .sidebar-toggle-btn {

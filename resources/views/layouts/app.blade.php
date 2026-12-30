@@ -65,9 +65,7 @@
                 
                 <!-- Logo Brand (Logo Asli Jeep Wukirsari) -->
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3 group shrink-0 min-h-[44px] py-1">
-                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl {{ request()->routeIs('home') ? 'bg-black/40 border border-white/20' : 'bg-wukirsari-primary/10 border border-wukirsari-border' }} p-1 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform shrink-0">
-                        <img src="{{ asset('img/logo.webp') }}" alt="Logo Jeep Wukirsari" width="40" height="40" class="w-full h-full object-contain">
-                    </div>
+                    <img src="{{ asset('img/logo.webp') }}" alt="Logo Jeep Wukirsari" width="40" height="40" class="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0">
                     <div>
                         <span class="block font-display font-extrabold text-sm sm:text-base {{ request()->routeIs('home') ? 'text-white' : 'text-merapiText-primary' }} tracking-tight leading-none">
                             Jeep Wukirsari
@@ -245,9 +243,7 @@
             <!-- Header Drawer with Logo & Close button -->
             <div class="p-5 border-b border-wukirsari-border flex items-center justify-between bg-wukirsari-cream/60">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-wukirsari-primary/10 p-1 flex items-center justify-center border border-wukirsari-border">
-                        <img src="{{ asset('img/logo.webp') }}" alt="Logo Jeep Wukirsari" width="36" height="36" class="w-full h-full object-contain">
-                    </div>
+                    <img src="{{ asset('img/logo.webp') }}" alt="Logo Jeep Wukirsari" width="36" height="36" class="w-9 h-9 object-contain shrink-0">
                     <div>
                         <span class="block font-display font-bold text-sm text-merapiText-primary leading-tight">Jeep Wukirsari</span>
                         <span class="block text-xs text-merapiText-secondary">Adventure Tour</span>
@@ -395,7 +391,14 @@
     @hasSection('footer')
         @yield('footer')
     @else
-    <footer id="kontak" class="bg-wukirsari-dark text-white/80 pt-14 sm:pt-16 pb-24 lg:pb-12 border-t border-wukirsari-primary/40 relative overflow-hidden select-none mt-auto w-full max-w-full">
+    @php
+        $footerBasecamp = \App\Services\BasecampService::getSettings();
+        $footerHours = trim((string) ($footerBasecamp['operational_hours'] ?? '')) ?: '06:00 - 18:00 WIB';
+        $footerAddress = trim((string) ($footerBasecamp['basecamp_address'] ?? '')) ?: 'Wukirsari, Cangkringan, Sleman, D.I. Yogyakarta 55583';
+        $footerMapsUrl = trim((string) ($footerBasecamp['google_maps_url'] ?? '')) ?: 'https://maps.app.goo.gl/4JDthdZY315Qpf6D6';
+        $hasStickyBottomBar = request()->routeIs('packages.show', 'packages.show.alias', 'booking.create');
+    @endphp
+    <footer id="kontak" class="bg-wukirsari-dark text-white/80 pt-12 sm:pt-16 {{ $hasStickyBottomBar ? 'pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-12' : 'pb-10 lg:pb-12' }} border-t border-wukirsari-primary/40 relative overflow-hidden mt-auto w-full max-w-full">
         
         <!-- Topographic Contour Lines & Merapi Botanical Motif -->
         <div class="absolute inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
@@ -444,9 +447,7 @@
                 <!-- Kolom 1: Brand, Logo & Status Operasional (lg:col-span-5) -->
                 <div class="lg:col-span-5 space-y-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center p-2 shrink-0 shadow-md shadow-black/20">
-                            <img src="{{ asset('img/logo.webp') }}" alt="Logo Jeep Wukirsari" width="48" height="48" class="w-full h-full object-contain">
-                        </div>
+                        <img src="{{ asset('img/logo.webp') }}" alt="Logo Jeep Wukirsari" width="56" height="56" class="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0">
                         <div>
                             <span class="block font-display font-extrabold text-base sm:text-lg text-white tracking-tight leading-none">
                                 Jeep Wukirsari
@@ -463,42 +464,42 @@
 
                     <!-- Status Operasional Pill -->
                     <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs">
-                        <span class="font-medium tabular-nums">Buka Setiap Hari: 06.00 - 18.00 WIB</span>
+                        <span class="font-medium tabular-nums">Buka Setiap Hari: {{ $footerHours }}</span>
                     </div>
                 </div>
 
                 <!-- Kolom 2: Navigasi Cepat (lg:col-span-3) -->
                 <div class="lg:col-span-3">
-                    <h2 class="text-white font-bold text-xs sm:text-sm tracking-wider mb-4 font-display flex items-center gap-2">   
-                        <span>Navigasi</span>
+                    <h2 class="text-white font-bold text-xs sm:text-sm tracking-wider mb-3 sm:mb-4 font-display">
+                        Navigasi
                     </h2>
-                    <ul class="space-y-1 sm:space-y-2.5 text-xs sm:text-sm text-white/75">
+                    <ul class="grid grid-cols-2 gap-x-4 sm:block sm:space-y-2.5 text-xs sm:text-sm text-white/75">
                         <li>
-                            <a href="{{ route('home') }}" class="min-h-[44px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                            <a href="{{ route('home') }}" class="min-h-[44px] sm:min-h-0 hover:text-emerald-300 inline-flex items-center gap-1.5 transition-colors">
                                 <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Beranda</span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('home') }}#paket" class="min-h-[44px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                            <a href="{{ route('home') }}#paket" class="min-h-[44px] sm:min-h-0 hover:text-emerald-300 inline-flex items-center gap-1.5 transition-colors">
                                 <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Paket Wisata</span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('home') }}#tentang" class="min-h-[44px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                            <a href="{{ route('home') }}#tentang" class="min-h-[44px] sm:min-h-0 hover:text-emerald-300 inline-flex items-center gap-1.5 transition-colors">
                                 <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Tentang Kami</span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('home') }}#galeri" class="min-h-[44px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                            <a href="{{ route('home') }}#galeri" class="min-h-[44px] sm:min-h-0 hover:text-emerald-300 inline-flex items-center gap-1.5 transition-colors">
                                 <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Galeri Foto</span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('reviews.index') }}" class="min-h-[44px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                            <a href="{{ route('reviews.index') }}" class="min-h-[44px] sm:min-h-0 hover:text-emerald-300 inline-flex items-center gap-1.5 transition-colors">
                                 <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Ulasan Wisatawan</span>
                             </a>
@@ -508,28 +509,24 @@
 
                 <!-- Kolom 3: Basecamp & Media Sosial (lg:col-span-4) -->
                 <div class="lg:col-span-4 space-y-4">
-                    <h2 class="text-white font-bold text-xs sm:text-sm tracking-wider mb-4 font-display flex items-center gap-2">
-                        <span>Basecamp & Kontak</span>
+                    <h2 class="text-white font-bold text-xs sm:text-sm tracking-wider mb-3 sm:mb-4 font-display">
+                        Basecamp & Kontak
                     </h2>
-                    
+
                     <ul class="space-y-1 sm:space-y-2.5 text-xs sm:text-sm text-white/80">
                         <li class="flex items-center gap-2.5">
-                            <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/30" aria-hidden="true">
-                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                                    <path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/>
-                                </svg>
-                            </div>
+                            <svg class="w-4 h-4 text-emerald-300 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/>
+                            </svg>
                             <a href="{{ $globalCsWaUrl }}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-emerald-300 transition-colors font-medium tabular-nums">{{ $globalCsPhoneRaw }}</a>
                         </li>
 
                         <li class="flex items-start gap-2.5">
-                            <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/30 mt-0.5" aria-hidden="true">
-                                <svg class="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
-                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
-                                    <circle cx="12" cy="9" r="2.2" fill="currentColor"/>
-                                </svg>
-                            </div>
-                            <a href="{{ \App\Services\BasecampService::getSettings()['google_maps_url'] ?? 'https://maps.app.goo.gl/4JDthdZY315Qpf6D6' }}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] sm:min-h-0 inline-flex items-center text-white/80 hover:text-emerald-300 transition-colors leading-snug">Wukirsari, Cangkringan, Sleman, D.I. Yogyakarta 55583</a>
+                            <svg class="w-4 h-4 text-emerald-300 shrink-0 mt-3 sm:mt-0.5 fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                                <circle cx="12" cy="9" r="2.2" fill="currentColor"/>
+                            </svg>
+                            <a href="{{ $footerMapsUrl }}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] sm:min-h-0 inline-flex items-center text-white/80 hover:text-emerald-300 transition-colors leading-snug">{{ $footerAddress }}</a>
                         </li>
                     </ul>
 
@@ -538,15 +535,15 @@
                         <span class="block text-xs font-semibold text-white/75 mb-2.5">Ikuti Media Sosial</span>
                         <div class="flex items-center gap-2.5">
                             <!-- Instagram -->
-                            <a href="https://www.instagram.com/jeep_wukirsari?rpxt=Z3puazN5aDMwNm5s" target="_blank" rel="noopener noreferrer" aria-label="Instagram Jeep Wukirsari" class="btn-icon rounded-full bg-white/5 hover:bg-emerald-800 hover:text-white border border-white/10 flex items-center justify-center text-white/80 transition-all hover:-translate-y-1 shadow-sm" title="Instagram">
+                            <a href="https://www.instagram.com/jeep_wukirsari?rpxt=Z3puazN5aDMwNm5s" target="_blank" rel="noopener noreferrer" aria-label="Instagram Jeep Wukirsari" class="btn-icon rounded-full bg-white/5 hover:bg-emerald-800 hover:text-white border border-white/10 flex items-center justify-center text-white/80 transition-colors shadow-sm" title="Instagram">
                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                             </a>
                             <!-- TikTok -->
-                            <a href="https://www.tiktok.com/@antocingoh.26?_r=1&_t=ZS-9BJ4ZkjdNwK" target="_blank" rel="noopener noreferrer" aria-label="TikTok Jeep Wukirsari" class="btn-icon rounded-full bg-white/5 hover:bg-emerald-800 hover:text-white border border-white/10 flex items-center justify-center text-white/80 transition-all hover:-translate-y-1 shadow-sm" title="TikTok">
+                            <a href="https://www.tiktok.com/@antocingoh.26?_r=1&_t=ZS-9BJ4ZkjdNwK" target="_blank" rel="noopener noreferrer" aria-label="TikTok Jeep Wukirsari" class="btn-icon rounded-full bg-white/5 hover:bg-emerald-800 hover:text-white border border-white/10 flex items-center justify-center text-white/80 transition-colors shadow-sm" title="TikTok">
                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
                             </a>
                             <!-- WhatsApp -->
-                            <a href="{{ $globalCsWaUrl }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Jeep Wukirsari" class="btn-icon rounded-full bg-white/5 hover:bg-emerald-800 hover:text-white border border-white/10 flex items-center justify-center text-white/80 transition-all hover:-translate-y-1 shadow-sm" title="WhatsApp">
+                            <a href="{{ $globalCsWaUrl }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Jeep Wukirsari" class="btn-icon rounded-full bg-white/5 hover:bg-emerald-800 hover:text-white border border-white/10 flex items-center justify-center text-white/80 transition-colors shadow-sm" title="WhatsApp">
                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.004 2C6.48 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.37L2.1 21.9l4.67-1.42A9.95 9.95 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12.004 2zm5.82 14.28c-.24.68-1.2 1.25-1.68 1.33-.45.07-1.04.1-3.03-.72-2.54-1.05-4.18-3.64-4.31-3.81-.13-.17-1.03-1.37-1.03-2.61s.65-1.85.88-2.1c.23-.25.5-.31.67-.31.17 0 .34 0 .49.01.15.01.36-.06.56.43.21.5.72 1.76.78 1.89.06.13.1.28.02.45-.09.17-.13.28-.26.43-.13.15-.27.33-.39.45-.13.13-.27.27-.12.53.15.26.68 1.12 1.46 1.81 1 .89 1.84 1.17 2.1 1.3.26.13.41.11.56-.06.15-.17.65-.76.82-1.02.17-.26.35-.22.59-.13.24.09 1.52.72 1.78.85.26.13.43.2.49.31.06.11.06.64-.18 1.32z"/></svg>
                             </a>
                         </div>
@@ -558,12 +555,12 @@
             <!-- 3. BOTTOM COPYRIGHT & LEGAL BAR -->
             <div class="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs text-white/75 gap-3 text-center md:text-left">
                 <p class="tabular-nums">© {{ date('Y') }} <span class="text-white font-medium">Jeep Wukirsari Adventure Tour</span>. Seluruh hak cipta dilindungi.</p>
-                <div class="flex flex-col sm:flex-row items-center gap-1 sm:gap-4 text-white/75">
-                    <a href="{{ route('terms') }}" class="min-h-[44px] py-2.5 sm:min-h-0 sm:py-0 inline-flex items-center hover:text-emerald-300 transition-colors">Syarat & Ketentuan</a>
+                <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-white/75">
+                    <a href="{{ route('terms') }}" class="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-emerald-300 transition-colors">Syarat & Ketentuan</a>
                     <span class="hidden sm:inline text-white/20" aria-hidden="true">•</span>
-                    <a href="{{ route('privacy') }}" class="min-h-[44px] py-2.5 sm:min-h-0 sm:py-0 inline-flex items-center hover:text-emerald-300 transition-colors">Kebijakan Privasi</a>
+                    <a href="{{ route('privacy') }}" class="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-emerald-300 transition-colors">Kebijakan Privasi</a>
                     <span class="hidden sm:inline text-white/20" aria-hidden="true">•</span>
-                    <a href="{{ $globalCsWaUrl }}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] py-2.5 sm:min-h-0 sm:py-0 inline-flex items-center hover:text-emerald-300 transition-colors">Pusat Bantuan</a>
+                    <a href="{{ $globalCsWaUrl }}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-emerald-300 transition-colors">Pusat Bantuan</a>
                 </div>
             </div>
 

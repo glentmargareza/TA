@@ -49,9 +49,7 @@
         <!-- Logo & Brand Header (+ Desktop Collapse Toggle) -->
         <div class="sidebar-header relative flex flex-col items-center pb-5 border-b border-white/10 mb-5">
             <a href="{{ route('admin.dashboard') }}" data-sidebar-label="Jeep Wukirsari" class="flex flex-col items-center text-center group">
-                <div class="sidebar-logo-box relative w-16 h-16 rounded-2xl bg-white/10 p-2.5 border border-white/20 shadow-md flex items-center justify-center mb-2.5 group-hover:scale-105 transition-all duration-200 shrink-0">
-                    <img src="{{ asset('img/logo.webp') }}" alt="Logo Jeep Wukirsari" width="64" height="64" class="w-full h-full object-contain">
-                </div>
+                <img src="{{ asset('img/logo.webp') }}" alt="Logo Jeep Wukirsari" width="56" height="56" class="sidebar-logo-box w-14 h-14 object-contain mb-2 shrink-0">
                 <span class="sidebar-label block font-black text-sm text-white tracking-wide leading-tight font-display group-hover:text-emerald-200 transition-colors">
                     Jeep Wukirsari
                 </span>
