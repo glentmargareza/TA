@@ -3461,17 +3461,22 @@ class AdminController extends Controller
         $token = $rawQuery;
         if (filter_var($rawQuery, FILTER_VALIDATE_URL)) {
             $parsedUrl = parse_url($rawQuery);
+            $extracted = '';
             if (! empty($parsedUrl['query'])) {
                 parse_str($parsedUrl['query'], $queryParams);
-                if (! empty($queryParams['code']) && is_string($queryParams['code'])) {
-                    $token = trim($queryParams['code']);
-                } elseif (! empty($queryParams['booking_code']) && is_string($queryParams['booking_code'])) {
-                    $token = trim($queryParams['booking_code']);
+                foreach (['token', 'code', 'booking_code'] as $key) {
+                    if (! empty($queryParams[$key]) && is_string($queryParams[$key])) {
+                        $extracted = trim($queryParams[$key]);
+                        break;
+                    }
                 }
-            } else {
-                $segments = explode('/', trim($parsedUrl['path'] ?? '', '/'));
-                $token = trim((string) end($segments));
             }
+            // Fallback ke segmen terakhir path URL (mis. /tiket/WKR-XXXXXX) bila query tidak berisi token/code
+            if ($extracted === '' && ! empty($parsedUrl['path'])) {
+                $segments = explode('/', trim($parsedUrl['path'], '/'));
+                $extracted = trim((string) end($segments));
+            }
+            $token = $extracted;
         }
 
         if ($token === '' || mb_strlen($token) > 100 || ! preg_match('/^[A-Za-z0-9\-_]+$/', $token)) {
@@ -3735,9 +3740,13 @@ class AdminController extends Controller
         }
 
         $cleanCode = strtoupper(trim($code));
+        $rawToken = trim($code);
 
-        return DB::transaction(function () use ($cleanCode) {
-            $booking = Booking::where('booking_code', $cleanCode)->lockForUpdate()->firstOrFail();
+        return DB::transaction(function () use ($cleanCode, $rawToken) {
+            $booking = Booking::where('booking_code', $cleanCode)
+                ->orWhere('qr_token', $rawToken)
+                ->lockForUpdate()
+                ->firstOrFail();
 
             if ($booking->booking_status !== 'DP_PAID' || (float) $booking->remaining_amount <= 0) {
                 return redirect()->route('admin.scan', $booking->booking_code)

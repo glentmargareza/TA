@@ -80,20 +80,6 @@
         <!-- Main Body Content -->
         <main class="p-3 sm:p-6 lg:p-8 space-y-4 sm:space-y-6">
 
-            <!-- Flash Alert (Status Box) -->
-            <div id="statusToast" class="hidden rounded-2xl p-4 transition-all duration-300 shadow-sm border">
-                <div class="flex items-start gap-3">
-                    <div id="toastIcon" class="shrink-0 mt-0.5"></div>
-                    <div class="flex-1">
-                        <h4 id="toastTitle" class="text-sm font-bold"></h4>
-                        <p id="toastMessage" class="text-xs mt-0.5"></p>
-                    </div>
-                    <button type="button" onclick="closeToast()" aria-label="Tutup notifikasi" title="Tutup notifikasi" class="btn-icon rounded-xl text-merapiText-muted hover:text-merapiText-secondary hover:bg-black/5 inline-flex items-center justify-center cursor-pointer shrink-0">
-                        <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                    </button>
-                </div>
-            </div>
-
             <!-- Grid Scanner & Quick Action -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 
@@ -550,7 +536,7 @@
                             type="button" 
                             id="btnConfirmSettle" 
                             onclick="submitSettlement()" 
-                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-md shadow-emerald-950/20 cursor-pointer active:scale-95"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-md shadow-emerald-950/20 cursor-pointer active:scale-95"
                         >
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                             <span id="btnConfirmText">Ya, Pelunasan Diterima</span>
@@ -780,9 +766,13 @@
                     body: JSON.stringify({ token: tokenOrCode })
                 });
 
-                const data = await response.json();
+                const data = await response.json().catch(() => null);
 
-                if (response.ok && data.status !== 'error') {
+                if (response.status === 419) {
+                    showToast('error', 'Sesi Berakhir', 'Sesi login Anda habis (419). Silakan muat ulang halaman lalu coba lagi.');
+                } else if (!data) {
+                    showToast('error', 'Respons Tidak Valid', `Server mengembalikan respons tidak terduga (HTTP ${response.status}).`);
+                } else if (response.ok && data.status !== 'error') {
                     // Valid booking found (DP_PAID, FULL_PAID, or WARNING)
                     openBookingModal(data);
                     showToast('success', 'E-Tiket Ditemukan!', data.message);
@@ -816,7 +806,8 @@
             document.getElementById('modalTimeSlot').textContent = b.time_slot;
             document.getElementById('modalPax').textContent = b.passenger_count;
             document.getElementById('modalJeepCount').textContent = b.jeep_quantity;
-            document.getElementById('modalArrivalType').textContent = b.arrival_type === 'SHUTTLE' ? 'Shuttle / Dijemput' : 'Langsung ke Loket Basecamp';
+            const arrival = String(b.arrival_type || '').toLowerCase();
+            document.getElementById('modalArrivalType').textContent = (arrival === 'pickup' || arrival === 'shuttle') ? 'Shuttle / Dijemput' : 'Langsung ke Loket Basecamp';
             
             document.getElementById('modalTotalAmount').textContent = b.formatted_total;
             document.getElementById('modalPaidAmount').textContent = b.formatted_paid;
@@ -830,13 +821,16 @@
             const btnConfirm = document.getElementById('btnConfirmSettle');
             const btnETicket = document.getElementById('btnViewETicket');
 
-            // Reset Section States
+            // Reset Section & Button States (hindari tombol macet disabled/spinner pada scan ke-2)
             settlementSection.classList.add('hidden');
             alreadyPaidSection.classList.add('hidden');
             warningSection.classList.add('hidden');
             btnConfirm.classList.add('hidden');
+            btnConfirm.disabled = false;
+            btnConfirm.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span id="btnConfirmText">Ya, Pelunasan Diterima</span>`;
             btnETicket.classList.remove('hidden');
             btnETicket.href = b.ticket_url;
+            btnETicket.innerHTML = `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg><span>Lihat E-Tiket</span>`;
 
             if (lookupResponse.code === 'DP_PAID') {
                 // Siap Dilunasi
@@ -880,6 +874,13 @@
             document.getElementById('bookingModal').classList.add('hidden');
             currentBookingData = null;
         }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('bookingModal');
+                if (modal && !modal.classList.contains('hidden')) closeModal();
+            }
+        });
 
         function togglePaymentMethod(radio) {
             selectedMethod = radio.value;
@@ -931,9 +932,17 @@
                     })
                 });
 
-                const resData = await response.json();
+                const resData = await response.json().catch(() => null);
 
-                if (response.ok && resData.status === 'success') {
+                if (response.status === 419) {
+                    showToast('error', 'Sesi Berakhir', 'Sesi login Anda habis (419). Silakan muat ulang halaman lalu coba lagi.');
+                    btnConfirm.disabled = false;
+                    btnConfirm.innerHTML = origHtml;
+                } else if (!resData) {
+                    showToast('error', 'Respons Tidak Valid', `Server mengembalikan respons tidak terduga (HTTP ${response.status}).`);
+                    btnConfirm.disabled = false;
+                    btnConfirm.innerHTML = origHtml;
+                } else if (response.ok && resData.status === 'success') {
                     // Sukses!
                     playBeepSound();
                     showToast('success', 'Pelunasan Berhasil!', resData.message);

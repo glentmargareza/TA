@@ -67,10 +67,10 @@ class TicketController extends Controller
         $code = strtoupper(trim($code));
         $booking = Booking::with(['package', 'slot'])->where('booking_code', $code)->first();
 
-        // Jika user sudah login sebagai admin, langsung redirect ke halaman admin scan
+        // Jika user sudah login sebagai admin aktif, langsung redirect ke halaman admin scan
         /** @var User|null $user */
         $user = Auth::user();
-        if ($user && $user->role === 'admin') {
+        if ($user && $user->isAdmin()) {
             return redirect()->route('admin.scan', $code);
         }
 
