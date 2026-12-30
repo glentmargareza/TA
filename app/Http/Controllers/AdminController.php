@@ -2356,7 +2356,7 @@ class AdminController extends Controller
             'dp_percentage' => 30,
             'max_pax_per_jeep' => 4,
             'checkin_lead_minutes' => 30,
-            'google_maps_url' => 'https://maps.google.com/?q=-7.6475,110.4560',
+            'google_maps_url' => 'https://maps.app.goo.gl/4JDthdZY315Qpf6D6',
             'hero_badge' => 'Offroad Lereng Merapi',
             'hero_headline' => 'Jelajahi Keindahan Alam Merapi Bersama Jeep Wukirsari',
             'hero_subtitle' => 'Rasakan petualangan seru menyusuri jalur lava dan menikmati panorama Merapi bersama pemandu lokal berpengalaman.',

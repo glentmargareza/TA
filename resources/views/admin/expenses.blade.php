@@ -148,7 +148,7 @@
             </x-admin.filter-card>
 
             <!-- C. TABEL DATA PENGELUARAN -->
-            <x-admin.table class="table-custom-container" data-table-container="true" table-class="w-full text-left text-xs border-collapse">
+            <x-admin.table class="table-custom-container" data-table-container="true" table-class="w-full text-left text-xs border-collapse min-w-[680px]">
                 <x-slot:mobile>
                     @forelse($expenses as $expense)
                     @php
@@ -165,14 +165,14 @@
                         ];
                     @endphp
                     <div class="p-4 space-y-2.5">
-                        <div class="flex items-start justify-between gap-2">
-                            <div class="font-extrabold text-sm text-merapiText-primary font-display min-w-0">{{ $expense->name }}</div>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border shrink-0 bg-wukirsari-sage text-merapiText-primary border-wukirsari-border">{{ $expense->category }}</span>
+                        <div class="flex flex-col items-start gap-1.5">
+                            <div class="font-extrabold text-sm text-merapiText-primary font-display min-w-0 break-words w-full">{{ $expense->name }}</div>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border max-w-full bg-wukirsari-sage text-merapiText-primary border-wukirsari-border">{{ $expense->category }}</span>
                         </div>
                         <div class="space-y-1 text-xs text-merapiText-secondary">
                             <div class="flex items-baseline justify-between gap-2">
                                 <span class="text-merapiText-muted shrink-0">Nominal:</span>
-                                <span class="font-black text-sm text-merapiText-primary font-display money">{{ $expense->formatted_amount }}</span>
+                                <span class="font-bold text-sm text-merapiText-primary font-display money">{{ $expense->formatted_amount }}</span>
                             </div>
                             <div class="flex items-baseline justify-between gap-2">
                                 <span class="text-merapiText-muted shrink-0">Tanggal:</span>
@@ -387,7 +387,7 @@
     </div>
 
     <div id="modalCreateExpense" role="dialog" aria-modal="true" aria-label="Tambah Catatan Pengeluaran" onclick="if(event.target === this) closeCreateExpenseModal()" class="fixed inset-0 z-50 bg-slate-900/60 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-        <div id="modalCreateExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-xl w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
+        <div id="modalCreateExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-xl w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[90dvh]">
             
             <div class="p-5 sm:p-6 bg-wukirsari-cream/80 border-b border-wukirsari-border text-merapiText-primary flex items-center justify-between gap-4 shrink-0">
                 <div class="flex items-center gap-3">
@@ -446,7 +446,7 @@
                     </label>
                     <div class="relative">
                         <span class="absolute left-3.5 top-2.5 text-xs font-bold text-merapiText-muted">Rp</span>
-                        <input type="text" id="create_amount_display" required placeholder="0" oninput="handleCurrencyInput(this, 'create_amount')" class="w-full pl-10 pr-3.5 py-2.5 text-xs font-bold text-merapiText-primary rounded-xl border border-wukirsari-border focus:ring-2 focus:ring-emerald-500 bg-white font-display tabular-nums tracking-wide">
+                        <input type="text" inputmode="numeric" id="create_amount_display" required placeholder="0" oninput="handleCurrencyInput(this, 'create_amount')" class="w-full pl-10 pr-3.5 py-2.5 text-xs font-bold text-merapiText-primary rounded-xl border border-wukirsari-border focus:ring-2 focus:ring-emerald-500 bg-white font-display tabular-nums tracking-wide">
                         <input type="hidden" id="create_amount" name="amount" required value="">
                     </div>
                     <p class="text-xs text-merapiText-secondary mt-1">Ketikkan angka murni, format rupiah akan terisi otomatis.</p>
@@ -484,7 +484,7 @@
     </div>
 
     <div id="modalEditExpense" role="dialog" aria-modal="true" aria-label="Edit Catatan Pengeluaran" onclick="if(event.target === this) closeEditExpenseModal()" class="fixed inset-0 z-50 bg-slate-900/60 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-        <div id="modalEditExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-xl w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
+        <div id="modalEditExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-xl w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[90dvh]">
             
             <div class="p-5 sm:p-6 bg-wukirsari-cream/80 border-b border-wukirsari-border text-merapiText-primary flex items-center justify-between gap-4 shrink-0">
                 <div class="flex items-center gap-3">
@@ -546,7 +546,7 @@
                     </label>
                     <div class="relative">
                         <span class="absolute left-3.5 top-2.5 text-xs font-bold text-merapiText-muted">Rp</span>
-                        <input type="text" id="edit_amount_display" required placeholder="0" oninput="handleCurrencyInput(this, 'edit_amount')" class="w-full pl-10 pr-3.5 py-2.5 text-xs font-bold text-merapiText-primary rounded-xl border border-wukirsari-border focus:ring-2 focus:ring-emerald-500 bg-white font-display tabular-nums tracking-wide">
+                        <input type="text" inputmode="numeric" id="edit_amount_display" required placeholder="0" oninput="handleCurrencyInput(this, 'edit_amount')" class="w-full pl-10 pr-3.5 py-2.5 text-xs font-bold text-merapiText-primary rounded-xl border border-wukirsari-border focus:ring-2 focus:ring-emerald-500 bg-white font-display tabular-nums tracking-wide">
                         <input type="hidden" id="edit_amount" name="amount" required value="">
                     </div>
                 </div>
@@ -604,7 +604,7 @@
     </div>
 
     <div id="modalDetailExpense" role="dialog" aria-modal="true" aria-label="Rincian Pengeluaran" onclick="if(event.target === this) closeDetailExpenseModal()" class="fixed inset-0 z-50 bg-slate-900/60 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-        <div id="modalDetailExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-lg w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
+        <div id="modalDetailExpenseCard" class="bg-white rounded-3xl shadow-2xl max-w-lg w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[90dvh]">
             
             <div class="p-5 sm:p-6 bg-wukirsari-cream/80 border-b border-wukirsari-border text-merapiText-primary flex items-center justify-between gap-4 shrink-0">
                 <div class="flex items-center gap-3">
@@ -681,7 +681,7 @@
     </div>
 
     <div id="modalReceiptLightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Bukti Pengeluaran" onclick="if(event.target === this) closeLightbox()" class="fixed inset-0 z-50 bg-black/90 hidden flex items-center justify-center p-4">
-        <div class="relative max-w-4xl max-h-[90vh] flex flex-col items-center">
+        <div class="relative max-w-4xl max-h-[90dvh] flex flex-col items-center">
             <button type="button" onclick="closeLightbox()" class="absolute -top-12 right-0 min-h-[40px] inline-flex items-center gap-1.5 text-white hover:text-white px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold transition cursor-pointer">
                 <x-icon name="x-mark" class="w-4 h-4" />
                 <span>Tutup</span>
@@ -884,18 +884,18 @@
                                     img.className = 'w-full h-full object-cover';
 
                                     const overlay = document.createElement('div');
-                                    overlay.className = 'absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2';
+                                    overlay.className = 'absolute inset-0 bg-black/40 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100 transition-opacity flex items-center justify-center gap-2';
 
                                     const zoomBtn = document.createElement('button');
                                     zoomBtn.type = 'button';
-                                    zoomBtn.className = 'px-3 py-1.5 rounded-lg bg-white/90 text-merapiText-primary text-xs font-bold shadow hover:bg-white transition cursor-pointer';
+                                    zoomBtn.className = 'min-h-[44px] sm:min-h-0 inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-white/95 text-merapiText-primary text-xs font-bold shadow hover:bg-white transition cursor-pointer';
                                     zoomBtn.textContent = 'Perbesar Gambar';
                                     zoomBtn.addEventListener('click', () => openLightbox(safeReceiptUrl, safeName));
 
                                     const dlLink = document.createElement('a');
                                     dlLink.href = safeReceiptUrl;
                                     dlLink.setAttribute('download', '');
-                                    dlLink.className = 'px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold shadow hover:bg-emerald-800 transition';
+                                    dlLink.className = 'min-h-[44px] sm:min-h-0 inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold shadow hover:bg-emerald-800 transition';
                                     dlLink.textContent = 'Unduh';
 
                                     overlay.appendChild(zoomBtn);

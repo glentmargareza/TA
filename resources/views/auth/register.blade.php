@@ -3,7 +3,7 @@
 @section('title', 'Daftar Akun Wisatawan | Jeep Wukirsari Adventure')
 
 @section('content')
-<div class="py-12 sm:py-16 bg-wukirsari-cream min-h-[calc(100vh-80px)] flex items-center">
+<div class="py-12 sm:py-16 bg-wukirsari-cream min-h-[calc(100dvh-64px)] sm:min-h-[calc(100dvh-80px)] flex items-center">
     <div class="max-w-md w-full mx-auto px-4 sm:px-6">
 
         <div class="bg-white rounded-3xl border border-wukirsari-border p-6 sm:p-8 shadow-sm space-y-6">
@@ -82,7 +82,7 @@
             <div class="text-center pt-2">
                 <p class="text-xs text-merapiText-secondary">
                     Sudah memiliki akun? 
-                    <a href="{{ route('login') }}" class="font-bold text-wukirsari-primary hover:underline">Masuk di sini</a>
+                    <a href="{{ route('login') }}" class="min-h-[44px] sm:min-h-0 inline-flex items-center font-bold text-wukirsari-primary hover:underline">Masuk di sini</a>
                 </p>
             </div>
 

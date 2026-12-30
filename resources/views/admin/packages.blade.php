@@ -56,7 +56,7 @@
                                       data-confirm-text="{{ $pkg->is_active ? 'Ya, Nonaktifkan' : 'Ya, Aktifkan' }}"
                                       data-confirm-cancel="Batal">
                                     @csrf
-                                    <button type="submit" class="min-h-10 sm:min-h-0 inline-flex items-center px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shadow-2xs {{ $pkg->is_active ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-wukirsari-sage text-merapiText-secondary border border-wukirsari-border' }}">
+                                    <button type="submit" class="min-h-11 lg:min-h-0 inline-flex items-center px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shadow-2xs {{ $pkg->is_active ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-wukirsari-sage text-merapiText-secondary border border-wukirsari-border' }}">
                                         {{ $pkg->is_active ? 'Aktif' : 'Draft' }}
                                     </button>
                                 </form>
@@ -256,7 +256,7 @@
 
     <!-- MODAL: Tambah Paket Baru -->
     <div id="modalCreatePackage" role="dialog" aria-modal="true" aria-labelledby="modalCreatePkgTitle" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
-        <div id="modalCreatePackageCard" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0">
+        <div id="modalCreatePackageCard" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90dvh] overflow-y-auto shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0">
             <div class="p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white z-10">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shadow-xs">
@@ -358,7 +358,7 @@
 
     <!-- MODAL: Edit Paket Wisata -->
     <div id="modalEditPackage" role="dialog" aria-modal="true" aria-labelledby="modalEditPkgTitle" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200 select-none">
-        <div id="modalEditPackageCard" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0">
+        <div id="modalEditPackageCard" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90dvh] overflow-y-auto shadow-2xl border border-wukirsari-border transform transition-all duration-200 scale-95 opacity-0">
             <div class="p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white z-10">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shadow-xs">

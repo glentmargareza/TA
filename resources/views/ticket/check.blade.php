@@ -39,7 +39,7 @@
             {{-- Header Kode & Badge --}}
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-wukirsari-border pb-4">
                 <div class="min-w-0">
-                    <span class="text-xs text-xs font-semibold text-merapiText-muted uppercase tracking-wider block">
+                    <span class="text-xs font-semibold text-merapiText-muted block">
                         Kode Reservasi
                     </span>
                     <span class="text-base sm:text-xl font-display tabular-nums tracking-wide font-bold text-wukirsari-primary whitespace-nowrap tracking-wide">
@@ -78,15 +78,15 @@
             {{-- Informasi Detail Booking --}}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 py-1 text-xs sm:text-sm">
                 <div class="space-y-0.5">
-                    <span class="text-xs text-xs font-semibold text-merapiText-muted uppercase tracking-wider block">Nama Pemesan</span>
+                    <span class="text-xs font-semibold text-merapiText-muted block">Nama Pemesan</span>
                     <span class="font-bold text-merapiText-primary block text-sm">{{ $booking->customer_name }}</span>
                 </div>
                 <div class="space-y-0.5">
-                    <span class="text-xs text-xs font-semibold text-merapiText-muted uppercase tracking-wider block">Paket Wisata</span>
+                    <span class="text-xs font-semibold text-merapiText-muted block">Paket Wisata</span>
                     <span class="font-bold text-merapiText-primary block text-sm">{{ $booking->package->name ?? '-' }}</span>
                 </div>
                 <div class="space-y-0.5">
-                    <span class="text-xs text-xs font-semibold text-merapiText-muted uppercase tracking-wider block">Jadwal Tour</span>
+                    <span class="text-xs font-semibold text-merapiText-muted block">Jadwal Tour</span>
                     <div class="font-bold text-merapiText-primary text-xs sm:text-sm tabular-nums flex flex-col sm:flex-row sm:flex-wrap sm:items-baseline gap-0.5 sm:gap-x-2">
                         <span class="whitespace-nowrap">{{ \Carbon\Carbon::parse($booking->trip_date)->translatedFormat('d M Y') }}</span>
                         @if($booking->slot)
@@ -95,7 +95,7 @@
                     </div>
                 </div>
                 <div class="space-y-0.5">
-                    <span class="text-xs text-xs font-semibold text-merapiText-muted uppercase tracking-wider block">Peserta &amp; Armada</span>
+                    <span class="text-xs font-semibold text-merapiText-muted block">Peserta &amp; Armada</span>
                     <span class="font-bold text-merapiText-primary block text-xs sm:text-sm tabular-nums">
                         {{ $booking->passenger_count }} Orang <span class="text-merapiText-secondary font-medium">({{ $booking->jeep_quantity }} Jeep)</span>
                     </span>

@@ -58,12 +58,12 @@
                 MENUNGGU PEMBAYARAN
             </span>
             @elseif($booking->booking_status === 'CANCELLED')
-            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-rose-100 text-rose-700 text-xs font-black border border-rose-200">
+            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200">
                 <span class="w-2 h-2 rounded-full bg-rose-500"></span>
                 DIBATALKAN
             </span>
             @else
-            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-wukirsari-sage text-merapiText-primary text-xs font-black border border-wukirsari-border">
+            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-wukirsari-sage text-merapiText-primary text-xs font-bold border border-wukirsari-border">
                 {{ $booking->booking_status }}
             </span>
             @endif
@@ -76,7 +76,7 @@
             <div class="px-5 py-4 border-b border-[#E2EAE3] bg-[#F7F7F2] flex items-center justify-between">
                 <div>
                     <span class="text-xs text-merapiText-muted uppercase tracking-widest font-semibold block">Kode Booking</span>
-                    <span class="font-display tabular-nums tracking-wide font-black text-lg text-[#1E3F20] tracking-wide">{{ $booking->booking_code }}</span>
+                    <span class="font-display tabular-nums tracking-wide font-extrabold text-lg text-[#1E3F20]">{{ $booking->booking_code }}</span>
                 </div>
                 <div class="text-right">
                     <span class="text-xs text-merapiText-muted uppercase tracking-widest font-semibold block">Pemesan</span>
@@ -118,7 +118,7 @@
                     @if($booking->remaining_amount > 0)
                     <div class="flex items-center justify-between text-xs border-t border-[#E2EAE3] pt-2">
                         <span class="font-bold text-[#19231A]">Sisa Bayar di Loket</span>
-                        <span class="font-black text-amber-700">Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }}</span>
+                        <span class="font-extrabold text-amber-700">Rp {{ number_format($booking->remaining_amount, 0, ',', '.') }}</span>
                     </div>
                     @endif
                 </div>
@@ -152,9 +152,9 @@
                 <span class="font-bold text-[#19231A] text-xs block">Basecamp Jeep Wukirsari</span>
                 <span class="text-xs text-[#526054] block break-words">Kapanewon Cangkringan, Sleman, D.I. Yogyakarta</span>
             </div>
-            <a href="https://maps.app.goo.gl/hCfpPScNLVMCRwcj7"
+            <a href="{{ \App\Services\BasecampService::getSettings()['google_maps_url'] ?? 'https://maps.app.goo.gl/4JDthdZY315Qpf6D6' }}"
                target="_blank" rel="noopener noreferrer"
-               class="min-h-10 sm:min-h-0 flex-shrink-0 ml-2 text-xs font-semibold text-[#1E3F20] hover:text-[#265029] flex items-center gap-1 transition-colors">
+               class="min-h-[44px] sm:min-h-0 flex-shrink-0 ml-2 text-xs font-semibold text-[#1E3F20] hover:text-[#265029] flex items-center gap-1 transition-colors">
                 Lihat Lokasi
                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
@@ -167,7 +167,7 @@
             @if($canOpenFullTicket)
             <div class="text-center mb-4">
                 <a href="{{ route('booking.success', ['code' => $booking->booking_code, 'token' => $booking->qr_token]) }}"
-                   class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1E3F20] hover:bg-[#265029] text-white text-xs font-bold transition-colors shadow-sm">
+                   class="min-h-[44px] sm:min-h-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1E3F20] hover:bg-[#265029] text-white text-xs font-bold transition-colors shadow-sm">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/>
                     </svg>
@@ -187,7 +187,7 @@
         <div class="border-t border-[#E2EAE3] pt-4 text-center">
             <p class="text-xs text-merapiText-muted mb-1.5">Petugas Basecamp?</p>
             <a href="{{ route('admin.scan', strtoupper($code)) }}"
-               class="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 text-xs font-semibold text-[#526054] hover:text-[#1E3F20] transition-colors border border-[#E2EAE3] rounded-full px-4 py-1.5 hover:border-[#1E3F20] bg-white">
+               class="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-xs font-semibold text-[#526054] hover:text-[#1E3F20] transition-colors border border-[#E2EAE3] rounded-full px-4 py-1.5 hover:border-[#1E3F20] bg-white">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                 </svg>

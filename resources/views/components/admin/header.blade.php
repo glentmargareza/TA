@@ -5,7 +5,7 @@
     'maxWidth' => null,
 ])
 
-<header {{ $attributes->merge(['class' => 'bg-white border-b border-wukirsari-border px-4 sm:px-8 py-4 sm:py-5 sticky top-0 z-20 shadow-2xs']) }}>
+<header {{ $attributes->merge(['class' => 'bg-white border-b border-wukirsari-border px-4 sm:px-8 py-4 sm:py-5 md:sticky md:top-0 z-20 shadow-2xs']) }}>
     <div class="{{ $maxWidth ? $maxWidth . ' mx-auto w-full' : 'w-full' }} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <div class="flex items-center gap-2.5 flex-wrap">

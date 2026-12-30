@@ -117,7 +117,7 @@
                         $bStatusMap = [
                             'FULL_PAID' => ['LUNAS', 'bg-emerald-100 text-emerald-800'],
                             'DP_PAID' => ['DP TERBAYAR', 'bg-amber-100 text-amber-800'],
-                            'WAITING_CONFIRMATION' => ['VERIFIKASI', 'bg-blue-100 text-blue-800'],
+                            'WAITING_CONFIRMATION' => ['VERIFIKASI', 'bg-sky-100 text-sky-800'],
                             'COMPLETED' => ['SELESAI', 'bg-wukirsari-sage text-merapiText-primary'],
                             'CANCELLED' => ['DIBATALKAN', 'bg-rose-100 text-rose-800'],
                         ];
@@ -125,7 +125,7 @@
                     @endphp
                     <div class="p-4 space-y-2.5">
                         <div class="flex items-start justify-between gap-2">
-                            <button type="button" data-booking="{{ json_encode($detailDataM) }}" onclick="openBookingDetailModal(this)" class="min-h-11 sm:min-h-0 inline-flex items-center font-display tabular-nums tracking-wide font-bold text-sm text-merapiText-primary hover:text-emerald-700 text-left whitespace-nowrap cursor-pointer">
+                            <button type="button" data-booking="{{ json_encode($detailDataM) }}" onclick="openBookingDetailModal(this)" class="min-h-11 lg:min-h-0 inline-flex items-center font-display tabular-nums tracking-wide font-bold text-sm text-merapiText-primary hover:text-emerald-700 text-left whitespace-nowrap cursor-pointer">
                                 {{ $b->booking_code }}
                             </button>
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 {{ $bStatCls }}">{{ $bStatText }}</span>
@@ -185,13 +185,13 @@
                                 <x-slot:more>
                                     @if($hasPaymentActionM)
                                     <button type="button" role="menuitem" data-assign='@json($assignDataM)' onclick="openAssignModal(this)"
-                                            class="w-full min-h-[40px] flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-merapiText-primary hover:bg-wukirsari-sage transition-colors cursor-pointer">
+                                            class="w-full min-h-11 lg:min-h-[40px] flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-merapiText-primary hover:bg-wukirsari-sage transition-colors cursor-pointer">
                                         <x-icon name="user" class="w-4 h-4 text-emerald-700 shrink-0" />
                                         <span>Atur / Ganti Driver</span>
                                     </button>
                                     @endif
                                     <button type="button" role="menuitem" data-reschedule='@json($rescheduleDataM)' onclick="openRescheduleModal(this)"
-                                            class="w-full min-h-[40px] flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-merapiText-primary hover:bg-wukirsari-sage transition-colors cursor-pointer">
+                                            class="w-full min-h-11 lg:min-h-[40px] flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-merapiText-primary hover:bg-wukirsari-sage transition-colors cursor-pointer">
                                         <x-icon name="calendar" class="w-4 h-4 text-sky-700 shrink-0" />
                                         <span>Ganti Jadwal / Reschedule</span>
                                     </button>
@@ -321,8 +321,8 @@
                                         </span>
                                     </div>
                                     @elseif($b->booking_status === 'WAITING_CONFIRMATION')
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-sky-700"></span>
                                         MENUNGGU VERIFIKASI
                                     </span>
                                     @elseif($b->booking_status === 'CANCELLED')
@@ -471,7 +471,7 @@
             </x-admin.table>
 
             <div id="modalBookingDetail" role="dialog" aria-modal="true" aria-labelledby="detail_booking_code" onclick="if(event.target === this) closeBookingDetailModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 sm:p-6 hidden transition-opacity duration-200">
-                <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-wukirsari-border overflow-hidden text-merapiText-primary">
+                <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90dvh] flex flex-col shadow-2xl border border-wukirsari-border overflow-hidden text-merapiText-primary">
                     
                     <div class="px-6 py-4 border-b border-wukirsari-border flex items-center justify-between bg-wukirsari-cream/80 shrink-0">
                         <div>

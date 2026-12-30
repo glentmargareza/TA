@@ -12,6 +12,12 @@
                 top: 0;
                 animation: scanLaser 2.2s ease-in-out infinite;
             }
+            @media (prefers-reduced-motion: reduce) {
+                .laser-line {
+                    animation: none;
+                    top: 50%;
+                }
+            }
 
             /* html5-qrcode video styling override */
             #reader {
@@ -35,7 +41,7 @@
     </x-slot:head>
         
     <!-- Header Banner -->
-    <header class="bg-white border-b border-wukirsari-border px-3.5 sm:px-8 py-2 sm:py-5 sticky top-0 z-20 shadow-2xs">
+    <header class="bg-white border-b border-wukirsari-border px-3.5 sm:px-8 py-2 sm:py-5 md:sticky md:top-0 z-20 shadow-2xs">
         <div class="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
             <div class="flex items-center justify-between gap-2 w-full sm:w-auto">
                 <div class="min-w-0">
@@ -123,9 +129,9 @@
                         <div id="reader" class="w-full h-full"></div>
 
                         <!-- Scanner Viewport Frame & Laser overlay (Visible only while scanning) -->
-                        <div id="scannerOverlay" class="absolute inset-0 pointer-events-none hidden flex-col items-center justify-center p-6">
+                        <div id="scannerOverlay" class="absolute inset-0 pointer-events-none hidden flex-col items-center justify-center p-3 sm:p-6">
                             <!-- Target Bounding Box -->
-                            <div class="relative w-64 h-64 sm:w-72 sm:h-72 border-2 border-emerald-400/80 rounded-2xl shadow-[0_0_20px_rgba(16,185,129,0.35)] flex items-center justify-center overflow-hidden">
+                            <div class="relative w-56 h-56 sm:w-72 sm:h-72 border-2 border-emerald-400/80 rounded-2xl flex items-center justify-center overflow-hidden">
                                 
                                 <!-- Corner Accents -->
                                 <div class="absolute top-0 left-0 w-6 h-6 border-t-4 border-l-4 border-emerald-400 rounded-tl-2xl"></div>
@@ -134,7 +140,7 @@
                                 <div class="absolute bottom-0 right-0 w-6 h-6 border-b-4 border-r-4 border-emerald-400 rounded-br-2xl"></div>
                                 
                                 <!-- Moving Laser Line -->
-                                <div class="laser-line absolute left-2 right-2 h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_12px_#10B981]"></div>
+                                <div class="laser-line absolute left-2 right-2 h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent"></div>
                                 
                                 <span class="text-xs font-bold text-white/70 tracking-wider uppercase mt-40 drop-shadow">Posisikan QR Code di sini</span>
                             </div>
@@ -157,7 +163,7 @@
 
                         <!-- Permission Error Placeholder -->
                         <div id="cameraErrorPlaceholder" class="hidden p-6 text-center text-white/90 max-w-md">
-                            <div class="w-14 h-14 rounded-2xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center mx-auto mb-3 text-rose-400">
+                            <div class="w-14 h-14 rounded-2xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center mx-auto mb-3 text-rose-300">
                                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                             </div>
                             <h3 class="text-sm font-bold text-rose-300">Izin Kamera Tidak Diberikan</h3>

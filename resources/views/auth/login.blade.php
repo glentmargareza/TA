@@ -3,7 +3,7 @@
 @section('title', 'Masuk ke Akun | Jeep Wukirsari Adventure')
 
 @section('content')
-<div class="py-12 sm:py-16 bg-wukirsari-cream min-h-[calc(100vh-80px)] flex items-center">
+<div class="py-12 sm:py-16 bg-wukirsari-cream min-h-[calc(100dvh-64px)] sm:min-h-[calc(100dvh-80px)] flex items-center">
     <div class="max-w-md w-full mx-auto px-4 sm:px-6">
 
         <!-- Card Container -->
@@ -58,7 +58,7 @@
                 </div>
 
                 <div class="flex items-center justify-between text-xs">
-                    <label class="min-h-10 sm:min-h-0 inline-flex items-center gap-2.5 cursor-pointer text-merapiText-secondary select-none">
+                    <label class="min-h-[44px] sm:min-h-0 inline-flex items-center gap-2.5 cursor-pointer text-merapiText-secondary select-none">
                         <input type="checkbox" name="remember" class="sr-only peer">
                         <span class="w-4 h-4 rounded-lg border border-wukirsari-border bg-white peer-checked:bg-wukirsari-primary peer-checked:border-wukirsari-primary peer-focus-visible:ring-2 peer-focus-visible:ring-wukirsari-primary/30 flex items-center justify-center transition-colors">
                             <svg class="w-3 h-3 text-white opacity-0 peer-checked:opacity-100" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
@@ -77,7 +77,7 @@
             <div class="text-center pt-2 border-t border-wukirsari-border">
                 <p class="text-xs text-merapiText-secondary">
                     Belum punya akun wisatawan? 
-                    <a href="{{ route('register') }}" class="font-bold text-wukirsari-primary hover:underline">Daftar sekarang</a>
+                    <a href="{{ route('register') }}" class="min-h-[44px] sm:min-h-0 inline-flex items-center font-bold text-wukirsari-primary hover:underline">Daftar sekarang</a>
                 </p>
             </div>
 

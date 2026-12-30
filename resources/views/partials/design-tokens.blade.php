@@ -6,9 +6,6 @@
 <!-- Tailwind CSS v4 (Vite Production Build) dengan Konfigurasi Token Resmi (DESIGN/STYLEGUIDE.md) -->
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-<!-- Global Custom CSS (Scrollbar, Utilities) -->
-<link rel="stylesheet" href="{{ asset('css/custom.css') }}">
-
 <style>
     body {
         font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -29,26 +26,26 @@
     }
     .btn-lg {
         min-height: 52px;
-        height: 52px;
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
         font-size: 16px;
         font-weight: 600;
     }
     .btn-md {
         min-height: 44px;
-        height: 44px;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
         font-size: 14px;
         font-weight: 600;
     }
     .btn-sm {
         min-height: 44px;
-        height: 44px;
         font-size: 14px;
         font-weight: 600;
     }
     @media (min-width: 640px) {
         .btn-sm {
             min-height: 36px;
-            height: 36px;
         }
     }
     .btn-icon {

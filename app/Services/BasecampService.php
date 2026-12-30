@@ -68,7 +68,7 @@ class BasecampService
             'dp_percentage' => 30,
             'max_pax_per_jeep' => 4,
             'checkin_lead_minutes' => 30,
-            'google_maps_url' => 'https://www.google.com/maps?q='.self::DEFAULT_LAT.','.self::DEFAULT_LNG,
+            'google_maps_url' => 'https://maps.app.goo.gl/4JDthdZY315Qpf6D6',
             'hero_badge' => 'Offroad Lereng Merapi',
             'hero_headline' => 'Jelajahi Keindahan Alam Merapi Bersama Jeep Wukirsari',
             'hero_subtitle' => 'Rasakan petualangan seru menyusuri jalur lava dan menikmati panorama Merapi bersama pemandu lokal berpengalaman.',
@@ -150,7 +150,7 @@ class BasecampService
             'address' => $settings['basecamp_address'] ?? self::DEFAULT_ADDRESS,
             'lat' => (float) ($settings['basecamp_lat'] ?? self::DEFAULT_LAT),
             'lng' => (float) ($settings['basecamp_lng'] ?? self::DEFAULT_LNG),
-            'google_maps_url' => $settings['google_maps_url'] ?? ('https://www.google.com/maps?q='.self::DEFAULT_LAT.','.self::DEFAULT_LNG),
+            'google_maps_url' => $settings['google_maps_url'] ?? 'https://maps.app.goo.gl/4JDthdZY315Qpf6D6',
         ];
     }
 

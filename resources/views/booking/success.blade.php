@@ -450,7 +450,7 @@
                     {{-- Nama Pemesan --}}
                     <div class="info-row-item">
                         <div class="min-w-0">
-                            <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Nama Pemesan</span>
+                            <span class="block text-xs font-semibold text-merapiText-muted">Nama Pemesan</span>
                             <span class="font-bold text-[#19231A] text-sm mt-0.5 block truncate">{{ $booking->customer_name }}</span>
                         </div>
                     </div>
@@ -458,7 +458,7 @@
                     {{-- Paket Wisata --}}
                     <div class="info-row-item">
                         <div class="min-w-0">
-                            <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Paket Wisata</span>
+                            <span class="block text-xs font-semibold text-merapiText-muted">Paket Wisata</span>
                             <span class="font-bold text-[#19231A] text-sm mt-0.5 block">Paket {{ $booking->package->name }}</span>
                         </div>
                     </div>
@@ -466,7 +466,7 @@
                     {{-- Tanggal Wisata --}}
                     <div class="info-row-item">
                         <div class="min-w-0">
-                            <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Tanggal Wisata</span>
+                            <span class="block text-xs font-semibold text-merapiText-muted">Tanggal Wisata</span>
                             <span class="font-bold text-[#19231A] text-sm mt-0.5 block tabular-nums">{{ $booking->trip_date->translatedFormat('d F Y') }}</span>
                         </div>
                     </div>
@@ -474,7 +474,7 @@
                     {{-- Sesi --}}
                     <div class="info-row-item">
                         <div class="min-w-0">
-                            <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Sesi</span>
+                            <span class="block text-xs font-semibold text-merapiText-muted">Sesi</span>
                             <span class="font-bold text-[#19231A] text-sm mt-0.5 block">{{ $booking->slot?->slot_label ?? '-' }}</span>
                         </div>
                     </div>
@@ -483,7 +483,7 @@
                     <div class="grid grid-cols-2 gap-4 sm:contents">
                         <div class="info-row-item">
                             <div class="min-w-0">
-                                <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Jumlah Peserta</span>
+                                <span class="block text-xs font-semibold text-merapiText-muted">Jumlah Peserta</span>
                                 <span class="font-bold text-[#19231A] text-sm mt-0.5 block tabular-nums">{{ $booking->passenger_count }} Orang</span>
                             </div>
                         </div>
@@ -491,7 +491,7 @@
                         {{-- Jumlah Jeep --}}
                         <div class="info-row-item">
                             <div class="min-w-0">
-                                <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Jumlah Jeep</span>
+                                <span class="block text-xs font-semibold text-merapiText-muted">Jumlah Jeep</span>
                                 <span class="font-bold text-[#19231A] text-sm mt-0.5 block tabular-nums">{{ $booking->jeep_quantity }} Jeep</span>
                             </div>
                         </div>
@@ -499,7 +499,7 @@
                         {{-- Menuju Basecamp --}}
                         <div class="col-span-2 sm:col-span-1 info-row-item">
                             <div class="min-w-0">
-                                <span class="block text-xs font-semibold text-merapiText-muted uppercase tracking-wider">Menuju Basecamp</span>
+                                <span class="block text-xs font-semibold text-merapiText-muted">Menuju Basecamp</span>
                                 <span class="font-bold text-[#19231A] text-sm mt-0.5 block">Datang sendiri</span>
                             </div>
                         </div>
@@ -589,10 +589,10 @@
                         <span class="font-bold text-[#19231A] text-xs block">Basecamp Jeep Wukirsari</span>
                         <span class="text-xs text-[#526054] block">Kapanewon Cangkringan, Sleman, D.I. Yogyakarta</span>
                     </div>
-                    <a href="https://maps.app.goo.gl/hCfpPScNLVMCRwcj7"
+                    <a href="{{ \App\Services\BasecampService::getSettings()['google_maps_url'] ?? 'https://maps.app.goo.gl/4JDthdZY315Qpf6D6' }}"
                        target="_blank"
                        rel="noopener noreferrer"
-                       class="min-h-10 sm:min-h-0 flex-shrink-0 ml-2 text-xs font-semibold text-[#1E3F20] hover:text-[#265029] flex items-center gap-1 transition-colors no-print">
+                       class="min-h-[44px] sm:min-h-0 flex-shrink-0 ml-2 text-xs font-semibold text-[#1E3F20] hover:text-[#265029] flex items-center gap-1 transition-colors no-print">
                         Lihat Lokasi
                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>

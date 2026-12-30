@@ -26,11 +26,11 @@
                     <h2 class="text-base font-bold text-merapiText-primary font-display">Pemakaian Armada per Sesi</h2>
                     <p class="text-xs text-merapiText-secondary mt-0.5" id="quotaSub">Data langsung dari sistem booking. Berkurang otomatis saat ada pesanan.</p>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <button type="button" id="quotaPrev" class="btn-icon rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage inline-flex items-center justify-center cursor-pointer text-merapiText-primary" aria-label="Tanggal Sebelumnya">
                         <svg aria-hidden="true" class="w-4 h-4 -translate-x-px shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                     </button>
-                    <input type="date" id="quotaDate" aria-label="Tanggal Kuota Armada" class="px-3 py-1.5 rounded-xl border border-wukirsari-border text-xs font-bold text-merapiText-primary tabular-nums focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+                    <input type="date" id="quotaDate" aria-label="Tanggal Kuota Armada" class="flex-1 min-w-[140px] sm:flex-none px-3 py-1.5 rounded-xl border border-wukirsari-border text-xs font-bold text-merapiText-primary tabular-nums focus:ring-2 focus:ring-emerald-500 cursor-pointer">
                     <button type="button" id="quotaNext" class="btn-icon rounded-xl bg-white border border-wukirsari-border hover:bg-wukirsari-sage inline-flex items-center justify-center cursor-pointer text-merapiText-primary" aria-label="Tanggal Berikutnya">
                         <svg aria-hidden="true" class="w-4 h-4 translate-x-px shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </button>
@@ -221,7 +221,7 @@
                         <label for="jeep_driver_phone" class="block font-bold text-merapiText-primary mb-1.5 text-xs">
                             Nomor Telepon / WhatsApp Driver <span class="text-merapiText-muted font-normal">(Opsional)</span>
                         </label>
-                        <input type="text" name="driver_phone" id="jeep_driver_phone" placeholder="Contoh: 081228677843" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary font-semibold focus:ring-2 focus:ring-emerald-500">
+                        <input type="tel" inputmode="tel" autocomplete="tel" name="driver_phone" id="jeep_driver_phone" placeholder="Contoh: 081228677843" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs text-merapiText-primary font-semibold focus:ring-2 focus:ring-emerald-500">
                     </div>
 
                     <!-- 4. Format Nama / Identitas Kendaraan -->

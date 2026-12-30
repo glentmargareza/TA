@@ -1,0 +1,106 @@
+<svg viewBox="-40 -10 245 440" fill="none" xmlns="http://www.w3.org/2000/svg" color="#1E3F20">
+  <defs>
+    <linearGradient id="mmLushFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4E785B" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#2D5237" stop-opacity="0.04" />
+    </linearGradient>
+    <linearGradient id="mmLushStem" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E3E26" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#4E785B" stop-opacity="0.55" />
+    </linearGradient>
+  </defs>
+  <path d="M 35,420 C 45,340 58,260 90,175 C 112,115 138,65 165,20" stroke="url(#mmLushStem)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 32,425 C 24,370 6,310 -8,255 C -18,210 -22,165 -16,120" stroke="url(#mmLushStem)" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+  <path d="M 38,415 C 55,360 85,310 115,265 C 138,230 162,198 185,170" stroke="url(#mmLushStem)" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 30,410 C 12,398 0,378 6,360 C 16,364 24,382 32,398 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M 38,405 C 56,392 76,394 82,404 C 74,414 58,416 42,412 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M 26,422 C 8,415 -4,398 2,382 C 10,388 18,404 26,416 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M 44,418 C 65,408 86,412 92,422 C 82,428 64,428 46,423 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M 22,380 C 4,370 -12,348 -8,326 C -4,306 14,308 28,322 C 39,336 36,365 22,380 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M 22,380 C 10,350 0,334 -8,326" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
+  <path d="M 25,355 C 42,342 62,340 70,352 C 78,364 72,378 58,382 C 44,386 31,372 25,355 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M 25,355 C 42,357 58,360 70,352" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
+  <path d="M 10,320 C -6,308 -20,288 -16,268 C -12,250 4,252 16,264 C 27,276 24,304 10,320 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M 10,320 C 1,292 -8,276 -16,268" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
+  <path d="M 12,298 C 28,286 46,285 54,296 C 61,306 56,320 44,324 C 32,327 20,314 12,298 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M 12,298 C 28,300 42,302 54,296" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
+  <path d="M -2,260 C -16,248 -28,230 -24,212 C -20,196 -6,198 4,208 C 13,219 10,244 -2,260 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M -2,260 C -10,234 -18,220 -24,212" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
+  <path d="M 0,240 C 14,230 30,230 36,240 C 42,250 37,262 26,265 C 16,268 6,255 0,240 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M 0,240 C 14,242 26,244 36,240" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
+  <path d="M -12,205 C -24,194 -34,178 -30,162 C -26,148 -14,150 -5,158 C 3,168 0,190 -12,205 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M -12,205 C -18,182 -24,170 -30,162" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
+  <path d="M -10,188 C 2,178 16,180 21,189 C 26,198 22,208 12,211 C 3,213 -5,202 -10,188 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M -10,188 C 1,190 12,192 21,189" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
+  <path d="M -18,150 C -28,138 -36,122 -32,108 C -28,96 -18,98 -10,105 C -2,114 -6,134 -18,150 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M -18,150 C -23,128 -28,116 -32,108" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
+  <path d="M -16,135 C -6,126 6,128 11,136 C 15,144 12,154 3,156 C -5,158 -12,148 -16,135 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M -16,135 C -6,137 3,138 11,136" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
+  <path d="M 62,350 C 72,338 84,335 88,342 C 82,350 72,352 64,351 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M 55,356 C 46,346 44,335 50,330 C 56,334 58,345 60,353 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M 82,310 C 94,298 106,295 110,302 C 103,310 93,312 84,311 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M 74,316 C 64,306 62,294 68,288 C 75,293 77,305 79,313 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M 104,272 C 118,260 130,257 134,264 C 126,272 115,274 106,273 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M 94,278 C 83,268 80,255 87,249 C 94,254 96,266 99,275 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M 126,236 C 140,224 150,222 154,228 C 147,235 137,237 128,237 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M 116,242 C 106,232 104,220 110,214 C 117,219 119,230 121,239 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M 148,202 C 160,192 170,190 174,196 C 167,202 158,204 150,203 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M 139,207 C 130,198 128,187 134,182 C 140,186 142,196 144,204 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M 172,176 C 182,166 190,165 193,170 C 187,175 179,177 173,177 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M 42,370 C 20,356 -2,326 2,300 C 6,274 28,276 45,294 C 60,312 58,350 42,370 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M 42,370 C 28,332 16,312 2,300" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 28,332 C 18,326 12,323 7,323" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 28,332 C 38,322 46,317 50,314" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 16,312 C 8,304 6,300 4,296" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 16,312 C 24,302 32,298 36,296" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 48,350 C 74,332 106,328 120,346 C 134,364 124,386 100,392 C 76,398 56,376 48,350 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M 48,350 C 76,354 102,358 120,346" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 74,354 C 80,344 89,340 98,338" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 74,354 C 78,366 85,375 92,380" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 100,357 C 104,349 110,346 115,344" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 100,357 C 103,365 108,371 112,374" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 56,295 C 34,278 16,252 24,226 C 31,202 53,205 68,222 C 82,240 76,276 56,295 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M 56,295 C 42,260 30,238 24,226" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 42,260 C 31,253 24,250 19,250" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 42,260 C 51,249 59,245 64,242" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 30,238 C 22,230 20,225 18,222" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 30,238 C 39,228 47,223 52,221" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 64,275 C 92,258 124,255 140,272 C 153,290 144,312 120,318 C 96,324 74,302 64,275 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M 64,275 C 94,279 120,284 140,272" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 90,279 C 97,268 106,264 116,262" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 90,279 C 95,290 102,299 109,304" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 117,283 C 122,275 128,272 133,270" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 117,283 C 120,291 125,297 129,300" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 72,220 C 51,204 36,180 43,156 C 50,134 70,137 84,152 C 97,168 92,202 72,220 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M 72,220 C 59,188 49,168 43,156" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 59,188 C 49,182 43,180 38,180" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 59,188 C 68,178 74,174 79,171" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 49,168 C 42,161 40,157 39,154" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 49,168 C 57,159 63,155 67,153" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 80,200 C 106,184 136,182 150,198 C 162,214 154,234 132,239 C 110,244 90,224 80,200 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M 80,200 C 108,203 132,207 150,198" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 104,203 C 111,193 119,190 128,188" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 104,203 C 109,213 115,221 121,226" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 129,206 C 134,199 139,196 144,194" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 129,206 C 131,213 136,218 139,221" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 90,148 C 72,134 59,112 66,92 C 72,72 90,75 101,88 C 113,102 107,132 90,148 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M 90,148 C 79,120 71,102 66,92" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 79,120 C 70,115 65,114 61,114" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 79,120 C 86,112 91,108 95,106" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 99,130 C 123,116 150,114 162,128 C 173,143 166,160 146,164 C 126,168 108,151 99,130 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M 99,130 C 124,132 145,136 162,128" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 122,132 C 128,123 135,120 142,119" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 122,132 C 126,141 131,148 136,152" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 114,88 C 99,76 88,58 93,42 C 98,26 112,28 121,39 C 130,51 126,74 114,88 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M 114,88 C 106,64 99,50 93,42" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 106,64 C 99,60 95,59 92,59" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 106,64 C 112,58 116,55 119,53" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 124,72 C 144,60 166,58 175,70 C 184,81 178,94 162,98 C 146,102 132,88 124,72 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M 124,72 C 144,73 162,76 175,70" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 143,73 C 148,66 154,64 159,63" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 143,73 C 146,80 150,85 154,88" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 144,48 C 133,36 128,22 135,14 C 142,6 153,9 160,18 C 166,28 160,40 144,48 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M 144,48 C 140,32 137,22 135,14" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 153,40 C 169,28 185,26 192,36 C 199,45 192,57 178,60 C 164,62 155,52 153,40 Z" fill="url(#mmLushFill)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M 153,40 C 169,41 183,43 192,36" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
+</svg>

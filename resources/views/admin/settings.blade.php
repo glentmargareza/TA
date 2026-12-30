@@ -107,7 +107,7 @@
                             </div>
                             <div>
                                 <label for="admin_profile_phone" class="block text-xs font-bold text-merapiText-primary mb-1.5">Nomor Handphone / WhatsApp</label>
-                                <input id="admin_profile_phone" type="text" name="phone" value="{{ old('phone', $user->phone ?? '081228677843') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
+                                <input id="admin_profile_phone" type="tel" inputmode="tel" autocomplete="tel" name="phone" value="{{ old('phone', $user->phone ?? '081228677843') }}" class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
                             </div>
                         </div>
 
@@ -235,7 +235,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                             <div>
                                 <label for="basecamp_cs_phone" class="block text-xs font-bold text-merapiText-primary mb-1.5">Nomor WhatsApp Resmi (CS & Konfirmasi) <span class="text-rose-700">*</span></label>
-                                <input id="basecamp_cs_phone" type="text" name="cs_phone" value="{{ old('cs_phone', $basecamp['cs_phone'] ?? '+62 812-2867-7843') }}" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
+                                <input id="basecamp_cs_phone" type="tel" inputmode="tel" autocomplete="tel" name="cs_phone" value="{{ old('cs_phone', $basecamp['cs_phone'] ?? '+62 812-2867-7843') }}" required class="w-full px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
                             </div>
                             <div>
                                 <label for="basecamp_operational_hours" class="block text-xs font-bold text-merapiText-primary mb-1.5">Jam Operasional Pelayanan Basecamp <span class="text-rose-700">*</span></label>
@@ -675,8 +675,8 @@
                             <!-- 2. Pembayaran Berhasil -->
                             <label class="p-3.5 sm:p-4 rounded-xl bg-wukirsari-cream/70 border border-wukirsari-border/90 flex items-center justify-between gap-3 cursor-pointer hover:border-emerald-300 transition-colors">
                                 <div class="flex items-center gap-3 flex-1 min-w-0 pr-2">
-                                    <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center text-sm font-bold shrink-0">
-                                        <svg class="w-4 h-4 text-blue-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                    <div class="w-8 h-8 rounded-lg bg-sky-100 text-sky-800 flex items-center justify-center text-sm font-bold shrink-0">
+                                        <svg class="w-4 h-4 text-sky-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                     </div>
                                     <div class="min-w-0">
                                         <span class="font-bold text-merapiText-primary text-xs block truncate">Notifikasi Pembayaran Masuk</span>

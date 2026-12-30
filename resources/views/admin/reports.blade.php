@@ -41,11 +41,13 @@
                     display: block !important;
                 }
             }
-            .print-table tbody td:first-child:not([colspan]) {
-                position: sticky;
-                left: 0;
-                z-index: 10;
-                background-color: inherit;
+            @media (min-width: 640px) {
+                .print-table tbody td:first-child:not([colspan]) {
+                    position: sticky;
+                    left: 0;
+                    z-index: 10;
+                    background-color: inherit;
+                }
             }
         </style>
     </x-slot:head>
@@ -368,12 +370,12 @@
 
         <div class="relative">
             <div class="overflow-x-auto" data-scroll="table">
-                <table class="w-full text-left text-xs print-table min-w-[550px] md:min-w-0 tabular-nums">
+                <table class="w-full text-left text-xs print-table min-w-[420px] sm:min-w-[550px] md:min-w-0 tabular-nums">
                     <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
                         <tr>
-                            <th class="py-3 px-3 sm:px-5 sticky left-0 z-10 bg-wukirsari-cream">Uraian / Akun Laba Rugi</th>
-                            <th class="py-3 px-3 sm:px-5 text-right whitespace-nowrap w-[160px] min-w-[160px] tabular-nums">Jumlah (Rp)</th>
-                            <th class="py-3 px-3 sm:px-5 text-right whitespace-nowrap w-24 tabular-nums">Porsi (%)</th>
+                            <th class="py-3 px-3 sm:px-5 sm:sticky sm:left-0 sm:z-10 bg-wukirsari-cream">Uraian / Akun Laba Rugi</th>
+                            <th class="py-3 px-3 sm:px-5 text-right whitespace-nowrap w-[130px] min-w-[130px] sm:w-[160px] sm:min-w-[160px] tabular-nums">Jumlah (Rp)</th>
+                            <th class="py-3 px-3 sm:px-5 text-right whitespace-nowrap w-16 sm:w-24 tabular-nums">Porsi (%)</th>
                         </tr>
                     </thead>
                 <tbody class="divide-y divide-wukirsari-border text-merapiText-primary">
@@ -671,8 +673,8 @@
             </span>
         </div>
 
-        <!-- Tampilan Mobile (Kartu) -->
-        <div class="block md:hidden divide-y divide-wukirsari-border">
+        <!-- Tampilan Mobile & Tablet (Kartu) -->
+        <div class="block lg:hidden print:hidden divide-y divide-wukirsari-border">
             @forelse($pnlBookings as $idx => $pb)
             @php
             $bRev = (float)($pb->package_subtotal + $pb->pickup_fee);
@@ -717,7 +719,7 @@
         </div>
 
         <!-- Tampilan Desktop (Tabel) -->
-        <div class="relative hidden md:block">
+        <div class="relative hidden lg:block print:block">
             <div class="overflow-x-auto" data-scroll="table">
                 <table class="w-full text-left text-xs min-w-[700px] xl:min-w-0 tabular-nums">
                     <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">
@@ -837,7 +839,7 @@
         </div>
 
         <!-- 1. TAMPILAN MOBILE: KARTU TRANSAKSI (SANGAT MUDAH DIBACA DI HP, NO HORIZONTAL SCROLL) -->
-        <div class="block md:hidden divide-y divide-wukirsari-border no-print">
+        <div class="block lg:hidden divide-y divide-wukirsari-border no-print">
             @forelse($bookings as $idx => $b)
             <div class="p-3.5 sm:p-4 space-y-2.5 hover:bg-wukirsari-cream/70 transition-colors">
                 <!-- Header Kartu: Kode & Status -->
@@ -912,7 +914,7 @@
         </div>
 
         <!-- 2. TAMPILAN DESKTOP & CETAK (TABEL LENGKAP 9 KOLOM) -->
-        <div class="relative hidden md:block">
+        <div class="relative hidden lg:block print:block">
             <div class="overflow-x-auto" data-scroll="table">
                 <table class="w-full text-left text-xs text-merapiText-primary print-table min-w-[760px] xl:min-w-0 tabular-nums">
                     <thead class="bg-wukirsari-cream text-merapiText-secondary font-bold uppercase tracking-wider text-xs border-b border-wukirsari-border">

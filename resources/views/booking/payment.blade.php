@@ -177,7 +177,7 @@
                          @if($canPayCash) onclick="switchTab('cash')" @else disabled title="{{ $cashDisabledReason }}" @endif
                          role="radio" aria-checked="false"
                          class="p-4 sm:p-5 rounded-3xl border transition-all text-left bg-white option-card relative flex items-start gap-3.5 {{ $canPayCash ? 'cursor-pointer' : 'opacity-55 cursor-not-allowed' }}">
-                        <div class="w-11 h-11 rounded-lg {{ $canPayCash ? 'bg-emerald-700' : 'bg-slate-400' }} text-white font-extrabold flex items-center justify-center text-xs tracking-wider shrink-0 shadow-xs">
+                        <div class="w-11 h-11 rounded-lg {{ $canPayCash ? 'bg-emerald-700' : 'bg-slate-600' }} text-white font-extrabold flex items-center justify-center text-xs tracking-wider shrink-0 shadow-xs">
                             CASH
                         </div>
                         <div class="min-w-0 flex-1">
@@ -331,7 +331,7 @@
                                 <span class="text-sm font-bold">Waktu pembayaran habis</span>
                             </div>
                             <button type="button" id="btnChooseOtherMethod" onclick="chooseOtherPaymentMethod()"
-                                    class="w-full sm:w-auto min-h-[40px] px-5 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0">
+                                    class="w-full sm:w-auto min-h-[44px] sm:min-h-[40px] px-5 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0">
                                 Pilih Metode Lain
                             </button>
                             @endif
@@ -492,7 +492,7 @@
                         <div class="flex items-center justify-between gap-2 flex-wrap">
                             <span class="inline-flex items-center gap-2 text-xs font-bold text-amber-900">
                                 <span class="w-2 h-2 rounded-full bg-amber-600"></span>
-                                BELUM LUNAS — Menunggu Pembayaran di Loket
+                                BELUM LUNAS: Menunggu Pembayaran di Loket
                             </span>
                             <span class="font-mono font-extrabold text-xs text-wukirsari-primary bg-white px-2.5 py-0.5 rounded border border-amber-200">
                                 {{ $booking->booking_code }}
@@ -923,7 +923,7 @@
                     + '</svg>'
                     + '<span class="text-sm font-bold">Waktu pembayaran habis</span>'
                     + '</div>'
-                    + '<button type="button" id="btnChooseOtherMethod" onclick="chooseOtherPaymentMethod()" class="w-full sm:w-auto min-h-[40px] px-5 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0">Pilih Metode Lain</button>';
+                    + '<button type="button" id="btnChooseOtherMethod" onclick="chooseOtherPaymentMethod()" class="w-full sm:w-auto min-h-[44px] sm:min-h-[40px] px-5 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0">Pilih Metode Lain</button>';
             }
             expiredBox.classList.remove('hidden');
         }

@@ -215,7 +215,7 @@
                                                         onclick="markSingleNotificationRead(event, {{ $act->id }})"
                                                         title="Tandai dibaca"
                                                         aria-label="Tandai notifikasi ini sudah dibaca"
-                                                        class="mark-read-btn inline-flex items-center justify-center gap-1.5 w-10 h-10 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1 rounded-lg text-xs font-semibold text-wukirsari-primary bg-white/95 hover:bg-wukirsari-primary hover:text-white border border-wukirsari-border shadow-2xs opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-all cursor-pointer">
+                                                        class="mark-read-btn inline-flex items-center justify-center gap-1.5 w-11 h-11 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1 rounded-lg text-xs font-semibold text-wukirsari-primary bg-white/95 hover:bg-wukirsari-primary hover:text-white border border-wukirsari-border shadow-2xs opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-all cursor-pointer">
                                                     <x-icon name="check" class="w-3.5 h-3.5 shrink-0" />
                                                     <span class="hidden sm:inline">Tandai dibaca</span>
                                                 </button>

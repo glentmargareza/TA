@@ -66,9 +66,9 @@
                                 <a href="{{ route('admin.notifications') }}" class="p-3.5 flex items-start gap-3 hover:bg-wukirsari-cream transition-colors {{ !$notif->is_read ? 'bg-emerald-50/40' : '' }} block">
                                     <div class="w-8 h-8 rounded-xl shrink-0 flex items-center justify-center text-white text-xs font-bold
                                         {{ $notif->icon_type === 'booking' ? 'bg-emerald-700' : '' }}
-                                        {{ $notif->icon_type === 'payment' ? 'bg-blue-600' : '' }}
-                                        {{ $notif->icon_type === 'cancel' ? 'bg-rose-500' : '' }}
-                                        {{ $notif->icon_type === 'schedule' ? 'bg-amber-500' : '' }}
+                                        {{ $notif->icon_type === 'payment' ? 'bg-sky-700' : '' }}
+                                        {{ $notif->icon_type === 'cancel' ? 'bg-rose-700' : '' }}
+                                        {{ $notif->icon_type === 'schedule' ? 'bg-amber-700' : '' }}
                                         {{ !in_array($notif->icon_type, ['booking','payment','cancel','schedule']) ? 'bg-teal-600' : '' }}">
                                         @if($notif->icon_type === 'booking')
                                             <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
@@ -207,9 +207,9 @@
                         </div>
 
                         <!-- Side by Side: Donut on Left, Legend on Right -->
-                        <div class="flex items-center justify-between gap-3 my-3">
+                        <div class="flex flex-wrap min-[380px]:flex-nowrap items-center justify-between gap-3 my-3">
                             <!-- Donut with Center Text Overlay -->
-                            <div class="relative w-[125px] h-[125px] shrink-0 flex items-center justify-center">
+                            <div class="relative w-[104px] h-[104px] sm:w-[125px] sm:h-[125px] shrink-0 flex items-center justify-center">
                                 <canvas id="chartPaymentStatus"></canvas>
                                 <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                                     <span class="text-xl font-black text-merapiText-primary leading-none">{{ $paidPercentage }}%</span>
@@ -247,16 +247,16 @@
                                 
                                 <h2 class="text-sm font-bold text-merapiText-primary">Armada Jeep</h2>
                             </div>
-                            <a href="{{ route('admin.armada') }}" class="min-h-10 sm:min-h-0 text-xs font-semibold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1">
+                            <a href="{{ route('admin.armada') }}" class="min-h-11 lg:min-h-0 text-xs font-semibold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1">
                                 <span>Lihat Detail</span>
                                 <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                             </a>
                         </div>
 
                         <!-- Side by Side: Donut on Left, Legend on Right -->
-                        <div class="flex items-center justify-between gap-3 my-2">
+                        <div class="flex flex-wrap min-[380px]:flex-nowrap items-center justify-between gap-3 my-2">
                             <!-- Donut with Center Car Icon -->
-                            <div class="relative w-[125px] h-[125px] shrink-0 flex items-center justify-center">
+                            <div class="relative w-[104px] h-[104px] sm:w-[125px] sm:h-[125px] shrink-0 flex items-center justify-center">
                                 <canvas id="chartJeepFleet"></canvas>
                                 <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
                                     <div class="w-7 h-7 rounded-full bg-wukirsari-sage flex items-center justify-center text-merapiText-primary">
@@ -305,7 +305,7 @@
                 <div class="lg:col-span-8 min-w-0">
                     <x-admin.table title="Daftar Booking Terbaru" table-class="w-full text-left text-xs min-w-[640px]">
                         <x-slot:headerActions>
-                            <a href="{{ route('admin.bookings') }}" class="min-h-10 sm:min-h-0 text-xs font-semibold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1">
+                            <a href="{{ route('admin.bookings') }}" class="min-h-11 lg:min-h-0 text-xs font-semibold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1">
                                 <span>Lihat Semua</span>
                                 <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                             </a>
@@ -346,7 +346,7 @@
                                 $statusMap = [
                                     'FULL_PAID' => ['Dikonfirmasi', 'bg-emerald-100 text-emerald-800'],
                                     'DP_PAID' => ['Dikonfirmasi (DP)', 'bg-emerald-100 text-emerald-800'],
-                                    'WAITING_CONFIRMATION' => ['Menunggu Verifikasi', 'bg-blue-100 text-blue-800'],
+                                    'WAITING_CONFIRMATION' => ['Menunggu Verifikasi', 'bg-sky-100 text-sky-800'],
                                     'COMPLETED' => ['Selesai', 'bg-emerald-100 text-emerald-800'],
                                     'CANCELLED' => ['Dibatalkan', 'bg-rose-100 text-rose-800'],
                                 ];
@@ -499,7 +499,7 @@
                                 
                                 <h2 class="text-sm font-bold text-merapiText-primary">Aktivitas Terbaru</h2>
                             </div>
-                            <a href="{{ route('admin.notifications') }}" class="min-h-10 sm:min-h-0 text-xs font-semibold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1">
+                            <a href="{{ route('admin.notifications') }}" class="min-h-11 lg:min-h-0 text-xs font-semibold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1">
                                 <span>Lihat Semua</span>
                                 <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                             </a>
@@ -550,7 +550,7 @@
             </div>
 
             <div id="modalBookingDetail" role="dialog" aria-modal="true" aria-labelledby="detail_booking_code" onclick="if(event.target === this) closeBookingDetailModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 sm:p-6 hidden transition-opacity duration-200">
-                <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-wukirsari-border overflow-hidden text-merapiText-primary">
+                <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90dvh] flex flex-col shadow-2xl border border-wukirsari-border overflow-hidden text-merapiText-primary">
                     
                     <div class="px-6 py-4 border-b border-wukirsari-border flex items-center justify-between bg-wukirsari-cream/80 shrink-0">
                         <div>

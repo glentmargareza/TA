@@ -269,7 +269,7 @@
                                 </span>
                                 <div class="flex items-center gap-1 mt-1 tabular-nums">
                                     @for($i = 1; $i <= 5; $i++)
-                                        <x-icon :name="$i <= $rev->rating ? 'star' : 'star-outline'" class="w-4 h-4 {{ $i <= $rev->rating ? 'text-amber-600' : 'text-slate-500' }} shrink-0" />
+                                        <x-icon :name="$i <= $rev->rating ? 'star' : 'star-outline'" class="w-4 h-4 {{ $i <= $rev->rating ? 'text-amber-700' : 'text-slate-500' }} shrink-0" />
                                     @endfor
                                     <span class="text-xs font-bold text-merapiText-primary ml-1">{{ $rev->rating }}.0 / 5.0</span>
                                 </div>
@@ -363,7 +363,7 @@
 </div>
 
 <div id="editProfileModal" role="dialog" aria-modal="true" aria-labelledby="editProfileModalTitle" onclick="if(event.target === this) closeEditProfileModal()" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 {{ $errors->any() ? '' : 'hidden' }}">
-    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-wukirsari-border animate-in fade-in zoom-in-95 duration-200">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90dvh] overflow-y-auto shadow-2xl border border-wukirsari-border animate-in fade-in zoom-in-95 duration-200">
         <div class="p-5 sm:p-6 border-b border-wukirsari-border flex items-center justify-between sticky top-0 bg-white z-10 rounded-t-3xl">
             <div>
                 <h2 id="editProfileModalTitle" class="text-base font-bold text-merapiText-primary font-display">Ubah Profil Saya</h2>
@@ -390,7 +390,7 @@
                 </div>
                 <div>
                     <label for="profileEditPhone" class="block text-xs font-semibold text-merapiText-primary mb-1.5">Nomor WhatsApp / HP *</label>
-                    <input type="text" id="profileEditPhone" name="phone" value="{{ old('phone', $user->phone) }}" required placeholder="Contoh: 081228677843" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs tabular-nums focus:border-wukirsari-primary">
+                    <input type="tel" inputmode="tel" autocomplete="tel" id="profileEditPhone" name="phone" value="{{ old('phone', $user->phone) }}" required placeholder="Contoh: 081228677843" class="w-full px-3.5 py-2.5 rounded-lg border border-wukirsari-border text-xs tabular-nums focus:border-wukirsari-primary">
                 </div>
             </div>
 
@@ -415,10 +415,10 @@
             </div>
 
             <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-wukirsari-border">
-                <button type="button" onclick="closeEditProfileModal()" class="px-5 py-2.5 rounded-full border border-wukirsari-border text-merapiText-secondary hover:bg-wukirsari-cream text-xs font-semibold transition-all cursor-pointer">
+                <button type="button" onclick="closeEditProfileModal()" class="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-wukirsari-border text-merapiText-secondary hover:bg-wukirsari-cream text-xs font-semibold transition-all cursor-pointer">
                     Batal
                 </button>
-                <button type="submit" class="px-6 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95">
+                <button type="submit" class="min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-wukirsari-primary hover:bg-wukirsari-hover text-white text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95">
                     Simpan Perubahan
                 </button>
             </div>

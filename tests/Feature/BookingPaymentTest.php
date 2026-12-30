@@ -1199,7 +1199,7 @@ class BookingPaymentTest extends TestCase
         // Halaman payment menampilkan status menunggu konfirmasi loket + kode booking
         $this->get(route('booking.payment', $booking->booking_code))
             ->assertStatus(200)
-            ->assertSee('BELUM LUNAS — Menunggu Pembayaran di Loket')
+            ->assertSee('BELUM LUNAS: Menunggu Pembayaran di Loket')
             ->assertSee('QR Check-in Kasir Loket')
             ->assertSee($booking->booking_code);
 

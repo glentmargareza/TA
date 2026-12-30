@@ -5,7 +5,7 @@
 @section('content')
 
     <!-- 1. HERO SECTION -->
-    <section class="relative min-h-[560px] sm:min-h-[640px] lg:min-h-[700px] lg:max-h-[800px] flex items-center justify-center overflow-hidden">
+    <section class="relative min-h-[480px] sm:min-h-[640px] lg:min-h-[700px] lg:max-h-[800px] flex items-center justify-center overflow-hidden">
         <!-- Hero Slider Background Images -->
         <div id="heroSliderContainer" class="absolute inset-0 z-0 overflow-hidden">
             @php
@@ -36,7 +36,7 @@
         </div>
 
         <!-- MAIN HERO CONTENT CONTAINER (Perfect Vertical Centering & No Cutoff) -->
-        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-12 lg:pt-14 pb-5 sm:pb-8 w-full flex flex-col justify-between min-h-[560px] sm:min-h-[640px] lg:min-h-[700px] lg:max-h-[800px] overflow-hidden">
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-12 lg:pt-14 pb-5 sm:pb-8 w-full flex flex-col justify-between min-h-[480px] sm:min-h-[640px] lg:min-h-[700px] lg:max-h-[800px] overflow-hidden">
             
             <!-- Headline & CTA Area -->
             <div class="max-w-2xl mt-1 sm:mt-6 space-y-3 sm:space-y-5">
@@ -80,21 +80,21 @@
                     @endif
                 @endauth
 
-                <div class="pt-1.5 sm:pt-4 flex flex-row items-center gap-2.5 sm:gap-4 w-full sm:w-auto">
-                    <a href="{{ route('booking.create') }}" class="btn-lg flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 sm:px-8 rounded-full bg-sunrise-gold hover:bg-sunrise-amber text-wukirsari-dark border border-sunrise-amber/40 shadow-xl shadow-black/30 hover:scale-[1.02] active:scale-95 transition-all text-center">
+                <div class="pt-1.5 sm:pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-4 w-full sm:w-auto">
+                    <a href="{{ route('booking.create') }}" class="btn-lg w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-8 rounded-full bg-sunrise-gold hover:bg-sunrise-amber text-wukirsari-dark border border-sunrise-amber/40 shadow-xl shadow-black/30 hover:scale-[1.02] active:scale-95 transition-all text-center">
                         <span>Booking Sekarang</span>
                         <x-icon name="arrow-right" class="w-3.5 h-3.5 text-wukirsari-dark shrink-0" />
                     </a>
 
-                    <a href="#paket" class="btn-lg flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 sm:px-7 rounded-full bg-wukirsari-dark/85 hover:bg-wukirsari-dark border border-white/30 hover:border-white/50 text-white shadow-lg transition-all active:scale-95 text-center">
+                    <a href="#paket" class="btn-lg w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 sm:px-7 rounded-full bg-wukirsari-dark/85 hover:bg-wukirsari-dark border border-white/30 hover:border-white/50 text-white shadow-lg transition-all active:scale-95 text-center">
                         <span>Jelajahi Paket</span>
                     </a>
                 </div>
             </div>
 
             <div class="pt-3.5 sm:pt-6 pb-1 flex items-center justify-start text-white/90 gap-2 border-t border-white/15 w-full max-w-full min-w-0">
-                <div class="flex items-center gap-1.5 sm:gap-3 text-xs tracking-wider select-none z-10 shrink-0" id="heroSlideButtons">
-                    <div role="tablist" aria-label="Pilih slide hero" class="relative flex items-center gap-0.5 sm:gap-3 px-1.5 sm:px-3.5 py-0.5 sm:py-1.5 rounded-full bg-[#091D10]/80 border border-emerald-500/25 shadow-md tabular-nums">
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 text-xs tracking-wider select-none z-10 w-full sm:w-auto" id="heroSlideButtons">
+                    <div role="tablist" aria-label="Pilih slide hero" class="relative flex items-center gap-0.5 sm:gap-3 px-1 sm:px-3.5 py-0.5 sm:py-1.5 rounded-full bg-[#091D10]/80 border border-emerald-500/25 shadow-md tabular-nums">
                         <button type="button" role="tab" aria-selected="true" aria-label="Slide 1" onclick="goToHeroSlide(0)" class="hero-indicator min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white border-b-2 border-emerald-400 pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">01</button>
                         <button type="button" role="tab" aria-selected="false" aria-label="Slide 2" onclick="goToHeroSlide(1)" class="hero-indicator min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white/80 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">02</button>
                         <button type="button" role="tab" aria-selected="false" aria-label="Slide 3" onclick="goToHeroSlide(2)" class="hero-indicator min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center font-semibold text-white/80 hover:text-white border-b-2 border-transparent pb-0.5 text-xs sm:text-sm transition-all cursor-pointer px-1 tabular-nums">03</button>
@@ -124,142 +124,14 @@
     <!-- 2. VALUE BAR (4 FITUR KEUNGGULAN) -->
     <section class="bg-wukirsari-cream py-5 sm:py-10 border-b border-wukirsari-border relative overflow-hidden select-none">
         
-        <!-- Botanical Mountain Fern Illustration - Left Edge (Bentuk Khas Pakis Merapi Rimbun, Rapi & Elegan) -->
-        <div class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none opacity-55 lg:opacity-65 z-0">
-            <svg class="w-40 lg:w-48 h-auto text-[#3D6B49]" viewBox="-5 0 175 125" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="vbFernFillLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#4E785B" stop-opacity="0.14" />
-                        <stop offset="100%" stop-color="#2D5237" stop-opacity="0.04" />
-                    </linearGradient>
-                    <linearGradient id="vbFernStemLeft" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#2D5237" stop-opacity="0.85" />
-                        <stop offset="100%" stop-color="#4E785B" stop-opacity="0.5" />
-                    </linearGradient>
-                </defs>
-
-                <!-- MAIN FERN RACHIS (Smooth Arching Curve) -->
-                <path d="M -5,108 C 28,105 65,86 102,56 C 126,36 146,20 162,7" stroke="url(#vbFernStemLeft)" stroke-width="1.8" stroke-linecap="round"/>
-
-                <!-- Leaflet Pair 1 (Base - Broad & Gentle) -->
-                <path d="M 26,98 C 14,86 8,74 15,64 C 25,66 31,82 34,92 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-                <path d="M 26,98 Q 18,82 15,64" stroke="currentColor" stroke-width="0.7" opacity="0.65"/>
-
-                <path d="M 36,92 C 48,80 60,76 65,84 C 59,93 47,95 40,94 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-                <path d="M 36,92 Q 52,87 65,84" stroke="currentColor" stroke-width="0.7" opacity="0.65"/>
-
-                <!-- Leaflet Pair 2 -->
-                <path d="M 46,80 C 32,67 28,53 36,46 C 44,50 49,64 52,75 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-                <path d="M 46,80 Q 39,64 36,46" stroke="currentColor" stroke-width="0.7" opacity="0.65"/>
-
-                <path d="M 56,74 C 70,61 82,58 86,66 C 78,74 68,76 60,75 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-                <path d="M 56,74 Q 72,69 86,66" stroke="currentColor" stroke-width="0.7" opacity="0.65"/>
-
-                <!-- Leaflet Pair 3 -->
-                <path d="M 68,61 C 56,48 54,35 62,30 C 69,34 71,47 74,57 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-                <path d="M 68,61 Q 62,46 62,30" stroke="currentColor" stroke-width="0.7" opacity="0.65"/>
-
-                <path d="M 76,56 C 90,44 100,41 104,49 C 96,56 86,57 79,57 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-                <path d="M 76,56 Q 91,52 104,49" stroke="currentColor" stroke-width="0.7" opacity="0.65"/>
-
-                <!-- Leaflet Pair 4 -->
-                <path d="M 88,45 C 78,34 78,23 85,18 C 91,23 92,32 93,41 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-                <path d="M 88,45 Q 84,32 85,18" stroke="currentColor" stroke-width="0.6" opacity="0.6"/>
-
-                <path d="M 96,40 C 108,30 117,28 120,35 C 113,41 105,42 98,41 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-                <path d="M 96,40 Q 109,37 120,35" stroke="currentColor" stroke-width="0.6" opacity="0.6"/>
-
-                <!-- Leaflet Pair 5 (Delicate & Tapered) -->
-                <path d="M 108,31 C 100,21 102,13 108,9 C 113,14 114,21 114,28 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
-                <path d="M 108,31 Q 107,20 108,9" stroke="currentColor" stroke-width="0.5" opacity="0.6"/>
-
-                <path d="M 116,27 C 126,17 133,16 135,22 C 129,27 122,28 117,27 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
-                <path d="M 116,27 Q 126,24 135,22" stroke="currentColor" stroke-width="0.5" opacity="0.6"/>
-
-                <!-- Terminal Pinna (Tip) -->
-                <path d="M 130,18 C 141,9 148,7 152,9 C 148,15 142,20 135,20 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
-                <path d="M 130,18 Q 142,14 152,9" stroke="currentColor" stroke-width="0.5" opacity="0.6"/>
-
-                <!-- SECONDARY COMPANION FROND (Menambah Rimbun & Rame) -->
-                <path d="M -5,124 C 20,123 45,118 68,104 C 84,94 98,82 110,70" stroke="url(#vbFernStemLeft)" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
-                <path d="M 16,118 C 8,110 6,100 12,94 C 20,96 24,106 24,115 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="1"/>
-                <path d="M 25,114 C 34,106 42,104 46,110 C 42,116 34,118 28,116 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="1"/>
-                <path d="M 36,108 C 28,98 26,88 32,83 C 38,86 42,96 42,105 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="1"/>
-                <path d="M 45,102 C 55,94 64,92 68,98 C 63,104 54,106 48,104 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="1"/>
-                <path d="M 58,94 C 50,84 48,74 54,70 C 60,73 64,82 64,91 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="1"/>
-                <path d="M 68,88 C 78,80 86,78 90,84 C 85,90 76,92 70,90 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="1"/>
-                <path d="M 82,78 C 76,70 76,62 81,58 C 86,61 89,68 88,76 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="0.95"/>
-                <path d="M 90,74 C 98,68 104,66 107,71 C 103,76 96,77 92,76 Z" fill="url(#vbFernFillLeft)" stroke="currentColor" stroke-width="0.95"/>
-            </svg>
+        <!-- Botanical Mountain Fern Illustration - Left Edge -->
+        <div class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none opacity-55 lg:opacity-65 z-0" aria-hidden="true">
+            <img src="{{ asset('img/fern-merapi.svg') }}" width="180" height="129" loading="lazy" alt="" class="w-40 lg:w-48 h-auto">
         </div>
 
-        <!-- Botanical Mountain Fern Illustration - Right Edge (Mirrored, Rimbun & Elegan) -->
-        <div class="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none opacity-55 lg:opacity-65 z-0 transform scale-x-[-1]">
-            <svg class="w-40 lg:w-48 h-auto text-[#3D6B49]" viewBox="-5 0 175 125" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="vbFernFillRight" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#4E785B" stop-opacity="0.14" />
-                        <stop offset="100%" stop-color="#2D5237" stop-opacity="0.04" />
-                    </linearGradient>
-                    <linearGradient id="vbFernStemRight" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#2D5237" stop-opacity="0.85" />
-                        <stop offset="100%" stop-color="#4E785B" stop-opacity="0.5" />
-                    </linearGradient>
-                </defs>
-
-                <!-- MAIN FERN RACHIS (Smooth Arching Curve) -->
-                <path d="M -5,108 C 28,105 65,86 102,56 C 126,36 146,20 162,7" stroke="url(#vbFernStemRight)" stroke-width="1.8" stroke-linecap="round"/>
-
-                <!-- Leaflet Pair 1 (Base - Broad & Gentle) -->
-                <path d="M 26,98 C 14,86 8,74 15,64 C 25,66 31,82 34,92 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-                <path d="M 26,98 Q 18,82 15,64" stroke="currentColor" stroke-width="0.7" opacity="0.65"/>
-
-                <path d="M 36,92 C 48,80 60,76 65,84 C 59,93 47,95 40,94 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-                <path d="M 36,92 Q 52,87 65,84" stroke="currentColor" stroke-width="0.7" opacity="0.65"/>
-
-                <!-- Leaflet Pair 2 -->
-                <path d="M 46,80 C 32,67 28,53 36,46 C 44,50 49,64 52,75 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-                <path d="M 46,80 Q 39,64 36,46" stroke="currentColor" stroke-width="0.7" opacity="0.65"/>
-
-                <path d="M 56,74 C 70,61 82,58 86,66 C 78,74 68,76 60,75 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-                <path d="M 56,74 Q 72,69 86,66" stroke="currentColor" stroke-width="0.7" opacity="0.65"/>
-
-                <!-- Leaflet Pair 3 -->
-                <path d="M 68,61 C 56,48 54,35 62,30 C 69,34 71,47 74,57 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-                <path d="M 68,61 Q 62,46 62,30" stroke="currentColor" stroke-width="0.7" opacity="0.65"/>
-
-                <path d="M 76,56 C 90,44 100,41 104,49 C 96,56 86,57 79,57 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-                <path d="M 76,56 Q 91,52 104,49" stroke="currentColor" stroke-width="0.7" opacity="0.65"/>
-
-                <!-- Leaflet Pair 4 -->
-                <path d="M 88,45 C 78,34 78,23 85,18 C 91,23 92,32 93,41 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-                <path d="M 88,45 Q 84,32 85,18" stroke="currentColor" stroke-width="0.6" opacity="0.6"/>
-
-                <path d="M 96,40 C 108,30 117,28 120,35 C 113,41 105,42 98,41 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-                <path d="M 96,40 Q 109,37 120,35" stroke="currentColor" stroke-width="0.6" opacity="0.6"/>
-
-                <!-- Leaflet Pair 5 (Delicate & Tapered) -->
-                <path d="M 108,31 C 100,21 102,13 108,9 C 113,14 114,21 114,28 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
-                <path d="M 108,31 Q 107,20 108,9" stroke="currentColor" stroke-width="0.5" opacity="0.6"/>
-
-                <path d="M 116,27 C 126,17 133,16 135,22 C 129,27 122,28 117,27 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
-                <path d="M 116,27 Q 126,24 135,22" stroke="currentColor" stroke-width="0.5" opacity="0.6"/>
-
-                <!-- Terminal Pinna (Tip) -->
-                <path d="M 130,18 C 141,9 148,7 152,9 C 148,15 142,20 135,20 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
-                <path d="M 130,18 Q 142,14 152,9" stroke="currentColor" stroke-width="0.5" opacity="0.6"/>
-
-                <!-- SECONDARY COMPANION FROND (Menambah Rimbun & Rame) -->
-                <path d="M -5,124 C 20,123 45,118 68,104 C 84,94 98,82 110,70" stroke="url(#vbFernStemRight)" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
-                <path d="M 16,118 C 8,110 6,100 12,94 C 20,96 24,106 24,115 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="1"/>
-                <path d="M 25,114 C 34,106 42,104 46,110 C 42,116 34,118 28,116 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="1"/>
-                <path d="M 36,108 C 28,98 26,88 32,83 C 38,86 42,96 42,105 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="1"/>
-                <path d="M 45,102 C 55,94 64,92 68,98 C 63,104 54,106 48,104 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="1"/>
-                <path d="M 58,94 C 50,84 48,74 54,70 C 60,73 64,82 64,91 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="1"/>
-                <path d="M 68,88 C 78,80 86,78 90,84 C 85,90 76,92 70,90 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="1"/>
-                <path d="M 82,78 C 76,70 76,62 81,58 C 86,61 89,68 88,76 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="0.95"/>
-                <path d="M 90,74 C 98,68 104,66 107,71 C 103,76 96,77 92,76 Z" fill="url(#vbFernFillRight)" stroke="currentColor" stroke-width="0.95"/>
-            </svg>
+        <!-- Botanical Mountain Fern Illustration - Right Edge (Mirrored) -->
+        <div class="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none opacity-55 lg:opacity-65 z-0 transform scale-x-[-1]" aria-hidden="true">
+            <img src="{{ asset('img/fern-merapi.svg') }}" width="180" height="129" loading="lazy" alt="" class="w-40 lg:w-48 h-auto">
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -407,252 +279,14 @@
     <!-- 4. MENGAPA MEMILIH JEEP WUKIRSARI (PANORAMIC HERO BANNER) -->
     <section id="tentang" class="py-12 sm:py-16 lg:py-24 bg-[#F7F7F2] relative overflow-hidden select-none">
         
-                <!-- Botanical Silver Dollar Eucalyptus Illustration - Left Edge (Rangkaian Rimbun & Rame, 3 Cabang Berdimensi) -->
-        <div class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 lg:translate-x-0 pointer-events-none opacity-55 lg:opacity-65 z-0">
-<svg class="w-44 sm:w-56 lg:w-72 xl:w-80 h-auto text-wukirsari-primary" viewBox="-40 -10 245 440" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="mmLushFillLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4E785B" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#2D5237" stop-opacity="0.04" />
-    </linearGradient>
-    <linearGradient id="mmLushStemLeft" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#1E3E26" stop-opacity="0.88" />
-      <stop offset="100%" stop-color="#4E785B" stop-opacity="0.55" />
-    </linearGradient>
-  </defs>
-
-  <!-- STEM 1: Primary Arching Eucalyptus Branch -->
-  <path d="M 35,420 C 45,340 58,260 90,175 C 112,115 138,65 165,20" stroke="url(#mmLushStemLeft)" stroke-width="2.2" stroke-linecap="round"/>
-
-  <!-- STEM 2: Secondary Arching Branch -->
-  <path d="M 32,425 C 24,370 6,310 -8,255 C -18,210 -22,165 -16,120" stroke="url(#mmLushStemLeft)" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
-
-  <!-- STEM 3: Delicate Mid-Sprig Accent -->
-  <path d="M 38,415 C 55,360 85,310 115,265 C 138,230 162,198 185,170" stroke="url(#mmLushStemLeft)" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
-
-  <!-- BASE GROUNDING LEAVES -->
-  <path d="M 30,410 C 12,398 0,378 6,360 C 16,364 24,382 32,398 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 38,405 C 56,392 76,394 82,404 C 74,414 58,416 42,412 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 26,422 C 8,415 -4,398 2,382 C 10,388 18,404 26,416 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 44,418 C 65,408 86,412 92,422 C 82,428 64,428 46,423 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-
-  <!-- SECONDARY BRANCH LEAVES -->
-  <path d="M 22,380 C 4,370 -12,348 -8,326 C -4,306 14,308 28,322 C 39,336 36,365 22,380 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 22,380 C 10,350 0,334 -8,326" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-  <path d="M 25,355 C 42,342 62,340 70,352 C 78,364 72,378 58,382 C 44,386 31,372 25,355 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 25,355 C 42,357 58,360 70,352" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-  <path d="M 10,320 C -6,308 -20,288 -16,268 C -12,250 4,252 16,264 C 27,276 24,304 10,320 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 10,320 C 1,292 -8,276 -16,268" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-  <path d="M 12,298 C 28,286 46,285 54,296 C 61,306 56,320 44,324 C 32,327 20,314 12,298 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 12,298 C 28,300 42,302 54,296" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-  <path d="M -2,260 C -16,248 -28,230 -24,212 C -20,196 -6,198 4,208 C 13,219 10,244 -2,260 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M -2,260 C -10,234 -18,220 -24,212" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-  <path d="M 0,240 C 14,230 30,230 36,240 C 42,250 37,262 26,265 C 16,268 6,255 0,240 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 0,240 C 14,242 26,244 36,240" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-  <path d="M -12,205 C -24,194 -34,178 -30,162 C -26,148 -14,150 -5,158 C 3,168 0,190 -12,205 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M -12,205 C -18,182 -24,170 -30,162" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-  <path d="M -10,188 C 2,178 16,180 21,189 C 26,198 22,208 12,211 C 3,213 -5,202 -10,188 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M -10,188 C 1,190 12,192 21,189" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-  <path d="M -18,150 C -28,138 -36,122 -32,108 C -28,96 -18,98 -10,105 C -2,114 -6,134 -18,150 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M -18,150 C -23,128 -28,116 -32,108" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-  <path d="M -16,135 C -6,126 6,128 11,136 C 15,144 12,154 3,156 C -5,158 -12,148 -16,135 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M -16,135 C -6,137 3,138 11,136" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-
-  <!-- SPRIG ACCENT LEAFLETS -->
-  <path d="M 62,350 C 72,338 84,335 88,342 C 82,350 72,352 64,351 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 55,356 C 46,346 44,335 50,330 C 56,334 58,345 60,353 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 82,310 C 94,298 106,295 110,302 C 103,310 93,312 84,311 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 74,316 C 64,306 62,294 68,288 C 75,293 77,305 79,313 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 104,272 C 118,260 130,257 134,264 C 126,272 115,274 106,273 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 94,278 C 83,268 80,255 87,249 C 94,254 96,266 99,275 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 126,236 C 140,224 150,222 154,228 C 147,235 137,237 128,237 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 116,242 C 106,232 104,220 110,214 C 117,219 119,230 121,239 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 148,202 C 160,192 170,190 174,196 C 167,202 158,204 150,203 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 139,207 C 130,198 128,187 134,182 C 140,186 142,196 144,204 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 172,176 C 182,166 190,165 193,170 C 187,175 179,177 173,177 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-
-  <!-- PRIMARY BRANCH LEAVES & DETAILED VEINS -->
-  <path d="M 42,370 C 20,356 -2,326 2,300 C 6,274 28,276 45,294 C 60,312 58,350 42,370 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 42,370 C 28,332 16,312 2,300" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 28,332 C 18,326 12,323 7,323" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 28,332 C 38,322 46,317 50,314" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 16,312 C 8,304 6,300 4,296" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 16,312 C 24,302 32,298 36,296" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 48,350 C 74,332 106,328 120,346 C 134,364 124,386 100,392 C 76,398 56,376 48,350 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 48,350 C 76,354 102,358 120,346" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 74,354 C 80,344 89,340 98,338" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 74,354 C 78,366 85,375 92,380" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 100,357 C 104,349 110,346 115,344" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 100,357 C 103,365 108,371 112,374" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 56,295 C 34,278 16,252 24,226 C 31,202 53,205 68,222 C 82,240 76,276 56,295 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 56,295 C 42,260 30,238 24,226" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 42,260 C 31,253 24,250 19,250" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 42,260 C 51,249 59,245 64,242" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 30,238 C 22,230 20,225 18,222" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 30,238 C 39,228 47,223 52,221" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 64,275 C 92,258 124,255 140,272 C 153,290 144,312 120,318 C 96,324 74,302 64,275 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 64,275 C 94,279 120,284 140,272" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 90,279 C 97,268 106,264 116,262" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 90,279 C 95,290 102,299 109,304" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 117,283 C 122,275 128,272 133,270" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 117,283 C 120,291 125,297 129,300" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 72,220 C 51,204 36,180 43,156 C 50,134 70,137 84,152 C 97,168 92,202 72,220 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 72,220 C 59,188 49,168 43,156" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 59,188 C 49,182 43,180 38,180" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 59,188 C 68,178 74,174 79,171" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 49,168 C 42,161 40,157 39,154" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 49,168 C 57,159 63,155 67,153" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 80,200 C 106,184 136,182 150,198 C 162,214 154,234 132,239 C 110,244 90,224 80,200 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 80,200 C 108,203 132,207 150,198" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 104,203 C 111,193 119,190 128,188" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 104,203 C 109,213 115,221 121,226" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 129,206 C 134,199 139,196 144,194" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 129,206 C 131,213 136,218 139,221" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 90,148 C 72,134 59,112 66,92 C 72,72 90,75 101,88 C 113,102 107,132 90,148 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 90,148 C 79,120 71,102 66,92" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 79,120 C 70,115 65,114 61,114" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 79,120 C 86,112 91,108 95,106" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 99,130 C 123,116 150,114 162,128 C 173,143 166,160 146,164 C 126,168 108,151 99,130 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 99,130 C 124,132 145,136 162,128" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 122,132 C 128,123 135,120 142,119" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 122,132 C 126,141 131,148 136,152" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 114,88 C 99,76 88,58 93,42 C 98,26 112,28 121,39 C 130,51 126,74 114,88 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 114,88 C 106,64 99,50 93,42" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 106,64 C 99,60 95,59 92,59" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 106,64 C 112,58 116,55 119,53" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 124,72 C 144,60 166,58 175,70 C 184,81 178,94 162,98 C 146,102 132,88 124,72 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 124,72 C 144,73 162,76 175,70" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 143,73 C 148,66 154,64 159,63" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 143,73 C 146,80 150,85 154,88" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 144,48 C 133,36 128,22 135,14 C 142,6 153,9 160,18 C 166,28 160,40 144,48 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 144,48 C 140,32 137,22 135,14" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 153,40 C 169,28 185,26 192,36 C 199,45 192,57 178,60 C 164,62 155,52 153,40 Z" fill="url(#mmLushFillLeft)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 153,40 C 169,41 183,43 192,36" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-</svg>
+        <!-- Botanical Silver Dollar Eucalyptus Illustration - Left Edge -->
+        <div class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 lg:translate-x-0 pointer-events-none opacity-55 lg:opacity-65 z-0" aria-hidden="true">
+            <img src="{{ asset('img/eucalyptus-merapi.svg') }}" width="245" height="440" loading="lazy" alt="" class="w-44 sm:w-56 lg:w-72 xl:w-80 h-auto">
         </div>
 
-        <!-- Botanical Silver Dollar Eucalyptus Illustration - Right Edge (Mirrored, Rimbun & Rame) -->
-        <div class="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 lg:translate-x-0 pointer-events-none opacity-55 lg:opacity-65 z-0 transform scale-x-[-1]">
-<svg class="w-44 sm:w-56 lg:w-72 xl:w-80 h-auto text-wukirsari-primary" viewBox="-40 -10 245 440" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="mmLushFillRight" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4E785B" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#2D5237" stop-opacity="0.04" />
-    </linearGradient>
-    <linearGradient id="mmLushStemRight" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#1E3E26" stop-opacity="0.88" />
-      <stop offset="100%" stop-color="#4E785B" stop-opacity="0.55" />
-    </linearGradient>
-  </defs>
-
-  <!-- STEM 1: Primary Arching Eucalyptus Branch -->
-  <path d="M 35,420 C 45,340 58,260 90,175 C 112,115 138,65 165,20" stroke="url(#mmLushStemRight)" stroke-width="2.2" stroke-linecap="round"/>
-
-  <!-- STEM 2: Secondary Arching Branch -->
-  <path d="M 32,425 C 24,370 6,310 -8,255 C -18,210 -22,165 -16,120" stroke="url(#mmLushStemRight)" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
-
-  <!-- STEM 3: Delicate Mid-Sprig Accent -->
-  <path d="M 38,415 C 55,360 85,310 115,265 C 138,230 162,198 185,170" stroke="url(#mmLushStemRight)" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
-
-  <!-- BASE GROUNDING LEAVES -->
-  <path d="M 30,410 C 12,398 0,378 6,360 C 16,364 24,382 32,398 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 38,405 C 56,392 76,394 82,404 C 74,414 58,416 42,412 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 26,422 C 8,415 -4,398 2,382 C 10,388 18,404 26,416 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 44,418 C 65,408 86,412 92,422 C 82,428 64,428 46,423 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-
-  <!-- SECONDARY BRANCH LEAVES -->
-  <path d="M 22,380 C 4,370 -12,348 -8,326 C -4,306 14,308 28,322 C 39,336 36,365 22,380 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 22,380 C 10,350 0,334 -8,326" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-  <path d="M 25,355 C 42,342 62,340 70,352 C 78,364 72,378 58,382 C 44,386 31,372 25,355 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 25,355 C 42,357 58,360 70,352" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-  <path d="M 10,320 C -6,308 -20,288 -16,268 C -12,250 4,252 16,264 C 27,276 24,304 10,320 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 10,320 C 1,292 -8,276 -16,268" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-  <path d="M 12,298 C 28,286 46,285 54,296 C 61,306 56,320 44,324 C 32,327 20,314 12,298 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 12,298 C 28,300 42,302 54,296" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-  <path d="M -2,260 C -16,248 -28,230 -24,212 C -20,196 -6,198 4,208 C 13,219 10,244 -2,260 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M -2,260 C -10,234 -18,220 -24,212" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-  <path d="M 0,240 C 14,230 30,230 36,240 C 42,250 37,262 26,265 C 16,268 6,255 0,240 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 0,240 C 14,242 26,244 36,240" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-  <path d="M -12,205 C -24,194 -34,178 -30,162 C -26,148 -14,150 -5,158 C 3,168 0,190 -12,205 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M -12,205 C -18,182 -24,170 -30,162" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-  <path d="M -10,188 C 2,178 16,180 21,189 C 26,198 22,208 12,211 C 3,213 -5,202 -10,188 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M -10,188 C 1,190 12,192 21,189" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-  <path d="M -18,150 C -28,138 -36,122 -32,108 C -28,96 -18,98 -10,105 C -2,114 -6,134 -18,150 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M -18,150 C -23,128 -28,116 -32,108" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-  <path d="M -16,135 C -6,126 6,128 11,136 C 15,144 12,154 3,156 C -5,158 -12,148 -16,135 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M -16,135 C -6,137 3,138 11,136" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.65"/>
-
-  <!-- SPRIG ACCENT LEAFLETS -->
-  <path d="M 62,350 C 72,338 84,335 88,342 C 82,350 72,352 64,351 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 55,356 C 46,346 44,335 50,330 C 56,334 58,345 60,353 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 82,310 C 94,298 106,295 110,302 C 103,310 93,312 84,311 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 74,316 C 64,306 62,294 68,288 C 75,293 77,305 79,313 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 104,272 C 118,260 130,257 134,264 C 126,272 115,274 106,273 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 94,278 C 83,268 80,255 87,249 C 94,254 96,266 99,275 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 126,236 C 140,224 150,222 154,228 C 147,235 137,237 128,237 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 116,242 C 106,232 104,220 110,214 C 117,219 119,230 121,239 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 148,202 C 160,192 170,190 174,196 C 167,202 158,204 150,203 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 139,207 C 130,198 128,187 134,182 C 140,186 142,196 144,204 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M 172,176 C 182,166 190,165 193,170 C 187,175 179,177 173,177 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round"/>
-
-  <!-- PRIMARY BRANCH LEAVES & DETAILED VEINS -->
-  <path d="M 42,370 C 20,356 -2,326 2,300 C 6,274 28,276 45,294 C 60,312 58,350 42,370 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 42,370 C 28,332 16,312 2,300" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 28,332 C 18,326 12,323 7,323" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 28,332 C 38,322 46,317 50,314" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 16,312 C 8,304 6,300 4,296" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 16,312 C 24,302 32,298 36,296" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 48,350 C 74,332 106,328 120,346 C 134,364 124,386 100,392 C 76,398 56,376 48,350 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 48,350 C 76,354 102,358 120,346" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 74,354 C 80,344 89,340 98,338" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 74,354 C 78,366 85,375 92,380" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 100,357 C 104,349 110,346 115,344" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 100,357 C 103,365 108,371 112,374" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 56,295 C 34,278 16,252 24,226 C 31,202 53,205 68,222 C 82,240 76,276 56,295 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 56,295 C 42,260 30,238 24,226" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 42,260 C 31,253 24,250 19,250" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 42,260 C 51,249 59,245 64,242" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 30,238 C 22,230 20,225 18,222" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 30,238 C 39,228 47,223 52,221" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 64,275 C 92,258 124,255 140,272 C 153,290 144,312 120,318 C 96,324 74,302 64,275 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 64,275 C 94,279 120,284 140,272" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 90,279 C 97,268 106,264 116,262" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 90,279 C 95,290 102,299 109,304" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 117,283 C 122,275 128,272 133,270" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 117,283 C 120,291 125,297 129,300" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 72,220 C 51,204 36,180 43,156 C 50,134 70,137 84,152 C 97,168 92,202 72,220 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 72,220 C 59,188 49,168 43,156" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 59,188 C 49,182 43,180 38,180" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 59,188 C 68,178 74,174 79,171" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 49,168 C 42,161 40,157 39,154" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 49,168 C 57,159 63,155 67,153" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 80,200 C 106,184 136,182 150,198 C 162,214 154,234 132,239 C 110,244 90,224 80,200 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 80,200 C 108,203 132,207 150,198" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 104,203 C 111,193 119,190 128,188" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 104,203 C 109,213 115,221 121,226" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 129,206 C 134,199 139,196 144,194" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 129,206 C 131,213 136,218 139,221" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 90,148 C 72,134 59,112 66,92 C 72,72 90,75 101,88 C 113,102 107,132 90,148 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 90,148 C 79,120 71,102 66,92" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 79,120 C 70,115 65,114 61,114" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 79,120 C 86,112 91,108 95,106" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 99,130 C 123,116 150,114 162,128 C 173,143 166,160 146,164 C 126,168 108,151 99,130 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 99,130 C 124,132 145,136 162,128" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 122,132 C 128,123 135,120 142,119" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 122,132 C 126,141 131,148 136,152" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 114,88 C 99,76 88,58 93,42 C 98,26 112,28 121,39 C 130,51 126,74 114,88 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 114,88 C 106,64 99,50 93,42" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 106,64 C 99,60 95,59 92,59" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 106,64 C 112,58 116,55 119,53" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 124,72 C 144,60 166,58 175,70 C 184,81 178,94 162,98 C 146,102 132,88 124,72 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 124,72 C 144,73 162,76 175,70" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 143,73 C 148,66 154,64 159,63" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 143,73 C 146,80 150,85 154,88" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 144,48 C 133,36 128,22 135,14 C 142,6 153,9 160,18 C 166,28 160,40 144,48 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 144,48 C 140,32 137,22 135,14" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-  <path d="M 153,40 C 169,28 185,26 192,36 C 199,45 192,57 178,60 C 164,62 155,52 153,40 Z" fill="url(#mmLushFillRight)" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M 153,40 C 169,41 183,43 192,36" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" opacity="0.75"/>
-</svg>
+        <!-- Botanical Silver Dollar Eucalyptus Illustration - Right Edge (Mirrored) -->
+        <div class="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 lg:translate-x-0 pointer-events-none opacity-55 lg:opacity-65 z-0 transform scale-x-[-1]" aria-hidden="true">
+            <img src="{{ asset('img/eucalyptus-merapi.svg') }}" width="245" height="440" loading="lazy" alt="" class="w-44 sm:w-56 lg:w-72 xl:w-80 h-auto">
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -880,7 +514,7 @@
                         <div class="pt-3 border-t border-wukirsari-border flex items-center justify-between">
                             <div class="flex items-center gap-1" aria-label="Rating {{ $review->rating }} dari 5 bintang">
                                 @for($i = 1; $i <= 5; $i++)
-                                    <x-icon :name="$i <= $review->rating ? 'star' : 'star-outline'" class="w-4 h-4 {{ $i <= $review->rating ? 'text-amber-600' : 'text-slate-500' }}" aria-hidden="true" />
+                                    <x-icon :name="$i <= $review->rating ? 'star' : 'star-outline'" class="w-4 h-4 {{ $i <= $review->rating ? 'text-amber-700' : 'text-slate-500' }}" aria-hidden="true" />
                                 @endfor
                             </div>
                             @if($review->package)
@@ -900,12 +534,12 @@
 
             <!-- Link to Full Reviews / Form -->
             <div class="text-center pt-2 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
-                <a href="{{ route('reviews.index') }}" class="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 text-xs font-semibold text-merapiText-secondary hover:text-wukirsari-primary transition-colors">
+                <a href="{{ route('reviews.index') }}" class="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-xs font-semibold text-merapiText-secondary hover:text-wukirsari-primary transition-colors">
                     <span>Lihat Semua Ulasan Wisatawan</span>
                     <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                 </a>
                 <span class="hidden sm:inline text-wukirsari-border" aria-hidden="true">•</span>
-                <a href="{{ route('reviews.index', ['action' => 'write']) }}" class="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 text-xs font-bold text-wukirsari-primary hover:text-wukirsari-hover transition-colors">
+                <a href="{{ route('reviews.index', ['action' => 'write']) }}" class="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-xs font-bold text-wukirsari-primary hover:text-wukirsari-hover transition-colors">
                     <x-icon name="pencil" class="w-3.5 h-3.5 text-wukirsari-primary shrink-0" />
                     <span>Tulis Testimoni Anda</span>
                 </a>

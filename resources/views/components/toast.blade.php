@@ -80,7 +80,7 @@
 
                 @if($config['autoDismiss'])
                 <div class="h-1 w-full bg-wukirsari-sage overflow-hidden">
-                    <div class="toast-progress-bar h-full w-full origin-left {{ $config['barColor'] }}" style="animation: toastProgressBar 3800ms linear forwards;"></div>
+                    <div class="toast-progress-bar h-full w-full origin-left {{ $config['barColor'] }} motion-reduce:animate-none" style="animation: toastProgressBar 3800ms linear forwards;"></div>
                 </div>
                 @endif
             </div>

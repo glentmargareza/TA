@@ -165,7 +165,7 @@
             </div>
 
             <!-- Tabel Riwayat Backup (Desktop Tabel + Mobile Kartu) -->
-            <x-admin.table class="!rounded-none !border-0 !shadow-none" tableClass="w-full text-left text-xs tabular-nums" emptyText="Belum Ada Riwayat Backup">
+            <x-admin.table class="!rounded-none !border-0 !shadow-none" tableClass="w-full text-left text-xs min-w-[640px] tabular-nums" emptyText="Belum Ada Riwayat Backup">
                 <x-slot:mobile>
                     @forelse($backups as $backup)
                     <div class="p-4 space-y-2.5">
@@ -272,7 +272,7 @@
 
     <!-- MODAL KONFIRMASI RESTORE DATABASE -->
     <div id="modalRestoreBackup" role="dialog" aria-modal="true" aria-labelledby="restoreModalTitle" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
-        <div class="relative bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-wukirsari-border space-y-4">
+        <div class="relative bg-white rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-6 shadow-2xl border border-wukirsari-border space-y-4">
             <button type="button" onclick="closeRestoreBackupModal()" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup modal restore">
                 <x-icon name="x-mark" class="w-4 h-4" />
             </button>
@@ -332,7 +332,7 @@
 
     <!-- MODAL KONFIRMASI HAPUS FILE BACKUP -->
     <div id="modalDeleteBackup" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
-        <div class="relative bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-wukirsari-border space-y-4">
+        <div class="relative bg-white rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-6 shadow-2xl border border-wukirsari-border space-y-4">
             <button type="button" onclick="closeDeleteBackupModal()" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup modal hapus">
                 <x-icon name="x-mark" class="w-4 h-4" />
             </button>
@@ -370,7 +370,7 @@
 
     <!-- MODAL UNGGAH FILE BACKUP (.sql) -->
     <div id="modalUploadBackup" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle" class="fixed inset-0 z-[9998] bg-slate-900/60 flex items-center justify-center p-4 hidden transition-opacity duration-200">
-        <div class="relative bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-wukirsari-border space-y-4">
+        <div class="relative bg-white rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-6 shadow-2xl border border-wukirsari-border space-y-4">
             <button type="button" onclick="closeUploadBackupModal()" class="btn-icon absolute top-4 right-4 rounded-full text-merapiText-muted hover:text-merapiText-secondary hover:bg-wukirsari-sage flex items-center justify-center transition-colors cursor-pointer" title="Tutup" aria-label="Tutup modal unggah">
                 <x-icon name="x-mark" class="w-4 h-4" />
             </button>

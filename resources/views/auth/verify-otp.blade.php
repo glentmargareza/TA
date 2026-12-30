@@ -3,9 +3,9 @@
 @section('title', 'Verifikasi OTP Email | Jeep Wukirsari Adventure')
 
 @section('content')
-<div class="py-12 sm:py-16 bg-wukirsari-cream min-h-[calc(100vh-80px)] flex items-center">
+<div class="py-12 sm:py-16 bg-wukirsari-cream min-h-[calc(100dvh-64px)] sm:min-h-[calc(100dvh-80px)] flex items-center">
     <div class="max-w-md w-full mx-auto px-4 sm:px-6">
-        <div class="bg-white rounded-3xl border border-wukirsari-border p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="bg-white rounded-3xl border border-wukirsari-border p-4 sm:p-8 shadow-sm space-y-6">
             <div class="text-center space-y-2">
                 <img src="{{ asset('img/logo.webp') }}" alt="Logo Jeep Wukirsari" width="64" height="50" class="w-16 h-16 mx-auto object-contain">
                 <h1 class="text-2xl sm:text-[28px] font-extrabold text-merapiText-primary font-display">
@@ -40,7 +40,7 @@
 
                 <div>
                     <label for="otpDigit0" class="block text-xs font-semibold text-merapiText-primary mb-2 text-center">Kode OTP (6 Digit)</label>
-                    <div class="grid grid-cols-6 gap-2 sm:gap-2.5" id="otpInputs">
+                    <div class="grid grid-cols-6 gap-1.5 sm:gap-2.5" id="otpInputs">
                         @for($i = 0; $i < 6; $i++)
                         <input type="text"
                                id="otpDigit{{ $i }}"
@@ -62,10 +62,10 @@
             </form>
 
             <div class="flex items-center justify-between pt-3 border-t border-wukirsari-border text-xs">
-                <a href="{{ route('login') }}" class="text-merapiText-secondary hover:underline">Kembali ke Login</a>
+                <a href="{{ route('login') }}" class="min-h-[44px] sm:min-h-0 inline-flex items-center text-merapiText-secondary hover:underline">Kembali ke Login</a>
                 <form action="{{ route('otp.resend') }}" method="POST">
                     @csrf
-                    <button type="submit" id="btnResendOtp" disabled class="font-bold text-wukirsari-primary hover:underline cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed tabular-nums">
+                    <button type="submit" id="btnResendOtp" disabled class="min-h-[44px] sm:min-h-0 inline-flex items-center font-bold text-wukirsari-primary hover:underline cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed tabular-nums">
                         Kirim Ulang (60d)
                     </button>
                 </form>

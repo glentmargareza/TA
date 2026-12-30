@@ -53,8 +53,8 @@
     @endif
 
     @if($hasMobileMode)
-    <!-- Mode Kartu Mobile (< 640px) -->
-    <div class="sm:hidden divide-y divide-wukirsari-border">
+    <!-- Mode Kartu Mobile & Tablet (< 1024px) -->
+    <div class="lg:hidden divide-y divide-wukirsari-border">
         @if(isset($mobile))
             {{ $mobile }}
         @else
@@ -92,7 +92,7 @@
     @endif
 
     <!-- Tabel Desktop (atau Tabel Geser Horizontal untuk Laporan Keuangan) -->
-    <div class="{{ $hasMobileMode ? 'hidden sm:block overflow-x-auto' : ($horizontalScroll ? 'relative' : 'overflow-x-auto') }}">
+    <div class="{{ $hasMobileMode ? 'hidden lg:block overflow-x-auto' : ($horizontalScroll ? 'relative' : 'overflow-x-auto') }}">
         @if($horizontalScroll)
         <div class="overflow-x-auto" data-scroll="table">
             <table class="{{ $resolvedTableClass }}">
@@ -109,7 +109,7 @@
                 @endif
             </table>
         </div>
-        <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white via-white/75 to-transparent sm:hidden"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white via-white/75 to-transparent lg:hidden"></div>
         @else
         <table class="{{ $resolvedTableClass }}">
             @if(isset($head))

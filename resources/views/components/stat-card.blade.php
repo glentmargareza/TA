@@ -47,7 +47,7 @@
 @endphp
 
 @if($hasDelta)
-<div {{ $attributes->merge(['class' => 'bg-white p-4 sm:p-5 rounded-3xl border border-wukirsari-border/80 shadow-xs hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between min-w-0']) }}>
+<div {{ $attributes->merge(['class' => 'bg-white p-4 sm:p-5 rounded-3xl border border-wukirsari-border/80 shadow-xs hover:shadow-md transition-shadow relative overflow-x-clip flex flex-col justify-between min-w-0']) }}>
     <div class="min-w-0">
         <div class="flex items-center justify-between mb-2 sm:mb-3">
             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold border tabular-nums {{ $deltaBadgeClass }}">
@@ -69,7 +69,7 @@
     </div>
 </div>
 @else
-<div {{ $attributes->merge(['class' => 'bg-white p-3 sm:p-5 rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs relative overflow-hidden flex items-center justify-between min-w-0 transition-shadow hover:shadow-sm']) }}>
+<div {{ $attributes->merge(['class' => 'bg-white p-3 sm:p-5 rounded-2xl sm:rounded-3xl border border-wukirsari-border/80 shadow-xs relative overflow-x-clip flex items-center justify-between min-w-0 transition-shadow hover:shadow-sm']) }}>
     <div class="min-w-0 flex-1">
         <span class="text-xs font-semibold text-merapiText-secondary block leading-snug break-words sm:truncate">{{ $cardLabel }}</span>
         <div class="flex flex-wrap items-baseline gap-x-1 gap-y-0.5 mt-0.5 sm:mt-1 tabular-nums">

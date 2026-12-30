@@ -223,10 +223,11 @@
                     </a>
 
                     <!-- Hamburger Button -->
-                    <button type="button" id="btnMobileMenuToggle" aria-label="Buka Menu Navigasi" aria-expanded="false" aria-controls="mobileNavDrawer" class="btn-icon inline-flex items-center justify-center rounded-xl border {{ request()->routeIs('home') ? 'border-white/25 text-white hover:bg-white/10' : 'border-wukirsari-border text-merapiText-primary hover:bg-wukirsari-sage/50' }} active:scale-95 transition-all cursor-pointer shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <button type="button" id="btnMobileMenuToggle" aria-label="Buka Menu Navigasi" aria-expanded="false" aria-controls="mobileNavDrawer" class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3 inline-flex items-center justify-center gap-1.5 rounded-xl border {{ request()->routeIs('home') ? 'border-white/25 text-white hover:bg-white/10' : 'border-wukirsari-border text-merapiText-primary hover:bg-wukirsari-sage/50' }} active:scale-95 transition-all cursor-pointer shrink-0">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
+                        <span class="hidden min-[420px]:inline text-xs font-semibold">Menu</span>
                     </button>
                 </div>
 
@@ -340,27 +341,27 @@
 
             <!-- Navigation Links in Drawer -->
             <nav class="p-4 space-y-1">
-                <a href="{{ route('home') }}" data-nav-key="home" @if(request()->routeIs('home')) aria-current="page" @endif class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition-colors {{ request()->routeIs('home') ? 'bg-wukirsari-sage/70 text-wukirsari-primary font-bold' : 'text-merapiText-primary hover:bg-wukirsari-cream' }}">
+                <a href="{{ route('home') }}" data-nav-key="home" @if(request()->routeIs('home')) aria-current="page" @endif class="mobile-nav-link min-h-[44px] flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition-colors {{ request()->routeIs('home') ? 'bg-wukirsari-sage/70 text-wukirsari-primary font-bold' : 'text-merapiText-primary hover:bg-wukirsari-cream' }}">
                     <span>Beranda</span>
                 </a>
 
-                <a href="{{ route('home') }}#paket" data-nav-key="paket" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
+                <a href="{{ route('home') }}#paket" data-nav-key="paket" class="mobile-nav-link min-h-[44px] flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
                     <span>Paket Wisata</span>
                 </a>
 
-                <a href="{{ route('home') }}#tentang" data-nav-key="tentang" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
+                <a href="{{ route('home') }}#tentang" data-nav-key="tentang" class="mobile-nav-link min-h-[44px] flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
                     <span>Tentang Kami</span>
                 </a>
 
-                <a href="{{ route('home') }}#galeri" data-nav-key="galeri" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
+                <a href="{{ route('home') }}#galeri" data-nav-key="galeri" class="mobile-nav-link min-h-[44px] flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
                     <span>Galeri</span>
                 </a>
 
-                <a href="{{ route('reviews.index') }}" @if(request()->routeIs('reviews.*')) aria-current="page" @endif class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition-colors {{ request()->routeIs('reviews.*') ? 'bg-wukirsari-sage/70 text-wukirsari-primary font-bold' : 'text-merapiText-primary hover:bg-wukirsari-cream' }}">
+                <a href="{{ route('reviews.index') }}" @if(request()->routeIs('reviews.*')) aria-current="page" @endif class="mobile-nav-link min-h-[44px] flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition-colors {{ request()->routeIs('reviews.*') ? 'bg-wukirsari-sage/70 text-wukirsari-primary font-bold' : 'text-merapiText-primary hover:bg-wukirsari-cream' }}">
                     <span>Ulasan</span>
                 </a>
 
-                <a href="{{ route('home') }}#kontak" data-nav-key="kontak" class="mobile-nav-link flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
+                <a href="{{ route('home') }}#kontak" data-nav-key="kontak" class="mobile-nav-link min-h-[44px] flex items-center px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-merapiText-primary hover:bg-wukirsari-cream transition-colors">
                     <span>Kontak</span>
                 </a>
             </nav>
@@ -386,7 +387,7 @@
     <x-toast />
 
     <!-- CONTENT WRAPPER -->
-    <main id="main-content" tabindex="-1" class="flex-1 pb-20 md:pb-0">
+    <main id="main-content" tabindex="-1" class="flex-1">
         @yield('content')
     </main>
 
@@ -473,31 +474,31 @@
                     </h2>
                     <ul class="space-y-1 sm:space-y-2.5 text-xs sm:text-sm text-white/75">
                         <li>
-                            <a href="{{ route('home') }}" class="min-h-[40px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                            <a href="{{ route('home') }}" class="min-h-[44px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
                                 <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Beranda</span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('home') }}#paket" class="min-h-[40px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                            <a href="{{ route('home') }}#paket" class="min-h-[44px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
                                 <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Paket Wisata</span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('home') }}#tentang" class="min-h-[40px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                            <a href="{{ route('home') }}#tentang" class="min-h-[44px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
                                 <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Tentang Kami</span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('home') }}#galeri" class="min-h-[40px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                            <a href="{{ route('home') }}#galeri" class="min-h-[44px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
                                 <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Galeri Foto</span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('reviews.index') }}" class="min-h-[40px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
+                            <a href="{{ route('reviews.index') }}" class="min-h-[44px] sm:min-h-0 hover:text-emerald-300 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all">
                                 <svg class="w-3 h-3 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 <span>Ulasan Wisatawan</span>
                             </a>
@@ -528,7 +529,7 @@
                                     <circle cx="12" cy="9" r="2.2" fill="currentColor"/>
                                 </svg>
                             </div>
-                            <a href="https://maps.app.goo.gl/4JDthdZY315Qpf6D6" target="_blank" rel="noopener noreferrer" class="min-h-[44px] sm:min-h-0 inline-flex items-center text-white/80 hover:text-emerald-300 transition-colors leading-snug">Wukirsari, Cangkringan, Sleman, D.I. Yogyakarta 55583</a>
+                            <a href="{{ \App\Services\BasecampService::getSettings()['google_maps_url'] ?? 'https://maps.app.goo.gl/4JDthdZY315Qpf6D6' }}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] sm:min-h-0 inline-flex items-center text-white/80 hover:text-emerald-300 transition-colors leading-snug">Wukirsari, Cangkringan, Sleman, D.I. Yogyakarta 55583</a>
                         </li>
                     </ul>
 
@@ -603,7 +604,7 @@
                     <div class="flex items-center gap-2 flex-wrap">
                         <div class="flex items-center gap-1" id="editStarContainer" role="group" aria-label="Pilih jumlah bintang">
                             @for($s = 1; $s <= 5; $s++)
-                            <button type="button" onclick="setEditRating({{ $s }})" data-star="{{ $s }}" aria-label="Beri {{ $s }} bintang" class="edit-star-btn min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-amber-600 transition-colors cursor-pointer">
+                            <button type="button" onclick="setEditRating({{ $s }})" data-star="{{ $s }}" aria-label="Beri {{ $s }} bintang" class="edit-star-btn min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-amber-700 transition-colors cursor-pointer">
                                 <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                             </button>
                             @endfor
@@ -662,9 +663,9 @@
                     const starVal = parseInt(btn.getAttribute('data-star')) || 1;
                     if (starVal <= val) {
                         btn.classList.remove('text-slate-500');
-                        btn.classList.add('text-amber-600');
+                        btn.classList.add('text-amber-700');
                     } else {
-                        btn.classList.remove('text-amber-600');
+                        btn.classList.remove('text-amber-700');
                         btn.classList.add('text-slate-500');
                     }
                 });

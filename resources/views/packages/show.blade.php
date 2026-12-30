@@ -3,7 +3,7 @@
 @section('title', 'Paket ' . $package->name . ' | Jeep Wukirsari Adventure Tour')
 
 @section('content')
-<div class="bg-wukirsari-cream min-h-screen py-8 sm:py-12">
+<div class="bg-wukirsari-cream min-h-screen pt-8 pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         <!-- Tombol Kembali -->
@@ -329,12 +329,12 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3">
-                    <a href="{{ route('reviews.index', ['package' => $package->slug]) }}" class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-wukirsari-border hover:border-wukirsari-primary text-merapiText-primary hover:text-wukirsari-primary text-xs font-semibold shadow-xs transition-all">
+                    <a href="{{ route('reviews.index', ['package' => $package->slug]) }}" class="min-h-[44px] sm:min-h-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-wukirsari-border hover:border-wukirsari-primary text-merapiText-primary hover:text-wukirsari-primary text-xs font-semibold shadow-xs transition-all">
                         <span>Lihat Semua Ulasan</span>
                         <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                     </a>
                     @guest
-                    <a href="{{ route('login', ['redirect' => url()->current() . '#tulis-ulasan']) }}" class="min-h-10 sm:min-h-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-wukirsari-sage text-wukirsari-primary hover:bg-wukirsari-primary hover:text-white text-xs font-bold transition-all">
+                    <a href="{{ route('login', ['redirect' => url()->current() . '#tulis-ulasan']) }}" class="min-h-[44px] sm:min-h-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-wukirsari-sage text-wukirsari-primary hover:bg-wukirsari-primary hover:text-white text-xs font-bold transition-all">
                         <span>Masuk untuk Review</span>
                     </a>
                     @endguest
@@ -387,7 +387,7 @@
                             @endif
                         </div>
 
-                        <div class="flex items-center gap-1 text-amber-600" aria-label="Rating {{ $rev->rating }} dari 5 bintang">
+                        <div class="flex items-center gap-1 text-amber-700" aria-label="Rating {{ $rev->rating }} dari 5 bintang">
                             @for($i = 1; $i <= 5; $i++)
                                 @if($i <= $rev->rating)
                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
@@ -455,7 +455,7 @@
                         data-rating="{{ $myExistingReview->rating }}"
                         data-city="{{ $myExistingReview->city }}"
                         data-comment="{{ $myExistingReview->comment }}"
-                        class="px-4 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-2xs shrink-0 cursor-pointer">
+                        class="min-h-[44px] sm:min-h-0 inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-2xs shrink-0 cursor-pointer">
                         Edit Ulasan Ini
                     </button>
                 </div>
@@ -474,7 +474,7 @@
                             <div class="flex items-center gap-2">
                                 <div class="flex items-center gap-0.5" id="pkgStarContainer">
                                     @for($s = 1; $s <= 5; $s++)
-                                    <button type="button" onclick="setPkgRating({{ $s }})" data-star="{{ $s }}" aria-label="Beri {{ $s }} bintang" class="pkg-star-btn min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-amber-600 hover:text-amber-700 transition-colors cursor-pointer">
+                                    <button type="button" onclick="setPkgRating({{ $s }})" data-star="{{ $s }}" aria-label="Beri {{ $s }} bintang" class="pkg-star-btn min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-amber-700 hover:text-amber-800 transition-colors cursor-pointer">
                                         <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                                     </button>
                                     @endfor
@@ -533,9 +533,9 @@
                                 const starVal = parseInt(btn.getAttribute('data-star')) || 1;
                                 if (starVal <= val) {
                                     btn.classList.remove('text-slate-500');
-                                    btn.classList.add('text-amber-600');
+                                    btn.classList.add('text-amber-700');
                                 } else {
-                                    btn.classList.remove('text-amber-600');
+                                    btn.classList.remove('text-amber-700');
                                     btn.classList.add('text-slate-500');
                                 }
                             });
@@ -581,7 +581,7 @@
                 <div>
                     <h2 class="text-xl sm:text-2xl font-extrabold text-merapiText-primary font-display">Paket Wisata Lainnya</h2>
                 </div>
-                <a href="{{ route('home') }}#paket" class="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-wukirsari-primary hover:text-wukirsari-hover transition-colors">
+                <a href="{{ route('home') }}#paket" class="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-wukirsari-primary hover:text-wukirsari-hover transition-colors">
                     <span>Lihat Paket Lainnya di Beranda</span>
                     <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                 </a>
@@ -645,7 +645,7 @@
 @if(auth()->check() && auth()->user()->role === 'admin')
 <!-- Modal Kelola & Ubah Foto Paket (Admin) -->
 <div id="modalEditPackagePhotos" role="dialog" aria-modal="true" aria-labelledby="editPkgPhotosTitle" class="fixed inset-0 z-50 bg-slate-950/75 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div id="modalEditPackagePhotosCard" class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[92vh]">
+    <div id="modalEditPackagePhotosCard" class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full border border-wukirsari-border overflow-hidden my-auto transform transition-all duration-200 scale-95 opacity-0 flex flex-col max-h-[90dvh]">
         
         <div class="p-5 sm:p-6 bg-wukirsari-cream/80 border-b border-wukirsari-border text-merapiText-primary flex items-center justify-between gap-4 shrink-0">
             <div class="flex items-center gap-3.5">
@@ -775,10 +775,10 @@
 
             <!-- Modal Footer -->
             <div class="pt-4 border-t border-wukirsari-border flex items-center justify-between gap-3">
-                <button type="button" onclick="closePackagePhotosModal()" class="px-5 py-2.5 rounded-xl border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary font-semibold text-xs sm:text-sm transition-all cursor-pointer">
+                <button type="button" onclick="closePackagePhotosModal()" class="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-wukirsari-border hover:bg-wukirsari-sage text-merapiText-primary font-semibold text-xs sm:text-sm transition-all cursor-pointer">
                     Batal
                 </button>
-                <button type="submit" id="btnSubmitPhotos" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all cursor-pointer">
+                <button type="submit" id="btnSubmitPhotos" class="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                     <span id="btnSubmitPhotosText">Simpan Perubahan Foto</span>
                 </button>
