@@ -16,6 +16,7 @@
                 in_array($firstKey, ['basecamp_address', 'cs_phone', 'operational_hours', 'google_maps_url'], true) => 'usaha',
                 in_array($firstKey, ['dp_percentage', 'max_pax_per_jeep', 'checkin_lead_minutes', 'cancellation_terms'], true) => 'operasional',
                 in_array($firstKey, ['payment_channel', 'qris_info', 'bank_account_info', 'notify_booking_new', 'notify_payment_success', 'notify_cancellation', 'notify_wa'], true) => 'pembayaran',
+                str_starts_with($firstKey, 'admin_') => 'admin',
                 default => 'akun',
             };
         }
@@ -70,6 +71,12 @@
                     <x-icon name="cash" class="w-4 h-4 shrink-0" />
                     <span>Pembayaran & Notifikasi</span>
                 </button>
+
+                <button type="button" onclick="switchSettingsTab('admin')" id="tab-btn-admin"
+                        role="tab" aria-controls="tab-content-admin" aria-selected="false" class="settings-tab-btn min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-colors shrink-0 cursor-pointer whitespace-nowrap active:scale-95">
+                    <x-icon name="users" class="w-4 h-4 shrink-0" />
+                    <span>Kelola Akun Admin</span>
+                </button>
             </div>
             <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white via-white/80 to-transparent rounded-r-2xl md:hidden"></div>
         </div>
@@ -95,6 +102,7 @@
                 <form action="{{ route('admin.settings.profile') }}" method="POST" class="p-4 sm:p-6">
                     @csrf
                     @method('PUT')
+                    <input type="hidden" name="expected_updated_at" value="{{ $user->updated_at?->toISOString() }}">
 
                     <div class="w-full space-y-4 sm:space-y-5">
                         <div class="flex items-center gap-3.5 pb-4 border-b border-wukirsari-border">
@@ -152,6 +160,7 @@
                 <form action="{{ route('admin.settings.profile') }}" method="POST" class="p-4 sm:p-6">
                     @csrf
                     @method('PUT')
+                    <input type="hidden" name="expected_updated_at" value="{{ $user->updated_at?->toISOString() }}">
                     <input type="hidden" name="name" value="{{ $user->name }}">
                     <input type="hidden" name="email" value="{{ $user->email }}">
 
@@ -214,6 +223,7 @@
 
                 <form action="{{ route('admin.settings.basecamp') }}" method="POST" class="p-4 sm:p-6">
                     @csrf
+                    <input type="hidden" name="expected_settings_updated_at" value="{{ $basecamp['updated_at'] ?? '' }}">
                     <div class="w-full space-y-3.5 sm:space-y-4">
 
                         <div>
@@ -527,6 +537,7 @@
 
                 <form action="{{ route('admin.settings.basecamp') }}" method="POST" class="p-4 sm:p-6">
                     @csrf
+                    <input type="hidden" name="expected_settings_updated_at" value="{{ $basecamp['updated_at'] ?? '' }}">
                     <div class="w-full space-y-4 sm:space-y-5">
 
                         <div class="p-3.5 sm:p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -597,6 +608,7 @@
 
                 <form action="{{ route('admin.settings.basecamp') }}" method="POST" class="p-4 sm:p-6">
                     @csrf
+                    <input type="hidden" name="expected_settings_updated_at" value="{{ $basecamp['updated_at'] ?? '' }}">
                     <div class="w-full space-y-3.5 sm:space-y-4">
 
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 sm:gap-4">
@@ -663,6 +675,7 @@
 
                 <form action="{{ route('admin.settings.basecamp') }}" method="POST" class="p-4 sm:p-6">
                     @csrf
+                    <input type="hidden" name="expected_settings_updated_at" value="{{ $basecamp['updated_at'] ?? '' }}">
                     <input type="hidden" name="is_notification_form" value="1">
 
                     <div class="w-full space-y-4">
@@ -697,6 +710,119 @@
         </div>
 
     </main>
+
+        <!-- TAB 6: KELOLA AKUN ADMIN (MULTI-ADMIN & SOFT-DISABLE) -->
+        <div id="tab-content-admin" role="tabpanel" aria-labelledby="tab-btn-admin" class="settings-tab-content space-y-4 sm:space-y-6 hidden">
+            <section class="bg-white rounded-2xl border border-wukirsari-border shadow-2xs overflow-hidden">
+                <div class="p-4 sm:p-6 border-b border-wukirsari-border bg-wukirsari-cream/50 flex items-start gap-2.5">
+                    <x-icon name="users" class="w-5 h-5 text-emerald-800 shrink-0 mt-0.5" />
+                    <div>
+                        <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Daftar Akun Administrator</h2>
+                        <p class="text-xs text-merapiText-secondary">Nonaktifkan akun admin yang tidak lagi bertugas agar akses langsung dicabut tanpa menghapus riwayat audit log.</p>
+                    </div>
+                </div>
+
+                <div class="divide-y divide-wukirsari-border">
+                    @forelse(($adminAccounts ?? collect()) as $adm)
+                        @php
+                            $isSelf = $adm->id === $user->id;
+                            $admActive = (bool) ($adm->is_active ?? true);
+                            $activeCount = ($adminAccounts ?? collect())->filter(fn($a) => (bool) ($a->is_active ?? true))->count();
+                            $isLastActive = $admActive && $activeCount <= 1;
+                        @endphp
+                        <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl {{ $admActive ? 'bg-wukirsari-primary text-white' : 'bg-wukirsari-sage text-merapiText-secondary' }} flex items-center justify-center font-bold text-xs shrink-0">
+                                    {{ strtoupper(substr($adm->name ?? 'A', 0, 2)) }}
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <span class="font-bold text-sm text-merapiText-primary truncate">{{ $adm->name }}</span>
+                                        @if($isSelf)
+                                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200">Akun Anda</span>
+                                        @endif
+                                        <span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $admActive ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200' }}">
+                                            {{ $admActive ? 'Aktif' : 'Nonaktif' }}
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-merapiText-secondary truncate">{{ $adm->email }}{{ $adm->phone ? ' · '.$adm->phone : '' }}</p>
+                                </div>
+                            </div>
+
+                            <div class="shrink-0">
+                                @if($isSelf || $isLastActive)
+                                    <span class="inline-flex items-center px-3 py-2 rounded-xl text-xs font-semibold bg-wukirsari-cream text-merapiText-muted border border-wukirsari-border">
+                                        {{ $isSelf ? 'Sedang login' : 'Admin aktif terakhir' }}
+                                    </span>
+                                @else
+                                    <form action="{{ route('admin.settings.admins.toggle', $adm->id) }}" method="POST"
+                                          data-confirm-title="{{ $admActive ? 'Nonaktifkan Akun Admin' : 'Aktifkan Akun Admin' }}"
+                                          data-confirm-message="{{ $admActive ? 'Nonaktifkan akses login untuk '.$adm->name.' ('.$adm->email.')? Riwayat audit log tetap tersimpan.' : 'Aktifkan kembali akses login untuk '.$adm->name.' ('.$adm->email.')?' }}"
+                                          data-confirm-type="{{ $admActive ? 'danger' : 'success' }}"
+                                          data-confirm-text="{{ $admActive ? 'Ya, Nonaktifkan' : 'Ya, Aktifkan' }}"
+                                          data-confirm-cancel="Batal">
+                                        @csrf
+                                        <input type="hidden" name="expected_updated_at" value="{{ $adm->updated_at?->toISOString() }}">
+                                        <button type="submit" class="min-h-11 sm:min-h-[38px] px-4 rounded-xl text-xs font-bold border transition-colors cursor-pointer {{ $admActive ? 'border-rose-200 bg-rose-50 text-rose-800 hover:bg-rose-100' : 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100' }}">
+                                            {{ $admActive ? 'Nonaktifkan' : 'Aktifkan' }}
+                                        </button>
+                                    </form>
+                                @endif
+                            </div>
+                        </div>
+                    @empty
+                        <div class="p-6 text-center text-xs text-merapiText-muted">Belum ada akun admin terdaftar.</div>
+                    @endforelse
+                </div>
+            </section>
+
+            <section class="bg-white rounded-2xl border border-wukirsari-border shadow-2xs overflow-hidden">
+                <div class="p-4 sm:p-6 border-b border-wukirsari-border bg-wukirsari-cream/50 flex items-start gap-2.5">
+                    <x-icon name="plus" class="w-5 h-5 text-emerald-800 shrink-0 mt-0.5" />
+                    <div>
+                        <h2 class="text-sm sm:text-base font-bold text-merapiText-primary font-display">Tambah Akun Admin Baru</h2>
+                        <p class="text-xs text-merapiText-secondary">Setiap petugas loket disarankan memakai akun sendiri agar setiap aksi tercatat atas namanya.</p>
+                    </div>
+                </div>
+
+                <form action="{{ route('admin.settings.admins.store') }}" method="POST" class="p-4 sm:p-6 space-y-4">
+                    @csrf
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                        <div>
+                            <label for="new_admin_name" class="block text-xs font-bold text-merapiText-primary mb-1.5">Nama Lengkap <span class="text-rose-700">*</span></label>
+                            <input id="new_admin_name" type="text" name="admin_name" value="{{ old('admin_name') }}" required class="w-full min-h-11 px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label for="new_admin_phone" class="block text-xs font-bold text-merapiText-primary mb-1.5">Nomor WhatsApp</label>
+                            <input id="new_admin_phone" type="tel" name="admin_phone" value="{{ old('admin_phone') }}" class="w-full min-h-11 px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="new_admin_email" class="block text-xs font-bold text-merapiText-primary mb-1.5">Email Login Admin <span class="text-rose-700">*</span></label>
+                        <input id="new_admin_email" type="email" name="admin_email" value="{{ old('admin_email') }}" required class="w-full min-h-11 px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                        <div>
+                            <label for="new_admin_password" class="block text-xs font-bold text-merapiText-primary mb-1.5">Password (Min. 6 Karakter) <span class="text-rose-700">*</span></label>
+                            <input id="new_admin_password" type="password" name="admin_password" required minlength="6" autocomplete="new-password" class="w-full min-h-11 px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label for="new_admin_password_confirmation" class="block text-xs font-bold text-merapiText-primary mb-1.5">Konfirmasi Password <span class="text-rose-700">*</span></label>
+                            <input id="new_admin_password_confirmation" type="password" name="admin_password_confirmation" required minlength="6" autocomplete="new-password" class="w-full min-h-11 px-3.5 py-2.5 rounded-xl border border-wukirsari-border bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex justify-end">
+                        <button type="submit" class="btn-md w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 rounded-xl bg-wukirsari-primary hover:bg-wukirsari-hover active:scale-95 text-white shadow-xs transition-colors cursor-pointer">
+                            <x-icon name="plus" class="w-4 h-4 shrink-0" />
+                            <span>Tambah Akun Admin</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
 
     <!-- SCRIPT TAB NAVIGATION & IMAGE PREVIEWS -->
     <script>
@@ -801,7 +927,7 @@
 
         function syncSettingsTabFromHash() {
             const hash = window.location.hash.replace('#', '');
-            const validTabs = ['akun', 'usaha', 'beranda', 'operasional', 'pembayaran'];
+            const validTabs = ['akun', 'usaha', 'beranda', 'operasional', 'pembayaran', 'admin'];
             if (fallbackErrorTab && validTabs.includes(fallbackErrorTab) && !validTabs.includes(hash)) {
                 switchSettingsTab(fallbackErrorTab);
                 return;

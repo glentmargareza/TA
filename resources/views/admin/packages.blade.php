@@ -81,6 +81,7 @@
                                         data-cover-image="{{ $pkg->cover_image }}"
                                         data-description="{{ $pkg->description }}"
                                         data-routes="{{ $pkgRoutesRawText }}"
+                                        data-updated-at="{{ $pkg->updated_at?->toISOString() }}"
                                         onclick="handleEditPackageClick(this)" />
                                     <form action="{{ route('admin.packages.destroy', $pkg->id) }}" method="POST" class="inline-flex"
                                           data-confirm-title="Hapus Paket Wisata"
@@ -365,6 +366,7 @@
             <form id="editPackageForm" action="" method="POST" enctype="multipart/form-data" class="p-6 space-y-4">
                 @csrf
                 @method('PUT')
+                <input type="hidden" id="edit_package_expected_updated_at" name="expected_updated_at" value="">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Nama Paket <span class="text-rose-700">*</span></label>
@@ -583,13 +585,15 @@
             }, 150);
         }
 
-        function openEditPackageModal(id, name, price, duration, durationText, badge, cover, description, routes, slug) {
+        function openEditPackageModal(id, name, price, duration, durationText, badge, cover, description, routes, slug, updatedAt) {
             const form = document.getElementById('editPackageForm');
             const modal = document.getElementById('modalEditPackage');
             const card = document.getElementById('modalEditPackageCard');
             if (!modal || !form) return;
 
             form.action = '/admin/paket/' + id;
+            const verInput = document.getElementById('edit_package_expected_updated_at');
+            if (verInput) verInput.value = updatedAt || '';
             document.getElementById('edit_name').value = name || '';
             document.getElementById('edit_price_per_jeep').value = price || '';
             document.getElementById('edit_duration_minutes').value = duration || '';
@@ -644,8 +648,9 @@
             const cover = btn.getAttribute('data-cover-image');
             const description = btn.getAttribute('data-description');
             const routes = btn.getAttribute('data-routes');
+            const updatedAt = btn.getAttribute('data-updated-at') || '';
 
-            openEditPackageModal(id, name, price, duration, durationText, badge, cover, description, routes, slug);
+            openEditPackageModal(id, name, price, duration, durationText, badge, cover, description, routes, slug, updatedAt);
         }
 
         function closeEditPackageModal() {

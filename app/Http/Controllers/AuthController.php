@@ -71,6 +71,12 @@ class AuthController extends Controller
             /** @var User $user */
             $user = User::where('email', Str::lower(trim($credentials['email'])))->firstOrFail();
 
+            if ($user->role === 'admin' && $user->is_active === false) {
+                return back()->withErrors([
+                    'email' => 'Akun admin Anda sedang dinonaktifkan. Silakan hubungi admin utama.',
+                ])->onlyInput('email');
+            }
+
             // Jika email sudah terverifikasi DAN perangkat sudah tepercaya, langsung masuk
             if ($user->email_verified_at !== null && $otpService->isTrustedDevice($request, $user)) {
                 Auth::login($user, $remember);
@@ -190,6 +196,13 @@ class AuthController extends Controller
         if (! $user) {
             return redirect()->route('login')
                 ->with('error', 'Sesi verifikasi OTP sudah berakhir. Silakan masuk kembali.');
+        }
+
+        if ($user->role === 'admin' && $user->is_active === false) {
+            $request->session()->forget(['otp_pending_user_id', 'otp_remember', 'otp_pending_booking_code']);
+
+            return redirect()->route('login')
+                ->withErrors(['email' => 'Akun admin Anda sedang dinonaktifkan. Silakan hubungi admin utama.']);
         }
 
         if (! $otpService->verify($user, $validated['otp'])) {

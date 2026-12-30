@@ -371,7 +371,9 @@
                                 </div>
                             </div>`;
                         }).join('') || '<div class="col-span-full text-xs text-merapiText-muted">Tidak ada sesi.</div>';
-                    } catch (e) { /* abaikan error jaringan */ }
+                    } catch (e) {
+                        grid.innerHTML = '<div class="col-span-full p-4 rounded-xl border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-800">Gagal memuat data kuota sesi terbaru. Silakan periksa koneksi atau muat ulang halaman.</div>';
+                    }
                 }
 
                 const shift = n => {

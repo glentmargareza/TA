@@ -960,6 +960,27 @@ class AdminController extends Controller
         return view('admin.packages', compact('packages'));
     }
 
+    private const STALE_RECORD_MESSAGE = 'Data ini baru saja diperbarui oleh admin lain. Silakan muat ulang halaman dan coba lagi.';
+
+    /**
+     * Cek konflik optimistic locking berbasis updated_at bila klien mengirim expected_updated_at.
+     */
+    private function isStaleVersion(Request $request, $model): bool
+    {
+        $expected = $request->input('expected_updated_at');
+        if (! is_string($expected) || trim($expected) === '' || ! $model || ! $model->updated_at) {
+            return false;
+        }
+
+        try {
+            $expectedDt = Carbon::parse($expected);
+        } catch (\Throwable) {
+            return false;
+        }
+
+        return $model->updated_at->getTimestamp() !== $expectedDt->getTimestamp();
+    }
+
     public function storePackage(Request $request)
     {
         $validated = $request->validate([
@@ -994,7 +1015,7 @@ class AdminController extends Controller
             $coverImage = 'uploads/packages/'.$fileName;
         }
 
-        Package::create([
+        $package = Package::create([
             'name' => $validated['name'],
             'slug' => $slug,
             'price_per_jeep' => $validated['price_per_jeep'],
@@ -1008,13 +1029,20 @@ class AdminController extends Controller
             'is_active' => true,
         ]);
 
+        ActivityLog::logAdmin(
+            'Penambahan Paket Wisata',
+            "Menambahkan paket wisata baru: {$package->name}.",
+            'admin',
+            route('admin.packages'),
+            ['package_id' => $package->id],
+            false
+        );
+
         return redirect()->back()->with('success', "Paket wisata {$validated['name']} berhasil ditambahkan!");
     }
 
     public function updatePackage(Request $request, int $id)
     {
-        $package = Package::findOrFail($id);
-
         $validated = $request->validate([
             'name' => 'required|string|max:150',
             'slug' => 'nullable|string|max:150|unique:packages,slug,'.$id,
@@ -1026,6 +1054,7 @@ class AdminController extends Controller
             'cover_image_file' => 'nullable|image|mimes:jpeg,png,jpg,webp,avif|max:5120',
             'description' => 'required|string',
             'routes_raw' => 'nullable|string',
+            'expected_updated_at' => 'nullable|string',
         ]);
 
         $routesList = [];
@@ -1034,9 +1063,9 @@ class AdminController extends Controller
         }
 
         $slug = ! empty($validated['slug']) ? Str::slug($validated['slug']) : Str::slug($validated['name']);
+        $newCoverFile = null;
+        $oldFileToDelete = null;
 
-        // Determine cover image (file upload takes precedence over text input)
-        $coverImage = $package->getRawOriginal('cover_image');
         if ($request->hasFile('cover_image_file')) {
             $file = $request->file('cover_image_file');
             $fileName = 'package_'.time().'_'.Str::random(8).'.'.strtolower($file->extension() ?: 'webp');
@@ -1045,36 +1074,67 @@ class AdminController extends Controller
                 mkdir($destinationPath, 0755, true);
             }
             $file->move($destinationPath, $fileName);
-            $coverImage = 'uploads/packages/'.$fileName;
-
-            // Remove previous uploaded image if not default asset
-            $oldRaw = $package->getRawOriginal('cover_image');
-            if ($oldRaw && str_starts_with($oldRaw, 'uploads/packages/')) {
-                $oldFile = public_path($oldRaw);
-                if (file_exists($oldFile)) {
-                    @unlink($oldFile);
-                }
-            }
-        } elseif ($request->filled('cover_image')) {
-            $coverImage = $validated['cover_image'];
-        } elseif ($request->has('cover_image') && empty($request->input('cover_image'))) {
-            $coverImage = null;
+            $newCoverFile = 'uploads/packages/'.$fileName;
         }
 
-        $package->update([
-            'name' => $validated['name'],
-            'slug' => $slug,
-            'price_per_jeep' => $validated['price_per_jeep'],
-            'duration_minutes' => $validated['duration_minutes'],
-            'duration_text' => $validated['duration_text'] ?? $package->duration_text,
-            'destinations_count' => count($routesList) > 0 ? count($routesList) : $package->destinations_count,
-            'routes_list' => count($routesList) > 0 ? $routesList : $package->routes_list,
-            'category_badge' => $validated['category_badge'] ?? $package->category_badge,
-            'cover_image' => $coverImage,
-            'description' => $validated['description'],
-        ]);
+        $result = DB::transaction(function () use ($id, $request, $validated, $routesList, $slug, $newCoverFile, &$oldFileToDelete) {
+            $package = Package::where('id', $id)->lockForUpdate()->firstOrFail();
 
-        return redirect()->back()->with('success', "Paket wisata {$package->name} berhasil diperbarui!");
+            if ($this->isStaleVersion($request, $package)) {
+                return null;
+            }
+
+            $coverImage = $package->getRawOriginal('cover_image');
+            if ($newCoverFile !== null) {
+                if ($coverImage && str_starts_with($coverImage, 'uploads/packages/')) {
+                    $oldFileToDelete = public_path($coverImage);
+                }
+                $coverImage = $newCoverFile;
+            } elseif ($request->filled('cover_image')) {
+                $coverImage = $validated['cover_image'];
+            } elseif ($request->has('cover_image') && empty($request->input('cover_image'))) {
+                $coverImage = null;
+            }
+
+            $package->update([
+                'name' => $validated['name'],
+                'slug' => $slug,
+                'price_per_jeep' => $validated['price_per_jeep'],
+                'duration_minutes' => $validated['duration_minutes'],
+                'duration_text' => $validated['duration_text'] ?? $package->duration_text,
+                'destinations_count' => count($routesList) > 0 ? count($routesList) : $package->destinations_count,
+                'routes_list' => count($routesList) > 0 ? $routesList : $package->routes_list,
+                'category_badge' => $validated['category_badge'] ?? $package->category_badge,
+                'cover_image' => $coverImage,
+                'description' => $validated['description'],
+            ]);
+
+            ActivityLog::logAdmin(
+                'Pembaruan Paket Wisata',
+                "Memperbarui data paket wisata: {$package->name}.",
+                'admin',
+                route('admin.packages'),
+                ['package_id' => $package->id],
+                false
+            );
+
+            return $package;
+        });
+
+        if ($result === null) {
+            if ($newCoverFile !== null && file_exists(public_path($newCoverFile))) {
+                @unlink(public_path($newCoverFile));
+            }
+
+            return redirect()->back()->with('error', self::STALE_RECORD_MESSAGE);
+        }
+
+        // Hapus file lama hanya setelah transaksi DB berhasil commit
+        if ($oldFileToDelete && file_exists($oldFileToDelete)) {
+            @unlink($oldFileToDelete);
+        }
+
+        return redirect()->back()->with('success', "Paket wisata {$result->name} berhasil diperbarui!");
     }
 
     public function updatePackagePhotos(Request $request, int $id)
@@ -1180,13 +1240,24 @@ class AdminController extends Controller
 
     public function togglePackage(int $id)
     {
-        $package = Package::findOrFail($id);
-        $package->is_active = ! $package->is_active;
-        $package->save();
+        return DB::transaction(function () use ($id) {
+            $package = Package::where('id', $id)->lockForUpdate()->firstOrFail();
+            $package->is_active = ! $package->is_active;
+            $package->save();
 
-        $status = $package->is_active ? 'Diaktifkan' : 'Dinonaktifkan';
+            $status = $package->is_active ? 'Diaktifkan' : 'Dinonaktifkan';
 
-        return redirect()->back()->with('success', "Status paket {$package->name} berhasil {$status}!");
+            ActivityLog::logAdmin(
+                'Perubahan Status Paket Wisata',
+                "Status paket wisata {$package->name} diubah menjadi {$status}.",
+                'admin',
+                route('admin.packages'),
+                ['package_id' => $package->id, 'is_active' => (bool) $package->is_active],
+                false
+            );
+
+            return redirect()->back()->with('success', "Status paket {$package->name} berhasil {$status}!");
+        });
     }
 
     public function destroyPackage(int $id)
@@ -1201,12 +1272,25 @@ class AdminController extends Controller
         $name = $package->name;
 
         try {
-            // Ubah slug agar slug lama bisa dipakai kembali jika admin membuat paket baru dengan nama yang sama
-            $package->slug = $package->slug.'-deleted-'.time();
-            $package->is_active = false;
-            $package->save();
+            DB::transaction(function () use ($id, &$name) {
+                $locked = Package::where('id', $id)->lockForUpdate()->firstOrFail();
+                $name = $locked->name;
+                // Ubah slug agar slug lama bisa dipakai kembali jika admin membuat paket baru dengan nama yang sama
+                $locked->slug = $locked->slug.'-deleted-'.time();
+                $locked->is_active = false;
+                $locked->save();
 
-            $package->delete();
+                $locked->delete();
+
+                ActivityLog::logAdmin(
+                    'Penghapusan Paket Wisata',
+                    "Menghapus paket wisata: {$name}.",
+                    'admin',
+                    route('admin.packages'),
+                    ['package_id' => $id],
+                    false
+                );
+            });
 
             return redirect()->back()->with('success', "Paket wisata {$name} berhasil dihapus!");
         } catch (\Throwable $e) {
@@ -1361,14 +1445,14 @@ class AdminController extends Controller
             'receipt_original_name' => $receiptOriginalName,
         ]);
 
-        if (class_exists(ActivityLog::class)) {
-            ActivityLog::create([
-                'title' => 'Pengeluaran Dicatat: '.$expense->name,
-                'description' => "Admin {$user->name} mencatat pengeluaran [{$expense->category}] sebesar {$expense->formatted_amount}.",
-                'type' => 'EXPENSE',
-                'is_read' => false,
-            ]);
-        }
+        ActivityLog::logAdmin(
+            'Pengeluaran Dicatat',
+            "Mencatat pengeluaran \"{$expense->name}\" [{$expense->category}] sebesar {$expense->formatted_amount}.",
+            'payment',
+            route('admin.expenses'),
+            ['expense_id' => $expense->id, 'amount' => (float) $expense->amount],
+            false
+        );
 
         return redirect()->route('admin.expenses')->with('success', "Pengeluaran \"{$expense->name}\" sebesar {$expense->formatted_amount} berhasil dicatat!");
     }
@@ -1433,8 +1517,6 @@ class AdminController extends Controller
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin.');
         }
 
-        $expense = Expense::findOrFail($id);
-
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'category' => 'required|string|in:'.implode(',', array_keys(Expense::CATEGORIES)),
@@ -1443,6 +1525,7 @@ class AdminController extends Controller
             'description' => 'nullable|string|max:1000',
             'receipt_file' => 'nullable|file|mimes:jpeg,png,jpg,webp,pdf|max:5120',
             'remove_receipt' => 'nullable|boolean',
+            'expected_updated_at' => 'nullable|string',
         ], [
             'name.required' => 'Nama pengeluaran wajib diisi.',
             'category.required' => 'Kategori pengeluaran wajib dipilih.',
@@ -1453,47 +1536,79 @@ class AdminController extends Controller
             'receipt_file.max' => 'Ukuran file bukti pengeluaran maksimal 5 MB.',
         ]);
 
-        $receiptPath = $expense->receipt_path;
-        $receiptOriginalName = $expense->receipt_original_name;
-
-        if ($request->boolean('remove_receipt')) {
-            if ($receiptPath && str_starts_with($receiptPath, 'expenses/')) {
-                Storage::disk('local')->delete($receiptPath);
-            } elseif ($receiptPath && str_starts_with($receiptPath, 'uploads/expenses/')) {
-                $oldFile = public_path($receiptPath);
-                if (file_exists($oldFile)) {
-                    @unlink($oldFile);
-                }
-            }
-            $receiptPath = null;
-            $receiptOriginalName = null;
-        } elseif ($request->hasFile('receipt_file') && $request->file('receipt_file')->isValid()) {
-            if ($receiptPath && str_starts_with($receiptPath, 'expenses/')) {
-                Storage::disk('local')->delete($receiptPath);
-            } elseif ($receiptPath && str_starts_with($receiptPath, 'uploads/expenses/')) {
-                $oldFile = public_path($receiptPath);
-                if (file_exists($oldFile)) {
-                    @unlink($oldFile);
-                }
-            }
+        $newReceiptPath = null;
+        $newReceiptOriginalName = null;
+        if ($request->hasFile('receipt_file') && $request->file('receipt_file')->isValid()) {
             $file = $request->file('receipt_file');
-            $receiptOriginalName = $file->getClientOriginalName();
+            $newReceiptOriginalName = $file->getClientOriginalName();
             $ext = strtolower($file->extension() ?: 'bin');
             $fileName = 'expense_'.time().'_'.Str::random(8).'.'.$ext;
-            $receiptPath = Storage::disk('local')->putFileAs('expenses', $file, $fileName);
+            $newReceiptPath = Storage::disk('local')->putFileAs('expenses', $file, $fileName);
         }
 
-        $expense->update([
-            'name' => trim($validated['name']),
-            'category' => $validated['category'],
-            'date' => $validated['date'],
-            'amount' => $validated['amount'],
-            'description' => $validated['description'] ?? null,
-            'receipt_path' => $receiptPath,
-            'receipt_original_name' => $receiptOriginalName,
-        ]);
+        $oldReceiptToDelete = null;
+        $updatedExpense = DB::transaction(function () use ($id, $request, $validated, $newReceiptPath, $newReceiptOriginalName, &$oldReceiptToDelete) {
+            $expense = Expense::where('id', $id)->lockForUpdate()->firstOrFail();
 
-        return redirect()->back()->with('success', "Data pengeluaran \"{$expense->name}\" berhasil diperbarui!");
+            if ($this->isStaleVersion($request, $expense)) {
+                return null;
+            }
+
+            $receiptPath = $expense->receipt_path;
+            $receiptOriginalName = $expense->receipt_original_name;
+
+            if ($request->boolean('remove_receipt')) {
+                $oldReceiptToDelete = $receiptPath;
+                $receiptPath = null;
+                $receiptOriginalName = null;
+            } elseif ($newReceiptPath !== null) {
+                $oldReceiptToDelete = $receiptPath;
+                $receiptPath = $newReceiptPath;
+                $receiptOriginalName = $newReceiptOriginalName;
+            }
+
+            $expense->update([
+                'name' => trim($validated['name']),
+                'category' => $validated['category'],
+                'date' => $validated['date'],
+                'amount' => $validated['amount'],
+                'description' => $validated['description'] ?? null,
+                'receipt_path' => $receiptPath,
+                'receipt_original_name' => $receiptOriginalName,
+            ]);
+
+            ActivityLog::logAdmin(
+                'Pembaruan Pengeluaran',
+                "Memperbarui pengeluaran \"{$expense->name}\" menjadi {$expense->formatted_amount}.",
+                'payment',
+                route('admin.expenses'),
+                ['expense_id' => $expense->id, 'amount' => (float) $expense->amount],
+                false
+            );
+
+            return $expense;
+        });
+
+        if ($updatedExpense === null) {
+            if ($newReceiptPath !== null) {
+                Storage::disk('local')->delete($newReceiptPath);
+            }
+
+            return redirect()->back()->with('error', self::STALE_RECORD_MESSAGE);
+        }
+
+        if ($oldReceiptToDelete) {
+            if (str_starts_with($oldReceiptToDelete, 'expenses/')) {
+                Storage::disk('local')->delete($oldReceiptToDelete);
+            } elseif (str_starts_with($oldReceiptToDelete, 'uploads/expenses/')) {
+                $oldFile = public_path($oldReceiptToDelete);
+                if (file_exists($oldFile)) {
+                    @unlink($oldFile);
+                }
+            }
+        }
+
+        return redirect()->back()->with('success', "Data pengeluaran \"{$updatedExpense->name}\" berhasil diperbarui!");
     }
 
     public function destroyExpense(int $id)
@@ -1504,9 +1619,22 @@ class AdminController extends Controller
             return redirect()->route('login')->with('info', 'Silakan masuk dengan akun Admin.');
         }
 
-        $expense = Expense::findOrFail($id);
-        $name = $expense->name;
-        $expense->delete();
+        $name = DB::transaction(function () use ($id) {
+            $expense = Expense::where('id', $id)->lockForUpdate()->firstOrFail();
+            $expenseName = $expense->name;
+            $expense->delete();
+
+            ActivityLog::logAdmin(
+                'Penghapusan Pengeluaran',
+                "Menghapus data pengeluaran \"{$expenseName}\".",
+                'payment',
+                route('admin.expenses'),
+                ['expense_id' => $id],
+                false
+            );
+
+            return $expenseName;
+        });
 
         return redirect()->back()->with('success', "Data pengeluaran \"{$name}\" berhasil dihapus.");
     }
@@ -1650,7 +1778,7 @@ class AdminController extends Controller
         $totalCapacity = $this->getTotalCapacity();
         $validated = $this->validateScheduleInput($request, $totalCapacity);
 
-        ScheduleSlot::create([
+        $slot = ScheduleSlot::create([
             'slot_label' => $validated['slot_label'],
             'start_time' => $validated['start_time'],
             'end_time' => $validated['end_time'],
@@ -1658,23 +1786,54 @@ class AdminController extends Controller
             'is_active' => true,
         ]);
 
+        ActivityLog::logAdmin(
+            'Penambahan Sesi Jadwal',
+            "Menambahkan sesi jadwal baru: {$slot->slot_label} ({$slot->start_time} - {$slot->end_time}).",
+            'schedule',
+            route('admin.schedules'),
+            ['slot_id' => $slot->id],
+            false
+        );
+
         return redirect()->back()->with('success', "Sesi jadwal {$validated['slot_label']} berhasil ditambahkan!");
     }
 
     public function updateSchedule(Request $request, int $id)
     {
-        $slot = ScheduleSlot::findOrFail($id);
         $totalCapacity = $this->getTotalCapacity();
         $validated = $this->validateScheduleInput($request, $totalCapacity);
 
-        $slot->update([
-            'slot_label' => $validated['slot_label'],
-            'start_time' => $validated['start_time'],
-            'end_time' => $validated['end_time'],
-            'max_jeeps' => $validated['max_jeeps'] ?? $slot->max_jeeps ?? 20,
-        ]);
+        $updatedSlot = DB::transaction(function () use ($id, $request, $validated) {
+            $slot = ScheduleSlot::where('id', $id)->lockForUpdate()->firstOrFail();
 
-        return redirect()->back()->with('success', "Jadwal sesi {$slot->slot_label} berhasil diperbarui!");
+            if ($this->isStaleVersion($request, $slot)) {
+                return null;
+            }
+
+            $slot->update([
+                'slot_label' => $validated['slot_label'],
+                'start_time' => $validated['start_time'],
+                'end_time' => $validated['end_time'],
+                'max_jeeps' => $validated['max_jeeps'] ?? $slot->max_jeeps ?? 20,
+            ]);
+
+            ActivityLog::logAdmin(
+                'Pembaruan Sesi Jadwal',
+                "Memperbarui sesi jadwal {$slot->slot_label} ({$slot->start_time} - {$slot->end_time}, kuota {$slot->max_jeeps}).",
+                'schedule',
+                route('admin.schedules'),
+                ['slot_id' => $slot->id],
+                false
+            );
+
+            return $slot;
+        });
+
+        if ($updatedSlot === null) {
+            return redirect()->back()->with('error', self::STALE_RECORD_MESSAGE);
+        }
+
+        return redirect()->back()->with('success', "Jadwal sesi {$updatedSlot->slot_label} berhasil diperbarui!");
     }
 
     /**
@@ -1706,12 +1865,47 @@ class AdminController extends Controller
 
     public function toggleSchedule(Request $request, int $id)
     {
-        $slot = ScheduleSlot::findOrFail($id);
-        $slot->is_active = ! $slot->is_active;
-        $slot->save();
+        $result = DB::transaction(function () use ($id, $request) {
+            $slot = ScheduleSlot::where('id', $id)->lockForUpdate()->firstOrFail();
 
-        $status = $slot->is_active ? 'Diaktifkan (Siaga)' : 'Dinonaktifkan (Libur)';
-        $message = "Status sesi {$slot->slot_label} berhasil {$status}!";
+            if ($this->isStaleVersion($request, $slot)) {
+                return null;
+            }
+
+            $slot->is_active = ! $slot->is_active;
+            $slot->save();
+
+            $status = $slot->is_active ? 'Diaktifkan (Siaga)' : 'Dinonaktifkan (Libur)';
+
+            ActivityLog::logAdmin(
+                'Perubahan Status Sesi Jadwal',
+                "Status sesi {$slot->slot_label} diubah menjadi {$status}.",
+                'schedule',
+                route('admin.schedules'),
+                ['slot_id' => $slot->id, 'is_active' => (bool) $slot->is_active],
+                false
+            );
+
+            return [
+                'slot' => $slot,
+                'message' => "Status sesi {$slot->slot_label} berhasil {$status}!",
+            ];
+        });
+
+        if ($result === null) {
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'status' => 'conflict',
+                    'message' => self::STALE_RECORD_MESSAGE,
+                ], 409);
+            }
+
+            return redirect()->back()->with('error', self::STALE_RECORD_MESSAGE);
+        }
+
+        $slot = $result['slot'];
+        $message = $result['message'];
 
         if ($request->expectsJson() || $request->ajax()) {
             return response()->json([
@@ -1727,9 +1921,22 @@ class AdminController extends Controller
 
     public function destroySchedule(int $id)
     {
-        $slot = ScheduleSlot::findOrFail($id);
-        $label = $slot->slot_label;
-        $slot->delete();
+        $label = DB::transaction(function () use ($id) {
+            $slot = ScheduleSlot::where('id', $id)->lockForUpdate()->firstOrFail();
+            $slotLabel = $slot->slot_label;
+            $slot->delete();
+
+            ActivityLog::logAdmin(
+                'Penghapusan Sesi Jadwal',
+                "Menghapus sesi jadwal: {$slotLabel}.",
+                'schedule',
+                route('admin.schedules'),
+                ['slot_id' => $id],
+                false
+            );
+
+            return $slotLabel;
+        });
 
         return redirect()->back()->with('success', "Sesi jadwal {$label} berhasil dihapus!");
     }
@@ -1795,7 +2002,7 @@ class AdminController extends Controller
 
         Payment::create([
             'booking_id' => $booking->id,
-            'order_id' => $orderPrefix.'-'.$booking->booking_code.'-'.time(),
+            'order_id' => $orderPrefix.'-'.$booking->booking_code.'-'.time().'-'.strtoupper(Str::random(4)),
             'transaction_ref' => $transactionRef,
             'payment_stage' => 'SETTLEMENT',
             'base_amount' => $remaining,
@@ -1879,32 +2086,83 @@ class AdminController extends Controller
             'jeep_id' => 'nullable|exists:jeeps,id',
         ]);
 
-        BookingAssignment::updateOrCreate(
-            ['booking_id' => $id],
-            [
-                'jeep_id' => $validated['jeep_id'],
-                'driver_id' => $validated['driver_id'],
-                'assigned_at' => now(),
-            ]
-        );
+        try {
+            $driverName = DB::transaction(function () use ($id, $validated) {
+                $booking = Booking::where('id', $id)->lockForUpdate()->firstOrFail();
 
-        $jeep = Jeep::find($validated['jeep_id']);
-        $driver = Driver::find($validated['driver_id']);
-        $booking = Booking::find($id);
+                if (in_array($booking->booking_status, ['CANCELLED', 'EXPIRED'], true)) {
+                    throw new \DomainException("Booking #{$booking->booking_code} sudah dibatalkan/kedaluwarsa dan tidak dapat ditugaskan armada.");
+                }
 
-        if ($booking && $booking->trip_date?->isToday()) {
-            $jeep?->update(['status' => 'ON_TRIP']);
+                $driver = Driver::where('id', $validated['driver_id'])->lockForUpdate()->firstOrFail();
+                $jeep = ! empty($validated['jeep_id'])
+                    ? Jeep::where('id', $validated['jeep_id'])->lockForUpdate()->first()
+                    : null;
+
+                $tripDate = $booking->trip_date ? $booking->trip_date->toDateString() : null;
+                $slotId = $booking->slot_id;
+
+                if ($tripDate && $slotId) {
+                    $driverConflict = BookingAssignment::where('driver_id', $driver->id)
+                        ->where('booking_id', '!=', $booking->id)
+                        ->whereHas('booking', function ($q) use ($tripDate, $slotId) {
+                            $q->where('trip_date', $tripDate)
+                                ->where('slot_id', $slotId)
+                                ->whereNotIn('booking_status', ['CANCELLED', 'EXPIRED']);
+                        })
+                        ->lockForUpdate()
+                        ->exists();
+
+                    if ($driverConflict) {
+                        throw new \DomainException("Driver {$driver->full_name} baru saja ditugaskan ke pesanan lain pada tanggal dan sesi yang sama. Silakan muat ulang halaman dan pilih driver lain.");
+                    }
+
+                    if ($jeep) {
+                        $jeepConflict = BookingAssignment::where('jeep_id', $jeep->id)
+                            ->where('booking_id', '!=', $booking->id)
+                            ->whereHas('booking', function ($q) use ($tripDate, $slotId) {
+                                $q->where('trip_date', $tripDate)
+                                    ->where('slot_id', $slotId)
+                                    ->whereNotIn('booking_status', ['CANCELLED', 'EXPIRED']);
+                            })
+                            ->lockForUpdate()
+                            ->exists();
+
+                        if ($jeepConflict) {
+                            throw new \DomainException("Armada {$jeep->model_name} baru saja ditugaskan ke pesanan lain pada tanggal dan sesi yang sama. Silakan muat ulang halaman dan pilih armada lain.");
+                        }
+                    }
+                }
+
+                BookingAssignment::updateOrCreate(
+                    ['booking_id' => $booking->id],
+                    [
+                        'jeep_id' => $jeep?->id,
+                        'driver_id' => $driver->id,
+                        'assigned_at' => now(),
+                    ]
+                );
+
+                if ($booking->trip_date?->isToday() && $jeep) {
+                    $jeep->update(['status' => 'ON_TRIP']);
+                }
+
+                // Riwayat Aktivitas: Penugasan Driver
+                ActivityLog::logAdmin(
+                    'Penugasan Driver',
+                    "Menugaskan Driver Paguyuban: {$driver->full_name} untuk booking #{$booking->booking_code} ({$booking->customer_name}).",
+                    'admin',
+                    route('admin.dashboard', ['search' => $booking->booking_code]),
+                    ['booking_id' => $booking->id, 'driver_id' => $driver->id, 'jeep_id' => $jeep?->id]
+                );
+
+                return $driver->full_name;
+            });
+        } catch (\DomainException $de) {
+            return redirect()->back()->with('error', $de->getMessage());
         }
 
-        // Riwayat Aktivitas: Penugasan Driver
-        ActivityLog::logAdmin(
-            'Penugasan Driver',
-            "Menugaskan Driver Paguyuban: {$driver?->full_name} untuk booking #{$booking?->booking_code} ({$booking?->customer_name}).",
-            'admin',
-            route('admin.dashboard', ['search' => $booking?->booking_code])
-        );
-
-        return redirect()->back()->with('success', "Driver {$driver?->full_name} berhasil ditugaskan!");
+        return redirect()->back()->with('success', "Driver {$driverName} berhasil ditugaskan!");
     }
 
     /**
@@ -1976,34 +2234,38 @@ class AdminController extends Controller
             'status' => 'required|in:READY,ON_TRIP,MAINTENANCE',
         ]);
 
-        $jeep = Jeep::findOrFail($id);
-        $jeep->update(['status' => $validated['status']]);
-
-        // Sinkronkan status driver pasangannya
-        preg_match('/\((.*?)\)/', $jeep->model_name, $m);
-        $driverName = $m[1] ?? null;
-        if ($driverName) {
-            $driver = Driver::where('full_name', 'like', "%{$driverName}%")->first();
-            if ($driver) {
-                $driver->update(['is_active' => in_array($validated['status'], ['READY', 'ON_TRIP'])]);
-            }
-        }
-
         $statusLabel = [
             'READY' => 'Tersedia (Ready Pangkalan)',
             'ON_TRIP' => 'Sedang Digunakan (On Trip)',
             'MAINTENANCE' => 'Tidak Tersedia (Perbaikan/Servis)',
         ][$validated['status']] ?? $validated['status'];
 
-        // Riwayat Aktivitas: Perubahan Status Jeep
-        ActivityLog::logAdmin(
-            'Pembaruan Status Armada',
-            "Memperbarui status {$jeep->model_name} menjadi {$statusLabel}.",
-            'admin',
-            route('admin.dashboard')
-        );
+        $jeepName = DB::transaction(function () use ($id, $validated, $statusLabel) {
+            $jeep = Jeep::where('id', $id)->lockForUpdate()->firstOrFail();
+            $jeep->update(['status' => $validated['status']]);
 
-        return redirect()->back()->with('success', "Status {$jeep->model_name} berhasil diperbarui: {$statusLabel}!");
+            // Sinkronkan status driver pasangannya
+            preg_match('/\((.*?)\)/', $jeep->model_name, $m);
+            $driverName = $m[1] ?? null;
+            if ($driverName) {
+                $driver = Driver::where('full_name', 'like', "%{$driverName}%")->lockForUpdate()->first();
+                if ($driver) {
+                    $driver->update(['is_active' => in_array($validated['status'], ['READY', 'ON_TRIP'])]);
+                }
+            }
+
+            // Riwayat Aktivitas: Perubahan Status Jeep
+            ActivityLog::logAdmin(
+                'Pembaruan Status Armada',
+                "Memperbarui status {$jeep->model_name} menjadi {$statusLabel}.",
+                'admin',
+                route('admin.armada')
+            );
+
+            return $jeep->model_name;
+        });
+
+        return redirect()->back()->with('success', "Status {$jeepName} berhasil diperbarui: {$statusLabel}!");
     }
 
     /**
@@ -2011,15 +2273,17 @@ class AdminController extends Controller
      */
     public function activateAllJeeps()
     {
-        Jeep::query()->update(['status' => 'READY']);
-        Driver::query()->update(['is_active' => true]);
+        DB::transaction(function () {
+            Jeep::query()->update(['status' => 'READY']);
+            Driver::query()->update(['is_active' => true]);
 
-        ActivityLog::logAdmin(
-            'Aktivasi Seluruh Armada & Driver',
-            'Mengaktifkan seluruh armada Jeep dan personel Driver Paguyuban menjadi status TERSEDIA (Ready).',
-            'admin',
-            route('admin.armada')
-        );
+            ActivityLog::logAdmin(
+                'Aktivasi Seluruh Armada & Driver',
+                'Mengaktifkan seluruh armada Jeep dan personel Driver Paguyuban menjadi status TERSEDIA (Ready).',
+                'admin',
+                route('admin.armada')
+            );
+        });
 
         return redirect()->back()->with('success', 'Seluruh unit armada Jeep dan personel Driver Paguyuban berhasil diaktifkan menjadi TERSEDIA (Ready)!');
     }
@@ -2029,40 +2293,44 @@ class AdminController extends Controller
      */
     public function toggleDriverStatus(Request $request, int $id)
     {
-        $driver = Driver::findOrFail($id);
-        $newStatus = ! $driver->is_active;
-        $driver->update(['is_active' => $newStatus]);
+        $result = DB::transaction(function () use ($id) {
+            $driver = Driver::where('id', $id)->lockForUpdate()->firstOrFail();
+            $newStatus = ! $driver->is_active;
+            $driver->update(['is_active' => $newStatus]);
 
-        // Sinkronkan status unit Jeep pasangannya
-        $newJeepStatus = $newStatus ? 'READY' : 'MAINTENANCE';
-        $jeep = Jeep::where('model_name', 'like', "%({$driver->full_name})%")->first()
-            ?? Jeep::where('model_name', 'like', "%{$driver->full_name}%")->first();
+            // Sinkronkan status unit Jeep pasangannya
+            $newJeepStatus = $newStatus ? 'READY' : 'MAINTENANCE';
+            $jeep = Jeep::where('model_name', 'like', "%({$driver->full_name})%")->lockForUpdate()->first()
+                ?? Jeep::where('model_name', 'like', "%{$driver->full_name}%")->lockForUpdate()->first();
 
-        if (! $jeep) {
-            $allDrivers = Driver::orderBy('id')->pluck('id')->toArray();
-            $idx = array_search($id, $allDrivers);
-            if ($idx !== false) {
-                $allJeeps = Jeep::orderBy('id')->get();
-                if (isset($allJeeps[$idx])) {
-                    $jeep = $allJeeps[$idx];
+            if (! $jeep) {
+                $allDrivers = Driver::orderBy('id')->pluck('id')->toArray();
+                $idx = array_search($id, $allDrivers);
+                if ($idx !== false) {
+                    $allJeeps = Jeep::orderBy('id')->get();
+                    if (isset($allJeeps[$idx])) {
+                        $jeep = Jeep::where('id', $allJeeps[$idx]->id)->lockForUpdate()->first();
+                    }
                 }
             }
-        }
 
-        if ($jeep && $jeep->status !== 'ON_TRIP') {
-            $jeep->update(['status' => $newJeepStatus]);
-        }
+            if ($jeep && $jeep->status !== 'ON_TRIP') {
+                $jeep->update(['status' => $newJeepStatus]);
+            }
 
-        $statusText = $newStatus ? 'AKTIF (Siap Jalan & Unit Ready)' : 'NONAKTIF (Libur / Izin & Unit Servis)';
+            $statusText = $newStatus ? 'AKTIF (Siap Jalan & Unit Ready)' : 'NONAKTIF (Libur / Izin & Unit Servis)';
 
-        ActivityLog::logAdmin(
-            'Pembaruan Status Driver & Armada',
-            "Mengubah status driver {$driver->full_name} beserta armada Jeep pasangannya menjadi {$statusText}.",
-            'admin',
-            route('admin.armada')
-        );
+            ActivityLog::logAdmin(
+                'Pembaruan Status Driver & Armada',
+                "Mengubah status driver {$driver->full_name} beserta armada Jeep pasangannya menjadi {$statusText}.",
+                'admin',
+                route('admin.armada')
+            );
 
-        return redirect()->back()->with('success', "Status driver {$driver->full_name} dan armada Jeep pasangannya berhasil diubah menjadi {$statusText}!");
+            return ['name' => $driver->full_name, 'statusText' => $statusText];
+        });
+
+        return redirect()->back()->with('success', "Status driver {$result['name']} dan armada Jeep pasangannya berhasil diubah menjadi {$result['statusText']}!");
     }
 
     /**
@@ -2070,51 +2338,55 @@ class AdminController extends Controller
      */
     public function destroyDriver(int $id)
     {
-        $driver = Driver::findOrFail($id);
-        $name = $driver->full_name;
+        try {
+            $name = DB::transaction(function () use ($id) {
+                $driver = Driver::where('id', $id)->lockForUpdate()->firstOrFail();
+                $driverName = $driver->full_name;
 
-        // Cek apakah driver memiliki riwayat penugasan booking
-        if ($driver->assignments()->exists()) {
-            return redirect()->back()->withErrors([
-                "Driver {$name} tidak dapat dihapus karena memiliki riwayat penugasan transaksi booking. Silakan gunakan tombol 'Nonaktifkan' agar driver tidak lagi ditugaskan pada trip baru.",
-            ]);
-        }
+                // Cek apakah driver memiliki riwayat penugasan booking
+                if ($driver->assignments()->lockForUpdate()->exists()) {
+                    throw new \DomainException("Driver {$driverName} tidak dapat dihapus karena memiliki riwayat penugasan transaksi booking. Silakan gunakan tombol 'Nonaktifkan' agar driver tidak lagi ditugaskan pada trip baru.");
+                }
 
-        // Cari armada Jeep yang berpasangan dengan driver ini
-        $jeep = Jeep::where('model_name', 'like', "%({$name})%")->first()
-            ?? Jeep::where('model_name', 'like', "%{$name}%")->first();
+                // Cari armada Jeep yang berpasangan dengan driver ini
+                $jeep = Jeep::where('model_name', 'like', "%({$driverName})%")->lockForUpdate()->first()
+                    ?? Jeep::where('model_name', 'like', "%{$driverName}%")->lockForUpdate()->first();
 
-        if (! $jeep && Jeep::count() > 0) {
-            $allDrivers = Driver::orderBy('id')->pluck('id')->toArray();
-            $driverIdx = array_search($id, $allDrivers);
-            if ($driverIdx !== false) {
-                $allJeeps = Jeep::orderBy('id')->get();
-                if (isset($allJeeps[$driverIdx])) {
-                    $candidateJeep = $allJeeps[$driverIdx];
-                    if (! $candidateJeep->assignments()->exists()) {
-                        $jeep = $candidateJeep;
+                if (! $jeep && Jeep::count() > 0) {
+                    $allDrivers = Driver::orderBy('id')->pluck('id')->toArray();
+                    $driverIdx = array_search($id, $allDrivers);
+                    if ($driverIdx !== false) {
+                        $allJeeps = Jeep::orderBy('id')->get();
+                        if (isset($allJeeps[$driverIdx])) {
+                            $candidateJeep = Jeep::where('id', $allJeeps[$driverIdx]->id)->lockForUpdate()->first();
+                            if ($candidateJeep && ! $candidateJeep->assignments()->lockForUpdate()->exists()) {
+                                $jeep = $candidateJeep;
+                            }
+                        }
                     }
                 }
-            }
-        }
 
-        if ($jeep && $jeep->assignments()->exists()) {
-            return redirect()->back()->withErrors([
-                "Armada {$jeep->model_name} memiliki riwayat penugasan transaksi booking sehingga tidak dapat dihapus.",
-            ]);
-        }
+                if ($jeep && $jeep->assignments()->lockForUpdate()->exists()) {
+                    throw new \DomainException("Armada {$jeep->model_name} memiliki riwayat penugasan transaksi booking sehingga tidak dapat dihapus.");
+                }
 
-        $driver->delete();
-        if ($jeep) {
-            $jeep->delete();
-        }
+                $driver->delete();
+                if ($jeep) {
+                    $jeep->delete();
+                }
 
-        ActivityLog::logAdmin(
-            'Penghapusan Driver & Armada',
-            "Menghapus data driver {$name} beserta unit armada Jeep pasangannya dari daftar paguyuban.",
-            'admin',
-            route('admin.armada')
-        );
+                ActivityLog::logAdmin(
+                    'Penghapusan Driver & Armada',
+                    "Menghapus data driver {$driverName} beserta unit armada Jeep pasangannya dari daftar paguyuban.",
+                    'admin',
+                    route('admin.armada')
+                );
+
+                return $driverName;
+            });
+        } catch (\DomainException $de) {
+            return redirect()->back()->withErrors([$de->getMessage()]);
+        }
 
         return redirect()->back()->with('success', "Driver {$name} beserta unit armada Jeep pasangannya berhasil dihapus dari sistem!");
     }
@@ -2124,37 +2396,41 @@ class AdminController extends Controller
      */
     public function destroyJeep(int $id)
     {
-        $jeep = Jeep::findOrFail($id);
-        $name = $jeep->model_name;
+        try {
+            $name = DB::transaction(function () use ($id) {
+                $jeep = Jeep::where('id', $id)->lockForUpdate()->firstOrFail();
+                $jeepName = $jeep->model_name;
 
-        if ($jeep->assignments()->exists()) {
-            return redirect()->back()->withErrors([
-                "Armada {$name} tidak dapat dihapus karena memiliki riwayat penugasan transaksi booking.",
-            ]);
+                if ($jeep->assignments()->lockForUpdate()->exists()) {
+                    throw new \DomainException("Armada {$jeepName} tidak dapat dihapus karena memiliki riwayat penugasan transaksi booking.");
+                }
+
+                preg_match('/\((.*?)\)/', $jeepName, $matches);
+                $driverName = $matches[1] ?? null;
+                $driver = null;
+                if ($driverName) {
+                    $driver = Driver::where('full_name', 'like', "%{$driverName}%")->lockForUpdate()->first();
+                }
+
+                if ($driver && $driver->assignments()->lockForUpdate()->exists()) {
+                    throw new \DomainException("Driver {$driver->full_name} memiliki riwayat transaksi booking sehingga tidak dapat dihapus.");
+                }
+
+                $jeep->delete();
+                $driver?->delete();
+
+                ActivityLog::logAdmin(
+                    'Penghapusan Armada & Driver',
+                    "Menghapus unit armada: {$jeepName} beserta driver pasangannya dari daftar paguyuban.",
+                    'admin',
+                    route('admin.armada')
+                );
+
+                return $jeepName;
+            });
+        } catch (\DomainException $de) {
+            return redirect()->back()->withErrors([$de->getMessage()]);
         }
-
-        preg_match('/\((.*?)\)/', $name, $matches);
-        $driverName = $matches[1] ?? null;
-        $driver = null;
-        if ($driverName) {
-            $driver = Driver::where('full_name', 'like', "%{$driverName}%")->first();
-        }
-
-        if ($driver && $driver->assignments()->exists()) {
-            return redirect()->back()->withErrors([
-                "Driver {$driver->full_name} memiliki riwayat transaksi booking sehingga tidak dapat dihapus.",
-            ]);
-        }
-
-        $jeep->delete();
-        $driver?->delete();
-
-        ActivityLog::logAdmin(
-            'Penghapusan Armada & Driver',
-            "Menghapus unit armada: {$name} beserta driver pasangannya dari daftar paguyuban.",
-            'admin',
-            route('admin.armada')
-        );
 
         return redirect()->back()->with('success', "Armada {$name} berhasil dihapus dari sistem!");
     }
@@ -2164,16 +2440,46 @@ class AdminController extends Controller
      */
     public function cancelBooking(Request $request, int $id)
     {
-        $booking = Booking::findOrFail($id);
-        $booking->update(['booking_status' => 'CANCELLED']);
+        /** @var User|null $user */
+        $user = Auth::user();
+        $actorName = $user ? "Admin: {$user->name}" : 'Admin Loket';
 
-        // Bebaskan penugasan armada jika ada
-        BookingAssignment::where('booking_id', $id)->delete();
+        return DB::transaction(function () use ($id, $actorName) {
+            $booking = Booking::where('id', $id)->lockForUpdate()->firstOrFail();
 
-        // Notifikasi & Riwayat Aktivitas: Pembatalan Booking
-        ActivityLog::logBookingCancelled($booking, 'Admin Loket');
+            if ($booking->booking_status === 'CANCELLED') {
+                return redirect()->back()->with('error', "Booking #{$booking->booking_code} sudah dibatalkan sebelumnya oleh admin lain.");
+            }
 
-        return redirect()->back()->with('success', "Booking #{$booking->booking_code} berhasil dibatalkan.");
+            if ($booking->booking_status === 'COMPLETED') {
+                return redirect()->back()->with('error', "Booking #{$booking->booking_code} sudah selesai (COMPLETED) dan tidak dapat dibatalkan.");
+            }
+
+            $booking->update(['booking_status' => 'CANCELLED']);
+
+            // Bebaskan penugasan armada jika ada dan sinkronkan status jeep hari ini
+            $assignments = BookingAssignment::where('booking_id', $id)->lockForUpdate()->get();
+            $jeepIds = $assignments->pluck('jeep_id')->filter()->unique()->all();
+            BookingAssignment::where('booking_id', $id)->delete();
+
+            if (! empty($jeepIds) && $booking->trip_date?->isToday()) {
+                foreach ($jeepIds as $jeepId) {
+                    $hasOtherTripToday = BookingAssignment::where('jeep_id', $jeepId)
+                        ->whereHas('booking', function ($q) {
+                            $q->where('trip_date', now()->toDateString())
+                                ->whereIn('booking_status', ['DP_PAID', 'FULL_PAID']);
+                        })->exists();
+                    if (! $hasOtherTripToday) {
+                        Jeep::where('id', $jeepId)->where('status', 'ON_TRIP')->update(['status' => 'READY']);
+                    }
+                }
+            }
+
+            // Notifikasi & Riwayat Aktivitas: Pembatalan Booking
+            ActivityLog::logBookingCancelled($booking, $actorName);
+
+            return redirect()->back()->with('success', "Booking #{$booking->booking_code} berhasil dibatalkan.");
+        });
     }
 
     /**
@@ -2195,6 +2501,7 @@ class AdminController extends Controller
             'reason' => 'nullable|string|max:255',
             'admin_note' => 'nullable|string|max:500',
             'force' => 'nullable|boolean',
+            'expected_updated_at' => 'nullable|string',
         ]);
 
         $newTripDate = $validated['trip_date'];
@@ -2210,7 +2517,13 @@ class AdminController extends Controller
         $note = $validated['admin_note'] ?? null;
 
         try {
-            DB::transaction(function () use ($booking, $newTripDate, $validated, $oldTripDate, $oldSlotLabel, $reason, $note, $user, $request) {
+            DB::transaction(function () use ($id, $newTripDate, $validated, $oldTripDate, $oldSlotLabel, $reason, $note, $user, $request) {
+                $booking = Booking::with(['assignments.jeep'])->where('id', $id)->lockForUpdate()->firstOrFail();
+
+                if ($this->isStaleVersion($request, $booking)) {
+                    throw new \DomainException(self::STALE_RECORD_MESSAGE);
+                }
+
                 // Lock baris ScheduleSlot tujuan
                 $newSlot = ScheduleSlot::whereKey($validated['slot_id'])->lockForUpdate()->firstOrFail();
 
@@ -2399,7 +2712,12 @@ class AdminController extends Controller
             }
         }
 
-        return view('admin.settings', compact('user', 'basecamp'));
+        $adminAccounts = User::where('role', 'admin')
+            ->orderByDesc('is_active')
+            ->orderBy('name')
+            ->get(['id', 'name', 'email', 'phone', 'is_active', 'created_at', 'updated_at']);
+
+        return view('admin.settings', compact('user', 'basecamp', 'adminAccounts'));
     }
 
     /**
@@ -2419,7 +2737,12 @@ class AdminController extends Controller
             'phone' => 'nullable|string|max:25',
             'current_password' => 'nullable|string',
             'new_password' => 'nullable|string|min:6|confirmed',
+            'expected_updated_at' => 'nullable|string',
         ]);
+
+        if ($this->isStaleVersion($request, $user->fresh())) {
+            return redirect()->back()->with('error', self::STALE_RECORD_MESSAGE);
+        }
 
         $emailChanged = ! empty($validated['email']) && $validated['email'] !== $user->email;
         if ($emailChanged && (empty($validated['current_password']) || ! Hash::check($validated['current_password'], $user->password))) {
@@ -2641,8 +2964,22 @@ class AdminController extends Controller
             $cleanValidated['gallery_image_5_file']
         );
 
+        $expectedSettingsVersion = $request->input('expected_settings_updated_at');
+        if (is_string($expectedSettingsVersion) && trim($expectedSettingsVersion) !== '' && ! empty($existing['updated_at'])) {
+            try {
+                $currentTs = Carbon::parse($existing['updated_at'])->getTimestamp();
+                $expectedTs = Carbon::parse($expectedSettingsVersion)->getTimestamp();
+                if ($currentTs !== $expectedTs) {
+                    return redirect()->back()->with('error', self::STALE_RECORD_MESSAGE);
+                }
+            } catch (\Throwable) {
+                // Abaikan jika format timestamp lama tidak valid
+            }
+        }
+
         $merged = array_merge($existing, array_filter($cleanValidated, fn ($val) => $val !== null));
-        file_put_contents($settingsFile, json_encode($merged, JSON_PRETTY_PRINT));
+        $merged['updated_at'] = now()->toISOString();
+        file_put_contents($settingsFile, json_encode($merged, JSON_PRETTY_PRINT), LOCK_EX);
 
         ActivityLog::logAdmin(
             'Pembaruan Pengaturan Basecamp',
@@ -2652,6 +2989,116 @@ class AdminController extends Controller
         );
 
         return redirect()->back()->with('success', 'Pengaturan berhasil diperbarui!');
+    }
+
+    /**
+     * Tambah akun administrator baru (Opsi B: multi-admin dengan soft-disable).
+     */
+    public function storeAdminAccount(Request $request)
+    {
+        /** @var User|null $actor */
+        $actor = Auth::user();
+        if (! $actor || ! $actor->isAdmin()) {
+            abort(403);
+        }
+
+        $validated = $request->validate([
+            'admin_name' => 'required|string|max:100',
+            'admin_email' => 'required|email|max:100|unique:users,email',
+            'admin_phone' => 'nullable|string|max:25',
+            'admin_password' => 'required|string|min:6|confirmed',
+        ], [
+            'admin_name.required' => 'Nama admin baru wajib diisi.',
+            'admin_email.required' => 'Email admin baru wajib diisi.',
+            'admin_email.unique' => 'Email tersebut sudah terdaftar di sistem.',
+            'admin_password.min' => 'Password minimal 6 karakter.',
+            'admin_password.confirmed' => 'Konfirmasi password tidak cocok.',
+        ]);
+
+        $newAdmin = User::create([
+            'name' => trim($validated['admin_name']),
+            'email' => Str::lower(trim($validated['admin_email'])),
+            'phone' => isset($validated['admin_phone']) ? trim((string) $validated['admin_phone']) : null,
+            'role' => 'admin',
+            'is_active' => true,
+            'email_verified_at' => now(),
+            'password' => Hash::make($validated['admin_password']),
+        ]);
+
+        ActivityLog::logAdmin(
+            'Penambahan Akun Admin',
+            "Menambahkan akun admin baru: {$newAdmin->name} ({$newAdmin->email}).",
+            'admin',
+            route('admin.settings').'#admin',
+            ['target_admin_id' => $newAdmin->id, 'target_admin_email' => $newAdmin->email],
+            false
+        );
+
+        return redirect(route('admin.settings').'#admin')
+            ->with('success', "Akun admin {$newAdmin->name} berhasil ditambahkan.");
+    }
+
+    /**
+     * Aktifkan atau nonaktifkan akun administrator (soft-disable agar audit trail tetap utuh).
+     */
+    public function toggleAdminAccount(Request $request, int $id)
+    {
+        /** @var User|null $actor */
+        $actor = Auth::user();
+        if (! $actor || ! $actor->isAdmin()) {
+            abort(403);
+        }
+
+        try {
+            $result = DB::transaction(function () use ($id, $actor, $request) {
+                $target = User::where('id', $id)->where('role', 'admin')->lockForUpdate()->firstOrFail();
+
+                if ($this->isStaleVersion($request, $target)) {
+                    throw new \DomainException(self::STALE_RECORD_MESSAGE);
+                }
+
+                $currentlyActive = (bool) ($target->is_active ?? true);
+
+                if ($currentlyActive && $target->id === $actor->id) {
+                    throw new \DomainException('Anda tidak dapat menonaktifkan akun admin Anda sendiri.');
+                }
+
+                if ($currentlyActive) {
+                    $activeAdminCount = User::where('role', 'admin')
+                        ->where('is_active', true)
+                        ->lockForUpdate()
+                        ->count();
+
+                    if ($activeAdminCount <= 1) {
+                        throw new \DomainException('Tidak dapat menonaktifkan admin aktif terakhir di sistem.');
+                    }
+                }
+
+                $target->is_active = ! $currentlyActive;
+                $target->save();
+
+                $statusLabel = $target->is_active ? 'DIAKTIFKAN' : 'DINONAKTIFKAN';
+
+                ActivityLog::logAdmin(
+                    'Perubahan Status Akun Admin',
+                    "Akun admin {$target->name} ({$target->email}) telah {$statusLabel}.",
+                    'admin',
+                    route('admin.settings').'#admin',
+                    ['target_admin_id' => $target->id, 'is_active' => (bool) $target->is_active],
+                    false
+                );
+
+                return [
+                    'name' => $target->name,
+                    'statusLabel' => $target->is_active ? 'diaktifkan' : 'dinonaktifkan',
+                ];
+            });
+        } catch (\DomainException $de) {
+            return redirect(route('admin.settings').'#admin')->with('error', $de->getMessage());
+        }
+
+        return redirect(route('admin.settings').'#admin')
+            ->with('success', "Akun admin {$result['name']} berhasil {$result['statusLabel']}.");
     }
 
     /**
@@ -2840,6 +3287,12 @@ class AdminController extends Controller
             BookingAssignmentService::autoAssign($booking);
             BookingEmailService::sendTicket($booking->fresh());
 
+            ActivityLog::logPaymentSuccess(
+                $booking,
+                (float) $grossInt,
+                'Pembayaran Tunai Loket Basecamp'
+            );
+
             return redirect()->back()->with('success', 'Pembayaran tunai sebesar Rp '.number_format($grossInt, 0, ',', '.')." untuk booking {$booking->booking_code} berhasil dikonfirmasi ({$newBookingStatus}) oleh {$user->name}. E-Tiket resmi telah aktif!");
         });
     }
@@ -2907,6 +3360,15 @@ class AdminController extends Controller
                 'booking_status' => 'PENDING',
                 'lock_expires_at' => $reuploadExpiry,
             ]);
+
+            ActivityLog::logAdmin(
+                'Penolakan Bukti Transfer',
+                "Menolak bukti transfer booking #{$booking->booking_code} ({$booking->customer_name}). Alasan: {$validated['rejection_reason']}.",
+                'payment',
+                route('admin.bookings', ['search' => $booking->booking_code]),
+                ['booking_id' => $booking->id, 'reason' => $validated['rejection_reason']],
+                false
+            );
 
             return redirect()->back()->with('info', "Bukti transfer booking {$booking->booking_code} ditolak. Wisatawan dapat mengunggah ulang struk yang sah.");
         });
@@ -3165,16 +3627,16 @@ class AdminController extends Controller
                     return response()->json([
                         'status' => 'error',
                         'code' => 'ALREADY_SETTLED',
-                        'message' => "Booking #{$booking->booking_code} sudah berstatus LUNAS sebelumnya. Pembayaran pelunasan ganda berhasil dicegah.",
-                    ], 422);
+                        'message' => "Booking #{$booking->booking_code} sudah dilunasi oleh admin lain. Silakan muat ulang status tiket.",
+                    ], 409);
                 }
 
                 if ($booking->booking_status !== 'DP_PAID') {
                     return response()->json([
                         'status' => 'error',
                         'code' => 'INVALID_STATUS',
-                        'message' => "Booking #{$booking->booking_code} tidak dapat dilunasi (status saat ini: {$booking->booking_status}).",
-                    ], 422);
+                        'message' => "Booking #{$booking->booking_code} tidak dapat dilunasi karena statusnya baru berubah ({$booking->booking_status}). Silakan muat ulang status tiket.",
+                    ], 409);
                 }
 
                 // Ambil nilai sisa tagihan asli dari database - JANGAN percaya dari client

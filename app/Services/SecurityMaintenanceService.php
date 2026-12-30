@@ -5,6 +5,7 @@ namespace App\Services;
 use Carbon\Carbon;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -113,6 +114,26 @@ class SecurityMaintenanceService
             @set_time_limit(360);
         }
 
+        $lock = Cache::lock('db-maintenance-lock', 360);
+        if (! $lock->get()) {
+            throw new RuntimeException('Proses backup atau restore lain sedang berjalan oleh admin lain. Silakan tunggu hingga selesai.');
+        }
+
+        try {
+            return $this->runDatabaseBackupUnlocked($prefix);
+        } finally {
+            $lock->release();
+        }
+    }
+
+    /**
+     * Eksekusi internal pembuatan backup database (harus dipanggil saat mutex dipegang).
+     *
+     * @return array{filename: string, path: string, size_bytes: int, size_human: string, created_at: string}
+     */
+    private function runDatabaseBackupUnlocked(string $prefix = 'backup'): array
+    {
+
         $connectionName = (string) config('database.default', 'mysql');
         $config = $connectionName === 'mysql'
             ? (array) config('database.connections.mysql', [])
@@ -186,6 +207,12 @@ class SecurityMaintenanceService
     public function resolveFriendlyBackupError(\Throwable $e): string
     {
         $message = strtolower($e->getMessage());
+
+        if (
+            str_contains($message, 'sedang berjalan oleh admin lain')
+        ) {
+            return 'Proses backup atau restore lain sedang berjalan oleh admin lain. Silakan tunggu hingga selesai.';
+        }
 
         if (
             str_contains($message, 'mysqldump tidak ditemukan')
@@ -267,36 +294,45 @@ class SecurityMaintenanceService
             throw new RuntimeException('Binary mysql client tidak ditemukan di PATH maupun di C:\\xampp\\mysql\\bin\\mysql.exe.');
         }
 
-        // 1. Wajib membuat backup pengaman terlebih dahulu sebelum mengubah database aktif
-        $safetyBackup = $this->createDatabaseBackup('pre-restore');
-
-        // 2. Aktifkan mode pemeliharaan selama restore dan matikan kembali di blok finally
-        $enteredMaintenance = false;
-        if (! app()->isDownForMaintenance()) {
-            try {
-                Artisan::call('down');
-                $enteredMaintenance = true;
-            } catch (\Throwable $e) {
-                Log::warning('Gagal mengaktifkan mode pemeliharaan sebelum restore.', [
-                    'error' => $this->sanitizeSensitiveText($e->getMessage(), $password),
-                ]);
-            }
+        $lock = Cache::lock('db-maintenance-lock', 360);
+        if (! $lock->get()) {
+            throw new RuntimeException('Proses backup atau restore lain sedang berjalan oleh admin lain. Silakan tunggu hingga selesai.');
         }
 
         try {
-            $this->backupRunner->restore($config, $mysqlBinary, $path);
-        } catch (\Throwable $e) {
-            throw new RuntimeException($this->sanitizeSensitiveText($e->getMessage(), $password), 0, $e);
-        } finally {
-            if ($enteredMaintenance) {
+            // 1. Wajib membuat backup pengaman terlebih dahulu sebelum mengubah database aktif
+            $safetyBackup = $this->runDatabaseBackupUnlocked('pre-restore');
+
+            // 2. Aktifkan mode pemeliharaan selama restore dan matikan kembali di blok finally
+            $enteredMaintenance = false;
+            if (! app()->isDownForMaintenance()) {
                 try {
-                    Artisan::call('up');
-                } catch (\Throwable $upException) {
-                    Log::error('Gagal mematikan mode pemeliharaan setelah restore.', [
-                        'error' => $this->sanitizeSensitiveText($upException->getMessage(), $password),
+                    Artisan::call('down');
+                    $enteredMaintenance = true;
+                } catch (\Throwable $e) {
+                    Log::warning('Gagal mengaktifkan mode pemeliharaan sebelum restore.', [
+                        'error' => $this->sanitizeSensitiveText($e->getMessage(), $password),
                     ]);
                 }
             }
+
+            try {
+                $this->backupRunner->restore($config, $mysqlBinary, $path);
+            } catch (\Throwable $e) {
+                throw new RuntimeException($this->sanitizeSensitiveText($e->getMessage(), $password), 0, $e);
+            } finally {
+                if ($enteredMaintenance) {
+                    try {
+                        Artisan::call('up');
+                    } catch (\Throwable $upException) {
+                        Log::error('Gagal mematikan mode pemeliharaan setelah restore.', [
+                            'error' => $this->sanitizeSensitiveText($upException->getMessage(), $password),
+                        ]);
+                    }
+                }
+            }
+        } finally {
+            $lock->release();
         }
 
         return [
@@ -419,8 +455,8 @@ class SecurityMaintenanceService
             throw new RuntimeException('Folder backup tidak dapat ditulis.');
         }
 
-        $filename = $this->generateUniqueUploadFilename($backupDir);
-        $finalPath = $backupDir.DIRECTORY_SEPARATOR.$filename;
+        $filename = null;
+        $finalPath = null;
         $tempPath = $backupDir.DIRECTORY_SEPARATOR.'.tmp_up_'.bin2hex(random_bytes(8)).'.sql';
 
         $in = @fopen($sourcePath, 'rb');
@@ -443,8 +479,24 @@ class SecurityMaintenanceService
             $in = null;
             $out = null;
 
-            if ($copied === false || $copied <= 0 || ! @rename($tempPath, $finalPath)) {
+            if ($copied === false || $copied <= 0) {
                 throw new RuntimeException('Gagal menyimpan file backup yang diunggah ke penyimpanan privat.');
+            }
+
+            // Kunci pemilihan nama file + rename agar upload konkuren di detik yang sama tidak saling menimpa
+            $nameLock = Cache::lock('db-backup-upload-lock', 10);
+            if (! $nameLock->get()) {
+                throw new RuntimeException('Proses unggah backup lain sedang berlangsung. Silakan coba lagi sebentar.');
+            }
+
+            try {
+                $filename = $this->generateUniqueUploadFilename($backupDir);
+                $finalPath = $backupDir.DIRECTORY_SEPARATOR.$filename;
+                if (! @rename($tempPath, $finalPath)) {
+                    throw new RuntimeException('Gagal menyimpan file backup yang diunggah ke penyimpanan privat.');
+                }
+            } finally {
+                $nameLock->release();
             }
         } finally {
             if (is_resource($in)) {

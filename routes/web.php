@@ -109,6 +109,8 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
     Route::get('/pengaturan', [AdminController::class, 'settings'])->name('settings');
     Route::put('/pengaturan/profile', [AdminController::class, 'updateAdminProfile'])->name('settings.profile');
     Route::post('/pengaturan/basecamp', [AdminController::class, 'updateBasecampSettings'])->name('settings.basecamp');
+    Route::post('/pengaturan/admin-accounts', [AdminController::class, 'storeAdminAccount'])->name('settings.admins.store');
+    Route::post('/pengaturan/admin-accounts/{id}/toggle', [AdminController::class, 'toggleAdminAccount'])->name('settings.admins.toggle');
 
     // Backup Database
     Route::get('/keamanan', [AdminSecurityController::class, 'index'])->name('security');

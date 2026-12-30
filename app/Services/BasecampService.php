@@ -128,7 +128,12 @@ class BasecampService
                 mkdir($dir, 0755, true);
             }
 
-            file_put_contents(self::settingsFilePath(), json_encode($merged, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+            $merged['updated_at'] = now()->toISOString();
+            file_put_contents(
+                self::settingsFilePath(),
+                json_encode($merged, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                LOCK_EX
+            );
 
             return true;
         } catch (\Throwable $e) {

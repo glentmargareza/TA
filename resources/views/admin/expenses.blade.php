@@ -172,6 +172,7 @@
                             'description' => $expense->description,
                             'receipt_url' => $expense->receipt_url,
                             'receipt_original_name' => $expense->receipt_original_name,
+                            'updated_at' => $expense->updated_at?->toISOString(),
                         ];
                         $badgeStyleM = $expenseCategoryStyles[$expense->category] ?? 'bg-wukirsari-sage text-merapiText-primary border-wukirsari-border';
                     @endphp
@@ -312,6 +313,7 @@
                                                 'description' => $expense->description,
                                                 'receipt_url' => $expense->receipt_url,
                                                 'receipt_original_name' => $expense->receipt_original_name,
+                                                'updated_at' => $expense->updated_at?->toISOString(),
                                             ];
                                         @endphp
                                         <x-action-button 
@@ -485,6 +487,7 @@
             <form id="formEditExpense" action="" method="POST" enctype="multipart/form-data" class="overflow-y-auto flex-1 p-5 sm:p-6 space-y-4">
                 @csrf
                 @method('PUT')
+                <input type="hidden" id="edit_expense_expected_updated_at" name="expected_updated_at" value="">
 
                 <!-- Nama Pengeluaran -->
                 <div>
@@ -753,6 +756,8 @@
             if (!modal || !card || !form) return;
 
             form.action = '/admin/pengeluaran/' + data.id;
+            const verInput = document.getElementById('edit_expense_expected_updated_at');
+            if (verInput) verInput.value = data.updated_at || '';
 
             document.getElementById('edit_badge_number').textContent = data.expense_number || ('EXP-' + data.id);
             document.getElementById('edit_name').value = data.name || '';

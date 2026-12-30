@@ -952,8 +952,14 @@
                     prependSettlementRow(resData.data);
                 } else {
                     showToast('error', 'Gagal Memproses Pelunasan', resData.message || 'Terjadi kesalahan sistem.');
-                    btnConfirm.disabled = false;
-                    btnConfirm.innerHTML = origHtml;
+                    if (response.status === 409 && currentBookingData && currentBookingData.booking_code) {
+                        const refreshCode = currentBookingData.booking_code;
+                        btnConfirm.disabled = true;
+                        setTimeout(() => performLookup(refreshCode), 350);
+                    } else {
+                        btnConfirm.disabled = false;
+                        btnConfirm.innerHTML = origHtml;
+                    }
                 }
             } catch (err) {
                 console.error('Error saat submit pelunasan:', err);

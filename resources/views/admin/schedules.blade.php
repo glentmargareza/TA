@@ -67,6 +67,7 @@
                                         data-start="{{ $startTimeFormatted }}"
                                         data-end="{{ $endTimeFormatted }}"
                                         data-max="{{ $slot->max_jeeps }}"
+                                        data-updated-at="{{ $slot->updated_at?->toISOString() }}"
                                         onclick="handleEditScheduleClick(this)" />
                                     <form action="{{ route('admin.schedules.destroy', $slot->id) }}" method="POST" class="inline-flex"
                                           data-confirm-title="Hapus Sesi Jadwal"
@@ -255,6 +256,7 @@
             <form id="editScheduleForm" action="" method="POST" class="p-6 space-y-4">
                 @csrf
                 @method('PUT')
+                <input type="hidden" id="edit_schedule_expected_updated_at" name="expected_updated_at" value="">
                 <div>
                     <label class="block text-xs font-bold text-merapiText-primary mb-1.5">Nama Label Sesi <span class="text-rose-700">*</span></label>
                     <input type="text" id="edit_slot_label" name="slot_label" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-wukirsari-border bg-white font-semibold focus:ring-2 focus:ring-emerald-500">
@@ -313,7 +315,7 @@
                 }, 150);
             }
 
-            function openEditScheduleModal(id, label, startTime, endTime, maxJeeps) {
+            function openEditScheduleModal(id, label, startTime, endTime, maxJeeps, updatedAt) {
                 const form = document.getElementById('editScheduleForm');
                 const modal = document.getElementById('modalEditSchedule');
                 const card = document.getElementById('modalEditScheduleCard');
@@ -324,6 +326,8 @@
                 document.getElementById('edit_start_time').value = startTime || '';
                 document.getElementById('edit_end_time').value = endTime || '';
                 document.getElementById('edit_max_jeeps').value = maxJeeps || '';
+                const verInput = document.getElementById('edit_schedule_expected_updated_at');
+                if (verInput) verInput.value = updatedAt || '';
 
                 modal.classList.remove('hidden');
                 requestAnimationFrame(() => {
@@ -338,8 +342,9 @@
                 const startTime = btn.getAttribute('data-start');
                 const endTime = btn.getAttribute('data-end');
                 const maxJeeps = btn.getAttribute('data-max');
+                const updatedAt = btn.getAttribute('data-updated-at') || '';
 
-                openEditScheduleModal(id, label, startTime, endTime, maxJeeps);
+                openEditScheduleModal(id, label, startTime, endTime, maxJeeps, updatedAt);
             }
 
             function closeEditScheduleModal() {

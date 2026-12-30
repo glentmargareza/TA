@@ -29,6 +29,24 @@ class EnsureUserIsAdmin
         }
 
         if (! $user->isAdmin()) {
+            if ($user->role === 'admin' && $user->is_active === false) {
+                Auth::logout();
+                if ($request->hasSession()) {
+                    $request->session()->invalidate();
+                    $request->session()->regenerateToken();
+                }
+
+                if ($request->expectsJson() || $request->ajax()) {
+                    return response()->json([
+                        'status' => 'error',
+                        'message' => 'Akun admin Anda telah dinonaktifkan. Hubungi admin utama.',
+                    ], 403);
+                }
+
+                return redirect()->route('login')
+                    ->with('error', 'Akun admin Anda telah dinonaktifkan. Hubungi admin utama.');
+            }
+
             if ($request->expectsJson() || $request->ajax()) {
                 return response()->json([
                     'status' => 'error',

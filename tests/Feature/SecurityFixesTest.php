@@ -125,7 +125,7 @@ class SecurityFixesTest extends TestCase
         $this->actingAs($admin)->postJson(route('admin.scanner.settle'), [
             'booking_id' => $booking->id,
             'payment_method' => 'CASH',
-        ])->assertStatus(422)
+        ])->assertStatus(409)
             ->assertJson(['code' => 'INVALID_STATUS']);
 
         $this->assertEquals('PENDING', $booking->fresh()->booking_status);

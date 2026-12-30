@@ -24,15 +24,22 @@ class BookingAssignmentService
     {
         $requiredJeeps = max(1, (int) $booking->jeep_quantity);
 
-        // Jika sudah ditugaskan lengkap dan tidak dipaksa, pertahankan penugasan
-        if ($force) {
-            $booking->assignments()->delete();
-        } elseif ($booking->assignments()->count() >= $requiredJeeps) {
-            return $booking->assignments()->first();
-        }
+        return DB::transaction(function () use ($booking, $requiredJeeps, $force) {
+            $lockedBooking = Booking::where('id', $booking->id)->lockForUpdate()->first();
+            if (! $lockedBooking || in_array($lockedBooking->booking_status, ['CANCELLED', 'EXPIRED'], true)) {
+                return null;
+            }
 
-        return DB::transaction(function () use ($booking, $requiredJeeps) {
-            $existing = $booking->assignments()->get();
+            // Jika sudah ditugaskan lengkap dan tidak dipaksa, pertahankan penugasan
+            if ($force) {
+                $lockedBooking->assignments()->delete();
+            }
+
+            $existing = $lockedBooking->assignments()->lockForUpdate()->get();
+            if (! $force && $existing->count() >= $requiredJeeps) {
+                return $existing->first();
+            }
+
             $assignedJeepIds = $existing->pluck('jeep_id')->filter()->all();
             $assignedDriverIds = $existing->pluck('driver_id')->filter()->all();
 
@@ -41,44 +48,69 @@ class BookingAssignmentService
                 return $existing->first();
             }
 
-            // 1. Pilih armada Jeep: prioritaskan yang READY dan belum ditugaskan untuk booking ini
+            // Hindari double-assign armada/driver yang sudah terpakai pada tanggal & slot yang sama
+            $tripDate = $lockedBooking->trip_date ? $lockedBooking->trip_date->toDateString() : null;
+            $slotId = $lockedBooking->slot_id;
+            $busyJeepIds = [];
+            $busyDriverIds = [];
+            if ($tripDate && $slotId) {
+                $busyAssignments = BookingAssignment::where('booking_id', '!=', $lockedBooking->id)
+                    ->whereHas('booking', function ($q) use ($tripDate, $slotId) {
+                        $q->where('trip_date', $tripDate)
+                            ->where('slot_id', $slotId)
+                            ->whereNotIn('booking_status', ['CANCELLED', 'EXPIRED']);
+                    })
+                    ->lockForUpdate()
+                    ->get(['jeep_id', 'driver_id']);
+                $busyJeepIds = $busyAssignments->pluck('jeep_id')->filter()->unique()->all();
+                $busyDriverIds = $busyAssignments->pluck('driver_id')->filter()->unique()->all();
+            }
+
+            $excludeJeeps = array_values(array_unique(array_merge($assignedJeepIds, $busyJeepIds)));
+            $excludeDrivers = array_values(array_unique(array_merge($assignedDriverIds, $busyDriverIds)));
+
+            // 1. Pilih armada Jeep: prioritaskan yang READY, belum sibuk di slot yang sama
             $availableJeeps = Jeep::where('status', 'READY')
-                ->whereNotIn('id', $assignedJeepIds)
+                ->whereNotIn('id', $excludeJeeps)
                 ->withCount('assignments')
                 ->orderBy('assignments_count', 'asc')
                 ->limit($needed)
+                ->lockForUpdate()
                 ->get();
 
             if ($availableJeeps->count() < $needed) {
                 $moreNeeded = $needed - $availableJeeps->count();
-                $exclude = array_merge($assignedJeepIds, $availableJeeps->pluck('id')->all());
+                $exclude = array_merge($excludeJeeps, $availableJeeps->pluck('id')->all());
                 $fallbackJeeps = Jeep::where('status', '!=', 'MAINTENANCE')
                     ->whereNotIn('id', $exclude)
                     ->limit($moreNeeded)
+                    ->lockForUpdate()
                     ->get();
                 $availableJeeps = $availableJeeps->merge($fallbackJeeps);
             }
 
-            // 2. Pilih Driver: prioritaskan driver aktif yang belum ditugaskan untuk booking ini
+            // 2. Pilih Driver: prioritaskan driver aktif yang belum sibuk di slot yang sama
             $availableDrivers = Driver::where('is_active', true)
-                ->whereNotIn('id', $assignedDriverIds)
+                ->whereNotIn('id', $excludeDrivers)
                 ->withCount('assignments')
                 ->orderBy('assignments_count', 'asc')
                 ->limit($needed)
+                ->lockForUpdate()
                 ->get();
 
             if ($availableDrivers->count() < $needed) {
                 $moreNeeded = $needed - $availableDrivers->count();
-                $exclude = array_merge($assignedDriverIds, $availableDrivers->pluck('id')->all());
+                $exclude = array_merge($excludeDrivers, $availableDrivers->pluck('id')->all());
                 $fallbackDrivers = Driver::whereNotIn('id', $exclude)
                     ->limit($moreNeeded)
+                    ->lockForUpdate()
                     ->get();
                 $availableDrivers = $availableDrivers->merge($fallbackDrivers);
             }
 
             $count = min($availableJeeps->count(), $availableDrivers->count());
             if ($count === 0 && $existing->isEmpty()) {
-                Log::warning("AutoAssign: Data Jeep atau Driver tidak tersedia di database untuk booking #{$booking->booking_code}.");
+                Log::warning("AutoAssign: Data Jeep atau Driver tidak tersedia di database untuk booking #{$lockedBooking->booking_code}.");
 
                 return null;
             }
@@ -92,13 +124,13 @@ class BookingAssignmentService
                 $d = $availableDrivers[$i];
 
                 $assignment = BookingAssignment::create([
-                    'booking_id' => $booking->id,
+                    'booking_id' => $lockedBooking->id,
                     'jeep_id' => $j->id,
                     'driver_id' => $d->id,
                     'assigned_at' => now('Asia/Jakarta'),
                 ]);
 
-                if ($booking->trip_date && $booking->trip_date->isToday()) {
+                if ($lockedBooking->trip_date && $lockedBooking->trip_date->isToday()) {
                     $j->update(['status' => 'ON_TRIP']);
                 }
 
@@ -119,15 +151,15 @@ class BookingAssignmentService
                         'user_id' => null,
                         'type' => 'AUTO_ASSIGN',
                         'title' => 'Alokasi Otomatis Driver & Armada 🚙',
-                        'message' => "Sistem otomatis menugaskan armada {$jeepsText} dan Driver {$driversText} untuk booking #{$booking->booking_code} ({$booking->customer_name}).",
+                        'message' => "Sistem otomatis menugaskan armada {$jeepsText} dan Driver {$driversText} untuk booking #{$lockedBooking->booking_code} ({$lockedBooking->customer_name}).",
                         'icon_type' => 'admin',
-                        'link' => route('admin.bookings', ['search' => $booking->booking_code]),
+                        'link' => route('admin.bookings', ['search' => $lockedBooking->booking_code]),
                         'is_read' => false,
                         'metadata' => [
-                            'booking_id' => $booking->id,
-                            'booking_code' => $booking->booking_code,
-                            'customer_name' => $booking->customer_name,
-                            'customer_notes' => $booking->customer_notes,
+                            'booking_id' => $lockedBooking->id,
+                            'booking_code' => $lockedBooking->booking_code,
+                            'customer_name' => $lockedBooking->customer_name,
+                            'customer_notes' => $lockedBooking->customer_notes,
                         ],
                     ]);
                 } catch (\Throwable $e) {
