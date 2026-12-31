@@ -92,7 +92,7 @@
     @endif
 
     <!-- Tabel Desktop (atau Tabel Geser Horizontal untuk Laporan Keuangan) -->
-    <div class="{{ $hasMobileMode ? 'hidden lg:block overflow-x-auto' : ($horizontalScroll ? 'relative' : 'overflow-x-auto') }}">
+    <div class="{{ $hasMobileMode ? 'hidden lg:block overflow-x-auto' : ($horizontalScroll ? '' : 'overflow-x-auto') }}">
         @if($horizontalScroll)
         <div class="overflow-x-auto" data-scroll="table">
             <table class="{{ $resolvedTableClass }}">
@@ -109,7 +109,9 @@
                 @endif
             </table>
         </div>
-        <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white via-white/75 to-transparent lg:hidden"></div>
+        <div data-table-scroll-hint="true" class="hidden px-4 py-2 border-t border-wukirsari-border/70 bg-wukirsari-cream/40 text-xs text-merapiText-secondary text-right lg:hidden">
+            Geser tabel ke samping untuk melihat semua kolom
+        </div>
         @else
         <table class="{{ $resolvedTableClass }}">
             @if(isset($head))

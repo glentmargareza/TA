@@ -245,6 +245,40 @@
                 active.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' });
             }
         });
+
+        function syncTableScrollHint(scroller) {
+            var wrap = scroller.parentElement;
+            var hint = wrap ? wrap.querySelector('[data-table-scroll-hint]') : null;
+            if (!hint) return;
+            var hasMoreRight = scroller.scrollWidth > scroller.clientWidth + 2
+                && (scroller.scrollLeft + scroller.clientWidth) < (scroller.scrollWidth - 2);
+            hint.classList.toggle('hidden', !hasMoreRight);
+        }
+
+        function bindTableScrollHints() {
+            document.querySelectorAll('[data-scroll="table"]').forEach(function (scroller) {
+                if (!scroller.dataset.scrollHintBound) {
+                    scroller.dataset.scrollHintBound = '1';
+                    scroller.addEventListener('scroll', function () {
+                        syncTableScrollHint(scroller);
+                    }, { passive: true });
+                }
+                syncTableScrollHint(scroller);
+            });
+        }
+
+        bindTableScrollHints();
+        window.addEventListener('resize', bindTableScrollHints, { passive: true });
+        if (typeof MutationObserver !== 'undefined') {
+            var hintRaf = 0;
+            new MutationObserver(function () {
+                if (hintRaf) return;
+                hintRaf = window.requestAnimationFrame(function () {
+                    hintRaf = 0;
+                    bindTableScrollHints();
+                });
+            }).observe(document.body, { childList: true, subtree: true });
+        }
     });
 
     (function () {
