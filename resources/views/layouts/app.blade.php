@@ -124,7 +124,7 @@
                         @if(Auth::user()->isAdmin())
                         <!-- Menu Khusus Admin (Image 2) -->
                         <div class="relative shrink-0">
-                            <button type="button" id="btnAuthAdmin" aria-expanded="false" aria-controls="menuAuthAdmin" class="btn-sm flex items-center gap-1.5 px-3 rounded-full bg-wukirsari-sage border border-wukirsari-border text-wukirsari-primary hover:bg-wukirsari-border/70 transition-all cursor-pointer whitespace-nowrap shrink-0 shadow-xs">
+                            <button type="button" id="btnAuthAdmin" aria-expanded="false" aria-controls="menuAuthAdmin" class="btn-sm flex items-center gap-1.5 px-3 rounded-full bg-wukirsari-sage border border-wukirsari-border text-wukirsari-primary hover:bg-wukirsari-border/70 transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-xs">
                                 <span class="w-5 h-5 rounded-full bg-wukirsari-primary text-white flex items-center justify-center text-xs font-extrabold shrink-0" aria-hidden="true">A</span>
                                 <span class="max-w-[80px] xl:max-w-[110px] truncate">{{ Auth::user()->name }}</span>
                                 <span class="text-xs px-1.5 py-0.5 rounded-lg bg-wukirsari-primary text-white font-bold shrink-0">Admin</span>
@@ -223,11 +223,11 @@
                     @endunless
 
                     <!-- Hamburger Button -->
-                    <button type="button" id="btnMobileMenuToggle" aria-label="Buka Menu Navigasi" aria-expanded="false" aria-controls="mobileNavDrawer" class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3 inline-flex items-center justify-center gap-1.5 rounded-xl border {{ request()->routeIs('home') ? 'border-white/25 text-white hover:bg-white/10' : 'border-wukirsari-border text-merapiText-primary hover:bg-wukirsari-sage/50' }} active:scale-95 transition-all cursor-pointer shrink-0">
+                    <button type="button" id="btnMobileMenuToggle" aria-label="Buka Menu Navigasi" aria-expanded="false" aria-controls="mobileNavDrawer" class="min-w-[44px] min-h-[44px] px-3 inline-flex items-center justify-center gap-1.5 rounded-xl border {{ request()->routeIs('home') ? 'border-white/25 text-white hover:bg-white/10' : 'border-wukirsari-border text-merapiText-primary hover:bg-wukirsari-sage/50' }} active:scale-95 transition-colors cursor-pointer shrink-0">
                         <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
-                        <span class="hidden min-[420px]:inline text-xs font-semibold">Menu</span>
+                        <span class="inline text-xs font-semibold">Menu</span>
                     </button>
                 </div>
 

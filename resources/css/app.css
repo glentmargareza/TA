@@ -275,13 +275,34 @@ input[type="time"] {
     z-index: 2;
     transform: scale(1);
 }
+/* Galeri Spotlight crossfade halus */
+.gallery-stage-slide {
+    opacity: 0;
+    z-index: 0;
+    transform: scale(1.025);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+.gallery-stage-slide.is-prev {
+    opacity: 1;
+    z-index: 1;
+    transform: scale(1);
+}
+.gallery-stage-slide.is-active {
+    opacity: 1;
+    z-index: 2;
+    transform: scale(1);
+}
 @media (prefers-reduced-motion: reduce) {
-    .hero-slide {
+    .hero-slide,
+    .gallery-stage-slide {
         transform: none;
         transition: opacity 0.25s ease;
     }
     .hero-slide.is-prev,
-    .hero-slide.is-active {
+    .hero-slide.is-active,
+    .gallery-stage-slide.is-prev,
+    .gallery-stage-slide.is-active {
         transform: none;
     }
 }
@@ -299,7 +320,7 @@ input[type="time"] {
     .value-marquee-track {
         display: flex;
         width: max-content;
-        animation: valueMarquee 20s linear infinite;
+        animation: valueMarquee 18s linear infinite;
         will-change: transform;
     }
 }

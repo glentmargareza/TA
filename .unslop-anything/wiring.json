@@ -2,8 +2,7 @@
   "version": 1,
   "targets": [
     "resources/views/home.blade.php",
-    "resources/views/layouts/app.blade.php",
-    "public/js/hero-slider.js"
+    "resources/views/layouts/app.blade.php"
   ],
   "items": [
     {
@@ -15,61 +14,43 @@
     {
       "kind": "link",
       "value": "#paket",
-      "line": 89,
+      "line": 60,
       "file": "resources/views/home.blade.php"
     },
     {
       "kind": "handler",
       "value": "onclick goToHeroSlide",
-      "line": 98,
-      "file": "resources/views/home.blade.php"
-    },
-    {
-      "kind": "handler",
-      "value": "onclick goToHeroSlide",
-      "line": 99,
-      "file": "resources/views/home.blade.php"
-    },
-    {
-      "kind": "handler",
-      "value": "onclick goToHeroSlide",
-      "line": 100,
-      "file": "resources/views/home.blade.php"
-    },
-    {
-      "kind": "handler",
-      "value": "onclick goToHeroSlide",
-      "line": 101,
-      "file": "resources/views/home.blade.php"
-    },
-    {
-      "kind": "handler",
-      "value": "onclick goToHeroSlide",
-      "line": 102,
+      "line": 71,
       "file": "resources/views/home.blade.php"
     },
     {
       "kind": "handler",
       "value": "onclick prevHeroSlide",
-      "line": 106,
+      "line": 78,
       "file": "resources/views/home.blade.php"
     },
     {
       "kind": "handler",
       "value": "onclick nextHeroSlide",
-      "line": 109,
+      "line": 81,
       "file": "resources/views/home.blade.php"
     },
     {
       "kind": "handler",
       "value": "onclick toggleHeroAutoSlide",
-      "line": 112,
+      "line": 84,
       "file": "resources/views/home.blade.php"
     },
     {
       "kind": "handler",
       "value": "onerror this.classList.add",
-      "line": 460,
+      "line": 430,
+      "file": "resources/views/home.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "heroSection",
+      "line": 8,
       "file": "resources/views/home.blade.php"
     },
     {
@@ -111,55 +92,61 @@
     {
       "kind": "id",
       "value": "heroSlideButtons",
-      "line": 96,
+      "line": 68,
       "file": "resources/views/home.blade.php"
     },
     {
       "kind": "id",
       "value": "heroAutoToggle",
-      "line": 112,
+      "line": 84,
       "file": "resources/views/home.blade.php"
     },
     {
       "kind": "id",
       "value": "heroAutoPauseIcon",
-      "line": 113,
+      "line": 85,
       "file": "resources/views/home.blade.php"
     },
     {
       "kind": "id",
       "value": "heroAutoPlayIcon",
-      "line": 114,
+      "line": 86,
+      "file": "resources/views/home.blade.php"
+    },
+    {
+      "kind": "id",
+      "value": "valueMarqueeTrack",
+      "line": 127,
       "file": "resources/views/home.blade.php"
     },
     {
       "kind": "id",
       "value": "paket",
-      "line": 210,
+      "line": 180,
       "file": "resources/views/home.blade.php"
     },
     {
       "kind": "id",
       "value": "tentang",
-      "line": 279,
+      "line": 249,
       "file": "resources/views/home.blade.php"
     },
     {
       "kind": "id",
       "value": "galeri",
-      "line": 422,
+      "line": 392,
       "file": "resources/views/home.blade.php"
     },
     {
       "kind": "id",
       "value": "tulis-ulasan",
-      "line": 477,
+      "line": 447,
       "file": "resources/views/home.blade.php"
     },
     {
       "kind": "id",
       "value": "ulasan",
-      "line": 478,
+      "line": 448,
       "file": "resources/views/home.blade.php"
     },
     {
@@ -177,67 +164,67 @@
     {
       "kind": "link",
       "value": "https://www.instagram.com/jeep_wukirsari?rpxt=Z3puazN5aDMwNm5s",
-      "line": 538,
+      "line": 540,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "link",
       "value": "https://www.tiktok.com/@antocingoh.26?_r=1&_t=ZS-9BJ4ZkjdNwK",
-      "line": 542,
+      "line": 544,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "field",
       "value": "rating",
-      "line": 599,
+      "line": 602,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "field",
       "value": "city",
-      "line": 616,
+      "line": 619,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "field",
       "value": "comment",
-      "line": 625,
+      "line": 628,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "handler",
       "value": "onclick event.stopPropagation",
-      "line": 576,
+      "line": 578,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "handler",
       "value": "onclick closeEditReviewModal",
-      "line": 587,
+      "line": 589,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "handler",
       "value": "onsubmit handleEditReviewSubmit",
-      "line": 592,
+      "line": 594,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "handler",
       "value": "onclick setEditRating",
-      "line": 604,
+      "line": 607,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "handler",
       "value": "oninput updateEditCharCount",
-      "line": 625,
+      "line": 628,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "handler",
       "value": "onclick closeEditReviewModal",
-      "line": 629,
+      "line": 633,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
@@ -279,104 +266,98 @@
     {
       "kind": "id",
       "value": "btnMobileMenuToggle",
-      "line": 224,
+      "line": 226,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "id",
       "value": "mobileMenuBackdrop",
-      "line": 238,
-      "file": "resources/views/layouts/app.blade.php"
-    },
-    {
-      "kind": "id",
-      "value": "mobileNavDrawer",
       "line": 240,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "id",
+      "value": "mobileNavDrawer",
+      "line": 242,
+      "file": "resources/views/layouts/app.blade.php"
+    },
+    {
+      "kind": "id",
       "value": "btnMobileMenuClose",
-      "line": 252,
+      "line": 254,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "id",
       "value": "main-content",
-      "line": 386,
+      "line": 388,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "id",
       "value": "kontak",
-      "line": 401,
+      "line": 403,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "id",
       "value": "editReviewModal",
-      "line": 575,
+      "line": 577,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "id",
       "value": "editReviewModalTitle",
-      "line": 583,
+      "line": 585,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "id",
       "value": "editReviewForm",
-      "line": 592,
+      "line": 594,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "id",
       "value": "editRatingInput",
-      "line": 599,
-      "file": "resources/views/layouts/app.blade.php"
-    },
-    {
-      "kind": "id",
-      "value": "editStarContainer",
       "line": 602,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "id",
+      "value": "editStarContainer",
+      "line": 605,
+      "file": "resources/views/layouts/app.blade.php"
+    },
+    {
+      "kind": "id",
       "value": "editRatingLabel",
-      "line": 609,
+      "line": 612,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "id",
       "value": "editCityInput",
-      "line": 616,
+      "line": 619,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "id",
       "value": "editCharCounter",
-      "line": 623,
+      "line": 626,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "id",
       "value": "editCommentTextarea",
-      "line": 625,
+      "line": 628,
       "file": "resources/views/layouts/app.blade.php"
     },
     {
       "kind": "id",
       "value": "btnEditReviewSubmit",
-      "line": 632,
+      "line": 636,
       "file": "resources/views/layouts/app.blade.php"
-    },
-    {
-      "kind": "file",
-      "value": "public/js/hero-slider.js",
-      "file": "public/js/hero-slider.js",
-      "line": 1
     }
   ]
 }

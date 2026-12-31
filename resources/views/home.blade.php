@@ -4,8 +4,8 @@
 
 @section('content')
 
-    <!-- 1. HERO SECTION (mobile: isi penuh layar pertama bersama marquee agar Paket tidak ter-spill) -->
-    <section id="heroSection" class="relative min-h-[calc(100svh-130px)] sm:min-h-[580px] lg:min-h-[680px] lg:max-h-[780px] flex items-stretch overflow-hidden bg-wukirsari-dark">
+    <!-- 1. HERO SECTION (mobile: isi penuh layar pertama bersama marquee; tagline tetap Caveat, 1 baris konteks jujur) -->
+    <section id="heroSection" class="relative min-h-[calc(100svh-148px)] sm:min-h-[580px] lg:min-h-[680px] lg:max-h-[780px] flex items-stretch overflow-hidden bg-wukirsari-dark">
         <!-- Hero Slider Background Images -->
         <div id="heroSliderContainer" class="absolute inset-0 z-0 overflow-hidden">
             @php
@@ -23,6 +23,14 @@
 
                 $bg4 = $homeSettings['hero_slide_4'] ?? null;
                 $src4 = !empty($bg4) ? (str_starts_with($bg4, 'http') ? $bg4 : asset($bg4)) : asset('img/manuver_air.webp');
+
+                $heroLocations = [
+                    $homeSettings['hero_location_0'] ?? 'Susur Kali Gendol',
+                    $homeSettings['hero_location_1'] ?? 'Spot Sunrise',
+                    $homeSettings['hero_location_2'] ?? 'Jalur Offroad',
+                    $homeSettings['hero_location_3'] ?? 'Museum Kampung Hilang',
+                    $homeSettings['hero_location_4'] ?? 'Manuver Air',
+                ];
             @endphp
             <img id="heroSlide-0" src="{{ $src0 }}" width="1600" height="900" fetchpriority="high" alt="Jeep Merapi Adventure - Basecamp" class="hero-slide is-active absolute inset-0 w-full h-full object-cover object-center">
             <img id="heroSlide-1" src="{{ $src1 }}" width="1600" height="900" loading="lazy" alt="Sunrise Trip Merapi" class="hero-slide absolute inset-0 w-full h-full object-cover object-center">
@@ -30,67 +38,79 @@
             <img id="heroSlide-3" src="{{ $src3 }}" width="1600" height="900" loading="lazy" alt="Medium Trip Merapi" class="hero-slide absolute inset-0 w-full h-full object-cover object-center">
             <img id="heroSlide-4" src="{{ $src4 }}" width="1600" height="900" loading="lazy" alt="Short Trip Merapi" class="hero-slide absolute inset-0 w-full h-full object-cover object-center">
             
-            <!-- Scrim lembut menjaga kontras teks WCAG AA sambil membuka area tengah-bawah untuk armada Jeep -->
-            <div class="absolute inset-0 bg-gradient-to-b from-[#091D10]/80 via-[#091D10]/30 via-55% to-[#091D10]/80 z-10 pointer-events-none"></div>
-            <div class="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#091D10]/85 via-[#091D10]/42 via-52% to-transparent z-10 pointer-events-none"></div>
+            <!-- Scrim terarah menjaga kontras teks WCAG AA sambil membuka area tengah-bawah untuk konvoi Jeep -->
+            <div class="absolute inset-0 bg-gradient-to-b from-[#091D10]/85 via-[#091D10]/32 via-48% to-[#091D10]/65 z-10 pointer-events-none"></div>
+            <div class="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#091D10]/90 via-[#091D10]/45 via-55% to-transparent z-10 pointer-events-none"></div>
         </div>
 
         <!-- MAIN HERO CONTENT CONTAINER (Mobile: judul & CTA di atas agar konvoi Jeep terlihat utuh) -->
-        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-14 pb-5 sm:pb-8 w-full flex flex-col justify-between min-h-[calc(100svh-130px)] sm:min-h-[580px] lg:min-h-[680px] lg:max-h-[780px]">
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-14 pb-5 sm:pb-8 w-full flex flex-col justify-between min-h-[calc(100svh-148px)] sm:min-h-[580px] lg:min-h-[680px] lg:max-h-[780px]">
             
-            <!-- Headline & CTA Area -->
-            <div class="max-w-2xl mt-0 sm:my-auto space-y-3 sm:space-y-5">
+            <!-- Headline, Konteks Jujur & CTA Area -->
+            <div class="max-w-2xl mt-0 sm:my-auto space-y-3 sm:space-y-4">
                 
-                <!-- Tagline -->
-                <p class="font-script text-xl sm:text-2xl lg:text-3xl text-amber-200 tracking-wide drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
+                <!-- Tagline (tetap memakai font Caveat / .font-script) -->
+                <p class="font-script text-2xl sm:text-3xl text-amber-200 tracking-wide drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
                     "Petualangan di Lereng Merapi"
                 </p>
 
                 <!-- Main Headline -->
-                <h1 class="text-[28px] sm:text-4xl lg:text-[52px] font-extrabold text-white font-display leading-[1.15] sm:leading-[1.12] tracking-tight drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)]">
-                    Jelajahi Keindahan Alam Merapi Bersama Jeep Wukirsari
+                <h1 class="text-[28px] sm:text-4xl lg:text-[52px] font-extrabold text-white font-display leading-[1.14] tracking-tight drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)]">
+                    {{ $homeSettings['hero_headline'] ?? 'Jelajahi Keindahan Alam Merapi Bersama Jeep Wukirsari' }}
                 </h1>
 
-                <!-- Hierarki tombol: 1 CTA utama solid amber + 1 tombol sekunder outlined jelas di kedua view -->
-                <div class="pt-2 sm:pt-4 flex flex-wrap items-center gap-2.5 sm:gap-4">
-                    <a href="{{ route('booking.create') }}" class="btn-lg inline-flex items-center justify-center px-5 sm:px-8 rounded-full bg-sunrise-gold hover:bg-sunrise-amber text-wukirsari-dark border border-sunrise-amber/40 shadow-lg shadow-black/25 transition-colors active:scale-95 text-center whitespace-nowrap">
-                        Booking Sekarang
+                <!-- Konteks Jujur 1 Baris -->
+                <p class="text-sm sm:text-base text-white/95 leading-relaxed max-w-xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                    {{ $homeSettings['hero_subtitle'] ?? 'Susuri jalur lava Wukirsari, Cangkringan bersama pemandu lokal berpengalaman dan armada 4x4 terawat.' }}
+                </p>
+
+                <!-- Hierarki tombol: 1 CTA utama solid emas + 1 tombol sekunder tenang -->
+                <div class="pt-2 sm:pt-3 flex flex-wrap items-center gap-3 sm:gap-4">
+                    <a href="{{ route('booking.create') }}" class="group btn-lg inline-flex items-center justify-center gap-2 px-6 sm:px-8 rounded-full bg-sunrise-gold hover:bg-sunrise-amber text-wukirsari-dark font-bold shadow-lg shadow-black/25 transition-colors active:scale-[0.98] text-center whitespace-nowrap">
+                        <span>Booking Sekarang</span>
+                        <svg class="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
                     </a>
 
-                    <a href="#paket" class="min-h-[52px] inline-flex items-center justify-center px-4 sm:px-7 rounded-full bg-wukirsari-dark/75 hover:bg-wukirsari-dark/95 text-white border border-white/60 hover:border-white text-[15px] sm:text-base font-semibold backdrop-blur-xs shadow-md transition-colors active:scale-95 text-center whitespace-nowrap">
+                    <a href="#paket" class="min-h-[44px] sm:min-h-[52px] inline-flex items-center justify-center px-5 sm:px-6 rounded-full bg-wukirsari-dark/60 hover:bg-wukirsari-dark/85 text-white border border-white/55 hover:border-white text-sm sm:text-base font-semibold transition-colors active:scale-[0.98] text-center whitespace-nowrap">
                         Jelajahi Paket
                     </a>
                 </div>
             </div>
 
-            <!-- Kontrol Slider: DOT rapat & jelas (aktif terang, nonaktif redup) -->
-            <div class="pt-4 sm:pt-6 flex items-center justify-between sm:justify-start gap-3 text-white z-10 w-full">
-                <div class="flex items-center justify-between sm:justify-start gap-3 sm:gap-5 select-none w-full sm:w-auto" id="heroSlideButtons">
-                    <div role="tablist" aria-label="Pilih slide hero" class="flex items-center gap-0">
-                        @foreach(['01', '02', '03', '04', '05'] as $idx => $num)
-                        <button type="button" role="tab" aria-selected="{{ $idx === 0 ? 'true' : 'false' }}" aria-label="Slide {{ $idx + 1 }}" onclick="goToHeroSlide({{ $idx }})" class="hero-indicator min-w-[30px] min-h-[44px] sm:min-w-[30px] sm:min-h-[32px] inline-flex items-center justify-center transition-colors">
-                            <span class="hero-dot block w-2.5 h-2.5 rounded-full transition-[opacity,background-color,transform] duration-300 {{ $idx === 0 ? 'bg-white opacity-100 scale-115 shadow-[0_0_8px_rgba(255,255,255,0.75)]' : 'bg-white/40 opacity-65 hover:bg-white/80' }}" aria-hidden="true"></span>
-                        </button>
-                        @endforeach
-                    </div>
-                    
-                    <div class="flex items-center gap-1.5 text-white">
-                        <button type="button" onclick="prevHeroSlide()" aria-label="Slide Sebelumnya" class="hidden sm:inline-flex btn-icon rounded-full bg-wukirsari-dark/60 hover:bg-wukirsari-primary border border-white/25 items-center justify-center transition-colors">
-                            <svg class="w-3.5 h-3.5 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
-                        </button>
-                        <button type="button" onclick="nextHeroSlide()" aria-label="Slide Selanjutnya" class="hidden sm:inline-flex btn-icon rounded-full bg-wukirsari-dark/60 hover:bg-wukirsari-primary border border-white/25 items-center justify-center transition-colors">
-                            <svg class="w-3.5 h-3.5 translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
-                        </button>
-                        <button type="button" id="heroAutoToggle" onclick="toggleHeroAutoSlide()" aria-label="Jeda slide otomatis" aria-pressed="false" class="btn-icon rounded-full bg-wukirsari-dark/65 hover:bg-wukirsari-primary border border-white/30 flex items-center justify-center transition-colors shrink-0">
-                            <svg id="heroAutoPauseIcon" class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-                            <svg id="heroAutoPlayIcon" class="w-3.5 h-3.5 shrink-0 hidden" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                        </button>
-                    </div>
+            <!-- Footer Slider:
+                 - Mobile: titik putih indikator murni tanpa kontrol/tombol jeda (auto-slide & swipe selalu aktif)
+                 - Desktop: label rute aktif + kapsul Prev / 01 / 05 / Next tanpa tombol jeda -->
+            <div class="pt-4 sm:pt-6 flex items-end justify-between gap-3 text-white z-10 w-full">
+                <div id="heroMobileDots" class="flex sm:hidden items-center gap-2 pointer-events-none select-none" aria-hidden="true">
+                    @foreach(['01', '02', '03', '04', '05'] as $idx => $num)
+                    <span class="hero-mobile-dot block w-2.5 h-2.5 {{ $idx === 0 ? 'bg-white opacity-100 scale-115 shadow-[0_0_8px_rgba(255,255,255,0.75)]' : 'bg-white/45 opacity-70' }} rounded-full transition-[opacity,background-color,transform] duration-300"></span>
+                    @endforeach
+                </div>
+
+                <p class="hidden sm:block text-xs font-medium text-white/90 tracking-wide">
+                    Rute aktif: <span id="heroLocationLabel" class="font-semibold text-amber-200">{{ $heroLocations[0] }}</span>
+                </p>
+
+                <div class="hidden sm:inline-flex ml-auto items-center gap-1 rounded-full bg-wukirsari-dark/80 backdrop-blur-xs border border-white/25 p-1 text-white shadow-lg" role="group" aria-label="Kontrol slide foto hero">
+                    <button type="button" onclick="prevHeroSlide()" aria-label="Slide Sebelumnya" class="btn-icon rounded-full hover:bg-white/15 inline-flex items-center justify-center transition-colors cursor-pointer">
+                        <svg class="w-4 h-4 -translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+
+                    <span id="heroSlideCounter" class="px-2.5 text-xs font-bold tabular-nums tracking-wider select-none" aria-live="polite">
+                        01 / 05
+                    </span>
+
+                    <button type="button" onclick="nextHeroSlide()" aria-label="Slide Selanjutnya" class="btn-icon rounded-full hover:bg-white/15 inline-flex items-center justify-center transition-colors cursor-pointer">
+                        <svg class="w-4 h-4 translate-x-px shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                    </button>
                 </div>
             </div>
         </div>
     </section>
 
+    <script>
+        window.customHeroLocations = @json($heroLocations);
+    </script>
     <script src="{{ asset('js/hero-slider.js') }}" defer></script>
 
     <!-- 2. VALUE BAR (Mobile: marquee selalu aktif tanpa tombol jeda | Desktop: 4 kolom statis asli) -->
@@ -119,31 +139,35 @@
         ];
     @endphp
     <section aria-label="Keunggulan Jeep Wukirsari" class="value-marquee bg-wukirsari-cream py-4 lg:py-10 border-b border-wukirsari-border relative overflow-hidden">
-        <!-- Mobile Marquee (selalu aktif di < 1024px) -->
+        <!-- Mobile Marquee (selalu aktif di < 1024px: kartu pill berbingkai rapi dengan ikon sage & fade tepi lembut) -->
         <div class="lg:hidden relative overflow-hidden">
-            <div class="absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-wukirsari-cream to-transparent z-10 pointer-events-none" aria-hidden="true"></div>
-            <div class="absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-wukirsari-cream to-transparent z-10 pointer-events-none" aria-hidden="true"></div>
+            <div class="absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-wukirsari-cream via-wukirsari-cream/85 to-transparent z-10 pointer-events-none" aria-hidden="true"></div>
+            <div class="absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-wukirsari-cream via-wukirsari-cream/85 to-transparent z-10 pointer-events-none" aria-hidden="true"></div>
 
-            <div class="value-marquee-track" id="valueMarqueeTrack">
-                <div class="flex items-center shrink-0 gap-8 pr-8">
+            <div class="value-marquee-track items-center" id="valueMarqueeTrack">
+                <div class="flex items-center shrink-0 gap-3 pr-3">
                     @foreach($valueItems as $item)
-                    <div class="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
-                        <svg aria-hidden="true" class="w-6 h-6 text-wukirsari-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">{!! $item['svg'] !!}</svg>
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white border border-wukirsari-border shadow-2xs shrink-0 whitespace-nowrap">
+                        <span class="w-9 h-9 rounded-xl bg-wukirsari-sage flex items-center justify-center shrink-0 text-wukirsari-primary">
+                            <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{!! $item['svg'] !!}</svg>
+                        </span>
                         <div>
-                            <p class="text-sm font-extrabold text-merapiText-primary font-display leading-tight">{{ $item['title'] }}</p>
-                            <p class="text-xs text-merapiText-secondary mt-0.5">{{ $item['desc'] }}</p>
+                            <p class="text-xs font-extrabold text-merapiText-primary font-display leading-tight">{{ $item['title'] }}</p>
+                            <p class="text-xs text-merapiText-secondary mt-0.5 leading-tight">{{ $item['desc'] }}</p>
                         </div>
                     </div>
                     @endforeach
                 </div>
 
-                <div class="flex items-center shrink-0 gap-8 pr-8" data-marquee-clone aria-hidden="true">
+                <div class="flex items-center shrink-0 gap-3 pr-3" data-marquee-clone aria-hidden="true">
                     @foreach($valueItems as $item)
-                    <div class="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
-                        <svg aria-hidden="true" class="w-6 h-6 text-wukirsari-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">{!! $item['svg'] !!}</svg>
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white border border-wukirsari-border shadow-2xs shrink-0 whitespace-nowrap">
+                        <span class="w-9 h-9 rounded-xl bg-wukirsari-sage flex items-center justify-center shrink-0 text-wukirsari-primary">
+                            <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{!! $item['svg'] !!}</svg>
+                        </span>
                         <div>
-                            <p class="text-sm font-extrabold text-merapiText-primary font-display leading-tight">{{ $item['title'] }}</p>
-                            <p class="text-xs text-merapiText-secondary mt-0.5">{{ $item['desc'] }}</p>
+                            <p class="text-xs font-extrabold text-merapiText-primary font-display leading-tight">{{ $item['title'] }}</p>
+                            <p class="text-xs text-merapiText-secondary mt-0.5 leading-tight">{{ $item['desc'] }}</p>
                         </div>
                     </div>
                     @endforeach
@@ -388,73 +412,138 @@
         </div>
     </section>
 
-    <!-- 5. GALERI MOMEN INDAH -->
+    <!-- 5. GALERI MOMEN INDAH (Spotlight Stage + 5 Thumbnail Selector seimbang, rotasi smooth di Desktop & Mobile) -->
     <section id="galeri" class="py-12 sm:py-16 lg:py-20 bg-wukirsari-cream">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="mb-8 sm:mb-12">
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-merapiText-primary font-display">{{ $homeSettings['gallery_title'] ?? 'Jelajahi Momen Indah Bersama Kami' }}</h2>
-                <p class="text-merapiText-secondary text-xs sm:text-base mt-1.5 max-w-xl">{{ $homeSettings['gallery_subtitle'] ?? 'Kumpulan foto perjalanan seru di berbagai rute wisata.' }}</p>
-            </div>
-
-            <!-- 5 Photos in 1 Row on Desktop Matching Mockup -->
             @php
                 $galleryPhotos = [
-                    1 => [
+                    0 => [
                         'src' => !empty($homeSettings['gallery_image_1']) ? (str_starts_with($homeSettings['gallery_image_1'], 'http') ? $homeSettings['gallery_image_1'] : asset($homeSettings['gallery_image_1'])) : asset('img/1.webp'),
                         'caption' => $homeSettings['gallery_caption_1'] ?? 'Petualangan Jeep Merapi',
                     ],
-                    2 => [
+                    1 => [
                         'src' => !empty($homeSettings['gallery_image_2']) ? (str_starts_with($homeSettings['gallery_image_2'], 'http') ? $homeSettings['gallery_image_2'] : asset($homeSettings['gallery_image_2'])) : asset('img/2.webp'),
                         'caption' => $homeSettings['gallery_caption_2'] ?? 'Sunrise Tour Merapi',
                     ],
-                    3 => [
+                    2 => [
                         'src' => !empty($homeSettings['gallery_image_3']) ? (str_starts_with($homeSettings['gallery_image_3'], 'http') ? $homeSettings['gallery_image_3'] : asset($homeSettings['gallery_image_3'])) : asset('img/3.webp'),
                         'caption' => $homeSettings['gallery_caption_3'] ?? 'Bunker Kaliadem Merapi',
                     ],
-                    4 => [
+                    3 => [
                         'src' => !empty($homeSettings['gallery_image_4']) ? (str_starts_with($homeSettings['gallery_image_4'], 'http') ? $homeSettings['gallery_image_4'] : asset($homeSettings['gallery_image_4'])) : asset('img/4.webp'),
                         'caption' => $homeSettings['gallery_caption_4'] ?? 'Rute Kali Kuning Offroad',
                     ],
-                    5 => [
+                    4 => [
                         'src' => !empty($homeSettings['gallery_image_5']) ? (str_starts_with($homeSettings['gallery_image_5'], 'http') ? $homeSettings['gallery_image_5'] : asset($homeSettings['gallery_image_5'])) : asset('img/5.webp'),
                         'caption' => $homeSettings['gallery_caption_5'] ?? 'Lembah Panorama Merapi',
                     ],
                 ];
+                $galleryCaptions = array_values(array_column($galleryPhotos, 'caption'));
             @endphp
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-                @foreach($galleryPhotos as $gPhoto)
-                <div class="rounded-2xl overflow-hidden shadow-xs border border-wukirsari-border group relative aspect-[16/11] bg-wukirsari-sage {{ $loop->last ? 'col-span-2 sm:col-span-1 aspect-[21/9] sm:aspect-[16/11]' : '' }}">
-                    <img src="{{ $gPhoto['src'] }}"
-                         width="400" height="275" loading="lazy"
-                         alt="{{ $gPhoto['caption'] }}"
-                         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    <div class="hidden absolute inset-0 bg-wukirsari-sage flex flex-col items-center justify-center gap-1.5 text-wukirsari-primary/60 p-3 text-center">
-                        <x-icon name="photo" class="w-8 h-8 shrink-0" />
-                    </div>
-                    @if(!empty($gPhoto['caption']))
-                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                        <p class="text-white text-xs font-semibold truncate">{{ $gPhoto['caption'] }}</p>
-                    </div>
-                    @endif
+
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-merapiText-primary font-display">{{ $homeSettings['gallery_title'] ?? 'Jelajahi Momen Indah Bersama Kami' }}</h2>
+                    <p class="text-merapiText-secondary text-sm sm:text-base mt-1.5 max-w-xl">{{ $homeSettings['gallery_subtitle'] ?? 'Kumpulan foto perjalanan seru di berbagai rute wisata.' }}</p>
                 </div>
-                @endforeach
+                <span id="galleryCounterBadge" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white border border-wukirsari-border text-xs font-bold text-merapiText-primary tabular-nums self-start sm:self-auto">
+                    01 / 05 Sorotan
+                </span>
+            </div>
+
+            <div id="galeriShowcase" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-4 items-stretch">
+                <!-- Panggung Foto Utama (Crossfade halus + caption aktif) -->
+                <div id="gallerySpotlightStage" class="lg:col-span-7 relative rounded-3xl overflow-hidden border border-wukirsari-border bg-wukirsari-dark aspect-[16/10] lg:aspect-auto lg:min-h-[420px] shadow-sm">
+                    @foreach($galleryPhotos as $gIdx => $gPhoto)
+                    <div id="galleryStageItem-{{ $gIdx }}" class="gallery-stage-slide {{ $gIdx === 0 ? 'is-active' : '' }} absolute inset-0 w-full h-full bg-wukirsari-sage">
+                        <img src="{{ $gPhoto['src'] }}"
+                             width="900" height="560" loading="lazy"
+                             alt="{{ $gPhoto['caption'] }}"
+                             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                             class="w-full h-full object-cover">
+                        <div class="hidden absolute inset-0 bg-wukirsari-sage flex flex-col items-center justify-center gap-1.5 text-wukirsari-primary/60 p-3 text-center">
+                            <x-icon name="photo" class="w-10 h-10 shrink-0" />
+                        </div>
+                    </div>
+                    @endforeach
+
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4 sm:p-6 z-10 pointer-events-none">
+                        <p id="galleryStageCaption" class="text-white text-base sm:text-xl font-bold font-display leading-snug">{{ $galleryPhotos[0]['caption'] }}</p>
+                    </div>
+                </div>
+
+                <!-- Desktop: 5 Kartu Thumbnail Vertikal Sejajar (Nol ruang kosong di kanan) -->
+                <div role="tablist" aria-label="Pilih sorotan galeri desktop" class="hidden lg:flex lg:col-span-5 flex-col justify-between gap-2.5">
+                    @foreach($galleryPhotos as $gIdx => $gPhoto)
+                    <button type="button"
+                            role="tab"
+                            aria-selected="{{ $gIdx === 0 ? 'true' : 'false' }}"
+                            onclick="selectGalleryHighlight({{ $gIdx }})"
+                            class="gallery-thumb-desktop group w-full flex-1 min-h-[76px] p-2.5 rounded-2xl {{ $gIdx === 0 ? 'border-2 border-wukirsari-primary bg-wukirsari-sage/85' : 'border border-wukirsari-border bg-white hover:bg-wukirsari-cream/70' }} flex items-center gap-3.5 text-left transition-colors cursor-pointer">
+                        <div class="w-24 h-16 rounded-lg overflow-hidden bg-wukirsari-sage shrink-0">
+                            <img src="{{ $gPhoto['src'] }}"
+                                 width="120" height="80" loading="lazy" alt=""
+                                 onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                                 class="w-full h-full object-cover">
+                            <div class="hidden w-full h-full bg-wukirsari-sage flex items-center justify-center text-wukirsari-primary/60">
+                                <x-icon name="photo" class="w-5 h-5 shrink-0" />
+                            </div>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <span class="gallery-thumb-num text-xs font-bold {{ $gIdx === 0 ? 'text-wukirsari-primary' : 'text-merapiText-muted' }} tabular-nums block">{{ str_pad($gIdx + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                            <span class="text-sm font-bold text-merapiText-primary font-display block truncate">{{ $gPhoto['caption'] }}</span>
+                        </div>
+                    </button>
+                    @endforeach
+                </div>
+
+                <!-- Mobile & Tablet: Baris 5 Thumbnail Interaktif (>=44x44px) yang ikut terhighlight bergantian -->
+                <div role="tablist" aria-label="Pilih sorotan galeri mobile" class="grid grid-cols-5 gap-2 lg:hidden">
+                    @foreach($galleryPhotos as $gIdx => $gPhoto)
+                    <button type="button"
+                            role="tab"
+                            aria-selected="{{ $gIdx === 0 ? 'true' : 'false' }}"
+                            aria-label="Sorot foto {{ $gIdx + 1 }}: {{ $gPhoto['caption'] }}"
+                            onclick="selectGalleryHighlight({{ $gIdx }})"
+                            class="gallery-thumb-mobile aspect-[4/3] min-h-[48px] rounded-xl overflow-hidden border-2 {{ $gIdx === 0 ? 'border-wukirsari-primary opacity-100' : 'border-wukirsari-border opacity-60 hover:opacity-90' }} transition-[opacity,transform,border-color] duration-300 cursor-pointer bg-wukirsari-sage">
+                        <img src="{{ $gPhoto['src'] }}"
+                             width="160" height="120" loading="lazy" alt=""
+                             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                             class="w-full h-full object-cover">
+                        <div class="hidden w-full h-full bg-wukirsari-sage flex items-center justify-center text-wukirsari-primary/60">
+                            <x-icon name="photo" class="w-4 h-4 shrink-0" />
+                        </div>
+                    </button>
+                    @endforeach
+                </div>
             </div>
         </div>
     </section>
+    <script>
+        window.homeGalleryCaptions = @json($galleryCaptions);
+    </script>
 
     <!-- 6. TESTIMONI (APA KATA MEREKA?) -->
     <div id="tulis-ulasan" class="-mt-20 pt-20"></div>
     <section id="ulasan" class="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-wukirsari-cream via-white to-wukirsari-cream border-t border-wukirsari-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="mb-8 sm:mb-12">
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-merapiText-primary font-display">Apa Kata Mereka?</h2>
-                <p class="text-merapiText-secondary text-xs sm:text-base mt-1.5 max-w-xl">
-                    Pengalaman nyata dari pelanggan yang sudah merasakan keseruannya.
-                </p>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-merapiText-primary font-display">Apa Kata Mereka?</h2>
+                    <p class="text-merapiText-secondary text-sm sm:text-base mt-1.5 max-w-xl">
+                        Pengalaman nyata dari pelanggan yang sudah merasakan perjalanan bersama kami.
+                    </p>
+                </div>
+                @if(($totalReviewsCount ?? 0) > 0)
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white border border-wukirsari-border self-start sm:self-auto tabular-nums">
+                    <x-icon name="star" class="w-4 h-4 text-sunrise-gold shrink-0" aria-hidden="true" />
+                    <span class="text-sm font-bold text-merapiText-primary">{{ number_format($avgRating, 1) }} / 5.0</span>
+                    <span class="text-xs text-merapiText-secondary">dari {{ $totalReviewsCount }} ulasan</span>
+                </div>
+                @endif
             </div>
 
-            <!-- 3 Testimonial Cards from Database (Real Reviews) -->
+            <!-- 3 Testimonial Cards from Database (Real Reviews, mempertahankan lingkaran avatar) -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 @forelse($reviews->take(3) as $review)
                     @php
@@ -465,18 +554,25 @@
                             $initials .= strtoupper(substr($w, 0, 1));
                         }
                     @endphp
-                    <div class="bg-white p-6 sm:p-7 rounded-3xl border border-wukirsari-border shadow-xs hover:shadow-lg transition-all flex flex-col justify-between space-y-4">
-                        <div class="space-y-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-sm font-display shrink-0 border border-emerald-200">
-                                    {{ $initials ?: 'W' }}
+                    <article class="bg-white p-6 sm:p-7 rounded-3xl border border-wukirsari-border shadow-xs flex flex-col justify-between space-y-4">
+                        <div class="space-y-3.5">
+                            <div class="flex items-start justify-between gap-2 pb-3 border-b border-wukirsari-border/70">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-11 h-11 rounded-full bg-wukirsari-sage text-wukirsari-primary flex items-center justify-center font-bold text-sm font-display shrink-0 border border-wukirsari-border">
+                                        {{ $initials ?: 'W' }}
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h3 class="text-sm font-bold text-merapiText-primary font-display truncate">{{ $name }}</h3>
+                                        <span class="text-xs text-merapiText-secondary block truncate">{{ $review->city ?? ($review->package->name ?? 'Wisatawan') }}</span>
+                                    </div>
                                 </div>
-                                <div class="min-w-0">
-                                    <h3 class="text-sm font-bold text-merapiText-primary font-display truncate">{{ $name }}</h3>
-                                    <span class="text-xs text-merapiText-secondary block truncate">{{ $review->city ?? ($review->package->name ?? 'Wisatawan') }}</span>
-                                </div>
+                                @if($review->package)
+                                <span class="text-xs font-medium text-emerald-800 bg-wukirsari-sage px-2.5 py-0.5 rounded-full truncate max-w-[140px] shrink-0">
+                                    {{ $review->package->name }}
+                                </span>
+                                @endif
                             </div>
-                            <p class="text-xs sm:text-sm text-merapiText-primary leading-relaxed font-normal">
+                            <p class="text-sm text-merapiText-primary leading-relaxed font-normal">
                                 "{{ $review->comment }}"
                             </p>
                         </div>
@@ -486,13 +582,9 @@
                                     <x-icon :name="$i <= $review->rating ? 'star' : 'star-outline'" class="w-4 h-4 {{ $i <= $review->rating ? 'text-amber-700' : 'text-slate-500' }}" aria-hidden="true" />
                                 @endfor
                             </div>
-                            @if($review->package)
-                            <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100 truncate max-w-[140px]">
-                                {{ $review->package->name }}
-                            </span>
-                            @endif
+                            <span class="text-amber-700 text-xs font-bold tabular-nums">{{ number_format($review->rating, 1) }} / 5.0</span>
                         </div>
-                    </div>
+                    </article>
                 @empty
                     <div class="col-span-full bg-white p-8 rounded-3xl border border-wukirsari-border text-center space-y-2">
                         <p class="text-sm font-bold text-merapiText-primary font-display">Belum Ada Ulasan Wisatawan</p>
@@ -503,7 +595,7 @@
 
             <!-- Link to Full Reviews / Form -->
             <div class="text-center pt-2 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
-                <a href="{{ route('reviews.index') }}" class="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-xs font-semibold text-merapiText-secondary hover:text-wukirsari-primary transition-colors">
+                <a href="{{ route('reviews.index') }}" class="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-merapiText-secondary hover:text-wukirsari-primary transition-colors">
                     <span>Lihat Semua Ulasan Wisatawan</span>
                     <x-icon name="arrow-right" class="w-3.5 h-3.5 shrink-0" />
                 </a>
